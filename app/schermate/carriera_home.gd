@@ -293,9 +293,7 @@ func _vignetta(sv: StatoCarriera) -> void:
 func _cosa_succede(righe: Array) -> void:
 	var col: VBoxContainer = FinestreEventi.apri(self, "Spogliatoio", "Cosa succede", "")
 	for r: Variant in righe:
-		var l: Label = TemaPixel.etichetta("• " + str(r), 19, Color("#e4ebf6"))
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		col.add_child(l)
+		col.add_child(Vignetta.riga_effetto(str(r), 19))
 	var ok: Button = FinestreEventi.scelta("Continua", true)
 	ok.pressed.connect(func() -> void:
 		chiudi_finestra()

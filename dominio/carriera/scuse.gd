@@ -1,7 +1,7 @@
 class_name Scuse
 extends RefCounted
 ## Le scuse: con il morale basso i giocatori trovano scuse per non giocare o arrivano in cattive condizioni. Sono imprevisti (SV.evt) con un sorteggio a parte.
-## PWA: SCUSE_*, HANG_*, scuseTierK, scuseChance, scuseChi, scusaNome, scusaFuori, scusaGiu, SCUSE, rollScusa (30-carriera/34-scuse.js). Solo Serie A, B, C.
+## PWA: SCUSE_*, HANG_*, scuseTierK, scuseChance, scuseChi, scusaNome, scusaFuori, scusaGiu, SCUSE, rollScusa (30-carriera/34-scuse.js).
 ## Una scusa e' {id, a:{f: nome completo}}: titolo e testo con `testo`, le scelte con `opzioni`, l'effetto di una scelta con `applica`.
 
 const SCUSE_MOR: float = 55.0

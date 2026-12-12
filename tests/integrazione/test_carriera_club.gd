@@ -72,6 +72,7 @@ func _giro(nome: String, seme: int, trofeo: String) -> void:
 	await albero.process_frame
 	var testi: Array[String] = _testi(club)
 	ok("%s: Bacheca ha trofei, albo e la stagione conclusa" % nome, testi.any(func(t: String) -> bool: return t == "I tuoi trofei") and testi.any(func(t: String) -> bool: return t.begins_with("Albo d’oro")) and testi.any(func(t: String) -> bool: return t.begins_with("Stagione 1 · ")), "; ".join(testi.slice(0, 12)))
+	ok("%s: la Bacheca non replica i premi di Lega" % nome, not testi.has("Premi") and not testi.has("Squadra ideale"))
 	ok("%s: l'albo ha la prima edizione in numeri romani" % nome, testi.any(func(t: String) -> bool: return t == "I"), "; ".join(testi.filter(func(t: String) -> bool: return t.length() <= 3)))
 	ok("%s: tra i trofei c'e' «%s»" % [nome, trofeo], testi.any(func(t: String) -> bool: return t == trofeo), "; ".join(testi.slice(0, 14)))
 	_premi(club, "Traguardi")

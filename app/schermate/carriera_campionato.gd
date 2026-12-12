@@ -62,9 +62,10 @@ func _mostra() -> void:
 	if schede != null:
 		dentro.add_child(schede)
 	var europa: bool = _europa_aperta(sv) and sv.event == "eu"
+	var riepilogo: bool = not europa and sv.event == "camp" and Js.vero(sv.d.get("done")) and sv.d.get("next") is Dictionary
 	if europa:
 		_scheda = "eu"
-	elif sv.event == "camp" and Js.vero(sv.d.get("done")) and sv.d.get("next") is Dictionary:   # a stagione conclusa il riepilogo e il tasto per ripartire stanno in cima
+	elif riepilogo:
 		dentro.add_child(SchedaFineStagione.crea(sv, _mostra))
 	if not europa:
 		var voci: Array = _voci(sv)
@@ -75,9 +76,29 @@ func _mostra() -> void:
 			var seconda: Control = _scelta_girone(sv)
 			if seconda != null:
 				dentro.add_child(seconda)
+	_archivio_premi(dentro, sv, 1 if riepilogo else 0)
 	var pagina: Control = _pagina(sv)
 	pagina.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dentro.add_child(pagina)
+
+	_archivio_premi(dentro, sv, 1 if riepilogo else 0)
+
+
+func _archivio_premi(dove: VBoxContainer, sv: StatoCarriera, da: int) -> void:
+	var storia: Array = sv.d.get("hist", [])
+	var stagioni: Array = storia.slice(da).filter(func(x: Dictionary) -> bool: return SchedaFineStagione.ha_premi(x))
+	if stagioni.is_empty():
+		return
+	var apri: Button = TemaPixel.pulsante("Archivio premi", "sec")
+	apri.toggle_mode = true
+	dove.add_child(apri)
+	var archivio: VBoxContainer = VBoxContainer.new()
+	archivio.visible = false
+	dove.add_child(archivio)
+	for x: Dictionary in stagioni:
+		var lega: String = BachecaCarriera.nomi_stagione(sv, x)["league"]
+		archivio.add_child(SchedaFineStagione.premi(x, lega, "Stagione %d · %s" % [int(x["season"]), lega]))
+	apri.toggled.connect(func(aperto: bool) -> void: archivio.visible = aperto)
 
 
 func _europa_aperta(sv: StatoCarriera) -> bool:

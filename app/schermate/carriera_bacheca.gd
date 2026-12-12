@@ -1,6 +1,6 @@
 class_name BachecaCarriera
 extends RefCounted
-## La Bacheca della Societa' (PWA: 50-schermate/11-traguardi-albo.js e la scheda «hon/ach/rec» di 04-club.js): i trofei, l'albo d'oro della lega (numeri romani), le tue stagioni (piazzamento, campioni, premi, squadra ideale),
+## La Bacheca della Societa' (PWA: 50-schermate/11-traguardi-albo.js e la scheda «hon/ach/rec» di 04-club.js): i trofei, l'albo d'oro della lega (numeri romani), le tue stagioni (piazzamento e campioni),
 ## i traguardi con la barra, i record di sempre del club e la Hall of Fame. Solo costruzione di controlli (nessuno stato): la schermata del Club li mette in colonna. Provvisoria (tappa M6): mancano gli stemmi e i volti.
 
 
@@ -119,14 +119,14 @@ static func nomi_stagione(sv: StatoCarriera, x: Dictionary) -> Dictionary:
 	return {"league": lega, "list": lista}
 
 
-## «Le tue stagioni»: ogni stagione in gruppi (risultato, campioni, premi, squadra ideale).
+## «Le tue stagioni»: ogni stagione con risultato e campioni.
 static func stagioni(sv: StatoCarriera) -> Control:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	v.add_child(_titolo("Le tue stagioni"))
 	var hist: Array = sv.d.get("hist", [])
 	if hist.is_empty():
-		v.add_child(_nota("Qui vedrai i piazzamenti, i campioni e i premi di ogni stagione."))
+		v.add_child(_nota("Qui vedrai i piazzamenti e i campioni di ogni stagione."))
 		return v
 	for x in hist:
 		var p: PanelContainer = TemaPixel.pannello()
@@ -139,30 +139,15 @@ static func stagioni(sv: StatoCarriera) -> Control:
 		if Js.vero(x.get("short")):
 			res += " · " + str(x["short"])
 		if Js.vero(x.get("mvp")):
-			res += " · MVP della squadra: %s%s" % [x["mvp"], (" (%s)" % x["mvpS"]) if Js.vero(x.get("mvpS")) else ""]
+			res += " · MVP della squadra: %s%s" % [x["mvp"], (" (%s)" % Traduttore.tr_testo(str(x["mvpS"]))) if Js.vero(x.get("mvpS")) else ""]
 		c.add_child(_nota(res))
 		if not (nm["list"] as Array).is_empty():
 			c.add_child(_nota("Campioni", TemaPixel.ACCENT, 14))
 			for l in nm["list"]:
 				c.add_child(_nota("%s: %s" % [l[0], l[1]], TemaPixel.INK, 14))
-		var aw: Array = x.get("aw", [])
-		if not aw.is_empty():
-			c.add_child(_nota("Premi", TemaPixel.ACCENT, 14))
-			for a in aw:
-				c.add_child(riga_premio(a))
-		var b7: Array = x.get("best7", [])
-		if not b7.is_empty():
-			c.add_child(_nota("Squadra ideale", TemaPixel.ACCENT, 14))
-			c.add_child(_nota(", ".join(b7.map(func(q: Dictionary) -> String: return "%s (%s)" % [q["name"], q["pos"]])), TemaPixel.INK, 14))
 		p.add_child(c)
 		v.add_child(p)
 	return v
-
-
-## PWA: awRow(a). Premio, nome, poi squadra e numeri.
-static func riga_premio(a: Dictionary) -> Control:
-	var l: Label = _nota("%s · %s · %s%s" % [a["k"], a["name"], a["team"], (" · " + str(a["txt"])) if Js.vero(a.get("txt")) else ""], TemaPixel.ACCENT if Js.vero(a.get("mine")) else TemaPixel.INK, 14)
-	return l
 
 
 ## PWA: achHTML(). I traguardi con la barra; prima quelli in corso (i piu' vicini in alto), gli ottenuti in fondo.

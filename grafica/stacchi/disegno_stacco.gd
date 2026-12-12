@@ -14,6 +14,7 @@ var pal: Dictionary = {}
 var g: StatoPartita
 var cam: CameraPartita
 var fx: Effetti
+var _semi_prato: PackedInt64Array = PackedInt64Array()
 var benefit_ora: bool = false
 var fornitore: AtletiInParallelo
 var _comandi_atleti: Array = []  # pose e linee di velocità, nell'ordine in cui si sovrappongono
@@ -28,6 +29,8 @@ func _init(pittore: Pittore, scena: Scena, trib: TribuneStacco, camera: CameraPa
 	tribune = trib
 	cam = camera
 	fx = effetti
+	for i in 70:
+		_semi_prato.append(Js.hash_str("d" + str(i)))
 
 
 static func _ri(x: float) -> int:
@@ -218,9 +221,9 @@ func disegna(c: Dictionary) -> void:
 			xs += sw * 2
 	p.px(-4, gt + _ri(1.65 * u), w + 8, h, pal["apron"])
 	p.px(-4, gt + _ri(1.65 * u), w + 8, 1, pal["line"])
-	for i in 70:
-		var hh: int = Js.hash_str("d" + str(i))
-		var dx: float = fposmod((hh % 997) / 997.0 * w + _ri(SD * u * 1.4), w)
+	var scorrimento: int = _ri(SD * u * 1.4)
+	for hh in _semi_prato:
+		var dx: float = fposmod((hh % 997) / 997.0 * w + scorrimento, w)
 		var dy: float = gt + 3 + ((hh >> 10) % 97) / 97.0 * (h - gt - 4)
 		p.px(_ri(dx), _ri(dy), 1, 1, pal["dot"])
 	p.px(-4, gt, w + 8, 1, Pittore.OUT)
@@ -335,10 +338,12 @@ func disegna(c: Dictionary) -> void:
 		var P1b: Vector2 = Vector2(cx - W * 0.1, gy - 3.4 * u)
 		var gy_of: Callable = func(who: GiocatoreSim) -> int: return gy if who == Aa else gy + _ri(0.5 * u)
 		var hu_of: Callable = func(who: GiocatoreSim) -> float: return u if who == Aa else u * 1.06
+		var arrivo_a: float = Atleta.dive_at(Tt.x, u)
+		var arrivo_d: float = Atleta.dive_at(Tt.x, u * 1.06)
 		var dpose: Callable = func(who: GiocatoreSim, vv: float) -> Dictionary:   # chi arriva tardi resta piu' indietro
 			var xs: float = cx - (2.5 if who == Aa else 2.8) * u
 			var end: float = ((0.0 if who == win else 0.9) if win != null else 0.54) * u
-			return Atleta.dive_mo(vv, xs, Atleta.dive_at(Tt.x, hu_of.call(who)) - end, SD * 11.0 + (0.0 if who == Aa else 1.3))
+			return Atleta.dive_mo(vv, xs, (arrivo_a if who == Aa else arrivo_d) - end, SD * 11.0 + (0.0 if who == Aa else 1.3))
 		var vq: float = -1.0 if aim else vt
 		var dps: Dictionary = {"a": dpose.call(Aa, vq), "d": dpose.call(Dd2, vq)}
 		for who in [Aa, Dd2]:   # prima tutte le scie, poi i corpi: le scie di uno non coprono l'altro
@@ -405,7 +410,8 @@ func disegna(c: Dictionary) -> void:
 		var E: Vector2 = Tt2 if ok else Vector2(Tt2.x + 1.5 * u, Tt2.y + 0.25 * u)
 		var P0c: Vector2 = Vector2(cx - W * 0.42, gy - 3.6 * u)
 		var P1c: Vector2 = Vector2(cx - W * 0.1, gy - 3.4 * u)
-		var dpose2: Callable = func(vv: float) -> Dictionary: return Atleta.dive_mo(vv, xs2, Atleta.dive_at(Tt2.x, u), SD * 11.0)
+		var arrivo: float = Atleta.dive_at(Tt2.x, u)
+		var dpose2: Callable = func(vv: float) -> Dictionary: return Atleta.dive_mo(vv, xs2, arrivo, SD * 11.0)
 		var dpz: Dictionary = dpose2.call(-1.0 if aim else vt)
 		if greatest:
 			dpz = DisegnoGreatest.ritocca(dpz, c, false, vtn, ct, u)   # dopo la presa: carica e bracciata del lancio
@@ -422,7 +428,9 @@ func disegna(c: Dictionary) -> void:
 				_comandi_atleti.append(Vector3i(xx2 - l, yy2, l))
 		disegna_atleta(dpz["dx"], gy, dpz["hip"], 1, dpz["pose"], dpz["rot"], (SD * 11.0) if (dpz["pose"] is String and dpz["pose"] == "run") else c["t"], u, null, false, dv)
 		var rs: float = 1.0 if aim else clampf(1.0 - vt / 0.7, 0.0, 1.0)
-		if Js.vero(sp.get("chase")):   # l'avversario che insegue c'e' solo se era vicino in campo
+		if sp.has("ricevitore"):
+			disegna_atleta(Tt2.x + 0.6 * u, gy, 0.9, -1, "ready", 0.0, c["t"], u, null, false, sp["ricevitore"])
+		elif Js.vero(sp.get("chase")):   # l'avversario che insegue c'e' solo se era vicino in campo
 			var chi: ChiStacco = ChiStacco.new()
 			chi.t = 1 - dv.t
 			chi.look = Aspetto.make_look("comp" + str(dv.t) + dv.name, false)

@@ -33,6 +33,13 @@
     ]
   },
  "testi": {
+  "Più opzioni tattiche": ["More tactical options", "Plus d’options tactiques", "Mehr taktische Möglichkeiten"],
+  "Più varietà in attacco e in difesa": ["More variety on offence and defence", "Plus de variété en attaque et en défense", "Mehr Varianten im Angriff und in der Abwehr"],
+  "Preparazione tattica completa e consigli per i derby": ["Full tactical preparation and derby advice", "Préparation tactique complète et conseils pour les derbies", "Umfassende taktische Vorbereitung und Tipps für Derbys"],
+  "Archivio premi": ["Awards archive", "Archives des récompenses", "Auszeichnungsarchiv"],
+  "Qui vedrai i piazzamenti e i campioni di ogni stagione.": ["Season finishes and champions appear here.", "Les classements finaux et les champions de chaque saison apparaîtront ici.", "Hier stehen die Platzierungen und Meister jeder Saison."],
+  "Aumento concesso: resta sereno fino a fine stagione.": ["Pay rise granted: the player is happy until the end of the season.", "Augmentation accordée : la sérénité revient jusqu’à la fin de la saison.", "Gehaltserhöhung gewährt: Bis zum Saisonende herrscht Ruhe."],
+  "Aumento rifiutato: lo spogliatoio mormora.": ["Pay rise refused: the locker room is unhappy.", "Augmentation refusée : le vestiaire gronde.", "Gehaltserhöhung abgelehnt: In der Kabine rumort es."],
   "Difesa sperimentale · Trascina per muovere il difensore. Sul passaggio guidi il marcatore del ricevitore.": ["Experimental defence · Drag to move the defender. When the disc is thrown, you control the receiver’s marker.", "Défense expérimentale · Fais glisser pour déplacer le défenseur. À la passe, tu contrôles le défenseur du réceptionneur.", "Experimentelle Verteidigung · Ziehe, um den Verteidiger zu bewegen. Beim Pass steuerst du den Gegenspieler des Empfängers."],
   "Copia": ["Copy", "Copier", "Kopieren"],
   "Copiato": ["Copied", "Copié", "Kopiert"],
@@ -465,6 +472,9 @@
   "Lo sponsor paga durante il campionato. La lega premia ogni vittoria, di più nelle partite importanti.": ["The sponsor pays during the championship. The league rewards every win, more in important matches.", "Le sponsor paie pendant le championnat. La ligue récompense chaque victoire, davantage dans les matchs importants.", "Der Sponsor zahlt während der Meisterschaft. Die Liga belohnt jeden Sieg, in wichtigen Spielen stärker."]
  },
  "modelli": [
+  ["{#0} mete, {#1} assist, {#2} difese", "Goals {0} · Assists {1} · Blocks {2}", "Points {0} · Passes décisives {1} · Défenses {2}", "Punkte {0} · Assists {1} · Blocks {2}"],
+  ["{#0} tra mete e assist", "{0} combined goals and assists", "{0} points et passes décisives cumulés", "{0} Punkte und Assists zusammen"],
+  ["{#0} anni: {#1} mete, {#2} assist, {#3} difese", "Age {0} · Goals {1} · Assists {2} · Blocks {3}", "{0} ans · Points {1} · Passes décisives {2} · Défenses {3}", "{0} Jahre · Punkte {1} · Assists {2} · Blocks {3}"],
     [" Vittoria +{#0} (bonus fino a +{#1}), sconfitta +{#2}", " Win +{0} (bonus up to +{1}), loss +{2}", " Victoire +{0} (bonus jusqu’à +{1}), défaite +{2}", " Sieg +{0} (Bonus bis +{1}), Niederlage +{2}"],
     ["◆ Vittoria +{#0}, sconfitta +{#1}", "◆ Win +{0}, loss +{1}", "◆ Victoire +{0}, défaite +{1}", "◆ Sieg +{0}, Niederlage +{1}"],
     ["{0} potenziato ({1}): ora vale {#2}.", "{0} upgraded ({1}). Overall is now {2}.", "{0} amélioré ({1}). Sa note globale est désormais de {2}.", "{0} verbessert ({1}). Der Overall liegt jetzt bei {2}."],

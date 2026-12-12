@@ -47,7 +47,7 @@ static func crea(sv: StatoCarriera, ridisegna: Callable) -> VBoxContainer:
 			pastiglie.add_child(_pastiglia("Sponsor", ("+%d crediti" % int(nx.get("objPay", sv.d["obj"]["reward"]))) if preso else "nessun bonus", TemaPixel.GOOD if preso else Color("#ff9a8a")))
 	pastiglie.add_child(_pastiglia("Saldo attuale", "%d crediti" % int(Js.arrotonda(float(sv.cash))), TemaPixel.INK))
 	if hx is Dictionary and Js.vero(hx.get("mvp")):
-		pastiglie.add_child(_pastiglia("MVP", "%s (%s)" % [hx["mvp"], hx.get("mvpS", "")], TemaPixel.INK))
+		pastiglie.add_child(_pastiglia("MVP", "%s (%s)" % [hx["mvp"], Traduttore.tr_testo(str(hx.get("mvpS", "")))], TemaPixel.INK))
 	var destra: VBoxContainer = VBoxContainer.new()
 	destra.custom_minimum_size.x = 270.0
 	destra.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -89,14 +89,19 @@ static func crea(sv: StatoCarriera, ridisegna: Callable) -> VBoxContainer:
 		spiegazione.add_child(_testo("Tutti invecchiano di un anno e il mercato si rinnova.", 16, TemaPixel.MUTE))
 		tutto.add_child(spiegazione)
 		i.pressed.connect(func() -> void: spiegazione.visible = not spiegazione.visible)
-	if hx is Dictionary and not (hx.get("aw", []) as Array).is_empty():
-		_premi(tutto, hx, titolo_lega)
+	if hx is Dictionary and ha_premi(hx):
+		tutto.add_child(premi(hx, titolo_lega, "Premi e squadra ideale"))
 	return tutto
 
 
-## PWA: .endtog. «Premi e squadra ideale»: una riga che si apre e si chiude sul posto, con il «+» in fondo.
-static func _premi(tutto: VBoxContainer, hx: Dictionary, titolo_lega: String) -> void:
-	var riga: Button = TemaPixel.pulsante("Premi e squadra ideale", "sec")
+static func ha_premi(stagione: Dictionary) -> bool:
+	return not (stagione.get("aw", []) as Array).is_empty() or not (stagione.get("best7", []) as Array).is_empty()
+
+
+## PWA: .endtog. I premi si aprono sul posto. L’archivio costruisce le carte solo quando si apre una stagione.
+static func premi(stagione: Dictionary, titolo_lega: String, titolo: String) -> VBoxContainer:
+	var gruppo: VBoxContainer = VBoxContainer.new()
+	var riga: Button = TemaPixel.pulsante(titolo, "sec")
 	riga.name = "premi_stagione"
 	riga.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	riga.add_theme_font_size_override("font_size", 20)
@@ -105,26 +110,120 @@ static func _premi(tutto: VBoxContainer, hx: Dictionary, titolo_lega: String) ->
 	segno.offset_left = -26.0
 	segno.offset_right = -12.0
 	segno.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	segno.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	riga.add_child(segno)
 	var chiusa: StyleBoxFlat = TemaPixel.riquadro(Color("#304564"), Color.BLACK, 3, Vector2(12, 7))
 	var aperta: StyleBoxFlat = TemaPixel.riquadro(Color("#304564"), TemaPixel.ACCENT, 3, Vector2(12, 7))
 	for stato in ["normal", "hover", "pressed"]:
 		riga.add_theme_stylebox_override(stato, chiusa)
-	tutto.add_child(riga)
+	gruppo.add_child(riga)
 	var elenco: VBoxContainer = VBoxContainer.new()
 	elenco.visible = false
-	elenco.add_child(_testo("Premi della stagione · %s" % titolo_lega, 20, TemaPixel.ACCENT))
-	for a in hx["aw"]:
-		elenco.add_child(BachecaCarriera.riga_premio(a))
-	var migliori: Array = hx.get("best7", [])
-	if not migliori.is_empty():
-		elenco.add_child(_testo("Squadra ideale: " + ", ".join(migliori.map(func(q: Dictionary) -> String: return "%s (%s)" % [q["name"], q["pos"]])), 16, TemaPixel.INK))
-	tutto.add_child(elenco)
+	elenco.add_theme_constant_override("separation", 10)
+	gruppo.add_child(elenco)
 	riga.pressed.connect(func() -> void:
+		if elenco.get_child_count() == 0:
+			_contenuto_premi(elenco, stagione, titolo_lega)
 		elenco.visible = not elenco.visible
 		segno.text = "–" if elenco.visible else "+"
 		for stato in ["normal", "hover", "pressed"]:
 			riga.add_theme_stylebox_override(stato, aperta if elenco.visible else chiusa))
+	return gruppo
+
+
+static func _contenuto_premi(elenco: VBoxContainer, stagione: Dictionary, titolo_lega: String) -> void:
+	var awards: Array = stagione.get("aw", [])
+	if not awards.is_empty():
+		elenco.add_child(_testo("Premi della stagione · %s" % titolo_lega, 21, TemaPixel.ACCENT))
+		var altri: HFlowContainer = _griglia()
+		for a in awards:
+			var mvp: bool = a["k"] == PremiStagione.AW_LIST[0]
+			var colore: Color = TemaPixel.ACCENT if mvp or Js.vero(a.get("mine")) else TemaPixel.INTESTAZIONE
+			var carta: PanelContainer = _carta("#373129" if mvp else "#263953", colore, 280)
+			var col: VBoxContainer = _colonna(carta)
+			col.add_child(_testo(str(a["k"]), 14, colore))
+			col.add_child(_nome(str(a["name"]), 25 if mvp else 20, TemaPixel.INK, a["k"] != PremiStagione.AW_LIST[6]))
+			col.add_child(_club(str(a["team"]), 17 if mvp else 13))
+			if not str(a.get("txt", "")).is_empty():
+				col.add_child(_testo(str(a["txt"]), 14, TemaPixel.MUTE))
+			if mvp:
+				elenco.add_child(carta)
+			else:
+				carta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				altri.add_child(carta)
+		if altri.get_child_count() > 0:
+			elenco.add_child(altri)
+	var migliori: Array = stagione.get("best7", [])
+	if not migliori.is_empty():
+		elenco.add_child(_squadra_ideale(migliori))
+
+
+static func _squadra_ideale(migliori: Array) -> PanelContainer:
+	var campo: PanelContainer = _carta("#193b39", Color("#609b8b"), 0)
+	var dentro: VBoxContainer = _colonna(campo)
+	var titolo: Label = _testo("Squadra ideale", 23, TemaPixel.ACCENT)
+	titolo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dentro.add_child(titolo)
+	for handler: bool in [true, false]:
+		var linea: HFlowContainer = _griglia()
+		linea.alignment = FlowContainer.ALIGNMENT_CENTER
+		for q: Dictionary in migliori:
+			if (q.get("pos") == "H") != handler:
+				continue
+			var colore: Color = Color("#99dfd4") if handler else Color("#ffcf83")
+			var carta: PanelContainer = _carta("#234f49", TemaPixel.ACCENT if Js.vero(q.get("mine")) else colore, 162)
+			carta.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			var col: VBoxContainer = _colonna(carta)
+			var stemma: StemmaClub = StemmaClub.new(str(q["team"]), 30)
+			stemma.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			col.add_child(stemma)
+			var nome: Label = _nome(str(q["name"]), 17, TemaPixel.INK)
+			nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			col.add_child(nome)
+			var club: Label = _nome(str(q["team"]), 12, TemaPixel.MUTE)
+			club.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			col.add_child(club)
+			var ruolo: Label = _testo(Overall.POS_NAME.get(q.get("pos"), ""), 13, colore)
+			ruolo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			col.add_child(ruolo)
+			linea.add_child(carta)
+		if linea.get_child_count() > 0:
+			dentro.add_child(linea)
+	return campo
+
+
+static func _griglia() -> HFlowContainer:
+	var griglia: HFlowContainer = HFlowContainer.new()
+	griglia.add_theme_constant_override("h_separation", 8)
+	griglia.add_theme_constant_override("v_separation", 8)
+	return griglia
+
+
+static func _carta(sfondo: String, bordo: Color, larghezza: int) -> PanelContainer:
+	var carta: PanelContainer = PanelContainer.new()
+	carta.custom_minimum_size.x = larghezza
+	carta.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color(sfondo), bordo, 2, Vector2(10, 7)))
+	return carta
+
+
+static func _colonna(carta: PanelContainer) -> VBoxContainer:
+	var col: VBoxContainer = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 2)
+	carta.add_child(col)
+	return col
+
+
+static func _nome(testo: String, dim: int, colore: Color, nome_proprio: bool = true) -> Label:
+	var l: Label = _testo(testo, dim, colore)
+	if nome_proprio:
+		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	return l
+
+
+static func _club(nome: String, dim: int) -> HBoxContainer:
+	var l: Label = _nome(nome, dim, TemaPixel.MUTE)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return StemmaClub.accanto(nome, dim + 6, l)
 
 
 static func _testo(testo: String, dimensione: int, colore: Color) -> Label:

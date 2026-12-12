@@ -235,16 +235,17 @@ func _ruolo(sv: StatoCarriera, k: String) -> Control:
 			(ruolo.get_child(-1) as Label).add_theme_font_size_override("font_size", 13)
 		nomi.add_child(ruolo)
 		var aperto: bool = spiegazioni.has("s" + k)
-		var info: Button = TemaPixel.pulsante("i", "acceso" if aperto else "sec")
-		info.name = "info_s" + k
-		info.custom_minimum_size = Vector2(30, 28)
-		info.add_theme_font_size_override("font_size", 14)
-		info.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		info.pressed.connect(func() -> void:
-			if not spiegazioni.erase("s" + k):
-				spiegazioni["s" + k] = true
-			_mostra())
-		testa.add_child(info)
+		if k != "ana":
+			var info: Button = TemaPixel.pulsante("i", "acceso" if aperto else "sec")
+			info.name = "info_s" + k
+			info.custom_minimum_size = Vector2(30, 28)
+			info.add_theme_font_size_override("font_size", 14)
+			info.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+			info.pressed.connect(func() -> void:
+				if not spiegazioni.erase("s" + k):
+					spiegazioni["s" + k] = true
+				_mostra())
+			testa.add_child(info)
 		var livello: HBoxContainer = HBoxContainer.new()
 		livello.add_theme_constant_override("separation", 8)
 		livello.add_child(PezziClub.tacche(lv, Staff.STAFF_MAX))
@@ -253,22 +254,20 @@ func _ruolo(sv: StatoCarriera, k: String) -> Control:
 		v.add_child(livello)
 		# una frase sola, come nel paragrafo della web: cosi' si traduce intera
 		var vecchio: String = " Il vecchio stipendio vale fino a fine stagione." if Staff.vecchio_stipendio(sv, k) != 0 else ""
-		_testo(v, "%s. %d crediti a stagione.%s" % [Staff.STAFF[k]["steps"][lv - 1], Staff.annual(sv, k), vecchio], TemaPixel.MUTE, 14)
+		_testo(v, "%s. %d crediti a stagione.%s" % [_passo_staff(k, lv), Staff.annual(sv, k), vecchio], TemaPixel.MUTE, 14)
 		var tr: String = str(s.get("tr", ""))
 		if tr != "":
 			_testo(v, "Specialità", TemaPixel.INTESTAZIONE, 13)
 			_testo(v, str(Staff.STAFF_TR[tr]["n"]), TemaPixel.ACCENT, 15)
 			_testo(v, str(Staff.STAFF_TR[tr]["d"]) + ".", TemaPixel.ACCENT, 13)
-		if aperto:
+		if aperto and k != "ana":
 			for passo in (Staff.STAFF[k]["steps"] as Array).slice(0, lv):
 				_testo(v, str(passo) + ".", TemaPixel.MUTE, 13)
 	if k == "ana" and not RegolePwa.solo_pwa:   # solo app: che cosa da' davvero l'analista, con i numeri delle partite simulate
-		var r: Dictionary = Tattica.riepilogo_analista(sv)
-		_testo(v, "Schemi: %s." % ", ".join(r["schemi"]), TemaPixel.INK, 13)
-		if int(r["rivali"]) > 0 and sv.staff_lv("ana") > 0:
-			_testo(v, "Vantaggio nelle partite simulate: in media +%s di forza, al massimo +%s (su una forza di squadra di circa %d)." % [str(snappedf(r["medio"], 0.01)).replace(".", ","), str(snappedf(r["massimo"], 0.01)).replace(".", ","), int(Forza.squad_level(sv))], TemaPixel.MUTE, 13)
-		if not (r["prossimi"] as Array).is_empty():
-			_testo(v, "Al livello dopo: %s." % ", ".join(r["prossimi"]), TemaPixel.MUTE, 13)
+		if sv.staff_lv("ana") > 0:
+			var r: Dictionary = Tattica.riepilogo_analista(sv)
+			if int(r["rivali"]) > 0:
+				_testo(v, "Vantaggio nelle partite simulate: in media +%s di forza, al massimo +%s (su una forza di squadra di circa %d)." % [str(snappedf(r["medio"], 0.01)).replace(".", ","), str(snappedf(r["massimo"], 0.01)).replace(".", ","), int(Forza.squad_level(sv))], TemaPixel.MUTE, 13)
 		_testo(v, "Aiuta, ma non decide le partite: conta molto di più la forza della rosa.", TemaPixel.MUTE, 13)
 	var spazio: Control = Control.new()
 	spazio.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -353,7 +352,7 @@ func _candidato(sv: StatoCarriera, k: String, i: int, c: Dictionary) -> Control:
 	var costo: int = Staff.hire_cost(sv, k, lv)
 	_testo(v, str(c["n"]), TemaPixel.INK, 16)
 	_testo(v, "livello %d · %d anni" % [lv, int(c["a"])], TemaPixel.INK, 14)
-	_testo(v, str(Staff.STAFF[k]["steps"][lv - 1]), TemaPixel.MUTE, 14)
+	_testo(v, str(_passo_staff(k, lv)), TemaPixel.MUTE, 14)
 	var tr: String = str(c.get("tr", ""))
 	if tr != "":
 		_testo(v, str(Staff.STAFF_TR[tr]["n"]), TemaPixel.ACCENT, 14)
@@ -375,7 +374,7 @@ func _chiedi_assunzione(sv: StatoCarriera, k: String, i: int) -> void:
 	var c: Dictionary = Staff.cands(sv, k)[i]
 	var lv: int = int(c["lv"])
 	var costo: int = Staff.hire_cost(sv, k, lv)
-	var righe: Array = [_riga("Livello %d" % lv, str(Staff.STAFF[k]["steps"][lv - 1]), TemaPixel.ACCENT)]
+	var righe: Array = [_riga("Livello %d" % lv, str(_passo_staff(k, lv)), TemaPixel.ACCENT)]
 	righe.append_array(_preventivo(sv, k, lv, costo))
 	if sv.staff_lv(k) > 0:
 		righe.append(TemaPixel.etichetta("Chi ricopre ora il ruolo lascia il posto.", 15, TemaPixel.MUTE))
@@ -383,6 +382,12 @@ func _chiedi_assunzione(sv: StatoCarriera, k: String, i: int) -> void:
 		_nota = Staff.hire(sv, k, i)
 		CarrieraApp.salva()
 		_mostra(), righe)
+
+
+static func _passo_staff(k: String, lv: int) -> String:
+	if k != "ana":
+		return str(Staff.STAFF[k]["steps"][lv - 1])
+	return ["Più opzioni tattiche", "Più varietà in attacco e in difesa", "Preparazione tattica completa e consigli per i derby"][lv - 1]
 
 
 func _testo(col: VBoxContainer, t: String, colore: Color = TemaPixel.INK, dim: int = 16) -> Label:

@@ -79,10 +79,16 @@ static func _effetti(righe: Array) -> PanelContainer:
 	t.uppercase = true
 	col.add_child(t)
 	for r: Variant in righe:
-		var l: Label = TemaPixel.etichetta("• " + str(r), 17, Color("#e4ebf6"))
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		col.add_child(l)
+		col.add_child(riga_effetto(str(r), 17))
 	return p
+
+
+## Traduce la frase prima di aggiungere il punto elenco.
+static func riga_effetto(testo: String, dimensione: int) -> Label:
+	var l: Label = TemaPixel.etichetta("• " + Traduttore.tr_testo(testo), dimensione, Color("#e4ebf6"))
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return l
 
 
 static func _fumetto(nome: String, frase: String) -> PanelContainer:

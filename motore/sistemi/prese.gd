@@ -176,8 +176,13 @@ func _contesta_in_tuffo(f: Dictionary, l: Dictionary, ricevitore: Dictionary, de
 			p.m["tuf"] += 1
 			finish_turn(f, p, "Blocco in tuffo!", l, "tuf")
 		else:
-			try_catch(f, ricevitore, def, l)
-	s.ganci.emetti("cine", [{"kind": "dive", "diver": p, "att": false, "p": base, "timing": true, "chase": true, "resolve": resolve, "apply": apply}])
+			var att: GiocatoreSim = ricevitore["p"]
+			var distanza: float = MathJs.hypot(att.x - l["x"], att.y - l["y"])
+			if distanza <= reach.call(att):
+				try_catch(f, {"p": att, "d": distanza}, def, l)
+			else:
+				_disco_a_terra(f, l)
+	s.ganci.emetti("cine", [{"kind": "dive", "diver": p, "att": false, "p": base, "timing": true, "ricevitore": ricevitore["p"], "resolve": resolve, "apply": apply}])
 	return true
 
 ## PWA: catchBy(f,p,msg,ck). Il ricevitore ha preso il disco: nuovo portatore, statistiche, meta se e' nella meta che attacca.
@@ -480,6 +485,11 @@ func duel(f: Dictionary, a: Dictionary, d: Dictionary, reach: Callable) -> void:
 	var resolve: Callable = func(b: float) -> String:
 		return "att" if (sa + r_a + (b * 22.0 if a["p"].t == 0 else 0.0)) >= (sd + r_d + (b * 22.0 if d["p"].t == 0 else 0.0)) else "def"
 	var apply: Callable = func(out: String) -> void:
+		if out == "att" and g.opt.get("difesa_torneo", false) and f["team"] == 1:
+			var att: GiocatoreSim = a["p"]
+			if MathJs.hypot(att.x - f["tx"], att.y - f["ty"]) > reach.call(att):
+				_disco_a_terra(f, {"x": f["tx"], "y": f["ty"]})
+				return
 		if hi:
 			var w: GiocatoreSim = a["p"] if out == "att" else d["p"]
 			g.st["jump"][w.t] += 1
@@ -569,6 +579,12 @@ func _dive_p_of(o: Dictionary, reach: Callable) -> float:
 	return minf(1.0, (2.0 if potenziato else 1.0) * clampf(0.3 + 0.6 * s.atl.ath_stat(o["p"], "tuf") / 100.0 - 0.1 * (o["d"] - reach.call(o["p"])), 0.08, 0.95))
 
 
+func _disco_a_terra(f: Dictionary, l: Dictionary) -> void:
+	s.lanci.register_throw(f["thrower"], false, f["cat"])
+	s.ganci.emetti("sfx", ["drop"])
+	turnover(1 - int(f["team"]), l["x"], l["y"], null, "Disco a terra", 1 - int(f["team"]))
+
+
 func _dive_step(c: Dictionary, i: int) -> void:
 	var f: Dictionary = c["f"]
 	var l: Dictionary = c["l"]
@@ -581,9 +597,7 @@ func _dive_step(c: Dictionary, i: int) -> void:
 		if not in_field(l):
 			out_turn(f)   # landDisc non ci manda i dischi caduti fuori: per sicurezza
 			return
-		s.lanci.register_throw(f["thrower"], false, f["cat"])
-		s.ganci.emetti("sfx", ["drop"])
-		turnover(1 - int(f["team"]), l["x"], l["y"], null, "Disco a terra", 1 - int(f["team"]))
+		_disco_a_terra(f, l)
 		return
 	var o: Dictionary = lst[i]
 	used[i] = true
