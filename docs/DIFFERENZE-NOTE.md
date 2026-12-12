@@ -12,6 +12,7 @@ Qui si annotano i punti in cui Godot **non** fa esattamente come la PWA, con il 
 | D-03 | Superpoteri | Eroi assegnati prima della partita, trasformazioni a tempo. | Draft in partita, abilità caricate con le azioni, combo con due cariche. | Scelta del proprietario. La parità conserva la modalità storica come riferimento. | 03/12/2026 |
 | D-04 | Overall dei nuovi giocatori generati | Gli scarti del profilo influenzano il livello medio in base al ruolo. Le carte generate possono perdere il ruolo D. | Il calcolo centra i profili dei giocatori di Carriera e delle squadre inventate sullo stesso livello. Le carte generate per il ruolo D lo conservano. | Correzione del bilanciamento richiesta dal proprietario, misurata in [Audit Overall](AUDIT-OVERALL.md). | 04/12/2026 |
 | D-05 | Progressione Real Player | Una coppia di pacchetti ogni 100 punti. | Traguardi distanziati, primo Super pacchetto a 3100 e nuovi prezzi nel negozio di Real Player. | Rallentamento della progressione richiesto dal proprietario. | 11/12/2026 |
+| D-06 | Schermata di avvio | La pagina web si apre senza schermata di avvio. | Al posto del logo di Godot (e nella schermata di lancio di iOS) compare lo stadio del titolo con l'insegna «PIXEL ULTIMATE» (`assets/immagini/avvio.png`, generata da `tools/grafica/genera-avvio.gd`). | Richiesta del proprietario: dall'icona al menu si vede solo Pixel Ultimate. Non tocca gioco né salvataggi. | 12/12/2026 |
 
 ## Difetti della PWA da correggere dopo il porting
 
