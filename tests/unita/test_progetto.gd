@@ -61,3 +61,21 @@ func test_avvio_e_autoload() -> void:
 	ok("l'icona dell'app esiste", ResourceLoader.exists(ProjectSettings.get_setting("application/config/icon")))
 	ok("l'autoload Build è nell'albero", albero.root.has_node("Build"))
 	ok("versione di gioco nel formato MAGGIORE.MINORE.CORREZIONE", RegEx.create_from_string("^\\d+\\.\\d+\\.\\d+$").search(str(ProjectSettings.get_setting("application/config/version"))) != null, str(ProjectSettings.get_setting("application/config/version")))
+
+
+func test_schermata_di_avvio() -> void:
+	# Al posto del logo di Godot lo stadio del titolo con l'insegna (docs/DIFFERENZE-NOTE.md, D-06). Una chiave scritta male verrebbe ignorata
+	# e tornerebbe il logo: per questo si controllano anche i valori (4 = Cover nel boot splash, 3 = «Scale to Fill» nella schermata di lancio di iOS).
+	var percorso: String = ProjectSettings.get_setting("application/boot_splash/image")
+	ok("il boot splash mostra un'immagine", ProjectSettings.get_setting("application/boot_splash/show_image") == true)
+	ok("l'immagine di avvio esiste", FileAccess.file_exists(percorso), percorso)
+	uguale("l'immagine riempie lo schermo (Cover)", 4, ProjectSettings.get_setting("application/boot_splash/stretch_mode"))
+	var immagine: Texture2D = load(percorso) as Texture2D
+	ok("l'immagine di avvio si legge", immagine != null)
+	if immagine != null:
+		uguale("proporzioni della finestra del gioco (3 x 844 x 390)", Vector2i(2532, 1170), Vector2i(immagine.get_size()), "si rigenera con tools/grafica/genera-avvio.gd")
+	var cfg: ConfigFile = ConfigFile.new()
+	cfg.load("res://export_presets.cfg")
+	uguale("iOS: schermata di lancio «Scale to Fill»", 3, cfg.get_value("preset.1.options", "storyboard/image_scale_mode"))
+	for chiave in ["storyboard/custom_image@2x", "storyboard/custom_image@3x"]:
+		uguale("iOS: %s è l'immagine di avvio" % chiave, percorso, cfg.get_value("preset.1.options", chiave))

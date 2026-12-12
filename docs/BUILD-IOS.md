@@ -58,6 +58,7 @@ Possibili ostacoli del primo giro: l'icona (ora Godot usa quella del progetto, 5
 
 ## Da fare nelle tappe successive
 
-- Icona 1024×1024 vera (ora Godot usa quella del progetto), schermata di avvio, orientamenti e indicatore Home verificati su dispositivo.
+- Icona 1024×1024 vera (ora Godot usa quella del progetto), orientamenti e indicatore Home verificati su dispositivo.
+- La schermata di lancio usa `assets/immagini/avvio.png` (opzioni `storyboard/*` del preset, «Scale to Fill»), la stessa del boot splash di Godot: da verificare su iPhone con la prima build che la contiene.
 - **Privacy**: Apple chiede il manifesto della privacy e la dichiarazione dei dati raccolti (identificativo anonimo e statistiche d'uso del gioco online): si compila in `export_presets.cfg` (sezione `privacy/…`) quando si prepara l'uscita pubblica.
 - Fissare la versione di Xcode, provare l'esportazione con firma e le installazioni su iPhone e iPad.
