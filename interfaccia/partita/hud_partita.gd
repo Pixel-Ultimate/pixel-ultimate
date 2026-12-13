@@ -22,6 +22,8 @@ var _attesa_meta: Label
 var _timeout: Button
 var _marcatura: Button
 var _salta_dif: Button
+const FRECCE_ANTICIPO: String = "<path d='M4 23L13 14 4 5M16 23L25 14 16 5' transform='translate(2 2)'/>"
+var _leva: LevaDifesa
 var _tuffo: PulsanteGioco
 var _blocca: PulsanteGioco
 var _scatto: PulsanteGioco
@@ -60,10 +62,22 @@ func _ready() -> void:
 	var tb: float = PulsanteGioco.lato(get_viewport_rect().size.y, int(imp.ottieni("pulsanti")) if imp != null else 2)
 	var posti: Dictionary = imp.ottieni("posizioni") if imp != null else {}
 	var torneo: bool = ses.sim.g.opt.get("difesa_torneo", false)
-	_tuffo = _gioco("Anticipo" if torneo else "Tuffo", "" if torneo else PulsanteGioco.TUFFO, PulsanteGioco.ROSSO, tb, "hammer", posti, func() -> void: ses.comando("pulsante_difesa", [true]))
+	_tuffo = _gioco("Anticipo" if torneo else "Tuffo", FRECCE_ANTICIPO if torneo else PulsanteGioco.TUFFO, PulsanteGioco.ROSSO, tb, "hammer", posti, func() -> void: ses.comando("pulsante_difesa", [true]))
 	if torneo:
-		_tuffo.text = "Anticipo"
-		_tuffo.add_theme_font_size_override("font_size", 11)
+		var nome: Label = TemaPixel.etichetta("Anticipo", 13)
+		nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		nome.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#101d35"), Color.WHITE, 1, Vector2(3, 1)))
+		_tuffo.add_child(nome)
+		var centro: float = clampf(_tuffo.get_global_rect().get_center().x, 40.0, get_viewport_rect().size.x - 40.0)
+		var sopra: bool = _tuffo.get_global_rect().position.y >= 57.0
+		ancora(nome, 0.0, 0.0, centro - _tuffo.get_global_rect().position.x - 38.0, -24.0 if sopra else tb + 4.0, 76, 19)
+		_leva = LevaDifesa.new()
+		_leva.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_leva.visible = false
+		ancora(_leva, 0.0, 1.0, Layout.dal_bordo("left", Layout.DISTANZA_TASTI), -144 - int(sicuri["bottom"]), 84, 84)
+		add_child(_leva)
 	_blocca = _gioco("Handblock", PulsanteGioco.MANO, PulsanteGioco.ROSSO, tb, "throw", posti, func() -> void: ses.comando("pulsante_difesa", [false]))
 	_scatto = _gioco("Scatto", PulsanteGioco.FULMINE, PulsanteGioco.SCURO, tb, "sprint", posti, Callable())
 	_scatto.button_down.connect(func() -> void:
@@ -204,6 +218,13 @@ func copre(pos: Vector2) -> bool:
 	return _eroi.copre(pos)
 
 
+func centro_leva(pos: Vector2) -> Variant:
+	if _leva == null or not _leva.is_visible_in_tree():
+		return null
+	var centro: Vector2 = _leva.get_global_rect().get_center()
+	return centro if pos.distance_to(centro) <= _leva.size.x * 0.5 else null
+
+
 ## Riceve anche il secondo dito mentre il primo guida il difensore.
 func su_scatto(pos: Vector2) -> bool:
 	return _scatto.is_visible_in_tree() and _scatto.get_global_rect().has_point(pos)
@@ -277,6 +298,10 @@ func aggiorna() -> void:
 	if g.opt.get("difesa_torneo", false):
 		_tuffo.visible = visibile and not in_scena and difesa and man and not g.auto and g.skip != true
 		tuffo_pronto = s.ia_def.anticipo_pronto()
+		_tuffo.modulate = Color("#898989") if s.ia_def.recupero_anticipo() else Color.WHITE
+		if _leva != null:
+			_leva.visible = _tuffo.visible and not chiuso and g.walk == null and g.freeze <= 0.0
+			_leva.aggiorna(Vector2(g.cdir["x"], g.cdir["y"]) if g.cdir != null else Vector2.ZERO)
 	else:
 		_tuffo.visible = visibile and difesa and (man or tuffo_pronto)
 	_blocca.visible = visibile and difesa and man
@@ -312,3 +337,27 @@ func aggiorna() -> void:
 		if _stili.get(_stall) != caldo:
 			_stili[_stall] = caldo
 			_stall.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#861c27") if caldo else Color.BLACK, Color.WHITE, 2, Vector2(9, 5)))
+
+
+class LevaDifesa:
+	extends Control
+
+	var _direzione: Vector2 = Vector2.ZERO
+
+	func aggiorna(direzione: Vector2) -> void:
+		if _direzione != direzione:
+			_direzione = direzione
+			queue_redraw()
+
+	func _draw() -> void:
+		var centro: Vector2 = size * 0.5
+		draw_circle(centro, 40.0, Color("#0d294bad"))
+		draw_arc(centro, 39.0, 0, TAU, 48, Color("#85e5ff"), 2.0)
+		for verso in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			var punta: Vector2 = centro + verso * 34.0
+			var lato: Vector2 = verso.orthogonal() * 5.0
+			var piede: Vector2 = punta - verso * 6.0
+			draw_colored_polygon(PackedVector2Array([punta, piede + lato, piede - lato]), Color.WHITE)
+		var pomello: Vector2 = centro + _direzione.limit_length() * 21.0
+		draw_circle(pomello, 16.0, Color.WHITE)
+		draw_circle(pomello, 13.0, Color("#18b7ec"))

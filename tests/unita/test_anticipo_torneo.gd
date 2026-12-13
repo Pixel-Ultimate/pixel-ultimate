@@ -44,4 +44,22 @@ func test_anticipo_torneo_blocca_la_direzione_e_poi_restituisce_il_controllo() -
 	for i in 20:
 		sim.ia_def.update_defenders(1.0 / 60.0)
 	ok("dopo il recupero si può anticipare di nuovo", sim.ia_def.anticipo_pronto())
+	ses.comando("dir_difesa", [1.0, 0.0])
+	sim.ia_def.update_defenders(1.0 / 60.0)
+	var fermo: float = p.x
+	ses.comando("dir_difesa", [null])
+	for i in 30:
+		sim.ia_def.update_defenders(1.0 / 60.0)
+	vicino("al rilascio resta sulla linea scelta", fermo, p.x)
+	ok("il difensore manuale copre la linea", sim.ia_def.copre_linea(p))
+	ok("senza direzione il comando resta inattivo", not sim.ia_def.anticipo_pronto())
+	for i in 20:
+		sim.ia_def.update_defenders(1.0 / 60.0)
+	ok("scaduta la tenuta riprende la marcatura", not sim.ia_def.copre_linea(p))
+	var volo: Dictionary = {"team": 1, "high": true, "tx": p.x, "ty": p.y}
+	vicino("il salto dal punto di presa allarga il verde", 1.25, sim.prese._verde(volo, p))
+	volo["tx"] = p.x + sim.prese.reach_of(volo, p) + sim.punto.dr_of(p)
+	vicino("il tuffo al limite riduce il verde", 0.75, sim.prese._verde(volo, p))
+	g.opt["difesa_torneo"] = false
+	vicino("fuori torneo il verde ha la dimensione originale", 1.0, sim.prese._verde(volo, p))
 	ses.chiudi()

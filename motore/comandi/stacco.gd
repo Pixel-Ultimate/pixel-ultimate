@@ -27,6 +27,7 @@ func inizia(spec: Dictionary) -> void:
 	var dk: float = CINE_DK[clampi(int(g.lvl[1]), 0, 3) if g.lvl.size() > 1 and g.lvl[1] != null else 0]
 	var k: float = clampf((stat - 40.0) / 60.0, 0.0, 1.0)
 	var hw: float = (0.012 + 0.058 * k) * dk   # verde: da 2,4% (Salto o Tuffo 40) a 14% (100) della barra a Facile
+	hw *= float(spec.get("verde", 1.0))
 	cine = {"yw": 0.09 * dk, "spec": spec, "t": 0.0, "rt": 0.0, "phase": "aim", "timing": timing, "locked": false, "pos": 0.0, "bonus": 0.0,
 		"quality": "", "out": null, "aim_end": 2.4 if timing else 1.0, "hw": hw, "sp": 2.3 - 1.0 * k,
 		"stat_txt": ("Salto " if sk == "sal" else "Tuffo ") + Js.stringa(stat), "stage": 1, "bar0": 0.0, "bonus1": 0.0, "quality1": ""}
