@@ -102,9 +102,12 @@ func avvia_anticipo() -> void:
 		var sv: float = s.lanci.flight_s(f, u)
 		var punto: Dictionary = s.lanci.flight_at(f, sv)
 		var verso: Vector2 = Vector2(punto["x"] - _anticipo.x, punto["y"] - _anticipo.y)
-		var angolo: float = _direzione_anticipo.angle_to(verso)
+		var direzione: Vector2 = _direzione_anticipo
+		var angolo: float = MathJs.atan2(direzione.cross(verso), direzione.dot(verso))
 		if verso.length() <= s.mov.vmax_of(_anticipo) * ANTICIPO_PASSO + s.intercetti.lane_r(_anticipo, false) and absf(angolo) <= deg_to_rad(24.0) and s.intercetti.disc_z(f, sv) <= 1.8:
-			_direzione_anticipo = _direzione_anticipo.rotated(angolo / 3.0)
+			var seno: float = MathJs.sin(angolo / 3.0)
+			var coseno: float = MathJs.cos(angolo / 3.0)
+			_direzione_anticipo = Vector2(direzione.x * coseno - direzione.y * seno, direzione.x * seno + direzione.y * coseno)
 	_tempo_anticipo = ANTICIPO_PASSO + ANTICIPO_RECUPERO
 	g.ctrl_by = true
 	s.ganci.emetti("vibe", [12])
