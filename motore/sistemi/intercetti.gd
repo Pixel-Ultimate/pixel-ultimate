@@ -99,7 +99,18 @@ func lane_check(f: Dictionary, pt: Dictionary, z: float) -> bool:
 	var m: Dictionary = f["lnm"]
 	for q in t[1 - int(f["team"])]:
 		var dh: float = MathJs.hypot(q.x - pt["x"], q.y - pt["y"])
-		if s.ia_def.in_anticipo(q) and dh <= lane_r(q, false) and z <= 1.8:
+		if s.ia_def.impegnato(q):
+			# Dopo un passo a vuoto non recuperare il disco con un secondo tentativo automatico.
+			m.erase(q)
+			if not s.ia_def.in_anticipo(q) or z > 1.8:
+				continue
+			var portata: float = lane_r(q, false)
+			var davanti: float = (pt["x"] - q.x) * q.vx + (pt["y"] - q.y) * q.vy
+			if dh > portata or davanti < 0.0:
+				continue
+			_intercetta(f, pt, z, q, dh > 0.8 * portata)
+			return true
+		if s.ia_def.copre_linea(q) and z <= 1.8 and dh <= 0.55 * lane_r(q, false):
 			_intercetta(f, pt, z, q)
 			return true
 		var e: Variant = m.get(q)
@@ -125,10 +136,13 @@ func lane_check(f: Dictionary, pt: Dictionary, z: float) -> bool:
 	return false
 
 
-func _intercetta(f: Dictionary, pt: Dictionary, z: float, q: GiocatoreSim) -> void:
+func _intercetta(f: Dictionary, pt: Dictionary, z: float, q: GiocatoreSim, deviazione: bool = false) -> void:
 	g.st["lane"][q.t] += 1
 	s.punto.end_dive()
 	g.hold = false
 	g.sprint = null
 	g.ai_sprint = []
+	if deviazione:
+		s.prese.finish_turn(f, q, "Disco deviato!", pt, "dif", true)
+		return
 	s.prese.finish_turn(f, q, "Intercetto in salto!" if z > 2.3 else "Intercetto!", {"x": pt["x"], "y": pt["y"]})

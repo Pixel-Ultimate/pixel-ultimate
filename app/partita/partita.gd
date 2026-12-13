@@ -591,7 +591,7 @@ func _aggiorna_mira(aggancia: bool = true) -> void:
 			var w: Vector2 = cam.to_world(dr["x"], dr["y"])
 			vista.aggancio = sim.lanci.aim_snap(h, w.x, w.y, Js.vero(g.high))
 	var dd: Variant = gesti.ddrag
-	vista.elastico_difesa = [dd["o"] * gesti.scala_buffer, dd["f"] * gesti.scala_buffer] if (dd != null and dd["mv"]) else null
+	vista.elastico_difesa = [dd["o"] * gesti.scala_buffer, dd["f"] * gesti.scala_buffer] if (dd != null and dd["mv"] and not dd.get("leva", false)) else null
 	vista.ingresso = {"mira": dr != null and dr["dir_ok"], "ang": dr["ang"] if dr != null else 0.0, "pow": vista.mira.aim_f, "difesa": sessione.comandi.in_defense()}
 
 
@@ -695,7 +695,7 @@ func _input(evento: InputEvent) -> void:
 				return
 			if _su_un_pulsante(t.position):
 				return   # il tocco e' su un pulsante: lo gestisce lui
-			gesti.giu(t.index, t.position)
+			gesti.giu(t.index, t.position, hud.centro_leva(t.position))
 		else:
 			gesti.su(t.index, t.position)
 	elif evento is InputEventScreenDrag:
@@ -706,7 +706,7 @@ func _input(evento: InputEvent) -> void:
 		if m.pressed:
 			if _su_un_pulsante(m.position):
 				return
-			gesti.giu(100, m.position)
+			gesti.giu(100, m.position, hud.centro_leva(m.position))
 		else:
 			gesti.su(100, m.position)
 	elif evento is InputEventMouseMotion and ((evento as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:

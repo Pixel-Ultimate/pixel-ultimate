@@ -97,7 +97,7 @@ func sl_dist(l: float) -> float:
 
 
 ## PWA: pointerdown sul campo.
-func giu(id: int, pos: Vector2) -> void:
+func giu(id: int, pos: Vector2, centro_leva: Variant = null) -> void:
 	var g: StatoPartita = _g()
 	if tk_ok():
 		if tk_pid >= 0 and tk_pid != id:
@@ -126,7 +126,11 @@ func giu(id: int, pos: Vector2) -> void:
 		return
 	if in_dif and not g.auto:   # difesa manuale: il dito guida il difensore cerchiato
 		if ddrag == null:
-			ddrag = {"o": pos, "f": pos, "pid": id, "t0": float(g.tick), "mv": false}
+			var origine: Vector2 = centro_leva if centro_leva != null else pos
+			ddrag = {"o": origine, "f": pos, "pid": id, "t0": float(g.tick), "mv": false}
+			if centro_leva != null:
+				ddrag["leva"] = true
+				muovi(id, pos)
 		return
 	if sprint_now:
 		return
@@ -204,7 +208,7 @@ func su(id: int, pos: Vector2) -> void:
 	if scatti.erase(id) and scatti.is_empty():
 		ses.comando("tieni", [false])
 	if ddrag != null and id == ddrag["pid"]:
-		if not ddrag["mv"] and float(g.tick) - ddrag["t0"] < 0.35:
+		if not ddrag.get("leva", false) and not ddrag["mv"] and float(g.tick) - ddrag["t0"] < 0.35:
 			var w: Vector2 = _world(pos)
 			ses.comando("prendi", [w.x, w.y])
 		ddrag = null

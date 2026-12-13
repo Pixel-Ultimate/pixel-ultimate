@@ -158,6 +158,17 @@ func land_disc() -> void:
 	dive_chain(f, l, atk, def, reach)
 
 
+## Nel torneo conta quanto manca al difensore per raggiungere il disco.
+func _verde(f: Dictionary, p: GiocatoreSim) -> float:
+	if not g.opt.get("difesa_torneo", false) or f["team"] != 1 or p != g.ctrl or g.auto or g.skip == true:
+		return 1.0
+	var distanza: float = MathJs.hypot(p.x - f["tx"], p.y - f["ty"])
+	var r: float = reach_of(f, p)
+	if distanza <= r:
+		return lerpf(1.25, 0.85, distanza / r)
+	return lerpf(1.25, 0.75, clampf((distanza - r) / s.punto.dr_of(p), 0.0, 1.0))
+
+
 ## Nel Torneo il difensore guidato può allungarsi anche se il ricevitore è già a portata.
 func _contesta_in_tuffo(f: Dictionary, l: Dictionary, ricevitore: Dictionary, def: Array, reach: Callable) -> bool:
 	var p: GiocatoreSim = g.ctrl
@@ -182,7 +193,7 @@ func _contesta_in_tuffo(f: Dictionary, l: Dictionary, ricevitore: Dictionary, de
 				try_catch(f, {"p": att, "d": distanza}, def, l)
 			else:
 				_disco_a_terra(f, l)
-	s.ganci.emetti("cine", [{"kind": "dive", "diver": p, "att": false, "p": base, "timing": true, "ricevitore": ricevitore["p"], "resolve": resolve, "apply": apply}])
+	s.ganci.emetti("cine", [{"kind": "dive", "diver": p, "att": false, "p": base, "timing": true, "ricevitore": ricevitore["p"], "verde": _verde(f, p), "resolve": resolve, "apply": apply}])
 	return true
 
 ## PWA: catchBy(f,p,msg,ck). Il ricevitore ha preso il disco: nuovo portatore, statistiche, meta se e' nella meta che attacca.
@@ -281,7 +292,7 @@ func catch_by(f: Dictionary, p: GiocatoreSim, msg: String, ck: String = "") -> v
 
 
 ## PWA: finishTurn(f,p,msg,spot,athKind). Un difensore prende o devia il disco: turnover (o Callahan nella meta che attacca).
-func finish_turn(f: Dictionary, p: GiocatoreSim, msg: String, spot: Variant, ath_kind: String = "dif") -> void:
+func finish_turn(f: Dictionary, p: GiocatoreSim, msg: String, spot: Variant, ath_kind: String = "dif", deviazione: bool = false) -> void:
 	DraftEroi.azione(g, p, "tuffo" if ath_kind == "tuf" else "difesa")
 	s.atl.ath_success(p, ath_kind)
 	s.lanci.register_throw(f["thrower"], false, f["cat"])
@@ -293,6 +304,10 @@ func finish_turn(f: Dictionary, p: GiocatoreSim, msg: String, spot: Variant, ath
 				q.m["mk"] += 1   # buona marcatura: il lancio verso il suo uomo non e' arrivato
 				break
 	var sp: Dictionary = spot if (spot != null and in_field(spot)) else {"x": p.x, "y": p.y}   # dove il difensore prende il disco; se lo prende sopra la zona fuori conta dove sta lui
+	if deviazione:
+		s.ganci.emetti("sfx", ["block", null, ""])
+		turnover(p.t, sp["x"], sp["y"], null, msg, p.t)
+		return
 	if Campo.in_ez(sp, dir_of(p.t)):   # CALLAHAN: intercetto o blocco nella meta che il difensore attacca (la meta avversaria) = punto per il difensore
 		p.x = clampf(sp["x"], 1.0, FIELD_L - 1.0)
 		p.y = clampf(sp["y"], 1.0, FIELD_W - 1.0)
@@ -507,7 +522,7 @@ func duel(f: Dictionary, a: Dictionary, d: Dictionary, reach: Callable) -> void:
 	var difesa_torneo: bool = g.opt.get("difesa_torneo", false) and f["team"] == 1
 	var con_tempismo: bool = (d["p"] == g.ctrl and not g.auto and g.skip != true) if difesa_torneo else not won
 	if hi and not free and con_tempismo and g.opt.get("cine", false) and not g.no_cine and s.ganci.acceso("cine") and s.punto.def_evt(f):
-		s.ganci.emetti("cine", [{"kind": "jump", "a": a["p"], "d": d["p"], "run_a": jump_run(a["p"], f), "run_d": jump_run(d["p"], f), "resolve": resolve, "apply": apply}])
+		s.ganci.emetti("cine", [{"kind": "jump", "verde": _verde(f, d["p"]), "a": a["p"], "d": d["p"], "run_a": jump_run(a["p"], f), "run_d": jump_run(d["p"], f), "resolve": resolve, "apply": apply}])
 	else:
 		apply.call(resolve.call(0.0))
 
@@ -649,7 +664,7 @@ func _dive_step(c: Dictionary, i: int) -> void:
 				g.dive_goal = null
 			apply2.call(esito)
 			return
-		s.ganci.emetti("cine", [{"kind": "dive2", "a": a_o["p"], "d": d_o["p"], "diver": mine2["p"], "att": mine2["att"], "timing": true, "resolve": resolve2, "apply": apply2}])
+		s.ganci.emetti("cine", [{"kind": "dive2", "verde": _verde(f, d_o["p"]), "a": a_o["p"], "d": d_o["p"], "diver": mine2["p"], "att": mine2["att"], "timing": true, "resolve": resolve2, "apply": apply2}])
 		return
 	var p0: float = _dive_p_of(o, reach)
 	var mine: bool = o["p"].t == 0
@@ -671,7 +686,7 @@ func _dive_step(c: Dictionary, i: int) -> void:
 	var preso: bool = resolve.call(0.0)
 	var tempismo: bool = o["p"] == g.ctrl and not g.auto and g.skip != true if difesa_torneo else not preso
 	if show and mine and tempismo:
-		s.ganci.emetti("cine", [{"kind": "dive", "diver": o["p"], "att": o["att"], "p": p0, "timing": true, "chase": opp_near(o["p"], SOLO_R), "resolve": resolve, "apply": apply}])
+		s.ganci.emetti("cine", [{"kind": "dive", "verde": _verde(f, o["p"]), "diver": o["p"], "att": o["att"], "p": p0, "timing": true, "chase": opp_near(o["p"], SOLO_R), "resolve": resolve, "apply": apply}])
 		return
 	field_dive(o["p"], l, preso)
 	apply.call(preso)
