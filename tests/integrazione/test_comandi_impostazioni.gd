@@ -91,6 +91,31 @@ func test_dimensione_dell_interfaccia() -> void:
 	imp.valori = prima
 
 
+func test_frequenza_durante_la_presa() -> void:
+	var menu: int = Engine.max_fps
+	var imp: ServizioImpostazioni = ServizioImpostazioni.new()
+	var meteo: Meteo = Meteo.new(Pittore.new(RegistroDisegno.new()), CameraPartita.new())
+	for scelta: int in [0, 1, 2]:
+		imp.valori["frequenza"] = scelta
+		var adattatore: PrestazioniMobile = PrestazioniMobile.new(meteo, imp)
+		albero.root.add_child(adattatore)
+		var massimo: int = Engine.max_fps
+		var campo: int = mini(massimo, 30)
+		Engine.max_fps = campo
+		adattatore.scena_laterale(true)
+		adattatore.scena_laterale(true)
+		adattatore._adatta()
+		uguale("la barra ritenta fino a 60 rispettando la scelta %d" % scelta, mini(massimo, 60), Engine.max_fps)
+		adattatore.scena_laterale(false)
+		uguale("al rientro si mantiene il limite adattato", campo, Engine.max_fps)
+		Engine.max_fps = massimo
+		adattatore.scena_laterale(true)
+		uguale("la barra mantiene anche le frequenze superiori", massimo, Engine.max_fps)
+		adattatore.free()
+		uguale("uscendo dalla scena si ripristina il menu", menu, Engine.max_fps)
+	imp.free()
+
+
 func test_limiti_dispositivo() -> void:
 	for hz in [30, 60, 90, 120, 144]:
 		uguale("frequenza massima %d" % hz, mini(hz, 120), PrestazioniMobile.limite(2, hz))

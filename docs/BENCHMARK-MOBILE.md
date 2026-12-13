@@ -66,7 +66,7 @@ Il 13/12/2026 abbiamo confrontato `16feed3` e la stessa versione senza segnalazi
 
 #### Costo delle tribune
 
-Per ripetere la misura degli script di disegno in uno stadio di livello 5 pieno, usare la stessa versione di `misura-stacchi.gd` nei due rami. Dalla radice del progetto eseguire
+Per ripetere la misura degli script di disegno in uno stadio di livello 5 pieno, usare `misura-stacchi.gd` del ramo in prova. Il disegno dei cartelloni era compreso in quello delle tribune fino a #257. Ora lo strumento somma anche il tempo della fascia separata. Dalla radice del progetto eseguire
 
 ```sh
 godot --headless --path . --import
@@ -83,6 +83,23 @@ Su Linux con Godot 4.7.2 senza schermo, quattro serie con ordine alternato e alt
 | Salto in corsa | Sole | 10,51 ms | 7,34 ms |
 | Tuffo conteso | Pioggia | 10,68 ms | 7,29 ms |
 | Salto in corsa | Pioggia | 11,07 ms | 8,11 ms |
+
+#### Scorrimento di tribune e cartelloni, riuso delle pose
+
+Confronto con #257 (`8ca9b4f`) su Linux x86-64, Godot 4.7.2 senza schermo, quattro serie alternate per versione con altri test in esecuzione. Per ogni combinazione si riportano la mediana delle quattro mediane di `barra_ms` e la mediana dei quattro p95. Ogni prova copre 97 fotogrammi della barra in uno stadio di livello 5 pieno, con passo fisso di 1/60 s.
+
+| Scena | Meteo | Mediana #257 | Mediana nuova | p95 #257 | p95 nuovo |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Tuffo conteso | Sole | 7,48 ms | 4,50 ms | 9,35 ms | 6,02 ms |
+| Salto in corsa | Sole | 7,37 ms | 4,29 ms | 9,39 ms | 6,04 ms |
+| Salto da fermo | Sole | 2,33 ms | 1,54 ms | 2,89 ms | 2,26 ms |
+| Tuffo singolo | Sole | 6,05 ms | 3,66 ms | 8,62 ms | 5,43 ms |
+| Tuffo conteso | Pioggia | 7,53 ms | 4,13 ms | 11,54 ms | 5,71 ms |
+| Salto in corsa | Pioggia | 7,56 ms | 4,30 ms | 9,25 ms | 5,90 ms |
+| Salto da fermo | Pioggia | 2,29 ms | 1,59 ms | 2,68 ms | 2,49 ms |
+| Tuffo singolo | Pioggia | 5,17 ms | 3,62 ms | 8,27 ms | 5,46 ms |
+
+Il primo disegno precede la barra e resta variabile. Nel primo tuffo conteso la mediana di `primo_ms` passa da 44,15 a 35,02 ms con il sole e da 22,05 a 25,83 ms con la pioggia. La prova misura il lavoro degli script. GPU, presentazione sul display e risposta al tocco richiedono la prova dell'APK sul dispositivo. Verificare anche la scelta a 30 FPS e il ritorno al limite del campo dopo la presa.
 
 ## Attribuire i picchi
 

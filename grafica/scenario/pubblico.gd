@@ -213,11 +213,13 @@ func _ombrello(h: int) -> bool:
 
 
 ## Il corpo del tifoso in (0, 0) su un registro di rettangoli (per l'atlante dei tifosi alla GPU).
-func disegna_registro(h: int, t: int, stand: bool, o: Dictionary) -> RegistroDisegno:
+func disegna_registro(h: int, t: int, stand: bool, o: Dictionary, con_bandiera: bool = false) -> RegistroDisegno:
 	var reg: RegistroDisegno = RegistroDisegno.new()
 	var vero: Pittore = sc.p
 	sc.p = Pittore.new(reg)
 	_corpo(0, 0, h, t, stand, o)
+	if con_bandiera:
+		_bandiera(0, 0, h, t, stand)
 	sc.p = vero
 	return reg
 

@@ -14,7 +14,12 @@ class Fondo extends TribuneStacco:
 	func disegna(w: float, y: float, board_h: float, u: float, travel: float, cheer: bool, t: float) -> void:
 		var inizio: int = Time.get_ticks_usec()
 		super.disegna(w, y, board_h, u, travel, cheer, t)
-		tempo_us = Time.get_ticks_usec() - inizio
+		tempo_us += Time.get_ticks_usec() - inizio
+
+	func disegna_cartelloni(w: float, y: float, bw: int, altezza: int, offset: float, seq: Array) -> void:
+		var inizio: int = Time.get_ticks_usec()
+		super.disegna_cartelloni(w, y, bw, altezza, offset, seq)
+		tempo_us += Time.get_ticks_usec() - inizio
 
 
 ## Il prato si ridisegna solo quando cambia. Negli altri fotogrammi il costo resta zero.

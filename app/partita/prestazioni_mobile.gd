@@ -6,6 +6,8 @@ extends Timer
 var _meteo: Meteo
 var _menu: int
 var _lenti: int = 0
+var _scelta: int
+var _limite_campo: int = 0
 
 
 static func limite(scelta: int, hz: float) -> int:
@@ -17,7 +19,8 @@ func _init(meteo: Meteo, imp: Node) -> void:
 	_meteo = meteo
 	_menu = Engine.max_fps
 	_meteo.dettaglio = clampi(int(imp.ottieni("dettaglio_meteo")), 0, 2)
-	Engine.max_fps = limite(int(imp.ottieni("frequenza")), DisplayServer.screen_get_refresh_rate())
+	_scelta = int(imp.ottieni("frequenza"))
+	Engine.max_fps = limite(_scelta, DisplayServer.screen_get_refresh_rate())
 	if Engine.max_fps <= 30:
 		_meteo.dettaglio = 0
 	wait_time = 3.0
@@ -25,7 +28,23 @@ func _init(meteo: Meteo, imp: Node) -> void:
 	autostart = true
 
 
+## Il campo si ferma durante la presa. Se era sceso a 30 FPS, ritenta fino a 60
+## per la barra. Mantiene sia la scelta esplicita di 30 sia i limiti più alti.
+func scena_laterale(attiva: bool) -> void:
+	if attiva == (_limite_campo > 0):
+		return
+	var massimo: int = limite(_scelta, DisplayServer.screen_get_refresh_rate())
+	if attiva:
+		_limite_campo = Engine.max_fps
+		Engine.max_fps = mini(massimo, maxi(60, _limite_campo))
+	else:
+		Engine.max_fps = mini(massimo, _limite_campo)
+		_limite_campo = 0
+
+
 func _adatta() -> void:
+	if _limite_campo > 0:
+		return
 	var massimo: int = limite(2, DisplayServer.screen_get_refresh_rate())
 	if massimo < Engine.max_fps:
 		Engine.max_fps = massimo
