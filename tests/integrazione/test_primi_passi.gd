@@ -189,6 +189,8 @@ func test_tutorial_e_guida() -> void:
 	Salvataggi.elimina(TestiManuale.percorso)
 	ok("sei capitoli, 26 lezioni, 16 passi, sette schede di Guida", TestiManuale.capitoli().size() == 6 and TestiManuale.lezioni().size() == 26 and TestiManuale.passi().size() == 16 and TestiManuale.schede_guida().size() == 7)
 	var prove: Array = TestiManuale.passi().filter(func(s: Dictionary) -> bool: return s.has("a"))
+	var testi_guida: String = JSON.stringify(TestiManuale.schede_guida())
+	ok("la Guida spiega i replay senza suggerire la segnalazione rimossa", testi_guida.contains("Salti, tuffi e replay") and not testi_guida.contains("Segnala un problema"))
 	ok("isolamento e difesa manuale si leggono senza prova", prove.size() == 11 and not prove.any(func(s: Dictionary) -> bool: return s["id"] in ["iso", "def"]))
 	var t: SchermataTutorial = (load("res://app/schermate/tutorial.tscn") as PackedScene).instantiate() as SchermataTutorial
 	albero.root.add_child(t)

@@ -8,7 +8,6 @@ extends Control
 signal esci_dalla_partita
 signal abbandono_confermato
 signal guida_chiesta      # la Guida sopra il campo
-signal segnala_chiesto    # «Segnala un problema» dalla pausa
 signal scelta_conclusa
 signal sospendi_chiesto   # carriera: «Sospendi e continua piu' tardi»
 
@@ -18,9 +17,6 @@ var _colonna: VBoxContainer
 var _forzato: bool = false
 ## Punti che si perderebbero abbandonando, già limitati al saldo disponibile. -1 fuori dalle sfide online.
 var perdita_online: int = -1
-## L'esito di «Segnala un problema»: vale per una sola pausa.
-var _esito_segnala: Label = null
-var _testo_segnala: String = ""
 ## Solo in carriera: il pulsante «Sospendi» (la partita si salva e si riprende piu' tardi).
 var puo_sospendere: bool = false
 ## Solo in Carriera gli schemi si sbloccano con l'analista e la scelta resta nel salvataggio.
@@ -149,7 +145,6 @@ func _punteggio() -> String:
 func apri_pausa() -> void:
 	if not ses.comando("pausa"):
 		return
-	_testo_segnala = ""
 	_ricostruisci_pausa()
 
 
@@ -225,66 +220,6 @@ func abbandona() -> void:
 	elif puo_sospendere:
 		testo = "Il risultato non viene registrato. Non potrai riprendere questa partita."
 	avviso("Abbandonare la partita?", testo, "Abbandona", abbandono_confermato.emit, "Annulla", _ricostruisci_pausa, "pericolo")
-
-
-## PWA: paSegT. La riga con l'esito di «Segnala un problema».
-func riga_segnalazione(dove: Container) -> void:
-	_esito_segnala = TemaPixel.etichetta(_testo_segnala, 16, TemaPixel.MUTE)
-	_esito_segnala.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_esito_segnala.visible = _testo_segnala != ""
-	dove.add_child(_esito_segnala)
-
-
-## Una voce dei conti della giornata: etichetta a sinistra, importo con segno (verde se entra, rosso se esce).
-## PWA: sgSay. Il messaggio sotto il pulsante, se la pausa e' aperta; falso altrimenti.
-func offri_copia(copia: Callable) -> void:
-	if not is_instance_valid(_esito_segnala) or _aperto == null or not _aperto.is_ancestor_of(_esito_segnala):
-		return
-	var dove: Node = _esito_segnala.get_parent()
-	if not dove.has_node("copia"):
-		var b: Button = TemaPixel.pulsante("Copia", "sec")
-		b.name = "copia"
-		b.pressed.connect(copia)
-		dove.add_child(b)
-
-
-func di_segnalazione(testo: String) -> bool:
-	if _aperto == null or not is_instance_valid(_esito_segnala) or not _aperto.is_ancestor_of(_esito_segnala):
-		return false
-	_testo_segnala = testo
-	_esito_segnala.text = testo
-	_esito_segnala.visible = true
-	return true
-
-
-# ---------------------------------------------------------------- segnalazione
-
-## Il tasto «!»: solo la segnalazione (niente punteggio, statistiche o «Abbandona»: quelli stanno nella pausa). La partita si ferma come in pausa;
-## il file si prepara da solo (SegnalazionePartita) e l'esito compare qui. `contatto`: l'indirizzo a cui scrivere.
-func apri_segnalazione(contatto: String) -> bool:
-	if not ses.comando("pausa"):
-		return false
-	_testo_segnala = ""
-	var col: VBoxContainer = _apri("Segnala un problema", "", minf(560.0, get_viewport_rect().size.x - 28.0))
-	var spiega: Label = TemaPixel.etichetta("Prepariamo un file con gli ultimi secondi della partita. Mandacelo con due righe su cosa è successo: ci aiuta a correggere il problema.", 17, TemaPixel.INK)
-	spiega.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	col.add_child(spiega)
-	var riga: HBoxContainer = HBoxContainer.new()
-	riga.add_theme_constant_override("separation", 8)
-	riga.add_child(TemaPixel.etichetta("Email:", 17, TemaPixel.MUTE))
-	var indirizzo: Label = TemaPixel.etichetta(contatto, 17, TemaPixel.ACCENT)
-	indirizzo.name = "contatto"
-	riga.add_child(indirizzo)
-	col.add_child(riga)
-	riga_segnalazione(col)
-	var email: Button = TemaPixel.pulsante("Scrivi un’email", "sec")
-	email.name = "scrivi_email"
-	email.pressed.connect(func() -> void: OS.shell_open("mailto:%s?subject=%s" % [contatto, "Segnalazione Pixel Ultimate".uri_encode()]))
-	var riprendi: Button = TemaPixel.pulsante("Riprendi", "go")
-	riprendi.name = "riprendi"
-	riprendi.pressed.connect(riprendi_da_pausa)
-	_riga(col, [riprendi, email])
-	return true
 
 
 # ---------------------------------------------------------------- intervallo

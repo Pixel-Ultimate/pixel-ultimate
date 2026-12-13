@@ -88,7 +88,8 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"<b>Diagnostica</b> (Impostazioni › Avanzate): fa giocare al gioco partite computer contro computer e controlla che tutto resti nei valori attesi. Serve a chi sviluppa il gioco: la tua carriera non viene toccata.":
 		"<b>Diagnostica</b>: fa giocare al gioco partite computer contro computer e controlla che tutto resti nei valori attesi. Serve a chi sviluppa il gioco, per questo è nascosta: si apre toccando 7 volte la versione in Impostazioni › Generali. La tua carriera non viene toccata.",
 }
-const SOLO_COMPUTER: Array = [
+const SOLO_PWA: Array = [
+	"Il tasto «!» in alto a sinistra (o «Segnala un problema» nella pausa) salva in un file gli ultimi 15 secondi: posizioni, disco, schemi e un filmato dello schermo, salti e tuffi compresi. Mandalo a chi sviluppa il gioco con due righe su cosa è successo.",
 	"<b>Tastiera</b>: frecce o WASD = direzione; Spazio o J = lancio (tieni premuto per caricare); Maiusc o K = lancio alto (in difesa, tuffo); E = taglio; Q = isolamento; C = clear; Esc = annulla; Invio = salta il possesso avversario.",
 	"<b>Controller</b>: stick o croce = direzione; A o RT = lancio; X o B = lancio alto; Y = «Salta».",
 	"Da tastiera: E = taglio, Q = isolamento, C = clear, verso il compagno indicato dalle frecce.",
@@ -124,7 +125,7 @@ static func _sostituisci(nodo: Variant) -> void:
 	if nodo is Array:
 		for i in range(nodo.size() - 1, -1, -1):
 			var testo: Variant = nodo[i].get("x") if nodo[i] is Dictionary else nodo[i]
-			if testo is String and SOLO_COMPUTER.has(testo):
+			if testo is String and SOLO_PWA.has(testo):
 				nodo.remove_at(i)
 				continue
 			if nodo[i] is String and PARAGRAFI_NUOVI.has(nodo[i]):

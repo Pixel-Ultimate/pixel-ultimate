@@ -40,8 +40,6 @@ var a_toast: Callable = Callable()
 var a_over: Callable = Callable()
 ## HOOKS.injury: a fine meta ci sono infortunati in campo (lista dei giocatori): la sessione ferma il campo (G.schemeOpen) e l'interfaccia apre i cambi.
 var a_injury: Callable = Callable()
-## Chiamato a ogni passo del motore, prima di calcolarlo (sgRecord della PWA, per «Segnala un problema»). Solo lettura.
-var a_passo: Callable = Callable()
 ## Verso in cui la grafica disegna il giocatore (p.fc della PWA, scritto dal disegno): serve solo all'animazione del tuffo. Predefinito 1.
 var verso: Callable = Callable()
 
@@ -127,8 +125,6 @@ func _passo(step: float) -> bool:
 	var g: StatoPartita = sim.g
 	if not Js.vero(g.primi):
 		replay.registra(step)
-	if a_passo.is_valid():
-		a_passo.call(step)
 	sim.punto.update(step)
 	return g.paused != true and not g.scheme_open and g.mode != "cine"
 
@@ -222,7 +218,6 @@ func chiudi() -> void:
 	a_over = Callable()
 	a_risultato = Callable()
 	verso = Callable()
-	a_passo = Callable()
 	for sistema in [comandi, stacco, replay]:
 		sistema.chiudi()
 	comandi.replay = null

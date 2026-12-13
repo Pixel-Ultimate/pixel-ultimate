@@ -42,9 +42,6 @@ static func _azioni(pannelli: PannelliPartita, dove: VBoxContainer) -> void:
 	_tasto(dove, "Riprendi", "go", 46, 26, pannelli.riprendi_da_pausa)
 	if pannelli.puo_sospendere:   # PWA: paSusp
 		_tasto(dove, "Sospendi e continua più tardi", "sec", 38, 19, pannelli.sospendi_da_pausa)
-	var seg: Button = _tasto(dove, "Segnala un problema", "sec", 38, 19, func() -> void: pannelli.segnala_chiesto.emit())   # PWA: paSeg
-	seg.name = "segnala_problema"
-	pannelli.riga_segnalazione(dove)
 	_tasto(dove, "Abbandona la partita", "pericolo", 38, 19, pannelli.abbandona)
 
 

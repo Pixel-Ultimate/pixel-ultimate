@@ -28,7 +28,7 @@ interfaccia/  →  app/  →  servizi/  →  dominio/  →  motore/  →  nucleo
 | `motore/` | simulazione della partita e formule di gioco (porting di `10-sim/`) | logica pura (`RefCounted`/classi statiche). **Vietati**: `Node`, `SceneTree`, `Input`, `OS`, `FileAccess`, `Time`, autoload. Parla fuori solo con `GanciPartita` |
 | `dominio/` | carriera, campionati, economia, mercato, staff, Ultimate Team (logica), torneo, allenamento | logica pura come `motore/`; riceve contesto, dati e `Rng` |
 | `dati/` | JSON generati in `json/`, traduzioni specifiche dell’app in `lingue/app.json`, caricamento in `Dati.gd` | sola lettura in esecuzione. Il dizionario dell’app si aggiorna a mano |
-| `servizi/` | salvataggi, impostazioni, lingua e testi, audio, online, statistiche anonime, segnalazione, piattaforma, calcoli pronti dalla build (`servizi/calcoli/`) | autoload con I/O; nessuna logica di gioco |
+| `servizi/` | salvataggi, impostazioni, lingua e testi, audio, online, statistiche anonime, piattaforma, calcoli pronti dalla build (`servizi/calcoli/`) | autoload con I/O; nessuna logica di gioco |
 | `grafica/` | pittore, schermo a pixel, campo, tribune, omini, scene laterali, esultanze, replay, effetti | legge lo stato del motore |
 | `interfaccia/` | tema, componenti, schermate, finestre, HUD | chiama `app/` e `dominio/` dai metodi pubblici |
 | `app/` | avvio, navigazione, layout, sessioni (carriera, partita veloce, UT), ciclo principale, input | unico punto che collega le parti |
@@ -56,7 +56,7 @@ Dalla tappa M4 il motore esiste e va **bit per bit come quello della PWA** (docs
 - `motore/comandi/` (tappa M5): la partita **giocata** senza grafica. `SessioneMotore` (il fotogramma di `frame()`, i comandi di chi gioca per nome, la registrazione degli input, `chiudi()`), `ComandiGiocatore` (lancio, chiamate, pull a tempo, difesa, pausa, timeout, meta simulata), `Stacco` (scene a tempo di salto e tuffo: regole), `ReplayMeta` (replay delle mete: regole e tempi), `RiproduttoreIngressi` (rigioca una registrazione). Hanno uno stato proprio solo dove la PWA lo tiene fuori da G (indicatore del pull, scena in corso, memoria del replay). L'interfaccia converte i gesti in comandi in metri; la grafica legge `Stacco.cine` e `SessioneMotore.ultimo_replay`.
 - `motore/formule/`: formule pure come classi statiche (Overall, tratti, progressione, aspetto, potenza, generazione e rose vere, `PartiteSimulate` per le partite simulate).
 - I sistemi si chiamano tra loro dai campi di `MatchSim` (`s.mov.move_to(...)`, `s.lanci.do_throw(...)`); non c'è nessuna variabile globale. `MatchSim.t` (le due squadre in campo) non si sostituisce mai: i sistemi ne tengono un alias.
-- Dove sta ogni funzione della PWA: `docs/MAPPA-PORTING.md` (generata da `node tools/mappa-porting.js` dai commenti `## PWA: nome`). `SuiteMotore` (porting di `14-test.js`, per la Diagnostica nel gioco) e il registro per «Segnala un problema» non sono ancora portati.
+- La mappa `docs/MAPPA-PORTING.md` indica dove si trova ogni funzione della PWA. La genera `node tools/mappa-porting.js` dai commenti `## PWA: nome`. Per la rimozione del registro delle segnalazioni vedi D-07 in [Differenze note](DIFFERENZE-NOTE.md).
 
 ## Grafica
 

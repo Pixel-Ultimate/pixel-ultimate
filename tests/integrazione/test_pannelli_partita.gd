@@ -36,6 +36,19 @@ func _premi(p: PartitaApp, testo: String) -> bool:
 	return true
 
 
+func test_barra_e_pausa() -> void:
+	var p: PartitaApp = await _partita()
+	p.hud.aggiorna()
+	var bordo: int = Layout.dal_bordo("left", Layout.DISTANZA_TASTI)
+	ok("la meta usa il margine sicuro e il vecchio tasto non intercetta i tocchi", p.vista.inizio_meta == bordo and not p.hud.copre(Vector2(bordo + 20, 14)))
+	ok("la pausa resta raggiungibile dalla barra", p.hud._pausa.is_visible_in_tree() and p.hud.copre(p.hud._pausa.get_global_rect().get_center()))
+	p.hud._pausa.pressed.emit()
+	ok("la pausa ferma la partita senza proporre la segnalazione", p.pannelli.in_pausa() and p.sim.g.paused == true and _tasto(p, "Segnala un problema") == null)
+	ok("Riprendi riporta al campo", _premi(p, "Riprendi") and not p.pannelli.aperto() and p.sim.g.paused != true)
+	p.queue_free()
+	await albero.process_frame
+
+
 func test_intervallo() -> void:
 	var p: PartitaApp = await _partita()
 	var g: StatoPartita = p.sim.g
