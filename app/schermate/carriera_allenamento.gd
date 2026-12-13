@@ -77,8 +77,9 @@ func _mostra() -> void:
 	elenco.add_theme_constant_override("separation", 6)
 	_scorri_giocatori.add_child(elenco)
 	var ordine: Array = Js.ordina_stabile(range(sv.squad.size()), func(a: int, b: int) -> float: return Overall.ovr_x(sv.squad[b]) - Overall.ovr_x(sv.squad[a]))
+	var compatta: bool = get_viewport_rect().size.x - Layout.margine("left") - Layout.margine("right") < 780
 	for i in ordine:
-		var voce: SchedaScelta = PezziAllenamento.giocatore(sv.squad[i], _selezionati.has(i), Js.vero(sv.squad[i].get("tr")) or not aperto, _priorita.bind(sv, i))
+		var voce: SchedaScelta = PezziAllenamento.giocatore(sv.squad[i], _selezionati.has(i), Js.vero(sv.squad[i].get("tr")) or not aperto, _priorita.bind(sv, i), compatta)
 		voce.name = "giocatore%d" % i
 		voce.pressed.connect(_tocca.bind(i))
 		elenco.add_child(voce)

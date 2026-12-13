@@ -84,11 +84,43 @@ static func stato(sv: StatoCarriera, sim: MatchSim) -> Variant:
 	return fotografia(sv, sim)
 
 
+## Anche le fotografie precedenti alla v2 devono avere i dati usati da riprendi.
+static func completa(s: Dictionary) -> bool:
+	for k in ["st", "seen", "obs", "aiRec", "sch", "opp"]:
+		if not s.get(k) is Dictionary:
+			return false
+	for k in ["score", "dir", "dmode"]:
+		if not s.get(k) is Array or s[k].size() != 2 or not s[k].all(_numero):
+			return false
+	for k in ["pno", "tg", "rec", "startRec"]:
+		if not _numero(s.get(k)):
+			return false
+	if not s.get("half") is bool or not s.get("key") is String or (s["rec"] != 0 and s["rec"] != 1) or (s["startRec"] != 0 and s["startRec"] != 1):
+		return false
+	if not s.get("ol") is Array or s["ol"].size() < 2 or not s["ol"].all(_numero):
+		return false
+	for lato in ["my", "op"]:
+		if not s.get(lato) is Array or s[lato].size() < 7:
+			return false
+		for p in s[lato]:
+			if not p is Dictionary or not p.get("m") is Dictionary or not _numero(p.get("st")):
+				return false
+			if lato == "my" and not p.get("f") is String:
+				return false
+			if lato == "op" and (not _numero(p.get("ro")) or p["ro"] < -1 or p["ro"] >= s["ol"].size()):
+				return false
+	return true
+
+
+static func _numero(v: Variant) -> bool:
+	return v is int or (v is float and is_finite(v))
+
+
 ## PWA: suspOk(). C'e' una partita sospesa ed e' quella che si gioca adesso?
 static func valida(sv: StatoCarriera) -> bool:
 	var s: Variant = sv.d.get("susp")
 	var m: Variant = GiroStagione.next_match(sv)
-	return s is Dictionary and m != null and s.get("key") == "%s|%s" % [m["label"], m["name"]]
+	return s is Dictionary and m != null and completa(s) and s.get("key") == "%s|%s" % [m["label"], m["name"]]
 
 
 ## PWA: suspendMatch(). Salva la sospensione nella carriera; false se adesso non si puo'.

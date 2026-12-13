@@ -19,9 +19,7 @@ static func riquadro() -> PanelContainer:
 
 static func _riga(testo: String, dimensione: int, colore: Color) -> Label:
 	var l: Label = TemaPixel.etichetta(testo, dimensione, colore)
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.clip_text = true
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return l
 
 

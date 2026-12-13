@@ -134,12 +134,9 @@ static func _forma_valida(d: Dictionary) -> bool:
 	var sospesa: Variant = d.get("susp")
 	if sospesa == null:
 		return true
-	if not sospesa is Dictionary or not sospesa.get("tg") is int or not sospesa.get("my") is Array:
+	if not sospesa is Dictionary or not sospesa.get("tg") is int or not Sospensione.completa(sospesa):
 		return false
-	for campo in ["score", "dir", "dmode", "op", "ol"]:
-		if not sospesa.get(campo) is Array or sospesa[campo].size() < 2:
-			return false
-	if not sospesa["tg"] in [7, 11, 15] or not sospesa.get("sch") is Dictionary or not sospesa.get("opp") is Dictionary:
+	if not sospesa["tg"] in [7, 11, 15]:
 		return false
 	if sospesa.get("v", 1) == 1:
 		return true
@@ -153,7 +150,7 @@ static func _forma_valida(d: Dictionary) -> bool:
 		return false
 	for i in sospesa["my"].size():
 		var p: Variant = sospesa["my"][i]
-		if not p is Dictionary or not p.get("m") is Dictionary or p.get("f") != inizio["squad"][i].get("full"):
+		if p.get("f") != inizio["squad"][i].get("full"):
 			return false
 	return true
 

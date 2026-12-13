@@ -27,9 +27,7 @@ static func crea(nodi: Array) -> PanelContainer:
 		v.add_child(_quadratino(str(n[0])))
 		for k in 2:
 			var l: Label = TemaPixel.etichetta(str(n[k + 1]), 17 if k == 0 else 15, SOPRA[n[0]] if k == 0 else (SCRITTA if n[0] == "n" else PICCOLA))
-			l.autowrap_mode = TextServer.AUTOWRAP_OFF
-			l.clip_text = true
-			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			v.add_child(l)
 		r.add_child(v)

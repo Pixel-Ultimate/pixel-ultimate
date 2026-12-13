@@ -96,10 +96,10 @@ static func indirizzo(nome: String, righe: Array, scelto: bool, attiva: bool) ->
 
 
 ## Una riga dell'elenco dei giocatori (.prow): spunta, nome, ruolo, eta', Overall e potenziale, condizione.
-static func giocatore(p: Dictionary, scelto: bool, bloccato: bool, priorita: Callable) -> SchedaScelta:
+static func giocatore(p: Dictionary, scelto: bool, bloccato: bool, priorita: Callable, compatta: bool = false) -> SchedaScelta:
 	var r: HBoxContainer = HBoxContainer.new()
-	r.add_theme_constant_override("separation", 10)
-	var b: SchedaScelta = SchedaScelta.new(r, "", Vector2(10, 7), 52.0)
+	r.add_theme_constant_override("separation", 5 if compatta else 10)
+	var b: SchedaScelta = SchedaScelta.new(r, "", Vector2(6 if compatta else 10, 7), 52.0)
 	var s: StyleBoxFlat = TemaPixel.riquadro(Color("#425e86") if scelto else TemaPixel.CHIP, TemaPixel.ACCENT if scelto else TemaPixel.BORDO, 3)
 	for stato in ["normal", "hover", "pressed", "disabled"]:
 		b.add_theme_stylebox_override(stato, s)
@@ -123,24 +123,28 @@ static func giocatore(p: Dictionary, scelto: bool, bloccato: bool, priorita: Cal
 	var intestazione: HBoxContainer = HBoxContainer.new()
 	intestazione.add_theme_constant_override("separation", 6)
 	nomi.add_child(intestazione)
-	var nome: Label = _fisso(str(p.get("label", p["name"])), 21, TemaPixel.INK)
+	var nome: Label = _fisso(str(p.get("label", p["name"])), 17 if compatta else 21, TemaPixel.INK)
 	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	nome.clip_text = true
-	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	intestazione.add_child(nome)
 	var dati: Label = _fisso("%s · %d anni · OVR %d · pot. %s" % [Overall.POS_NAME[Overall.pos_of(p)], int(p["age"]), Overall.ovr(p), potenziale], 15, Color(1, 1, 1, 0.85))
-	dati.clip_text = true
-	dati.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	dati.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nomi.add_child(dati)
-	r.add_child(SegniGiocatore.barra(float(p.get("cond", 100)), 44.0, 8.0))
+	var stato_fisico: VBoxContainer = VBoxContainer.new()
+	stato_fisico.alignment = BoxContainer.ALIGNMENT_CENTER
+	stato_fisico.add_child(SegniGiocatore.barra(float(p.get("cond", 100)), 44.0, 8.0))
+	if compatta:
+		nomi.add_child(stato_fisico)
+	else:
+		r.add_child(stato_fisico)
 	var segno: Array = []
 	if int(p.get("inj", 0)) > 0:
 		segno = ["Inf. %d" % int(p["inj"]), TemaPixel.BAD]
 	elif Js.vero(p.get("tr")):
 		segno = ["Fatto", TemaPixel.GOOD]
 	if not segno.is_empty():
-		r.add_child(_fisso(segno[0], 14, segno[1]))
+		stato_fisico.add_child(_fisso(segno[0], 14, segno[1]))
 	if bloccato:
 		for pezzo in [spunta, nome, dati]:
 			pezzo.modulate.a = 0.55

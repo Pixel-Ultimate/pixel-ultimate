@@ -93,6 +93,11 @@ func test_sospendi_e_riprendi() -> void:
 	ok("anche dopo un errore si può riprovare senza risalvare", _premi(partita.pannelli._aperto, "Continua") and Navigazione.sta_aprendo(casa_percorso) and sv.d["savedAt"] == letto["contenuto"]["savedAt"])
 	Navigazione.annulla()
 	ok("vale per questa avversaria", Sospensione.valida(sv))
+	var copia: Dictionary = sv.d.duplicate(true)
+	var dati: Dictionary = {"carriera_v": StatoCarriera.SALVATAGGIO_V, "slot": 1, "slots": {"1": copia}, "altre": {}}
+	ok("il file con la partita sospesa è valido", SalvataggioFile.leggi_testo(Salvataggi.prepara(SalvataggioFile.TIPO, dati, 1))["ok"])
+	copia["susp"]["my"][0].erase("st")
+	ok("la stamina mancante blocca importazione e ripresa anche con impronta valida", not Sospensione.completa(copia["susp"]) and not SalvataggioFile.leggi_testo(Salvataggi.prepara(SalvataggioFile.TIPO, dati, 1))["ok"])
 	albero.current_scene.queue_free() if albero.current_scene != null and albero.current_scene != partita else null
 	partita.queue_free()
 	await albero.process_frame

@@ -510,6 +510,7 @@ func _attivita_squadra(col: VBoxContainer, sv: StatoCarriera) -> void:
 		var riga: HBoxContainer = HBoxContainer.new()
 		var bottone: Button = TemaPixel.pulsante(nome, "sec")
 		bottone.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bottone.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bottone.disabled = attesa > 0 or sv.cash < costo or recupero <= 0.0
 		bottone.pressed.connect(func() -> void:
 			conferma(nome, "%s · %s" % [effetto, prezzo], "Organizza", false, func() -> void:

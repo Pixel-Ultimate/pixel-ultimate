@@ -59,6 +59,10 @@ static func disposizione(vista: Vector2, tb: float, posizioni: Dictionary, sicur
 	var usati: Dictionary = {}
 	for nome in ["sprint", "throw", "hammer"]:
 		var c: Vector2 = centro(nome, vista, tb, posizioni).clamp(minimo, massimo)
+		# La fila contestuale (Marcatura, Salta, Timeout) occupa la fascia
+		# bassa a sinistra. A destra resta lo spazio dei tre tasti standard.
+		if posizioni.has(nome) and c.x < massimo.x - 2.0 * (tb + 10):
+			c.y = minf(c.y, maxf(minimo.y, massimo.y - 46.0))
 		if not posizioni.has(nome):
 			c.x = massimo.x - (tb + 10) * usati.size()
 			c.y = massimo.y - 6

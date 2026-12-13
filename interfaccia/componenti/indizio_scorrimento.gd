@@ -12,7 +12,7 @@ const ALTEZZA: float = 34.0
 const MARGINE_FONDO: float = 16.0
 
 var _lista: ScrollContainer
-var _larghezza: float
+var _lato: float
 
 
 static func aggiungi(id: int) -> void:
@@ -43,8 +43,9 @@ func _aggiorna() -> void:
 	var resta: float = barra.max_value - barra.page - barra.value - fondo
 	var serve: bool = _lista.is_visible_in_tree() and resta > MARGINE_FONDO and _lista.size.y > ALTEZZA * 3.0
 	if serve:
-		position = Vector2(0.0, _lista.size.y - fondo - ALTEZZA)
-		_larghezza = _lista.size.x
+		# La freccia resta nella corsia della barra, fuori dalla colonna di testo.
+		_lato = clampf(barra.size.x, 8.0, 20.0)
+		position = Vector2(_lista.size.x - _lato, _lista.size.y - fondo - ALTEZZA)
 	if visible != serve:
 		visible = serve
 	elif serve:
@@ -52,10 +53,7 @@ func _aggiorna() -> void:
 
 
 func _draw() -> void:
-	var w: float = _larghezza
-	var h: float = ALTEZZA
-	# solo la freccetta (un triangolo giallo come gli accenti del gioco, con il bordo scuro): la sfumatura scura sotto si vedeva come una fascia nera sopra le carte
-	var cx: float = roundf(w / 2.0)
-	var y: float = h - 15.0
-	draw_colored_polygon(PackedVector2Array([Vector2(cx - 13, y - 2), Vector2(cx + 13, y - 2), Vector2(cx, y + 12)]), Color(0, 0, 0, 0.75))
-	draw_colored_polygon(PackedVector2Array([Vector2(cx - 10, y), Vector2(cx + 10, y), Vector2(cx, y + 9)]), TemaPixel.ACCENT)
+	var cx: float = _lato / 2.0
+	var y: float = ALTEZZA - 15.0
+	draw_colored_polygon(PackedVector2Array([Vector2(0, y), Vector2(_lato, y), Vector2(cx, y + cx + 2)]), Color(0, 0, 0, 0.75))
+	draw_colored_polygon(PackedVector2Array([Vector2(2, y + 1), Vector2(_lato - 2, y + 1), Vector2(cx, y + cx)]), TemaPixel.ACCENT)
