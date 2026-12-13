@@ -216,7 +216,7 @@ func _costruisci() -> void:
 	griglia.columns = 2
 	griglia.add_theme_constant_override("h_separation", 8)
 	griglia.add_theme_constant_override("v_separation", 8)
-	griglia.custom_minimum_size = Vector2(minf(680.0, utile.x * 0.84), 0)
+	griglia.custom_minimum_size = Vector2(minf(680.0, maxf(utile.x * 0.84, minf(600.0, utile.x - 16.0))), 0)
 	griglia.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(griglia)
 	_voce(griglia, "coppa", "Carriera", "Scegli lo slot e la squadra", func() -> void: Navigazione.apri("res://app/schermate/carriera_slot.tscn"))
@@ -225,7 +225,7 @@ func _costruisci() -> void:
 	_voce(griglia, "torneo", "Torneo", "Crea il tuo torneo", func() -> void: Navigazione.apri("res://app/schermate/torneo.tscn"))
 	# in fondo la versione e i crediti
 	var piede: HBoxContainer = HBoxContainer.new()
-	_versione = TemaPixel.etichetta("Versione " + Build.descrizione(), 14, TemaPixel.MUTE)
+	_versione = TemaPixel.etichetta("Versione " + Build.descrizione(), 13 if utile.x < 550 else 14, TemaPixel.MUTE)
 	_versione.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	piede.add_child(_versione)
 	var crediti: Label = TemaPixel.etichetta("Il gioco è nato da un’idea di Turci e Spirit", 14, TemaPixel.MUTE)
@@ -253,13 +253,9 @@ func _pulsante_riconoscimenti() -> Button:
 	var b: Button = TemaPixel.pulsante(Traduttore.tr_testo("Riconoscimenti") + (" " + testo if testo != "" else ""), "sec")
 	b.name = "riconoscimenti"
 	b.tooltip_text = "Riconoscimenti"
-	b.custom_minimum_size = Vector2(b.get_minimum_size().x + 35, 36)
+	b.custom_minimum_size.y = 36
 	b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	b.alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	var icona: IconaSezione = IconaSezione.new("coppa", 24.0, TemaPixel.INK)
-	icona.position = Vector2(10, 5)
-	icona.size = Vector2(24, 24)
-	b.add_child(icona)
+	IconaSezione.su_pulsante(b, "coppa")
 	b.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/riconoscimenti.tscn"))
 	return b
 
@@ -322,10 +318,11 @@ func _voce(dove: GridContainer, icona: String, titolo: String, sotto: String, az
 	TemaPixel.stile_pulsante(b, "sec")
 	var riga: HBoxContainer = HBoxContainer.new()
 	riga.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	riga.offset_left = 12
-	riga.offset_right = -8
+	var stretta: bool = dove.custom_minimum_size.x < 540.0
+	riga.offset_left = 6 if stretta else 12
+	riga.offset_right = -6 if stretta else -8
 	riga.offset_bottom = -4
-	riga.add_theme_constant_override("separation", 10)
+	riga.add_theme_constant_override("separation", 5 if stretta else 10)
 	riga.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	riga.add_child(IconaSezione.new(icona, 28.0, TemaPixel.INK))
 	var v: VBoxContainer = VBoxContainer.new()
@@ -336,7 +333,14 @@ func _voce(dove: GridContainer, icona: String, titolo: String, sotto: String, az
 	for testo in [[titolo, 24, TemaPixel.INK], [sotto, 15, TemaPixel.MUTE]]:
 		var l: Label = TemaPixel.etichetta(testo[0], testo[1], testo[2])
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		l.autowrap_mode = TextServer.AUTOWRAP_OFF   # una riga sola: se non ci sta (altre lingue) si taglia in fondo, non sparisce
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		if testo[0] == sotto:
+			var spazio: float = (dove.custom_minimum_size.x - 8.0) / 2.0 - (47.0 if stretta else 60.0)
+			var font: Font = l.get_theme_font("font")
+			for punti in range(15, 10, -1):
+				l.add_theme_font_size_override("font_size", punti)
+				if font.get_string_size(l.tr(l.text), HORIZONTAL_ALIGNMENT_LEFT, -1, punti).x <= spazio:
+					break
 		l.clip_text = true
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		v.add_child(l)

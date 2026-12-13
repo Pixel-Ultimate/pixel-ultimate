@@ -131,6 +131,11 @@ func _riquadro() -> void:
 	if not sovrapposta:
 		var passo: Button = TemaPixel.pulsante("Guida passo passo", "sec")
 		passo.add_theme_font_size_override("font_size", 18)
+		# La traduzione tedesca occupa quasi tutta la testata sugli schermi stretti.
+		if get_viewport_rect().size.x - Layout.margine("left") - Layout.margine("right") < 580:
+			passo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			passo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			t.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		passo.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/tutorial.tscn"))
 		testata.add_child(passo)
 	var chiudi: Button = TemaPixel.pulsante("Chiudi", "go")

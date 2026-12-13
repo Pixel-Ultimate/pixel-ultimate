@@ -72,7 +72,7 @@ func _draw() -> void:
 		for i in range(0, s.size(), 2):
 			punti.append(Vector2(s[i], s[i + 1]))
 		draw_polyline(punti, colore, 2.4)
-	for a in d["a"]:
+	for a in d.get("a", []):
 		draw_arc(Vector2(a[0], a[1]), a[2], deg_to_rad(a[3]), deg_to_rad(a[4]), 20, colore, 2.4)
 	for e in d.get("e", []):   # ellissi: [x, y, raggio orizzontale, raggio verticale]
 		var giro: PackedVector2Array = PackedVector2Array()

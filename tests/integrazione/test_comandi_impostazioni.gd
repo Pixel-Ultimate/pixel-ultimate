@@ -18,6 +18,8 @@ func test_posto_e_dimensione_dei_pulsanti() -> void:
 	ok("«medi» e' la misura di prima, le altre sono in scala", tb == 54.0 and PulsanteGioco.lato(vista.y, 0) == 46.0 and PulsanteGioco.lato(vista.y, 4) == 62.0, str(tb))
 	var scatto: Vector2 = PulsanteGioco.centro("sprint", vista, tb, {})
 	var blocco: Vector2 = PulsanteGioco.centro("throw", vista, tb, {})
+	var personalizzati: Dictionary = PulsanteGioco.disposizione(Vector2(844, 390), 62, {"hammer": [0.18, 0.88]}, {"bottom": 20}, false)
+	ok("il tuffo lascia libera la marcatura", personalizzati["hammer"].y + 31 < 390 - 20 - 44)
 	var tuffo: Vector2 = PulsanteGioco.centro("hammer", vista, tb, {})
 	ok("scatto nell'angolo, poi handblock e tuffo a sinistra", scatto == Vector2(793, 351) and blocco == Vector2(727, 351) and tuffo == Vector2(663, 351), "%s %s %s" % [scatto, blocco, tuffo])
 	ok("un posto scelto vale in frazioni dello schermo", PulsanteGioco.centro("sprint", vista, tb, {"sprint": [0.5, 0.5]}) == Vector2(422, 195))

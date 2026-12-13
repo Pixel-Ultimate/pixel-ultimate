@@ -25,7 +25,15 @@ func _ready() -> void:
 	var scatola: BoxContainer = HBoxContainer.new() if larga else VBoxContainer.new()   # tre schede affiancate; su uno schermo stretto una sotto l'altra
 	scatola.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scatola.add_theme_constant_override("separation", 10)
-	corpo.add_child(scatola)
+	if larga:
+		corpo.add_child(scatola)
+	else:
+		var scorrimento: ScrollContainer = ScrollContainer.new()
+		scorrimento.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		scorrimento.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		corpo.add_child(scorrimento)
+		scatola.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scorrimento.add_child(scatola)
 	for scheda in [
 		_voce("mod_computer", "coppa", Color("#2c64b4"), "Torneo contro l’IA", "Apri pacchetti e vinci la coppa", "Contro il computer", _entra.bind(false, false)),
 		_voce("mod_online", "roster", Color("#22805a"), "Sfide online", "Sfida le squadre degli altri giocatori", "Online · classifica", _entra.bind(true, false)),

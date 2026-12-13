@@ -9,7 +9,7 @@ const LIMITE_CACHE: int = 5
 const ATTESA_VISIBILE_US: int = 100000
 const ATTESA_PRECARICA_US: int = 350000
 const PREVISIONI: Dictionary = {
-	"main": ["carriera_slot", "partita_veloce", "torneo"],
+	"main": ["partita_veloce", "carriera_slot", "torneo"],
 	"carriera_slot": ["carriera_home", "carriera_squadra"],
 	"carriera_home": ["carriera_rosa", "carriera_mercato", "carriera_campionato"],
 	"carriera_rosa": ["carriera_home", "carriera_mercato"],
@@ -82,6 +82,15 @@ func _exit_tree() -> void:
 	if _registrazione != null:
 		RenderingServer.frame_post_draw.disconnect(_registra_fotogramma)
 		_registrazione.sospendi()
+	# Al termine raccogli anche le richieste che non avranno un altro _process.
+	if not _compilazione.is_empty():
+		ResourceLoader.load_threaded_get(_compilazione)
+		_compilazione = ""
+	for percorso in _in_corso:
+		ResourceLoader.load_threaded_get(percorso)
+	_in_corso.clear()
+	_cache.clear()
+	_ordine.clear()
 	if _precocita != null:
 		_precocita.wait_to_finish()
 		_precocita = null
@@ -179,11 +188,12 @@ func _process(_delta: float) -> void:
 		Precocita.pubblica(mappa, _revisione_precocita)
 	if not _richiesta.is_empty() and not is_same(_origine, get_tree().current_scene):
 		annulla()
-	for percorso in _in_corso.duplicate():
+	for indice in range(_in_corso.size() - 1, -1, -1):
+		var percorso: String = _in_corso[indice]
 		var stato: int = ResourceLoader.load_threaded_get_status(percorso)
 		if stato == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			continue
-		_in_corso.erase(percorso)
+		_in_corso.remove_at(indice)
 		if stato == ResourceLoader.THREAD_LOAD_LOADED:
 			var scena: PackedScene = ResourceLoader.load_threaded_get(percorso) as PackedScene
 			if scena != null:
@@ -371,7 +381,13 @@ func _prevedo(percorso: String) -> void:
 	var partita_carriera_disponibile: bool = nome_scena == "carriera_home" and bool(get_tree().current_scene.get("partita_disponibile"))
 	if partita_carriera_disponibile or nome_scena in ["partita_veloce", "torneo", "ut_computer", "ut_real", "allenamento"]:
 		_previsti.push_front(PARTITA)
-	var attesa: int = 0 if nome_scena == "partita_veloce" else ATTESA_PRECARICA_US
+	# Lascia tempo al primo disegno e anticipa le scelte
+	# più frequenti senza aumentare il numero di risorse contemporanee.
+	var attesa: int = ATTESA_PRECARICA_US
+	if nome_scena == "partita_veloce":
+		attesa = 0
+	elif nome_scena in ["main", "carriera_home"]:
+		attesa = 100000
 	_precarica_da = Time.get_ticks_usec() + attesa
 	if compila_in_anticipo and not _compilazione_preparata:
 		_prepara_compilazione()
