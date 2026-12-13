@@ -253,7 +253,9 @@ static func conference(sv: StatoCarriera, c: String) -> Control:
 		var colori: Array = []
 		for i in ord.size():
 			colori.append(TemaPixel.GOOD if i < int(sp["d"]) else (TemaPixel.ACCENT if i < int(sp["d"]) + 2 * int(sp["k"]) else TemaPixel.BAD))
-		col.add_child(tabella(sv, ord, t, colori))
+		var classifica := tabella(sv, ord, t, colori)
+		classifica.add_theme_constant_override("v_separation", 3)
+		col.add_child(classifica)
 	_play_in(sv, col, c)
 	if L is Dictionary and not (L.get("last", []) as Array).is_empty():
 		titolo(col, "Ultima giornata in %s" % StagioneUsa.conf_name(c))

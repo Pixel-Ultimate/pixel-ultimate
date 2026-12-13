@@ -125,8 +125,12 @@ func _stato_club(col: VBoxContainer, sv: StatoCarriera) -> void:
 ## PWA: la pagina «Strutture» di renderClub: la card delle tre strutture e, accanto, il bilancio previsionale.
 func _strutture(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 	var griglia: GridContainer = _griglia(pagina)
+	var sinistra: VBoxContainer = VBoxContainer.new()
+	sinistra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sinistra.add_theme_constant_override("separation", 3)
+	griglia.add_child(sinistra)
 	var col: VBoxContainer = PezziClub.scheda("Strutture")
-	griglia.add_child(col.get_parent())
+	sinistra.add_child(col.get_parent())
 	var prima: bool = true
 	for k in Economia.FAC:
 		if not prima:
@@ -139,22 +143,25 @@ func _strutture(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 	var man: int = Economia.fac_upkeep(sv)
 	if man > 0:
 		_testo(col, "Manutenzione %d %s a partita." % [man, "credito" if man == 1 else "crediti"], TemaPixel.MUTE, 14)
-	var conti: VBoxContainer = VBoxContainer.new()
-	conti.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	conti.add_theme_constant_override("separation", 6)
-	griglia.add_child(conti)
+	var conti: Button = TemaPixel.pulsante("Conti delle partite", "sec")
+	conti.name = "mostra_conti"
+	conti.add_theme_font_size_override("font_size", 17)
+	conti.pressed.connect(func() -> void:
+		var elenco: VBoxContainer = finestra("Conti delle partite", "", minf(570, get_viewport_rect().size.x - 60))
+		_conti_partite(elenco, sv)
+		var chiudi: Button = TemaPixel.pulsante("Chiudi", "go")
+		chiudi.pressed.connect(chiudi_finestra)
+		elenco.add_child(chiudi))
+	sinistra.add_child(conti)
 	var bil: VBoxContainer = PezziClub.scheda("Bilancio previsionale")
-	conti.add_child(bil.get_parent())
+	griglia.add_child(bil.get_parent())
 	_bilancio(bil, sv)
-	var storico: VBoxContainer = PezziClub.scheda("Conti delle partite")
-	conti.add_child(storico.get_parent())
-	_conti_partite(storico, sv)
 
 
 ## PWA: .fbar. Nome, tacche del livello e «Migliora», sotto la descrizione.
 func _struttura(sv: StatoCarriera, k: String) -> Control:
 	var v: VBoxContainer = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 3)
+	v.add_theme_constant_override("separation", 1)
 	var r: HBoxContainer = HBoxContainer.new()
 	r.add_theme_constant_override("separation", 10)
 	v.add_child(r)
@@ -477,11 +484,11 @@ func _conti_partite(col: VBoxContainer, sv: StatoCarriera) -> void:
 		_testo(col, "Dopo la prima partita qui compaiono i conti di ogni giornata.", TemaPixel.MUTE, 15)
 	else:
 		var tot: int = 0
-		var vt: Dictionary = {"H": "casa", "A": "trasf.", "N": "neutro"}
+		var vt: Dictionary = {"H": "In casa", "A": "In trasferta", "N": "Campo neutro"}
 		for x in fin:
 			tot += int(x["n"])
 			var r: HBoxContainer = HBoxContainer.new()
-			var l: Label = TemaPixel.etichetta("%s · %s (%s)" % [Traduttore.sigla("V" if Js.vero(x.get("w")) else "S"), x["o"], vt.get(x.get("v"), "")], 15, TemaPixel.INK)
+			var l: Label = TemaPixel.etichetta("%s · %s (%s)" % [Traduttore.sigla("V" if Js.vero(x.get("w")) else "S"), x["o"], Traduttore.tr_testo(vt.get(x.get("v"), ""))], 15, TemaPixel.INK)
 			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			r.add_child(l)
 			r.add_child(TemaPixel.etichetta("%+d" % int(x["n"]), 15, TemaPixel.GOOD if int(x["n"]) >= 0 else TemaPixel.BAD))
@@ -537,9 +544,22 @@ func _bilancio(col: VBoxContainer, sv: StatoCarriera) -> void:
 		_testo(col, "Si calcola durante il campionato." if sv.event == "eu" else ("Stagione regolare conclusa: restano i Play-in e i Nationals." if (Mondo.is_us(sv) and not Js.vero(sv.d.get("done"))) else ("Gironi conclusi: restano le fasi finali." if (Mondo.is_ln(sv) and not Js.vero(sv.d.get("done"))) else "Campionato concluso: i conti ripartono con la nuova stagione.")), TemaPixel.MUTE, 15)
 		return
 	_testo(col, "Da qui alla fine del campionato: %d %s, con circa il %d%% di vittorie attese." % [int(f["left"]), "partita" if int(f["left"]) == 1 else "partite", int(Js.arrotonda(float(f["winP"]) * 100.0))], TemaPixel.MUTE, 15)
+	col.add_theme_constant_override("separation", 1)
+	var premio: String = "Premio di classifica (da %d°)" if RegolePwa.solo_pwa else "Premio di classifica (posizione %d)"
 	var righe: Array = [["Saldo", float(f["now"])], ["Biglietti attesi", float(f["gate"])], ["Affitti dell’impianto", float(f["rent"])] if float(f["rent"]) != 0.0 else null, ["Sponsor", float(f["spon"])], ["Premi vittoria attesi", float(f["wb"])], ["Trasferte", -float(f["trv"])],
-			["Stipendi giocatori", -float(f["wage"])], ["Manutenzione", -float(f["up"])] if float(f["up"]) != 0.0 else null, ["Stipendi staff", -float(f["stf"])], ["Saldo all’ultima giornata", float(f["end"])], ["Premio di classifica (da %d°)" % int(f["rank"]), float(f["prize"])],
+			["Stipendi giocatori", -float(f["wage"])], ["Manutenzione", -float(f["up"])] if float(f["up"]) != 0.0 else null, ["Stipendi staff", -float(f["stf"])], ["Saldo all’ultima giornata", float(f["end"])], [premio % int(f["rank"]), float(f["prize"])],
 			["Bonus dello sponsor" + ("" if float(f["obj"]) != 0.0 else " (oggi mancato)"), float(f["obj"])], ["Dopo i premi", float(f["after"])]]
+	var dettaglio: VBoxContainer = VBoxContainer.new()
+	dettaglio.add_theme_constant_override("separation", 1)
+	dettaglio.visible = false
+	var mostra: Button = TemaPixel.pulsante(Traduttore.tr_testo("Entrate e spese") + "  ▼", "sec")
+	mostra.add_theme_font_size_override("font_size", 16)
+	mostra.pressed.connect(func() -> void:
+		dettaglio.visible = not dettaglio.visible
+		mostra.text = Traduttore.tr_testo("Entrate e spese") + ("  ▲" if dettaglio.visible else "  ▼")
+		TemaPixel.stile_pulsante(mostra, "acceso" if dettaglio.visible else "sec")
+		mostra.add_theme_font_size_override("font_size", 16))
+	var totali: bool = false
 	for x in righe:
 		if x == null:
 			continue
@@ -548,10 +568,19 @@ func _bilancio(col: VBoxContainer, sv: StatoCarriera) -> void:
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		r.add_child(l)
 		r.add_child(TemaPixel.etichetta("%d" % int(Js.arrotonda(x[1])), 15, TemaPixel.GOOD if float(x[1]) >= 0 else TemaPixel.BAD))
-		col.add_child(r)
+		if x[0] == "Saldo all’ultima giornata":
+			totali = true
+		if x[0] == "Saldo":
+			col.add_child(r)
+			col.add_child(mostra)
+			col.add_child(dettaglio)
+		elif totali:
+			col.add_child(r)
+		else:
+			dettaglio.add_child(r)
 	if not RegolePwa.solo_pwa:   # solo app: i contratti che scadono cambiano i conti della stagione dopo
 		var scadono: Array = sv.squad.filter(func(p: Dictionary) -> bool: return Contratti.in_scadenza(p) and int(p.get("ret", 0)) != 1)
 		if not scadono.is_empty():
-			_testo(col, "Contratti in scadenza: %d %s. Rinnovarli alza gli stipendi; lasciarli andare li libera, ma senza incassare nulla." % [scadono.size(), "giocatori" if scadono.size() > 1 else "giocatore"], TemaPixel.MUTE, 14)
+			_testo(col, "Contratti in scadenza: %d. Rinnovarli alza gli stipendi; lasciarli andare li libera, ma senza incassare nulla." % scadono.size(), TemaPixel.MUTE, 14)
 	if float(f["end"]) < 0:
 		_testo(col, "Attenzione: a questo ritmo finisci in rosso prima dei premi (niente acquisti e morale in calo). È una stima: cambia con i risultati, gli acquisti e le strutture.", TemaPixel.BAD, 14)

@@ -7,7 +7,6 @@ const DIFFICOLTA: Array = ["Facile", "Medio", "Difficile", "Estrema"]
 ## [valore, testo, riga sotto] dei tasti di scelta.
 const SQUADRE: Array = [[4, "4 squadre", "dalle semifinali"], [8, "8 squadre", "dai quarti"], [16, "16 squadre", "dagli ottavi"]]
 const AVVERSARIE: Array = [["lg", "Campionato", "il suo"], ["grp", "Serie", "la sua"], ["all", "Tutti", "i campionati"]]
-const DURATE: Array = [[7, "7 punti", "Arcade"], [11, "11 punti", "Competitiva"], [15, "15 punti", "Lunga"]]
 const INTRO: String = "Crea un torneo a eliminazione diretta con le squadre vere: scegli la tua (di qualsiasi campionato), quante partecipano e da dove arrivano le avversarie: le squadre femminili giocano solo tra loro. Le tue partite le giochi (o le simuli), le altre vengono simulate. Il torneo resta salvato finché non ne crei un altro."
 
 ## PWA: TN_SET. Le scelte restano finche' il gioco e' aperto.
@@ -114,7 +113,7 @@ func _creazione(col: VBoxContainer) -> void:
 	destra.add_theme_constant_override("separation", 7)
 	riga.add_child(destra)
 	var difficolta: Array = range(4).map(func(i: int) -> Array: return [i, DIFFICOLTA[i], "", SceltaATasti.COLORI_DIFFICOLTA[i]])
-	for v in [["size", "Squadre", SQUADRE], ["pool", "Avversarie", AVVERSARIE], ["d", "Difficoltà", difficolta], ["len", "Durata", DURATE]]:
+	for v in [["size", "Squadre", SQUADRE], ["pool", "Avversarie", AVVERSARIE], ["d", "Difficoltà", difficolta], ["len", "Durata", Durata.scelte()]]:
 		var chiave: String = v[0]
 		var s: SceltaATasti = SceltaATasti.new("scelta_" + chiave, v[1], v[2], scelte[chiave])
 		s.scelta.connect(func(valore: Variant) -> void:

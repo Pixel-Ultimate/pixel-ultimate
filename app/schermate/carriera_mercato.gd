@@ -2,7 +2,7 @@ class_name SchermataCarrieraMercato
 extends GuscioCarriera
 ## Il mercato (PWA: schermata «market», renderMarket in 50-schermate/03-mercato.js): giovani promesse, club alla tua portata, internazionali veri, svincolati. Per ognuno forza, eta', potenziale (che si
 ## stringe osservando il giocatore), prezzo, motivazione e perche' non si puo' comprare; acquisto con riepilogo e conferma. Carte come nella web (volto, Overall,
-## chi sostituirebbe, stipendio). Si ordina e si filtra come nella web; «Dettagli» apre dentro la carta il rapporto dell'osservatore e il confronto con il titolare (PezziMercato).
+## chi sostituirebbe, stipendio). Si ordina e si filtra come nella web; «Dettagli» apre la scheda del giocatore con il rapporto dell’osservatore e il confronto con il titolare.
 
 const SCHEDE: Array = [["all", "Tutti"], ["int", "Internazionali"], ["you", "Giovani"], ["free", "Svincolati"], ["sale", "In vendita"]]
 
@@ -11,9 +11,6 @@ const ORDINI: Array = [["def", "Categoria"], ["price", "Prezzo"], ["ovr", "Overa
 
 static var ordine: String = "def"
 static var solo_possibili: bool = false
-
-## PWA: mkOpen. Le carte con i dettagli aperti (per nome), finche' l'app e' aperta.
-static var aperti: Array = []
 
 var _scheda: String = "all"
 var _nota: String = ""
@@ -86,6 +83,8 @@ func _mostra() -> void:
 	var scorri: ScrollContainer = ScrollContainer.new()
 	scorri.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scorri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	corpo.add_child(_testata_mercato(sv))
+	corpo.add_child(_linguette(mercato))
 	corpo.add_child(scorri)
 	_scorri = scorri
 	if _ripristina > 0:
@@ -96,8 +95,6 @@ func _mostra() -> void:
 	colonna.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	colonna.add_theme_constant_override("separation", 8)
 	scorri.add_child(colonna)
-	colonna.add_child(_testata_mercato(sv))
-	colonna.add_child(_linguette(mercato))
 	if _info:
 		for testo in PezziMercato.INFO:
 			colonna.add_child(_riga_testo(testo, 15, RiquadriCasa.SCRITTA))
@@ -113,7 +110,8 @@ func _mostra() -> void:
 			var motivo: String = Mercato.can_sign(sv, mercato[i])
 			esiti[i] = motivo
 			possibili += int(motivo.is_empty())
-	colonna.add_child(_barra_scelte(possibili))
+	corpo.add_child(_barra_scelte(possibili))
+	corpo.move_child(scorri, -1)
 	var griglia: GridContainer = GridContainer.new()
 	griglia.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	griglia.add_theme_constant_override("h_separation", 8)
@@ -297,8 +295,7 @@ func _barra_scelte(possibili: int) -> Control:
 func _carta(sv: StatoCarriera, i: int, perche: String, deboli: Dictionary) -> Control:
 	var m: Dictionary = sv.d["market"][i]
 	var o: Dictionary = m["o"]
-	var chiave: String = _chiave_giocatore(o)
-	var c: Dictionary = {"m": m, "sv": sv, "volto": _per_ritratto(m), "perche": _breve(perche) if perche != "" else "", "pot": _pot_txt(o), "aperta": aperti.has(chiave)}
+	var c: Dictionary = {"m": m, "sv": sv, "volto": _per_ritratto(m), "perche": _breve(perche) if perche != "" else "", "pot": _pot_txt(o)}
 	var pos: String = Overall.pos_of(o)
 	c["pos"] = pos
 	c["ovr"] = Overall.ovr(o)
@@ -308,46 +305,57 @@ func _carta(sv: StatoCarriera, i: int, perche: String, deboli: Dictionary) -> Co
 	var p: PanelContainer = PezziMercato.carta(c)
 	p.name = "carta%d" % i
 	var dettagli: Button = p.find_child("dettagli", true, false) as Button
-	var corpo_carta: VBoxContainer = p.get_child(0) as VBoxContainer
-	dettagli.pressed.connect(func() -> void:
-		# La chiave dei dettagli è condivisa anche dalle rare carte omonime.
-		if (sv.d["market"] as Array).any(func(altra: Dictionary) -> bool:
-				return not is_same(altra, m) and _chiave_giocatore(altra["o"]) == chiave):
-			if aperti.has(chiave):
-				aperti.erase(chiave)
-			else:
-				aperti.append(chiave)
-			_mostra()
-			return
-		var visibile: Node = corpo_carta.get_node_or_null("aperti")
-		if visibile != null:
-			aperti.erase(chiave)
-			corpo_carta.remove_child(visibile)
-			visibile.queue_free()
-			dettagli.text = "Dettagli"
-		else:
-			if not aperti.has(chiave):
-				aperti.append(chiave)
-			corpo_carta.add_child(PezziMercato.dettagli(sv, m))
-			_collega_osserva(p, sv, o)
-			dettagli.text = "Chiudi")
-	(p.find_child("compra", true, false) as Button).pressed.connect(func() -> void: _riepilogo(sv, m))
-	_collega_osserva(p, sv, o)
+	dettagli.pressed.connect(_scheda_giocatore.bind(sv, m))
+	(p.find_child("compra", true, false) as Button).pressed.connect(_riepilogo.bind(sv, m))
 	return p
 
 
-func _chiave_giocatore(o: Dictionary) -> String:
-	return str(o["full"] if Js.vero(o.get("full")) else o.get("n"))
-
-
-func _collega_osserva(p: Control, sv: StatoCarriera, o: Dictionary) -> void:
-	var osserva: Button = p.find_child("osserva", true, false) as Button
-	if osserva != null:
-		osserva.pressed.connect(func() -> void:
-			if Mercato.scout_player(sv, o):
-				_nota = "Osservato %s: potenziale %s." % [str(o.get("label", o.get("n"))), _pot_txt(o)]
-				CarrieraApp.salva()
-			_mostra())
+func _scheda_giocatore(sv: StatoCarriera, m: Dictionary) -> void:
+	chiudi_finestra()
+	var o: Dictionary = m["o"]
+	var contenuto: Control = corpo.get_parent() as Control
+	var area: Rect2 = Rect2(contenuto.global_position - global_position, contenuto.size)
+	var colore: Color = Color(str(CartaGiocatore.COL_RUOLO.get(Overall.pos_of(o), "#2f7bff")))
+	var f: FinestraGiocatore = FinestraGiocatore.new(area, colore, false)
+	f.name = "scheda_mercato"
+	f.chiusa.connect(chiudi_finestra)
+	var club: String = str(m.get("from", "")) if Js.vero(m.get("from")) else str(m.get("nat", ""))
+	var provenienza: String = Traduttore.tr_testo(str(m["kind"]))
+	if club != "":
+		provenienza += " · " + club
+	for pezzo in SchedaGiocatore.testata(sv, _per_ritratto(m), provenienza):
+		f.testata.add_child(pezzo)
+	var azioni: HBoxContainer = HBoxContainer.new()
+	f.corpo.add_child(azioni)
+	var prezzo: Label = TemaPixel.etichetta("%d %s" % [int(m["price"]), TraduzioneGioco.MONETA], 19, TemaPixel.ACCENT)
+	prezzo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	azioni.add_child(prezzo)
+	var blocco: String = Mercato.can_sign(sv, m)
+	var compra: Button = TemaPixel.pulsante("Acquista" if blocco == "" else _breve(blocco), "go" if blocco == "" else "sec")
+	compra.name = "compra"
+	compra.disabled = blocco != ""
+	compra.pressed.connect(_riepilogo.bind(sv, m))
+	azioni.add_child(compra)
+	if Js.vero(o.get("trait")) and Tratti.TRAITS.has(o["trait"]):
+		var tratto := RapportoGiocatore.riga(Tratti.TRAITS[o["trait"]][0], TemaPixel.ACCENT)
+		tratto.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		azioni.add_child(tratto)
+	var sezioni: GridContainer = GridContainer.new()
+	sezioni.columns = 2 if area.size.x >= 665.0 else 1
+	sezioni.add_theme_constant_override("h_separation", 8)
+	sezioni.add_theme_constant_override("v_separation", 6)
+	f.corpo.add_child(sezioni)
+	var dettagli: Control = PezziMercato.dettagli(sv, m)
+	sezioni.add_child(dettagli)
+	sezioni.add_child(PezziMercato.confronto(sv, o))
+	var osserva: Button = dettagli.find_child("osserva", true, false) as Button
+	osserva.pressed.connect(func() -> void:
+		if Mercato.scout_player(sv, o):
+			_nota = "Osservato %s: potenziale %s." % [str(o.get("label", o.get("n"))), _pot_txt(o)]
+			CarrieraApp.salva()
+		_mostra()
+		_scheda_giocatore(sv, m))
+	aggiungi_finestra(f)
 
 
 func _deboli_per_ruolo(sv: StatoCarriera) -> Dictionary:

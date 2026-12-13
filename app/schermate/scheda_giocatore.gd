@@ -28,7 +28,7 @@ static func carta(sv: StatoCarriera, p: Dictionary) -> CartaGiocatore:
 
 
 ## PWA: .pcph: volto, nome col tratto, «ruolo · eta' · umore», stelle, Overall e potenziale (la testata e' nel colore del ruolo).
-static func testata(sv: StatoCarriera, p: Dictionary) -> Array:
+static func testata(sv: StatoCarriera, p: Dictionary, provenienza: String = "") -> Array:
 	var cornice: PanelContainer = PanelContainer.new()
 	cornice.add_theme_stylebox_override("panel", _riquadro(Color(0, 0, 0, 0.25), 3, Vector2(0, 0)))
 	cornice.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -53,21 +53,25 @@ static func testata(sv: StatoCarriera, p: Dictionary) -> Array:
 		targa.add_child(TemaPixel.etichetta(str(Tratti.TRAITS[tratto][0]), 15, Color.WHITE))
 		nome.add_child(targa)
 	dati.add_child(nome)
-	var umore: String = Tifosi.mood_key(sv, p)
 	var riga: HBoxContainer = HBoxContainer.new()
 	riga.add_theme_constant_override("separation", 6)
 	var eta: String = Traduttore.tr_testo("%d anni" % int(p["age"]))
 	var ruolo: String = Traduttore.tr_testo(Overall.POS_NAME[Overall.pos_of(p)])
-	var descrizione: Label = TemaPixel.etichetta("%s · %s ·" % [ruolo, eta], 18, Color.WHITE)
+	var descrizione: Label = TemaPixel.etichetta(("%s · %s ·" % [ruolo, eta]) if provenienza == "" else "%s · %s · %s" % [ruolo, eta, provenienza], 18, Color.WHITE)
 	descrizione.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	riga.add_child(descrizione)
-	riga.add_child(SegniGiocatore.umore(umore))
-	riga.add_child(TemaPixel.etichetta(SegniGiocatore.TESTO_UMORE[umore], 18, Color.WHITE))
+	if provenienza == "":
+		var umore: String = Tifosi.mood_key(sv, p)
+		riga.add_child(SegniGiocatore.umore(umore))
+		riga.add_child(TemaPixel.etichetta(SegniGiocatore.TESTO_UMORE[umore], 18, Color.WHITE))
+	else:
+		descrizione.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		descrizione.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dati.add_child(riga)
 	var voto: HBoxContainer = HBoxContainer.new()
 	voto.add_theme_constant_override("separation", 8)
 	voto.add_child(CartaGiocatore.bollo_ovr(Overall.ovr(p), 14))
-	if not RegolePwa.solo_pwa:
+	if provenienza == "" and not RegolePwa.solo_pwa:
 		var freccia: SegniGiocatore = SegniGiocatore.tendenza(Tendenza.verso(p), Tendenza.nome(p))
 		freccia.name = "tendenza"
 		voto.add_child(freccia)
@@ -96,13 +100,13 @@ static func scelta(p: Dictionary) -> String:
 ## PWA: l'attributi di detailHTML: quanto rende nei tre ruoli, il tratto, le categorie con le barre (il segno bianco e' il limite) e il confronto.
 ## `cambiato` si chiama quando si sceglie un altro compagno.
 static func attributi(sv: StatoCarriera, p: Dictionary, cambiato: Callable) -> Array:
-	var out: Array = gruppi_attributi(p, int(p.get("sk", 0)) >= 3)
+	var out: Array = gruppi_attributi(p, int(p.get("sk", 0)) >= 3, true)
 	out.append_array(_confronto(sv, p, cambiato))
 	return out
 
 
 ## Le valutazioni e le barre della scheda, usate anche in Ultimate Team.
-static func gruppi_attributi(p: Dictionary, sicuro: bool = false) -> Array:
+static func gruppi_attributi(p: Dictionary, sicuro: bool = false, compatto: bool = false) -> Array:
 	var out: Array = []
 	var ruoli: HFlowContainer = HFlowContainer.new()
 	ruoli.add_theme_constant_override("h_separation", 6)
@@ -120,8 +124,10 @@ static func gruppi_attributi(p: Dictionary, sicuro: bool = false) -> Array:
 		out.append(RapportoGiocatore.riga(tr, Color("#e0b3ff")))
 	var colonne: GridContainer = GridContainer.new()
 	colonne.columns = 2
-	colonne.add_theme_constant_override("h_separation", 18)
+	colonne.add_theme_constant_override("h_separation", 10 if compatto else 18)
 	colonne.add_theme_constant_override("v_separation", 6)
+	if compatto:
+		colonne.resized.connect(func() -> void: colonne.columns = 4 if colonne.size.x >= 665 else 2)
 	for c in Allenamenti.CATS:
 		var v: VBoxContainer = VBoxContainer.new()
 		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL

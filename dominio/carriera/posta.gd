@@ -69,7 +69,7 @@ static func al_groups(lista: Array) -> Array:
 	var out: Array = []
 	var by: Dictionary = {}
 	for a in lista:
-		if a.get("act"):
+		if a.get("act") or (a.get("data") is Dictionary and a["data"].has("faseLite")):
 			out.append([a])
 			continue
 		var key: String = "%s|%s|%s" % [a["k"], a["s"], a["r"]]

@@ -15,6 +15,9 @@ static func costruisci(p: PannelliPartita) -> void:
 	var titolo: String = "Vittoria!" if vinto else ("Sconfitta a tavolino" if g.forfeit == true else "Sconfitta")
 	if fin.get("title") is Dictionary:
 		titolo = str(fin["title"]["text"])
+	if fin.get("mny") is Dictionary and CarrieraApp.attiva():
+		_carriera(p, g, fin, titolo)
+		return
 	var largo: float = minf(520.0, p.get_viewport_rect().size.x - 28.0)
 	var col: VBoxContainer = p._apri("", "", largo)
 	var t: Label = TemaPixel.titolo(titolo, 20)
@@ -31,8 +34,6 @@ static func costruisci(p: PannelliPartita) -> void:
 		col.add_child(_migliore(migliori[0]))
 	if str(fin.get("msg", "")) != "":
 		col.add_child(_testo(str(fin["msg"]), 19, Color.WHITE))
-	if fin.get("mny") is Dictionary and CarrieraApp.attiva():
-		col.add_child(conti(fin["mny"]))
 	_crescita(col, fin)
 	if not g.st.is_empty():
 		col.add_child(_statistiche(g, mio, loro))
@@ -40,6 +41,63 @@ static func costruisci(p: PannelliPartita) -> void:
 	if fin.get("hurt") is Array and not (fin["hurt"] as Array).is_empty():
 		col.add_child(_testo("Infortuni: " + ", ".join((fin["hurt"] as Array).map(func(h: Dictionary) -> String: return "%s (%d %s di stop)" % [h["name"], h["inj"], "partite" if h["inj"] > 1 else "partita"])) + ".", 18, TemaPixel.BAD))
 
+
+
+## Le tre pagine condividono il punteggio e il comando di uscita.
+static func _carriera(p: PannelliPartita, g: StatoPartita, fin: Dictionary, titolo: String) -> void:
+	var col := p._apri("", "", 680)
+	col.add_theme_constant_override("separation", 5)
+	var testa := HBoxContainer.new()
+	col.add_child(testa)
+	var esito := TemaPixel.titolo(titolo, 16)
+	esito.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	esito.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	testa.add_child(esito)
+	var avanti := TemaPixel.pulsante("Continua", "go")
+	avanti.pressed.connect(func() -> void:
+		p._chiudi()
+		p.esci_dalla_partita.emit())
+	testa.add_child(avanti)
+	col.add_child(_tabellone(g.my_name, g.opp_name, int(g.score[0]), int(g.score[1])))
+	var barra := HBoxContainer.new()
+	col.add_child(barra)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.custom_minimum_size.y = maxf(100, p.get_viewport_rect().size.y - 174)
+	col.add_child(sc)
+	var pagine: Array[VBoxContainer] = []
+	var gruppo := ButtonGroup.new()
+	for voce in ["Risultato", "Statistiche", "Giocatori"]:
+		var scheda := VBoxContainer.new()
+		scheda.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scheda.visible = pagine.is_empty()
+		sc.add_child(scheda)
+		var b := TemaPixel.pulsante(voce, "sec")
+		b.name = "fine_tab%d" % pagine.size()
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.toggle_mode = true
+		b.button_group = gruppo
+		b.toggled.connect(func(attiva: bool) -> void:
+			TemaPixel.stile_pulsante(b, "acceso" if attiva else "sec")
+			b.add_theme_font_size_override("font_size", 17)
+			scheda.visible = attiva
+			sc.scroll_vertical = 0)
+		b.add_theme_font_size_override("font_size", 17)
+		b.button_pressed = scheda.visible
+		barra.add_child(b)
+		pagine.append(scheda)
+	var migliori := _migliori(p.ses.sim, true)
+	if not migliori.is_empty():
+		pagine[0].add_child(_migliore(migliori[0]))
+	if str(fin.get("msg", "")) != "":
+		pagine[0].add_child(_testo(fin["msg"], 18, TemaPixel.INK))
+	pagine[0].add_child(conti(fin["mny"]))
+	if not g.st.is_empty():
+		pagine[1].add_child(_statistiche(g, g.my_name, g.opp_name, true))
+	_dettagli(p, pagine[1], g, migliori, pagine[2])
+	_crescita(pagine[2], fin)
+	if fin.get("hurt") is Array and not fin["hurt"].is_empty():
+		pagine[2].add_child(_testo("Infortuni: " + ", ".join(fin["hurt"].map(func(h: Dictionary) -> String: return "%s (%d %s di stop)" % [h["name"], h["inj"], "partite" if h["inj"] > 1 else "partita"])) + ".", 18, TemaPixel.BAD))
 
 
 static func _testo(testo: String, misura: int, colore: Color) -> Label:
@@ -83,7 +141,7 @@ static func _tabellone(mio: String, loro: String, a: int, b: int) -> PanelContai
 
 
 ## PWA: overBest. I migliori della tua squadra: mete, assist e difese contano di piu', poi i lanci riusciti.
-static func _migliori(s: MatchSim) -> Array:
+static func _migliori(s: MatchSim, tutti: bool = false) -> Array:
 	var lista: Array = []
 	for q in s.sq:
 		var m: Dictionary = q.m
@@ -101,7 +159,7 @@ static func _migliori(s: MatchSim) -> Array:
 		var voto: float = mete * 3.0 + assist * 3.0 + difese * 3.0 + riusciti * 0.3 + (float(q.xp_last) if q.xp_last != null else 0.0) * 0.1
 		lista.append({"nome": q.label if q.label != "" else q.name, "voto": voto, "g": mete, "a": assist, "b": difese, "c": "%d%%" % int(Js.arrotonda(riusciti / lanci * 100.0)) if lanci > 0.0 else "–"})
 	lista = Js.ordina_stabile(lista, func(a: Dictionary, b: Dictionary) -> float: return b["voto"] - a["voto"])
-	return lista.slice(0, 3)
+	return lista if tutti else lista.slice(0, 3)
 
 
 static func _migliore(x: Dictionary) -> HFlowContainer:
@@ -151,17 +209,25 @@ static func conti(mny: Dictionary) -> PanelContainer:
 
 
 ## #oStats: una barra divisa tra le due squadre (blu la tua, rossa l'avversaria) per ogni voce.
-static func _statistiche(g: StatoPartita, mio: String, loro: String) -> VBoxContainer:
+static func _statistiche(g: StatoPartita, mio: String, loro: String, compatta: bool = false) -> VBoxContainer:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 3)
 	var nomi: HBoxContainer = HBoxContainer.new()
 	nomi.add_child(_nome(mio, 17, BLU))
 	nomi.add_child(_nome(loro, 17, ROSSO, true))
 	v.add_child(nomi)
+	var griglia := GridContainer.new()
+	griglia.add_theme_constant_override("h_separation", 20)
+	griglia.add_theme_constant_override("v_separation", 3)
+	v.add_child(griglia)
+	if compatta:
+		griglia.resized.connect(func() -> void: griglia.columns = 2 if griglia.size.x >= 610 else 1)
 	var pct: Callable = func(t: int) -> String: return "%d%%" % int(Js.arrotonda(g.st["cmp"][t] / g.st["thr"][t] * 100.0)) if g.st["thr"][t] != 0 else "–"
 	for r in [["Lanci riusciti", pct.call(0), pct.call(1)], ["Turnover causati", str(int(g.st["to"][1])), str(int(g.st["to"][0]))], ["Salti vinti", str(int(g.st["jump"][0])), str(int(g.st["jump"][1]))],
 			["Tuffi riusciti", str(int(g.st["dive"][0])), str(int(g.st["dive"][1]))], ["Handblock", str(int(g.st["hb"][0])), str(int(g.st["hb"][1]))], ["Prese mancate", str(int(g.st["drop"][0])), str(int(g.st["drop"][1]))]]:
-		v.add_child(_confronto(r[0], r[1], r[2]))
+		var confronto := _confronto(r[0], r[1], r[2])
+		confronto.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		griglia.add_child(confronto)
 	return v
 
 
@@ -199,7 +265,7 @@ static func _confronto(nome: String, a: String, b: String) -> HBoxContainer:
 
 
 ## PWA: «Dettagli della partita» (overMoreHTML): attacco, difesa, schemi e migliori, che si aprono a richiesta.
-static func _dettagli(p: PannelliPartita, col: VBoxContainer, g: StatoPartita, migliori: Array) -> void:
+static func _dettagli(p: PannelliPartita, col: VBoxContainer, g: StatoPartita, migliori: Array, giocatori: VBoxContainer = null) -> void:
 	var apri: Button = Button.new()
 	apri.text = "▸ Dettagli della partita"
 	apri.flat = true
@@ -210,7 +276,8 @@ static func _dettagli(p: PannelliPartita, col: VBoxContainer, g: StatoPartita, m
 	apri.add_theme_color_override("font_color", TemaPixel.INTESTAZIONE)
 	col.add_child(apri)
 	var box: VBoxContainer = VBoxContainer.new()
-	box.visible = false
+	apri.visible = giocatori == null
+	box.visible = giocatori != null
 	col.add_child(box)
 	apri.pressed.connect(func() -> void:
 		box.visible = not box.visible
@@ -233,16 +300,16 @@ static func _dettagli(p: PannelliPartita, col: VBoxContainer, g: StatoPartita, m
 	var tab: GridContainer = GridContainer.new()
 	tab.columns = 5
 	tab.add_theme_constant_override("h_separation", 12)
-	for h in ["Migliori", "Mete", "Assist", "Difese", "Lanci"]:
+	for h in [("Giocatori" if giocatori != null else "Migliori"), "Mete", "Assist", "Difese", "Lanci"]:
 		tab.add_child(TemaPixel.etichetta(h, 16, Color("#dde6f1")))
 	tab.get_child(0).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for i in migliori.size():
 		var x: Dictionary = migliori[i]
 		for v in [("★ " if i == 0 else "") + str(x["nome"]), str(x["g"]), str(x["a"]), str(x["b"]), str(x["c"])]:
-			var cella: Label = TemaPixel.etichetta(v, 18, TemaPixel.INK)
+			var cella: Label = TemaPixel.etichetta(v, 18, TemaPixel.ACCENT if i == 0 and giocatori != null else TemaPixel.INK)
 			cella.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			tab.add_child(cella)
-	box.add_child(tab)
+	(giocatori if giocatori != null else box).add_child(tab)
 
 
 static func _crescita(col: VBoxContainer, fin: Dictionary) -> void:

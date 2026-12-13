@@ -35,6 +35,8 @@ func _voci(sv: StatoCarriera) -> Array:
 
 ## La pagina con cui si apre: la fase in corso.
 func _iniziale(sv: StatoCarriera) -> String:
+	if Js.vero(sv.d.get("done")):
+		return "tab"
 	if Mondo.is_us(sv) and sv.d["us"]["ph"] in ["nat", "done"]:
 		return "nat"
 	if Mondo.is_ln(sv) and sv.d["ln"]["ph"] != "grp":
@@ -42,14 +44,16 @@ func _iniziale(sv: StatoCarriera) -> String:
 	return "tab"
 
 
-## PWA: renderEvent. Tutto scorre insieme: le schede delle competizioni, il riepilogo a stagione chiusa, le linguette e la pagina.
+## Le schede e il passaggio di stagione restano sopra il contenuto scorrevole.
 func _mostra() -> void:
 	svuota()
 	var sv: StatoCarriera = CarrieraApp.sv
 	var scorri: ScrollContainer = ScrollContainer.new()
 	scorri.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scorri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	corpo.add_child(scorri)
+	var barra := HBoxContainer.new()
+	barra.add_theme_constant_override("separation", 6)
+	corpo.add_child(barra)
 	var dentro: VBoxContainer = VBoxContainer.new()
 	dentro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dentro.add_theme_constant_override("separation", 8)
@@ -60,26 +64,35 @@ func _mostra() -> void:
 	aria.add_child(dentro)
 	var schede: Control = _schede_competizioni(sv)
 	if schede != null:
-		dentro.add_child(schede)
+		schede.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		barra.add_child(schede)
 	var europa: bool = _europa_aperta(sv) and sv.event == "eu"
 	var riepilogo: bool = not europa and sv.event == "camp" and Js.vero(sv.d.get("done")) and sv.d.get("next") is Dictionary
+	var voci: Array = _voci(sv)
+	if not voci.any(func(v: Array) -> bool: return v[0] == _scheda):
+		_scheda = _iniziale(sv)
 	if europa:
 		_scheda = "eu"
 	elif riepilogo:
-		dentro.add_child(SchedaFineStagione.crea(sv, _mostra))
+		var avanti := SchedaFineStagione.pulsante_avanti(sv, _mostra)
+		avanti.custom_minimum_size = Vector2(220, 36)
+		avanti.add_theme_font_size_override("font_size", 17)
+		barra.add_child(avanti)
+		if _scheda == "tab":
+			dentro.add_child(SchedaFineStagione.crea(sv, _mostra))
 	if not europa:
-		var voci: Array = _voci(sv)
-		if not voci.any(func(v: Array) -> bool: return v[0] == _scheda):
-			_scheda = _iniziale(sv)
-		dentro.add_child(_linguette(voci, _scheda, func(k: String) -> void: _scheda = k))
+		corpo.add_child(_linguette(voci, _scheda, func(k: String) -> void: _scheda = k))
 		if _scheda == "tab":
 			var seconda: Control = _scelta_girone(sv)
 			if seconda != null:
-				dentro.add_child(seconda)
-	_archivio_premi(dentro, sv, 1 if riepilogo else 0)
+				corpo.add_child(seconda)
+	corpo.add_child(scorri)
+	barra.visible = barra.get_child_count() > 0
 	var pagina: Control = _pagina(sv)
 	pagina.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dentro.add_child(pagina)
+	if not europa and _scheda == ("rank" if Mondo.is_us(sv) else "tab"):
+		_archivio_premi(dentro, sv, 1 if riepilogo else 0)
 
 
 func _archivio_premi(dove: VBoxContainer, sv: StatoCarriera, da: int) -> void:
@@ -198,7 +211,7 @@ func _pagina(sv: StatoCarriera) -> Control:
 func _linguette(voci: Array, attiva: String, scelta: Callable, piccole: bool = false) -> Control:
 	var barra: ScrollContainer = ScrollContainer.new()
 	barra.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	barra.custom_minimum_size = Vector2(0, 40)
+	barra.custom_minimum_size = Vector2(0, 34)
 	var tab: HBoxContainer = HBoxContainer.new()
 	tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tab.add_theme_constant_override("separation", 6)

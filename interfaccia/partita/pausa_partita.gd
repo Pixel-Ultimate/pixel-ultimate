@@ -23,7 +23,7 @@ static func _colonna(dove: HBoxContainer, quota: float) -> VBoxContainer:
 	var c: VBoxContainer = VBoxContainer.new()
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	c.size_flags_stretch_ratio = quota
-	c.add_theme_constant_override("separation", 7)
+	c.add_theme_constant_override("separation", 3)
 	dove.add_child(c)
 	return c
 
@@ -39,13 +39,13 @@ static func _tasto(dove: VBoxContainer, testo: String, tipo: String, alto: float
 
 
 static func _azioni(pannelli: PannelliPartita, dove: VBoxContainer) -> void:
-	_tasto(dove, "Riprendi", "go", 60, 26, pannelli.riprendi_da_pausa)
+	_tasto(dove, "Riprendi", "go", 46, 26, pannelli.riprendi_da_pausa)
 	if pannelli.puo_sospendere:   # PWA: paSusp
-		_tasto(dove, "Sospendi e continua più tardi", "sec", 42, 19, pannelli.sospendi_da_pausa)
-	var seg: Button = _tasto(dove, "Segnala un problema", "sec", 42, 19, func() -> void: pannelli.segnala_chiesto.emit())   # PWA: paSeg
+		_tasto(dove, "Sospendi e continua più tardi", "sec", 38, 19, pannelli.sospendi_da_pausa)
+	var seg: Button = _tasto(dove, "Segnala un problema", "sec", 38, 19, func() -> void: pannelli.segnala_chiesto.emit())   # PWA: paSeg
 	seg.name = "segnala_problema"
 	pannelli.riga_segnalazione(dove)
-	_tasto(dove, "Abbandona la partita", "pericolo", 42, 19, pannelli.abbandona)
+	_tasto(dove, "Abbandona la partita", "pericolo", 38, 19, pannelli.abbandona)
 
 
 ## PWA: pauseBoard(). Stemmi, sigle e punteggio, poi lanci riusciti, turnover causati e prese mancate.

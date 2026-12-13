@@ -64,7 +64,7 @@ func _giro(nome: String, seme: int, trofeo: String) -> void:
 	_premi(club, "Strutture e conti")
 	await albero.process_frame
 	var conti: Array[String] = _testi(club)
-	ok("%s: Strutture e conti mostra bilancio e storico" % nome, conti.has("Bilancio previsionale") and conti.has("Conti delle partite"))
+	ok("%s: Strutture e conti mostra bilancio e storico" % nome, conti.has("Bilancio previsionale") and club.find_child("mostra_conti", true, false) != null)
 	_premi(club, "Staff")
 	await albero.process_frame
 	ok("%s: Staff ha lo staff tecnico" % nome, _testi(club).any(func(t: String) -> bool: return t == "Staff tecnico"))

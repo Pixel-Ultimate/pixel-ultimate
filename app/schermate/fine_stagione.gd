@@ -5,7 +5,24 @@ extends RefCounted
 
 
 ## `ridisegna` si chiama dopo che e' partita la stagione nuova o l'EUCF. Sotto la scheda: la spiegazione della «i» e i premi, che si aprono sul posto.
-static func crea(sv: StatoCarriera, ridisegna: Callable) -> VBoxContainer:
+static func pulsante_avanti(sv: StatoCarriera, ridisegna: Callable) -> Button:
+	var europa: bool = Eucf.eu_before_new_season(sv)
+	var avanti: Button = TemaPixel.pulsante(("Vai all’EUCF" if Eucf.eu_active(sv) else "Gioca l’EUCF") if europa else "Inizia la nuova stagione", "go")
+	avanti.name = "avanti"
+	avanti.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	avanti.custom_minimum_size.y = 54.0
+	avanti.add_theme_font_size_override("font_size", 23)
+	avanti.pressed.connect(func() -> void:
+		if europa:
+			Eucf.open_season_europe(sv, CarrieraApp.ctx)
+		elif GiroStagione.new_season(sv, CarrieraApp.ctx):
+			CarrieraApp.messaggio = "Comincia la stagione %d." % sv.season
+		CarrieraApp.salva()
+		ridisegna.call())
+	return avanti
+
+
+static func crea(sv: StatoCarriera, _ridisegna: Callable) -> VBoxContainer:
 	var nx: Dictionary = sv.d["next"]
 	var storia: Array = sv.d.get("hist", [])
 	var hx: Variant = storia[0] if not storia.is_empty() else null
@@ -17,7 +34,7 @@ static func crea(sv: StatoCarriera, ridisegna: Callable) -> VBoxContainer:
 	tutto.add_theme_constant_override("separation", 8)
 	var p: PanelContainer = PanelContainer.new()
 	var vinta: bool = Js.vero(nx.get("tit"))
-	var stile: StyleBoxFlat = TemaPixel.riquadro(Color("#2a2410") if vinta else Color("#304564"), TemaPixel.ACCENT if vinta else Color.BLACK, 3, Vector2(12, 10))
+	var stile: StyleBoxFlat = TemaPixel.riquadro(Color("#2a2410") if vinta else Color("#304564"), TemaPixel.ACCENT if vinta else Color.BLACK, 3, Vector2(10, 4))
 	p.add_theme_stylebox_override("panel", stile)
 	if not vinta:   # .endc: senza titolo solo il bordo sinistro e' oro
 			p.draw.connect(func() -> void: p.draw_rect(Rect2(0, 0, 3, p.size.y), TemaPixel.ACCENT))
@@ -46,36 +63,23 @@ static func crea(sv: StatoCarriera, ridisegna: Callable) -> VBoxContainer:
 			var preso: bool = Js.vero(nx.get("objOk"))
 			pastiglie.add_child(_pastiglia("Sponsor", ("+%d crediti" % int(nx.get("objPay", sv.d["obj"]["reward"]))) if preso else "nessun bonus", TemaPixel.GOOD if preso else Color("#ff9a8a")))
 	pastiglie.add_child(_pastiglia("Saldo attuale", "%d crediti" % int(Js.arrotonda(float(sv.cash))), TemaPixel.INK))
-	if hx is Dictionary and Js.vero(hx.get("mvp")):
-		pastiglie.add_child(_pastiglia("MVP", "%s (%s)" % [hx["mvp"], Traduttore.tr_testo(str(hx.get("mvpS", "")))], TemaPixel.INK))
 	var destra: VBoxContainer = VBoxContainer.new()
-	destra.custom_minimum_size.x = 270.0
+	destra.custom_minimum_size.x = 220.0
 	destra.alignment = BoxContainer.ALIGNMENT_CENTER
 	destra.add_theme_constant_override("separation", 6)
 	riga.add_child(destra)
-	var avanti: Button = TemaPixel.pulsante(("Vai all’EUCF" if Eucf.eu_active(sv) else "Gioca l’EUCF") if europa else "Inizia la nuova stagione", "go")
-	avanti.name = "avanti"
-	avanti.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	avanti.custom_minimum_size.y = 54.0
-	avanti.add_theme_font_size_override("font_size", 23)
-	avanti.pressed.connect(func() -> void:
-		if europa:
-			Eucf.open_season_europe(sv, CarrieraApp.ctx)
-		elif GiroStagione.new_season(sv, CarrieraApp.ctx):
-			CarrieraApp.messaggio = "Comincia la stagione %d." % sv.season
-		CarrieraApp.salva()
-		ridisegna.call())
-	destra.add_child(avanti)
+	if hx is Dictionary and Js.vero(hx.get("mvp")):
+		var mvp := _pastiglia("MVP", "%s (%s)" % [hx["mvp"], Traduttore.tr_testo(str(hx.get("mvpS", "")))], TemaPixel.INK)
+		var valore: Label = mvp.get_child(0).get_child(1)
+		valore.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		destra.add_child(mvp)
 	var nota: HBoxContainer = HBoxContainer.new()
 	nota.alignment = BoxContainer.ALIGNMENT_CENTER
 	nota.add_theme_constant_override("separation", 6)
 	destra.add_child(nota)
 	var detto: Label = _testo("Concludi l’EUCF per iniziare il prossimo campionato." if europa else "Tutti invecchiano di un anno", 16, Color("#d1deec"))
 	detto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if europa:
-		detto.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	else:
-		detto.autowrap_mode = TextServer.AUTOWRAP_OFF
+	detto.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nota.add_child(detto)
 	if not europa:
 		var i: Button = TemaPixel.pulsante("i", "sec")
@@ -105,7 +109,7 @@ static func premi(stagione: Dictionary, titolo_lega: String, titolo: String) -> 
 	riga.name = "premi_stagione"
 	riga.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	riga.add_theme_font_size_override("font_size", 20)
-	var segno: Label = TemaPixel.etichetta("+", 12, TemaPixel.ACCENT, true)
+	var segno: Label = TemaPixel.etichetta("▼", 19, TemaPixel.ACCENT)
 	segno.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	segno.offset_left = -26.0
 	segno.offset_right = -12.0
@@ -125,7 +129,7 @@ static func premi(stagione: Dictionary, titolo_lega: String, titolo: String) -> 
 		if elenco.get_child_count() == 0:
 			_contenuto_premi(elenco, stagione, titolo_lega)
 		elenco.visible = not elenco.visible
-		segno.text = "–" if elenco.visible else "+"
+		segno.text = "▲" if elenco.visible else "▼"
 		for stato in ["normal", "hover", "pressed"]:
 			riga.add_theme_stylebox_override(stato, aperta if elenco.visible else chiusa))
 	return gruppo

@@ -155,7 +155,7 @@ static func riprendi(sv: StatoCarriera, sim: MatchSim) -> bool:
 	g.tmo = (s["tmo"] as Array).duplicate() if s.get("tmo") is Array else [0, 0]   # il timeout gia' usato resta usato
 	g.mom_pt = float(s.get("mom", 0))
 	g.ath = _copia(s["ath"]) if s.get("ath") != null else [{}, {}]
-	g.target = float(Durata.len_ok(int(s["tg"])))   # la partita sospesa finisce al punteggio con cui era cominciata, anche se nel frattempo hai cambiato la durata
+	g.target = float(Durata.len_salvata(int(s["tg"])))   # la partita sospesa finisce al punteggio con cui era cominciata, anche se nel frattempo hai cambiato la durata
 	g.score = (s["score"] as Array).duplicate()
 	g.point_no = float(s["pno"])
 	g.half_done = bool(s["half"])

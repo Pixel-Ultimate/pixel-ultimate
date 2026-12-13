@@ -92,7 +92,7 @@ func test_giro_della_carriera() -> void:
 	(allenatore.find_children("*", "LineEdit", true, false)[1] as LineEdit).text_changed.emit("Pilota")
 	_premi(allenatore, "Difficile")
 	await albero.process_frame
-	ok("scegliere la difficolta' ne mostra la spiegazione", _testi(allenatore).any(func(x: String) -> bool: return x.begins_with("Allenamenti una volta ogni 3 partite")), "; ".join(_testi(allenatore)))
+	ok("scegliere la difficolta' ne mostra la spiegazione", _testi(allenatore).any(func(x: String) -> bool: return x.begins_with("Allenamenti una volta ogni 2 partite")), "; ".join(_testi(allenatore)))
 	CarrieraApp.slot = 2
 	_premi(allenatore, "Inizia la carriera")
 	for i in 300:
@@ -169,7 +169,14 @@ func test_programma_automatico_al_ritorno_in_partita() -> void:
 		p["tr"] = false
 	casa.call("_mostra")
 	await albero.process_frame
-	ok("a Medio dopo una sola partita aspetta la prossima sessione", not Js.vero(sv.d.get("tTeam")))
+	ok("a Medio dopo una partita si allena di nuovo", Js.vero(sv.d.get("tTeam")))
+	sv.d["diff"] = "hard"
+	sv.d["tTeam"] = false
+	for p in sv.squad:
+		p["tr"] = false
+	casa.call("_mostra")
+	await albero.process_frame
+	ok("a Difficile dopo una partita aspetta la prossima sessione", not Js.vero(sv.d.get("tTeam")))
 	sv.d["played"] = int(Forza.car_diff(sv)["n"])
 	casa.call("_mostra")
 	await albero.process_frame
@@ -258,19 +265,27 @@ func test_rosa_e_decisioni() -> void:
 	var allen: Control = _scena("res://app/schermate/carriera_allenamento.tscn")
 	await albero.process_frame
 	ok("l'allenamento propone gli indirizzi", _pulsanti(allen).any(func(t: String) -> bool: return t.begins_with("Recupero")) and _pulsanti(allen).any(func(t: String) -> bool: return t.begins_with("Lancio") or t.begins_with("Tecnic")), "; ".join(_pulsanti(allen).slice(0, 8)))
-	(allen.find_child("indirizzo_tec", true, false) as Button).pressed.emit()
+	for coppia in [["dif", "scudo"], ["tat", "occhio"], ["rec", "sonno"]]:
+		var seduta := allen.find_child("indirizzo_" + coppia[0], true, false)
+		var icone := seduta.find_children("*", "", true, false).filter(func(n: Node) -> bool: return n is IconaSezione)
+		ok("icona allenamento " + coppia[0], icone.size() == 1 and icone[0].nome == coppia[1])
+	ok("Tattica indica visione e affiatamento", _testi(allen).has("Visione, affiatamento di squadra"))
+	(allen.find_child("indirizzo_dif", true, false) as Button).pressed.emit()
 	await albero.process_frame
-	ok("scegliere un indirizzo mostra l'anteprima e chiede di avviare", allen.find_child("conferma_seduta", true, false) != null and _testi(allen).any(func(x: String) -> bool: return x.contains("punti attesi")) and _pulsanti(allen).has("Avvia") and _pulsanti(allen).has("Annulla") and not Js.vero(sv.d.get("tTeam")), "; ".join(_testi(allen).slice(0, 12)))
-	_premi(allen, "Annulla")
+	ok("la stima indica i punti attributo e non avvia la seduta", allen.find_child("conferma_seduta", true, false) != null and _testi(allen).any(func(x: String) -> bool: return x.contains("Punti attributo")) and allen.find_child("energia_squadra", true, false) != null and not Js.vero(sv.d.get("tTeam")))
+	ok("la scheda squadra non mostra la lista individuale", allen.find_child("giocatore0", true, false) == null)
+	(allen.find_child("linguetta_individuali", true, false) as Button).pressed.emit()
 	await albero.process_frame
-	ok("«Annulla» toglie la conferma", allen.find_child("conferma_seduta", true, false) == null)
 	(allen.find_child("giocatore0", true, false) as Button).pressed.emit()
 	await albero.process_frame
-	ok("toccare un giocatore apre i lavori individuali", _testi(allen).any(func(x: String) -> bool: return x.begins_with("Lavoro individuale")) and _testi(allen).any(func(x: String) -> bool: return x.begins_with("1 selezionato")), "; ".join(_testi(allen).slice(0, 12)))
+	ok("la selezione permette la seduta individuale", allen.find_child("avvia_seduta", true, false) != null and allen.get("_selezionati") == [0])
 	var acceso_prima: bool = AllenamentiCarriera.prog_of(sv)["on"]
+	(allen.find_child("apri_programma", true, false) as Button).pressed.emit()
+	await albero.process_frame
+	ok("aprire il programma non lo attiva", allen.find_child("programma", true, false) != null and acceso_prima == AllenamentiCarriera.prog_of(sv)["on"] and not Js.vero(sv.d.get("tTeam")))
 	(allen.find_child("linguetta_squadra", true, false) as Button).pressed.emit()
 	await albero.process_frame
-	ok("la linguetta «Squadra» torna alla seduta di tutta la squadra, con il programma automatico", _testi(allen).has("Tutta la squadra") and allen.find_child("programma", true, false) != null and acceso_prima == AllenamentiCarriera.prog_of(sv)["on"])
+	ok("tornando a Squadra la selezione individuale si azzera", allen.get("_selezionati").is_empty() and allen.find_child("indirizzo_tec", true, false) != null)
 	allen.set("_scelta", "rec")
 	allen.call("_mostra")
 	await albero.process_frame

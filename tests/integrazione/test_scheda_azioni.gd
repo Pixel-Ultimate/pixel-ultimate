@@ -58,6 +58,8 @@ func test_scheda() -> void:
 	var allenamento: Control = load("res://app/schermate/carriera_allenamento.tscn").instantiate()
 	albero.root.add_child(allenamento)
 	await albero.process_frame
+	(allenamento.find_child("linguetta_individuali", true, false) as Button).pressed.emit()
+	await albero.process_frame
 	for i in 4:
 		var riga: Node = allenamento.find_child("giocatore%d" % i, true, false)
 		(riga.find_child("priorita", true, false) as Button).pressed.emit()

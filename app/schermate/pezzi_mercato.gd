@@ -17,7 +17,7 @@ const INFO: Array[String] = [
 	"L’elenco si rinnova ogni 5 giornate. Per cedere un giocatore apri la sua scheda in Squadra."]
 
 
-## `c`: {m, sv, volto, perche (vuoto = si puo' comprare), pot, aperta, scarto, al_posto_di}.
+## `c`: {m, sv, volto, perche (vuoto = si puo' comprare), pot, scarto, al_posto_di}.
 static func carta(c: Dictionary) -> PanelContainer:
 	var m: Dictionary = c["m"]
 	var o: Dictionary = m["o"]
@@ -27,14 +27,14 @@ static func carta(c: Dictionary) -> PanelContainer:
 	p.custom_minimum_size = Vector2(LARGA, 0)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not _bordi.has(pos):
-		var stile: StyleBoxFlat = TemaPixel.riquadro(FONDO, Color(CartaGiocatore.COL_RUOLO.get(pos, "#2f7bff")), 2, Vector2(8, 7))
+		var stile: StyleBoxFlat = TemaPixel.riquadro(FONDO, Color(CartaGiocatore.COL_RUOLO.get(pos, "#2f7bff")), 2, Vector2(7, 4))
 		stile.shadow_color = Color.BLACK
 		stile.shadow_size = 1
 		stile.shadow_offset = Vector2(0, 3)
 		_bordi[pos] = stile
 	p.add_theme_stylebox_override("panel", _bordi[pos])
 	var v: VBoxContainer = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 5)
+	v.add_theme_constant_override("separation", 2)
 	p.add_child(v)
 	var testa: HBoxContainer = HBoxContainer.new()
 	testa.add_theme_constant_override("separation", 8)
@@ -44,26 +44,15 @@ static func carta(c: Dictionary) -> PanelContainer:
 		_cornice = TemaPixel.riquadro(Color(0, 0, 0, 0.25), Color.BLACK, 2, Vector2.ZERO)
 	cornice.add_theme_stylebox_override("panel", _cornice)
 	cornice.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cornice.add_child(Ritratti.controllo(c["volto"], 56, sv.team))
+	cornice.add_child(Ritratti.controllo(c["volto"], 46, sv.team))
 	testa.add_child(cornice)
 	var t: VBoxContainer = VBoxContainer.new()
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.add_theme_constant_override("separation", -3)
 	testa.add_child(t)
-	var tratto: String = str(Tratti.TRAITS[o["trait"]][0]) if Js.vero(o.get("trait")) and Tratti.TRAITS.has(o["trait"]) else ""
 	t.add_child(_due_righe("%s%s" % [str(o.get("label", o.get("n"))), "  ★" if m.get("star") else ""], 19, TemaPixel.INK))
-	if tratto != "":
-		t.add_child(_due_righe(tratto, 13, TemaPixel.ACCENT))
-	var origine: String = (" (%s)" % m["from"]) if Js.vero(m.get("from")) else ((" · %s" % m["nat"]) if Js.vero(m.get("nat")) else "")
-	var chi: Label = _testo("%s · %d anni · %s%s" % [Overall.POS_NAME[pos], int(o["age"]), m["kind"], origine], 14, Color("#d1deec"))
-	chi.add_theme_constant_override("line_spacing", -3)
-	t.add_child(chi)   # tutta: con due righe al massimo la squadra di provenienza restava a metà parola sugli schermi stretti
-	if Js.vero(m.get("mot")) and Tifosi.MOT.has(m["mot"]):
-		var blocco: String = Mercato.mot_block(sv, m)
-		var motivo: Label = _testo("%s%s" % [Tifosi.MOT[m["mot"]][0], (": " + blocco.to_lower()) if blocco != "" else ""], 14, Color("#ff9a8a") if blocco != "" else Color("#7fd8ff"))
-		motivo.add_theme_constant_override("line_spacing", -3)
-		t.add_child(motivo)   # tutta: con due righe al massimo «vuole un posto da titolare» restava a meta'
-	testa.add_child(CartaGiocatore.bollo_ovr(c["ovr"], 18))
+	t.add_child(_testo("%s · %d" % [Traduttore.tr_testo(Overall.POS_NAME[pos]), int(o["age"])], 16, RiquadriCasa.SCRITTA))
+	testa.add_child(CartaGiocatore.bollo_ovr(c["ovr"], 22))
 	# la griglia dà a tutte le carte di una riga l'altezza della più alta (nome o motivazione su più righe):
 	# lo spazio elastico porta potenziale, prezzo e pulsanti in fondo, allineati da una carta all'altra
 	var spinta: Control = Control.new()
@@ -91,7 +80,7 @@ static func carta(c: Dictionary) -> PanelContainer:
 	var azioni: HBoxContainer = HBoxContainer.new()
 	azioni.add_theme_constant_override("separation", 6)
 	v.add_child(azioni)
-	var dettagli: Button = TemaPixel.pulsante("Chiudi" if c["aperta"] else "Dettagli", "sec")
+	var dettagli: Button = TemaPixel.pulsante("Dettagli", "sec")
 	dettagli.name = "dettagli"
 	var perche: String = c["perche"]
 	var compra: Button = TemaPixel.pulsante("Acquista" if perche == "" else perche, "go" if perche == "" else "sec")
@@ -102,36 +91,50 @@ static func carta(c: Dictionary) -> PanelContainer:
 		b.custom_minimum_size = Vector2(0, 36)
 		b.add_theme_font_size_override("font_size", 16)
 		azioni.add_child(b)
-	if c["aperta"]:
-		v.add_child(dettagli(sv, m))
 	return p
 
 
-## PWA: .mdt. Compatibilita' tattica, motivazione, rapporto dell'osservatore e confronto con il titolare piu' debole.
+## Compatibilità tattica, motivazione e rapporto dell’osservatore.
 static func dettagli(sv: StatoCarriera, m: Dictionary) -> Control:
 	var o: Dictionary = m["o"]
-	var col: VBoxContainer = VBoxContainer.new()
-	col.name = "aperti"
-	col.add_child(_testo("%s: %s." % [Traduttore.tr_testo("Compatibilità tattica"), Traduttore.tr_testo(RapportoGiocatore.FIT_TXT[Mercato.fit_of(sv, o)])], 15, RiquadriCasa.SCRITTA))
+	var col: VBoxContainer = PezziClub.scheda("Rapporto dell’osservatore")
+	var pannello: PanelContainer = col.get_parent() as PanelContainer
+	pannello.name = "rapporto_mercato"
+	var compatibilita: int = Mercato.fit_of(sv, o)
+	var giudizio: String = "Buona: inserimento rapido." if compatibilita > 0 else ("Bassa: serve più tempo per inserirsi." if compatibilita < 0 else "Neutra.")
+	col.add_child(_testo("%s: %s" % [Traduttore.tr_testo("Compatibilità tattica"), Traduttore.tr_testo(giudizio)], 15, RiquadriCasa.SCRITTA))
 	if Js.vero(m.get("mot")) and Tifosi.MOT.has(m["mot"]):
 		col.add_child(_testo("%s: %s (%s)." % [Traduttore.tr_testo("Motivazione"), Traduttore.tr_testo(Tifosi.MOT[m["mot"]][0]).to_lower(), Traduttore.tr_testo(Tifosi.MOT[m["mot"]][1])], 15, RiquadriCasa.SCRITTA))
-	for riga in RapportoGiocatore.righe_osservatore(sv, o):
-		col.add_child(RapportoGiocatore.riga(riga, TemaPixel.INK, 15))
-	var al_massimo: bool = int(o.get("sk", 0)) >= 3
+	var osservazioni: int = int(o.get("sk", 0))
+	if osservazioni == 0:
+		col.add_child(_testo("Fai una prima osservazione per sbloccare il rapporto.", 15, TemaPixel.INK))
+	else:
+		for riga in RapportoGiocatore.righe_osservatore(sv, o):
+			col.add_child(RapportoGiocatore.riga(riga, TemaPixel.INK, 15))
+	var al_massimo: bool = osservazioni >= 3
 	var osserva: Button = TemaPixel.pulsante("Osservato al massimo" if al_massimo else "Osserva · %d crediti" % Mercato.scout_cost(sv, o), "sec")
 	osserva.name = "osserva"
 	osserva.disabled = al_massimo or sv.cash < Mercato.scout_cost(sv, o)
 	osserva.add_theme_font_size_override("font_size", 15)
 	col.add_child(osserva)
 	col.add_child(_testo("Ogni osservazione riduce l’incertezza sul potenziale.", 13, RiquadriCasa.PICCOLA))
-	for riga in col.get_children():
-		if riga is Label:
-			(riga as Label).add_theme_constant_override("line_spacing", -4)
+	return pannello
+
+
+static func confronto(sv: StatoCarriera, o: Dictionary) -> Control:
 	var titolare: Variant = ProgressioneClub.cmp_target(sv, o)
-	if titolare != null:
-		col.add_child(_testo("%s %s, %s" % [Traduttore.tr_testo("Confronto con"), Notizie.pname(titolare), Traduttore.tr_testo("il titolare più debole nel ruolo")], 15, TemaPixel.ACCENT))
-		col.add_child(RapportoGiocatore.confronto(o, titolare, str(o.get("label", o.get("n"))), Notizie.pname(titolare), true))
-	return col
+	var col: VBoxContainer = PezziClub.scheda("Attributi")
+	if titolare == null:
+		for pezzo in SchedaGiocatore.gruppi_attributi(o):
+			col.add_child(pezzo)
+	else:
+		var nome: String = Notizie.pname(titolare)
+		col.add_child(_testo("%s %s, %s" % [Traduttore.tr_testo("Confronto con"), nome, Traduttore.tr_testo("il titolare più debole nel ruolo")], 15, TemaPixel.MUTE))
+		var tabella: GridContainer = RapportoGiocatore.confronto(o, titolare, str(o.get("label", o.get("n"))), nome, true)
+		for i in range(0, tabella.get_child_count(), tabella.columns):
+			(tabella.get_child(i) as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(tabella)
+	return col.get_parent() as Control
 
 
 ## PWA: .rchk. La casella con la scritta accanto, tutta da toccare.

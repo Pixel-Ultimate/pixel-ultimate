@@ -82,7 +82,7 @@ static func crea(rng: Rng, team: String, dimensione: int, tipo: String, d: int, 
 	for g in gruppi(team, tipo):
 		pool.append_array(_mescola(rng, g[0]))
 	var primo: Array = [team] + pool.slice(0, dimensione - 1)
-	attuale = {"team": team, "size": dimensione, "d": d, "len": lunghezza if [7, 11, 15].has(lunghezza) else Campo.MATCH_TARGET, "rounds": [_mescola(rng, primo)], "res": [], "st": "play", "champ": ""}
+	attuale = {"team": team, "size": dimensione, "d": d, "len": Durata.len_ok(lunghezza), "rounds": [_mescola(rng, primo)], "res": [], "st": "play", "champ": ""}
 	salva()
 
 
@@ -186,7 +186,7 @@ static func carica() -> Error:
 				return ERR_INVALID_DATA
 	d["size"] = int(d.get("size", 8))
 	d["d"] = int(d.get("d", 0))
-	d["len"] = int(d.get("len", 7))
+	d["len"] = Durata.len_salvata(int(d.get("len", Campo.MATCH_TARGET)))
 	var res: Array = []
 	for r in d.get("res", []):
 		var rr: Array = []

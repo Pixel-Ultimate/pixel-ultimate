@@ -156,6 +156,7 @@ func apri_pausa() -> void:
 func _ricostruisci_pausa() -> void:
 	var g: StatoPartita = _g()
 	var col: VBoxContainer = _apri("Pausa", "%s · meta %d" % [_punteggio(), int(g.point_no)], minf(660.0, get_viewport_rect().size.x - 28.0))
+	col.add_theme_constant_override("separation", 3)
 	_pausa = true
 	var testa: Label = col.get_child(0)
 	testa.add_theme_font_override("font", TemaPixel.font(TemaPixel.FONT_NUMERI))

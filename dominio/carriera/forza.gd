@@ -8,8 +8,8 @@ const LINE_REF: float = 3.0
 const MOR_ALTO: float = 70.0   # da qui il morale e' «alto»: allenamenti piu' produttivi, meno richieste di premi, imprevisti positivi
 const CAR_DIFF: Dictionary = {
 	"easy": {"name": "Facile", "n": 1, "ai": 0, "txt": "Allenamenti a ogni partita. Avversarie che scelgono in modo semplice."},
-	"med": {"name": "Medio", "n": 2, "ai": 1, "txt": "Allenamenti una volta ogni 2 partite. Avversarie che leggono i mismatch e si adattano un po’ al tuo gioco, con +2 a tutte le statistiche."},
-	"hard": {"name": "Difficile", "n": 3, "ai": 2, "txt": "Allenamenti una volta ogni 3 partite. Avversarie che decidono, si posizionano e reagiscono meglio, con +4 a tutte le statistiche."},
+	"med": {"name": "Medio", "n": 1, "ai": 1, "txt": "Allenamenti a ogni partita. Avversarie che leggono i mismatch e si adattano un po’ al tuo gioco, con +2 a tutte le statistiche."},
+	"hard": {"name": "Difficile", "n": 2, "ai": 2, "txt": "Allenamenti una volta ogni 2 partite. Avversarie che decidono, si posizionano e reagiscono meglio, con +4 a tutte le statistiche."},
 	"xtr": {"name": "Estrema", "n": 3, "ai": 3, "txt": "Avversarie ancora più attente, con +6 a tutte le statistiche; la traiettoria del lancio si vede solo all’inizio."},
 }
 const CAR_DIFF_ORDINE: Array[String] = ["easy", "med", "hard", "xtr"]
@@ -25,11 +25,13 @@ static func car_diff(sv: StatoCarriera) -> Dictionary:
 	if not CAR_DIFF.has(k):
 		k = "easy"
 	var d: Dictionary = (CAR_DIFF[k] as Dictionary).duplicate()
+	if RegolePwa.solo_pwa and k in ["med", "hard"]:
+		d["n"] += 1
 	d["plus"] = Punto.DIFF_PLUS[CAR_DIFF_ORDINE.find(k)]
 	return d
 
 
-## PWA: carLen(). Durata delle partite di carriera: 7, 11 o 15 punti.
+## PWA: carLen(). Durata delle partite di carriera: 5, 7 o 9 punti.
 static func car_len(sv: StatoCarriera) -> int:
 	return Durata.len_ok(sv.int0("len"))
 
