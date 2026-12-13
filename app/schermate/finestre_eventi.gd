@@ -37,8 +37,8 @@ static func scelta(testo: String, prima: bool) -> Button:
 ## La scelta dello sponsor: il suo cartellone sopra le condizioni del contratto (PWA: o[3] di EVT.spons).
 static func scelta_sponsor(offerta: Dictionary, prima: bool) -> SchedaScelta:
 	var dentro: VBoxContainer = VBoxContainer.new()
-	dentro.add_theme_constant_override("separation", 5)
-	var b: SchedaScelta = SchedaScelta.new(dentro, "", Vector2(8, 7))
+	dentro.add_theme_constant_override("separation", 2)
+	var b: SchedaScelta = SchedaScelta.new(dentro, "", Vector2(8, 4))
 	b.name = "sponsor_%s" % offerta["k"]
 	if prima:
 		TemaPixel.stile_pulsante(b, "go")
@@ -116,3 +116,29 @@ static func _lascia_passare(nodo: Node) -> void:
 		(nodo as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for figlio in nodo.get_children():
 		_lascia_passare(figlio)
+
+
+## La stessa intestazione identifica tutte le fasi in Posta e nella finestra.
+static func fase_lite(fase: String, numero: int) -> String:
+	return Traduttore.tr_testo(fase) + ("  #%d" % numero if numero > 0 else "")
+
+
+static func riepilogo_lite(d: Dictionary) -> VBoxContainer:
+	var col: VBoxContainer = VBoxContainer.new()
+	var vendita: bool = d["motivo"] == "Cessione forzata"
+	var titolo: String = Traduttore.tr_testo(d["motivo"])
+	if d["via"] != "":
+		titolo += " · " + str(d["via"])
+	col.add_child(RapportoGiocatore.riga(titolo, TemaPixel.BAD if vendita else TemaPixel.GOOD, 20))
+	if vendita:
+		col.add_child(RapportoGiocatore.riga("Incasso a metà valore: +%d crediti" % int(d["incasso"]), TemaPixel.GOOD, 17))
+	if vendita or d["motivo"] == "Incontro organizzato dal club":
+		col.add_child(RapportoGiocatore.riga("Intervento automatico gratuito", TemaPixel.GOOD, 17))
+	var costo: int = int(d["spesa"])
+	var spesa: String = "Nessuna spesa per interventi" if costo == 0 else "Interventi pagati: −%d crediti" % costo
+	if d["parziale"]:
+		spesa = "Spese registrate: %d crediti. Totale precedente non disponibile." % costo
+	if costo > 0 or d["parziale"] or (not vendita and d["motivo"] != "Incontro organizzato dal club"):
+		col.add_child(RapportoGiocatore.riga(spesa, TemaPixel.INK, 17))
+	col.add_child(RapportoGiocatore.riga("Penalità in campo terminata.", TemaPixel.MUTE, 16))
+	return col

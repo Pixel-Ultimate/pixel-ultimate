@@ -17,6 +17,7 @@ func _init(schermata: SchermataImpostazioni) -> void:
 func costruisci(blocchi: HBoxContainer) -> void:
 	var sv: StatoCarriera = CarrieraApp.sv
 	var questa: VBoxContainer = _schermata.blocco(blocchi, "Questa carriera", 1.25)
+	questa.add_theme_constant_override("separation", 3)
 	var chi: HFlowContainer = HFlowContainer.new()   # ogni pezzo si traduce da solo
 	chi.add_theme_constant_override("h_separation", 5)
 	for pezzo in [sv.team, "·", str(Campionato.SERIES_NAME.get(sv.sr, "")), "·", "stagione %d" % sv.season]:
@@ -38,7 +39,7 @@ func _difficolta(dove: VBoxContainer, sv: StatoCarriera) -> void:
 		b.name = "diff_%s" % k
 		b.pressed.connect(_cambia_difficolta.bind(k))
 		r.add_child(b)
-	_schermata.nota(dove, "Puoi cambiarla quando vuoi: vale dalla prossima partita. I riconoscimenti di una stagione valgono per la difficoltà più bassa giocata in quella stagione.")
+	_schermata.nota(dove, "Dalla prossima partita. Per i premi conta la difficoltà minima della stagione.")
 
 
 ## A stagione in corso, se il cambio sposta il badge della stagione, prima un avviso (CarrieraApp.avviso_difficolta): cosi' nessuno gioca l'anno in Facile
@@ -57,21 +58,18 @@ func _cambia_difficolta(k: String) -> void:
 func _durata(dove: VBoxContainer, sv: StatoCarriera) -> void:
 	dove.add_child(TemaPixel.etichetta("Durata delle partite", 18, TemaPixel.INTESTAZIONE))
 	var lungo: int = Forza.car_len(sv)
-	var testo: String = ""
-	var r: GridContainer = _griglia(dove, Durata.LEN_OPTS.size())
-	for o in Durata.LEN_OPTS:
-		var n: int = o["n"]
-		if n == lungo:
-			testo = str(o["txt"])
-		var b: Button = _scelta("%s · %d" % [o["name"], n], n == lungo)
+	var opzioni: Array = Durata.scelte()
+	var r: GridContainer = _griglia(dove, opzioni.size())
+	for o in opzioni:
+		var n: int = o[0]
+		var b: Button = _scelta(o[1], n == lungo)
 		b.name = "durata_%d" % n
 		b.pressed.connect(func() -> void:
-			CarrieraApp.sv.d["len"] = Durata.len_ok(n)
+			CarrieraApp.sv.d["len"] = n
 			CarrieraApp.salva()
 			_schermata.ridisegna())
 		r.add_child(b)
-	_schermata.nota(dove, testo)
-	_schermata.nota(dove, "Vale dalla prossima partita, anche per quelle simulate e per le altre squadre; l’esperienza di una partita resta la stessa.")
+	_schermata.nota(dove, "Dalla prossima partita per tutti, simulazioni incluse. Esperienza invariata.")
 
 
 func _salvataggi(dove: VBoxContainer) -> void:

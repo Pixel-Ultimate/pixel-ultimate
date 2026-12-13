@@ -5,7 +5,6 @@ extends GuscioSchermata
 ## qRoster: la tua con 9 giocatori almeno, l'avversaria con 7, con lo stesso seme «qm|club».
 
 const DIFFICOLTA: Array = ["Facile", "Medio", "Difficile", "Estrema"]
-const DURATE: Array = [[7, "Arcade · 7"], [11, "Competitiva · 11"], [15, "Lunga · 15"]]
 const NOTE_DIFFICOLTA: Array = ["", "Avversari con +2 a tutte le statistiche.", "Avversari con +4 a tutte le statistiche.", "Traiettoria del lancio solo all’inizio. Avversari con +6 a tutte le statistiche."]
 
 const LEGHE_ORDINE: Array = ["IT", "US", "BE", "FR", "DE", "UK", "IW", "UKW", "BEW", "FRW", "DEW", "UW"]   # come LEAGUES della PWA
@@ -335,7 +334,7 @@ func _disegna(rosa_a_pronta: Array = [], rosa_b_pronta: Array = []) -> void:
 		_impostazioni = _riquadro(_col, "Impostazioni della partita", TemaPixel.ACCENT)
 		_riquadro_impostazioni = _col.get_child(-1) as Control
 		_nota_difficolta = _riga(_impostazioni, "Difficoltà", "d", DIFFICOLTA.map(func(t: String) -> Array: return [DIFFICOLTA.find(t), t]))
-		_riga(_impostazioni, "Durata", "len", DURATE)
+		_riga(_impostazioni, "Durata", "len", Durata.scelte())
 	var vecchio_attacco: Node = _impostazioni.get_node_or_null("attacco")
 	if vecchio_attacco != null:
 		_impostazioni.remove_child(vecchio_attacco)

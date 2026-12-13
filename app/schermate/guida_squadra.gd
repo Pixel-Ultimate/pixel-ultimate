@@ -36,7 +36,8 @@ func _ready() -> void:
 		for riga: String in sezione[1]:
 			var rientro: MarginContainer = MarginContainer.new()
 			rientro.add_theme_constant_override("margin_left", 14)
-			var l: Label = TemaPixel.etichetta("• " + riga, 17, Color("#c4d0e2"))
+			var l: Label = TemaPixel.etichetta("• " + Traduttore.tr_testo(riga), 17, Color("#c4d0e2"))
+			l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			rientro.add_child(l)

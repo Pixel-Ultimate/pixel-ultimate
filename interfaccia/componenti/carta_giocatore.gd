@@ -67,6 +67,8 @@ func _init(d: Dictionary, volto: Control) -> void:
 		cornice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE)
 		foto.add_child(cornice)
 		var bollino: Label = TemaPixel.etichetta(str(d["avviso"]), 8, Color.WHITE, true)
+		bollino.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		bollino.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		bollino.add_theme_stylebox_override("normal", TemaPixel.riquadro(TemaPixel.BAD if d["grave"] else Color("#7f9cc4"), Color.BLACK, 2, Vector2(3, 2)))
 		bollino.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE)
 		bollino.position.y -= 2.0   # sul bordo alto della cornice: il volto resta scoperto

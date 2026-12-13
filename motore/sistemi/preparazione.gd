@@ -340,7 +340,7 @@ func avvia_veloce(nome_a: String, nome_b: String, rosa_a: Array, rosa_b: Array, 
 	g.opp_name = nome_b
 	g.my_name = nome_a
 	new_game()
-	g.target = float(lunghezza if [7, 11, 15].has(lunghezza) else Campo.MATCH_TARGET)
+	g.target = float(Durata.len_salvata(lunghezza))
 	s.vento.roll_wind()
 	g.lvl = [0.0, float(dd)]
 	g.opp_plus = float(Punto.DIFF_PLUS[dd])

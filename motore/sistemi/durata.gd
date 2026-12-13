@@ -1,18 +1,26 @@
 class_name Durata
 extends SistemaSim
-## Durata della partita: arcade 7 mete, competitiva 11, lunga 15. L'half time arriva alla meta' (arrotondata in su). PWA: 17-durata.js.
+## L’intervallo arriva alla metà del punteggio obiettivo, arrotondata in su.
 
-const LEN_OPTS: Array = [{"n": 7, "name": "Arcade", "txt": "Si vince a 7 mete: la partita di sempre, una decina di minuti."},
-	{"n": 11, "name": "Competitiva", "txt": "Si vince a 11 mete: contano di più cambi, energie e linee."},
-	{"n": 15, "name": "Lunga", "txt": "Si vince a 15 mete, come nelle partite vere: una maratona."}]
+const METE: Array[int] = [5, 7, 9]
 
 
-## PWA: lenOk(n).
 static func len_ok(n: int) -> int:
-	for o in LEN_OPTS:
-		if o["n"] == n:
-			return n
-	return Campo.MATCH_TARGET
+	if RegolePwa.solo_pwa:
+		return n if n in [7, 11, 15] else Campo.MATCH_TARGET
+	return n if n in METE else Campo.MATCH_TARGET
+
+
+## Un incontro già iniziato (anche in un torneo) conserva il punteggio originario.
+static func len_salvata(n: int) -> int:
+	return n if n in [6, 8, 11, 15] else len_ok(n)
+
+
+static func scelte() -> Array:
+	var voci: Array = []
+	for n in METE:
+		voci.append([n, "%d punti" % n, ""])
+	return voci
 
 
 ## PWA: halfAt().

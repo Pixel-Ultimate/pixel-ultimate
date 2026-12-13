@@ -67,7 +67,7 @@ func _mostra() -> void:
 	var testo: String = _nota if _nota != "" else TestataRosa.avviso(sv)
 	if testo != "":
 		lista.add_child(TestataRosa.riga_avviso(testo))
-	lista.add_child(_barra_viste())
+
 	var ordine: Array = TestataRosa.ordinati(sv, _ordine)
 	if vista == "tabella":
 		lista.add_child(_intestazione_tabella())
@@ -146,7 +146,13 @@ func _testata_rosa(sv: StatoCarriera) -> Control:
 	# (prima «Cambi intelligenti» scendeva da solo alla riga sotto, lontano da «Linee consigliate»)
 	var pulsanti: HBoxContainer = HBoxContainer.new()
 	pulsanti.add_theme_constant_override("separation", 8)
-	riga.add_child(pulsanti)
+	var blocco := VBoxContainer.new()
+	blocco.add_child(riga)
+	var strumenti := HFlowContainer.new()
+	strumenti.add_theme_constant_override("h_separation", 12)
+	blocco.add_child(strumenti)
+	strumenti.add_child(_barra_viste())
+	strumenti.add_child(pulsanti)
 	pulsanti.add_child(consigliate)
 	var cambi: Button = TemaPixel.pulsante("Cambi intelligenti: sì" if Js.vero(sv.d.get("autoSub")) else "Cambi intelligenti: no", "sec")
 	cambi.name = "cambi_intelligenti"
@@ -156,7 +162,7 @@ func _testata_rosa(sv: StatoCarriera) -> Control:
 		CarrieraApp.salva()
 		_mostra())
 	pulsanti.add_child(cambi)
-	return riga
+	return blocco
 
 
 ## PWA: .rbar. «Carte» o «Tabella» e «Ordina per».

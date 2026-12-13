@@ -188,7 +188,9 @@ func _decisioni() -> void:
 		return
 	var sp: Variant = sv.d.get("sp")
 	var esonerato: bool = sv.d.get("fired") is Dictionary
-	if not esonerato and sp is Dictionary and sp.get("off") is Array:
+	if not esonerato and sv.d.get("esitoLite") is Dictionary:
+		_esito_lite(sv)
+	elif not esonerato and sp is Dictionary and sp.get("off") is Array:
 		_sponsor(sv, sp)
 	elif not esonerato and sv.d.get("evt") is Dictionary:
 		_imprevisto(sv)
@@ -274,11 +276,28 @@ func _aspetti(nomi: Array) -> Array:
 	return out
 
 
+func _esito_lite(sv: StatoCarriera) -> void:
+	var d: Dictionary = sv.d["esitoLite"]
+	var col: VBoxContainer = FinestreEventi.apri(self, "Spogliatoio", FinestreEventi.fase_lite(d["faseLite"], int(d["numero"])), d["coppia"])
+	col.add_child(FinestreEventi.riepilogo_lite(d))
+	var ok: Button = FinestreEventi.scelta("Continua", true)
+	ok.pressed.connect(func() -> void:
+		sv.d.erase("esitoLite")
+		CarrieraApp.salva()
+		chiudi_finestra()
+		_mostra())
+	col.add_child(ok)
+
+
 ## La vignetta di un litigio (o dell'avvertimento prima dell'intervento del club): si apre da sola all'arrivo, una volta.
 func _vignetta(sv: StatoCarriera) -> void:
 	var v: Dictionary = sv.d["vig"]
-	var col: VBoxContainer = FinestreEventi.apri(self, "Spogliatoio", str(v["t"]), str(v["s"]))
 	var litigio: bool = str(v["k"]).begins_with("litigio")
+	var titolo: String = str(v["t"])
+	if litigio and Litigi.attivo(sv) != null:
+		var lite: Dictionary = Litigi.attivo(sv)
+		titolo = FinestreEventi.fase_lite(Litigi.TITOLI_LITE[int(lite["t"])], int(lite.get("numero", 0)))
+	var col: VBoxContainer = FinestreEventi.apri(self, "Spogliatoio", titolo, str(v["s"]))
 	var effetti: Array = v.get("e", [])
 	# Per i litigi la vignetta ha solo «Continua»: le conseguenze stanno nella finestra che segue (come si risolve e' nella pagina «?»).
 	col.add_child(Vignetta.pannello(str(v["k"]), v["r"], [] if litigio else effetti, _aspetti(v.get("f", []))))
@@ -286,7 +305,7 @@ func _vignetta(sv: StatoCarriera) -> void:
 	ok.pressed.connect(func() -> void:
 		sv.d.erase("vig")
 		if litigio and not effetti.is_empty():
-			salva_e_continua(CarrieraApp.salva, _cosa_succede.bind(effetti))
+			salva_e_continua(CarrieraApp.salva, _cosa_succede.bind(effetti, titolo))
 			return
 		chiudi_finestra()
 		salva_e_continua(CarrieraApp.salva, _mostra))
@@ -294,8 +313,8 @@ func _vignetta(sv: StatoCarriera) -> void:
 
 
 ## La finestra «Cosa succede» dopo la vignetta di un litigio.
-func _cosa_succede(righe: Array) -> void:
-	var col: VBoxContainer = FinestreEventi.apri(self, "Spogliatoio", "Cosa succede", "")
+func _cosa_succede(righe: Array, titolo: String = "Spogliatoio") -> void:
+	var col: VBoxContainer = FinestreEventi.apri(self, titolo, "Cosa succede", "")
 	for r: Variant in righe:
 		col.add_child(Vignetta.riga_effetto(str(r), 19))
 	var ok: Button = FinestreEventi.scelta("Continua", true)

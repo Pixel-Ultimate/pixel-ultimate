@@ -107,11 +107,13 @@ static func dopo_partita(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 	var a: Dictionary = sani[i]
 	sani.remove_at(i)
 	var b: Dictionary = sani[int(floorf(ctx.rng.prossimo() * sani.size()))]
-	sv.d["lit"] = {"a": a["full"], "b": b["full"], "c0": sv.chem, "n": 0, "t": t}
+	sv.d["litN"] = sv.int0("litN") + 1
+	sv.d["lit"] = {"numero": sv.d["litN"], "spesa": 0, "a": a["full"], "b": b["full"], "c0": sv.chem, "n": 0, "t": t}
 	var n1: String = Notizie.pname(a)
 	var n2: String = Notizie.pname(b)
+	sv.d["lit"]["nomi"] = [n1, n2]
 	var frasi: Array = FRASI_LITE[t]
-	Notizie.alert_add(sv, "mood", "%s: «%s» %s: «%s»" % [n1, frasi[0], n2, frasi[1]], {"imp": true, "act": "lite", "full": a["full"]})
+	Notizie.alert_add(sv, "mood", "%s: «%s» %s: «%s»" % [n1, frasi[0], n2, frasi[1]], {"imp": true, "act": "lite", "full": a["full"], "data": {"faseLite": TITOLI_LITE[t], "numero": sv.d["litN"]}})
 	sv.d["vig"] = {"k": "litigio%d" % t, "t": TITOLI_LITE[t], "s": "", "e": EFFETTI_LITE[t], "f": [a["full"], b["full"]], "r": [[n1, frasi[0]], [n2, frasi[1]]]}
 
 
@@ -154,7 +156,10 @@ static func intervieni(sv: StatoCarriera, id: String) -> String:
 		return no
 	var l: Dictionary = attivo(sv)
 	var x: Dictionary = INTERVENTI[id]
-	sv.cash -= costo(sv, id)
+	var prezzo: int = costo(sv, id)
+	sv.cash -= prezzo
+	_prepara_lite(sv, l)
+	l["spesa"] = int(l["spesa"]) + prezzo
 	l["iv"] = sv.int0("played")
 	l["aiuto"] = minf(AIUTO_MAX, float(l.get("aiuto", 0.0)) + float(x["aiuto"]))
 	if float(x["chem"]) != 0.0:
@@ -175,15 +180,39 @@ static func _chiudi_avvisi(sv: StatoCarriera) -> void:
 			x["done"] = 1
 
 
+## Le vecchie carriere non registravano il totale pagato prima dell’aggiornamento.
+static func _prepara_lite(sv: StatoCarriera, l: Dictionary) -> void:
+	if not l.has("numero"):
+		sv.d["litN"] = sv.int0("litN") + 1
+		l["numero"] = sv.d["litN"]
+	if not l.has("spesa"):
+		l["parziale"] = l.has("iv")
+		l["spesa"] = 0
+
+
+## L’esito resta in Posta anche dopo aver chiuso il riepilogo.
+static func _esito(sv: StatoCarriera, l: Dictionary, testo: String, motivo: String, via: String = "", incasso: int = 0) -> void:
+	var dati: Dictionary = {"faseLite": "Litigio concluso", "numero": l["numero"], "coppia": " · ".join(l.get("nomi", [l["a"], l["b"]])),
+		"motivo": motivo, "spesa": l["spesa"], "parziale": l.get("parziale", false), "via": via, "incasso": incasso}
+	Notizie.alert_add(sv, "mood", testo, {"imp": true, "data": dati})
+	sv.d["esitoLite"] = dati
+	if sv.d.get("vig") is Dictionary and str(sv.d["vig"]["k"]).begins_with("litigio"):
+		sv.d.erase("vig")
+
+
 static func _avanza(sv: StatoCarriera, ctx: ContestoCarriera, l: Dictionary) -> void:
+	_prepara_lite(sv, l)
 	var a: int = RosaLinee.by_full(sv, str(l["a"]))
 	var b: int = RosaLinee.by_full(sv, str(l["b"]))
 	if a < 0 or b < 0:   # uno dei due non e' piu' in squadra
 		sv.d["lit"] = null
 		_chiudi_avvisi(sv)
+		var nomi: Array = l.get("nomi", [l["a"], l["b"]])
+		_esito(sv, l, "Uscita dalla rosa", "Uscita dalla rosa", " · ".join(nomi) if a < 0 and b < 0 else nomi[0 if a < 0 else 1])
 		return
 	var n1: String = Notizie.pname(sv.squad[a])
 	var n2: String = Notizie.pname(sv.squad[b])
+	l["nomi"] = [n1, n2]
 	l["t"] = maxi(int(l["t"]), gravita(sv.chem))   # se l'affiatamento scende ancora il litigio si aggrava
 	var t: int = int(l["t"])
 	l["n"] = int(l["n"]) + 1
@@ -192,24 +221,26 @@ static func _avanza(sv: StatoCarriera, ctx: ContestoCarriera, l: Dictionary) -> 
 		if ctx.rng.prossimo() < spinta:
 			_chiudi(sv)
 			sv.mor = clampf(sv.mor + 2.0, 0.0, 100.0)
-			Notizie.alert_add(sv, "mood", "%s e %s hanno fatto pace dopo il tuo intervento." % [n1, n2])
+			_esito(sv, l, "%s e %s hanno fatto pace dopo il tuo intervento." % [n1, n2], "Pace dopo il tuo intervento")
 			return
 		l["aiuto"] = spinta * 0.5   # l'effetto di un intervento svanisce, non si accumula senza limite
 	if t <= 1 and (sv.chem >= float(l["c0"]) + salita(sv) or sv.chem >= PACE_ALTA):
 		_chiudi(sv)
 		sv.mor = clampf(sv.mor + 2.0, 0.0, 100.0)
-		Notizie.alert_add(sv, "mood", "%s e %s hanno fatto pace da soli: l’affiatamento è risalito." % [n1, n2])
+		_esito(sv, l, "%s e %s hanno fatto pace da soli: l’affiatamento è risalito." % [n1, n2], "Pace spontanea")
 	elif int(l["n"]) >= int(PARTITE_MAX[t]):
 		_il_club_interviene(sv, l, a, b, n1, n2)
 	elif int(l["n"]) == int(PARTITE_MAX[t]) - 1:
 		var rischio_cessione: bool = _rischio_cessione(sv, t)
 		var frasi: Array[String] = FRASI_CRITICO if rischio_cessione else FRASI_AVVISO
 		_chiudi_avvisi(sv)   # il pulsante dell'intervento passa all'avviso nuovo
-		Notizie.alert_add(sv, "mood", "%s: «%s» %s: «%s»" % [n1, frasi[0], n2, frasi[1]], {"imp": true, "act": "lite", "full": l["a"]})
+		Notizie.alert_add(sv, "mood", "%s: «%s» %s: «%s»" % [n1, frasi[0], n2, frasi[1]], {"imp": true, "act": "lite", "full": l["a"], "data": {"faseLite": TITOLI_LITE[t], "numero": l["numero"]}})
+		var avviso: String = "Se la lite continua, dopo la prossima partita il club interverrà gratis."
 		if rischio_cessione:   # l'avviso critico: chi verrebbe ceduto, e che c'e' ancora una partita per intervenire
 			var via: Dictionary = _da_cedere(sv, a, b)
-			Notizie.alert_add(sv, "mood", "Situazione critica: se %s e %s non fanno pace entro la prossima partita, il club cederà %s a metà del suo valore. Intervieni dalla Posta." % [n1, n2, Notizie.pname(via)], {"imp": true})
-		sv.d["vig"] = {"k": "litigio%d" % t, "t": "Situazione critica nello spogliatoio" if t >= 3 else "Lo spogliatoio è ancora in tensione", "s": "", "e": [], "f": [str(l["a"]), str(l["b"])], "r": [[n1, frasi[0]], [n2, frasi[1]]]}
+			avviso = "Senza pace alla prossima partita, il club cederà %s a metà valore." % Notizie.pname(via)
+			Notizie.alert_add(sv, "mood", "Situazione critica: se %s e %s non fanno pace entro la prossima partita, il club cederà %s a metà del suo valore. Intervieni dalla Posta." % [n1, n2, Notizie.pname(via)], {"imp": true, "data": {"faseLite": TITOLI_LITE[t], "numero": l["numero"]}})
+		sv.d["vig"] = {"k": "litigio%d" % t, "t": TITOLI_LITE[t], "s": avviso, "e": [], "f": [str(l["a"]), str(l["b"])], "r": [[n1, frasi[0]], [n2, frasi[1]]]}
 
 
 ## Chi il club cederebbe: quello con l'Overall piu' basso.
@@ -232,7 +263,7 @@ static func _il_club_interviene(sv: StatoCarriera, l: Dictionary, a: int, b: int
 		VitaGiocatori.leave_squad(sv, [via["full"]])
 		sv.chem = clampf(sv.chem + float(AFFIATAMENTO_CLUB[3]), 0.0, 100.0)
 		sv.mor = clampf(sv.mor - 3.0, 0.0, 100.0)
-		Notizie.alert_add(sv, "mood", "Il litigio tra %s e %s è fuori controllo: il club cede %s (incassa solo %d crediti, metà del suo valore). Lo spogliatoio ritrova un po’ di calma." % [n1, n2, Notizie.pname(via), incasso], {"imp": true})
+		_esito(sv, l, "Il litigio tra %s e %s è fuori controllo: il club cede %s (incassa solo %d crediti, metà del suo valore). Lo spogliatoio ritrova un po’ di calma." % [n1, n2, Notizie.pname(via), incasso], "Cessione forzata", Notizie.pname(via), incasso)
 		return
 	sv.chem = clampf(sv.chem + float(AFFIATAMENTO_CLUB[t]), 0.0, 100.0)
-	Notizie.alert_add(sv, "mood", "Il club è intervenuto nel litigio tra %s e %s: incontro con i due giocatori, affiatamento in risalita." % [n1, n2], {"imp": true})
+	_esito(sv, l, "Il club è intervenuto nel litigio tra %s e %s: incontro con i due giocatori, affiatamento in risalita." % [n1, n2], "Incontro organizzato dal club")

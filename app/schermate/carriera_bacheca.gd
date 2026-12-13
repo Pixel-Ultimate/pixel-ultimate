@@ -52,20 +52,29 @@ static func trofei_elenco(sv: StatoCarriera) -> Array:
 
 
 ## «I tuoi trofei»: i trofei si accendono quando li vinci.
+static func _griglia(numero: int, minimo: int) -> GridContainer:
+	var g := GridContainer.new()
+	g.add_theme_constant_override("h_separation", 7)
+	g.add_theme_constant_override("v_separation", 7)
+	g.resized.connect(func() -> void: g.columns = clampi(int(g.size.x / minimo), 1, numero))
+	return g
+
+
 static func trofei(sv: StatoCarriera) -> Control:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_child(_titolo("I tuoi trofei"))
-	var f: HFlowContainer = HFlowContainer.new()
-	f.add_theme_constant_override("h_separation", 8)
-	f.add_theme_constant_override("v_separation", 8)
+	var f := _griglia(4, 142)
 	for t in trofei_elenco(sv):
 		var n: int = Traguardi.trophy(sv, t[0])
-		var p: PanelContainer = TemaPixel.pannello()
-		p.custom_minimum_size = Vector2(130, 0)
-		var c: VBoxContainer = VBoxContainer.new()
-		c.add_child(TemaPixel.etichetta(str(n), 26, TemaPixel.ACCENT if n > 0 else TemaPixel.MUTE, true))
-		c.add_child(_nota(str(t[1]), TemaPixel.INK if n > 0 else TemaPixel.MUTE, 13))
-		p.add_child(c)
+		var c := PezziClub.scheda("")
+		var p := c.get_parent()
+		var r := HBoxContainer.new()
+		c.add_child(r)
+		r.add_child(IconaSezione.new("event", 23, TemaPixel.ACCENT if n else TemaPixel.MUTE))
+		r.add_child(TemaPixel.etichetta(str(n), 21, TemaPixel.ACCENT if n else TemaPixel.MUTE, true))
+		var nome := _nota(str(t[1]), TemaPixel.INK, 15)
+		nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		r.add_child(nome)
 		f.add_child(p)
 	v.add_child(f)
 	return v
@@ -129,23 +138,25 @@ static func stagioni(sv: StatoCarriera) -> Control:
 		v.add_child(_nota("Qui vedrai i piazzamenti e i campioni di ogni stagione."))
 		return v
 	for x in hist:
-		var p: PanelContainer = TemaPixel.pannello()
-		var c: VBoxContainer = VBoxContainer.new()
+		var c := PezziClub.scheda("")
+		var p := c.get_parent()
 		var nm: Dictionary = nomi_stagione(sv, x)
-		c.add_child(_nota("Stagione %d · %s · %d° posto%s" % [int(x["season"]), nm["league"], int(x["rank"]), (" su %d" % int(x["n"])) if Js.vero(x.get("n")) else ""], TemaPixel.INK, 17))
-		var res: String = "%d vinte · %d perse" % [int(x.get("w", 0)), int(x.get("l", 0))]
+		var posizione := "#%d" % int(x["rank"])
+		if Js.vero(x.get("n")):
+			posizione += " / %d" % int(x["n"])
+		c.add_child(_nota("%s · %s · %s" % [Traduttore.tr_testo("Stagione %d" % int(x["season"])), nm["league"], posizione], TemaPixel.ACCENT, 19))
+		var res: String = "%d %s · %d %s" % [int(x.get("w", 0)), Traduttore.sigla("V"), int(x.get("l", 0)), Traduttore.sigla("S")]
 		if Js.vero(x.get("obj")):
-			res += " · bonus dello sponsor"
+			res += " · " + Traduttore.tr_testo("Bonus dello sponsor")
 		if Js.vero(x.get("short")):
-			res += " · " + str(x["short"])
+			res += " · " + Traduttore.tr_testo(x["short"])
 		if Js.vero(x.get("mvp")):
-			res += " · MVP della squadra: %s%s" % [x["mvp"], (" (%s)" % Traduttore.tr_testo(str(x["mvpS"]))) if Js.vero(x.get("mvpS")) else ""]
+			res += " · MVP %s%s" % [x["mvp"], (" (%s)" % Traduttore.tr_testo(str(x["mvpS"]))) if Js.vero(x.get("mvpS")) else ""]
 		c.add_child(_nota(res))
 		if not (nm["list"] as Array).is_empty():
 			c.add_child(_nota("Campioni", TemaPixel.ACCENT, 14))
 			for l in nm["list"]:
 				c.add_child(_nota("%s: %s" % [l[0], l[1]], TemaPixel.INK, 14))
-		p.add_child(c)
 		v.add_child(p)
 	return v
 
@@ -162,15 +173,21 @@ static func traguardi(sv: StatoCarriera) -> Control:
 	st = Js.ordina_stabile(st, func(a: Dictionary, b: Dictionary) -> float:
 		var d: float = float(int(Js.vero(a["done"])) - int(Js.vero(b["done"])))
 		return d if d != 0.0 else float(int(b["pct"]) - int(a["pct"])))
+	var griglia := _griglia(3, 197)
+	v.add_child(griglia)
 	for a in st:
-		var p: PanelContainer = TemaPixel.pannello()
-		var c: VBoxContainer = VBoxContainer.new()
-		c.add_child(TemaPixel.etichetta(("✓ " if a["done"] else "") + str(a["name"]), 16, TemaPixel.GOOD if a["done"] else TemaPixel.INK))
+		var c := PezziClub.scheda("")
+		var r := HBoxContainer.new()
+		c.add_child(r)
+		var tinta := TemaPixel.GOOD if a["done"] else TemaPixel.ACCENT
+		r.add_child(IconaSezione.new("event", 22, tinta))
+		var nome := _nota(str(a["name"]), tinta, 17)
+		nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		r.add_child(nome)
 		c.add_child(_nota(str(a["txt"]), TemaPixel.MUTE, 13))
 		c.add_child(_barra(float(a["pct"])))
 		c.add_child(_nota(("Raggiunto · stagione %d" % int(a["s"])) if a["done"] else "%d / %d · premio %d" % [int(a["v"]), int(a["goal"]), int(a["rw"])], TemaPixel.MUTE, 13))
-		p.add_child(c)
-		v.add_child(p)
+		griglia.add_child(c.get_parent())
 	return v
 
 
@@ -180,6 +197,8 @@ static func _barra(pct: float) -> Control:
 	b.max_value = 100.0
 	b.value = pct
 	b.show_percentage = false
+	b.add_theme_stylebox_override("background", TemaPixel.riquadro(Color("#152336"), Color.BLACK, 1))
+	b.add_theme_stylebox_override("fill", TemaPixel.riquadro(TemaPixel.GOOD if pct >= 100 else TemaPixel.ACCENT, Color.BLACK, 1))
 	b.custom_minimum_size = Vector2(0, 10)
 	return b
 
@@ -194,32 +213,64 @@ static func record(sv: StatoCarriera) -> Control:
 		if car is Dictionary and int(car.get("mp", 0)) > 0:
 			tutti.append({"name": p.get("label", p.get("name")), "mp": int(car["mp"]), "g": int(car.get("g", 0)), "a": int(car.get("a", 0)), "b": int(car.get("b", 0)), "aw": (p.get("aw", []) as Array).size(), "cur": true})
 	tutti.append_array(sv.d.get("former", []))
+	var griglia: GridContainer = GridContainer.new()
+	griglia.add_theme_constant_override("h_separation", 8)
+	griglia.add_theme_constant_override("v_separation", 8)
+	griglia.resized.connect(func() -> void: griglia.columns = clampi(int(griglia.size.x / 245.0), 1, 3))
+	v.add_child(griglia)
 	for k in [["g", "Mete di sempre"], ["a", "Assist di sempre"], ["b", "Difese di sempre"], ["mp", "Presenze"], ["aw", "Premi vinti"]]:
 		var r: Array = Js.ordina_stabile(tutti.filter(func(q: Dictionary) -> bool: return int(q.get(k[0], 0)) > 0), func(a: Dictionary, b: Dictionary) -> float: return float(int(b.get(k[0], 0)) - int(a.get(k[0], 0)))).slice(0, 6)
-		v.add_child(_titolo(k[1]))
+		var scheda: VBoxContainer = PezziClub.scheda(k[1])
+		griglia.add_child(scheda.get_parent())
 		if r.is_empty():
-			v.add_child(_nota("Ancora nessun dato."))
-		for q in r:
-			var h: HBoxContainer = HBoxContainer.new()
-			var n: Label = TemaPixel.etichetta(str(q["name"]), 15, TemaPixel.INK if Js.vero(q.get("cur")) else TemaPixel.MUTE)
-			n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			h.add_child(n)
-			h.add_child(TemaPixel.etichetta(str(int(q[k[0]])), 16, TemaPixel.ACCENT))
-			v.add_child(h)
-	v.add_child(_titolo("Record di una stagione"))
+			scheda.add_child(_nota("Ancora nessun dato."))
+		var posto: int = 0
+		for i in r.size():
+			var q: Dictionary = r[i]
+			if i == 0 or int(q[k[0]]) != int(r[i - 1][k[0]]):
+				posto = i + 1
+			scheda.add_child(_riga_record(posto, q, int(q[k[0]])))
+	var stagione: VBoxContainer = PezziClub.scheda("Record di una stagione")
+	griglia.add_child(stagione.get_parent())
 	var rec: Variant = sv.d.get("rec")
 	var righe: int = 0
 	if rec is Dictionary:
 		for k in ["g", "a", "b"]:
 			var x: Variant = rec.get(k)
 			if x is Dictionary and Js.vero(x.get("v")):
-				v.add_child(_nota("Record di %s in una stagione: %d · %s (stagione %d)" % [x["lab"], int(x["v"]), x["name"], int(x["season"])], TemaPixel.INK))
+				stagione.add_child(_nota("%s · %s" % [Traduttore.tr_testo(str(x["lab"]).capitalize()), Traduttore.tr_testo("Stagione %d" % int(x["season"]))], TemaPixel.MUTE, 14))
+				stagione.add_child(_riga_record(1, {"name": x["name"], "cur": true}, int(x["v"])))
 				righe += 1
 	if righe == 0:
-		v.add_child(_nota("I record di una stagione compariranno qui. In grigio, nelle classifiche, chi non è più in rosa."))
-	v.add_child(_titolo("Hall of Fame"))
-	v.add_child(hall(sv))
+		stagione.add_child(_nota("I record di una stagione compariranno qui. In grigio, nelle classifiche, chi non è più in rosa."))
+	var famosi: VBoxContainer = PezziClub.scheda("Hall of Fame")
+	famosi.add_child(hall(sv))
+	v.add_child(famosi.get_parent())
 	return v
+
+
+static func _riga_record(posto: int, q: Dictionary, valore: int) -> Control:
+	var pannello: PanelContainer = PanelContainer.new()
+	var medaglie: Array[Color] = [TemaPixel.ACCENT, Color("#d8e6f4"), Color("#f0ad79")]
+	var colore: Color = medaglie[posto - 1] if posto <= 3 else TemaPixel.MUTE
+	var stile: StyleBoxFlat = TemaPixel.riquadro(Color("#21324c") if posto == 1 else Color("#354e70"), colore, 0, Vector2(6, 2))
+	stile.border_width_left = 3 if posto <= 3 else 0
+	pannello.add_theme_stylebox_override("panel", stile)
+	var riga: HBoxContainer = HBoxContainer.new()
+	pannello.add_child(riga)
+	var numero: Label = TemaPixel.etichetta(str(posto), 12, colore, true)
+	numero.custom_minimum_size.x = 18
+	numero.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	riga.add_child(numero)
+	var nome: Label = _nota(str(q["name"]), TemaPixel.INK if Js.vero(q.get("cur")) else TemaPixel.MUTE, 16)
+	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	riga.add_child(nome)
+	var punti: Label = TemaPixel.etichetta(str(valore), 18, colore)
+	punti.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	riga.add_child(punti)
+	return pannello
 
 
 ## PWA: hofHTML() e coachCard(). La carta dell'allenatore e dei grandi ritirati.
