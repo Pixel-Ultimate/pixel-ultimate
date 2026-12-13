@@ -48,6 +48,7 @@ func test_file() -> void:
 	var file: String = PROVA + "copia.json"
 	DirAccess.copy_absolute(ProjectSettings.globalize_path(str(inviati[0])), ProjectSettings.globalize_path(file))
 	var letto: Dictionary = SalvataggioFile.leggi(file)
+	ok("anche il testo incollato viene verificato", SalvataggioFile.leggi_testo(FileAccess.get_file_as_string(file))["ok"] and not SalvataggioFile.leggi_testo("testo estraneo")["ok"])
 	ok("il file si rilegge con tutti e due gli slot", letto["ok"] and letto["slot"] == 1 and letto["slots"].size() == 2, str(letto["errore"]))
 	uguale("la carriera torna identica", Salvataggi.impronta(Salvataggi.codifica(_senza_ora(mia))), Salvataggi.impronta(Salvataggi.codifica(_senza_ora((letto["slots"][1] as StatoCarriera).d))))
 	uguale("nel file c'e' anche l'allenamento", ["Allenamento"], SalvataggioFile.nomi_altre(letto))
@@ -69,6 +70,14 @@ func test_file() -> void:
 	var dove: OptionButton = s.find_child("destinazione", true, false) as OptionButton
 	uguale("tre slot e «tutti»", 4, dove.item_count)
 	s.chiudi_finestra()
+	var prima: String = FileAccess.get_sha256(ArchivioCarriera.percorso(1))
+	var indice: String = FileAccess.get_sha256(ArchivioCarriera.percorso_indice())
+	var ostacolo: String = ProjectSettings.globalize_path(Allenamento.percorso + ".tmp")
+	uguale("blocca la scrittura dell'ultima modalità", OK, DirAccess.make_dir_absolute(ostacolo))
+	ok("un guasto annulla tutta l'importazione", SalvataggioFile.importa(letto, 0, true, true) != "")
+	DirAccess.remove_absolute(ostacolo)
+	ok("slot, indice e carriera attiva rimangono intatti", CarrieraApp.sv.team == "CUS Padova Barbastreji" and not ArchivioCarriera.esiste(2) and FileAccess.get_sha256(ArchivioCarriera.percorso(1)) == prima and FileAccess.get_sha256(ArchivioCarriera.percorso_indice()) == indice)
+	ok("il ripristino chiude la transazione", not FileAccess.file_exists(SalvataggioFile._registro()))
 	uguale("solo la carriera aperta, nello slot 3", "", SalvataggioFile.importa(letto, 3, false, false))
 	ok("sta nello slot 3 ed e' aperta", CarrieraApp.slot == 3 and CarrieraApp.sv.team == "BFD La Fotta Offence" and not ArchivioCarriera.esiste(2))
 	ok("le altre modalita' restano com'erano", not FileAccess.file_exists(Allenamento.percorso))
@@ -93,6 +102,14 @@ func test_file() -> void:
 	Condivisione.prova_scegli = Callable()
 	Condivisione.cartella = Condivisione.CARTELLA
 	CarrieraApp.chiudi()
+	SchermataImpostazioni.scheda = "gen"
+	s = (load("res://app/schermate/impostazioni.tscn") as PackedScene).instantiate()
+	albero.root.add_child(s)
+	await albero.process_frame
+	ok("senza una carriera aperta si può importare", s.find_child("importa", true, false) != null)
+	s.queue_free()
+	await albero.process_frame
+	SchermataImpostazioni.azzera()
 	_pulisci(PROVA + "uno/")
 	_pulisci(PROVA + "due/")
 	ArchivioCarriera.cartella = cartella_prima

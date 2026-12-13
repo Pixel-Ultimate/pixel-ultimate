@@ -95,14 +95,17 @@ func _menu_ut(dove: VBoxContainer, ut: Dictionary, ha: bool) -> void:
 		riga.add_child(g)
 		var s: SchedaScelta = RiquadriCasa.tasto("simula", "avanti", "Simula", "partita", false, false, 72.0)
 		s.disabled = not gioca_ok
-		s.pressed.connect(_simula)
+		s.pressed.connect(func() -> void:
+			if r >= 4:
+				conferma("Simulare la partita?", "Se perdi, il torneo finisce qui.", "Simula", true, _simula)
+			else:
+				_simula())
 		riga.add_child(s)
 	if ut["st"] != "play":
 		var nuovo: SchedaScelta = RiquadriCasa.tasto("nuovo_torneo", "coppa", "Nuovo torneo", "Tieni i tuoi giocatori e apri un nuovo pacchetto", true, false, 72.0)
 		nuovo.pressed.connect(func() -> void:
 			UltimateTeam.nuovo_torneo(ut)
-			UtApp.salva()
-			Navigazione.apri("res://app/schermate/ut_computer.tscn"))
+			salva_e_continua(UtApp.salva, _mostra))
 		dove.add_child(nuovo)
 	if ha:
 		var accessori: int = (ut["eq"]["on"] as Dictionary).size()
@@ -152,8 +155,10 @@ func _apri_difficolta() -> void:
 	spiega.call(int(ut["d"]))
 	s.scelta.connect(func(v: Variant) -> void:
 		ut["d"] = int(v)
-		UtApp.salva()
-		spiega.call(int(v)))
+		if UtApp.salva() == OK:
+			spiega.call(int(v))
+		else:
+			errore_archivio(salva_e_continua.bind(UtApp.salva, _mostra)))
 	col.add_child(_chiudi_e_aggiorna())
 
 
@@ -207,9 +212,9 @@ func _obiettivi(dove: VBoxContainer, ut: Dictionary) -> void:
 		b.disabled = not ok
 		b.pressed.connect(func() -> void:
 			UltimateTeam.riscuoti(ut, o["id"])
-			UtApp.salva()
-			_mostra()
-			_apri_obiettivi())
+			salva_e_continua(UtApp.salva, func() -> void:
+				_mostra()
+				_apri_obiettivi()))
 		riga.add_child(b)
 	if n == 0:
 		dove.add_child(TemaPixel.etichetta("Hai riscosso tutti gli obiettivi.", 17, TemaPixel.GOOD))
@@ -268,10 +273,16 @@ func _simula() -> void:
 	var r: Dictionary = UltimateTeam.sim_match(UtApp.ut, UtApp.rng())
 	if r.is_empty():
 		return
-	UtApp.salva()
+	salva_e_continua(ArchivioUt.salva.bind(UtApp.ut, true), _fine_simulazione.bind(r))
+
+
+func _fine_simulazione(r: Dictionary) -> void:
 	var col: VBoxContainer = finestra("Vittoria!" if r["win"] else "Sconfitta", "Ultimate Team %d – %d %s\n%s" % [r["a"], r["b"], r["opp"]["name"], r["msg"]], 560.0)
 	var ok: Button = TemaPixel.pulsante("Ok", "go")
 	ok.pressed.connect(func() -> void:
-		chiudi_finestra()
-		Navigazione.apri("res://app/schermate/ut_computer.tscn"))
+		if (UtApp.ut["packs"] as Array).is_empty():
+			chiudi_finestra()
+			_mostra()
+		else:
+			Navigazione.apri("res://app/schermate/ut_pacchetto.tscn", func() -> void: UtPacchetto.indietro = UtApp.casa()))
 	col.add_child(ok)

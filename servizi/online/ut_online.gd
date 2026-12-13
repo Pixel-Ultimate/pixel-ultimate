@@ -7,9 +7,9 @@ extends RefCounted
 ## Le chiamate di rete si fanno con `await` e ritornano un esito {ok, ...}; un errore porta con se' l'esito di Firebase (`e`), che `messaggio_errore` trasforma in una frase per il giocatore.
 ## Il badge del mese chiuso passa dal gancio `dai_badge` (Riconoscimenti: arrivano con la carriera completa); senza, la stagione si chiude lo stesso.
 
-const KEY_REAL: String = "ut_profilo"
-const KEY_EROI: String = "ut_profilo_eroi"
-const KEY_OBIETTIVI: String = "ut_obiettivi"
+const KEY_REAL: String = ArchivioUt.PROFILO
+const KEY_EROI: String = ArchivioUt.PROFILO_EROI
+const KEY_OBIETTIVI: String = ArchivioUt.OBIETTIVI
 const KEY_SERVIZIO: String = "ut_accesso_servizio"
 const VERSIONE: int = 1
 
@@ -30,6 +30,8 @@ var s_key: String = ""
 ## Gancio: (badge, stagione, nome) -> true se il badge e' nuovo. Lo imposta chi ha i Riconoscimenti.
 var dai_badge: Callable = Callable()
 var cartella: String = Salvataggi.CARTELLA
+var errore_salvataggio: Error = OK
+var _obiettivi_finali: Dictionary = {}
 var _versione_profilo: int = 0
 var _in_corso: bool = false
 signal _finita
@@ -74,13 +76,22 @@ static func leggi_profilo(o: Variant) -> Dictionary:
 
 func _leggi(per_eroi: bool) -> Dictionary:
 	var r: Dictionary = Salvataggi.leggi(_chiave(per_eroi), _percorso(_chiave(per_eroi)), VERSIONE)
-	return leggi_profilo(r["contenuto"]) if r["ok"] else {}
+	if not r["ok"]:
+		return {}
+	var profilo: Dictionary = leggi_profilo(r["contenuto"])
+	if not profilo.is_empty() and r["origine"] != "principale":
+		# La copia può essere il profilo scritto all'inizio di una partita già finita.
+		profilo["op"] = null
+		msg = r["avviso"]
+	return profilo
 
 
 ## PWA: uoSaveP().
-func salva_profilo() -> void:
-	if not p.is_empty():
-		Salvataggi.scrivi(_chiave(hm), _percorso(_chiave(hm)), p, VERSIONE)
+func salva_profilo() -> Error:
+	if p.is_empty():
+		return ERR_UNCONFIGURED
+	errore_salvataggio = Salvataggi.scrivi(_chiave(hm), _percorso(_chiave(hm)), p, VERSIONE)
+	return errore_salvataggio
 
 
 ## PWA: uoNewP(id,name,rt).
@@ -90,16 +101,29 @@ func nuovo_profilo(id: String, nome: String, rt: String) -> Dictionary:
 
 
 ## PWA: uoUseP(). Il profilo della modalita' (dopo `UtApp.usa`). Il nome e l'accesso anonimo sono gli stessi nelle due: chi ha gia' scelto il nome in una lo ritrova nell'altra, con i punti che ripartono da quelli iniziali.
-func usa_profilo(per_eroi: bool) -> void:
+func usa_profilo(per_eroi: bool) -> Error:
+	if errore_salvataggio != OK and not p.is_empty() and salva_profilo() != OK:
+		return errore_salvataggio
+	var e: Error = ArchivioUt.recupera_risultato(cartella)
+	if e != OK:
+		return e
+	var nuovo: Dictionary = _leggi(per_eroi)
+	if nuovo.is_empty() and Salvataggi.esiste(_percorso(_chiave(per_eroi))):
+		return ERR_FILE_CANT_READ
+	var altro: Dictionary = {}
+	if nuovo.is_empty():
+		altro = _leggi(not per_eroi)
+		if altro.is_empty() and Salvataggi.esiste(_percorso(_chiave(not per_eroi))):
+			return ERR_FILE_CANT_READ
 	hm = per_eroi
 	_versione_profilo += 1
 	fb.dimentica_accesso()
-	p = _leggi(hm)
-	if p.is_empty():
-		var altro: Dictionary = _leggi(not hm)
-		if not altro.is_empty():
-			p = nuovo_profilo(altro["id"], altro["name"], altro["rt"])
-			salva_profilo()
+	p = nuovo
+	errore_salvataggio = OK
+	if not altro.is_empty():
+		p = nuovo_profilo(altro["id"], altro["name"], altro["rt"])
+		return salva_profilo()
+	return OK
 
 
 ## PWA: premiProfile(). Il profilo che riceve i premi: quello di Sfide online o, se manca, quello dei Superpoteri ({} = nessuno).
@@ -214,6 +238,8 @@ func _scrivi(compito: Callable) -> Variant:
 
 ## PWA: uoSync(). Carica la tua squadra e i tuoi punti (se un risultato non e' ancora partito, parte adesso). {ok, pk} (pk = null se non c'e' il profilo o i 7 titolari).
 func sincronizza(ut: Dictionary) -> Dictionary:
+	if errore_salvataggio != OK:
+		return {"ok": false, "e": {"locale": true}}
 	if p.is_empty() or (ut["sel"] as Array).size() != 7:
 		return {"ok": true, "pk": null}
 	if hm:
@@ -254,7 +280,8 @@ func sincronizza(ut: Dictionary) -> Dictionary:
 			profilo["dirty"] = false
 		profilo["pw"] = pk["pw"]
 		if v == _versione_profilo:
-			salva_profilo()
+			if salva_profilo() != OK:
+				return {"ok": false, "e": {"locale": true}}
 			var s: Dictionary = await _stagione_sync(profilo)
 			if not s["ok"]:
 				return s
@@ -302,7 +329,7 @@ func scarica_squadra(o: Dictionary) -> Dictionary:
 
 ## PWA: uoPush(). Invio del risultato in sospeso (in secondo piano: se fallisce resta da inviare e riparte alla prossima occasione).
 func invia_in_sospeso() -> void:
-	if p.is_empty() or not p["dirty"] or p["fresh"] or flush or senza_rete() or not configurato():
+	if errore_salvataggio != OK or p.is_empty() or not p["dirty"] or p["fresh"] or flush or senza_rete() or not configurato():
 		return
 	flush = true
 	tried = ora()
@@ -319,8 +346,9 @@ func invia_in_sospeso() -> void:
 		if int(profilo["g"]) == g:
 			profilo["dirty"] = false
 		if v == _versione_profilo:
-			salva_profilo()
-			if not profilo["dirty"]:
+			if salva_profilo() != OK:
+				profilo["dirty"] = true
+			elif not profilo["dirty"]:
 				await _stagione_sync(profilo)
 		return null)
 	flush = false
@@ -470,14 +498,14 @@ func traguardi(ut: Dictionary) -> int:
 
 
 ## PWA: uoEnter(hm). Ingresso in Real player: la sua squadra (quella del torneo resta salvata com'e') e, la prima volta, arriva il pacchetto iniziale.
-func entra(ut: Dictionary) -> void:
+func entra(ut: Dictionary) -> Error:
 	if hm:
 		if (ut["hc"] as Dictionary).is_empty() and (ut["packs"] as Array).is_empty() and int(ut.get("ms", 0)) == 0:
 			ut["packs"] = [EroiUt.HERO_START_PK]   # Superpoteri: la squadra e' quella di Real player, all'inizio arrivano tre eroi diversi
 	elif (ut["col"] as Array).is_empty() and (ut["packs"] as Array).is_empty():
 		ut["packs"] = [0]
 	traguardi(ut)
-	ArchivioUt.salva(ut)
+	return ArchivioUt.salva(ut)
 
 
 ## PWA: uoSeasonCount(win). Le partite del mese.
@@ -492,32 +520,49 @@ func _conta_stagione(win: bool) -> void:
 		p["sl"] = int(p["sl"]) + 1
 
 
-## PWA: uoSettle(). Una partita lasciata a meta' (gioco chiuso) conta come sconfitta.
-func regola_partita_lasciata() -> void:
-	if p.is_empty() or p.get("op") == null or on:
-		return
+func perdita_abbandono() -> int:
 	var d: int = ClassificaUt.uto_delta(float(p["p"]), float(p["op"]), false)
-	var np: int = clampi(int(p["p"]) + d, 0, ClassificaUt.UTO_MAXP)
-	msg = "La partita lasciata a metà conta come sconfitta: %d punti." % (np - int(p["p"]))
+	return int(p["p"]) - clampi(int(p["p"]) + d, 0, ClassificaUt.UTO_MAXP)
+
+
+## Stessa regola alla conferma e dopo una chiusura senza risultato.
+func regola_partita_lasciata(confermata: bool = false) -> Error:
+	if p.is_empty() or p.get("op") == null or (on and not confermata):
+		return errore_salvataggio
+	on = false
+	var np: int = int(p["p"]) - perdita_abbandono()
+	msg = "La partita lasciata a metà conta come sconfitta. Punti in classifica %d → %d." % [int(p["p"]), np]
 	p["p"] = np
 	p["g"] = int(p["g"]) + 1
 	p["l"] = int(p["l"]) + 1
 	p["dirty"] = true
 	p["op"] = null
 	_conta_stagione(false)
-	salva_profilo()
+	return salva_profilo()
 
 
 ## PWA: uoLaunch (la parte che segna l'inizio): se il gioco si chiude prima della fine, alla prossima apertura conta come sconfitta (come abbandonare).
-func segna_inizio(o: Dictionary) -> void:
-	on = true
+func segna_inizio(o: Dictionary) -> Error:
 	opp = o
+	if not hm:
+		var dati: Variant = _leggi_obiettivi()
+		if dati == null:
+			return ERR_FILE_CANT_READ
+		_obiettivi_finali = dati
 	p["op"] = int(o["p"])
-	salva_profilo()
+	var e: Error = salva_profilo()
+	on = e == OK
+	if not on:
+		p["op"] = null   # la sfida non è cominciata, nessun abbandono
+		errore_salvataggio = OK
+	return e
 
 
-## PWA: uoRecord(win). Fine partita (anche per l'abbandono): punti Elo contro i punti che l'avversario aveva quando e' stato scelto. `mete`: le tue mete. Ritorna il messaggio.
+## PWA: uoRecord(win). I premi spettano alla partita conclusa sul campo, non all'abbandono.
 func registra(ut: Dictionary, win: bool, mete: int) -> String:
+	if not on or p.get("op") == null:
+		return msg
+	on = false
 	var d: int = ClassificaUt.uto_delta(float(p["p"]), float(opp["p"]), win)
 	var np: int = clampi(int(p["p"]) + d, 0, ClassificaUt.UTO_MAXP)
 	var reale: int = np - int(p["p"])
@@ -532,17 +577,18 @@ func registra(ut: Dictionary, win: bool, mete: int) -> String:
 	p["dirty"] = true
 	p["op"] = null
 	_conta_stagione(win)
-	salva_profilo()
 	ut["coins"] = int(ut["coins"]) + int(c["base"]) + int(c["bonus"])
 	if win:
 		ut["stat"]["w"] = int(ut["stat"]["w"]) + 1
-	var ob: Dictionary = {"coins": 0, "done": []} if hm else passo_obiettivi(win, mete)
+	var ob: Dictionary = {"coins": 0, "done": []}
+	if not hm:
+		ob = ClassificaUt.uto_obj_add(_obiettivi_finali, ora(), {"g": 1, "w": 1 if win else 0, "m": maxi(0, mete)})
 	var dv1: int = int(ClassificaUt.uto_div(np)["n"])
 	ut["coins"] = int(ut["coins"]) + int(ob["coins"])
 	var gemme: int = EquipaggiamentoUt.gemme_partita(ut["eq"], win)
 	var grown: Array = UltimateTeam.grow_cards(ut)
 	var pk: int = traguardi(ut)
-	ArchivioUt.salva(ut)
+	salva_risultato(ut)
 	var m: String = "%s · %s contro %s (%d punti): %s%d punti, ora ne hai %d. +%d gettoni%s." % [modo(), "vittoria" if win else "sconfitta", opp["n"], int(opp["p"]), "+" if reale >= 0 else "", reale, np, int(c["base"]) + int(c["bonus"]),
 			(" (%d in più perché l’avversario aveva più punti di te)" % int(c["bonus"])) if int(c["bonus"]) != 0 else ""]
 	m += " +%d ◆" % gemme
@@ -567,28 +613,38 @@ func registra(ut: Dictionary, win: bool, mete: int) -> String:
 	if not grown.is_empty():
 		m += " %s giocando." % ((str(grown[0]) + " è cresciuto") if grown.size() == 1 else "%d carte sono cresciute" % grown.size())
 	msg = m
-	on = false
 	return m
+
+
+func salva_risultato(ut: Dictionary) -> Error:
+	var dati: Dictionary = {_chiave(hm): p}
+	if not hm:
+		dati[KEY_OBIETTIVI] = _obiettivi_finali
+	errore_salvataggio = ArchivioUt.salva(ut, true, dati, cartella)
+	if errore_salvataggio == OK:
+		_obiettivi_finali = {}
+	return errore_salvataggio
 
 
 # ---------------------------------------------------------------- obiettivi (sul dispositivo, solo Sfide online)
 
-func obiettivi() -> Dictionary:
+func _leggi_obiettivi() -> Variant:
 	var r: Dictionary = Salvataggi.leggi(KEY_OBIETTIVI, _percorso(KEY_OBIETTIVI), VERSIONE)
-	return r["contenuto"] if (r["ok"] and r["contenuto"] is Dictionary) else {}
+	if r["ok"] and r["contenuto"] is Dictionary:
+		return r["contenuto"]
+	return null if Salvataggi.esiste(_percorso(KEY_OBIETTIVI)) else {}
 
 
-## PWA: uoObjStep(win). Una partita giocata negli obiettivi del giorno e della settimana.
-func passo_obiettivi(win: bool, mete: int) -> Dictionary:
-	var st: Dictionary = obiettivi()
-	var r: Dictionary = ClassificaUt.uto_obj_add(st, ora(), {"g": 1, "w": 1 if win else 0, "m": maxi(0, mete)})
-	Salvataggi.scrivi(KEY_OBIETTIVI, _percorso(KEY_OBIETTIVI), st, VERSIONE)
-	return r
+func obiettivi() -> Dictionary:
+	var st: Variant = _leggi_obiettivi()
+	return st if st is Dictionary else {}
 
 
 ## Per la schermata: gli obiettivi con i periodi scaduti azzerati.
 func obiettivi_aggiornati() -> Dictionary:
-	var st: Dictionary = obiettivi()
+	var st: Variant = _leggi_obiettivi()
+	if st == null:
+		return {}
 	ClassificaUt.uto_obj_add(st, ora(), {})
 	return st
 
@@ -598,13 +654,18 @@ func obiettivi_aggiornati() -> Dictionary:
 ## PWA: il gestore di «urNameOk». Il nome si sceglie una volta sola: accesso anonimo, profilo nuovo e primo caricamento. {ok, e?}
 func scegli_nome(nome: String, ut: Dictionary) -> Dictionary:
 	if not p.is_empty():
+		if errore_salvataggio != OK:
+			if salva_profilo() != OK:
+				return {"ok": false, "e": {"locale": true}}
+			return await sincronizza(ut)
 		return {"ok": true}
 	var a: Dictionary = await fb.sign_up()
 	if not a["ok"]:
 		return a
 	p = nuovo_profilo(str(a["id"]), nome, str(a["rt"]))
 	_versione_profilo += 1
-	salva_profilo()
+	if salva_profilo() != OK:
+		return {"ok": false, "e": {"locale": true}}
 	return await sincronizza(ut)
 
 

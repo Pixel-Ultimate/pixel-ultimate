@@ -83,20 +83,51 @@ func test_festa_dopo_la_simulazione() -> void:
 
 func test_festa_dopo_la_partita() -> void:
 	var sv: StatoCarriera = _prepara()
+	ArchivioUt.cartella = ArchivioCarriera.cartella
+	ArchivioUt.elimina(ArchivioUt.TIPO_COSMETICI)
 	PartitaApp.carriera_attiva = true
 	var partita: PartitaApp = (load("res://app/partita/partita.tscn") as PackedScene).instantiate() as PartitaApp
 	albero.root.add_child(partita)
 	await albero.process_frame
-	partita.sim.g.score = [float(partita.sim.g.target), 3.0]
-	partita.sessione.a_over.call()
+	partita.set_process(false)
+	var blocco: String = ProjectSettings.globalize_path(ArchivioCarriera.percorso(1) + ".tmp")
+	uguale("simula il guasto prima della meta", OK, DirAccess.make_dir_absolute(blocco))
+	var g: StatoPartita = partita.sim.g
+	g.score = [float(g.target) - 1.0, 3.0]
+	partita.sim.punto.score_goal(0, partita.sim.t[0][0])
+	var saldo: int = sv.cash
+	partita.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	g.banner["t"] = 0.0
+	partita.sim.punto.update(0.01)
 	await albero.process_frame
 	ok("la partita e' registrata e non c'e' un titolo alla prima giornata", sv.round == 1 and (partita.sim.g.finish as Dictionary).get("title") == null)
+	var ritenta: Button = _pulsante(partita.pannelli, "Riprova salvataggio")
+	ok("il guasto non lascia passare al riepilogo", ritenta != null and _pulsante(partita.pannelli, "Continua") == null)
+	DirAccess.remove_absolute(blocco)
+	if ritenta != null:
+		ritenta.pressed.emit()
+	partita.sessione.a_over.call()
+	partita.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	var letto: Dictionary = ArchivioCarriera.carica(1)
+	ok("una giornata, un solo accredito e nessuna sospensione su disco", letto["ok"] and letto["avviso"] == "" and letto["stato"].round == 1 and letto["stato"].cash == saldo and sv.cash == saldo and letto["stato"].d.get("susp") == null and ArchivioUt.cosmetici()["gemme"] == 20)
+	var impronta: String = FileAccess.get_sha256(ArchivioCarriera.percorso(1))
 	(partita.sim.g.finish as Dictionary)["title"] = {"text": "Campioni di Serie A", "kind": "camp"}   # come dopo la finale vinta
 	partita._dopo_la_partita()
+	partita._dopo_la_partita()
 	await albero.process_frame
-	ok("uscendo da una partita che vale il titolo si apre la festa", _festa(partita) != null)
+	var coppa: SchermataCoppa = _festa(partita)
+	ok("la festa si apre e due tocchi non la saltano", coppa != null and not Navigazione.sta_aprendo(HOME))
+	if coppa != null:
+		_pulsante(coppa, "Continua").pressed.emit()
+		Navigazione.annulla()
+		await albero.process_frame
+		_pulsante(partita.pannelli, "Continua").pressed.emit()
+		ok("dopo l'annullamento si rientra senza ripetere festa o premio", _festa(partita) == null and Navigazione.sta_aprendo(HOME) and FileAccess.get_sha256(ArchivioCarriera.percorso(1)) == impronta)
+		Navigazione.annulla()
 	partita.queue_free()
 	await albero.process_frame
+	ArchivioUt.elimina(ArchivioUt.TIPO_COSMETICI)
+	ArchivioUt.cartella = Salvataggi.CARTELLA
 	_pulisci()
 
 

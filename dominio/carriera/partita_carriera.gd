@@ -149,6 +149,22 @@ static func avvia(sv: StatoCarriera, ctx: ContestoCarriera, sim: MatchSim, resum
 	var m: Variant = GiroStagione.next_match(sv)
 	if m == null:
 		return {"m": null, "prima": false, "pronta": false}
+	# Le opzioni e la rosa correnti restano disponibili per la giornata successiva.
+	var sospesa: Dictionary = sv.d["susp"] if resume and Sospensione.valida(sv) else {}
+	var attuali: Dictionary = sv.d
+	if not sospesa.is_empty():
+		sv.d = attuali.duplicate()
+		if sospesa.get("inizio") is Dictionary:
+			for chiave in ["diff", "squad", "lineO", "lineD", "autoSub", "mor", "chem", "fac", "staff"]:
+				if sospesa["inizio"].has(chiave):
+					sv.d[chiave] = Sospensione._copia(sospesa["inizio"][chiave])
+		sv.d["len"] = int(sospesa["tg"])
+		sv.d["help"] = true
+	var dati: Dictionary = {"len": Forza.car_len(sv), "diff": sv.d.get("diff", "easy")}
+	for k in ["squad", "lineO", "lineD", "autoSub", "mor", "chem", "fac", "staff"]:
+		if sv.d.has(k):
+			dati[k] = sv.d[k]
+	sim.dati_iniziali = dati.duplicate(true)
 	var prep: Preparazione = sim.prep
 	var g: StatoPartita = sim.g
 	# la tua rosa: la carriera la tiene come schede, il motore la vuole come giocatori in campo (setSquad, con le linee come in hydrateCareer)
@@ -205,6 +221,7 @@ static func avvia(sv: StatoCarriera, ctx: ContestoCarriera, sim: MatchSim, resum
 	g.inj_k = Staff.staff_injury_k(sv)
 	_restituisci_forma(sv, originali)
 	sim.schier.start_point(int(g.next_rec))
+	sv.d = attuali
 	return {"m": m, "prima": prima, "pronta": true, "presenta": not prima and not resume}
 
 
@@ -263,9 +280,20 @@ static func career_title_after(sv: StatoCarriera, was_done: bool, was_eu_champio
 ## Nella PWA i giocatori della partita sono gli stessi oggetti della rosa della carriera: finita la partita, quello che e' cambiato (statistiche dopo la crescita, infortuni, contatori) si riporta alle schede.
 static func _riporta_alla_rosa(sv: StatoCarriera, sim: MatchSim) -> void:
 	for i in sv.squad.size():
-		var p: GiocatoreSim = sim.sq[i]
 		var o: Dictionary = sv.squad[i]
-		o["s"] = p.s.duplicate()
+		var indice: int = i
+		if i >= sim.sq.size() or sim.sq[i].full != o["full"]:
+			indice = sim.sq.find_custom(func(q: GiocatoreSim) -> bool: return q.full == o["full"])
+		if indice < 0:
+			continue
+		var p: GiocatoreSim = sim.sq[indice]
+		var rosa: Array = sim.dati_iniziali.get("squad", [])
+		if indice < rosa.size() and o["s"] != rosa[indice]["s"]:
+			for k in p.s:
+				if rosa[indice]["s"].has(k) and o["s"].has(k):
+					o["s"][k] += p.s[k] - rosa[indice]["s"][k]
+		else:
+			o["s"] = p.s.duplicate()
 		o["inj"] = int(p.inj)
 		o["injNew"] = p.inj_new
 		o["m"] = p.m.duplicate(true)
@@ -284,6 +312,13 @@ static func chiudi(sv: StatoCarriera, ctx: ContestoCarriera, sim: MatchSim) -> D
 			hurt.append(p)
 	g.recorded = true
 	sim.prep.restore_form()
+	var attuali: Dictionary = sv.d
+	var opzioni: Dictionary = {}
+	for k in ["len", "diff", "fac", "staff"]:
+		if sim.dati_iniziali.has(k):
+			if attuali.has(k):
+				opzioni[k] = attuali[k]
+			sv.d[k] = sim.dati_iniziali[k]
 	var prossima: Variant = GiroStagione.next_match(sv)
 	var avversario: float = _livello_avversario(sv, prossima) if prossima is Dictionary and not RegolePwa.solo_pwa else 0.0
 	var sfida: Callable = Callable() if RegolePwa.solo_pwa else func(ovr: float) -> float: return ProvePotenziale.sfida(avversario - ovr)
@@ -294,13 +329,20 @@ static func chiudi(sv: StatoCarriera, ctx: ContestoCarriera, sim: MatchSim) -> D
 	var was_done: bool = bool(sv.d.get("done", false))
 	var eu: Variant = sv.d.get("eu")
 	var was_eu_champion: bool = eu is Dictionary and eu.get("state") == "champ"
-	var msg: String = GiroStagione.record_result(sv, ctx, win, int(g.score[0]), int(g.score[1]))
+	# Il salvataggio aspetta la rimozione dei contatori transitori.
+	var msg: String = GiroStagione.record_result(sv, ctx, win, int(g.score[0]), int(g.score[1]), false)
 	var title: Variant = career_title_after(sv, was_done, was_eu_champion)
 	var out: Dictionary = {"msg": msg, "grow": crescita.map(func(c: Dictionary) -> Dictionary: return {"name": c["p"].name, "k": c["k"], "from": c["from"], "to": c["to"]}),
 			"mny": sv.d.get("lastMoney"), "hurt": hurt.map(func(p: GiocatoreSim) -> Dictionary: return {"name": p.name, "inj": int(p.inj)}), "title": title, "win": win}
 	for o in sv.squad:
 		o.erase("m")   # i contatori della partita non si salvano (squadData non li ha)
 	g.finish = out
+	for k in ["len", "diff", "fac", "staff"]:
+		if opzioni.has(k):
+			sv.d[k] = opzioni[k]
+		elif sim.dati_iniziali.has(k):
+			sv.d.erase(k)
+	ctx.salva_ora()
 	return out
 
 
@@ -357,7 +399,8 @@ static func simula(sv: StatoCarriera, ctx: ContestoCarriera) -> Dictionary:
 	var was_done: bool = bool(sv.d.get("done", false))
 	var eu: Variant = sv.d.get("eu")
 	var was_eu_champion: bool = eu is Dictionary and eu.get("state") == "champ"
-	var msg: String = GiroStagione.record_result(sv, ctx, win, int(r["a"]), int(r["b"]))
+	var msg: String = GiroStagione.record_result(sv, ctx, win, int(r["a"]), int(r["b"]), false)
 	for p in sv.squad:
 		p.erase("m")
+	ctx.salva_ora()
 	return {"m": m, "su": int(r["a"]), "so": int(r["b"]), "win": win, "msg": msg, "title": career_title_after(sv, was_done, was_eu_champion)}

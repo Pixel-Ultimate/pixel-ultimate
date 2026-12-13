@@ -23,6 +23,8 @@ const METRI_DALLA_META: float = 20.0
 
 var sessione: SessioneMotore
 ## Il consiglio in vista (un passo di TestiManuale.passi()) o null.
+var _ultimo_possesso: GiocatoreSim
+var _ultimo_punto: float = -1.0
 var attuale: Variant = null
 
 
@@ -54,6 +56,11 @@ func fotogramma(libero: bool, suggerimenti: bool) -> void:
 		return
 	if not libero or not da_fare(suggerimenti):
 		return
+	if g.mode == "play":
+		if g.holder == null:
+			_ultimo_possesso = null
+		elif g.holder == _ultimo_possesso and _ultimo_punto == g.point_no:
+			return
 	var id: String = situazione()
 	if id != "":
 		_mostra(id)
@@ -106,6 +113,9 @@ func _mostra(id: String) -> void:
 			attuale = s
 	if attuale == null:
 		return
+	if sessione.sim.g.mode == "play":
+		_ultimo_possesso = sessione.sim.g.holder
+		_ultimo_punto = sessione.sim.g.point_no
 	PrimiPassi.consigli.append(id)
 	PrimiPassi.salva()   # visto appena compare: se si esce dalla partita non si ripete
 	sessione.sim.g.paused = true

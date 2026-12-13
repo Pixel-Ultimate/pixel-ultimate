@@ -261,6 +261,7 @@ func test_serie_negativa_di_lancio() -> void:
 		var ancora: bool = q.cold
 		sim.lanci.register_throw(q, true, "")
 		ok("con affiatamento %d servono %d lanci riusciti per uscirne" % [int(chem[0]), int(chem[1])], ancora and not q.cold)
+	sim.chiudi()
 
 
 func test_morale_alto_in_carriera() -> void:

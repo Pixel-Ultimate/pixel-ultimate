@@ -154,6 +154,8 @@ func score_goal(team: int, p: GiocatoreSim, kind: Variant = null) -> void:
 	s.ganci.emetti("shake", [7 if team == 0 else 4])
 	g.banner = {"t": 2.4, "team": team, "scorer": p, "kind": kind}
 	g.flight = null
+	if g.score[team] >= g.target:
+		s.ganci.emetti("meta_decisiva")
 	s.ganci.emetti("vibe", [40])
 
 

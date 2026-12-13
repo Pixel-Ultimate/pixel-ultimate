@@ -51,6 +51,24 @@ static func centro(nome: String, vista: Vector2, tb: float, posizioni: Dictionar
 
 
 ## `acceso`: giallo (e' il momento di premere, o si sta scattando).
+## Le stesse coordinate nell’editor e sul campo. Riserva la barra superiore e i bordi del dispositivo.
+static func disposizione(vista: Vector2, tb: float, posizioni: Dictionary, sicuri: Dictionary, ripristina: bool = true) -> Dictionary:
+	var mezzo: Vector2 = Vector2.ONE * (tb * 0.5 + 4.0)
+	var minimo: Vector2 = mezzo + Vector2(sicuri.get("left", 0), 54 + int(sicuri.get("top", 0)))
+	var massimo: Vector2 = vista - mezzo - Vector2(sicuri.get("right", 0), sicuri.get("bottom", 0))
+	var usati: Dictionary = {}
+	for nome in ["sprint", "throw", "hammer"]:
+		var c: Vector2 = centro(nome, vista, tb, posizioni).clamp(minimo, massimo)
+		if not posizioni.has(nome):
+			c.x = massimo.x - (tb + 10) * usati.size()
+			c.y = massimo.y - 6
+		if c.x < minimo.x or usati.values().any(func(v: Vector2) -> bool: return v.distance_to(c) < tb + 4):
+			if not posizioni.is_empty():
+				return disposizione(vista, tb, {}, sicuri) if ripristina else {}
+		usati[nome] = c
+	return usati
+
+
 func stato(acceso: bool) -> void:
 	if acceso != _acceso:
 		_acceso = acceso

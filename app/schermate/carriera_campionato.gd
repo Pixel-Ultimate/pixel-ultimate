@@ -81,8 +81,6 @@ func _mostra() -> void:
 	pagina.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dentro.add_child(pagina)
 
-	_archivio_premi(dentro, sv, 1 if riepilogo else 0)
-
 
 func _archivio_premi(dove: VBoxContainer, sv: StatoCarriera, da: int) -> void:
 	var storia: Array = sv.d.get("hist", [])

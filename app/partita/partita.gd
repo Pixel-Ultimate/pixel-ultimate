@@ -55,13 +55,15 @@ var _seme_profilazione: int = 0
 var audio: ServizioAudio = null
 var alle: Allenamento = null
 var torneo: bool = false
-var _torneo_registrato: bool = false
 var ut: bool = false
 var online: bool = false   # la partita di Ultimate Team e' una sfida online (Real player o Superpoteri)
-var _gemme_registrate: bool = false
-var _ut_registrato: bool = false
+var _inizio_online: Error = OK
+var _esito: EsitoPartita = EsitoPartita.new()
+var _festa_mostrata: bool = false
+var _coppa: Control
+var _errore_automatico: PannelliPartita
+var _sospesa: bool = false
 var carriera: bool = false
-var _carriera_registrata: bool = false
 var _invasione: InvasioneCampo
 var _premio_invasione: bool = false
 var _avvio_carriera: Dictionary = {}   # cio' che PartitaCarriera.avvia ha risposto, per quello che si apre prima del pull
@@ -85,6 +87,8 @@ func _ready() -> void:
 	ContestoTesti.dichiara(self, _al_femminile())
 	_crea_vista()
 	vista.profila = _profila
+	if not misura and OS.has_feature("mobile"):
+		add_child(PrestazioniMobile.new(vista.meteo, get_node("/root/Impostazioni")))
 	if Navigazione.registra_sessione():
 		vista.omini.misura_pose = MisuraPose.new()
 		vista.strato_scenario.gpu.profila_costruzione = true
@@ -96,6 +100,8 @@ func _ready() -> void:
 	_ridimensiona()
 	cam.snap = true
 	_prima_del_pull()
+	if carriera and CarrieraApp.errore_salvataggio != OK:
+		_avvisa_automatico()
 	_fase_avvio("primi_layout_e_pull", t2)
 
 
@@ -149,7 +155,7 @@ func _crea_partita() -> void:
 	Stadio.kit_ut = {}
 	if not misura:
 		var cosmetici: Dictionary = ArchivioUt.cosmetici()
-		if cosmetici["skin"] != "blu":
+		if cosmetici.get("skin", "blu") != "blu":
 			Stadio.kit_ut = Stadio.divisa_ut(cosmetici)
 	Stadio.kit_premi = {} if misura else PremiApp.divisa_campo()   # la divisa Oro Nero dei sostenitori vale in tutte le modalita'
 	var t1: int = _fase_avvio("motore_e_impostazioni", t0)
@@ -180,13 +186,14 @@ func _crea_partita() -> void:
 		var opp: Dictionary = u["opp"][r_ut] if r_ut < (u["opp"] as Array).size() else {"name": ""}
 		var mia: Array = (u["col"] as Array).map(func(c: Dictionary) -> Dictionary: return EquipaggiamentoUt.eq_apply(c, u["eq"]))   # l'equipaggiamento vale solo in partita
 		Stadio.kit_premi = {}   # in Ultimate Team vale la skin scelta nel Negozio
-		Stadio.kit_ut = Stadio.divisa_ut(ArchivioUt.cosmetici())
+		g.opt["divisa_ut"] = true
+		Stadio.kit_ut = Stadio.divisa_ut(u["eq"])
 		if not UtApp.sfida.is_empty():   # Real player o Superpoteri: la squadra di un altro giocatore (PWA: uoLaunch)
 			var sf: Dictionary = UtApp.sfida
 			UtApp.sfida = {}
 			online = true
 			var onl: UtOnline = UtApp.online
-			onl.segna_inizio(sf["opp"])   # se il gioco si chiude prima della fine, alla prossima apertura conta come sconfitta
+			_inizio_online = onl.segna_inizio(sf["opp"])
 			var eroi: Variant = null
 			if Js.vero(u.get("hm")):
 				eroi = {"hc": u["hc"], "hk": (u["col"] as Array).map(func(c: Dictionary) -> Variant: return c.get("hk")), "titolari": u["sel"]}
@@ -237,10 +244,10 @@ func _crea_partita() -> void:
 	sessione = SessioneMotore.new(sim)
 	var fermo: bool = Animazioni.ridotto()   # «riduci animazioni» del sistema
 	sessione.imposta_riduci_animazioni(fermo)
-	scossa.ridotta = fermo
+	scossa.ridotta = fermo or (imp != null and not bool(imp.ottieni("scosse")))
 	StadioOro.fermo = fermo
 	sim.ganci.shake = scossa.colpo
-	if not misura:
+	if not misura and imp != null and bool(imp.ottieni("vibrazione")):
 		sim.ganci.vibe = func(ms: int) -> void: Input.vibrate_handheld(ms)   # PWA: HOOKS.vibe (su computer non fa niente)
 	gesti = GestiPartita.new(sessione, cam)
 	var scelte: Node = null if misura else get_node_or_null("/root/Impostazioni")
@@ -295,51 +302,37 @@ func _crea_interfaccia() -> void:
 	hud.cambi_chiesti.connect(func() -> void: pannelli.apri_cambi(false))
 	hud.timeout_chiesto.connect(pannelli.apri_timeout)
 	pannelli.esci_dalla_partita.connect(_dopo_la_partita)
+	if online:
+		_controlla_inizio()
 	pannelli.puo_sospendere = carriera
-	pannelli.schemi_carriera = carriera or ut or torneo
+	pannelli.schemi_carriera = carriera
+	if carriera:
+		pannelli.scelta_conclusa.connect(func() -> void:
+			if sim.g.mode == "ready":
+				Sospensione.punto = Sospensione.fotografia(CarrieraApp.sv, sim))
 	pannelli.sospendi_chiesto.connect(_sospendi)
 	pannelli.guida_chiesta.connect(_apri_guida)
 	sim.ganci.half = pannelli.apri_intervallo
-	if carriera:
-		sessione.alla_fine = _registra_carriera
-	sessione.a_over = func() -> void:
-		if not ut and alle == null and not sim.g.auto and not sim.g.forfeit and not _gemme_registrate:
-			_gemme_registrate = ArchivioUt.gemme_partita(sim.g.score[0] > sim.g.score[1]) == OK
-		if carriera:
-			_registra_carriera()
-		if ut and not _ut_registrato:   # PWA: recordFinishedMatch -> utRecord: gettoni, avanzamento e pacchetti premio
-			_ut_registrato = true
-			var g_ut: StatoPartita = sim.g
-			var msg_ut: String
-			if online:   # PWA: uoRecord: punti Elo, gettoni, traguardi; poi il risultato parte in secondo piano
-				msg_ut = UtApp.online.registra(UtApp.ut, g_ut.score[0] > g_ut.score[1], int(g_ut.score[0]))
-				UtApp.online.invia_in_sospeso()
-			else:
-				msg_ut = UltimateTeam.record(UtApp.ut, g_ut.score[0] > g_ut.score[1])
-			UtApp.salva()
-			g_ut.finish = (g_ut.finish as Dictionary) if g_ut.finish is Dictionary else {}
-			g_ut.finish["msg"] = msg_ut
-		if torneo and not _torneo_registrato:   # PWA: recordFinishedMatch -> tnRecord: il risultato entra nel torneo appena la partita finisce
-			_torneo_registrato = true
-			var g: StatoPartita = sim.g
-			var msg: String = Torneo.registra(Rng.new(int(Time.get_unix_time_from_system()) & 0x7FFFFFFF), g.score[0] > g.score[1], int(g.score[0]), int(g.score[1]))
-			g.finish = (g.finish as Dictionary) if g.finish is Dictionary else {}
-			g.finish["msg"] = msg
-		pannelli.apri_fine()
+	_esito.collega(self)
 	sessione.a_injury = func(lista: Array) -> void: pannelli.apri_cambi(true, lista)
 
 
-## PWA: recordFinishedMatch, ramo della carriera: crescita, statistiche e risultato entrano nella carriera, che si salva. Una volta sola: la chiama
-## la sessione a fine partita (prima che la partita risulti registrata) e, per sicurezza, la fine partita.
-func _registra_carriera() -> void:
-	if _carriera_registrata:
-		return
-	_carriera_registrata = true
-	PartitaCarriera.chiudi(CarrieraApp.sv, CarrieraApp.ctx, sim)
-	var gc: StatoPartita = sim.g
-	if gc.forfeit != true:   # PWA: pressNext = pressCtxOf(...): la conferenza stampa aspetta il ritorno alla schermata principale
-		CarrieraApp.stampa = ConferenzaStampa.contesto(CarrieraApp.sv, gc.score[0] > gc.score[1], int(gc.score[0]), int(gc.score[1]), str(gc.opp_name))
-	CarrieraApp.salva()
+func _riprova_inizio() -> void:
+	Navigazione.annulla()
+	_inizio_online = UtApp.online.segna_inizio(UtApp.online.opp)
+	_controlla_inizio()
+
+
+func _controlla_inizio() -> void:
+	set_process(_inizio_online == OK)
+	set_process_input(_inizio_online == OK)
+	if _inizio_online == OK:
+		pannelli.perdita_online = UtApp.online.perdita_abbandono()
+		pannelli._chiudi()
+	elif _inizio_online == ERR_FILE_CANT_READ:
+		pannelli.avviso("Lettura non riuscita", "Non riesco ad aprire i dati salvati. Il file è rimasto invariato.", "Riprova", _riprova_inizio, "Indietro", _esci)
+	else:
+		pannelli.errore_salvataggio(_riprova_inizio, _esci)
 
 
 ## Il riquadro dell'allenatore, i testi della barra e il riquadro finale dell'allenamento (PWA: #coach, drHud, #drEnd).
@@ -533,6 +526,9 @@ func _ridimensiona() -> void:
 func _process(delta: float) -> void:
 	if sessione == null:
 		return
+	if hud.simulando:
+		hud.avanza_simulazione()
+		return
 	var dt: float = minf(0.05, maxf(0.0, delta))
 	if misura:
 		# Delta, disegno, HUD e motore appartengono al fotogramma precedente.
@@ -547,13 +543,13 @@ func _process(delta: float) -> void:
 	if primi != null:
 		primi.fotogramma(not pannelli.aperto(), bool(_imp.ottieni("suggerimenti")))
 	if consigli != null:
-		consigli.fotogramma(not pannelli.aperto() and not is_instance_valid(_guida), bool(_imp.ottieni("suggerimenti")))
+		consigli.fotogramma(not gesti.occupato() and not pannelli.aperto() and not is_instance_valid(_guida), bool(_imp.ottieni("suggerimenti")))
 	if segnalazione != null:
 		segnalazione.fotogramma(dt)
 	if not misura:
 		fisici.fotogramma(ComandiFisici.leggi_controller())
 	sessione.fotogramma(dt, self)
-	if carriera and not _carriera_registrata and (primi == null or not primi.attivo()):
+	if carriera and not sim.g.recorded and (primi == null or not primi.attivo()):
 		Sospensione.controlla_punto(CarrieraApp.sv, sim)   # PWA: capturePointCheckpoint
 	if _profila:
 		motore_us = Time.get_ticks_usec() - t0
@@ -610,7 +606,8 @@ func _fotogramma_invasione(dt: float) -> bool:
 		scena = ScenaInvasione.new(Vector2(h.x, h.y), 1.0 if h.y < Campo.MID else -1.0)
 		vista.invasione = scena
 		CarrieraApp.sv.d["invasione"] = _invasione.chiave
-		CarrieraApp.salva()
+		if CarrieraApp.salva() != OK:
+			_avvisa_automatico()
 		_invasione = null
 		_azzera_gesti()
 		gesti.lancio_scena = _lancio_invasione
@@ -669,6 +666,9 @@ func attesa_zoom() -> bool:
 # ---------------------------------------------------------------- tocchi (anche il mouse, per le prove sul computer)
 
 func _input(evento: InputEvent) -> void:
+	if hud != null and hud.simulando:
+		get_viewport().set_input_as_handled()
+		return
 	if vista != null and vista.invasione != null and not vista.invasione.pronto():
 		get_viewport().set_input_as_handled()
 		return
@@ -684,15 +684,19 @@ func _input(evento: InputEvent) -> void:
 		return   # il clic che Godot ricava da un tocco: il tocco e' gia' stato contato (altrimenti varrebbe come un secondo dito)
 	if evento is InputEventScreenTouch:
 		var t: InputEventScreenTouch = evento
-		if t.pressed:
+		if t.canceled:
+			gesti.annulla(t.index)
+		elif t.pressed:
+			if hud.su_scatto(t.position):
+				gesti.avvia_scatto(t.index)
+				get_viewport().set_input_as_handled()
+				return
 			if hud.tocco_anticipo(t.position):
 				get_viewport().set_input_as_handled()
 				return
 			if _su_un_pulsante(t.position):
 				return   # il tocco e' su un pulsante: lo gestisce lui
 			gesti.giu(t.index, t.position)
-		elif t.canceled:
-			gesti.annulla(t.index)
 		else:
 			gesti.su(t.index, t.position)
 	elif evento is InputEventScreenDrag:
@@ -872,35 +876,63 @@ func _fine_misura() -> void:
 ## PWA: bAgain: con un titolo appena conquistato, prima di tornare c'e' la festa.
 func _dopo_la_partita() -> void:
 	var fin: Variant = sim.g.finish
-	if carriera and _carriera_registrata and fin is Dictionary and fin.get("title") is Dictionary:
+	if not _esito.salvato() or is_instance_valid(_coppa):
+		return
+	if carriera and sim.g.recorded and fin is Dictionary and fin.get("title") is Dictionary and not _festa_mostrata:
+		_festa_mostrata = true
 		var script_coppa: GDScript = load("res://interfaccia/festa/schermata_coppa.gd") as GDScript
-		var coppa: Control = script_coppa.new(FestaTitolo.prepara(CarrieraApp.sv, fin["title"])) as Control
+		_coppa = script_coppa.new(FestaTitolo.prepara(CarrieraApp.sv, fin["title"])) as Control
 		var strato: CanvasLayer = CanvasLayer.new()
 		strato.layer = 20
 		add_child(strato)
-		strato.add_child(coppa)
-		coppa.connect("chiusa", _abbandona)
+		strato.add_child(_coppa)
+		_coppa.connect("chiusa", _esci)
 		return
-	_abbandona()
-
-
-## Abbandonare una partita di carriera: niente da riprendere (PWA: quitMatch).
-func _abbandona() -> void:
-	_ferma_primi()
-	if carriera and not _carriera_registrata:
-		CarrieraApp.sv.d["susp"] = null
-		CarrieraApp.salva()
 	_esci()
 
 
 ## PWA: suspendMatch(). La partita si salva nella carriera e si torna alla schermata principale.
 func _sospendi() -> void:
 	_ferma_primi()
-	if carriera and Sospensione.sospendi(CarrieraApp.sv, sim):
-		CarrieraApp.salva()
-		_esci()
-	else:
-		pannelli.apri_pausa()   # adesso non si puo' (per esempio a partita finita): resta in pausa
+	# Conserva l'inizio della meta finché la partita è in scena, anche se si annulla il rientro.
+	if not carriera or not Sospensione.salva_da_sola(CarrieraApp.sv, sim):
+		pannelli.avviso("Partita in pausa", "In questo momento non puoi sospendere la partita.", "Indietro", pannelli.ridisegna_pausa)
+		return
+	_salva_sospensione()
+
+
+func _salva_sospensione() -> void:
+	if CarrieraApp.salva() != OK:
+		pannelli.errore_salvataggio(_salva_sospensione, pannelli.ridisegna_pausa)
+		return
+	_sospesa = true
+	pannelli.avviso("Partita sospesa", "Puoi riprenderla dalla Carriera.", "Continua", _esci, "Riprendi", func() -> void:
+		Navigazione.annulla()
+		_sospesa = false
+		pannelli.riprendi_da_pausa())
+	_esci()
+
+
+## Un salvataggio automatico può interrompere anche schemi, intervallo o un cambio
+## obbligato. L'avviso si sovrappone senza distruggere il pannello sottostante.
+func _avvisa_automatico() -> void:
+	if _errore_automatico == null:
+		set_process(false)
+		set_process_input(false)
+		_errore_automatico = PannelliPartita.new()
+		add_child(_errore_automatico)
+	_errore_automatico.errore_salvataggio(func() -> void:
+		if CarrieraApp.salva() == OK:
+			_chiudi_avviso()
+		else:
+			_avvisa_automatico(), _chiudi_avviso)
+
+
+func _chiudi_avviso() -> void:
+	_errore_automatico.queue_free()
+	_errore_automatico = null
+	set_process(true)
+	set_process_input(true)
 
 
 ## Le prove lasciano il posto alla partita vera (prima di salvarla, abbandonarla o chiuderla).
@@ -910,18 +942,40 @@ func _ferma_primi() -> void:
 
 
 func _esci() -> void:
-	Navigazione.apri("res://app/schermate/allenamento.tscn" if alle != null else (("res://app/schermate/ut_real.tscn" if online else "res://app/schermate/ut_computer.tscn") if ut else ("res://app/schermate/torneo.tscn" if torneo else ("res://app/schermate/carriera_home.tscn" if carriera else "res://app/main.tscn"))))
+	if not Navigazione.fallita.is_connected(_rientro_fallito):
+		Navigazione.fallita.connect(_rientro_fallito)
+	if alle != null:
+		Navigazione.apri("res://app/schermate/allenamento.tscn")
+	elif ut and not (UtApp.ut["packs"] as Array).is_empty():
+		Navigazione.apri("res://app/schermate/ut_pacchetto.tscn", func() -> void: UtPacchetto.indietro = UtApp.casa())
+	elif ut:
+		Navigazione.apri(UtApp.casa())
+	elif torneo:
+		Navigazione.apri("res://app/schermate/torneo.tscn")
+	elif carriera:
+		Navigazione.apri("res://app/schermate/carriera_home.tscn")
+	else:
+		Navigazione.apri("res://app/main.tscn")
+
+
+func _rientro_fallito(percorso: String) -> void:
+	if percorso != "res://app/main.tscn" and _esito.salvato():
+		pannelli.offri_menu(Navigazione.apri.bind("res://app/main.tscn"))
 
 
 func _notification(what: int) -> void:
 	# la partita ti aspetta: cambi app, torni indietro o perdi il fuoco -> pausa (PWA: visibilitychange)
-	if carriera and not _carriera_registrata and sessione != null and (primi == null or not primi.attivo()) and (what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT):
+	var interruzione: bool = what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT
+	if interruzione and sessione != null:
+		_esito.proteggi_uscita()
+	if interruzione and carriera and not sim.g.recorded and not _esito.abbandonata and not _sospesa and _errore_automatico == null and sessione != null and (primi == null or not primi.attivo()):
 		if Sospensione.salva_da_sola(CarrieraApp.sv, sim):   # PWA: autoSusp (visibilitychange, pagehide): se poi continui a giocare non cambia nulla
-			CarrieraApp.salva()
+			if CarrieraApp.salva() != OK:
+				_avvisa_automatico()
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if sessione != null and fisici != null:
 			fisici.azzera()
-		if sessione != null and pannelli != null and not pannelli.aperto() and sim.g.mode != "over":
+		if sessione != null and pannelli != null and not hud.simulando and not pannelli.aperto() and sim.g.mode != "over":
 			pannelli.apri_pausa()
 
 
@@ -929,6 +983,8 @@ func _exit_tree() -> void:
 	Stadio.kit_ut = {}
 	Stadio.kit_premi = {}
 	_ferma_primi()
+	if sessione != null:
+		_esito.proteggi_uscita()
 	if online:
 		UtApp.online.on = false   # uscire prima della fine: il risultato non c'e', alla prossima apertura la partita conta come persa (UtOnline.regola_partita_lasciata)
 	if audio != null:

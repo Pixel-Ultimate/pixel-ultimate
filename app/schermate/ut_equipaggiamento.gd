@@ -15,8 +15,14 @@ func _ready() -> void:
 	if not UtApp.caricata():
 		Navigazione.apri.call_deferred("res://app/schermate/ut_modalita.tscn")
 		return
-	ArchivioUt.aggiorna_cosmetici(UtApp.ut)
 	costruisci("Equipaggiamento", UtApp.casa())
+	_carica()
+
+
+func _carica() -> void:
+	if ArchivioUt.aggiorna_cosmetici(UtApp.ut) != OK:
+		errore_archivio(_carica, true, func() -> void: Navigazione.apri(UtApp.casa()))
+		return
 	_mostra()
 
 
@@ -81,8 +87,7 @@ func _mostra() -> void:
 		off.pressed.connect(func() -> void:
 			e["on"].erase(_sel)
 			_msg = "Hai tolto: %s." % it_s["n"]
-			UtApp.salva()
-			_mostra())
+			salva_e_continua(UtApp.salva, _mostra))
 		col.add_child(off)
 	if e["skin_own"].has("colori"):
 		_colori_divisa(lato, e)
@@ -175,8 +180,7 @@ func _rarita(e: Dictionary, it: Dictionary, r: int, indossata: bool) -> SchedaSc
 	b.pressed.connect(func() -> void:
 		e["on"][_sel] = r
 		_msg = "%s %s: +%d %s a tutta la squadra." % [it["n"], str(rar[0]).to_lower(), int(EquipaggiamentoUt.EQ_PLUS[r]), Overall.LBL[it["st"]]]
-		UtApp.salva()
-		_mostra())
+		salva_e_continua(UtApp.salva, _mostra))
 	return b
 
 
@@ -187,8 +191,7 @@ func _colori_divisa(lato: VBoxContainer, e: Dictionary) -> void:
 		var indossa: Button = TemaPixel.pulsante("Indossa", "sec")
 		indossa.pressed.connect(func() -> void:
 			if EquipaggiamentoUt.scegli_skin(e, "colori"):
-				UtApp.salva()
-				_mostra())
+				salva_e_continua(UtApp.salva, _mostra))
 		col.add_child(indossa)
 	col.add_child(_riga_colori(e, "s", "Maglia"))
 	if str(e["kit"]["m"]) != "uni":
@@ -200,8 +203,7 @@ func _colori_divisa(lato: VBoxContainer, e: Dictionary) -> void:
 		bm.add_theme_font_size_override("font_size", 14)
 		bm.pressed.connect(func() -> void:
 			e["kit"]["m"] = m[0]
-			UtApp.salva()
-			_mostra())
+			salva_e_continua(UtApp.salva, _mostra))
 		pat.add_child(bm)
 	col.add_child(TemaPixel.etichetta("Motivo della maglia", 14, TemaPixel.MUTE))
 	col.add_child(pat)
@@ -231,8 +233,7 @@ func _riga_colori(e: Dictionary, z: String, nome: String) -> Control:
 			b.add_theme_stylebox_override(s, sb)
 		b.pressed.connect(func() -> void:
 			e["kit"][z] = c
-			UtApp.salva()
-			_mostra())
+			salva_e_continua(UtApp.salva, _mostra))
 		r.add_child(b)
 	v.add_child(r)
 	return v

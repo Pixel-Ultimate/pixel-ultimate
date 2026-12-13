@@ -37,7 +37,7 @@ func _misura() -> void:
 	var impostazioni: Node = root.get_node("Impostazioni")
 	impostazioni.set("primo_avvio", false)
 	impostazioni.call("imposta", "lingua_chiedi", false)
-	impostazioni.call("imposta", "stat_avviso", true)
+	impostazioni.call("imposta", "stat_scelta", true)
 	impostazioni.call("imposta", "statistiche", false)
 	impostazioni.call("imposta", "suggerimenti", false)
 	if menu.begins_with("carriera_"):

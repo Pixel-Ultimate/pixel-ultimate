@@ -15,6 +15,7 @@ func _inizio(dim: int, tipo: String = "lg") -> void:
 func test_sorteggio() -> void:
 	for dim in [4, 8, 16]:
 		_inizio(dim)
+		ok("il tabellone è importabile", SalvataggioFile._forma_altra("torneo", Torneo.attuale))
 		var t: Array = Torneo.turno_corrente()
 		var senza_doppi: bool = true
 		for n in t:

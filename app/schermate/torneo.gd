@@ -25,9 +25,24 @@ var _senza_forza: Array[int] = []   # le righe che aspettano la forza (-1 la sch
 
 
 func _ready() -> void:
-	Torneo.carica()
 	costruisci("Torneo")
-	_mostra()
+	_carica()
+
+
+func _carica() -> void:
+	if Torneo.errore_salvataggio != OK:
+		_dopo_scrittura()
+	elif Torneo.carica() != OK:
+		errore_archivio(_carica, true, func() -> void: Navigazione.apri("res://app/main.tscn"))
+	else:
+		_mostra()
+
+
+func _dopo_scrittura() -> void:
+	if Torneo.errore_salvataggio != OK:
+		errore_archivio(salva_e_continua.bind(Torneo.salva, _mostra))
+	else:
+		_mostra()
 
 
 ## La forza di ogni club costa qualche millisecondo: si scrive nell'elenco della finestra «Cambia squadra» (e sulla scheda della squadra) poco alla volta, senza fermare il telefono.
@@ -119,7 +134,7 @@ func _creazione(col: VBoxContainer) -> void:
 	_vai.custom_minimum_size = Vector2(200, 46)
 	_vai.pressed.connect(func() -> void:
 		Torneo.crea(Rng.new(int(Time.get_unix_time_from_system()) & 0x7FFFFFFF), scelte["team"], scelte["size"], scelte["pool"], scelte["d"], scelte["len"])
-		_mostra())
+		_dopo_scrittura())
 	basso.add_child(_vai)
 	VisteTorneo.info(col, INTRO)
 	_aggiorna_nota()
@@ -339,16 +354,18 @@ func _tabellone(col: VBoxContainer) -> void:
 		r.add_child(gioca)
 		var sim: SchedaScelta = _grande("simula", "Simula", "partita", false)
 		sim.size_flags_stretch_ratio = 0.35
-		sim.pressed.connect(func() -> void:
+		var esegui: Callable = func() -> void:
 			if Navigazione.sta_aprendo(Navigazione.PARTITA):
 				return
 			StatisticheAnonime.istanza.conta("torneo", true)
 			var x: Dictionary = Torneo.simula_la_tua(Rng.new(int(Time.get_unix_time_from_system()) & 0x7FFFFFFF))
 			Torneo.messaggio = "%s %d – %d %s. %s" % [T["team"], x["su"], x["so"], x["contro"], x["messaggio"]]
-			_mostra())
+			_dopo_scrittura()
+		sim.pressed.connect(func() -> void:
+			conferma("Simulare la partita?", "Se perdi, il torneo finisce qui.", "Simula", true, esegui))
 		r.add_child(sim)
 		col.add_child(r)
-		_nota_in(col, "Difesa sperimentale · Trascina per muovere il difensore. Sul passaggio guidi il marcatore del ricevitore.")
+		_nota_in(col, "Trascina il difensore e tocca Anticipo con un altro dito. Serve una direzione e devi attendere il recupero. Marcatura cambia la tattica.")
 	else:
 		col.add_child(_finale(T))
 	if Torneo.messaggio != "":
@@ -509,6 +526,6 @@ func _partita(a: String, b: String, r: Variant, mio: String) -> Control:
 func _chiedi_nuovo() -> void:
 	var in_corso: bool = Torneo.attuale["st"] == "play"
 	conferma("Creare un nuovo torneo?", ("Perderai il turno in corso (%s) e i risultati del torneo." % Torneo.nome_turno((Torneo.turno_corrente() as Array).size())) if in_corso else "Il tabellone attuale sarà sostituito.", "Nuovo torneo", in_corso, func() -> void:
-		Torneo.nuovo()
-		Torneo.messaggio = ""
-		_mostra())
+		salva_e_continua(Torneo.nuovo, func() -> void:
+			Torneo.messaggio = ""
+			_mostra()))

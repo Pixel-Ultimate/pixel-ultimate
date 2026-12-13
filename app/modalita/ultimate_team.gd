@@ -4,6 +4,7 @@ extends RefCounted
 ## e il passaggio tra le tre modalita': torneo contro il computer, Real player e Superpoteri. La logica e' in `dominio/ultimate_team/`, il salvataggio in `ArchivioUt`.
 
 static var ut: Dictionary = {}
+static var errore_salvataggio: Error = OK
 static var _rng: Rng = null
 ## Il servizio online (Real player e Superpoteri) e la sfida scelta (avversario + squadra scaricata) per la partita che sta per cominciare.
 static var online: UtOnline = _online_dell_app()
@@ -55,34 +56,44 @@ static func caricata() -> bool:
 
 
 ## PWA: utUse(rp, hm). Passa a una modalita': salva quella caricata e legge l'altra dal suo salvataggio. rp = Real player, hm = Superpoteri.
-static func usa(rp: bool, hm: bool) -> void:
+static func usa(rp: bool, hm: bool) -> Error:
 	var rp2: bool = rp or hm
 	if caricata() and bool(ut.get("rp", false)) == rp2 and bool(ut.get("hm", false)) == hm:
-		ArchivioUt.aggiorna_cosmetici(ut)
-		return
-	if caricata():
-		salva()
-	ut = ArchivioUt.carica(rp2, hm, rng())
+		if errore_salvataggio != OK:
+			return salva()
+		return ArchivioUt.aggiorna_cosmetici(ut)
+	if caricata() and salva() != OK:
+		return errore_salvataggio
+	var nuova: Dictionary = ArchivioUt.carica(rp2, hm, rng())
+	if nuova.is_empty():
+		return ERR_FILE_CANT_READ
+	ut = nuova
+	return OK
 
 
 ## PWA: utSave().
-static func salva() -> void:
-	if caricata():
-		ArchivioUt.salva(ut)
+static func salva() -> Error:
+	errore_salvataggio = ArchivioUt.salva(ut) if caricata() else ERR_UNCONFIGURED
+	return errore_salvataggio
 
 
 ## PWA: utEnter(). Entrando nel torneo contro il computer la prima volta: il primo pacchetto e il primo torneo.
-static func entra() -> void:
+static func entra() -> Error:
 	UltimateTeam.enter(ut)
-	salva()
+	return salva()
 
 
 ## PWA: uoEnter(hm). Entrando in Real player o Superpoteri: la squadra e il profilo di quella modalita'; la prima volta arriva il pacchetto iniziale.
-static func entra_online(eroi: bool) -> void:
-	usa(true, eroi)
+static func entra_online(eroi: bool) -> Error:
+	var e: Error = usa(true, eroi)
+	if e != OK:
+		return e
 	online.dai_badge = Callable(RiconoscimentiApp, "mese")   # il badge del mese chiuso entra nei Riconoscimenti
-	online.usa_profilo(eroi)
-	online.entra(ut)
+	e = online.usa_profilo(eroi)
+	if e != OK:
+		return e
+	errore_salvataggio = online.entra(ut)
+	return errore_salvataggio
 
 
 ## La schermata «di casa» della modalita' caricata: da li' si va alla squadra, al Negozio, all'equipaggiamento e li' si torna (il torneo contro il computer o Real player/Superpoteri).
@@ -93,3 +104,4 @@ static func casa() -> String:
 ## Dimentica lo stato in memoria (senza toccare i file).
 static func chiudi() -> void:
 	ut = {}
+	errore_salvataggio = OK

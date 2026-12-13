@@ -83,15 +83,7 @@ static func _testata(p: PannelliPartita, infortunati: Array, ha_inf: bool, deve:
 	fatto.add_theme_font_size_override("font_size", 18)
 	fatto.custom_minimum_size = Vector2(80, 34)
 	fatto.disabled = deve
-	fatto.pressed.connect(func() -> void:
-		if deve:
-			return
-		p._forzato = false
-		p.ses.comando("chiudi_finestra")
-		if p.ses.sim.g.mode == "half":
-			p.apri_intervallo()
-		else:
-			p._chiudi())
+	fatto.pressed.connect(p.chiudi_scelta.bind(fatto))
 	testa.add_child(fatto)
 	return testa
 

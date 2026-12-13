@@ -7,6 +7,11 @@ extends Node
 const PERCORSO: String = "user://impostazioni.json"
 const SALVATAGGIO_V: int = 1
 const PREDEFINITE: Dictionary = {
+	"movimento_ridotto": false,
+	"vibrazione": true,
+	"scosse": true,
+	"frequenza": 1,
+	"dettaglio_meteo": 1,
 	"musica": true,       # la musica (menu e partita)
 	"effetti": true,      # effetti e pubblico
 	"stacchi": true,      # «Salti, tuffi e replay»: le scene laterali
@@ -20,7 +25,8 @@ const PREDEFINITE: Dictionary = {
 	"interfaccia": 1,     # grandezza di menu, pannelli e testi: 0 piu' piccola ... 3 molto piu' grande (PWA: SETT.uz)
 	"colonna": 0,         # la colonna della carriera: 0 automatica (dal lato opposto al ritaglio dello schermo), 1 a destra, 2 a sinistra (PWA: SETT.rl)
 	"suggerimenti": true, # i Primi passi nella prima partita (PWA: ultimate-suggerimenti)
-	"statistiche": true,  # statistiche anonime d'uso (PWA: ultimate-stat-off al contrario)
+	"stat_scelta": false,
+	"statistiche": false,  # statistiche anonime d'uso (PWA: ultimate-stat-off al contrario)
 	"stat_avviso": false, # l'avviso delle statistiche anonime e' gia' stato mostrato
 	"cuore": {},          # la squadra del cuore di ogni campionato (PWA: ultimate-cuore): preferenza del dispositivo, non della carriera
 	"lingua": "it",       # it, en, fr, de (PWA: ultimate-lingua)
@@ -45,6 +51,9 @@ var primo_avvio: bool = false
 func _ready() -> void:
 	primo_avvio = not FileAccess.file_exists(percorso)
 	carica()
+	Animazioni.preferenza_ridotta = bool(ottieni("movimento_ridotto"))
+	if OS.has_feature("mobile"):
+		Engine.max_fps = 30 if int(ottieni("frequenza")) == 0 else 60
 	ServizioLingua.applica(str(ottieni("lingua")))
 	get_tree().root.size_changed.connect(applica_interfaccia)
 	applica_interfaccia.call_deferred()
@@ -64,6 +73,10 @@ func carica() -> void:
 	for k in PREDEFINITE:
 		if dati.has(k) and typeof(dati[k]) == typeof(PREDEFINITE[k]):
 			valori[k] = dati[k]
+	# Nelle vecchie versioni la semplice apertura equivaleva a una scelta.
+	if not valori["stat_scelta"]:
+		valori["stat_scelta"] = dati.get("stat_avviso", false) and dati.get("statistiche") == false
+		valori["statistiche"] = false
 
 
 func salva() -> void:
@@ -96,6 +109,10 @@ func imposta(nome: String, v: Variant) -> void:
 	if not PREDEFINITE.has(nome) or valori[nome] == v:
 		return
 	valori[nome] = v
+	if nome == "movimento_ridotto":
+		Animazioni.preferenza_ridotta = bool(v)
+	if nome == "frequenza" and OS.has_feature("mobile"):
+		Engine.max_fps = 30 if int(v) == 0 else 60
 	salva()
 	cambiata.emit(nome)
 	if nome == "interfaccia":

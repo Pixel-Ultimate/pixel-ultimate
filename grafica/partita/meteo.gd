@@ -4,6 +4,7 @@ extends RefCounted
 ## e, con la pioggia o la neve, un velo sul campo con gocce o fiocchi che cadono: le posizioni si calcolano dal tempo, niente stato (il vento le spinge di lato). Attorno al disco
 ## niente gocce (i due bianchi si confondevano). Le regole del vento (sorteggio, effetto sui lanci) sono nel motore (motore/sistemi/vento.gd): qui si disegna soltanto.
 
+var dettaglio: int = 1
 var p: Pittore
 var cam: CameraPartita
 var pal: Dictionary = {}
@@ -105,7 +106,7 @@ func tempo(g: StatoPartita, disc_scr: Vector2) -> void:
 	if wx == 1:
 		p.px(0, BAR, VW, H, "rgba(24,44,78,.13)")
 		var sl: float = clampf(wxv * 0.35 - 0.12, -0.8, 0.6)   # inclinazione: il vento piega la pioggia
-		for i in 120:
+		for i in (60 if dettaglio == 0 else (156 if dettaglio == 2 else 120)):
 			var nr: bool = i % 3 == 0
 			var sp: float = 150.0 if nr else 95.0 + (i % 4) * 12
 			var x: float = fposmod(fmod(fmod(i * 97.3, VW) + t * (dr - 8.0), VW) + VW, VW)
@@ -115,7 +116,7 @@ func tempo(g: StatoPartita, disc_scr: Vector2) -> void:
 			var c: String = "rgba(226,238,255,.8)" if nr else "rgba(200,218,246,.55)"
 			for k in (4 if nr else 2):
 				p.px(x + Scena.ri(sl * k), y + k, 1, 1, c)
-		for i in 34:   # schizzi: una corona di tre pixel che dura un attimo, ognuno nel suo punto
+		for i in (12 if dettaglio == 0 else (44 if dettaglio == 2 else 34)):   # schizzi: una corona di tre pixel che dura un attimo, ognuno nel suo punto
 			var ph: float = t * 2.2 + i * 0.61
 			var cyc: int = int(floor(ph))
 			var f: float = ph - cyc
@@ -135,7 +136,7 @@ func tempo(g: StatoPartita, disc_scr: Vector2) -> void:
 				p.px(x2, y2 - 1, 1, 1, c2)
 	else:
 		p.px(0, BAR, VW, H, "rgba(236,243,255,.11)")
-		for i in 78:
+		for i in (38 if dettaglio == 0 else (98 if dettaglio == 2 else 78)):
 			var sz: int = 2 if i % 7 == 0 else (1 if i % 3 == 0 else 0)
 			var sp2: float = 8.0 + (i % 4) * 4 + sz * 5
 			var x3: float = fposmod(fmod(fmod(i * 83.9, VW) + t * dr * (0.6 + sz * 0.3) + MathJs.sin(t * 0.8 + i) * (4 + sz * 2), VW) + VW, VW)

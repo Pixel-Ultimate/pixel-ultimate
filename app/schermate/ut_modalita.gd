@@ -27,24 +27,27 @@ func _ready() -> void:
 	scatola.add_theme_constant_override("separation", 10)
 	corpo.add_child(scatola)
 	for scheda in [
-		_voce("mod_computer", "coppa", Color("#2c64b4"), "Torneo contro l’IA", "Apri pacchetti e vinci la coppa", "Contro il computer", func() -> void:
-			UtApp.usa(false, false)
-			UtApp.entra()
-			_apri_modalita("res://app/schermate/ut_computer.tscn")),
-		_voce("mod_online", "roster", Color("#22805a"), "Sfide online", "Sfida le squadre degli altri giocatori", "Online · classifica", func() -> void:
-			UtApp.online.msg = ""
-			UtApp.entra_online(false)
-			_apri_modalita("res://app/schermate/ut_real.tscn")),
-		_voce("mod_eroi", "fulmine", Color("#6b3cb0"), "Superpoteri", "Scegli gli eroi durante la partita con il draft", "Online · con gli eroi", func() -> void:
-			UtApp.online.msg = ""
-			UtApp.entra_online(true)
-			_apri_modalita("res://app/schermate/ut_real.tscn")),
+		_voce("mod_computer", "coppa", Color("#2c64b4"), "Torneo contro l’IA", "Apri pacchetti e vinci la coppa", "Contro il computer", _entra.bind(false, false)),
+		_voce("mod_online", "roster", Color("#22805a"), "Sfide online", "Sfida le squadre degli altri giocatori", "Online · classifica", _entra.bind(true, false)),
+		_voce("mod_eroi", "fulmine", Color("#6b3cb0"), "Superpoteri", "Scegli gli eroi durante la partita con il draft", "Online · con gli eroi", _entra.bind(true, true)),
 	]:
 		scheda.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		scatola.add_child(scheda)
 
 
-func _apri_modalita(percorso: String) -> void:
+func _entra(online: bool, eroi: bool) -> void:
+	var e: Error
+	if online:
+		UtApp.online.msg = ""
+		e = UtApp.entra_online(eroi)
+	else:
+		e = UtApp.usa(false, false)
+		if e == OK:
+			e = UtApp.entra()
+	if e != OK:
+		errore_archivio(_entra.bind(online, eroi), e == ERR_FILE_CANT_READ, chiudi_finestra)
+		return
+	var percorso: String = UtApp.casa()
 	if (UtApp.ut["packs"] as Array).is_empty():
 		Navigazione.apri(percorso)
 	else:

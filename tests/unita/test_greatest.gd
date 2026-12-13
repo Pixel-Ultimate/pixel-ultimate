@@ -45,6 +45,7 @@ func test_candidato_e_spento_nella_parita() -> void:
 	var spento: bool = not sim.greatest.prova(_volo(sim, false), {"x": 40.0, "y": -1.0}, _candidati(sim, f))
 	RegolePwa.solo_pwa = false
 	ok("con le regole della PWA il Greatest non esiste", spento)
+	sim.chiudi()
 
 
 func test_senza_scena_si_risolve_col_caso() -> void:
@@ -66,6 +67,7 @@ func test_senza_scena_si_risolve_col_caso() -> void:
 			persi += 1
 			if not (sim.g.poss == 1 or sim.g.walk != null):
 				ok("altrimenti passa il disco agli avversari (seme %d)" % seme, false)
+		sim.chiudi()
 	ok("senza scena il Greatest riesce a volte (%d su 80)" % presi, presi > 0)
 	ok("e a volte fallisce (%d su 80)" % persi, persi > 0)
 
@@ -117,6 +119,7 @@ func test_le_due_barre() -> void:
 	uguale("la scena finisce e l'esito si applica una volta", 1, applicato.size())
 	ok("senza tocco il lancio e' nero", applicato[0]["kind"] == "nero")
 	uguale("il gioco riparte", "play", sim.g.mode)
+	ses.chiudi()
 
 
 func test_salta_la_scena_non_si_blocca() -> void:
@@ -131,6 +134,7 @@ func test_salta_la_scena_non_si_blocca() -> void:
 	uguale("la scena e' sul salto", "sal", spec["sk"])
 	ses.stacco.salta()
 	ok("«Salta» chiude le due barre e il gioco riparte", ses.stacco.cine == null and sim.g.mode == "play")
+	ses.chiudi()
 
 
 func test_il_raggio_non_cambia_con_la_difficolta() -> void:
@@ -141,4 +145,5 @@ func test_il_raggio_non_cambia_con_la_difficolta() -> void:
 		var f: Dictionary = _volo(sim, false)
 		sim.t[0][2].y = 3.0   # a circa 2,8 m oltre la portata: dentro i 3 m a ogni difficolta' (la difficolta' agisce solo sulle barre)
 		trovati.append(sim.greatest.candidato(f, {"x": 40.0, "y": -1.0}, _candidati(sim, f)) != null)
+		sim.chiudi()
 	uguale("l'attaccante a 3 m dalla portata lo prova a tutte le difficolta'", [true, true, true, true], trovati)

@@ -36,7 +36,7 @@ static func salva(sv: StatoCarriera, slot: int, build: String = "") -> Error:
 	sv.d["savedAt"] = int(Time.get_unix_time_from_system() * 1000.0)
 	var e: Error = Salvataggi.scrivi(TIPO, percorso(slot), sv.d, StatoCarriera.SALVATAGGIO_V, build, true)
 	if e == OK:
-		_aggiorna_indice(slot, riassunto(sv))
+		return _aggiorna_indice(slot, riassunto(sv))
 	return e
 
 
@@ -119,7 +119,7 @@ static func _forma_valida(d: Dictionary) -> bool:
 	if not (mem is Dictionary) or not (mem.get(d.get("sr")) is Array):
 		return false
 	var names: Array = mem[d["sr"]]
-	if not names.has(d["team"]):
+	if not names.has(d["team"]) or not d.get("tab") is Dictionary:
 		return false
 	for n in names:
 		var t: Variant = d.get("tab", {}).get(n)
@@ -129,7 +129,42 @@ static func _forma_valida(d: Dictionary) -> bool:
 	if not (sched is Array) or sched.is_empty() or not (d.get("round") is int) or d["round"] < 0 or d["round"] > sched.size():
 		return false
 	var squad: Variant = d.get("squad")
-	return squad is Array and squad.size() >= 7
+	if not _rosa_valida(squad):
+		return false
+	var sospesa: Variant = d.get("susp")
+	if sospesa == null:
+		return true
+	if not sospesa is Dictionary or not sospesa.get("tg") is int or not sospesa.get("my") is Array:
+		return false
+	for campo in ["score", "dir", "dmode", "op", "ol"]:
+		if not sospesa.get(campo) is Array or sospesa[campo].size() < 2:
+			return false
+	if not sospesa["tg"] in [7, 11, 15] or not sospesa.get("sch") is Dictionary or not sospesa.get("opp") is Dictionary:
+		return false
+	if sospesa.get("v", 1) == 1:
+		return true
+	if sospesa["v"] != 2 or not sospesa.get("campo") is Array or sospesa["campo"].size() != 7:
+		return false
+	for id in sospesa["campo"]:
+		if not id is int or id < 0 or id >= sospesa["my"].size() or sospesa["campo"].count(id) != 1:
+			return false
+	var inizio: Variant = sospesa.get("inizio")
+	if not inizio is Dictionary or not _rosa_valida(inizio.get("squad")) or inizio["squad"].size() != sospesa["my"].size():
+		return false
+	for i in sospesa["my"].size():
+		var p: Variant = sospesa["my"][i]
+		if not p is Dictionary or not p.get("m") is Dictionary or p.get("f") != inizio["squad"][i].get("full"):
+			return false
+	return true
+
+
+static func _rosa_valida(rosa: Variant) -> bool:
+	if not rosa is Array or rosa.size() < 7:
+		return false
+	for p in rosa:
+		if not p is Dictionary or not p.get("full") is String or not (p.get("s") is Dictionary or p.has("r")):
+			return false
+	return true
 
 
 static func esiste(slot: int) -> bool:
@@ -164,7 +199,7 @@ static func _leggi_indice() -> Dictionary:
 	return Js.interi(r["contenuto"]) if (r["ok"] and r["contenuto"] is Dictionary) else {}
 
 
-static func _aggiorna_indice(slot: int, voce: Dictionary) -> void:
+static func _aggiorna_indice(slot: int, voce: Dictionary) -> Error:
 	var ind: Dictionary = _leggi_indice()
 	ind[str(slot)] = voce
-	Salvataggi.scrivi(INDICE, percorso_indice(), ind, 1)
+	return Salvataggi.scrivi(INDICE, percorso_indice(), ind, 1)

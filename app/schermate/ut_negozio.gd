@@ -24,9 +24,15 @@ func _ready() -> void:
 	if not UtApp.caricata():
 		Navigazione.apri.call_deferred("res://app/schermate/ut_modalita.tscn")
 		return
-	ArchivioUt.aggiorna_cosmetici(UtApp.ut)
 	_skin = UltimateTeam.shop_list(UtApp.ut).is_empty()
 	costruisci("Negozio", UtApp.casa())
+	_carica()
+
+
+func _carica() -> void:
+	if ArchivioUt.aggiorna_cosmetici(UtApp.ut) != OK:
+		errore_archivio(_carica, true, func() -> void: Navigazione.apri(UtApp.casa()))
+		return
 	_mostra()
 	_verifica_amministratore()
 
@@ -100,13 +106,18 @@ func _pacchetto(ut: Dictionary, it: Dictionary) -> Control:
 	b.name = "compra_%s" % it["k"]
 	b.add_theme_font_size_override("font_size", 16)
 	b.disabled = not _illimitato and int(ut["coins"]) < c
-	b.pressed.connect(func() -> void:
+	var acquista: Callable = func() -> void:
 		if Navigazione.sta_aprendo("res://app/schermate/ut_pacchetto.tscn"):
 			return
 		if UltimateTeam.compra(ut, it["k"], _illimitato):
-			UtApp.salva()
-			UtPacchetto.indietro = "res://app/schermate/ut_negozio.tscn"   # si apre subito, poi si torna al Negozio
-			Navigazione.apri("res://app/schermate/ut_pacchetto.tscn"))
+			salva_e_continua(UtApp.salva, func() -> void:
+				UtPacchetto.indietro = "res://app/schermate/ut_negozio.tscn"
+				Navigazione.apri("res://app/schermate/ut_pacchetto.tscn"))
+	b.pressed.connect(func() -> void:
+		if not _illimitato and c > 0 and c * 2 >= int(ut["coins"]):
+			conferma("Conferma", b.text, "Conferma", false, acquista)
+		else:
+			acquista.call())
 	v.add_child(b)
 	return p
 
@@ -145,11 +156,7 @@ func _mostra_skin(scorri: ScrollContainer, e: Dictionary) -> void:
 		bottone.pressed.connect(func() -> void:
 			var scegli: Callable = func() -> void:
 				if EquipaggiamentoUt.scegli_skin(e, id, _illimitato):
-					UtApp.salva()
-					if id == "colori":
-						Navigazione.apri(EQUIPAGGIAMENTO)
-					else:
-						_mostra()
+					salva_e_continua(UtApp.salva, Navigazione.apri.bind(EQUIPAGGIAMENTO) if id == "colori" else _mostra)
 			if posseduta:
 				scegli.call()
 			else:

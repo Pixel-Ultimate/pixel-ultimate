@@ -349,7 +349,7 @@ static func new_season(sv: StatoCarriera, ctx: ContestoCarriera) -> bool:
 
 
 ## PWA: recordResult(win,su,so). Il risultato di una tua partita: tabella, soldi, fatica, infortuni, umore, mercato, traguardi. Ritorna il messaggio.
-static func record_result(sv: StatoCarriera, ctx: ContestoCarriera, win: bool, su: int, so: int) -> String:
+static func record_result(sv: StatoCarriera, ctx: ContestoCarriera, win: bool, su: int, so: int, salva: bool = true) -> String:
 	sv.d["susp"] = null
 	var msg: String = ""
 	sv.d["played"] = sv.int0("played") + 1
@@ -461,5 +461,6 @@ static func record_result(sv: StatoCarriera, ctx: ContestoCarriera, win: bool, s
 		if ctx.mercato.is_valid():
 			ctx.mercato.call(sv, ctx)
 	Traguardi.ach_check(sv)
-	ctx.salva_ora()
+	if salva:
+		ctx.salva_ora()
 	return msg

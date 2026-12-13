@@ -3,7 +3,7 @@ extends RefCounted
 ## Passare un file fuori dall'app e riceverne uno (decisione D7: il menu «Condividi» del telefono).
 ## PWA: navigator.share e <input type="file"> (sgSave in 20-ui/29-segnala.js, exportSave in 50-schermate/04-club.js).
 ## Su Android si chiama il sistema direttamente (AndroidRuntime), con il FileProvider che c'e' gia' nel modello di Godot: nessun componente nativo da aggiungere.
-## Il file da condividere sta in user://condivisi/. Su iPhone la condivisione non c'e' ancora (serve un componente nativo, tappa M11).
+## Il file da condividere sta in user://condivisi/. Su iPhone la copia negli appunti richiede un gesto esplicito.
 
 const CARTELLA: String = "user://condivisi/"
 
@@ -15,11 +15,22 @@ static var prova_scegli: Callable = Callable()
 
 
 ## Il percorso di un file nuovo da condividere: quelli di prima si tolgono, cosi' non si accumulano.
+static func copia_testo(percorso: String) -> String:
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+		return "Copia non riuscita."
+	var testo: String = FileAccess.get_file_as_string(percorso)
+	if testo.is_empty():
+		return "Copia non riuscita."
+	DisplayServer.clipboard_set(testo)
+	return "Testo copiato negli appunti."
+
+
 static func prepara(nome: String) -> String:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(cartella))
-	for f in DirAccess.get_files_at(cartella):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(cartella + f))
-	return cartella + nome
+	var destinazione: String = cartella + ("backup/" if nome == "pixel-ultimate-backup.json" else "segnalazioni/")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(destinazione))
+	for f in DirAccess.get_files_at(destinazione):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(destinazione + f))
+	return destinazione + nome.get_file()
 
 
 ## Apre «Condividi» per il file. Ritorna {condiviso, percorso, errore}: `condiviso` falso e `errore` vuoto = su questo dispositivo il menu non c'e'.

@@ -20,6 +20,7 @@ var to_sch0: Variant = null
 var _ultimo_toast: Variant = null
 ## Il replay delle mete (ReplayMeta): saltare la difesa o simulare la meta svuota la memoria degli ultimi secondi (RP.buf.length=0).
 var replay: ReplayMeta = null
+var passi_simulazione: int = 0
 
 
 ## PWA: inDefense (04-hud.js). La tua squadra difende: l'avversario ha il disco in mano o in volo, e non e' il pull.
@@ -459,7 +460,7 @@ func secondo_tempo() -> bool:
 
 
 ## PWA: simPoint (50-schermate/05-...-pausa.js). La meta in corso si gioca in un istante, con l'IA anche per la tua squadra.
-func simula_meta() -> bool:
+func simula_meta(limite: int = 24000) -> bool:
 	if not g.in_match or g.drill != null or Js.vero(g.primi) or g.paused == true or not (g.mode == "ready" or g.mode == "play"):
 		return false
 	var gc: GanciPartita = s.ganci
@@ -468,23 +469,31 @@ func simula_meta() -> bool:
 		salvati[k] = gc.get(k)
 	var c0: Variant = g.opt.get("cine")
 	var tot: float = g.score[0] + g.score[1]
-	gc.emetti("azzera_input")
-	g.cdir = null
-	g.scheme_open = false
+	if passi_simulazione == 0:
+		passi_simulazione = 24000
+		gc.emetti("azzera_input")
+		g.cdir = null
+		g.scheme_open = false
+		if replay != null:
+			replay.svuota()
 	for k in salvati:
 		gc.set(k, Callable())
 	g.opt["cine"] = false
 	g.auto = true
-	if replay != null:
-		replay.svuota()
+	# Lo stesso passo fisso anche quando il pulsante suddivide la meta tra più fotogrammi.
+	var quanti: int = clampi(limite, 1, passi_simulazione)
 	var n: int = 0
-	while n < 24000 and (g.mode == "ready" or g.mode == "play") and g.score[0] + g.score[1] == tot:
+	while n < quanti and (g.mode == "ready" or g.mode == "play") and g.score[0] + g.score[1] == tot:
 		n += 1
 		s.punto.update(1.0 / 60.0)
 	for k in salvati:
 		gc.set(k, salvati[k])
 	g.opt["cine"] = c0
 	g.auto = false
+	passi_simulazione -= n
+	if passi_simulazione > 0 and g.mode in ["ready", "play"] and g.score[0] + g.score[1] == tot:
+		return true
+	passi_simulazione = 0
 	g.dive_win = null
 	g.slow_tail = 0.0
 	g.hold = false

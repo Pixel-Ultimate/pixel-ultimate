@@ -46,11 +46,12 @@ static func fotografia(sv: StatoCarriera, sim: MatchSim) -> Variant:
 	elif not (g.mode == "play" or g.mode == "ready" or g.mode == "cine"):
 		return null
 	var lista: Array = sim.opp["list"]
-	return {"v": 1, "key": "%s|%s" % [m["label"], m["name"]], "tg": g.target, "tmo": (g.tmo if not g.tmo.is_empty() else [0, 0]).duplicate(), "mom": g.mom_pt, "ath": _copia(g.ath if not g.ath.is_empty() else [{}, {}]),
+	return {"v": 2, "inizio": sim.dati_iniziali, "punti": _copia(g.pt_log), "attacco": _copia(g.sch_r), "difesa": _copia(g.def_r),
+			 "linee": _copia(g.lines), "campo": sim.rose.lineup_ids(), "key": "%s|%s" % [m["label"], m["name"]], "tg": g.target, "tmo": (g.tmo if not g.tmo.is_empty() else [0, 0]).duplicate(), "mom": g.mom_pt, "ath": _copia(g.ath if not g.ath.is_empty() else [{}, {}]),
 			"score": g.score.duplicate(), "pno": pno, "half": half, "rec": rec, "dir": dir, "fresh": fresh, "startRec": g.start_rec, "st": _copia(g.st), "seen": _copia(g.seen if not g.seen.is_empty() else {"att": {}, "def": {}}),
 			"rep": _copia(g.rep if not g.rep.is_empty() else [{"k": "", "n": 0}, {"k": "", "n": 0}]), "adw": _copia(g.adw if not g.adw.is_empty() else {"k": "", "n": 0}), "obs": _copia(g.obs if not g.obs.is_empty() else {"u": 0, "d": 0, "n": 0}),
 			"aiRec": _copia(g.ai_rec), "sch": _copia(g.sch), "opp": _copia(g.opp), "dmode": g.dmode.duplicate(),
-			"my": sim.sq.map(func(p: GiocatoreSim) -> Dictionary: return {"f": p.full, "st": int(Js.arrotonda(p.st)), "m": _copia(p.m), "inj": p.inj if p.inj_new else 0}),
+			"my": sim.sq.map(func(p: GiocatoreSim) -> Dictionary: return {"f": p.full, "forma": p.s.duplicate(), "st": int(Js.arrotonda(p.st)), "m": _copia(p.m), "inj": p.inj if p.inj_new else 0}),
 			"op": sim.t[1].map(func(q: GiocatoreSim) -> Dictionary: return {"ro": _indice(lista, q.ro), "st": int(Js.arrotonda(q.st)), "m": _copia(q.m)}),
 			"ol": lista.map(func(o: Dictionary) -> int: return 100 if o.get("st") == null else int(Js.arrotonda(float(o["st"]))))}
 
@@ -135,14 +136,22 @@ static func riprendi(sv: StatoCarriera, sim: MatchSim) -> bool:
 	g.adw = _copia(s["adw"]) if s.get("adw") != null else {"k": "", "n": 0}
 	g.obs = _copia(s["obs"])
 	g.ai_rec = _copia(s["aiRec"])
-	g.sch = Tattica.use_career_schemes(sv, s["sch"])
+	g.sch = _copia(s["sch"])
+	g.pt_log = _copia(s.get("punti", []))
+	g.sch_r = _copia(s.get("attacco", {}))
+	g.def_r = _copia(s.get("difesa", {}))
+	if s.get("linee") is Dictionary:
+		g.lines = _copia(s["linee"])
 	for k in (s["opp"] as Dictionary):
 		g.opp[k] = (s["opp"] as Dictionary)[k]
 	g.dmode = (s["dmode"] as Array).duplicate()
-	for x in s["my"]:
-		var p: GiocatoreSim = _per_nome(sim, str(x["f"]))
+	for i in s["my"].size():
+		var x: Dictionary = s["my"][i]
+		var p: GiocatoreSim = sim.sq[i] if i < sim.sq.size() and sim.sq[i].full == x["f"] else _per_nome(sim, str(x["f"]))
 		if p == null:
 			continue
+		if x.get("forma") is Dictionary:
+			p.s = x["forma"].duplicate()
 		p.st = float(x["st"])
 		p.m = _copia(x["m"])
 		if Js.vero(x.get("inj")) and not Js.vero(p.inj):
@@ -173,6 +182,8 @@ static func riprendi(sv: StatoCarriera, sim: MatchSim) -> bool:
 			g.opp[k] = o2[k]
 	else:   # meta interrotta: si rigioca da capo, senza recupero
 		sim.schier.use_lines(int(s["rec"]))
+		if s.get("campo") is Array and s["campo"].size() == 7:
+			sim.rose.set_lineup(Js.interi(s["campo"]))
 		sim.schier.place_teams(int(s["rec"]))
 	punto = fotografia(sv, sim)
 	sv.d["susp"] = null

@@ -362,7 +362,7 @@ func _disegna_squadre() -> void:
 	var squadre: HBoxContainer = HBoxContainer.new()
 	squadre.add_theme_constant_override("separation", 8)
 	_col.add_child(squadre)
-	_squadra(squadre, "a", "La tua squadra · blu", Color("#6fa8f0"))
+	_squadra(squadre, "a", "La tua squadra", Color("#6fa8f0"))
 	var scambia: Button = TemaPixel.pulsante("⇄", "sec")
 	scambia.name = "scambia"
 	scambia.tooltip_text = "Scambia le squadre"
@@ -374,7 +374,7 @@ func _disegna_squadre() -> void:
 		scelte["b"] = a
 		_disegna())
 	squadre.add_child(scambia)
-	_squadra(squadre, "b", "Avversaria · rossa", Color("#ff6b70"))
+	_squadra(squadre, "b", "Avversaria", Color("#ff6b70"))
 
 
 ## Un riquadro con la fascia del suo colore (PWA: .qpan). Ritorna la colonna del contenuto.
@@ -412,6 +412,20 @@ func _squadra(dove: Container, lato: String, titolo: String, colore: Color) -> v
 	var s: SchedaScelta = SchedaScelta.new(riga, "", Vector2(8, 4), 68.0)
 	s.name = "scegli_" + lato
 	riga.add_child(StemmaClub.new(nome, 56))
+	var colori: VBoxContainer = VBoxContainer.new()
+	colori.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var divisa: Dictionary = Stadio.divisa_club(nome, 0 if lato == "a" else 1)
+	if lato == "a":
+		var premio: Dictionary = PremiApp.divisa_campo()
+		if not premio.is_empty():
+			divisa = premio
+	for parte in ["shirt", "shorts", "socks"]:
+		var tinta: ColorRect = ColorRect.new()
+		tinta.color = Color(divisa[parte])
+		tinta.custom_minimum_size = Vector2(16, 11)
+		tinta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		colori.add_child(tinta)
+	riga.add_child(colori)
 	var testi: VBoxContainer = VBoxContainer.new()
 	testi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	testi.alignment = BoxContainer.ALIGNMENT_CENTER

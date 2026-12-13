@@ -45,8 +45,7 @@ static func _azioni(pannelli: PannelliPartita, dove: VBoxContainer) -> void:
 	var seg: Button = _tasto(dove, "Segnala un problema", "sec", 42, 19, func() -> void: pannelli.segnala_chiesto.emit())   # PWA: paSeg
 	seg.name = "segnala_problema"
 	pannelli.riga_segnalazione(dove)
-	var abb: Button = _tasto(dove, PannelliPartita.ARMA_ABBANDONO if pannelli.abbandono_armato() else "Abbandona la partita", "pericolo", 42, 19, func() -> void: pass)
-	abb.pressed.connect(pannelli.abbandona.bind(abb))
+	_tasto(dove, "Abbandona la partita", "pericolo", 42, 19, pannelli.abbandona)
 
 
 ## PWA: pauseBoard(). Stemmi, sigle e punteggio, poi lanci riusciti, turnover causati e prese mancate.
