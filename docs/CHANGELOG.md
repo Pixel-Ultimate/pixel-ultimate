@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Salti e tuffi su telefono**. Il gioco riusa le immagini delle tribune e dei giocatori per alleggerire le animazioni. Se ha ridotto la frequenza in campo, durante la presa riprova a raggiungere 60 fotogrammi al secondo. Se hai scelto 30, mantiene 30.
 - **Salti e tuffi**. Mentre si muove la barra, il gioco calcola i dati comuni dei tifosi una volta per fila. Le pose e il tempo a disposizione per la presa restano uguali.
 - **Partite**. Abbiamo tolto il tasto di segnalazione e la registrazione in sottofondo che raccoglieva immagini e posizioni dei giocatori per lo sviluppo. I replay delle mete restano disponibili.
 - **Partite e salvataggi su telefono**. Puoi tornare dagli schemi all’intervallo, riprendere la partita con la rosa e la difficoltà iniziali e importare un backup anche dal menu principale. Una Sfida online abbandonata conta come sconfitta. Le statistiche anonime richiedono il tuo consenso.

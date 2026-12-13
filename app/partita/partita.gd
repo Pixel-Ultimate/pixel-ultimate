@@ -35,6 +35,7 @@ var viewport_gioco: SubViewport
 var contenitore: SubViewportContainer
 var _pxs: float = 2.0
 var hud: HudPartita
+var _prestazioni_mobile: PrestazioniMobile
 var pannelli: PannelliPartita
 ## I Primi passi (solo nelle partite giocate): la logica e il suo riquadro.
 var primi: PrimiPassi
@@ -87,7 +88,8 @@ func _ready() -> void:
 	_crea_vista()
 	vista.profila = _profila
 	if not misura and OS.has_feature("mobile"):
-		add_child(PrestazioniMobile.new(vista.meteo, get_node("/root/Impostazioni")))
+		_prestazioni_mobile = PrestazioniMobile.new(vista.meteo, get_node("/root/Impostazioni"))
+		add_child(_prestazioni_mobile)
 	if Navigazione.registra_sessione():
 		vista.omini.misura_pose = MisuraPose.new()
 		vista.strato_scenario.gpu.profila_costruzione = true
@@ -563,6 +565,8 @@ func _process(delta: float) -> void:
 	vista.dt_disegno = dt
 	vista.position = scossa.passo(dt)
 	vista.cine = sessione.stacco.cine
+	if _prestazioni_mobile != null:
+		_prestazioni_mobile.scena_laterale(vista.cine != null)
 	if alle != null:
 		alle.fotogramma()
 		_aggiorna_allenamento()

@@ -80,6 +80,52 @@ func test_mani_e_disco() -> void:
 	ok("%d posizioni di mano e disco preso uguali alla PWA" % _ref()["mani"].size(), male.is_empty(), "; ".join(male.slice(0, 3)))
 
 
+## La parità della scena intera usa il registro. Qui confrontiamo anche
+## la fila composta per lo schermo con i singoli rettangoli di quel registro.
+class ProvaTribuna extends Node2D:
+	var diverse: Array = []
+	var verifiche: int = 0
+
+	func _draw() -> void:
+		var sc: Scena = Scena.new()
+		sc.uni = Stadio.UNI_BASE
+		sc.cam = CameraPartita.new()
+		sc.cam.vw = 422
+		sc.v = {"v": "N", "my": 0.5, "big": true, "fill": 0.9}
+		sc.land = "US"
+		for meteo in 3:
+			sc.wx = meteo
+			var tr: TribuneStacco = TribuneStacco.new(sc, Pubblico.new(sc), null, null)
+			for passo: float in [0.0, 0.25, 0.5, 0.75, 1.25, 13.5, 45.75, 46.25, 46.5, 46.75]:
+				sc.tick += 0.07
+				var opzioni: Dictionary = {"seated": true, "aisle": 137, "mosaic": true, "cheer": passo == 46.25, "t": sc.tick}
+				var reg: RegistroDisegno = RegistroDisegno.new()
+				sc.p = Pittore.new(reg)
+				tr.tifosi(5, 410, 20, 0, passo, opzioni)
+				var attesa: Image = Image.create_empty(422, 21, false, Image.FORMAT_RGBA8)
+				for j in reg.rett.size():
+					attesa.fill_rect(Rect2i(reg.rett[j]), reg.colori[j])
+				sc.p = Pittore.new(self)
+				tr.tifosi(5, 410, 20, 0, passo, opzioni)
+				var origine: int = Scena.ri(-passo)
+				var fila: TribuneStacco.Fila = tr._file[1 + int(signf(origine + passo))]
+				var vista: Image = Image.create_empty(422, 21, false, Image.FORMAT_RGBA8)
+				var x: int = fila._x - fila._origine + origine - 3
+				vista.blit_rect(fila._immagine, Rect2i(0, 0, 422 - x, 21), Vector2i(x, 0))
+				if attesa.get_data() != vista.get_data():
+					diverse.append([meteo, passo])
+				verifiche += 1
+
+
+func test_scorrimento_tribuna() -> void:
+	var prova: ProvaTribuna = ProvaTribuna.new()
+	albero.root.add_child(prova)
+	await albero.process_frame
+	await albero.process_frame
+	ok("tribuna, corridoi e bandiere coincidono durante la corsa e l'esultanza", prova.verifiche >= 30 and prova.diverse.is_empty(), str(prova.diverse))
+	prova.free()
+
+
 func _giocatore(t: int, i: int, nome: String) -> GiocatoreSim:
 	var q: GiocatoreSim = GiocatoreSim.new()
 	q.t = t

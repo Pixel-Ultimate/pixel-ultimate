@@ -548,6 +548,15 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 				_by0 = mini(_by0, j)
 				_by1 = maxi(_by1, j)
 	_arm(A[1], M_SK, man)   # davanti: braccio vicino
+	# Il molleggio a volte muove le ginocchia di meno di un pixel. Riusa la
+	# colorazione solo quando la mappa dei materiali è identica per intero.
+	var pronto: bool = not ghost and pose is String and pose == "ready"
+	if pronto:
+		var stile: Array = [face, hs, rot, tinta, lk["hair"], un, OPT["flat"]]
+		if _stile_pronto == stile and _id_pronto == _id:
+			return _pronto.duplicate()
+		_stile_pronto = stile.duplicate(true)
+		_id_pronto = _id
 	# colori
 	var skin: Array = rgb(tinta)
 	var cs: Array = skin if un.get("skin") == EquipaggiamentoUt.SKIN_TIFOSO else rgb(un["shirt"])
@@ -559,53 +568,25 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 	out.resize(n * n * 4)
 	if ghost:
 		# La scia usa solo la sagoma a scacchiera e un colore della maglia.
-		var gc: Array = tone(cs, 0.35)
+		var gc: int = _rgba(tone(cs, 0.35))
 		for j in range(y0, y1 + 1):
 			for i in range(x0 + ((x0 + j) & 1), x1 + 1, 2):
 				var pos: int = j * n + i
 				if _id[pos] != 0:
-					out[pos * 4] = int(gc[0])
-					out[pos * 4 + 1] = int(gc[1])
-					out[pos * 4 + 2] = int(gc[2])
-					out[pos * 4 + 3] = 255
+					out.encode_u32(pos * 4, gc)
 		return {"img": Image.create_from_data(n, n, false, Image.FORMAT_RGBA8, out), "n": n, "c0": c0, "data": out}
-	var hair: Array = rgb(lk["hair"])
-	var sorts: Array = rgb(un["shorts"])
-	var base: Array = [null, skin, tone(skin, -0.2), hair, cs, sorts, tone(sorts, -0.15), rgb(un["socks"]), rgb(un["shoe"]), [238, 242, 248], tone(hair, -0.4), tone(skin, -0.22), [20, 18, 30], tone(skin, -0.5), [255, 255, 255], skin, rgb(un["man"]) if man else skin]
-	var idv: PackedByteArray = _id
 	var fr: int = 1 if face > 0 else -1
-	var flat: bool = OPT["flat"]
-	# palette per materiale: [base, chiaro, scuro] come byte; e le tabelle dei materiali che fanno la linea o hanno luce e ombra automatiche
-	var pal: PackedByteArray = PackedByteArray()
-	pal.resize((18 + materiali_skin.size()) * 9)
-	var linea: PackedByteArray = PackedByteArray()
-	linea.resize(18 + materiali_skin.size())
-	var auto: PackedByteArray = PackedByteArray()
-	auto.resize(18 + materiali_skin.size())
-	for k in range(1, 17):
-		var b: Array = base[k]
-		var lit: Array = tone(b, 0.22)
-		var drk: Array = tone(b, -0.3)
-		for c in 3:
-			pal[k * 9 + c] = int(b[c])
-			pal[k * 9 + 3 + c] = int(lit[c])
-			pal[k * 9 + 6 + c] = int(drk[c])
-		linea[k] = 1 if LINEA.has(k) else 0
-		auto[k] = 1 if (AUTO.has(k) and not flat) else 0
-	for i in materiali_skin.size():
-		var materiale: Array = materiali_skin[i]
-		var pos: int = (18 + i) * 9
-		for c in 3:
-			pal[pos + c] = int(materiale[c])
+	var idv: PackedByteArray = _id
 	var motivo: String = str(un.get("pat", ""))
-	if motivo != "":   # la riga 17 della tavolozza: il colore del motivo, con le stesse luci e ombre
-		var cb: Array = rgb(un["shirtB"])
-		var cl: Array = tone(cb, 0.22)
-		var cd: Array = tone(cb, -0.3)
-		for c in 3:
-			pal[17 * 9 + c] = int(cb[c])
-			pal[17 * 9 + 3 + c] = int(cl[c])
-			pal[17 * 9 + 6 + c] = int(cd[c])
+	# I worker hanno ciascuno il proprio Atleta. La tavolozza dipende dai
+	# colori del giocatore e della divisa, mai dalla posizione degli arti.
+	var colori: Array = [tinta, lk["hair"], cs, un["shorts"], un["socks"], un["shoe"], un.get("man"), un.get("shirtB"), motivo, materiali_skin, OPT["flat"]]
+	if _colori != colori:
+		_colori = colori
+		_prepara_palette(un, skin, cs, rgb(lk["hair"]), man, materiali_skin, motivo)
+	var pal: PackedInt32Array = _palette
+	var linea: PackedByteArray = _linea
+	var auto: PackedByteArray = _auto
 	var lp: float = float(un.get("lp", -1.0)) if Js.vero(un.get("oro")) else -1.0   # divisa Oro Nero: il riflesso che scorre
 	var lk0: int = int(Js.arrotonda(n * 0.35 + lp * n * 1.1))
 	var lw: int = maxi(2, int(Js.arrotonda(n / 40.0)))
@@ -625,13 +606,18 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 					r = -2
 				elif auto[k] != 0:
 					var up: int = idv[p - n] if has_above else 0
-					var fw: int = _at(i + fr, j)
-					var lit: bool = (up != k or fw != k) and dn == k
-					if lit:
+					var fi: int = i + fr
+					var fw: int = idv[p + fr] if fi >= 0 and fi < n else 0
+					if (up != k or fw != k) and dn == k:
 						r = 1
+					elif dn != k or bk != k:
+						r = 2
 					else:
-						var thick: bool = fw == k and _at(i + 2 * fr, j) == k and _at(i + 3 * fr, j) == k
-						var dark: bool = dn != k or bk != k or (thick and (_at(i - 2 * fr, j) != k or _at(i - 3 * fr, j) != k))   # nelle parti larghe l'ombra dietro e' di 3 pixel
+						# Ombra larga 3 pixel sul lato opposto alla luce.
+						var avanti: int = i + 3 * fr
+						var dietro: int = i - 3 * fr
+						var thick: bool = fw == k and avanti >= 0 and avanti < n and idv[p + 2 * fr] == k and idv[p + 3 * fr] == k
+						var dark: bool = thick and (dietro < 0 or dietro >= n or idv[p - 2 * fr] != k or idv[p - 3 * fr] != k)
 						r = 2 if dark else 0
 				else:
 					r = 0
@@ -641,9 +627,7 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 			if r == -1:
 				continue
 			if r == -2:
-				out[p * 4] = 14
-				out[p * 4 + 1] = 12
-				out[p * 4 + 2] = 24
+				out.encode_u32(p * 4, 0xff180c0e)   # RGBA (14, 12, 24, 255)
 			else:
 				var riga: int = k
 				if motivo != "" and k == M_SH and auto[k] != 0:   # dal pixel alle coordinate del busto (t lungo il busto, f verso il petto)
@@ -655,19 +639,46 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 					var fv: float = (dx * nx + dy * ny) / bw
 					if tu > -0.25 and tu < 1.15 and absf(fv) < 0.22 and EquipaggiamentoUt.eq_pat_hit(motivo, (fv + 0.2) / 0.4, (1.1 - tu) / 1.3):
 						riga = 17
-				var o: int = riga * 9 + r * 3
-				out[p * 4] = pal[o]
-				out[p * 4 + 1] = pal[o + 1]
-				out[p * 4 + 2] = pal[o + 2]
+				out.encode_u32(p * 4, pal[riga * 3 + r])
 				if lp >= 0.0 and k == M_SH and absi(i + j - lk0) < lw:
 					var chiaro: Array = tone([out[p * 4], out[p * 4 + 1], out[p * 4 + 2]], 0.7)
 					for c in 3:
 						out[p * 4 + c] = int(chiaro[c])
-			out[p * 4 + 3] = 255
-	return {"img": Image.create_from_data(n, n, false, Image.FORMAT_RGBA8, out), "n": n, "c0": c0, "data": out}
+	var risultato: Dictionary = {"img": Image.create_from_data(n, n, false, Image.FORMAT_RGBA8, out), "n": n, "c0": c0, "data": out}
+	if pronto:
+		_pronto = risultato.duplicate()
+	return risultato
 
 
-func _at(i: int, j: int) -> int:
-	if i < 0 or j < 0 or i >= _n or j >= _n:
-		return 0
-	return _id[j * _n + i]
+var _stile_pronto: Array = []
+var _id_pronto: PackedByteArray = PackedByteArray()
+var _pronto: Dictionary = {}
+var _colori: Array = []
+var _palette: PackedInt32Array = PackedInt32Array()
+var _linea: PackedByteArray = PackedByteArray()
+var _auto: PackedByteArray = PackedByteArray()
+
+
+## encode_u32 scrive prima il byte meno significativo.
+static func _rgba(c: Array) -> int:
+	return int(c[0]) | (int(c[1]) << 8) | (int(c[2]) << 16) | 0xff000000
+
+
+func _prepara_palette(un: Dictionary, skin: Array, cs: Array, hair: Array, man: bool, materiali_skin: Array, motivo: String) -> void:
+	var sorts: Array = rgb(un["shorts"])
+	var base: Array = [null, skin, tone(skin, -0.2), hair, cs, sorts, tone(sorts, -0.15), rgb(un["socks"]), rgb(un["shoe"]),
+		[238, 242, 248], tone(hair, -0.4), tone(skin, -0.22), [20, 18, 30], tone(skin, -0.5), [255, 255, 255], skin, rgb(un["man"]) if man else skin]
+	if motivo != "":
+		base.append(rgb(un["shirtB"]))
+	var n: int = 18 + materiali_skin.size()
+	_palette.resize(n * 3)
+	_linea.resize(n)
+	_auto.resize(n)
+	for k in range(1, base.size()):
+		_palette[k * 3] = _rgba(base[k])
+		_palette[k * 3 + 1] = _rgba(tone(base[k], 0.22))
+		_palette[k * 3 + 2] = _rgba(tone(base[k], -0.3))
+		_linea[k] = int(LINEA.has(k))
+		_auto[k] = int(AUTO.has(k) and not OPT["flat"])
+	for i in materiali_skin.size():
+		_palette[(18 + i) * 3] = _rgba(materiali_skin[i])
