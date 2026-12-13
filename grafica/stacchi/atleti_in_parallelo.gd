@@ -4,7 +4,7 @@ extends RefCounted
 
 const MAX_MEMORIA: int = 400
 
-var _memoria: Dictionary = {}   # chiave -> {img, n, c0, tex}
+var _memoria: Dictionary = {}   # chiave -> geometria e immagine (poi solo texture)
 var _atleti: Array[Atleta] = []
 var _lavoro: Array = []
 var _risultati: Array[Dictionary] = []
@@ -41,7 +41,7 @@ func prepara(richieste: Array, kits: Array) -> void:
 	while _atleti.size() < _lavoro.size():
 		_atleti.append(Atleta.new())
 	_risultati.resize(_lavoro.size())
-	if thread:
+	if thread and _lavoro.size() > 1:
 		var gruppo: int = WorkerThreadPool.add_group_task(_calcola, _lavoro.size(), -1, true, "omini delle scene")
 		WorkerThreadPool.wait_for_group_task_completion(gruppo)
 	else:
@@ -78,5 +78,7 @@ func disegna(atleta: Atleta, p: Pittore, kits: Array, x: float, gy: float, hip_h
 		_memoria[k] = e
 	if not e.has("tex"):
 		e["tex"] = ImageTexture.create_from_image(e["img"])
+		e.erase("img")
+		e.erase("data")
 	Atleta.ombra(p, x, gy, hip_h, hu, ghost)
 	Atleta.disegna_immagine(p, e["tex"], e["n"], e["c0"], x, gy, hip_h, hu, alpha, ghost)
