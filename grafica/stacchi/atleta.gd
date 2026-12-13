@@ -309,8 +309,10 @@ func _seg(a: Array, b: Array, r0: float, r1: float, m: int) -> void:
 	var x1: int = int(ceil(maxf(p[0], q[0]) + rm + 1.0))
 	var y0: int = int(floor(minf(p[1], q[1]) - rm - 1.0))
 	var y1: int = int(ceil(maxf(p[1], q[1]) + rm + 1.0))
-	var dx: float = q[0] - p[0]
-	var dy: float = q[1] - p[1]
+	var px0: float = p[0]
+	var py0: float = p[1]
+	var dx: float = q[0] - px0
+	var dy: float = q[1] - py0
 	var l2: float = dx * dx + dy * dy
 	if l2 == 0.0:
 		l2 = 1.0
@@ -320,14 +322,16 @@ func _seg(a: Array, b: Array, r0: float, r1: float, m: int) -> void:
 	_by1 = maxi(_by1, mini(_n - 1, y1))
 	for j in range(maxi(0, y0), mini(_n - 1, y1) + 1):
 		var py: float = j + 0.5
+		var proj_y: float = (py - py0) * dy
+		var offset: int = j * _n
 		for i in range(maxi(0, x0), mini(_n - 1, x1) + 1):
 			var px_: float = i + 0.5
-			var t: float = clampf(((px_ - p[0]) * dx + (py - p[1]) * dy) / l2, 0.0, 1.0)
-			var ex: float = p[0] + dx * t - px_
-			var ey: float = p[1] + dy * t - py
+			var t: float = clampf(((px_ - px0) * dx + proj_y) / l2, 0.0, 1.0)
+			var ex: float = px0 + dx * t - px_
+			var ey: float = py0 + dy * t - py
 			var r: float = ra + (rb - ra) * t
 			if ex * ex + ey * ey <= r * r + 0.15:
-				_id[j * _n + i] = m
+				_id[offset + i] = m
 
 
 ## Poligono pieno (punti in hu).
@@ -606,18 +610,21 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 	var lk0: int = int(Js.arrotonda(n * 0.35 + lp * n * 1.1))
 	var lw: int = maxi(2, int(Js.arrotonda(n / 40.0)))
 	for j in range(y0, y1 + 1):
+		var row_start: int = j * n
+		var has_below: bool = j + 1 < n
+		var has_above: bool = j > 0
 		for i in range(x0, x1 + 1):
-			var p: int = j * n + i
+			var p: int = row_start + i
 			var k: int = idv[p]
 			var r: int = -1   # indice nella palette (0 base, 1 chiaro, 2 scuro) o -2 per il contorno
 			if k != 0:
-				var dn: int = idv[p + n] if j + 1 < n else 0
+				var dn: int = idv[p + n] if has_below else 0
 				var bi: int = i - fr
-				var bk: int = idv[j * n + bi] if (bi >= 0 and bi < n) else 0
+				var bk: int = idv[row_start + bi] if (bi >= 0 and bi < n) else 0
 				if linea[k] != 0 and ((dn != 0 and dn != k and linea[dn] != 0 and k != M_SO and dn != M_SO) or (bk != 0 and bk != k and linea[bk] != 0 and k != M_SO and bk != M_SO)):
 					r = -2
 				elif auto[k] != 0:
-					var up: int = idv[p - n] if j > 0 else 0
+					var up: int = idv[p - n] if has_above else 0
 					var fw: int = _at(i + fr, j)
 					var lit: bool = (up != k or fw != k) and dn == k
 					if lit:
@@ -628,7 +635,8 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 						r = 2 if dark else 0
 				else:
 					r = 0
-			elif _at(i - 1, j) != 0 or _at(i + 1, j) != 0 or _at(i, j - 1) != 0 or _at(i, j + 1) != 0:
+			elif (i > 0 and idv[p - 1] != 0) or (i + 1 < n and idv[p + 1] != 0) \
+					or (has_above and idv[p - n] != 0) or (has_below and idv[p + n] != 0):
 				r = -2
 			if r == -1:
 				continue

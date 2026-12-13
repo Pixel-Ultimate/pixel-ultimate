@@ -56,6 +56,7 @@ var cine: Variant = null
 var testi_barra: Array = []
 var strato_stacco: StratoStacco
 var strato_stacco_fondo: StratoStaccoFondo
+var _prato_stacco: PratoStacco
 var _stacco: DisegnoStacco
 var _scena_stacco: Scena
 var _paralleli: AtletiInParallelo = AtletiInParallelo.new()
@@ -102,6 +103,9 @@ func prepara(partita: MatchSim, camera: CameraPartita, cmd: ComandiGiocatore) ->
 	strato_stacco_fondo = StratoStaccoFondo.new()   # lo sfondo della scena laterale, sotto gli omini
 	strato_stacco_fondo.visible = false
 	add_child(strato_stacco_fondo)
+	_prato_stacco = PratoStacco.new()
+	_prato_stacco.visible = false
+	add_child(_prato_stacco)
 	strato_stacco = StratoStacco.new()   # la scena laterale: sopra a tutto, copre il campo (e gli altri strati si nascondono)
 	strato_stacco.vista = self
 	strato_stacco.visible = false
@@ -255,10 +259,11 @@ func _aggiorna_cine() -> bool:
 	if attiva != _cine_attivo:
 		_cine_attivo = attiva
 		for n in get_children():
-			if n != strato_stacco and n != strato_stacco_fondo:
+			if n != strato_stacco and n != strato_stacco_fondo and n != _prato_stacco:
 				(n as CanvasItem).visible = not attiva
 		strato_stacco.visible = attiva
 		strato_stacco_fondo.visible = attiva
+		_prato_stacco.visible = attiva
 		strato_stacco_fondo.azzera()
 		if not attiva:
 			cam.snap = true
@@ -282,6 +287,8 @@ func _prepara_stacco() -> void:
 		_stacco.fornitore = _paralleli
 		strato_stacco_fondo.disegno = _stacco
 		_stacco.sfondo_a_parte = strato_stacco_fondo.chiedi
+		_prato_stacco.disegno = _stacco
+		_stacco.prato_a_parte = _prato_stacco.chiedi
 	var s: Scena = _scena_stacco
 	s.g = g
 	s.pal = look["pal"]
@@ -655,3 +662,25 @@ class StratoReplay:
 		vista.p.tela = self
 		vista.omini.disegna_replay(vista.replay_frame, vista.look)
 		vista.p.tela = vero
+
+
+class PratoStacco:
+	extends Node2D
+	## Conserva gli stessi comandi di disegno tra due spostamenti di un pixel.
+
+	var disegno: DisegnoStacco
+	var _dati: Array = []
+	var _pittore: Pittore
+
+	func _ready() -> void:
+		_pittore = Pittore.new(self)
+
+	func chiedi(dati: Array, scossa: Vector2) -> void:
+		position = scossa
+		if dati != _dati:
+			_dati = dati
+			queue_redraw()
+
+	func _draw() -> void:
+		if not _dati.is_empty():
+			disegno.disegna_prato(_pittore, _dati[0], _dati[1], _dati[2], _dati[3], _dati[4], _dati[5], _dati[6], _dati[7], _dati[8])
