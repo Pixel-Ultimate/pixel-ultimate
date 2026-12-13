@@ -23,6 +23,8 @@ var presenza: float = 1.0
 var manifest: Dictionary = {}
 
 var _cache: Dictionary = {}
+var _da_preparare: Array[String] = []
+var _lettura: String = ""
 var _musica: AudioStreamPlayer
 var _giro: AudioStreamPlayer
 var _pool: Dictionary = {}   # bus -> Array[AudioStreamPlayer]
@@ -97,7 +99,43 @@ func _nuovo_giocatore(bus: StringName) -> AudioStreamPlayer:
 	return p
 
 
+## Avvia una sola lettura per volta prima della partita, senza far partire
+## alcun suono. La scena e la sequenza casuale dell'audio restano invariate.
+func prepara_partita() -> void:
+	_da_preparare.clear()
+	if musica_accesa:
+		_da_preparare.append("musica_partita")
+	if effetti_accesi:
+		_da_preparare.append_array(["sfx_pull", "sfx_presa", "sfx_blocco", "sfx_meta", "sfx_fischio"])
+
+
+func _raccogli() -> void:
+	var st: AudioStream = ResourceLoader.load_threaded_get(CARTELLA + _lettura + ".ogg") as AudioStream
+	if st != null:
+		_cache[_lettura] = st
+	_lettura = ""
+
+
+func _prepara_audio() -> void:
+	if _lettura != "":
+		if ResourceLoader.load_threaded_get_status(CARTELLA + _lettura + ".ogg") == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return
+		_raccogli()
+	while not _da_preparare.is_empty():
+		var nome: String = _da_preparare.pop_front()
+		if not _cache.has(nome) and ResourceLoader.load_threaded_request(CARTELLA + nome + ".ogg", "AudioStream") == OK:
+			_lettura = nome
+			break
+
+
+func _exit_tree() -> void:
+	if _lettura != "":
+		_raccogli()
+
+
 func _stream(nome: String) -> AudioStream:
+	if _lettura != "" and _lettura == nome:
+		_raccogli()
 	var s: Variant = _cache.get(nome)
 	if s != null:
 		return s
@@ -220,6 +258,8 @@ func sincronizza(nome: String, lv: int = 0, riempimento: float = 1.0) -> void:
 	if presenza_nuova != presenza:
 		presenza = presenza_nuova
 		_livelli()
+	if nome == "match":
+		_da_preparare.clear()
 	if nome == scena:
 		_aggiorna_giro()
 		return
@@ -338,6 +378,8 @@ func imposta_effetti(acceso: bool) -> void:
 
 
 func _process(_dt: float) -> void:
+	if _lettura != "" or not _da_preparare.is_empty():
+		_prepara_audio()
 	if not _pubblico_attivo or livello_tifo < 2 or not effetti_accesi:
 		return
 	var ora: float = _ora()
@@ -380,7 +422,11 @@ func ferma() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_PAUSED:   # app in secondo piano: la musica si ferma subito (AUD.hold)
+	if what == NOTIFICATION_OS_MEMORY_WARNING:
+		_da_preparare.clear()
+		_cache.clear()
+	elif what == NOTIFICATION_APPLICATION_PAUSED:
+		_da_preparare.clear()   # app in secondo piano: la musica si ferma subito (AUD.hold)
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), true)
 	elif what == NOTIFICATION_APPLICATION_RESUMED:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), false)

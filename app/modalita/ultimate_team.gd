@@ -23,26 +23,42 @@ static func _online_dell_app() -> UtOnline:
 	return o
 
 
-## Il catalogo dei giocatori veri: nelle build arriva già calcolato (CalcoliPronti) e si legge in un thread; senza file si costruisce
-## a passi come prima (CarteUt.prepara). Vero quando è pronto. Le schermate la chiamano a ogni fotogramma finché serve.
-static func prepara_catalogo(quanti: int) -> bool:
-	if CarteUt.pronto():
-		return true
-	if not _catalogo_cercato:
-		_catalogo_cercato = true
-		var commit: String = CalcoliPronti.commit_build()   # letto qui: il thread non tocca stati condivisi
-		_lettura_catalogo = WorkerThreadPool.add_task(func() -> void: _catalogo_letto = CalcoliPronti.catalogo(commit), false, "catalogo di Ultimate Team")
-		return false
+## Avvia la sola lettura già all'ingresso, in parallelo con il primo disegno.
+static func avvia_catalogo() -> void:
+	if _catalogo_cercato or CarteUt.pronto():
+		return
+	_catalogo_cercato = true
+	var commit: String = CalcoliPronti.commit_build()
+	if commit == CalcoliPronti.SENZA_BUILD:
+		return
+	_lettura_catalogo = WorkerThreadPool.add_task(func() -> void: _catalogo_letto = CalcoliPronti.catalogo(commit), false, "catalogo di Ultimate Team")
+	var albero: SceneTree = Engine.get_main_loop() as SceneTree
+	if albero != null:
+		albero.root.tree_exiting.connect(_raccogli_catalogo, CONNECT_ONE_SHOT)
+
+
+static func _raccogli_catalogo() -> void:
 	if _lettura_catalogo >= 0:
-		if not WorkerThreadPool.is_task_completed(_lettura_catalogo):
-			return false
 		WorkerThreadPool.wait_for_task_completion(_lettura_catalogo)
 		_lettura_catalogo = -1
 		CarteUt.usa_catalogo(_catalogo_letto)
 		_catalogo_letto = []
-		if CarteUt.pronto():
+
+
+## Un'attesa del disco non consuma il budget degli altri lavori della schermata.
+static func attende_catalogo() -> bool:
+	if _lettura_catalogo >= 0:
+		if not WorkerThreadPool.is_task_completed(_lettura_catalogo):
 			return true
-	return CarteUt.prepara(quanti)
+		_raccogli_catalogo()
+	return false
+
+
+static func prepara_catalogo(quanti: int) -> bool:
+	avvia_catalogo()
+	if attende_catalogo():
+		return false
+	return CarteUt.pronto() or CarteUt.prepara(quanti)
 
 
 static func rng() -> Rng:

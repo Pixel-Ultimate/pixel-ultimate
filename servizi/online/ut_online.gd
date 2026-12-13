@@ -35,6 +35,8 @@ var _obiettivi_finali: Dictionary = {}
 var _versione_profilo: int = 0
 var _in_corso: bool = false
 signal _finita
+signal _meta_pronta(esito: Dictionary)
+var _legge_meta: bool = false
 
 
 # ---------------------------------------------------------------- profilo
@@ -360,6 +362,20 @@ func invia_in_sospeso() -> void:
 func stagione_meta(forza: bool = false) -> Dictionary:
 	if not forza and ora() - meta_t < 30000:
 		return {"ok": true, "meta": meta}
+	# Le richieste ordinarie simultanee condividono la risposta. Una
+	# lettura forzata dopo una scrittura deve invece vedere il nuovo stato.
+	while _legge_meta:
+		var esito: Dictionary = await _meta_pronta
+		if not forza:
+			return esito
+	_legge_meta = true
+	var risultato: Dictionary = await _leggi_meta()
+	_legge_meta = false
+	_meta_pronta.emit(risultato)
+	return risultato
+
+
+func _leggi_meta() -> Dictionary:
 	var e: Dictionary = await _db("GET", "ut/meta")
 	if e["ok"]:
 		var m: Variant = e["dati"]

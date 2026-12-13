@@ -18,6 +18,7 @@ var _scorri: ScrollContainer
 var _lista: VBoxContainer
 var _righe: CostruzioneProgressiva
 var _versione: int = 0
+var _stile_voce: StyleBoxFlat
 static var _tag: RegEx = RegEx.create_from_string("<[^>]*>")
 
 
@@ -166,8 +167,7 @@ func _vai_a(parola: String) -> void:
 
 ## Ogni voce e' un riquadro a se' (sfondo piu' chiaro, titolo in oro, testo piu' grande e con piu' aria tra le righe); le sotto-voci stanno dentro il suo riquadro.
 func _voce(voce: Dictionary, livello: int, dove: Container = null) -> void:
-	var testo: RichTextLabel = TestiManuale.testo_ricco(str(voce["x"]), 20 - livello * 2, TemaPixel.INK, "" if livello == 0 else "◦ ")
-	testo.text = testo.text.replace("[b]", "[color=#ffd23f]").replace("[/b]", "[/color]")   # il titolo della voce in oro: il grassetto finto si leggeva male
+	var testo: RichTextLabel = TestiManuale.testo_ricco(str(voce["x"]), 20 - livello * 2, TemaPixel.INK, "" if livello == 0 else "◦ ", true)
 	testo.add_theme_constant_override("line_separation", 5)
 	if livello > 0:
 		var rientro: MarginContainer = MarginContainer.new()
@@ -179,7 +179,9 @@ func _voce(voce: Dictionary, livello: int, dove: Container = null) -> void:
 			_voce(sotto, livello + 1, dove)
 		return
 	var scheda_voce: PanelContainer = PanelContainer.new()
-	scheda_voce.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#2b405e"), Color("#192a41"), 2, Vector2(14, 10)))
+	if _stile_voce == null:
+		_stile_voce = TemaPixel.riquadro(Color("#2b405e"), Color("#192a41"), 2, Vector2(14, 10))
+	scheda_voce.add_theme_stylebox_override("panel", _stile_voce)
 	scheda_voce.mouse_filter = Control.MOUSE_FILTER_PASS
 	scheda_voce.set_meta("testo", str(voce["x"]))
 	var colonna: VBoxContainer = VBoxContainer.new()

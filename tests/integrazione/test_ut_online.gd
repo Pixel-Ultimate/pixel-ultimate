@@ -553,3 +553,30 @@ func test_scrittura_ripristinata_in_uscita() -> void:
 	s.regola_partita_lasciata()
 	ok("la chiusura ritenta la scrittura senza registrare una sconfitta", s.p["g"] == 1 and s.p["w"] == 1 and s.p["l"] == 0 and s.p["op"] == null)
 	_chiudi_sfida()
+
+
+class LetturaLenta extends UtOnline:
+	signal risposta
+	var letture: int = 0
+
+	func _db(_metodo: String, _percorso: String, _corpo: Variant = null, _q: String = "") -> Dictionary:
+		letture += 1
+		await risposta
+		return {"ok": true, "dati": null}
+
+
+func _leggi_stagione(s: UtOnline, esiti: Array, forza: bool) -> void:
+	esiti.append(await s.stagione_meta(forza))
+
+
+func test_letture_contemporanee() -> void:
+	var s: LetturaLenta = LetturaLenta.new()
+	var esiti: Array = []
+	_leggi_stagione(s, esiti, false)
+	_leggi_stagione(s, esiti, false)
+	_leggi_stagione(s, esiti, true)
+	uguale("due schermate condividono la lettura in corso", 1, s.letture)
+	s.risposta.emit()
+	ok("la lettura forzata parte dopo la prima risposta", s.letture == 2 and esiti.size() == 2)
+	s.risposta.emit()
+	ok("tutte le richieste ricevono risposta", esiti.size() == 3 and esiti.all(func(e: Dictionary) -> bool: return e["ok"]))

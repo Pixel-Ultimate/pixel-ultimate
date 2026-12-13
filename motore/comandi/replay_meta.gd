@@ -11,6 +11,7 @@ const RP_SPEED: float = 0.75
 const RP_DUR: float = RP_SPAN / RP_SPEED
 
 var buf: Array = []        # [{t, at, dati}]
+var _indice: int = 0
 var on: Variant = null     # replay in corso: {fr, t, lab}
 var pt: float = -1.0
 var n: int = 0
@@ -85,6 +86,7 @@ func controlla() -> void:
 	var fr: Array = buf.filter(func(f: Dictionary) -> bool: return f["t"] >= last["t"] - RP_SPAN)
 	if fr.size() < 10:
 		return
+	_indice = 0
 	on = {"fr": fr, "t": 0.0, "lab": lab}
 	g.banner["t"] += RP_DUR
 	n += 1
@@ -101,9 +103,14 @@ func applica(dt: float) -> Variant:
 	r["t"] += dt * RP_SPEED
 	var fr: Array = r["fr"]
 	var tt: float = fr[0]["t"] + r["t"]
-	var i: int = 0
+	# Il tempo normalmente avanza: riparti dal campione precedente.
+	# Conserva anche la ricerca a ritroso per un eventuale riavvolgimento.
+	var i: int = mini(_indice, fr.size() - 1)
+	while i > 0 and fr[i]["t"] > tt:
+		i -= 1
 	while i < fr.size() - 1 and fr[i + 1]["t"] <= tt:
 		i += 1
+	_indice = i
 	var a: Dictionary = fr[i]
 	if i + 1 >= fr.size():
 		return {"a": a, "b": null, "f": 0.0}

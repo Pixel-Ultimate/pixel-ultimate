@@ -67,6 +67,7 @@ func _chiuso() -> void:
 	var ruolo_pacchetto: int = CarteUt.ut_pk_role(_v)
 	_catalogo_pronto = ruolo_pacchetto == EquipaggiamentoUt.EQ_PK or ruolo_pacchetto == EroiUt.HERO_PK or CarteUt.pronto()
 	if not _catalogo_pronto:
+		UtApp.avvia_catalogo()
 		Navigazione.lavori.accoda(get_instance_id(), _prepara_catalogo)
 	_bottone.disabled = false
 	var q: int = CarteUt.ut_pk_q(_v)
@@ -148,7 +149,7 @@ func _rarita_di(p: Dictionary) -> String:
 
 
 func _prepara_catalogo() -> int:
-	if not Precocita.pronta() and Navigazione.precocita_in_corso():
+	if UtApp.attende_catalogo() or (not CarteUt.pronto() and not Precocita.pronta() and Navigazione.precocita_in_corso()):
 		return LavoriInterfaccia.Esito.ATTESA
 	_catalogo_pronto = UtApp.prepara_catalogo(1)
 	if not _catalogo_pronto:
@@ -203,10 +204,8 @@ func _apri_pronto() -> void:
 		tw.tween_property(d, "rotation", 0.0, durata / 12.0)
 		create_tween().tween_property(d, "scale", Vector2(1.3, 1.3), durata).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	var inizio: int = Time.get_ticks_msec()
-	while not UtApp.prepara_catalogo(4):   # se i giocatori non sono pronti il disco continua a tremare (non resta fermo)
-		await get_tree().process_frame
-		if not _vivo:
-			return
+	# _apri entra qui solo a catalogo pronto oppure per accessori ed eroi,
+	# che non leggono le carte dei giocatori. Nessun calcolo durante la carica.
 	_carte = UltimateTeam.open_pack(ut, UtApp.rng())
 	if UtApp.salva() != OK:
 		errore_archivio(salva_e_continua.bind(UtApp.salva, _scopri))
