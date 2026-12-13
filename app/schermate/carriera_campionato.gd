@@ -35,10 +35,10 @@ func _voci(sv: StatoCarriera) -> Array:
 
 ## La pagina con cui si apre: la fase in corso.
 func _iniziale(sv: StatoCarriera) -> String:
-	if Js.vero(sv.d.get("done")):
-		return "tab"
 	if Mondo.is_us(sv) and sv.d["us"]["ph"] in ["nat", "done"]:
 		return "nat"
+	if Js.vero(sv.d.get("done")):
+		return "tab"
 	if Mondo.is_ln(sv) and sv.d["ln"]["ph"] != "grp":
 		return "fin"
 	return "tab"
@@ -78,7 +78,7 @@ func _mostra() -> void:
 		avanti.custom_minimum_size = Vector2(220, 36)
 		avanti.add_theme_font_size_override("font_size", 17)
 		barra.add_child(avanti)
-		if _scheda == "tab":
+		if _scheda == ("rank" if Mondo.is_us(sv) else "tab"):
 			dentro.add_child(SchedaFineStagione.crea(sv, _mostra))
 	if not europa:
 		corpo.add_child(_linguette(voci, _scheda, func(k: String) -> void: _scheda = k))
