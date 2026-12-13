@@ -19,6 +19,8 @@ var _ctrl: HBoxContainer
 var _schemi: Button
 var _cambi: Button
 var _sim_meta: Button
+var simulando: bool = false
+var _attesa_meta: Label
 var _timeout: Button
 var _marcatura: Button
 var _salta_dif: Button
@@ -55,7 +57,7 @@ func _ready() -> void:
 	add_child(_ctrl)
 	_schemi = _bottone("Schemi", func() -> void: schemi_chiesti.emit(), "M4 2h8v2h2v11H2V4h2zM5 7h6M5 10h6M5 13h4")
 	_cambi = _bottone("Cambi", func() -> void: cambi_chiesti.emit(), "M2 5h10M9 2l3 3-3 3M14 11H4M7 8l-3 3 3 3")
-	_sim_meta = _bottone("Simula meta", func() -> void: ses.comando("simula_meta"), "M2 3l6 5-6 5zM8 3l6 5-6 5z", true)
+	_sim_meta = _bottone("Simula meta", _inizia_simulazione, "M2 3l6 5-6 5zM8 3l6 5-6 5z", true)
 	_timeout = _bottone("Timeout", func() -> void: timeout_chiesto.emit(), "M3 3h10M8 3v11")
 	_marcatura = _bottone("", func() -> void: ses.comando("marcatura"))
 	_salta_dif = _bottone("Salta ▸▸", func() -> void: ses.comando("salta_difesa"))
@@ -93,7 +95,7 @@ func _ready() -> void:
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color.BLACK, Color.WHITE, 2, Vector2(10, 2)))
 	add_child(_hint)
-	_stall = TemaPixel.etichetta("", 11, Color.WHITE, true)   # PWA: #stall, il conto del marcatore
+	_stall = TemaPixel.etichetta("", 17, Color.WHITE, true)   # PWA: #stall, il conto del marcatore
 	_stall.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_stall.uppercase = true
 	_stall.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -165,7 +167,7 @@ func _bottone(testo: String, azione: Callable, percorso: String = "", piena: boo
 func _gioco(nome: String, disegno: String, fondo: Color, tb: float, posto: String, posizioni: Dictionary, azione: Callable) -> PulsanteGioco:
 	var b: PulsanteGioco = PulsanteGioco.new(nome, disegno, fondo)
 	var vista: Vector2 = get_viewport_rect().size
-	var c: Vector2 = PulsanteGioco.centro(posto, vista, tb, posizioni)
+	var c: Vector2 = PulsanteGioco.disposizione(vista, tb, posizioni, Layout.sicuri())[posto]
 	var angolo: Vector2 = c - Vector2(tb, tb) / 2.0
 	if posizioni.get(posto) is Array:
 		ancora(b, c.x / vista.x, c.y / vista.y, -tb / 2.0, -tb / 2.0, tb, tb)
@@ -216,6 +218,10 @@ func copre(pos: Vector2) -> bool:
 
 
 ## Riceve anche il secondo dito mentre il primo guida il difensore.
+func su_scatto(pos: Vector2) -> bool:
+	return _scatto.is_visible_in_tree() and _scatto.get_global_rect().has_point(pos)
+
+
 func tocco_anticipo(pos: Vector2) -> bool:
 	if not ses.sim.g.opt.get("difesa_torneo", false) or not _tuffo.is_visible_in_tree() or not _tuffo.get_global_rect().has_point(pos):
 		return false
@@ -224,6 +230,38 @@ func tocco_anticipo(pos: Vector2) -> bool:
 
 
 ## PWA: updateHUD(dt), la parte dei pulsanti e dei messaggi.
+func _inizia_simulazione() -> void:
+	if simulando or ses.sim.g.mode != "ready" or ses.sim.g.paused == true:
+		return
+	if ses.registrazione != null:
+		ses.comando("simula_meta")
+		return
+	simulando = true
+	_ctrl.hide()
+	_pausa.hide()
+	_segnala.hide()
+	_attesa_meta = TemaPixel.etichetta("Simulazione in corso…", 20, Color.WHITE)
+	_attesa_meta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_attesa_meta.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_attesa_meta.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_attesa_meta.position.y = Layout.dal_bordo("top", 48)
+	_attesa_meta.add_theme_constant_override("outline_size", 6)
+	add_child(_attesa_meta)
+
+
+func avanza_simulazione() -> void:
+	var fino: int = Time.get_ticks_usec() + (4000 if Engine.max_fps > 60 else 8000)
+	while true:
+		if not ses.comando("simula_meta", [4]) or ses.comandi.passi_simulazione == 0:
+			simulando = false
+			_attesa_meta.queue_free()
+			aggiorna()
+			return
+		if Time.get_ticks_usec() >= fino:
+			_attesa_meta.text = Traduttore.tr_testo("Simulazione in corso…") + " " + str(int((24000 - ses.comandi.passi_simulazione) / 60.0)) + " s"
+			return
+
+
 func aggiorna() -> void:
 	var s: MatchSim = ses.sim
 	var g: StatoPartita = s.g
@@ -231,7 +269,7 @@ func aggiorna() -> void:
 	var gioco: bool = g.mode == "play" or g.mode == "banner" or g.mode == "ready"
 	var chiuso: bool = g.scheme_open or g.paused == true
 	var visibile: bool = gioco and not g.scheme_open
-	_pausa.visible = visibile and g.in_match and not Js.vero(g.primi)
+	_pausa.visible = visibile and not chiuso and g.mode in ["ready", "play"] and ses.replay.on == null and g.in_match and not Js.vero(g.primi)
 	_segnala.visible = g.in_match and visibile
 	var in_scena: bool = g.mode == "cine" or ses.replay.on != null
 	_salta.visible = in_scena and g.primi != "catchDive"
@@ -282,8 +320,10 @@ func aggiorna() -> void:
 		conto = mini(10, floori(g.stall_t) + 1)
 	_stall.visible = visibile and conto > 0
 	if _stall.visible:
-		_stall.text = "Stall %d" % conto
 		var caldo: bool = conto >= 7
+		if _stili.get("conto") != conto:
+			_stili["conto"] = conto
+			_stall.text = ("! " if caldo else "") + "STALL %d/10" % conto
 		if _stili.get(_stall) != caldo:
 			_stili[_stall] = caldo
-			_stall.add_theme_stylebox_override("normal", TemaPixel.riquadro(TemaPixel.BAD if caldo else Color.BLACK, Color.BLACK if caldo else Color.WHITE, 2, Vector2(9, 5)))
+			_stall.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#861c27") if caldo else Color.BLACK, Color.WHITE, 2, Vector2(9, 5)))

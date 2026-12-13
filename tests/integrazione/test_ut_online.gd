@@ -39,7 +39,7 @@ func _pulisci(cartelle: Array) -> void:
 	for c in cartelle:
 		for f in [KEY_P, UtOnline.KEY_EROI, UtOnline.KEY_OBIETTIVI]:
 			Salvataggi.elimina(c + f + ".json")
-	for t in [ArchivioUt.TIPO_COMPUTER, ArchivioUt.TIPO_REAL, ArchivioUt.TIPO_EROI]:
+	for t in [ArchivioUt.TIPO_COMPUTER, ArchivioUt.TIPO_REAL, ArchivioUt.TIPO_EROI, ArchivioUt.TIPO_COSMETICI, ArchivioUt.ESITO]:
 		ArchivioUt.elimina(t)
 
 
@@ -215,6 +215,8 @@ func _scena(percorso: String) -> Control:
 
 
 func _premi(radice: Node, inizio: String) -> bool:
+	if radice == null:
+		return false
 	for e in radice.find_children("*", "Button", true, false):
 		if (e as Button).text.begins_with(inizio) and not (e as Button).disabled:
 			(e as Button).pressed.emit()
@@ -278,9 +280,36 @@ func test_schermata_real_player() -> void:
 	if partita == null:
 		sc.queue_free()
 		return
-	partita.sim.g.score = [float(partita.sim.g.target), 2.0]
+	partita.set_process(false)
+	var g: StatoPartita = partita.sim.g
+	g.score = [float(g.target) - 1.0, 2.0]
+	partita.pannelli.apri_pausa()
+	var prima: Dictionary = mio.p.duplicate(true)
+	var file: String = cartelle[0] + KEY_P + ".json"
+	var impronta: String = FileAccess.get_sha256(file)
+	ok("si chiede conferma prima di abbandonare", _premi(partita.pannelli._aperto, "Abbandona la partita"))
+	var testo: String = " ".join(_testi(partita.pannelli._aperto))
+	ok("l'avviso spiega la sconfitta e la perdita effettiva di punti", testo.contains("sconfitta") and testo.contains("16 punti"), testo)
+	ok("Annulla torna alla pausa senza toccare profilo, file o partita", _premi(partita.pannelli._aperto, "Annulla") and partita.pannelli.in_pausa() and mio.on and mio.p == prima and FileAccess.get_sha256(file) == impronta and g.score == [float(g.target) - 1.0, 2.0])
+	partita.pannelli.riprendi_da_pausa()
+	var gettoni: int = int(UtApp.ut["coins"])
+	var gemme: int = int(UtApp.ut["eq"]["gemme"])
+	partita.sim.punto.score_goal(0, partita.sim.t[0][0])
+	var salvato: Dictionary = Salvataggi.leggi(KEY_P, file, 1)
+	ok("al primo istante dell'esultanza la vittoria è già nel profilo", g.mode == "banner" and salvato["ok"] and salvato["origine"] == "principale" and salvato["contenuto"]["op"] == null and int(salvato["contenuto"]["w"]) == 1)
+	var riaperto: UtOnline = _servizio(db, cartelle[0], t)
+	riaperto.regola_partita_lasciata()
+	ok("riaprire prima del riepilogo non trasforma la vittoria in sconfitta", riaperto.p["g"] == 1 and riaperto.p["l"] == 0 and riaperto.p["p"] == 1016)
+	var rosa: Dictionary = ArchivioUt.carica(true, false, Rng.new(1))
+	ok("anche gettoni, gemme e obiettivi sono già salvati", int(rosa["coins"]) > gettoni and int(rosa["eq"]["gemme"]) > gemme and not riaperto.obiettivi().is_empty())
+	partita.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	partita.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	g.banner["t"] = 0.0
+	partita.sim.punto.update(0.01)
 	partita.sessione.a_over.call()
+	partita.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 	await albero.process_frame
+	ok("la schermata finale non riassegna i premi", g.mode == "over" and int(UtApp.ut["coins"]) == int(rosa["coins"]) and int(UtApp.ut["eq"]["gemme"]) == int(rosa["eq"]["gemme"]) and mio.p["g"] == 1)
 	ok("la vittoria e' registrata: punti, gettoni e coda", int(mio.p["p"]) == 1016 and int(mio.p["w"]) == 1 and mio.p["op"] == null and mio.msg.begins_with("Sfide online · vittoria contro Bruno"), mio.msg)
 	ok("e il risultato parte in secondo piano", not mio.p["dirty"] and int(db.radice["ut"]["players"][mio.p["id"]]["p"]) == 1016, str(mio.p["dirty"]))
 	partita.queue_free()
@@ -360,3 +389,167 @@ func test_partita_superpoteri() -> void:
 	UtApp.chiudi()
 	_pulisci(["user://prova_online_h/"])
 	ArchivioUt.cartella = Salvataggi.CARTELLA
+
+
+const PROVA_ESITO: String = "user://prova_esito_online/"
+
+
+func _prepara_sfida(punti: int, blocca_inizio: bool = false) -> PartitaApp:
+	primi_passi_gia_fatti()
+	ArchivioUt.cartella = PROVA_ESITO
+	_pulisci([PROVA_ESITO])
+	UtApp.chiudi()
+	UtApp.ut = _squadra(15)
+	UtApp.salva()
+	var s: UtOnline = _servizio(DbFinto.new(), PROVA_ESITO, {"ms": NOV_10})
+	s.p = s.nuovo_profilo("prova", "Anna", "rt")
+	s.p["p"] = punti
+	s.salva_profilo()
+	UtApp.online = s
+	if blocca_inizio:
+		DirAccess.make_dir_absolute(ProjectSettings.globalize_path(ArchivioUt.percorso(KEY_P) + ".tmp"))
+	UtApp.sfida = {"opp": {"id": "avv", "n": "Bruno", "p": punti}, "ros": CarteUt.ut_opp_roster(62.0, "prova")}
+	PartitaApp.ut_attivo = true
+	var partita: PartitaApp = _scena(Navigazione.PARTITA) as PartitaApp
+	await albero.process_frame
+	return partita
+
+
+func _chiudi_sfida() -> void:
+	Navigazione.annulla()
+	UtApp.chiudi()
+	UtApp.online = UtOnline.new()
+	_pulisci([PROVA_ESITO])
+	ArchivioUt.cartella = Salvataggi.CARTELLA
+
+
+func test_abbandono_confermato() -> void:
+	var partita: PartitaApp = await _prepara_sfida(1, true)
+	var s: UtOnline = UtApp.online
+	var blocco: String = ProjectSettings.globalize_path(ArchivioUt.percorso(KEY_P) + ".tmp")
+	ok("senza la scrittura iniziale la sfida non parte", not partita.is_processing() and partita.pannelli.aperto())
+	DirAccess.remove_absolute(blocco)
+	ok("il nuovo tentativo segna l'inizio prima di giocare", _premi(partita.pannelli._aperto, "Riprova salvataggio") and partita.is_processing() and s.on and s.p["op"] == 1)
+	partita.pannelli.apri_pausa()
+	_premi(partita.pannelli._aperto, "Abbandona la partita")
+	ok("il costo dell'abbandono è limitato ai punti disponibili", " ".join(_testi(partita.pannelli._aperto)).contains("1 punto in classifica"))
+	DirAccess.make_dir_absolute(blocco)
+	var conferma: Control = partita.pannelli._aperto
+	_premi(conferma, "Abbandona")
+	_premi(conferma, "Abbandona")
+	var casa: String = UtApp.casa()
+	ok("due tocchi contano una sconfitta e il guasto blocca il rientro", not Navigazione.sta_aprendo(casa) and not s.on and s.p["g"] == 1 and s.p["l"] == 1 and s.p["p"] == 0 and s.p["op"] == null)
+	DirAccess.remove_absolute(blocco)
+	ok("il salvataggio si ritenta senza ricalcolare la sconfitta", _premi(partita.pannelli._aperto, "Riprova salvataggio") and Navigazione.sta_aprendo(casa))
+	Navigazione.annulla()
+	ok("annullare il rientro non consente di riprendere la sfida persa", partita.sim.g.paused and not partita.pannelli.in_pausa() and _premi(partita.pannelli._aperto, "Continua") and Navigazione.sta_aprendo(casa))
+	Navigazione.annulla()
+	partita.queue_free()
+	await albero.process_frame
+	var r: UtOnline = _servizio(DbFinto.new(), PROVA_ESITO, {"ms": NOV_10})
+	r.regola_partita_lasciata()
+	ok("nessun premio o seconda sconfitta alla riapertura", r.p["l"] == 1 and r.p["g"] == 1 and r.p["p"] == 0 and r.p["sg"] == 1 and r.p["dirty"] and r.obiettivi().is_empty() and UtApp.ut["eq"]["gemme"] == 0)
+	_chiudi_sfida()
+
+
+func test_ripristino_esito_interrotto() -> void:
+	for tipo in [KEY_P, UtOnline.KEY_OBIETTIVI, ArchivioUt.TIPO_COSMETICI, ArchivioUt.TIPO_REAL]:
+		var partita: PartitaApp = await _prepara_sfida(1099)
+		partita.set_process(false)
+		var s: UtOnline = UtApp.online
+		var blocco: String = ProjectSettings.globalize_path(ArchivioUt.percorso(tipo) + ".tmp")
+		uguale("guasto su " + tipo, OK, DirAccess.make_dir_absolute(blocco))
+		var g: StatoPartita = partita.sim.g
+		g.score = [float(g.target) - 1.0, 3.0]
+		partita.sim.punto.score_goal(0, partita.sim.t[0][0])
+		var monete: int = int(UtApp.ut["coins"])
+		var premi: Array = UtApp.ut["packs"].duplicate()
+		var punti: int = int(s.p["p"])
+		var obiettivi: Dictionary = {}
+		ClassificaUt.uto_obj_add(obiettivi, NOV_10, {"g": 1, "w": 1, "m": int(g.target)})
+		ok("risultato in memoria e recuperabile con " + tipo + " bloccato", s.errore_salvataggio != OK and punti == 1115 and premi.size() == 2 and FileAccess.file_exists(ArchivioUt.percorso(ArchivioUt.ESITO)))
+		s.registra(UtApp.ut, true, int(g.target))
+		ok("una seconda registrazione non assegna premi", s.p["g"] == 1 and int(UtApp.ut["coins"]) == monete and UtApp.ut["packs"] == premi)
+		partita.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+		if tipo == ArchivioUt.TIPO_REAL:
+			g.banner["t"] = 0.0
+			partita.sim.punto.update(0.01)
+			ok("il riepilogo non conferma un salvataggio incompleto", not _premi(partita.pannelli._aperto, "Continua") and _premi(partita.pannelli._aperto, "Riprova salvataggio"))
+			DirAccess.remove_absolute(blocco)
+			ok("dopo un tentativo fallito si può riprovare ancora", _premi(partita.pannelli._aperto, "Riprova salvataggio") and s.errore_salvataggio == OK)
+			ok("il rientro punta ai premi guadagnati", _premi(partita.pannelli._aperto, "Continua") and Navigazione.sta_aprendo("res://app/schermate/ut_pacchetto.tscn"))
+			Navigazione.annulla()
+		partita.queue_free()
+		await albero.process_frame
+		UtApp.chiudi()
+		if tipo != ArchivioUt.TIPO_REAL:
+			var bloccato: UtOnline = _servizio(DbFinto.new(), PROVA_ESITO, {"ms": NOV_10})
+			bloccato.regola_partita_lasciata()
+			ok("non si liquida una sfida con recupero in corso", bloccato.p.is_empty())
+			DirAccess.remove_absolute(blocco)
+		var r: UtOnline = _servizio(DbFinto.new(), PROVA_ESITO, {"ms": NOV_10})
+		r.regola_partita_lasciata()
+		var ut: Dictionary = ArchivioUt.carica(true, false, Rng.new(1))
+		ok("una sola vittoria al riavvio dopo il guasto su " + tipo, r.p["g"] == 1 and r.p["w"] == 1 and r.p["l"] == 0 and r.p["op"] == null and r.p["p"] == punti and r.p["dirty"])
+		ok("gettoni, gemme e pacchetti del traguardo esatti", int(ut["coins"]) == monete and int(ut["eq"]["gemme"]) == 20 and Js.interi(ut["packs"]) == premi and r.traguardi(ut) == 0)
+		ok("un solo passo degli obiettivi e scritture completate", Js.interi(r.obiettivi()) == Js.interi(obiettivi) and not Salvataggi.esiste(ArchivioUt.percorso(ArchivioUt.ESITO)))
+		_chiudi_sfida()
+
+
+func test_nome_e_obiettivi_non_salvabili() -> void:
+	ArchivioUt.cartella = PROVA_ESITO
+	_pulisci([PROVA_ESITO])
+	var db: DbFinto = DbFinto.new()
+	var s: UtOnline = _servizio(db, PROVA_ESITO, {"ms": NOV_10})
+	var squadra: Dictionary = _squadra(15)
+	var blocco: String = ProjectSettings.globalize_path(ArchivioUt.percorso(KEY_P) + ".tmp")
+	uguale("profilo non scrivibile", OK, DirAccess.make_dir_recursive_absolute(blocco))
+	var r: Dictionary = await s.scegli_nome("Anna", squadra)
+	var id: String = str(s.p.get("id", ""))
+	ok("il nome non è confermato né pubblicato se il file non si salva", not r["ok"] and not id.is_empty() and not db.radice.has("ut"))
+	DirAccess.remove_absolute(blocco)
+	r = await s.scegli_nome("Anna", squadra)
+	ok("si salva senza ricreare l'identità", r["ok"] and s.p["id"] == id and db.radice["ut"]["players"].has(id))
+	var file: String = ArchivioUt.percorso(UtOnline.KEY_OBIETTIVI)
+	var f: FileAccess = FileAccess.open(file, FileAccess.WRITE)
+	f.store_string("incompleto")
+	f.close()
+	var inizio: Error = s.segna_inizio({"n": "Bruno", "p": 1000})
+	ok("un archivio obiettivi illeggibile non si azzera e non segna una sfida iniziata", inizio == ERR_FILE_CANT_READ and not s.on and s.p["op"] == null and FileAccess.get_file_as_string(file) == "incompleto")
+	_chiudi_sfida()
+
+
+func test_ultima_meta_simulata_e_chiusura() -> void:
+	var partita: PartitaApp = await _prepara_sfida(1000)
+	var g: StatoPartita = partita.sim.g
+	g.score = [float(g.target) - 1.0, float(g.target) - 1.0]
+	partita.sim.rng = Rng.new(267)
+	ok("la meta simulata decide la sfida fuori dal fotogramma", partita.sessione.comando("simula_meta") and g.recorded and g.mode == "banner")
+	var vinta: bool = g.score[0] > g.score[1]
+	var profilo: Dictionary = UtApp.online.p.duplicate(true)
+	var monete: int = int(UtApp.ut["coins"])
+	var gemme: int = int(UtApp.ut["eq"]["gemme"])
+	partita.free()   # chiusura sincrona: nessun fotogramma e nessuna schermata finale
+	UtApp.chiudi()
+	var s: UtOnline = _servizio(DbFinto.new(), PROVA_ESITO, {"ms": NOV_10})
+	s.regola_partita_lasciata()
+	var ut: Dictionary = ArchivioUt.carica(true, false, Rng.new(1))
+	ok("il punteggio decide l'unico risultato al riavvio", s.p["op"] == null and s.p["g"] == 1 and s.p["w"] == int(vinta) and s.p["l"] == int(not vinta) and s.p["p"] == profilo["p"])
+	ok("i premi della partita finita si ritrovano anche se si perde", gemme > 0 and monete > 0 and int(ut["eq"]["gemme"]) == gemme and int(ut["coins"]) == monete)
+	_chiudi_sfida()
+
+
+func test_scrittura_ripristinata_in_uscita() -> void:
+	var partita: PartitaApp = await _prepara_sfida(1000)
+	var blocco: String = ProjectSettings.globalize_path(ArchivioUt.percorso(ArchivioUt.ESITO) + ".tmp")
+	uguale("ricevuta inizialmente bloccata", OK, DirAccess.make_dir_absolute(blocco))
+	partita.sim.g.score = [float(partita.sim.g.target) - 1.0, 0.0]
+	partita.sim.punto.score_goal(0, partita.sim.t[0][0])
+	ok("vittoria in memoria", UtApp.online.errore_salvataggio != OK and UtApp.online.p["w"] == 1)
+	DirAccess.remove_absolute(blocco)
+	partita.free()
+	UtApp.chiudi()
+	var s: UtOnline = _servizio(DbFinto.new(), PROVA_ESITO, {"ms": NOV_10})
+	s.regola_partita_lasciata()
+	ok("la chiusura ritenta la scrittura senza registrare una sconfitta", s.p["g"] == 1 and s.p["w"] == 1 and s.p["l"] == 0 and s.p["op"] == null)
+	_chiudi_sfida()

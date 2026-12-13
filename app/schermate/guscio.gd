@@ -262,6 +262,33 @@ func chiudi_finestra() -> void:
 	_finestra = null
 
 
+## Il nuovo tentativo ripete soltanto la scrittura dello stato già calcolato.
+func salva_e_continua(scrivi: Callable, poi: Callable = Callable()) -> void:
+	if scrivi.call() != OK:
+		errore_archivio(salva_e_continua.bind(scrivi, poi))
+	elif poi.is_valid():
+		poi.call()
+
+
+func errore_archivio(riprova: Callable, lettura: bool = false, indietro: Callable = Callable()) -> void:
+	var titolo: String = "Salvataggio non riuscito"
+	var testo: String = "I dati sono ancora in memoria. Controlla lo spazio libero e riprova prima di chiudere il gioco."
+	if lettura:
+		titolo = "Lettura non riuscita"
+		testo = "Non riesco ad aprire i dati salvati. Il file è rimasto invariato."
+	var col: VBoxContainer = finestra(titolo, testo)
+	var b: Button = TemaPixel.pulsante("Riprova" if lettura else "Riprova salvataggio", "go")
+	b.pressed.connect(func() -> void:
+		if _finestra != null and _finestra.is_ancestor_of(b):
+			chiudi_finestra()
+			riprova.call())
+	col.add_child(b)
+	if indietro.is_valid():
+		var esci: Button = TemaPixel.pulsante("Indietro", "sec")
+		esci.pressed.connect(indietro)
+		col.add_child(esci)
+
+
 ## Una conferma dentro la schermata (mai dialoghi di sistema). `pericolo`: il pulsante di conferma e' rosso. `corpo_extra`: righe o tabelle sotto il testo (ogni scritta e' un'etichetta a se', cosi' si traduce da sola).
 func conferma(titolo: String, testo: String, etichetta_ok: String, pericolo: bool, azione: Callable, corpo_extra: Array = []) -> void:
 	var col: VBoxContainer = finestra(titolo, testo)

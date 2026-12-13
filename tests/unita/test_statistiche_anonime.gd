@@ -15,6 +15,7 @@ func _crea(db: DbFinto, ora: Dictionary) -> StatisticheAnonime:
 	s.fb.ora = func() -> int: return int(ora["ms"])
 	s.cartella = "user://prova_stat/"
 	s.impostazioni = ImpFinta.new()
+	s.imposta(true)
 	Salvataggi.elimina(s.cartella + "statistiche.json")
 	return s
 
@@ -70,6 +71,8 @@ func test_conteggio_e_invio() -> void:
 	var n3: int = db.richieste.size()
 	await s2.invia(true)
 	uguale("dopo un rifiuto non si riprova nella stessa sessione", n3, db.richieste.size())
+	s.impostazioni.free()
+	s2.impostazioni.free()
 	Salvataggi.elimina(s.cartella + "statistiche.json")
 
 
@@ -77,7 +80,12 @@ func test_spegnere_e_avviso() -> void:
 	var db: DbFinto = DbFinto.new()
 	var t: Dictionary = {"ms": GIORNO}
 	var s: StatisticheAnonime = _crea(db, t)
-	ok("l'avviso della prima volta si mostra una volta sola", s.avviso_da_mostrare() and not s.avviso_da_mostrare())
+	s.impostazioni.imposta("stat_scelta", false)
+	s.apertura()
+	s.conta("veloce")
+	ok("prima della scelta niente raccolta, l’avviso interrotto ritorna", s.avviso_da_mostrare() and s.avviso_da_mostrare() and db.richieste.is_empty() and s.in_attesa().is_empty())
+	s.imposta(true)
+	ok("dopo la scelta l’avviso non ritorna", not s.avviso_da_mostrare())
 	db.rete = false
 	s.apertura()
 	s.apertura()
@@ -91,4 +99,5 @@ func test_spegnere_e_avviso() -> void:
 	s.imposta(true)
 	s.conta("veloce")
 	ok("riaccese, si conta di nuovo", s.in_attesa()["2026-11-10"]["veloce"] == 1)
+	s.impostazioni.free()
 	Salvataggi.elimina(s.cartella + "statistiche.json")

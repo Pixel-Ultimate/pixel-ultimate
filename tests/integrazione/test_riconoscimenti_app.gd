@@ -39,7 +39,7 @@ func test_dal_titolo_vinto_alla_schermata() -> void:
 	albero.root.add_child(titolo)
 	await albero.process_frame
 	var pulsante: Button = titolo.find_child("riconoscimenti", true, false) as Button
-	ok("il titolo ha la coppa dei Riconoscimenti con il numero e il segno di novita'", pulsante != null and pulsante.tooltip_text == "Riconoscimenti" and pulsante.text == "%d •" % Riconoscimenti.quanti(registro), "" if pulsante == null else pulsante.text)
+	ok("il titolo ha la coppa dei Riconoscimenti con il numero e il segno di novita'", pulsante != null and pulsante.tooltip_text == "Riconoscimenti" and pulsante.text == "Riconoscimenti %d •" % Riconoscimenti.quanti(registro), "" if pulsante == null else pulsante.text)
 	titolo.queue_free()
 	await albero.process_frame
 	var s: SchermataRiconoscimenti = (load("res://app/schermate/riconoscimenti.tscn") as PackedScene).instantiate() as SchermataRiconoscimenti

@@ -248,15 +248,26 @@ static func nome_file() -> String:
 
 
 ## PWA: sgSave(). Scrive il file e apre «Condividi». Ritorna il messaggio per il giocatore.
+var ultimo_file: String = ""
+
+
 func salva(contesto: Dictionary) -> String:
+	ultimo_file = ""
 	if vuoto():
 		return "Niente da salvare: gioca qualche secondo e riprova."
 	var percorso: String = Condivisione.prepara(nome_file())
 	var f: FileAccess = FileAccess.open(percorso, FileAccess.WRITE)
 	if f == null:
 		return "Salvataggio non riuscito su questo dispositivo."
-	f.store_string(JSON.stringify(componi(contesto), "", false))
+	var scritto: bool = f.store_string(JSON.stringify(componi(contesto), "", false))
+	f.flush()
+	var esito: Error = f.get_error()
 	f.close()
+	if not scritto or esito != OK:
+		return "Salvataggio non riuscito su questo dispositivo."
+	if OS.get_name() == "iOS":
+		ultimo_file = percorso
+		return "Segnalazione pronta. Copia il testo e invialo insieme alla descrizione."
 	var r: Dictionary = Condivisione.condividi(percorso, "Segnalazione Ultimate Frisbee")
 	if r["condiviso"]:
 		return "File pronto: mandalo in chat con due righe su cosa è successo."

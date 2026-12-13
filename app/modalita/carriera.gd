@@ -7,6 +7,7 @@ extends RefCounted
 static var sv: StatoCarriera = null
 static var ctx: ContestoCarriera = null
 static var slot: int = 0
+static var errore_salvataggio: Error = OK
 ## L'ultimo messaggio da mostrare nella schermata principale (risultato della partita, avvisi).
 static var messaggio: String = ""
 static var stampa: Variant = null   # il contesto della conferenza stampa dopo l'ultima partita giocata (PWA: pressNext)
@@ -49,7 +50,7 @@ static func nuova(nome: String, slot_n: int, coach: Variant = null, diff: String
 static func cambia_difficolta(k: String) -> void:
 	if not attiva() or not Forza.CAR_DIFF.has(k):
 		return
-	if sv.round == 0 and not bool(sv.d.get("done", false)):
+	if sv.round == 0 and not bool(sv.d.get("done", false)) and not Sospensione.valida(sv):
 		sv.d.erase("diffMin")
 	else:
 		sv.d["diffMin"] = {"s": sv.season, "k": RiconoscimentiApp.piu_bassa(RiconoscimentiApp.difficolta(sv), k)}
@@ -91,6 +92,7 @@ static func apri(slot_n: int) -> Dictionary:
 	ctx = _nuovo_contesto()
 	slot = slot_n
 	sv = r["stato"]
+	errore_salvataggio = OK
 	messaggio = ""
 	stampa = null
 	return r
@@ -102,14 +104,15 @@ static func ripristina_copia() -> String:
 	if not r["ok"]:
 		return "Nessuna copia precedente disponibile."
 	sostituisci(r["stato"])
-	return ""
+	return "" if errore_salvataggio == OK else "Salvataggio non riuscito"
 
 
 ## PWA: persist(). Salva la carriera nello slot (se ce n'e' una).
 static func salva() -> int:
 	if not attiva() or slot < 1:
 		return ERR_UNCONFIGURED
-	return ArchivioCarriera.salva(sv, slot, _descrizione_build())
+	errore_salvataggio = ArchivioCarriera.salva(sv, slot, _descrizione_build())
+	return errore_salvataggio
 
 
 ## L'identita' della build (autoload «Build»), cercata a runtime cosi' la carriera funziona anche nelle prove da riga di comando che non hanno gli autoload.
@@ -124,5 +127,6 @@ static func chiudi() -> void:
 	sv = null
 	ctx = null
 	slot = 0
+	errore_salvataggio = OK
 	messaggio = ""
 	stampa = null

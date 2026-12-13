@@ -94,3 +94,4 @@ func test_divisa_oro_in_partita() -> void:
 	var senza: Dictionary = Stadio.match_look(s.g)
 	Stadio.kit_premi = prima
 	ok("chi ha il premio gioca in Oro Nero, l'avversaria no", con["uni"][0]["shirt"] == "#282331" and Js.vero(con["uni"][0]["oro"]) and not Js.vero(con["uni"][1].get("oro")) and not Js.vero(senza["uni"][0].get("oro")), str(con["uni"][0]))
+	s.chiudi()

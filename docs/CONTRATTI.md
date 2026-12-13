@@ -54,6 +54,9 @@ Indice: [Repository e CI](#repository-e-ci) · [Motore e stato](#motore-e-stato)
 
 ## Salvataggi
 
+- **Partita sospesa**. In Carriera, `susp.v` 2 conserva la rosa e i parametri iniziali in `inizio`, la formazione in `campo`, le linee, la forma dei giocatori e i dettagli delle mete. Per una sospensione precedente si usa la durata salvata e si ricavano i dati mancanti dalla carriera corrente.
+- **Importazione**. Prima della prima scrittura si conservano i file interessati e le loro copie con il suffisso `.prima`. Finché esiste `importazione.json`, l’avvio ripristina lo stato precedente. I percorsi si ricavano solo dalla lista locale di `SalvataggioFile`.
+
 - **Cosmetici**. Il file `cosmetici.json` contiene saldo gemme, skin possedute, skin attiva e colori. In sua assenza si sommano i saldi dei due vecchi archivi Ultimate Team e si uniscono gli acquisti. Superpoteri condivideva già l’equipaggiamento di Real player. Gli accessori restano nei salvataggi delle rispettive squadre.
 
 - **Attività di squadra**. `sv.d["prossimaAttivitaSquadra"]` è il valore di `played` dal quale si può organizzare di nuovo una cena o una vacanza. Nei salvataggi precedenti la chiave manca e l’attività è disponibile.

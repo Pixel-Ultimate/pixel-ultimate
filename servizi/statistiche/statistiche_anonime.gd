@@ -15,7 +15,7 @@ static var istanza: StatisticheAnonime = StatisticheAnonime.new()
 
 var fb: Firebase = Firebase.new()
 var cartella: String = Salvataggi.CARTELLA
-## Le impostazioni (l'autoload «Impostazioni»); senza, le statistiche sono accese e l'avviso non e' mai stato mostrato.
+## Le impostazioni (l'autoload «Impostazioni»); senza una scelta esplicita le statistiche restano spente.
 var impostazioni: Node = null
 var _no_stat: bool = false
 var _occupato: bool = false
@@ -48,25 +48,23 @@ func _imp() -> Node:
 ## PWA: uosOn().
 func attive() -> bool:
 	var i: Node = _imp()
-	return i == null or bool(i.ottieni("statistiche"))
+	return i != null and bool(i.ottieni("stat_scelta")) and bool(i.ottieni("statistiche"))
 
 
 ## PWA: uosSet(on). Spegnendo si cancella quello che non e' ancora partito.
 func imposta(acceso: bool) -> void:
 	var i: Node = _imp()
+	if not acceso or avviso_da_mostrare():
+		Salvataggi.elimina(_percorso())
 	if i != null:
 		i.imposta("statistiche", acceso)
-	if not acceso:
-		Salvataggi.elimina(_percorso())
+		i.imposta("stat_scelta", true)
 
 
-## L'avviso della prima volta: ritorna true se va mostrato adesso (e segna che e' stato mostrato).
+## L'avviso della prima volta: ritorna true se va mostrato adesso.
 func avviso_da_mostrare() -> bool:
 	var i: Node = _imp()
-	if i == null or bool(i.ottieni("stat_avviso")):
-		return false
-	i.imposta("stat_avviso", true)
-	return true
+	return i != null and not bool(i.ottieni("stat_scelta"))
 
 
 ## PWA: uosCount(mode,sim). Una partita giocata (o simulata, `simulata`) in una modalita'. `difesa`: 0 automatica, 1 manuale, 2 saltata; `scene`: scene laterali accese.
@@ -125,7 +123,7 @@ func invia(forza: bool = false) -> void:
 				if n > 0 and re.search(str(m)) != null:
 					corpo[m] = {".sv": {"increment": n}}   # le regole accettano al massimo +100 per volta
 					inviato[d][m] = n
-			if not corpo.is_empty():
+			if attive() and not corpo.is_empty():
 				var e: Dictionary = await fb.chiama("PATCH", "ut/stats/" + str(d), corpo, "", "", true)
 				if not e["ok"]:
 					if Firebase.negato(e):
@@ -133,6 +131,8 @@ func invia(forza: bool = false) -> void:
 					inviato = {}
 					break
 	_occupato = false
+	if not attive():
+		return
 	var o: Dictionary = _carica()
 	for d in inviato:
 		for m in inviato[d]:

@@ -23,6 +23,9 @@ static func costruisci(p: PannelliPartita) -> void:
 	var mio: String = str(g.my_name) if Js.vero(g.my_name) else "Blu"
 	var loro: String = str(g.opp_name) if Js.vero(g.opp_name) else "Rossi"
 	col.add_child(_tabellone(mio, loro, int(g.score[0]), int(g.score[1])))
+	var cont: Button = TemaPixel.pulsante("Continua", "go")
+	cont.pressed.connect(p.esci_dalla_partita.emit)
+	col.add_child(cont)
 	var migliori: Array = _migliori(p.ses.sim)
 	if not migliori.is_empty():
 		col.add_child(_migliore(migliori[0]))
@@ -30,17 +33,13 @@ static func costruisci(p: PannelliPartita) -> void:
 		col.add_child(_testo(str(fin["msg"]), 19, Color.WHITE))
 	if fin.get("mny") is Dictionary and CarrieraApp.attiva():
 		col.add_child(conti(fin["mny"]))
+	_crescita(col, fin)
 	if not g.st.is_empty():
 		col.add_child(_statistiche(g, mio, loro))
 	_dettagli(p, col, g, migliori)
-	_crescita(col, fin)
 	if fin.get("hurt") is Array and not (fin["hurt"] as Array).is_empty():
 		col.add_child(_testo("Infortuni: " + ", ".join((fin["hurt"] as Array).map(func(h: Dictionary) -> String: return "%s (%d %s di stop)" % [h["name"], h["inj"], "partite" if h["inj"] > 1 else "partita"])) + ".", 18, TemaPixel.BAD))
-	var cont: Button = TemaPixel.pulsante("Continua", "go")
-	cont.pressed.connect(func() -> void:
-		p._chiudi()
-		p.esci_dalla_partita.emit())
-	col.add_child(cont)
+
 
 
 static func _testo(testo: String, misura: int, colore: Color) -> Label:

@@ -75,7 +75,7 @@ func _durata(dove: VBoxContainer, sv: StatoCarriera) -> void:
 
 
 func _salvataggi(dove: VBoxContainer) -> void:
-	_schermata.nota(dove, "La carriera si salva da sola; il file serve per cambiare dispositivo.")
+	_schermata.nota(dove, "Il backup include tutte le carriere e le modalità salvate. Profilo online e impostazioni restano sul dispositivo.")
 	var r: GridContainer = _griglia(dove, 1)
 	for v in [["slot", "Scegli lo slot", func() -> void: _schermata.esci_verso("res://app/schermate/carriera_slot.tscn")],
 			["esporta", "Esporta su file", _esporta], ["importa", "Importa da file", _importa], ["ripristina", "Ripristina la copia precedente", _ripristina]]:
@@ -106,10 +106,24 @@ func _ripristina() -> void:
 
 
 ## PWA: exportSave.
+func accesso(dove: VBoxContainer) -> void:
+	var b: Button = TemaPixel.pulsante("Importa da file", "sec")
+	b.name = "importa"
+	b.pressed.connect(_importa)
+	dove.add_child(b)
+	if _esito != "":
+		_schermata.nota(dove, _esito)
+
+
 func _esporta() -> void:
 	var percorso: String = Condivisione.prepara(SalvataggioFile.NOME)
 	var errore: String = "Esportazione non riuscita su questo dispositivo."
 	if SalvataggioFile.esporta(percorso) == OK:
+		if OS.get_name() == "iOS":
+			_schermata.conferma("Backup di Pixel Ultimate", "Copia il backup come testo e conservalo in un file privato. Per ripristinarlo, scegli Importa e incolla il testo.", "Copia", false, func() -> void:
+				_esito = Condivisione.copia_testo(percorso)
+				_schermata.ridisegna())
+			return
 		var r: Dictionary = Condivisione.condividi(percorso, "Backup di Pixel Ultimate")
 		if r["condiviso"]:
 			errore = "Backup pronto: scegli dove mandarlo o conservarlo."
@@ -120,6 +134,10 @@ func _esporta() -> void:
 
 
 func _importa() -> void:
+	if OS.get_name() == "iOS" and not DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
+		_schermata.conferma("Importa da file", "Copia il testo del backup, poi tocca Incolla per esaminarlo.", "Incolla", false, func() -> void:
+			_anteprima(SalvataggioFile.leggi_testo(DisplayServer.clipboard_get())))
+		return
 	if not Condivisione.scegli_file(_file_scelto):
 		_esito = "Su questo dispositivo non si può scegliere un file."
 		_schermata.ridisegna()
@@ -127,7 +145,10 @@ func _importa() -> void:
 
 ## PWA: previewSaveImport: cosa c'e' nel file, dove metterlo e la conferma.
 func _file_scelto(percorso: String) -> void:
-	var backup: Dictionary = SalvataggioFile.leggi(percorso)
+	_anteprima(SalvataggioFile.leggi(percorso))
+
+
+func _anteprima(backup: Dictionary) -> void:
 	if not backup["ok"]:
 		_esito = str(backup["errore"])
 		_schermata.ridisegna()
@@ -146,7 +167,7 @@ func _file_scelto(percorso: String) -> void:
 		destinazione.add_item("Slot %d · %s" % [n, str(info.get("team", "vuoto"))], n)
 	if backup["slots"].size() > 1:
 		destinazione.add_item("Tutti gli slot presenti nel file", 0)
-	destinazione.select(destinazione.get_item_index(CarrieraApp.slot))
+	destinazione.select(destinazione.get_item_index(clampi(CarrieraApp.slot, 1, ArchivioCarriera.SLOT)))
 	righe.append(destinazione)
 	var altre: CheckBox = null
 	var nomi: Array = SalvataggioFile.nomi_altre(backup)
@@ -156,7 +177,7 @@ func _file_scelto(percorso: String) -> void:
 		altre.text = "Ripristina anche le altre modalità"
 		righe.append(altre)
 		righe.append(_riga_testo(", ".join(nomi.map(func(n: String) -> String: return _schermata.tr(n)))))
-	_schermata.conferma("Importare il salvataggio?", "Il file sostituisce la carriera negli slot selezionati.", "Importa", true, func() -> void:
+	_schermata.conferma("Importare il salvataggio?", "Gli slot selezionati e le eventuali modalità spuntate saranno sostituiti.", "Importa", true, func() -> void:
 		var dove: int = destinazione.get_selected_id()
 		var errore: String = SalvataggioFile.importa(backup, dove, dove == 0, altre != null and altre.button_pressed)
 		if errore == "":

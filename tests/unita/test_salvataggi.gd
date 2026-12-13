@@ -90,6 +90,7 @@ func test_versione_futura_e_migrazioni() -> void:
 	Salvataggi.scrivi("carriera", P, {"n": 1}, 3)
 	var r: Dictionary = Salvataggi.leggi("carriera", P, 2)
 	ok("versione futura: rifiutata, non sostituita da una copia", not r["ok"] and r["futuro"] and r["errore"] != "")
+	ok("la scrittura non sovrascrive una versione futura", Salvataggi.scrivi("carriera", P, {"n": 2}, 2) != OK and Salvataggi.leggi("carriera", P, 2)["futuro"])
 	_pulisci()
 	Salvataggi.scrivi("carriera", P, {"squadra": "Grem"}, 1)
 	var mig: Dictionary = {
@@ -103,6 +104,21 @@ func test_versione_futura_e_migrazioni() -> void:
 	r = Salvataggi.leggi("carriera", P, 3, mig)
 	ok("la catena 1 -> 2 -> 3 aggiunge i campi nuovi", r["ok"] and r["contenuto"]["stagione"] == 1 and r["contenuto"]["soldi"] == 100 and r["contenuto"]["squadra"] == "Grem")
 	ok("senza la conversione si dice cosa manca", not Salvataggi.leggi("carriera", P, 3, {1: mig[1]})["ok"])
+	_pulisci()
+
+
+func test_rotazione_fallita() -> void:
+	_pulisci()
+	uguale("prepara il salvataggio prima del guasto", OK, Salvataggi.scrivi("carriera", P, {"n": 1}, 1))
+	var blocco: String = ProjectSettings.globalize_path(P + ".bak1")
+	uguale("la destinazione della copia è occupata", OK, DirAccess.make_dir_absolute(blocco))
+	var errore: Error = Salvataggi.scrivi("carriera", P, {"n": 2}, 1)
+	var r: Dictionary = Salvataggi.leggi("carriera", P, 1)
+	ok("se la copia fallisce resta il principale precedente", errore != OK and r["ok"] and r["origine"] == "principale" and r["contenuto"]["n"] == 1)
+	DirAccess.remove_absolute(blocco)
+	uguale("tolto il blocco si può ritentare", OK, Salvataggi.scrivi("carriera", P, {"n": 2}, 1))
+	var copia: Dictionary = Salvataggi.leggi_copia("carriera", P, 1)
+	ok("la copia conserva il valore prima del guasto", copia["ok"] and copia["contenuto"]["n"] == 1)
 	_pulisci()
 
 

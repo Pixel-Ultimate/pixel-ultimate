@@ -84,6 +84,12 @@ func test_consigli_in_partita() -> void:
 	g.auto = true
 	ok("mentre simula il computer non compaiono", c.situazione() == "")
 	g.auto = false
+	c.fotogramma(true, true)
+	ok("niente seconda finestra sullo stesso possesso", not c.attivo())
+	var portatore: GiocatoreSim = g.holder
+	g.holder = null
+	c.fotogramma(true, true)
+	g.holder = portatore
 	# «Niente consigli» li spegne tutti, e cio' che si e' visto resta sul dispositivo
 	c.fotogramma(true, true)
 	await albero.process_frame

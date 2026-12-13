@@ -30,6 +30,7 @@ func test_tempo_in_aria() -> void:
 	var debole: GiocatoreSim = GiocatoreSim.new()
 	debole.s = {"spa": 30.0, "lan": 35.0}
 	ok("chi e' piu' bravo tiene il pull piu' in aria", sim.ia_lanc.tempo_in_aria(2, forte) > sim.ia_lanc.tempo_in_aria(2, p) and sim.ia_lanc.tempo_in_aria(2, debole) < sim.ia_lanc.tempo_in_aria(2, p))
+	sim.chiudi()
 
 
 func test_pull_e_difficolta() -> void:

@@ -1,0 +1,210 @@
+extends Collaudo
+## Percorsi reali dei pulsanti. Si ferma solo il tempo della scena, così un secondo tocco
+## sullo stesso pulsante avviene prima che Godot lo rimuova a fine fotogramma.
+
+
+func area() -> String:
+	return "app"
+
+
+func livello() -> String:
+	return "pr"
+
+
+func _partita() -> PartitaApp:
+	primi_passi_gia_fatti()
+	var p: PartitaApp = (load(Navigazione.PARTITA) as PackedScene).instantiate()
+	albero.root.add_child(p)
+	await albero.process_frame
+	p.set_process(false)
+	return p
+
+
+func _tasto(p: PartitaApp, testo: String) -> Button:
+	if p.pannelli.aperto():
+		for b: Button in p.pannelli._aperto.find_children("*", "Button", true, false):
+			if b.text == testo and not b.disabled:
+				return b
+	return null
+
+
+func _premi(p: PartitaApp, testo: String) -> bool:
+	var b: Button = _tasto(p, testo)
+	if b == null:
+		return false
+	b.pressed.emit()
+	return true
+
+
+func test_intervallo() -> void:
+	var p: PartitaApp = await _partita()
+	var g: StatoPartita = p.sim.g
+	g.score = [4.0, 2.0]
+	g.point_no = 6.0
+	var sano: GiocatoreSim = p.sim.t[0][1]
+	sano.st = 48.0
+	var ferito: GiocatoreSim = p.sim.t[0][0]
+	ferito.inj = 2.0
+	g.injured = [ferito]
+	p.sim.punto.half_time()
+	ok("all'intervallo prima si deve sostituire l'infortunato", _tasto(p, "Fatto") == null and _premi(p, "Cambio automatico"))
+	ok("dopo il cambio obbligato si torna all'intervallo", _premi(p, "Fatto") and not p.sim.t[0].has(ferito) and _tasto(p, "Continua partita") != null)
+	var energia: float = sano.st
+	var riceve: int = 1 - int(g.start_rec)
+	var direzione: float = g.dir[0]
+	ok("Cambi e Fatto lasciano disponibile anche Schemi", _premi(p, "Cambi") and _premi(p, "Fatto") and _premi(p, "Schemi"))
+	ok("Schemi e Fatto ripristinano l'intervallo", _premi(p, "Fatto") and g.mode == "half" and not g.scheme_open and _tasto(p, "Continua partita") != null)
+	ok("il giro dei pannelli non ripete il recupero", energia == 48.0 + Campo.HALF_REST and sano.st == energia and int(g.next_rec) == riceve)
+	var continua: Button = _tasto(p, "Continua partita")
+	if continua != null:
+		continua.pressed.emit()
+		continua.pressed.emit()
+	ok("due tocchi avviano un solo secondo tempo", not p.pannelli.aperto() and g.mode == "ready" and g.point_no == 7.0 and g.dir[0] == -direzione)
+	ok("punteggio, ricezione e infortunio sono conservati", g.score == [4.0, 2.0] and g.poss == riceve and int(g.pull_team) == 1 - riceve and ferito.inj == 2.0 and not p.sim.t[0].has(ferito))
+	vicino("solo il recupero normale di inizio meta", energia + Movimento.REST_FIELD + 0.1 * sano.s.res, sano.st)
+	p.queue_free()
+	await albero.process_frame
+
+
+func test_schemi_fuori_intervallo() -> void:
+	var p: PartitaApp = await _partita()
+	var g: StatoPartita = p.sim.g
+	p.pannelli.apri_schemi(false)
+	ok("prima del pull Fatto richiude gli schemi", _premi(p, "Fatto") and g.mode == "ready" and not g.scheme_open and not p.pannelli.aperto())
+	g.mode = "play"
+	g.holder = p.sim.t[0][0]
+	p.pannelli.apri_timeout()
+	ok("dal timeout Fatto riprende il gioco senza un altro timeout", _premi(p, "Cambia schema") and _premi(p, "Fatto") and g.mode == "play" and g.paused == false and not g.scheme_open and not p.pannelli.aperto() and g.tmo[0] == 1)
+	p.queue_free()
+	await albero.process_frame
+
+
+func test_fine_e_ritorno() -> void:
+	ArchivioUt.cartella = "user://prova_fine/"
+	ArchivioUt.elimina(ArchivioUt.TIPO_COSMETICI)
+	var p: PartitaApp = await _partita()
+	var g: StatoPartita = p.sim.g
+	g.score = [float(g.target) - 1.0, 3.0]
+	p.sim.punto.score_goal(0, p.sim.t[0][0])
+	var percorso: String = ArchivioUt.percorso(ArchivioUt.TIPO_COSMETICI)
+	var premio: Dictionary = Salvataggi.leggi(ArchivioUt.TIPO_COSMETICI, percorso, 1)
+	ok("alla meta decisiva le gemme sono già salvate", premio["ok"] and premio["origine"] == "principale" and premio["contenuto"]["gemme"] == 20)
+	var impronta: String = FileAccess.get_sha256(percorso)
+	g.banner["t"] = 0.0
+	p.sim.punto.update(0.01)
+	var ritorno: String = "res://app/main.tscn"
+	ok("Continua lascia il riepilogo durante l'attesa", _premi(p, "Continua") and Navigazione.sta_aprendo(ritorno) and _tasto(p, "Continua") != null)
+	Navigazione._messaggio("Caricamento…", "Annulla")
+	Navigazione._bottone.pressed.emit()
+	ok("annullare lascia un altro tentativo", not Navigazione.sta_aprendo(ritorno) and _premi(p, "Continua"))
+	Navigazione._errore(ritorno)
+	Navigazione._bottone.pressed.emit()
+	ok("anche dopo l'errore si riprova dallo stesso riepilogo", _premi(p, "Continua") and Navigazione.sta_aprendo(ritorno))
+	p.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	Navigazione.annulla()
+	p.queue_free()
+	await albero.process_frame
+	uguale("una sola scrittura delle gemme", impronta, FileAccess.get_sha256(percorso))
+	ArchivioUt.elimina(ArchivioUt.TIPO_COSMETICI)
+	ArchivioUt.cartella = Salvataggi.CARTELLA
+
+
+func test_torneo() -> void:
+	ArchivioUt.cartella = "user://prova_fine/"
+	ArchivioUt.elimina(ArchivioUt.TIPO_COSMETICI)
+	Torneo.percorso = ArchivioUt.cartella + "torneo.json"
+	Torneo.nuovo()
+	Torneo.crea(Rng.new(7), "Grem", 4, "lg", 1, 7)
+	var prima: String = FileAccess.get_sha256(Torneo.percorso)
+	PartitaApp.torneo_attivo = true
+	var p: PartitaApp = await _partita()
+	ok("gli schemi del torneo sono indipendenti", not p.pannelli.schemi_carriera)
+	p.pannelli.apri_pausa()
+	ok("il torneo offline avvisa che non registra", _premi(p, "Abbandona la partita") and p.pannelli._aperto.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.contains("non viene registrato")))
+	ok("abbandonare non elimina dal torneo", _premi(p, "Abbandona") and Torneo.attuale["res"].is_empty() and FileAccess.get_sha256(Torneo.percorso) == prima)
+	Navigazione.annulla()
+	p.queue_free()
+	await albero.process_frame
+	PartitaApp.torneo_attivo = true
+	p = await _partita()
+	var blocco: String = ProjectSettings.globalize_path(Torneo.percorso + ".tmp")
+	DirAccess.make_dir_absolute(blocco)
+	var g: StatoPartita = p.sim.g
+	g.score = [6.0, 3.0]
+	p.sim.punto.score_goal(0, p.sim.t[0][0])
+	g.banner["t"] = 0.0
+	p.sim.punto.update(0.01)
+	var turno: Dictionary = Torneo.attuale.duplicate(true)
+	ok("turno in memoria ma non confermato", turno["res"].size() == 1 and FileAccess.get_sha256(Torneo.percorso) == prima and _tasto(p, "Continua") == null)
+	Torneo.carica()
+	ok("un rientro non cancella il turno ancora da salvare", Torneo.attuale == turno)
+	DirAccess.remove_absolute(blocco)
+	ok("si salva senza ripetere il sorteggio", _premi(p, "Riprova salvataggio") and _tasto(p, "Continua") != null)
+	var r: Dictionary = Salvataggi.leggi("torneo", Torneo.percorso, Torneo.SALVATAGGIO_V)
+	ok("il file conserva quel turno e il premio è unico", r["ok"] and r["origine"] == "principale" and Js.interi(r["contenuto"]) == Js.interi(turno) and ArchivioUt.cosmetici()["gemme"] == 20)
+	p.queue_free()
+	await albero.process_frame
+	Torneo.nuovo()
+	Torneo.percorso = Torneo.PERCORSO
+	ArchivioUt.elimina(ArchivioUt.TIPO_COSMETICI)
+	ArchivioUt.cartella = Salvataggi.CARTELLA
+
+
+func test_avvisi_e_guida() -> void:
+	var guida: String = JSON.stringify(TestiManuale.schede_guida())
+	var lezioni: String = JSON.stringify(TestiManuale.capitoli())
+	ok("la guida distingue abbandono online e offline", guida.contains("prima della meta decisiva") and guida.contains("il tabellone resta com’era") and not guida.contains("sconfitta a tavolino"))
+	ok("le lezioni non attribuiscono sconfitte offline", lezioni.contains("partite offline") and not lezioni.contains("sconfitta a tavolino"))
+	var lingua: String = Traduttore.lingua
+	for codice in ["en", "fr", "de"]:
+		ServizioLingua.applica(codice)
+		var avviso: String = Traduttore.tr_testo("L’abbandono conta come sconfitta. Perderai 16 punti in classifica.")
+		ok("avviso e azioni distinti in " + codice, not avviso.contains("sconfitta") and avviso.contains("16") and Traduttore.tr_testo("Abbandona") != Traduttore.tr_testo("Annulla") and Traduttore.tr_testo("Riprova salvataggio") != "Riprova salvataggio", avviso)
+	ServizioLingua.applica(lingua)
+
+
+func test_mobile() -> void:
+	var p: PartitaApp = await _partita()
+	var g: StatoPartita = p.sim.g
+	p.gesti.avvia_scatto(2)
+	p.gesti.avvia_scatto(3)
+	p.gesti.ddrag = {"pid": 1, "mv": true}
+	p.gesti.annulla(3)
+	ok("il secondo dito non interrompe scatto né difesa", g.hold and p.gesti.ddrag != null)
+	p.gesti.su(2, Vector2.ZERO)
+	ok("lo scatto finisce al rilascio del dito rimasto", not g.hold and p.gesti.ddrag != null)
+	p.gesti.annulla(1)
+	ok("il dito della difesa può annullarla", p.gesti.ddrag == null)
+	g.mode = "banner"
+	p.hud.aggiorna()
+	ok("durante il banner la pausa è nascosta", not p.hud._pausa.visible)
+	p.queue_free()
+	await albero.process_frame
+
+
+func test_simulazione_a_blocchi() -> void:
+	await albero.process_frame
+	var risultati: Array = []
+	for a_blocchi in [false, true]:
+		PartitaApp.misura = true
+		var partita: PartitaApp = (load(Navigazione.PARTITA) as PackedScene).instantiate()
+		albero.root.add_child(partita)
+		partita.set_process(false)
+		PartitaApp.misura = false
+		var g: StatoPartita = partita.sim.g
+		g.auto = false
+		if a_blocchi:
+			partita.hud._sim_meta.pressed.emit()
+			partita.hud._sim_meta.pressed.emit()
+			ok("il pulsante avvia una sola simulazione senza bloccare il tocco", partita.hud.simulando and not partita.hud._ctrl.visible and g.score[0] + g.score[1] == 0, str([partita.hud.simulando, partita.hud._ctrl.visible, g.score]))
+			for i in 6001:
+				if not partita.hud.simulando:
+					break
+				partita.hud.avanza_simulazione()
+		else:
+			partita.sessione.comando("simula_meta")
+		ok("la simulazione arriva alla meta", g.mode == "banner" and g.score[0] + g.score[1] == 1 and not partita.hud.simulando)
+		risultati.append([g.score, g.st, partita.sim.rng.stato()])
+		partita.queue_free()
+		await albero.process_frame
+	uguale("stesso punteggio, statistiche e stato casuale", risultati[0], risultati[1])

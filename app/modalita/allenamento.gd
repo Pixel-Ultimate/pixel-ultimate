@@ -9,7 +9,7 @@ const SALVATAGGIO_V: int = 1
 const LEZIONI: Array = [
 	{"id": "thr", "def": "off", "x0": 14, "n": 3, "t": "1 · Il lancio", "x": "Tocca lo schermo, trascina il dito ALL’INDIETRO come una fionda e rilascia: il disco parte nella direzione opposta. Più trascini, più va lontano.", "g": "Completa 3 passaggi"},
 	{"id": "call", "def": "off", "x0": 14, "n": 2, "t": "2 · Chiama il taglio", "x": "Tocca un compagno: gli chiedi di smarcarsi (VIENI o LUNGO). Lancia verso dove sta correndo, non dove si trova.", "g": "Completa 2 passaggi a un compagno che hai chiamato"},
-	{"id": "style", "def": "off", "x0": 14, "n": 1, "t": "3 · Tipi di lancio", "x": "Un tocco = lancio PIATTO (teso e veloce). Doppio tocco o due dita = lancio ALTO (scavalca i difensori): tocca due volte in un punto libero del campo, tieni giù il secondo tocco per mirare e rilascia. Da tastiera: Maiusc.", "g": "Completa 1 lancio ALTO"},
+	{"id": "style", "def": "off", "x0": 14, "n": 1, "t": "3 · Tipi di lancio", "x": "Un tocco = lancio PIATTO (teso e veloce). Doppio tocco o due dita = lancio ALTO (scavalca i difensori): tocca due volte in un punto libero del campo, tieni giù il secondo tocco per mirare e rilascia.", "g": "Completa 1 lancio ALTO"},
 	{"id": "stall", "def": "mark", "x0": 14, "n": 3, "t": "4 · Marcatore e stall", "x": "Ora un difensore ti marca e conta fino a 10: se arriva in fondo perdi il disco. Lancia sul lato che lascia libero, lontano dalle sue braccia.", "g": "Completa 3 passaggi prima dello stall"},
 	{"id": "goal", "def": "on", "x0": 34, "n": 1, "t": "5 · La meta", "x": "Ora c’è tutta la difesa. Si segna ricevendo il disco nella zona di meta avversaria (a destra). Avanza con passaggi sicuri o prova il lancio lungo.", "g": "Segna una meta"},
 	{"id": "def", "side": "def", "def": "on", "x0": 22, "n": 1, "t": "6 · La difesa", "x": "Qui provi la difesa manuale: trascina per muovere il difensore con l’anello azzurro e resta tra il tuo uomo e il disco. Quando compare il cerchio che si stringe, premi la mano (handblock) o TUFFO mentre arriva sull’anello interno.", "g": "Recupera il disco"},
@@ -202,7 +202,7 @@ func gancio(k: String, team: Variant = null, p: Variant = null, f: Variant = nul
 		elif id == "style":
 			ok = k == "catch" and mia and f is Dictionary and Js.vero(f.get("high"))
 			if k == "catch" and mia and not ok:
-				_dice("Presa! Ora lancia ALTO: doppio tocco nel campo libero (o due dita, o tieni Maiusc)")
+				_dice("Presa! Ora prova un lancio alto con due dita.")
 		elif id == "goal":
 			ok = k == "goal" and mia
 		elif id == "def":

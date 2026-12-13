@@ -111,9 +111,13 @@ func _mostra() -> void:
 			var schermo: VBoxContainer = blocco(blocchi, "Schermo", 1.25)
 			_grandezza(schermo)
 			_colonna(schermo)
+			_prestazioni(schermo)
 			var audio: VBoxContainer = blocco(blocchi, "Audio", 1.0)
 			_interruttore(audio, "musica", "Musica", "Musica di sottofondo", "Spento")
 			_interruttore(audio, "effetti", "Effetti sonori", "Suoni di gioco e pubblico", "Spento")
+			_interruttore(audio, "movimento_ridotto", "Riduci movimento", "Animazioni ridotte", "Come sul dispositivo")
+			_interruttore(audio, "scosse", "Scosse dello schermo", "Disattivate con movimento ridotto", "Spento")
+			_interruttore(audio, "vibrazione", "Vibrazione", "Se disponibile", "Spento")
 		"gen":
 			_generale(blocchi)
 
@@ -171,6 +175,10 @@ func _generale(blocchi: HBoxContainer) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 			_tocca_versione())
 	privacy.add_child(versione)
+	if not _con_carriera():
+		if _opzioni == null:
+			_opzioni = (load(OPZIONI_CARRIERA) as GDScript).new(self)
+		_opzioni.call("accesso", privacy)
 
 
 ## Le misure sul telefono servono a chi sviluppa, non a chi gioca: la Diagnostica resta raggiungibile, ma nascosta.
@@ -219,23 +227,7 @@ func _comandi(blocchi: HBoxContainer) -> void:
 		add_child(editor))
 	sposta.add_child(vai)
 	nota(sposta, "Posizione predefinita" if (_imp.ottieni("posizioni") as Dictionary).is_empty() else "Posizione personalizzata")
-	_tastiera(blocco(blocchi, "Tastiera e controller", 1.0))
 
-
-func _tastiera(dove: VBoxContainer) -> void:
-	dove.add_child(TemaPixel.etichetta("Velocità di carica", 18, TemaPixel.INTESTAZIONE))
-	nota(dove, "Regola la velocità all’inizio della carica.")
-	_scelte(dove, "carica_velocita", ["Molto lento", "Lento", "Veloce", "Molto veloce"], 2)
-	dove.add_child(TemaPixel.etichetta("Rallentamento", 18, TemaPixel.INTESTAZIONE))
-	nota(dove, "Regola quanto rallenta sulle distanze lunghe.")
-	_scelte(dove, "carica_rallentamento", ["Minimo", "Basso", "Alto", "Massimo"], 2)
-	var prova: ProvaCarica = ProvaCarica.new(_imp)
-	prova.name = "prova_carica"
-	dove.add_child(prova)
-	var premi: Label = TemaPixel.etichetta("Tieni premuto", 16, TemaPixel.MUTE)
-	premi.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	dove.add_child(premi)
-	nota(dove, anteprima_carica(int(_imp.ottieni("carica_velocita")), int(_imp.ottieni("carica_rallentamento"))))
 
 
 ## PWA: sPrev. In quanto tempo si caricano 20, 30, 40 e 55 metri.
@@ -267,9 +259,26 @@ func _scelte(dove: Container, chiave: String, voci: Array, per_riga: int = 4, do
 
 
 ## PWA: sUz. Cambiando, la schermata si rifa' alla nuova misura.
+func _prestazioni(dove: VBoxContainer) -> void:
+	dove.add_child(TemaPixel.etichetta("Fluidità in partita", 18, TemaPixel.INTESTAZIONE))
+	var hz: float = DisplayServer.screen_get_refresh_rate()
+	var voci: Array = ["30 FPS", "60 FPS"]
+	if hz > 60.5:
+		voci.append("%d FPS" % mini(120, roundi(hz)))
+	_scelte(dove, "frequenza", voci, 3)
+	nota(dove, "Sono limiti massimi. Se il gioco rallenta, riduce gli effetti e poi la frequenza.")
+	dove.add_child(TemaPixel.etichetta("Dettaglio di pioggia e neve", 18, TemaPixel.INTESTAZIONE))
+	_scelte(dove, "dettaglio_meteo", ["Basso", "Normale", "Alto"], 3)
+	if int(_imp.ottieni("frequenza")) == 0:
+		nota(dove, "A 30 FPS il dettaglio resta basso.")
+
+
 func _grandezza(dove: VBoxContainer) -> void:
 	dove.add_child(TemaPixel.etichetta("Dimensione dell’interfaccia", 18, TemaPixel.INTESTAZIONE))
-	nota(dove, "Ingrandisci o riduci menu, pannelli e testi.")
+	var spazio: Vector2 = get_viewport_rect().size * get_tree().root.content_scale_factor
+	var indice: int = clampi(int(_imp.ottieni("interfaccia")), 0, 3)
+	var effettivo: float = ServizioImpostazioni.ingrandimento(indice, spazio)
+	nota(dove, "Limite di ingrandimento raggiunto per questo schermo." if effettivo < ServizioImpostazioni.INGRANDIMENTI[indice] else "Ingrandisci o riduci menu, pannelli e testi.")
 	_scelte(dove, "interfaccia", ["Più piccola", "Automatica", "Più grande", "Molto più grande"], 2, func() -> void:
 		if get_tree().current_scene == self:
 			get_tree().reload_current_scene())

@@ -73,6 +73,9 @@ func _salva() -> void:
 	if _partita == null:
 		return
 	var messaggio: String = registro.salva(_contesto())
+	if registro.ultimo_file != "":
+		_partita.pannelli.offri_copia(func() -> void:
+			_partita.pannelli.di_segnalazione(Condivisione.copia_testo(registro.ultimo_file)))
 	if not _partita.pannelli.di_segnalazione(messaggio):
 		var vista: VistaPartita = _partita.vista
 		vista.messaggi.toast(_partita.sim.g, vista.look.get("pal", Stadio.PAL_BASE), TranslationServer.translate(messaggio.get_slice(":", 0)), null, null)

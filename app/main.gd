@@ -32,6 +32,11 @@ func _ready() -> void:
 	if a.has("--partita"):
 		_apri_partita.call_deferred()
 		return
+	if FileAccess.file_exists(ArchivioCarriera.cartella + "importazione.json") and not (load("res://app/modalita/salvataggio_file.gd") as GDScript).call("recupera"):
+		var riprova: Button = TemaPixel.pulsante("Riprova salvataggio", "go")
+		riprova.pressed.connect(func() -> void: get_tree().reload_current_scene())
+		add_child(riprova)
+		return
 	ReteApp.collega()
 	_costruisci()
 	StatisticheAnonime.istanza.apertura.call_deferred()
@@ -135,13 +140,42 @@ func _avviso_statistiche() -> void:
 	no.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	no.pressed.connect(func() -> void:
 		StatisticheAnonime.istanza.imposta(false)
-		velo.queue_free())
+		velo.queue_free()
+		_proponi_campo())
 	r.add_child(no)
 	var si: Button = TemaPixel.pulsante("Va bene", "go")
 	si.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	si.pressed.connect(func() -> void: velo.queue_free())
+	si.pressed.connect(func() -> void:
+		StatisticheAnonime.istanza.imposta(true)
+		StatisticheAnonime.istanza.apertura()
+		velo.queue_free()
+		_proponi_campo())
 	r.add_child(si)
 	v.add_child(r)
+
+
+func _proponi_campo() -> void:
+	var velo: ColorRect = TemaPixel.velo()
+	add_child(velo)
+	var centro: CenterContainer = CenterContainer.new()
+	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	velo.add_child(centro)
+	var pannello: PanelContainer = TemaPixel.pannello()
+	pannello.custom_minimum_size.x = minf(480, get_viewport_rect().size.x - 48)
+	centro.add_child(pannello)
+	var col: VBoxContainer = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 10)
+	pannello.add_child(col)
+	col.add_child(TemaPixel.etichetta("Allenamento", 24, TemaPixel.ACCENT))
+	var nota: Label = TemaPixel.etichetta("Prova lancio e difesa senza modificare la Carriera. Puoi tornare qui da Altro.", 18)
+	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(nota)
+	var campo: Button = TemaPixel.pulsante("Vai al campo", "go")
+	campo.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/allenamento.tscn"))
+	col.add_child(campo)
+	var salta: Button = TemaPixel.pulsante("Menu principale", "sec")
+	salta.pressed.connect(velo.queue_free)
+	col.add_child(salta)
 
 
 func _costruisci() -> void:
@@ -216,19 +250,16 @@ func _pulsante_riconoscimenti() -> Button:
 	var n: int = Riconoscimenti.quanti(registro)
 	var nuovo: bool = Riconoscimenti.ha_novita(registro) or Premi.novita(RegistroPremi.carica(), registro)   # PremiApp.stato(), senza compilare Ultimate Team
 	var testo: String = (str(n) if n > 0 else "") + (" •" if nuovo else "")
-	var b: Button = TemaPixel.pulsante(testo, "sec")
+	var b: Button = TemaPixel.pulsante(Traduttore.tr_testo("Riconoscimenti") + (" " + testo if testo != "" else ""), "sec")
 	b.name = "riconoscimenti"
 	b.tooltip_text = "Riconoscimenti"
-	b.custom_minimum_size = Vector2(44, 36)
+	b.custom_minimum_size = Vector2(b.get_minimum_size().x + 35, 36)
 	b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	b.alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var icona: IconaSezione = IconaSezione.new("coppa", 24.0, TemaPixel.INK)
 	icona.position = Vector2(10, 5)
 	icona.size = Vector2(24, 24)
 	b.add_child(icona)
-	if testo != "":
-		var largo: float = TemaPixel.font(TemaPixel.FONT_TESTO).get_string_size(testo, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-		b.custom_minimum_size.x = 56.0 + largo
 	b.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/riconoscimenti.tscn"))
 	return b
 
@@ -260,7 +291,7 @@ func _costruisci_menu() -> void:
 	pan.add_child(v)
 	# una voce per riga con la sua icona; l'Amministrazione chiede il codice una volta per dispositivo (prima stava nella classifica online)
 	# la musica non c'e': sta gia' nelle Impostazioni (richiesta del proprietario)
-	for voce in [["Guida", "aiuto", "guida"], ["Amministrazione", "ingranaggio", "ut_admin"], ["Impostazioni", "ingranaggio", "impostazioni"]]:
+	for voce in [["Allenamento", "disco", "allenamento"], ["Guida", "aiuto", "guida"], ["Impostazioni", "ingranaggio", "impostazioni"], ["Amministrazione", "lucchetto", "ut_admin"]]:
 		var b: Button = TemaPixel.pulsante(voce[0], "sec")
 		b.custom_minimum_size = Vector2(0, 40)
 		IconaSezione.su_pulsante(b, voce[1])

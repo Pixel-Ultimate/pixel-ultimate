@@ -208,7 +208,9 @@ func _apri_pronto() -> void:
 		if not _vivo:
 			return
 	_carte = UltimateTeam.open_pack(ut, UtApp.rng())
-	UtApp.salva()
+	if UtApp.salva() != OK:
+		errore_archivio(salva_e_continua.bind(UtApp.salva, _scopri))
+		return
 	var resto: float = durata - float(Time.get_ticks_msec() - inizio) / 1000.0
 	if resto > 0.0:
 		await get_tree().create_timer(resto).timeout

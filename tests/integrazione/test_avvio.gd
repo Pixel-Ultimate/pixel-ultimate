@@ -38,7 +38,7 @@ func test_la_scena_di_avvio_parte() -> void:
 	if menu != null and altro != null:
 		altro.pressed.emit()
 		var dentro: Array = menu.find_children("*", "Button", true, false).map(func(b: Node) -> String: return (b as Button).text)
-		ok("«Altro» si apre con tutte le voci", menu.visible and ["Guida", "Amministrazione", "Impostazioni"].all(func(v: String) -> bool: return dentro.has(v)) and not dentro.has("Guida passo passo") and menu.find_child("musica", true, false) == null, str(dentro))   # la musica sta nelle Impostazioni
+		ok("«Altro» si apre con tutte le voci", menu.visible and ["Guida", "Allenamento", "Amministrazione", "Impostazioni"].all(func(v: String) -> bool: return dentro.has(v)) and not dentro.has("Guida passo passo") and menu.find_child("musica", true, false) == null, str(dentro))   # la musica sta nelle Impostazioni
 		altro.pressed.emit()
 		ok("«Altro» si richiude", not menu.visible)
 	radice.queue_free()
@@ -84,3 +84,39 @@ func _id_risorse_partita(partita: PartitaApp) -> Dictionary[String, int]:
 	return {"omini": omini.get_instance_id(), "esultanze": omini.esultanze.get_instance_id(),
 		"pose": omini.esultanze._pose.get_instance_id(), "stato": partita.sim.g.get_instance_id(),
 		"giocatore": partita.sim.t[0][0].get_instance_id()}
+
+
+func test_campo_facoltativo() -> void:
+	var imp: Node = albero.root.get_node("Impostazioni")
+	var prima: Dictionary = imp.valori.duplicate(true)
+	var avvio: bool = imp.primo_avvio
+	var percorso: String = imp.percorso
+	imp.percorso = "user://prova_avviso_iniziale.json"
+	imp.primo_avvio = false
+	imp.valori["lingua_chiedi"] = false
+	imp.valori["stat_scelta"] = false
+	imp.valori["statistiche"] = false
+	var scena: PackedScene = load("res://app/main.tscn")
+	for tentativo in 3:
+		var titolo: Node = scena.instantiate()
+		albero.root.add_child(titolo)
+		await albero.process_frame
+		var bottoni: Array = titolo.find_children("*", "Button", true, false)
+		var rifiuta: Array = bottoni.filter(func(b: Button) -> bool: return b.text == "Non inviare")
+		if tentativo < 2:
+			ok("chiudere senza risposta conserva la domanda", rifiuta.size() == 1 and not StatisticheAnonime.istanza.attive())
+		else:
+			ok("il rifiuto resta memorizzato", rifiuta.is_empty() and not StatisticheAnonime.istanza.attive())
+		if tentativo == 1 and not rifiuta.is_empty():
+			rifiuta[0].pressed.emit()
+			await albero.process_frame
+			bottoni = titolo.find_children("*", "Button", true, false)
+			ok("è possibile provare o saltare l'allenamento", bottoni.any(func(b: Button) -> bool: return b.text == "Vai al campo") and bottoni.any(func(b: Button) -> bool: return b.text == "Menu principale"))
+			imp.carica()
+			imp.primo_avvio = false
+		titolo.queue_free()
+		await albero.process_frame
+	Salvataggi.elimina(imp.percorso)
+	imp.valori = prima
+	imp.primo_avvio = avvio
+	imp.percorso = percorso

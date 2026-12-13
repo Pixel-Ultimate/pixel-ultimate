@@ -14,6 +14,47 @@ static var lette: Dictionary = {}
 
 ## Paragrafi dell'app che non sono piu' quelli della PWA (docs/DIFFERENZE-NOTE.md): il testo vecchio e quello nuovo. Le traduzioni dei nuovi stanno in dati/lingue/app.json («ricchi»).
 const PARAGRAFI_NUOVI: Dictionary = {
+	"I Primi passi si aprono nella tua prima partita. Puoi fare le prove al tuo ritmo.":
+		"Apri <b>Altro › Allenamento</b> per provare le azioni senza modificare la Carriera.",
+	"<b>Touch e mouse</b>: per lanciare trascina il dito all’indietro e rilascia; per chiamare un compagno toccalo; in difesa usa i pulsanti rossi in basso.":
+		"<b>Comandi touch</b>. Trascina indietro e rilascia per lanciare. Tocca un compagno per chiamarlo.",
+	"Nella prima partita trovi 16 Primi passi. Leggi a gioco fermo, poi segui la barra sotto il campo.":
+		"Nelle partite i consigli fermano il gioco per spiegare un’azione. <b>Il risultato conta.</b>",
+	"Puoi saltare una prova o uscire dal tutorial. Per rifarlo, spegni e riaccendi i Suggerimenti in Impostazioni › Partita.":
+		"Gestisci i consigli in <b>Impostazioni › Generali</b>.",
+	"<b>Automatica</b> (predefinita): i tuoi difendono da soli. Quando vuoi tocchi <b>Salta</b> (Invio, Y sul controller): il possesso avversario si gioca in un istante. Ogni tanto arriva un momento a tempo (un tuffo o un duello in salto).":
+		"<b>Automatica</b>. La squadra difende da sola. Tocca Salta per simulare il possesso avversario.",
+	"Il pulsante <b>Marcatura</b> (tasto F) sceglie tra <b>contenimento</b> (dietro all’uomo, protegge il profondo) e <b>anticipo</b> (davanti all’uomo: toglie i passaggi corti ma rischia sui lanci lunghi).":
+		"<b>Marcatura</b>. Il contenimento protegge il profondo. L’anticipo copre i passaggi corti e rischia sui lanci lunghi.",
+	"<i>Comandi</i>: sensibilità del lancio, carica con tastiera e controller, pulsanti di gioco.":
+		"<i>Comandi</i> regola sensibilità, dimensioni e posizione dei pulsanti touch.",
+	"Il <b>Tutorial</b> è nel menu iniziale in «Altro» e in alto in questa guida. È diviso in capitoli e lezioni brevi.":
+		"Apri la <b>Guida passo passo</b> in alto nella Guida per leggere le lezioni.",
+	"Con «Salta» (Invio, Y sul controller) il possesso avversario si gioca in un istante, con le stesse statistiche, e una fascia dice com’è finito.":
+		"Tocca <b>Salta</b> per simulare il possesso avversario. Una fascia indica il risultato.",
+	"I <b>Primi passi</b> partono nella prima partita. Leggi le spiegazioni a gioco fermo, poi prova le azioni senza rischiare mete. Per rifarli, spegni e riaccendi i Suggerimenti in Impostazioni › Partita.":
+		"Nelle partite i consigli fermano il gioco per spiegare un’azione. <b>Il risultato conta.</b>",
+	"<b>Marcatura</b> (pulsante in basso a sinistra, tasto F): <i>contenimento</i> = dietro all’uomo, protegge il profondo; <i>anticipo</i> = davanti all’uomo, toglie i passaggi corti ma rischia sui lanci lunghi (anello arancione).":
+		"<b>Marcatura</b>. Il contenimento protegge il profondo. L’anticipo copre i passaggi corti e rischia sui lanci lunghi.",
+	"Se sbagli, riprovi senza subire mete. Per le prove difensive guidi tu un difensore. Alla fine riparte la partita con le tue impostazioni.":
+		"Apri <b>Altro › Allenamento</b> per provare le azioni senza modificare la Carriera.",
+	"<b>Difesa manuale</b>: guidi un difensore con l’anello azzurro (trascina il dito, o frecce e stick); se non tocchi nulla marca da solo. Tocca un altro difensore per passare a lui (Tab o Q). Quando l’avversario lancia il controllo passa al difensore che arriva prima al punto d’arrivo. Handblock e tuffo stanno sui due pulsanti rossi.":
+		"<b>Difesa manuale</b>. Trascina il difensore cerchiato. Tocca un altro difensore per selezionarlo. Se lo lasci, marca da solo.",
+	"Le conferme (acquisti, miglioramenti, assunzioni) si annullano con «Annulla», Esc o un tocco fuori.":
+		"Tocca <b>Annulla</b> per chiudere una conferma senza modifiche.",
+	"La divisa vale in tutte le modalità; la togli o la rimetti da quella scheda o da Equipaggiamento in Ultimate Team.":
+		"In <b>Ultimate Team</b> la divisa scelta ha la precedenza sulla divisa premio.",
+
+	"In carriera, nel torneo e in Ultimate Team abbandonare è una <b>sconfitta a tavolino</b>: per fermarti usa <b>Sospendi e continua più tardi</b>.":
+		"Nelle partite offline, se abbandoni non si registra alcun risultato. In Carriera scegli <b>Sospendi e continua più tardi</b> per riprendere la partita.",
+	"Servono internet e la partita va finita: abbandonare conta come sconfitta.":
+		"Per giocare online serve una connessione a internet. Se abbandoni o chiudi il gioco prima della meta decisiva, la sfida conta come <b>sconfitta</b> e puoi perdere punti in classifica.",
+	"In carriera, nel torneo e in Ultimate Team abbandonare è una <b>sconfitta a tavolino</b>; nella partita veloce non viene registrato nulla.":
+		"Se abbandoni nelle <b>Sfide online</b> o in <b>Superpoteri</b>, perdi la partita e puoi perdere punti in classifica. Offline il risultato non viene registrato.",
+	"<b>Torneo</b>: eliminazione diretta a 4, 8 o 16 squadre vere di tutti i campionati. Scegli la tua squadra, se le avversarie vengono dalla sua serie, dal suo campionato o da tutti e la difficoltà; le tue partite le giochi o le simuli e il tabellone resta salvato. Abbandonare una partita è una sconfitta a tavolino.":
+		"Nel <b>Torneo</b> a eliminazione diretta giocano 4, 8 o 16 squadre reali. Scegli la tua squadra, la difficoltà e le avversarie della stessa serie, dello stesso campionato o di tutti i campionati. Puoi giocare o simulare le partite. Se abbandoni, il tabellone resta com’era prima della partita.",
+	"Servono internet e la partita va finita: abbandonare o chiudere il gioco conta come sconfitta.":
+		"Per giocare online serve una connessione a internet. Se abbandoni o chiudi il gioco prima della meta decisiva, la sfida conta come <b>sconfitta</b> e puoi perdere punti in classifica.",
 	"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b>, <b>Torneo</b> e <b>Ultimate Team</b> (carte). Guida, Guida passo passo, Audio e Impostazioni stanno in «Altro», in alto a destra.":
 		"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b>, <b>Torneo</b> e <b>Ultimate Team</b> (carte). Guida e Impostazioni stanno in «Altro», in alto a destra: la Guida passo passo si apre dalla Guida, la musica si regola nelle Impostazioni.",
 	"Il pulsante «Questa settimana» apre l’elenco di ciò che serve adesso (il numero dice quante cose ci sono): ogni riga porta alla schermata giusta. «Consiglio» apre un suggerimento; «Un altro» passa al seguente.":
@@ -43,10 +84,16 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"In alto: stemma, <span class=\"cr\"><i class=\"coin\" role=\"img\" aria-label=\"Moneta\"></i></span>, Posta, volto dell’allenatore e Menu (Guida, Tutorial, Opzioni, Menu principale).":
 		"In alto: stemma, <span class=\"cr\"><i class=\"coin\" role=\"img\" aria-label=\"Moneta\"></i></span>, Posta, volto dell’allenatore e Menu (Guida, Impostazioni, Menu principale).",
 	"<b>Statistiche anonime</b>: il gioco manda solo conteggi (quante partite, in che modalità, con quale difesa), senza nome né dati personali. Si spengono da Impostazioni › Avanzate.":
-		"<b>Statistiche anonime</b>: il gioco manda solo conteggi (quante partite, in che modalità, con quale difesa), senza nome né dati personali. Si spengono da Impostazioni › Generali.",
+		"<b>Statistiche anonime</b>. Solo se accetti, il gioco invia conteggi di aperture, partite e impostazioni. Puoi disattivarle in Impostazioni › Generali.",
 	"<b>Diagnostica</b> (Impostazioni › Avanzate): fa giocare al gioco partite computer contro computer e controlla che tutto resti nei valori attesi. Serve a chi sviluppa il gioco: la tua carriera non viene toccata.":
 		"<b>Diagnostica</b>: fa giocare al gioco partite computer contro computer e controlla che tutto resti nei valori attesi. Serve a chi sviluppa il gioco, per questo è nascosta: si apre toccando 7 volte la versione in Impostazioni › Generali. La tua carriera non viene toccata.",
 }
+const SOLO_COMPUTER: Array = [
+	"<b>Tastiera</b>: frecce o WASD = direzione; Spazio o J = lancio (tieni premuto per caricare); Maiusc o K = lancio alto (in difesa, tuffo); E = taglio; Q = isolamento; C = clear; Esc = annulla; Invio = salta il possesso avversario.",
+	"<b>Controller</b>: stick o croce = direzione; A o RT = lancio; X o B = lancio alto; Y = «Salta».",
+	"Da tastiera: E = taglio, Q = isolamento, C = clear, verso il compagno indicato dalle frecce.",
+	"<b>Tastiera e controller</b>:",
+]
 static var _corretta: bool = false
 
 
@@ -58,6 +105,8 @@ static func _tabella() -> Dictionary:
 		_sostituisci(t["tutorial"])
 		_sostituisci(t["guida"])
 		_sostituisci(t["passi"])
+		t["guida"][2]["v"].append({"x": "<b>Anticipo nel Torneo</b>. Trascina il difensore e, con un altro dito, tocca Anticipo. Senza direzione o durante il recupero il comando non è disponibile. Marcatura cambia la tattica."})
+		t["guida"][0]["v"][7]["s"].append({"x": "Apri <b>Altro › Allenamento</b> per provare le azioni senza modificare la Carriera."})
 		for passo in t["passi"]:
 			match str(passo["id"]):
 				"iso", "def":
@@ -73,7 +122,11 @@ static func _tabella() -> Dictionary:
 
 static func _sostituisci(nodo: Variant) -> void:
 	if nodo is Array:
-		for i in (nodo as Array).size():
+		for i in range(nodo.size() - 1, -1, -1):
+			var testo: Variant = nodo[i].get("x") if nodo[i] is Dictionary else nodo[i]
+			if testo is String and SOLO_COMPUTER.has(testo):
+				nodo.remove_at(i)
+				continue
 			if nodo[i] is String and PARAGRAFI_NUOVI.has(nodo[i]):
 				nodo[i] = PARAGRAFI_NUOVI[nodo[i]]
 			else:

@@ -212,16 +212,23 @@ static func ez_color(g: StatoPartita, uni: Array, pal: Dictionary, t: int) -> St
 	return Pittore.c_mix(z, "#eef3f8", 0.22) if wx == 2 else (Pittore.c_shade(z, -0.14) if wx == 1 else z)
 
 
-## PWA: matchLook(). Divise del giorno (dai nomi delle squadre) e tavolozza dello stadio: {pal, uni}. La divisa Oro Nero vale in ogni partita, anche al posto di quella di Ultimate Team.
+static func divisa_club(nome: String, lato: int) -> Dictionary:
+	var kits: Array = _tab()["kits"][lato]
+	var un: Dictionary = UNI_BASE[lato].duplicate()
+	un.merge(kits[Js.hash_str("kit|" + nome) % kits.size() if nome != "" else 0], true)
+	return un
+
+
+## PWA: matchLook(). Divise del giorno (dai nomi delle squadre) e tavolozza dello stadio: {pal, uni}. Una scelta di Ultimate Team ha la precedenza sul premio.
 static func match_look(g: StatoPartita) -> Dictionary:
 	var on: bool = g.in_match
 	var kits: Array = _tab()["kits"]
 	var uni: Array = [UNI_BASE[0].duplicate(), UNI_BASE[1].duplicate()]
 	var uk: Dictionary = kit_ut   # la skin scelta vale anche in allenamento
 	uni[0].merge(KIT_RESET, true)
-	var pk: Dictionary = kit_premi if on else {}
+	var pk: Dictionary = kit_premi if on and not g.opt.get("divisa_ut", false) else {}
 	uni[0].merge(pk if not pk.is_empty() else uk if not uk.is_empty() else kits[0][Js.hash_str("kit|" + str(g.my_name)) % kits[0].size() if (on and Js.vero(g.my_name)) else 0], true)
-	if not uk.is_empty() and uk.get("skin", "blu") != "blu":
+	if pk.is_empty() and not uk.is_empty() and uk.get("skin", "blu") != "blu":
 		uni[0]["skin"] = uk["skin"]
 	uni[1].merge(KIT_AWAY if (pk.is_empty() and not uk.is_empty() and Js.vero(uk.get("hot"))) else kits[1][Js.hash_str("kit|" + str(g.opp_name)) % kits[1].size() if (on and Js.vero(g.opp_name)) else 0], true)
 	var pal: Dictionary = PAL_BASE.duplicate()

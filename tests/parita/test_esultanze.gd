@@ -135,6 +135,7 @@ func _esegui(c: Dictionary, ric: RegistratorePittore) -> Dictionary:
 		var usato: bool = es.disco(sim)
 		fr.append([RegistratorePittore.fnv(";".join(stato)), gr, pl, ov, [1 if usato else 0] + _sintesi(ric)])
 	nodo.free()
+	sim.chiudi()
 	return {"fr": fr, "kind": kind, "len": len}
 
 

@@ -31,6 +31,7 @@ func test_avvio_della_prima_lezione() -> void:
 	ok("e' un allenamento: carriera ferma, niente suggerimenti spenti", g.recorded == true and g.hint == true and g.in_match)
 	var q: Dictionary = a.riquadro()
 	ok("l'allenatore dice la lezione e l'obiettivo", q["titolo"] == "1 · Il lancio" and q["nota"] == "Completa 3 passaggi · 0/3")
+	a.sim.chiudi()
 
 
 func test_lezioni_e_progressi() -> void:
@@ -51,6 +52,7 @@ func test_lezioni_e_progressi() -> void:
 	_presa(a, 10.0)
 	uguale("con la chiamata fresca si", 1, a.cnt)
 	Salvataggi.elimina(Allenamento.percorso)
+	a.sim.chiudi()
 
 
 func test_sfida_precisione_fino_alla_medaglia() -> void:
@@ -65,6 +67,7 @@ func test_sfida_precisione_fino_alla_medaglia() -> void:
 	a.riprova()
 	ok("riprova azzera i punti e riapre il campo", a.score == 0 and a.tries == 0 and a.fine == null and a.sim.g.drill["live"] == true)
 	Salvataggi.elimina(Allenamento.percorso)
+	a.sim.chiudi()
 
 
 func test_sfida_difesa_e_huck() -> void:
@@ -80,3 +83,5 @@ func test_sfida_difesa_e_huck() -> void:
 	d.gancio("to", 0, d.sim.t[0][3], null)
 	uguale("quello di un compagno vale 10", 40, d.score)
 	Salvataggi.elimina(Allenamento.percorso)
+	a.sim.chiudi()
+	d.sim.chiudi()

@@ -1,7 +1,7 @@
 class_name SchermataAllenamento
 extends Control
 ## Il campo di allenamento (PWA: schermata «school», renderSchool in 40-modalita/02-campo-allenamento.js): sette lezioni sul campo, allenamento libero, quattro sfide di abilita' con
-## medaglie e la partita guidata. Provvisoria (tappa M6 la porta ai componenti definitivi). I progressi stanno in user://allenamento.json (Allenamento.progressi).
+## medaglie. Provvisoria (tappa M6 la porta ai componenti definitivi). I progressi stanno in user://allenamento.json (Allenamento.progressi).
 
 
 func _ready() -> void:
@@ -34,7 +34,7 @@ func _ready() -> void:
 	_lezioni(col)
 	_libero(col)
 	_sfide(col)
-	_guidata(col)
+
 
 
 func _scheda(dove: VBoxContainer, titolo: String, testo: String) -> VBoxContainer:
@@ -70,6 +70,9 @@ func _lezioni(dove: VBoxContainer) -> void:
 	var da: int = fatte if (fatte > 0 and fatte < n) else 0
 	b.pressed.connect(func() -> void: _avvia("tut", da))
 	v.add_child(b)
+	var obiettivo: Label = TemaPixel.etichetta(str(Allenamento.LEZIONI[da]["g"]), 16, TemaPixel.ACCENT)
+	obiettivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(obiettivo)
 	var g: GridContainer = GridContainer.new()
 	g.columns = 2
 	g.add_theme_constant_override("h_separation", 6)
@@ -133,16 +136,3 @@ func _sfide(dove: VBoxContainer) -> void:
 		b.pressed.connect(func() -> void: _avvia(k))
 		riga.add_child(b)
 		v.add_child(riga)
-
-
-func _guidata(dove: VBoxContainer) -> void:
-	var v: VBoxContainer = _scheda(dove, "Partita guidata", "Affronta un’avversaria di forza simile. I consigli ti indicano cosa provare mentre giochi.")
-	var b: Button = TemaPixel.pulsante("Prepara la partita guidata", "sec")
-	b.pressed.connect(func() -> void:
-		PrimiPassi.azzera()   # la partita guidata rifa' i Primi passi (PWA: ppReset e Suggerimenti accesi)
-		var imp: Node = get_node_or_null("/root/Impostazioni")
-		if imp != null:
-			imp.imposta("suggerimenti", true)
-		PartitaApp.veloce = {}
-		Navigazione.apri("res://app/schermate/partita_veloce.tscn"))
-	v.add_child(b)

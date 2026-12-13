@@ -69,10 +69,11 @@ func _lato() -> float:
 ## PWA: layoutButtons().
 func disponi() -> void:
 	var tb: float = _lato()
+	var centri: Dictionary = PulsanteGioco.disposizione(size, tb, _imp.ottieni("posizioni"), Layout.sicuri())
 	for nome in _pulsanti:
 		var b: PulsanteGioco = _pulsanti[nome]
 		b.size = Vector2(tb, tb)
-		b.position = PulsanteGioco.centro(nome, size, tb, _imp.ottieni("posizioni")) - b.size / 2.0
+		b.position = centri[nome] - b.size / 2.0
 
 
 ## Il trascinamento: il pulsante segue il dito e al rilascio la posizione si salva.
@@ -92,5 +93,11 @@ func _su_pulsante(nome: String, e: InputEvent) -> void:
 func sposta(nome: String, centro_nuovo: Vector2) -> void:
 	var posti: Dictionary = (_imp.ottieni("posizioni") as Dictionary).duplicate(true)
 	posti[nome] = [clampf(centro_nuovo.x / size.x, 0.0, 1.0), clampf(centro_nuovo.y / size.y, 0.0, 1.0)]
+	var centri: Dictionary = PulsanteGioco.disposizione(size, _lato(), posti, Layout.sicuri(), false)
+	if centri.is_empty():
+		disponi()
+		return
+	var scelto: Vector2 = centri[nome]
+	posti[nome] = [scelto.x / size.x, scelto.y / size.y]
 	_imp.imposta("posizioni", posti)
 	disponi()
