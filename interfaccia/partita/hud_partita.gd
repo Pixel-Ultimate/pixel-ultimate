@@ -6,7 +6,6 @@ extends Control
 ## Ogni pulsante da' un comando alla sessione (SessioneMotore.comando): niente stato della partita si scrive da qui.
 
 signal pausa_chiesta
-signal segnala_chiesta   # «!»: salva gli ultimi secondi (PWA: bSeg)
 signal schemi_chiesti
 signal cambi_chiesti
 signal timeout_chiesto
@@ -14,7 +13,6 @@ signal combo_mancata   # superpoteri: il tocco non era a tempo
 
 var ses: SessioneMotore
 var _pausa: Button
-var _segnala: Button
 var _ctrl: HBoxContainer
 var _schemi: Button
 var _cambi: Button
@@ -38,19 +36,13 @@ var _stili: Dictionary = {}   # l'ultimo stile dato a ogni pulsante: lo stile si
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	# «!» e pausa: piu' grandi e lontani dai bordi (Layout.DISTANZA_TASTI e i margini sicuri), dentro la barra nera alta 28
+	# La pausa rimane dentro la barra nera alta 28, rispettando i margini sicuri.
 	var sicuri: Dictionary = Layout.sicuri()
 	_pausa = TemaPixel.pulsante("II")
 	ancora(_pausa, 1.0, 0.0, -(Layout.dal_bordo("right", Layout.DISTANZA_TASTI) + 52), 1, 52, 26)
 	_barra_alta(_pausa, Color.WHITE)
 	_pausa.pressed.connect(func() -> void: pausa_chiesta.emit())
 	add_child(_pausa)
-	_segnala = TemaPixel.pulsante("!")
-	_segnala.name = "segnala"
-	ancora(_segnala, 0.0, 0.0, Layout.dal_bordo("left", Layout.DISTANZA_TASTI), 1, 40, 26)
-	_barra_alta(_segnala, Color("#ffcc33"))
-	_segnala.pressed.connect(func() -> void: segnala_chiesta.emit())
-	add_child(_segnala)
 	_ctrl = HBoxContainer.new()
 	_ctrl.add_theme_constant_override("separation", 8)
 	ancora(_ctrl, 0.0, 1.0, Layout.dal_bordo("left", Layout.DISTANZA_TASTI), -44 - int(sicuri["bottom"]), 10, 34)
@@ -104,11 +96,6 @@ func _ready() -> void:
 	add_child(_stall)
 
 
-## Dove puo' cominciare la scritta della meta nella barra nera, in pixel logici: dopo il tasto «!» (PWA: #pt sta 10 pixel dopo #bSeg).
-func inizio_meta() -> float:
-	return _segnala.offset_right + 10.0
-
-
 ## Ancora un controllo a un punto dello schermo (ax, ay in 0..1) con una distanza (ox, oy) e una misura (w, h) in pixel logici.
 static func ancora(c: Control, ax: float, ay: float, ox: float, oy: float, w: float, h: float) -> void:
 	c.anchor_left = ax
@@ -121,7 +108,7 @@ static func ancora(c: Control, ax: float, ay: float, ox: float, oy: float, w: fl
 	c.offset_bottom = oy + h
 
 
-## «!» e pausa nella barra nera: carattere dei numeri, bordo del loro colore.
+## Il pulsante di pausa usa il carattere dei numeri della barra nera.
 func _barra_alta(b: Button, colore: Color) -> void:
 	b.add_theme_font_override("font", TemaPixel.font(TemaPixel.FONT_NUMERI))
 	b.add_theme_font_size_override("font_size", 11)
@@ -210,7 +197,7 @@ func _salta_scena() -> void:
 
 ## True se la posizione (in pixel logici della finestra) cade su un pulsante visibile: i gesti sul campo la ignorano.
 func copre(pos: Vector2) -> bool:
-	for c in [_pausa, _segnala, _schemi, _cambi, _sim_meta, _timeout, _marcatura, _salta_dif, _tuffo, _blocca, _scatto, _salta]:
+	for c in [_pausa, _schemi, _cambi, _sim_meta, _timeout, _marcatura, _salta_dif, _tuffo, _blocca, _scatto, _salta]:
 		var b: Control = c
 		if b.is_visible_in_tree() and b.get_global_rect().has_point(pos):
 			return true
@@ -239,7 +226,6 @@ func _inizia_simulazione() -> void:
 	simulando = true
 	_ctrl.hide()
 	_pausa.hide()
-	_segnala.hide()
 	_attesa_meta = TemaPixel.etichetta("Simulazione in corso…", 20, Color.WHITE)
 	_attesa_meta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_attesa_meta.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
@@ -270,7 +256,6 @@ func aggiorna() -> void:
 	var chiuso: bool = g.scheme_open or g.paused == true
 	var visibile: bool = gioco and not g.scheme_open
 	_pausa.visible = visibile and not chiuso and g.mode in ["ready", "play"] and ses.replay.on == null and g.in_match and not Js.vero(g.primi)
-	_segnala.visible = g.in_match and visibile
 	var in_scena: bool = g.mode == "cine" or ses.replay.on != null
 	_salta.visible = in_scena and g.primi != "catchDive"
 	if in_scena:

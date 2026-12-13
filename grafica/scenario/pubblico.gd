@@ -22,15 +22,19 @@ func _init(scena: Scena) -> void:
 
 ## PWA: fanTeam(V,wx,h). A che squadra tiene il tifoso al posto wx: gli ospiti (quota V.my) in un angolo in fondo a destra; in campo neutro le due tifoserie si dividono la tribuna.
 func fan_team(wxm: float, h: int) -> int:
+	return squadra_posto(wxm, h, sc.side(), confine_tifoserie())
+
+
+func confine_tifoserie() -> float:
 	var v: Dictionary = sc.v
-	var hs: int = sc.side()
-	var away: int = 1 - hs
 	var quota: float = float(v.get("my", 0.12))
-	var split: float = -10.0 + (Campo.FIELD_L + 20.0) * quota if v.get("v") == "N" else Campo.FIELD_L + 10.0 - clampf(quota * 1.6, 0.06, 0.6) * (Campo.FIELD_L + 20.0)
-	var t: int = (0 if wxm < split else 1) if v.get("v") == "N" else (away if wxm >= split else hs)
+	return -10.0 + (Campo.FIELD_L + 20.0) * quota if v.get("v") == "N" else Campo.FIELD_L + 10.0 - clampf(quota * 1.6, 0.06, 0.6) * (Campo.FIELD_L + 20.0)
+
+
+static func squadra_posto(wxm: float, h: int, casa: int, confine: float) -> int:
 	if ((h >> 11) % 10) < 3:
-		t = -1   # non tutti vestono i colori
-	return t
+		return -1   # non tutti vestono i colori
+	return casa if wxm < confine else 1 - casa
 
 
 const BLOCCO: int = 64   # tifosi per blocco di fila memorizzato
@@ -67,7 +71,7 @@ func crowd_row(yb: int, row: int, o: Dictionary = {}) -> void:
 		return
 	if yb - 14 > sc.vh() or yb < sc.bar() - 1:
 		return   # fila fuori dallo schermo
-	_controlla_aspetto()
+	controlla_aspetto()
 	var step: float = 1.55
 	var lo: float = o["a"] if o.has("a") else sc.x_lo - 2.0
 	var hi: float = o["b"] if o.has("b") else sc.x_hi + 2.0
@@ -161,9 +165,8 @@ func chiave_fan(h: int, t: int, stand: bool, back: bool, far: bool, arms: bool, 
 ## Ogni tifoso diverso si disegna una volta in una piccola texture (migliaia di rettangoli a ogni ridisegno costavano troppo sul telefono); la bandiera,
 ## che sventola, resta disegnata a parte.
 func fan_figure(x: int, y: int, h: int, t: int, stand: bool, o: Dictionary = {}) -> void:
-	_controlla_aspetto()
+	controlla_aspetto()
 	if diretto or not (sc.p.tela is CanvasItem):   # su un registro di rettangoli (la trama della tribuna vicina) o nelle prove di parita': il tifoso come nella PWA, rettangolo per rettangolo, senza la texture
-		_controlla_aspetto()
 		_corpo(x, y, h, t, stand, o)
 		_bandiera(x, y, h, t, stand)
 		return
@@ -172,7 +175,7 @@ func fan_figure(x: int, y: int, h: int, t: int, stand: bool, o: Dictionary = {})
 
 
 ## Divise o tempo cambiati: i tifosi gia' disegnati non valgono piu'.
-func _controlla_aspetto() -> void:
+func controlla_aspetto() -> void:
 	var ck: String = "%s|%s|%s|%d" % [sc.uni[0]["shirt"], sc.uni[1]["shirt"], sc.wx, sc.lv]
 	if ck != _look_cache:
 		_look_cache = ck

@@ -1,7 +1,7 @@
 class_name Condivisione
 extends RefCounted
 ## Passare un file fuori dall'app e riceverne uno (decisione D7: il menu «Condividi» del telefono).
-## PWA: navigator.share e <input type="file"> (sgSave in 20-ui/29-segnala.js, exportSave in 50-schermate/04-club.js).
+## PWA: navigator.share e <input type="file"> (exportSave in 50-schermate/04-club.js).
 ## Su Android si chiama il sistema direttamente (AndroidRuntime), con il FileProvider che c'e' gia' nel modello di Godot: nessun componente nativo da aggiungere.
 ## Il file da condividere sta in user://condivisi/. Su iPhone la copia negli appunti richiede un gesto esplicito.
 
@@ -14,7 +14,6 @@ static var prova_condividi: Callable = Callable()
 static var prova_scegli: Callable = Callable()
 
 
-## Il percorso di un file nuovo da condividere: quelli di prima si tolgono, cosi' non si accumulano.
 static func copia_testo(percorso: String) -> String:
 	if not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
 		return "Copia non riuscita."
@@ -25,8 +24,9 @@ static func copia_testo(percorso: String) -> String:
 	return "Testo copiato negli appunti."
 
 
+## Prepara il nuovo backup senza accumulare le copie precedenti.
 static func prepara(nome: String) -> String:
-	var destinazione: String = cartella + ("backup/" if nome == "pixel-ultimate-backup.json" else "segnalazioni/")
+	var destinazione: String = cartella + "backup/"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(destinazione))
 	for f in DirAccess.get_files_at(destinazione):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(destinazione + f))

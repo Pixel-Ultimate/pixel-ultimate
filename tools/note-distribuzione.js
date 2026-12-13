@@ -18,8 +18,7 @@ function componi({piattaforma,tipo,numero,note,changelog},env=process.env){
   const n=novita(changelog||'');
   if(n.length){righe.push('Novità (docs/CHANGELOG.md):',...n,'');}
   if(note&&note.trim())righe.push('Note di chi ha avviato la distribuzione:',note.trim(),'');
-  righe.push('Se qualcosa non va, usa «Segnala un problema» (tasto «!» in partita) e invia il file a chi sviluppa.');
-  const t=righe.join('\n');
+  const t=righe.join('\n').trimEnd();
   return t.length>MAX_CARATTERI?t.slice(0,MAX_CARATTERI-1)+'…':t;
 }
 module.exports={componi,novita};

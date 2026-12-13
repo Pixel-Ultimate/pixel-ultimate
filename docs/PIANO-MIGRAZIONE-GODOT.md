@@ -12,9 +12,9 @@ se il contesto di una sessione si perde, si riparte da qui e dalla matrice di pa
 | M1 Riorganizzazione | fatta nel ramo, **non ancora in `main`** | PWA in `legacy-pwa/`, workflow separati, strumenti e documenti alla radice. Verificato in locale: 347 file spostati con contenuto identico (tranne `test-bilanci.js`, adattato), nessun file perso; verifica completa della PWA dalla nuova cartella superata; workflow validi per `actionlint` + `shellcheck`; logica dei lavori `cambi` e `verifica` provata con casi di esempio; ganci Git e di Claude Code provati. **Non verificato**: l'esecuzione dei workflow su GitHub (si prova con la prima pull request), la pubblicazione di Pages dopo la prima unione in `main` |
 | M2 Scheletro Godot | fatta nel ramo, **non ancora in `main`** | Progetto che si apre e parte (Godot 4.7.2), esecutore dei test, controlli statici, preset Android e iOS, workflow Android / iOS / distribuzione. Provato in locale con Godot 4.7.2: importazione, 40 test, esportazione del pacchetto dati con entrambi i preset. **Non provato**: costruzione dell'APK (SDK Android non installato: le licenze le deve accettare una persona), esecuzione di `android.yml`, `ios.yml`, `distribuzione.yml` su GitHub, qualunque cosa su macOS/Xcode. Dettagli nella sezione «Tappa M2» sotto |
 | M3 Fondamenta | fatta nel ramo (G1 su Android e G2 per l'Italia superati) | Nucleo identico a JavaScript bit per bit (`Rng`, `Js`, `MathJs`), riferimenti dalla PWA, formule pure identiche, esportatore dei dati e `Dati`, `Pittore` e `SchermoPixel`, banco delle prestazioni misurato su un Galaxy A7 2018 (grafica a strati: 58 FPS), rose dei 46 club italiani identiche (818 giocatori). **Aperti**: G1 su iPhone; le rose di USA, leghe europee e Women passano in M9 con i rispettivi campionati |
-| M4 Motore | **fatta nel ramo** (cancello G3 superato con condizioni; C1 `SuiteMotore` chiusa: 25 passi con le stesse righe della PWA; C2-C4 passano a M5) | `10-sim/` portato in `motore/sistemi/` (sezione «Tappa M4» sotto): **identico alla PWA bit per bit** su 33 finestre committate (1498 in prova densa, circa 720.000 fotogrammi) e 8 partite intere committate (30 in prova densa), compreso lo stato finale e la stessa partita a 30/60/120 fotogrammi al secondo. **Da fare per chiudere M4**: `SuiteMotore` (porting di `14-test.js`, per la Diagnostica nel gioco), registro per «Segnala un problema», crescita e specializzazioni (`11-progressione`, `11b`, `20`, `26`: formule che servono alla carriera), misura del costo del motore sul telefono (G1 con motore e grafica insieme), revisione di Opus al cancello (fatta: sezione «Cancello G3») |
+| M4 Motore | **fatta nel ramo** (cancello G3 superato con condizioni; C1 `SuiteMotore` chiusa: 25 passi con le stesse righe della PWA; C2-C4 passano a M5) | `10-sim/` portato in `motore/sistemi/` (sezione «Tappa M4» sotto): **identico alla PWA bit per bit** su 33 finestre committate (1498 in prova densa, circa 720.000 fotogrammi) e 8 partite intere committate (30 in prova densa), compreso lo stato finale e la stessa partita a 30/60/120 fotogrammi al secondo. **Da fare per chiudere M4**: `SuiteMotore` (porting di `14-test.js`, per la Diagnostica nel gioco), crescita e specializzazioni (`11-progressione`, `11b`, `20`, `26`: formule che servono alla carriera), misura del costo del motore sul telefono (G1 con motore e grafica insieme), revisione di Opus al cancello (fatta: sezione «Cancello G3») |
 | M5 Partita giocabile | **in corso nel ramo** (C2, C3 sul Galaxy A7 e C4 chiuse; C3 su un telefono recente da fare prima del rilascio) | Fatto: motore della partita giocata (`motore/comandi/`) con registrazione degli input e **30 tipi di comando identici alla PWA bit per bit**; sessione nell'app con `chiudi()`; camera; campo, omini, disco, effetti, mira, pull, messaggi e banner; strati trattenuti (campo, pose dei giocatori come texture); HUD con i pulsanti di gioco e pannelli di pausa, intervallo, timeout, schemi, cambi (anche obbligati) e fine partita (aspetto provvisorio, tema in M6); misura C3 nell'app; **scene a tempo** (salto, tuffo a due, tuffo: 97 omini pixel per pixel e 85 scene intere uguali alla PWA); **esultanze** (52 mete, 2704 fotogrammi uguali); **audio** (musiche, effetti e tifo resi dal codice originale in 100 file OGG + servizio); tribune, bordocampo, cartelloni, pubblico e fondo campo, tribuna vicina; stemma e usura del prato; meteo. Da fare: superpoteri disegnati (teste degli animali, clone, ghiaccio: vanno con Ultimate Team, tappa M10, perche' gli eroi esistono solo li'); canzoncina della festa (con la festa, M11); confronto P4 e prova P5 sul telefono (suono, scene, esultanze) |
-| M6 Interfaccia | **in corso nel ramo** (01/12/2026) | Fatto: tema azzurro, schermata iniziale con stadio, insegna e giocatore in tuffo, barra e colonna della carriera (anche a destra), rosa e mercato a carte con scheda completa, confronto e osservatore, opzioni della carriera con ripristino della copia, impostazioni, guida, tutorial e Primi passi, lingue, riconoscimenti, vibrazione, `Layout` con i margini del notch e prova di impaginazione. Fatti anche esporta e importa su file e «Segnala un problema». **Da fare**: la condivisione su iPhone, le altre impostazioni (comandi, dimensione dei pulsanti), conferma sul telefono di aspetto, vibrazione, «riduci animazioni», «Condividi» e selettore file |
+| M6 Interfaccia | **in corso nel ramo** (01/12/2026) | Fatto: tema azzurro, schermata iniziale con stadio, insegna e giocatore in tuffo, barra e colonna della carriera (anche a destra), rosa e mercato a carte con scheda completa, confronto e osservatore, opzioni della carriera con ripristino della copia, impostazioni, guida, tutorial e Primi passi, lingue, riconoscimenti, vibrazione, `Layout` con i margini del notch e prova di impaginazione. Fatti anche esporta e importa su file. **Da fare**: la condivisione su iPhone, le altre impostazioni (comandi, dimensione dei pulsanti), conferma sul telefono di aspetto, vibrazione, «riduci animazioni», «Condividi» e selettore file |
 | M7 Modalità senza carriera | **fatta nel ramo** | Torneo personalizzato e campo di allenamento (lezioni, libero, sfide). Il torneo a 16 è in M9 (Nationals USA) |
 | M8 Carriera Italia | **in corso nel ramo** (controllo Opus dopo M8: `docs/CONTROLLO-M8.md`, **non ancora fatto**) | Fatto: tutto il dominio (calendario, rosa, economia, mercato, vita dei giocatori, premi, traguardi, stagione, salvataggi nativi) identico alla PWA; schermate provvisorie: slot, squadra, allenatore e difficoltà, subentro, schermata principale con fine stagione, Rosa, Allenamenti, Mercato, Club (Società, Strutture, Staff, Bacheca), Posta, Campionato, sospendi e riprendi la partita. **Da fare**: conferenza stampa e consigli, Primi passi/tutorial, festa del titolo e alza coppa, conti e avvisi rifiniti, punti fissi di bilanciamento (P3), riconoscimenti |
 | M9 Campionati | **fatta nel ramo** (dominio P0) | USA e USA Women, leghe europee e Women, EUCF, lega incrociata, offerte tra le leghe: identici alla PWA su decine di carriere intere; scelta del campionato e carriera in ogni lega. Mancano le schermate rifinite (Conference, Play-in, Nationals, albo) |
@@ -319,7 +319,7 @@ Diventa `docs/MATRICE-PARITA-FUNZIONALE.md` (una riga per funzionalità; struttu
 - Impostazioni a 4 schede (Partita, Comandi, Schermo e audio, Generali; dal 07/12/2026 la Diagnostica si apre dalla versione e dalla carriera c’è anche la scheda Carriera), dimensione dei pulsanti, ingrandimento
   dell'interfaccia, colonna a destra o sinistra, riduci animazioni, suggerimenti, scene laterali, vento, difesa.
 - Lingue (italiano, inglese, tedesco, francese), scelta della lingua al primo avvio, testi al femminile nei contesti Women.
-- Diagnostica (test del motore e delle carriere sul dispositivo), Segnala un problema (istantanee, filmato, condivisione).
+- Diagnostica (test del motore e delle carriere sul dispositivo).
 - Statistiche anonime d'uso con avviso e spegnimento.
 
 ### 2.6 Funzioni proprie del browser (nella matrice come «non applicabile», con motivo)
@@ -357,7 +357,7 @@ interfaccia/  →  app/  →  servizi/  →  dominio/  →  motore/  →  nucleo
 | `motore/` | Simulazione della partita e formule di gioco (port di `10-sim/`) | Solo `RefCounted`/classi statiche. Vietati `Node`, `SceneTree`, `Input`, `OS`, `FileAccess`, `Time`, autoload. Parla fuori solo con `GanciPartita` |
 | `dominio/` | Carriera, campionati, economia, mercato, staff, Ultimate Team (logica), torneo, allenamento | Logica pura come `motore/`; riceve il contesto (stato, dati, `Rng`, `Orologio`) |
 | `dati/` | Caricamento dei JSON e accesso in sola lettura (`Dati`) | Solo lettura dei file in `res://dati/` |
-| `servizi/` | Salvataggi, impostazioni, lingua e testi, audio, online, statistiche anonime, segnalazione, piattaforma (margini sicuri, vibrazione, condivisione) | Autoload con I/O; nessuna logica di gioco |
+| `servizi/` | Salvataggi, impostazioni, lingua e testi, audio, online, statistiche anonime, piattaforma (margini sicuri, vibrazione, condivisione) | Autoload con I/O; nessuna logica di gioco |
 | `grafica/` | Pittore, schermo a pixel, campo, tribune, omini, scene laterali, esultanze, replay, effetti | Legge lo stato del motore, non lo modifica |
 | `interfaccia/` | Tema, componenti, schermate, finestre, HUD | Chiama `app/` e `dominio/` tramite i loro metodi pubblici |
 | `app/` | Avvio, navigazione (`SCREENS`/`showScreen`/guscio della carriera), sessioni (carriera, partita veloce, UT), ciclo principale | Unico punto che collega le parti |
@@ -396,8 +396,7 @@ MatchSim (RefCounted): stato, squadre, rng, ganci, opzioni
   ├─ vento: VentoMeteo             (15)
   ├─ timeout: Timeout              (18)
   ├─ poser: Poser                  (24)
-  ├─ eroi: Superpoteri             (27)
-  └─ registro: per la Segnalazione (istantanee di sgRecord)
+  └─ eroi: Superpoteri             (27)
 Classi statiche (formule pure): Overall, Tratti, Progressione, Specializzazioni, Intesa, GenerazioneRose, Potenza,
   PartiteSimulate, Durata, PacchettiUT, ClassificaUT, EquipaggiamentoUT, StatisticheDaOverall, Pavimento, SorpreseCrescita, DueLinee
 Suite: SuiteMotore (port di 14-test.js): usata sia dalla Diagnostica nel gioco sia dai test in CI
@@ -498,7 +497,7 @@ viene diviso in strati, ognuno ridisegnato solo quando cambia; la GPU rifà comu
 │   ├─ json/                  dati generati (roster, Overall, leghe, stemmi, ritratti, testi lunghi)  ← non si ritoccano a mano
 │   ├─ lingue/                en.json, de.json, fr.json
 │   └─ Dati.gd                caricamento e accesso
-├─ servizi/                   salvataggi/, impostazioni/, lingua/, audio/, online/, statistiche/, segnalazione/, piattaforma/
+├─ servizi/                   salvataggi/, impostazioni/, lingua/, audio/, online/, statistiche/, piattaforma/
 ├─ grafica/                   pittore/, schermo/, campo/, tribune/, bordocampo/, omini/, stacchi/, esultanze/, replay/, effetti/, festa/
 ├─ interfaccia/
 │   ├─ tema/  componenti/  hud/
@@ -556,7 +555,7 @@ ritrovarle nei documenti; un file per sistema, di norma sotto le 600 righe. Ogni
 | `20-ui/14, 19, 30, 31, 32` | `servizi/lingua/` (Testi, Traduzione, Femminile, Moneta) + `dati/lingue/` | Interfaccia / Dati |
 | `20-ui/15, 17, 18, 23, 24` | `grafica/bordocampo/`, `grafica/tribune/`, `grafica/cartelloni/` | Grafica |
 | `20-ui/20` | `grafica/superpoteri/` + `interfaccia/hud/pulsanti_eroi` | Grafica |
-| `20-ui/29` | `servizi/segnalazione/` + `interfaccia/finestre/segnala/` | Infrastruttura |
+| `20-ui/29` | Rimosso in Godot il 13/12/2026 | D-07 in [Differenze note](DIFFERENZE-NOTE.md) |
 | `30-carriera/*` | `dominio/carriera/*` (un file per file JS, stessi argomenti) | Carriera |
 | `30-carriera/00-*`, `02-roster-2026` | `dati/json/italia/`, `dati/json/overall/` | Dati |
 | `34-torneo16`, `36-europa` | `dominio/campionati/torneo16/`, `dominio/campionati/eucf/` | Carriera |
@@ -908,7 +907,7 @@ toglie per andare più veloci; un test saltato è sempre scritto nel rapporto co
 | Version code Android / build number iOS | calcolato in CI | numero di commit di `main` (`git rev-list --count`): sempre crescente, uguale per le due piattaforme |
 | Versione dei salvataggi | `SALVATAGGIO_V` per tipo | sezione 9 |
 | Versione dei dati | `DATI_V` in `dati/json/manifest.json` | sale a ogni rigenerazione |
-| Identità della build | `build_info.json` generato in CI e incluso nell'export | versione, commit, ramo, data, piattaforma, tipo (debug/prova/release); mostrata sotto il titolo come oggi e nella Segnalazione |
+| Identità della build | `build_info.json` generato in CI e incluso nell'export | versione, commit, ramo, data, piattaforma, tipo (debug/prova/release); mostrata sotto il titolo |
 
 ---
 
@@ -949,7 +948,7 @@ toglie per andare più veloci; un test saltato è sempre scritto nel rapporto co
 | R6 | Pipeline del testo (traduzioni a frase intera, femminile, moneta) | media / medio | un solo `Testi.prepara`, stessi dizionari, test su tutte le frasi |
 | R7 | iOS: account, certificati, UDID; OpenGL deprecato su Apple | media / alto | pipeline senza firma sempre verde, D4, renderer verificato al cancello G1 |
 | R8 | Restrizioni della chiave API Firebase | media / medio | D6, prova reale in M10 |
-| R9 | Condivisione della Segnalazione sui telefoni | media / basso | D7 |
+| R9 | Condivisione della segnalazione sui telefoni | Superato | Funzione rimossa il 13/12/2026 |
 | R10 | Licenze: stemmi CC BY-SA, font OFL nell'app distribuita | media / medio | D8 (crediti nell'app) |
 | R11 | Conflitti su scene e `project.godot` | media / medio | regole 11.2, `overlap.js` |
 | R12 | Aggiornamenti di Godot | bassa / medio | versione fissata in un file, aggiornamento con PR e suite completa |
@@ -974,7 +973,7 @@ Ogni tappa è una o più PR verso `migrazione/godot`, con verifica verde. Colonn
 | **M3** Fondamenta | FASE 2-3 | `nucleo/` + Appendice A come codice; esportazione dei dati; generatore dei riferimenti; formule pure (Overall, potenza, rose) con P0; `Pittore` + `SchermoPixel` + strati; prova delle prestazioni (campo, tribune, pubblico, omini) | **G1** prestazioni rispettate su Android e iPhone; **G2** rose di tutti i club identiche alla PWA | **Opus** |
 | **M4** Motore | FASE 3 | tutto `10-sim/` + `SuiteMotore` | **G3**: parità P1-P2 e bande P3 della suite attuale tutte verdi; motore identico a 30/60/120 FPS | Sonnet (Opus al cancello) |
 | **M5** Partita giocabile | FASE 3-4 | grafica completa della partita, input, HUD, scene laterali, replay, esultanze, audio, pausa, intervallo, fine, cambi, timeout; partita veloce completa | P4 sugli strati; prova P5 sui telefoni; prima distribuzione ai tester (se credenziali pronte) | Sonnet |
-| **M6** Interfaccia | FASE 4 | tema, componenti, titolo, impostazioni, guida, tutorial, Primi passi, lingue, riconoscimenti, diagnostica, segnalazione | tutte le schermate di questa tappa nella prova di impaginazione a 5 risoluzioni | Sonnet |
+| **M6** Interfaccia | FASE 4 | tema, componenti, titolo, impostazioni, guida, tutorial, Primi passi, lingue, riconoscimenti, diagnostica | tutte le schermate di questa tappa nella prova di impaginazione a 5 risoluzioni | Sonnet |
 | **M7** Modalità senza carriera | FASE 5 | torneo personalizzato, campo di allenamento, torneo a 16 | percorsi completi nei test di interfaccia | Sonnet |
 | **M8** Carriera Italia | FASE 5-6 | tutta la carriera italiana + salvataggi nativi completi + punti fissi di bilanciamento portati | carriere simulate con gli stessi punti fissi della PWA; campioni di salvataggio | Sonnet (Opus al controllo) |
 | **M9** Campionati | FASE 5 | USA Open e Women, leghe europee, Women, EUCF, Nationals, lega incrociata, mercato dell'IA; generatori dei dati su JSON | test delle carriere USA e leghe (port di `usaSelfTest`, `lnSelfTest`) | Sonnet |
@@ -1017,7 +1016,7 @@ Valgono le caselle della sezione 19 del prompt; per ognuna, la prova concreta:
 | D4 | Account Apple Developer Program e UDID dei dispositivi iOS | necessario per installare su iPhone fuori da Xcode |
 | D5 | Registrare app Android e iOS nel progetto Firebase esistente; gruppo di tester; accesso da GitHub con Workload Identity Federation | Sì, stesso progetto |
 | D6 | Chiave API: riusare quella web (senza limiti per sito) o chiavi per piattaforma | riusare quella web all'inizio, chiavi per piattaforma prima di un'uscita pubblica |
-| D7 | Condividere la Segnalazione dal telefono: piccolo plugin nativo di condivisione (Android e iOS) o un'alternativa | plugin nativo minimo nel repository (tappa M11) |
+| D7 | Condivisione di file dal telefono | Il menu di sistema rimane disponibile per i backup dopo la rimozione della segnalazione. |
 | D8 | Schermata «Crediti» nell'app per le licenze di stemmi (CC BY-SA) e font (OFL) | Sì, è un obbligo di licenza quando si distribuisce un'app |
 
 ---

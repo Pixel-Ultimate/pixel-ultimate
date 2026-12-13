@@ -30,7 +30,7 @@ var _kit_premi_look: Dictionary = {}
 ## Dall'interfaccia: {mira, ang, kind, pow, tgt} (vedi DisegnoOmini.disegna_giocatori) e se la tua squadra difende.
 var ingresso: Dictionary = {}
 var dt_disegno: float = 0.0
-var inizio_meta: float = 54.0   ## dove comincia la scritta della meta nella barra nera (pixel logici): la partita ci mette la fine del tasto «!»
+var inizio_meta: float = 12.0   ## Margine sinistro della meta in pixel logici, inclusa la zona sicura.
 var sopra: Sopra
 var strato_campo: StratoCampo
 var _bandiere: StratoBandiere
@@ -410,13 +410,12 @@ func _etichetta_replay() -> void:
 
 
 ## La barra nera in alto (PWA: #pt, #score e #possessionHud con 03-tema-retro.css e 27-hud-pixel.css): a sinistra la meta e il tipo di partita,
-## al centro le sigle colorate con i numeri grandi e, accanto, chi ha il disco. «!» e pausa sono pulsanti dell'HUD.
+## al centro le sigle colorate con i numeri grandi e, accanto, chi ha il disco. Il pulsante di pausa appartiene all'HUD.
 func _barra() -> void:
 	var g: StatoPartita = sim.g
 	if g.scheme_open or not (g.mode == "play" or g.mode == "banner" or g.mode == "ready"):
 		return   # PWA: updateHUD nasconde tutta la barra sotto pannelli, intervallo e scene
 	p.px(0, 0, cam.vw, cam.bar, "#000000")
-	# a sinistra c'e' il tasto «!» dell'HUD (PWA: #pt sta a 44 pixel da #bSeg)
 	var scala: float = maxf(1.0, mira.pxs)
 	var x: float = ceilf(inizio_meta / scala) if g.in_match else 6.0
 	var y: int = int((cam.bar - 8) / 2.0)

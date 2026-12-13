@@ -58,6 +58,7 @@ ok('una sezione assente non da\' errori',novita('# Titolo\n\n## Altro\n- x\n').l
 ok('si ferma alla sezione successiva',(r=>r.length===1&&r[0]==='- a')(novita('## Non ancora pubblicato\n- a\n\n## 1.0\n- b\n')));
 const nota=componi({piattaforma:'iOS',tipo:'release',numero:'57',note:'Provate il pull',changelog:'## Non ancora pubblicato\n- Novita uno\n'},{GITHUB_SHA:'a1b2c3d4e5f60718',GITHUB_REF_NAME:'main'});
 ok('la nota ha build, piattaforma, commit, novita\' e il testo scritto a mano',/build 57/.test(nota)&&/iOS · release/.test(nota)&&/a1b2c3d/.test(nota)&&/Novita uno/.test(nota)&&/Provate il pull/.test(nota));
+ok('la nota non rimanda al vecchio tasto di segnalazione',!nota.includes('Segnala un problema')&&!nota.includes('«!»'));
 ok('la nota resta sotto i limiti di Firebase',componi({piattaforma:'Android',tipo:'debug',numero:'1',note:'x'.repeat(20000),changelog:log},{}).length<=3000);
 console.log('== esito-godot (Godot che cade in chiusura)');
 const {esito}=require('./esito-godot');

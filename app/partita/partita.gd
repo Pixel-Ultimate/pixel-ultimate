@@ -30,7 +30,6 @@ var sessione: SessioneMotore
 var cam: CameraPartita = CameraPartita.new()
 var gesti: GestiPartita
 var fisici: ComandiFisici   # tastiera e controller
-var segnalazione: SegnalazionePartita   # «Segnala un problema» (non nella misura C3)
 var vista: VistaPartita
 var viewport_gioco: SubViewport
 var contenitore: SubViewportContainer
@@ -290,7 +289,7 @@ func _crea_interfaccia() -> void:
 	hud.ses = sessione
 	add_child(hud)
 	if vista != null:
-		vista.inizio_meta = hud.inizio_meta()   # la scritta della meta comincia dopo il tasto «!», ovunque stia
+		vista.inizio_meta = Layout.dal_bordo("left", Layout.DISTANZA_TASTI)
 	pannelli = PannelliPartita.new()
 	pannelli.ses = sessione
 	add_child(pannelli)
@@ -401,8 +400,6 @@ func _crea_vista() -> void:
 	var t1: int = _fase_avvio("viewport_e_strati", t0)
 	sessione.replay.cattura = func() -> Dictionary: return vista.omini.cattura(sim)
 	_crea_interfaccia()
-	if not misura:
-		segnalazione = SegnalazionePartita.new(self)
 	if alle != null:
 		_crea_allenamento_ui()
 	sessione.a_toast = func(t: Variant = null, b: Variant = null, ex: Variant = null) -> void: vista.messaggi.toast(sim.g, vista.look.get("pal", Stadio.PAL_BASE), "" if t == null else str(t), b, ex)
@@ -544,8 +541,6 @@ func _process(delta: float) -> void:
 		primi.fotogramma(not pannelli.aperto(), bool(_imp.ottieni("suggerimenti")))
 	if consigli != null:
 		consigli.fotogramma(not gesti.occupato() and not pannelli.aperto() and not is_instance_valid(_guida), bool(_imp.ottieni("suggerimenti")))
-	if segnalazione != null:
-		segnalazione.fotogramma(dt)
 	if not misura:
 		fisici.fotogramma(fisici.leggi_controller())
 	sessione.fotogramma(dt, self)
@@ -989,9 +984,6 @@ func _exit_tree() -> void:
 		UtApp.online.on = false   # uscire prima della fine: il risultato non c'e', alla prossima apertura la partita conta come persa (UtOnline.regola_partita_lasciata)
 	if audio != null:
 		audio.ferma()
-	if segnalazione != null:
-		segnalazione.chiudi()
-		segnalazione = null
 	if sessione != null:
 		sessione.chiudi()   # contratto C4: la partita non resta in memoria
 		sessione = null

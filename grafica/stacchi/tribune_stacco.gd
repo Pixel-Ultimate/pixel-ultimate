@@ -90,10 +90,20 @@ func tifosi(a: float, b: float, y: float, row: int, offset: float, o: Dictionary
 	var stagger: float = gap / 2.0 if row % 2 != 0 else 0.0
 	var seat: String = "#4a2f95" if Js.vero(V.get("vip")) else Pittore.c_shade(sc.uni[sc.side()]["shirt"], -0.44)
 	var fill: float = float(V.get("fill", 0.45))
+	# Il confine resta fermo sullo schermo mentre i posti scorrono. Solo la posizione
+	# e il salto dipendono dal fotogramma, le opzioni sono comuni all'intera fila.
+	var casa: int = sc.side()
+	var confine: float = pub.confine_tifoserie()
+	var larghezza: float = sc.vw()
+	var buio: float = -0.39 if row > 5 else -0.26
+	var riposo: Dictionary = {"dark": buio, "far": row >= 3, "arms": false}
+	var esulta: Dictionary = {"dark": buio, "far": row >= 3, "arms": true}
+	var tela: CanvasItem = sc.p.tela as CanvasItem
+	if tela != null:
+		pub.controlla_aspetto()
 	var i: int = int(floor((a + offset - stagger) / gap))
 	while true:
 		var x: int = _ri(i * gap - offset + stagger)
-		var seed_: int = sc.ihash(i, row + 801)
 		if x > b:
 			break
 		if x < a:
@@ -102,6 +112,7 @@ func tifosi(a: float, b: float, y: float, row: int, offset: float, o: Dictionary
 		if aisle != 0.0 and absf(x + offset - _ri((x + offset) / aisle) * aisle) < 8.0:
 			i += 1
 			continue
+		var seed_: int = Pittore.ihash(i, row + 801)
 		if seed_ % 1000 >= 1000.0 * fill * (0.72 if standing else 0.88):
 			if seated:
 				var paint: String = ("#e5b53a" if Js.vero(V.get("vip")) else "#8997ad") if (mosaic and ((i >> 2) + row) % 3 == 0) else seat
@@ -111,8 +122,14 @@ func tifosi(a: float, b: float, y: float, row: int, offset: float, o: Dictionary
 			i += 1
 			continue
 		var salto: int = 2 if (cheer and seed_ % 3 == 0 and sin(t * 26.0 + seed_) > 0.0) else 0
-		var squadra: int = pub.fan_team(clampf((float(x) / sc.vw()) * Campo.FIELD_L, 0.0, Campo.FIELD_L + 10.0), seed_)
-		pub.fan_figure(x, int(y - salto), seed_, squadra, standing, {"dark": -0.39 if row > 5 else -0.26, "far": row >= 3, "arms": salto != 0})
+		var wxm: float = clampf((float(x) / larghezza) * Campo.FIELD_L, 0.0, Campo.FIELD_L + 10.0)
+		var squadra: int = Pubblico.squadra_posto(wxm, seed_, casa, confine)
+		var opzioni: Dictionary = esulta if salto != 0 else riposo
+		if tela != null and not pub.diretto:
+			var chiave: int = pub.chiave_fan(seed_, squadra, standing, false, row >= 3, salto != 0, buio)
+			pub.fan_figure_k(tela, x, int(y - salto), seed_, squadra, standing, chiave, opzioni)
+		else:
+			pub.fan_figure(x, int(y - salto), seed_, squadra, standing, opzioni)
 		i += 1
 
 
