@@ -25,20 +25,23 @@ static func codifica(v: Variant) -> Variant:
 	return _codifica(v, {})
 
 
-static func _codifica(v: Variant, decimali: Dictionary[float, Variant]) -> Variant:
+static func _codifica(v: Variant, decimali: Dictionary[float, Variant], normalizza: bool = false) -> Variant:
 	if v is Dictionary:
 		var d: Dictionary = {}
 		for k in v:
-			d[k] = _codifica(v[k], decimali)
+			d[k] = _codifica(v[k], decimali, normalizza)
 		return d
 	if v is Array:
 		var a: Array = []
 		for x in v:
-			a.append(_codifica(x, decimali))
+			a.append(_codifica(x, decimali, normalizza))
 		return a
 	if v is float:
 		var f: float = v
 		var finito: bool = is_finite(f)
+		# Stessa rappresentazione di Js.interi per il documento compatto.
+		if normalizza and finito and f == floorf(f) and absf(f) < 9007199254740992.0:
+			return int(f)
 		if finito:
 			var precedente: Variant = decimali.get(f)
 			if precedente != null:
@@ -94,9 +97,18 @@ static func scrivi(tipo: String, percorso: String, contenuto: Variant, versione:
 
 ## La ricevuta e il file finale condividono la stessa serializzazione.
 static func prepara(tipo: String, contenuto: Variant, versione: int, app: String = "", compatto: bool = false) -> String:
+	var involucro: Dictionary = {"formato": FORMATO, "tipo": tipo, "v": versione, "app": app, "salvato": int(Time.get_unix_time_from_system() * 1000.0)}
+	if compatto:
+		# Il contenuto canonico serve sia all'impronta sia al file. Evita una
+		# seconda copia dell'intera carriera e una seconda serializzazione.
+		var corpo: String = JSON.stringify(_codifica(contenuto, {}, true), "", true)
+		involucro["sha256"] = corpo.sha256_text()
+		var intestazione: String = JSON.stringify(involucro, "", true)
+		return intestazione.trim_suffix("}") + ',"contenuto":' + corpo + "}\n"
 	var cod: Variant = codifica(contenuto)
-	var involucro: Dictionary = {"formato": FORMATO, "tipo": tipo, "v": versione, "app": app, "salvato": int(Time.get_unix_time_from_system() * 1000.0), "sha256": impronta(cod), "contenuto": cod}
-	return JSON.stringify(involucro, "" if compatto else "\t", true) + "\n"
+	involucro["sha256"] = impronta(cod)
+	involucro["contenuto"] = cod
+	return JSON.stringify(involucro, "\t", true) + "\n"
 
 
 static func scrivi_preparato(tipo: String, percorso: String, testo: String, versione: int, da_ricevuta_verificata: bool = false) -> Error:

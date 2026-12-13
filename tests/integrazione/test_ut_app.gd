@@ -97,7 +97,21 @@ func test_giro_di_ultimate_team() -> void:
 			ok("la scheda del giocatore contiene titolari, vendita e potenziamento", ["titolare", "vendi_giocatore", "potenzia_giocatore"].all(func(id: String) -> bool:
 				return s.find_child(id, true, false) is Button))
 			(s as GuscioSchermata).chiudi_finestra()
+			var col: Array = UtApp.ut["col"]
+			var iniziali: int = col.size()
+			for i in 48:
+				col.append(col[0].duplicate(true))
 			(s.find_child("vista_carte", true, false) as Button).pressed.emit()
+			var squadra := s as SchermataUtSquadra
+			ok("una rosa grande si costruisce in più fotogrammi", squadra._righe.in_corso())
+			for vista in ["tabella", "carte"]:
+				(s.find_child("vista_" + vista, true, false) as Button).pressed.emit()
+			for i in 300:
+				if not squadra._righe.in_corso():
+					break
+				await albero.process_frame
+			uguale("i cambi rapidi conservano una sola copia di ogni carta", col.size(), s.find_children("carta_*", "Button", true, false).size())
+			col.resize(iniziali)
 		if p.ends_with("ut_negozio.tscn"):
 			ok("Skin si apre dal Negozio", _premi(s, "Skin"))
 			await albero.process_frame

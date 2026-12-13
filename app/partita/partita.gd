@@ -547,7 +547,7 @@ func _process(delta: float) -> void:
 	if segnalazione != null:
 		segnalazione.fotogramma(dt)
 	if not misura:
-		fisici.fotogramma(ComandiFisici.leggi_controller())
+		fisici.fotogramma(fisici.leggi_controller())
 	sessione.fotogramma(dt, self)
 	if carriera and not sim.g.recorded and (primi == null or not primi.attivo()):
 		Sospensione.controlla_punto(CarrieraApp.sv, sim)   # PWA: capturePointCheckpoint
@@ -629,7 +629,7 @@ func _fotogramma_invasione(dt: float) -> bool:
 		return false
 	gesti.tempo_scena = scena.t
 	if scena.pronto():
-		fisici.fotogramma(ComandiFisici.leggi_controller())
+		fisici.fotogramma(fisici.leggi_controller())
 	elif gesti.drag != null:
 		_azzera_gesti()
 		sessione.comando("alto", [false])

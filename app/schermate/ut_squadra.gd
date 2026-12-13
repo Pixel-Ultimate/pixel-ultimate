@@ -3,6 +3,7 @@ extends GuscioSchermata
 ## Rosa di Ultimate Team a carte o in tabella. Dal dettaglio si gestiscono il posto da titolare, la vendita e i potenziamenti.
 
 static var vista: String = "carte"
+var _righe := CostruzioneProgressiva.new()
 var _scorrimento: ScrollContainer
 var _msg: String = ""
 
@@ -20,6 +21,7 @@ func _ready() -> void:
 		UltimateTeam.auto(UtApp.ut)
 		salva_e_continua(UtApp.salva, _mostra))
 	_testata.add_child(migliori)
+	add_child(_righe)
 	_mostra()
 
 
@@ -56,6 +58,14 @@ func _mostra() -> void:
 	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scorri.add_child(lista)
 	var indici: Array = _ordinati(col)
+	# Al ritorno servono subito tutte le righe per ripristinare lo scorrimento.
+	if posizione == 0 and indici.size() > 20:
+		_righe.avvia(indici.size(), func(k: int) -> bool:
+			lista.add_child(_giocatore(ut, indici[k]))
+			return true, 8)
+		return
+	if _righe.in_corso():
+		_righe.avvia(0, Callable())
 	for i in indici:
 		lista.add_child(_giocatore(ut, i))
 	if posizione > 0:

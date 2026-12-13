@@ -160,7 +160,23 @@ static func _aggiungi_club(n: Variant) -> void:
 
 ## Un'unita' in piu' a tutte le statistiche (fino a 99) finche' l'Overall non arriva al minimo delle carte dei pacchetti.
 static func _alza_al_minimo(c: Dictionary) -> void:
+	# I pesi sommano a uno. Finché nessuna statistica supera 99,
+	# si possono accorpare gli incrementi lasciando l'ultimo arrotondamento
+	# al calcolo esatto. Con valori frazionari resta il percorso ordinario.
 	var giri: int = 0
+	if int(c["ovr"]) < OVR_MINIMO - 2:
+		var salto: int = mini(59, OVR_MINIMO - int(c["ovr"]) - 1)
+		for k in Overall.KEYS:
+			var v: Variant = c["s"][k]
+			if not v is int:
+				salto = 0
+				break
+			salto = mini(salto, 99 - int(v))
+		if salto > 0:
+			for k in Overall.KEYS:
+				c["s"][k] += salto
+			c["ovr"] = Overall.ovr(c)
+			giri = salto
 	while int(c["ovr"]) < OVR_MINIMO and giri < 60:
 		for k in Overall.KEYS:
 			c["s"][k] = mini(99, int(c["s"][k]) + 1)

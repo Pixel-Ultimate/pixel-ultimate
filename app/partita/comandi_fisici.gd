@@ -31,12 +31,20 @@ var _viva: bool = false             # una carica avviata da qui
 var _scatto: bool = false
 var _ultimo_ang: Variant = null
 var _ultimo_t: float = 0.0
+var _dispositivo: int = -1
 var _guidava: bool = false          # difesa manuale guidata da tastiera o stick
 
 
 func _init(sessione: SessioneMotore, g: GestiPartita) -> void:
 	ses = sessione
 	gesti = g
+	_aggiorna_dispositivo()
+	Input.joy_connection_changed.connect(_aggiorna_dispositivo)
+
+
+func _aggiorna_dispositivo(_id: int = -1, _connesso: bool = false) -> void:
+	var collegati: Array = Input.get_connected_joypads()
+	_dispositivo = -1 if collegati.is_empty() else int(collegati[0])
 
 
 func _g() -> StatoPartita:
@@ -242,11 +250,10 @@ func tasto(e: InputEventKey) -> bool:
 
 
 ## Lo stato del primo controller collegato: {stick (Vector2), lancio, alto, y, lb}; vuoto senza controller.
-static func leggi_controller() -> Dictionary:
-	var collegati: Array = Input.get_connected_joypads()
-	if collegati.is_empty():
+func leggi_controller() -> Dictionary:
+	if _dispositivo < 0:
 		return {}
-	var d: int = collegati[0]
+	var d: int = _dispositivo
 	var v: Vector2 = Vector2(Input.get_joy_axis(d, JOY_AXIS_LEFT_X), Input.get_joy_axis(d, JOY_AXIS_LEFT_Y))
 	if Input.is_joy_button_pressed(d, JOY_BUTTON_DPAD_LEFT):
 		v.x = -1.0

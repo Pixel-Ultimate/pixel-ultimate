@@ -130,3 +130,15 @@ func test_campioni_versione_1() -> void:
 	Allenamento.carica()
 	ok("campione dei progressi v1 letto da Allenamento", Allenamento.progressi["lv"] == 3 and Allenamento.progressi["best"]["pass"] == 12 and typeof(Allenamento.progressi["lv"]) == TYPE_INT)
 	Allenamento.percorso = Allenamento.PERCORSO
+
+
+func test_compatto_stessa_impronta() -> void:
+	_pulisci()
+	var dati: Dictionary = {"squad": [{"st": 50.0, "campioni": [0.1 + 0.2, 1.0 / 7.0, -8.0, 0, "à\"}"]}], "ok": true}
+	var normale: Dictionary = JSON.parse_string(Salvataggi.prepara("carriera", dati, 1))
+	var compatto: String = Salvataggi.prepara("carriera", dati, 1, "build\"}", true)
+	uguale("la scrittura compatta ha la stessa impronta", normale["sha256"], JSON.parse_string(compatto)["sha256"])
+	uguale("il file compatto passa la verifica prima della rotazione", OK, Salvataggi.scrivi_preparato("carriera", P, compatto, 1))
+	var r: Dictionary = Salvataggi.leggi("carriera", P, 1)
+	ok("il formato compatto conserva i dati esatti", r["ok"] and Js.interi(r["contenuto"]) == Js.interi(dati))
+	_pulisci()

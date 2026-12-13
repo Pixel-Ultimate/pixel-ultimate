@@ -5,6 +5,9 @@ extends RefCounted
 ## fino a 16 giocatori; poi si sposta il livello di tutti tranne le stelle finche' la media dei 7 migliori e' quella del club. `stagione` e' SV.season (le stelle invecchiano di una stagione per stagione).
 ## Le rose delle leghe femminili (womenRoster) sono in `RoseDonne`.
 
+# Indici delle tabelle fisse, nello stesso ordine dei dati originali.
+static var _esclusi: Dictionary = {}
+static var _stelle_per_club: Dictionary = {}
 static var _dual: Dictionary = {}
 static var _key_club: Dictionary = {}
 static var _key_club_pronto: bool = false
@@ -26,10 +29,10 @@ static func ln_dual(sur: String, nm: String) -> int:
 
 ## LN_OUT: chi non compare nei club europei.
 static func ln_out(k: String) -> bool:
-	for n in Dati.leghe()["out"]:
-		if GiocatoriVeri.name_key(str(n)) == k:
-			return true
-	return false
+	if _esclusi.is_empty():
+		for n in Dati.leghe()["out"]:
+			_esclusi[GiocatoriVeri.name_key(str(n))] = true
+	return _esclusi.has(k)
 
 
 ## PWA: lnCtxOvr(k). L'Overall che un giocatore ha davvero nel suo club europeo (0 se non gioca in Europa). I nomi comuni non si uniscono.
@@ -98,10 +101,13 @@ static func ln_roster(club: String, seed_str: String, opt: Dictionary, stagione:
 	var P: float = float(opt["p"]) if opt.has("p") else float(B["p"])
 	var rg: Rng = Rng.new(Js.hash_str(seed_str + "|lnr|" + club))
 	var specs: Array = []
-	var stelle: Array = Dati.stelle()
-	for r in stelle:
-		if leghe["star_club"].get(chiave_stella(r)) == club:
-			specs.append({"k": "s", "row": r})
+	if _stelle_per_club.is_empty():
+		for r in Dati.stelle():
+			var nome: Variant = leghe["star_club"].get(chiave_stella(r))
+			if nome != null:
+				_stelle_per_club.get_or_add(nome, []).append(r)
+	for r in _stelle_per_club.get(club, []):
+		specs.append({"k": "s", "row": r})
 	var star: Dictionary = {}
 	for s in specs:
 		star[GiocatoriVeri.name_key(str(s["row"][1]) + " " + str(s["row"][0]))] = true   # chi e' gia' una stella non si ripete dalle tabelle

@@ -15,6 +15,7 @@ var sc: Scena
 var campo: DisegnoCampo
 var _t: Dictionary = {}
 var _fol: Dictionary = {}
+var _colori_staff: Dictionary = {}
 var _sprite_cache: Dictionary = {}
 
 
@@ -59,12 +60,18 @@ func segui_x(k: String, off: float, v: float) -> float:
 
 ## PWA: crewMap(h,jacket). I colori di una persona dello staff: giacca della squadra (o nera per la TV), pelle e capelli dal numero.
 func mappa_staff(h: int, giacca: String) -> Dictionary:
+	var chiave: Array = [h % 4, (h >> 3) % 5, giacca]
+	if _colori_staff.has(chiave):
+		return _colori_staff[chiave]
 	var m: Dictionary = (_sp()["crew_p"] as Dictionary).duplicate()
 	m["s"] = Pubblico.FAN_S[h % 4]
 	m["h"] = Pubblico.HAIR_C[(h >> 3) % 5]
 	m["j"] = giacca
 	m["b"] = giacca
 	m["B"] = sc.shade(giacca, 0.3)
+	m.make_read_only()
+	if _colori_staff.size() < 128:
+		_colori_staff[chiave] = m
 	return m
 
 
@@ -75,18 +82,17 @@ func _spr(nome: String, x: float, y: float, m: Dictionary, fl: bool = false) -> 
 	if not (sc.p.tela is CanvasItem):
 		Ombre16.spr_shade(sc.p, x, y, rows, m, fl)
 		return
-	var chiave: String = nome + "|" + str(fl) + "|"
-	var ks: Array = m.keys()
-	ks.sort()
-	for k in ks:
-		chiave += str(k) + str(m[k]) + ","
+	var chiave: Array = [nome, fl, m]
 	var e: Variant = _sprite_cache.get(chiave)
 	if e == null:
 		var reg: RegistroDisegno = RegistroDisegno.new()
 		Ombre16.spr_shade(Pittore.new(reg), 0, 0, rows, m, fl)
 		e = _texture_da_registro(reg)
-		if _sprite_cache.size() > 600:
-			_sprite_cache.clear()
+		if _sprite_cache.size() >= 600:
+			_sprite_cache.erase(_sprite_cache.keys()[0])
+		# La chiave conservata non deve seguire cambiamenti della tavolozza.
+		if not m.is_read_only():
+			chiave[2] = m.duplicate()
 		_sprite_cache[chiave] = e
 	if e["tex"] != null:
 		(sc.p.tela as CanvasItem).draw_texture(e["tex"], Vector2(Scena.ri(x) + e["ox"], Scena.ri(y) + e["oy"]))

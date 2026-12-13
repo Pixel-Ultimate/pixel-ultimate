@@ -3,6 +3,11 @@ extends RefCounted
 ## I pezzi grafici del Mercato (PWA: .mcard, .rchk e i dettagli .mdt di renderMarket): disegnano, non decidono nulla. I pulsanti `dettagli`, `compra` e
 ## `osserva` si collegano da chi li chiede.
 
+# Stili immutabili condivisi fra le carte (tre ruoli).
+static var _bordi: Dictionary = {}
+static var _cornice: StyleBoxFlat
+static var _scarto: StyleBoxFlat
+
 const LARGA: float = 240.0   # PWA: .mgrid, colonne di almeno 250px
 const FONDO: Color = Color("#374f70")
 
@@ -21,11 +26,13 @@ static func carta(c: Dictionary) -> PanelContainer:
 	var p: PanelContainer = PanelContainer.new()
 	p.custom_minimum_size = Vector2(LARGA, 0)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var stile: StyleBoxFlat = TemaPixel.riquadro(FONDO, Color(CartaGiocatore.COL_RUOLO.get(pos, "#2f7bff")), 2, Vector2(8, 7))
-	stile.shadow_color = Color.BLACK
-	stile.shadow_size = 1
-	stile.shadow_offset = Vector2(0, 3)
-	p.add_theme_stylebox_override("panel", stile)
+	if not _bordi.has(pos):
+		var stile: StyleBoxFlat = TemaPixel.riquadro(FONDO, Color(CartaGiocatore.COL_RUOLO.get(pos, "#2f7bff")), 2, Vector2(8, 7))
+		stile.shadow_color = Color.BLACK
+		stile.shadow_size = 1
+		stile.shadow_offset = Vector2(0, 3)
+		_bordi[pos] = stile
+	p.add_theme_stylebox_override("panel", _bordi[pos])
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 5)
 	p.add_child(v)
@@ -33,7 +40,9 @@ static func carta(c: Dictionary) -> PanelContainer:
 	testa.add_theme_constant_override("separation", 8)
 	v.add_child(testa)
 	var cornice: PanelContainer = PanelContainer.new()
-	cornice.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color(0, 0, 0, 0.25), Color.BLACK, 2, Vector2.ZERO))
+	if _cornice == null:
+		_cornice = TemaPixel.riquadro(Color(0, 0, 0, 0.25), Color.BLACK, 2, Vector2.ZERO)
+	cornice.add_theme_stylebox_override("panel", _cornice)
 	cornice.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	cornice.add_child(Ritratti.controllo(c["volto"], 56, sv.team))
 	testa.add_child(cornice)
@@ -69,7 +78,9 @@ static func carta(c: Dictionary) -> PanelContainer:
 	if c.has("scarto"):
 		var d: int = c["scarto"]
 		var cambio: Label = _fisso("%s %s%d su %s" % ["▲" if d > 0 else ("▼" if d < 0 else "="), "+" if d > 0 else "", d, c["al_posto_di"]], 14, Color("#8cf0a8") if d > 0 else (Color("#ff8a8d") if d < 0 else TemaPixel.INK))
-		cambio.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#1d293c"), Color.BLACK, 2, Vector2(6, 1)))
+		if _scarto == null:
+			_scarto = TemaPixel.riquadro(Color("#1d293c"), Color.BLACK, 2, Vector2(6, 1))
+		cambio.add_theme_stylebox_override("normal", _scarto)
 		dati.add_child(cambio)
 	var soldi: HBoxContainer = HBoxContainer.new()
 	v.add_child(soldi)
