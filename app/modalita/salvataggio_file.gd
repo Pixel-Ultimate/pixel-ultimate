@@ -122,7 +122,7 @@ static func _forma_altra(chiave: String, d: Variant) -> bool:
 				return false
 			var n: int = d["size"]
 			var club: Array = Torneo.club()
-			if not d.get("len") is int or not d["len"] in [7, 11, 15] or d["res"].size() != d["rounds"].size() - (1 if d["st"] == "play" else 0):
+			if not d.get("len") is int or not Durata.salvata_valida(d["len"]) or d["res"].size() != d["rounds"].size() - (1 if d["st"] == "play" else 0):
 				return false
 			for i in d["rounds"].size():
 				var turno: Variant = d["rounds"][i]

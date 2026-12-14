@@ -129,3 +129,20 @@ func _pulisci(cartella: String) -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(cartella))
 	for f in DirAccess.get_files_at(cartella):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(cartella + f))
+
+
+## Un torneo a 5, 7 o 9 punti (e uno vecchio a 11 o 15) entra nel file di backup; una durata che il gioco non conosce no.
+func test_durate_del_torneo() -> void:
+	var torneo_prima: String = Torneo.percorso
+	Torneo.percorso = PROVA + "durate/torneo.json"
+	for n in Durata.METE:
+		Torneo.crea(Rng.new(5), "BFD La Fotta Offence", 8, "lg", 0, n)
+		ok("un torneo a %d punti entra nel backup" % n, int(Torneo.attuale["len"]) == n and SalvataggioFile._forma_altra("torneo", Torneo.attuale.duplicate(true)))
+	var vecchio: Dictionary = Torneo.attuale.duplicate(true)
+	vecchio["len"] = 15
+	ok("anche un torneo di una versione precedente, a 15 punti", SalvataggioFile._forma_altra("torneo", vecchio))
+	vecchio["len"] = 12
+	ok("una durata sconosciuta no", not SalvataggioFile._forma_altra("torneo", vecchio))
+	Torneo.attuale = {}
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(Torneo.percorso))
+	Torneo.percorso = torneo_prima

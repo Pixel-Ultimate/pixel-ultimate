@@ -36,6 +36,7 @@ func test_sospendi_e_riprendi() -> void:
 	CarrieraApp.nuova("BFD La Fotta Offence", 1)
 	fumetti_gia_visti(CarrieraApp.sv)
 	var sv: StatoCarriera = CarrieraApp.sv
+	sv.d["len"] = 9   # una durata nuova (5/7/9): la partita sospesa deve riaprirsi e il backup essere valido
 	Sponsor.sp_choose(sv, 1)
 	# una partita in corso
 	PartitaApp.carriera_attiva = true

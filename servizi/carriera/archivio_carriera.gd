@@ -136,7 +136,7 @@ static func _forma_valida(d: Dictionary) -> bool:
 		return true
 	if not sospesa is Dictionary or not sospesa.get("tg") is int or not Sospensione.completa(sospesa):
 		return false
-	if not sospesa["tg"] in [7, 11, 15]:
+	if not Durata.salvata_valida(int(sospesa["tg"])):   # anche 5 e 9: una partita sospesa a quelle durate deve riaprirsi
 		return false
 	if sospesa.get("v", 1) == 1:
 		return true
