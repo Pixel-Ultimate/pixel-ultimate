@@ -40,14 +40,14 @@ func test_mondo_a_parte() -> void:
 	var sv: StatoCarriera = StatoCarriera.new()
 	sv.d["lk"] = "IM"
 	var club: Array = Mondo.all_clubs(sv)
-	ok("una carriera Mixed vede solo club Mixed", club.size() == 30 and club.all(func(n: String) -> bool: return Mondo.club_mixed(n)), str(club.size()))
+	ok("una carriera Mixed vede solo club Mixed", club.size() == (Dati.mixed()["cl"]["IM"] as Array).size() + (Dati.mixed()["cl"]["UM"] as Array).size() and club.all(func(n: String) -> bool: return Mondo.club_mixed(n)), str(club.size()))
 	sv.d["lk"] = ""
 	ok("una carriera Open non vede club Mixed", not Mondo.all_clubs(sv).any(func(n: String) -> bool: return Mondo.club_mixed(n)))
 
 
 func test_rose() -> void:
 	var corte: Array[String] = []
-	for r in Dati.mixed()["cl"]["IM"]:
+	for r in Dati.mixed()["cl"]["IM"] + Dati.mixed()["cl"]["UM"]:
 		var club: String = r[0]
 		var rosa: Array = Mondo.q_roster(club, 7, 1)
 		var donne: int = rosa.filter(func(g: Dictionary) -> bool: return bool(g["f"])).size()
@@ -61,6 +61,22 @@ func test_rose() -> void:
 	ok("una giocatrice vera tiene genere e ruolo delle liste", bool(vera["f"]) and vera.get("pos") == "D")
 	uguale("stesso seme, stessa rosa", var_to_str(Mondo.q_roster("UFO B", 7, 1)), var_to_str(Mondo.q_roster("UFO B", 7, 1)))
 	vicino("la forza di BFD Mix White resta vicina a quella delle liste", 84.7, Potenza.roster_power(Mondo.q_roster("BFD Mix White", 7, 1)), 6.0)
+
+
+## USA Mixed: 48 club in 8 gironi; i club con pochi nomi noti si completano con i «posti» delle liste (ruolo e Overall dati, nomi americani).
+func test_usa() -> void:
+	uguale("48 club USA Mixed", 48, (Dati.mixed()["cl"]["UM"] as Array).size())
+	var posti: Dictionary = Dati.mixed()["posti"]
+	var club: String = posti.keys()[0]
+	var rosa: Array = Mondo.q_roster(club, 7, 1)
+	var inventati: Array = rosa.filter(func(g: Dictionary) -> bool: return bool(g.get("gen", false)))
+	var vere: int = (Dati.mixed()["pl"]["UM"] as Dictionary).get(club, []).size()
+	ok("%s: i posti diventano giocatori inventati" % club, inventati.size() >= mini((posti[club] as Array).size(), RosaLinee.SQ_MAX - vere))
+	var donne: int = inventati.filter(func(g: Dictionary) -> bool: return bool(g["f"])).size()
+	ok("gli inventati sono divisi tra uomini e donne", absi(donne * 2 - inventati.size()) <= 3, "%d donne su %d" % [donne, inventati.size()])
+	vicino("la forza resta quella delle liste", float(FormatiLeghe.by()[club]["p"]), Potenza.roster_power(rosa), 6.0)
+	ok("nomi americani", inventati.all(func(g: Dictionary) -> bool: return (Dati.usa()["ln"] as Array).has(str(g["label"]).get_slice(" ", str(g["label"]).get_slice_count(" ") - 1))))
+	ok("Robin Meyers e' in rosa come uomo (fonte trovata)", Mondo.q_roster("Mischief", 7, 1).any(func(g: Dictionary) -> bool: return g["label"] == "Robin Meyers" and not bool(g["f"])))
 
 
 func test_mancanti() -> void:

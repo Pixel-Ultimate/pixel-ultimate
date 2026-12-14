@@ -3,13 +3,14 @@
 
 Due passi, come per gli altri dati: le liste CSV sono quelle che si leggono e si correggono a mano (mai il JSON).
 
-  python3 tools/dati/mixed.py importa Pixel_Ultimate_Mixed_vN.xlsx   # foglio -> docs/dati/mixed-*.csv (serve openpyxl)
+  python3 tools/dati/mixed.py importa Pixel_Ultimate_Mixed_vN.xlsx   # foglio -> docs/dati/mixed-*.csv (serve openpyxl; un .ods si converte prima in .xlsx)
   python3 tools/dati/mixed.py genera                                 # docs/dati/mixed-*.csv -> dati/json/mixed.json
 
 Dei giocatori reali entrano solo nome, ruolo, Overall, genere (serve alla regola 4-3 del Mixed) ed eta' quando il gioco
 la conosce gia' da un'altra rosa. Le statistiche del foglio non entrano: le ricava il gioco da ruolo e Overall, come per
-tutte le altre rose. Il genere non si indovina dal nome: dove il foglio non lo dice resta vuoto e il giocatore non entra
-finche' qualcuno non lo scrive nella lista (il comando `genera` li elenca).
+tutte le altre rose. Il genere viene dalla colonna «Categoria M/F» del foglio; dove il foglio dice «Da verificare» lo da'
+la lista docs/dati/mixed-genere-stime-2026.csv (stime dal nome, su richiesta del proprietario). Nella lista delle rose la
+colonna «verifica» ricorda chi va ancora controllato: e' solo per chi corregge i dati, nel gioco non compare.
 """
 
 import csv
@@ -25,6 +26,7 @@ CARTELLA = os.path.join(RADICE, "docs", "dati")
 CLUB_CSV = os.path.join(CARTELLA, "mixed-club-2026.csv")
 ROSE_CSV = os.path.join(CARTELLA, "mixed-rose-2026.csv")
 POSTI_CSV = os.path.join(CARTELLA, "mixed-posti-2026.csv")
+STIME_CSV = os.path.join(CARTELLA, "mixed-genere-stime-2026.csv")
 USCITA = os.path.join(RADICE, "dati", "json", "mixed.json")
 
 # Le particelle restano attaccate al cognome («De Rieck», «Van Engeland»), come nelle rose del gioco.
@@ -117,18 +119,29 @@ def _nomi_club(club_foglio):
     return out
 
 
+def _stime():
+    """(lega, squadra del foglio, atleta) -> (genere, verifica) dalla lista delle stime."""
+    if not os.path.exists(STIME_CSV):
+        return {}
+    return {(r["lega"], r["squadra"], r["atleta"]): (r["genere"], r["verifica"]) for r in _leggi(STIME_CSV)}
+
+
 def importa(foglio):
     import openpyxl  # solo per questo passo: pip install openpyxl
 
     wb = openpyxl.load_workbook(foglio, data_only=True)
     noti = _nomi_noti()
+    stime = _stime()
     club = []
+    hc = [x.value for x in wb["Club"][1]]
     for r in wb["Club"].iter_rows(min_row=2, values_only=True):
         if not r[0]:
             continue
-        lega = "UM" if r[0] == "USA" else "IM"
-        serie = "USA" if lega == "UM" else ("A" if r[0] == "Serie A" else "B")
-        club.append({"lega": lega, "serie": serie, "pos": r[1], "foglio": r[2], "potenza": r[7], "copertura": r[5]})
+        d = dict(zip(hc, r))
+        lega = "UM" if d["Serie"] == "USA" else "IM"
+        serie = "USA" if lega == "UM" else ("A" if d["Serie"] == "Serie A" else "B")
+        potenza = d.get("Potenza v3", d.get("Potenza"))
+        club.append({"lega": lega, "serie": serie, "pos": d["Pos."], "foglio": d["Squadra"], "potenza": potenza, "copertura": d["Copertura"]})
     nomi = _nomi_club([(c["lega"], c["foglio"]) for c in club])
     for c in club:
         c["squadra"] = nomi[(c["lega"], c["foglio"])]
@@ -138,26 +151,27 @@ def importa(foglio):
         ws = wb[nome_foglio]
         h = [x.value for x in ws[1]]
         for r in ws.iter_rows(min_row=2, values_only=True):
-            if not r[1]:
+            d = dict(zip(h, r))
+            if not d.get("Squadra") or not d.get("Atleta"):
                 continue
-            sur, nm, eta = _dividi(str(r[2]).strip(), noti)
-            genere = ""
-            if "Cat. CIU" in h and r[h.index("Cat. CIU")] in ("M", "F"):
-                genere = r[h.index("Cat. CIU")]
-            elif "Genere" in h and r[h.index("Genere")] in ("M", "F"):
-                genere = r[h.index("Genere")]
-            elif "Lega gioco" in h and r[h.index("Lega gioco")] in ("IW", "UW"):
-                genere = "F"   # e' nella rosa di un club Women del gioco
-            rose.append({"lega": lega, "squadra": per_foglio[(lega, r[1])], "cognome": sur, "nome": nm, "ruolo": r[3], "ovr": int(r[4]), "genere": genere, "eta": eta})
+            atleta = str(d["Atleta"]).strip()
+            sur, nm, eta = _dividi(atleta, noti)
+            genere = d.get("Categoria M/F") if d.get("Categoria M/F") in ("M", "F") else ""
+            verifica = "da verificare" if d.get("Riscontro M/F") == "Da verificare" else ""
+            if not genere and (lega, d["Squadra"], atleta) in stime:
+                genere, verifica = stime[(lega, d["Squadra"], atleta)]
+            rose.append({"lega": lega, "squadra": per_foglio[(lega, d["Squadra"])], "cognome": sur, "nome": nm, "ruolo": d["Ruolo"], "ovr": int(d["OVR"]),
+                         "genere": genere, "eta": eta, "verifica": verifica})
     posti = []
     for r in wb["Posti USA"].iter_rows(min_row=2, values_only=True):
         if r[0]:
             posti.append({"lega": "UM", "squadra": per_foglio[("UM", r[0])], "ruolo": r[2], "ovr": int(r[3])})
     os.makedirs(CARTELLA, exist_ok=True)
     _scrivi(CLUB_CSV, ["lega", "serie", "pos", "squadra", "foglio", "potenza", "copertura"], club)
-    _scrivi(ROSE_CSV, ["lega", "squadra", "cognome", "nome", "ruolo", "ovr", "genere", "eta"], rose)
+    _scrivi(ROSE_CSV, ["lega", "squadra", "cognome", "nome", "ruolo", "ovr", "genere", "eta", "verifica"], rose)
     _scrivi(POSTI_CSV, ["lega", "squadra", "ruolo", "ovr"], posti)
-    print("Scritte %d squadre, %d giocatori, %d posti in %s" % (len(club), len(rose), len(posti), os.path.relpath(CARTELLA, RADICE)))
+    n_ver = sum(1 for r in rose if r["verifica"])
+    print("Scritte %d squadre, %d giocatori (%d con il genere da verificare), %d posti in %s" % (len(club), len(rose), n_ver, len(posti), os.path.relpath(CARTELLA, RADICE)))
 
 
 def _scrivi(percorso, campi, righe):
@@ -182,8 +196,8 @@ DEF = {
                      {"id": "B", "name": "Serie B", "k": 1, "comps": 1, "pools": 1, "fin": [{"f": 2, "t": 5, "m": "k4"}]}]},
     "UM": {"id": "UM", "cc": "USA Mixed", "de": "USA Mixed", "name": "USA · Mixed", "x": True, "eu": 0, "mv": [],
            "sub": "USA Mixed Club · 48 squadre",
-           "txt": "Club statunitensi Mixed 2026, nell'ordine di Frisbee Rankings. Girone unico di sola andata, playoff fra le prime 8.",
-           "tiers": [{"id": "N1", "name": "Mixed Club", "k": 1.65, "comps": 1, "pools": 1, "fin": [{"f": 1, "t": 8, "m": "c8"}]}]},
+           "txt": "Club statunitensi Mixed 2026. Girone unico da 48 squadre: 8 partite a testa, poi quarti di finale fra le prime 8. Niente promozioni né retrocessioni.",
+           "tiers": [{"id": "N1", "name": "Mixed Club", "k": 1.65, "comps": 1, "pools": 1, "groupGames": 8, "fin": [{"f": 1, "t": 8, "m": "c8"}]}]},
 }
 
 
