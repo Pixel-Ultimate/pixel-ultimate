@@ -49,9 +49,15 @@ static func _car_diff_dinamica(sv: StatoCarriera) -> Dictionary:
 	d["name"] = "Dinamica · %s" % dyn_nome(p)
 	d["txt"] = CAR_DIFF[DYN]["txt"]
 	d["plus"] = Difficolta.plus(l)
+	d["plus_sim"] = Difficolta.plus_sim(l)   # nelle partite simulate il bonus si ferma a quello di Estrema
 	d["liv"] = l
 	d["dyn"] = true
 	return d
+
+
+## Il bonus delle avversarie nelle partite simulate (e nella previsione del bilancio): con le difficolta' fisse e' `plus`, in Dinamica si ferma a Estrema.
+static func plus_simulata(cd: Dictionary) -> float:
+	return float(cd.get("plus_sim", cd["plus"]))
 
 
 ## Il contatore della Dinamica. Senza `dynP` (carriera mai giocata in Dinamica) vale il livello della difficolta' fissa scelta, o Medio.

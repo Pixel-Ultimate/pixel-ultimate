@@ -8,7 +8,9 @@ const ESTREMA: float = 3.0
 const TETTO: float = 8.0
 const PLUS_OLTRE: float = 1.2   # statistiche avversarie in piu' per ogni livello oltre Estrema: +12 a Estrema +5 (Preparazione.opp_boost tiene il massimo a 99)
 const CINE_DK_TETTO: float = 0.5   # barra di stacco e tuffo a Estrema +5 (Estrema: 0,6)
-const SIM_DIFF_OLTRE: float = -1.2   # partite simulate: forza in meno per ogni livello oltre Estrema (-9,9 a Estrema +5)
+## Fino a che livello le partite simulate seguono la Dinamica: oltre, restano a quel livello. Estrema (3) = lo svantaggio piu' alto che gia' hanno le difficolta' fisse:
+## una squadra +10 vince il 51% delle partite, una +15 il 96%. Per renderle piu' morbide basta abbassare questo numero (a 2, Difficile, una squadra +8 vince il 68%).
+const SIM_LIVELLO_MAX: float = 3.0
 const RISCHIO_MAX: float = 4.0   # il rischio dei possessi rapidi smette di crescere a Estrema +1
 ## IA a Estrema +5. Le chiavi che mancano (think, pat, adapt, sw) restano quelle di Estrema.
 const DIFF_AI_OLTRE: Dictionary = {"noise": 0.6, "wander": 0.5, "sprint": 0.16, "hb": 1.3, "mark": 0.5, "smart": 1.7, "poach": 1.5, "react": 0.6}
@@ -34,10 +36,16 @@ static func plus(l: float) -> float:
 	return scala(Punto.DIFF_PLUS, l, float(Punto.DIFF_PLUS[Punto.DIFF_PLUS.size() - 1]) + PLUS_OLTRE * (TETTO - ESTREMA))
 
 
-## Il vantaggio delle avversarie nelle partite simulate (PartiteSimulate.SIM_DIFF, poi -1,2 per livello oltre Estrema).
+## Le partite simulate NON seguono la Dinamica oltre Estrema: da Facile a Estrema valgono come le difficolta' fisse (si interpola), poi restano a Estrema.
+## Una squadra molto piu' forte non deve trovarsi quasi senza possibilita' in una partita che non si gioca (SIM_LIVELLO_MAX: svantaggio totale al massimo 9,9 punti di forza).
+## La correzione dell'IA (PartiteSimulate.SIM_DIFF) al livello `l`.
 static func sim_diff(l: float) -> float:
-	var tab: Array = PartiteSimulate.SIM_DIFF
-	return scala(tab, l, float(tab[tab.size() - 1]) + SIM_DIFF_OLTRE * (TETTO - ESTREMA))
+	return scala(PartiteSimulate.SIM_DIFF, minf(l, SIM_LIVELLO_MAX))
+
+
+## Il bonus alle statistiche delle avversarie nelle partite simulate: quello della Dinamica fino a `SIM_LIVELLO_MAX`, poi fermo (a Estrema: +6).
+static func plus_sim(l: float) -> float:
+	return plus(minf(l, SIM_LIVELLO_MAX))
 
 
 ## I parametri dell'IA avversaria (le righe di Punto.DIFF_AI) al livello `l`.

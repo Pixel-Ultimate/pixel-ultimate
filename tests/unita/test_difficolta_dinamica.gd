@@ -61,7 +61,9 @@ func test_interpolazione_e_tetto() -> void:
 		and Difficolta.scala(Stacco.CINE_DK, 5.0, Difficolta.CINE_DK_TETTO) < float(Stacco.CINE_DK[3]))
 	ok("pull e morale oltre Estrema restano quelli di Estrema", Difficolta.scala(ComandiGiocatore.PM_SPD_APP, 6.0) == float(ComandiGiocatore.PM_SPD_APP[3])
 		and Difficolta.scala(MoralePartita.PIU, 8.0) == float(MoralePartita.PIU[3]))
-	ok("le partite simulate arrivano a -9,9 a Estrema +5", is_equal_approx(Difficolta.sim_diff(Difficolta.TETTO), -9.9), str(Difficolta.sim_diff(Difficolta.TETTO)))
+	ok("le partite simulate oltre Estrema restano a Estrema: correzione -3,9 e bonus +6, come la difficolta' fissa", is_equal_approx(Difficolta.sim_diff(Difficolta.TETTO), -3.9) and is_equal_approx(Difficolta.sim_diff(5.0), -3.9)
+		and is_equal_approx(Difficolta.plus_sim(Difficolta.TETTO), 6.0) and is_equal_approx(Difficolta.plus_sim(4.0), 6.0))
+	ok("fino a Estrema le simulate seguono la Dinamica: a Medio e mezzo il bonus e' fra +2 e +4", Difficolta.plus_sim(1.5) > 2.0 and Difficolta.plus_sim(1.5) < 4.0 and Difficolta.sim_diff(1.5) < -1.5 and Difficolta.sim_diff(1.5) > -2.7)
 	var g: StatoPartita = StatoPartita.new()
 	Difficolta.applica(g, 7.0)
 	ok("il rischio dei possessi rapidi si ferma a Estrema +1", Difficolta.rischio(g) == Difficolta.RISCHIO_MAX)
@@ -115,3 +117,17 @@ func test_car_diff() -> void:
 	var pwa: Dictionary = Forza.car_diff(_carriera({"diff": "dyn", "dynP": 15}))
 	RegolePwa.solo_pwa = false
 	ok("nelle prove di parita' la Dinamica non esiste: vale Facile", pwa["ai"] == 0 and not pwa.has("dyn") and float(pwa["plus"]) == 0.0, str(pwa))
+
+
+## Una squadra molto piu' forte non deve ritrovarsi senza possibilita' in una partita simulata: a Estrema +5 lo svantaggio totale e' quello di Estrema (9,9),
+## quindi con +10 di forza si vince una partita su due e con +15 quasi sempre; con +8 resta una probabilita' vera (oltre il 20%).
+func test_simulate_non_diventano_impossibili() -> void:
+	var cd: Dictionary = Forza.car_diff(_carriera({"diff": "dyn", "dynP": Forza.DYN_MAX}))
+	var totale: float = Forza.plus_simulata(cd) - Difficolta.sim_diff(float(cd["liv"]))
+	ok("a Estrema +5 lo svantaggio totale nelle simulate e' quello di Estrema: 9,9", is_equal_approx(totale, 9.9), str(totale))
+	var chance: Callable = func(forza_in_piu: float) -> float: return PartiteSimulate.match_win_p(PartiteSimulate.sim_point_p(forza_in_piu - totale), 7)
+	ok("con +8 di forza la partita a 7 punti si vince almeno una volta su cinque", chance.call(8.0) > 0.2, str(chance.call(8.0)))
+	ok("con +10 una su due, con +15 quasi sempre", chance.call(10.0) > 0.45 and chance.call(15.0) > 0.9, "%s %s" % [chance.call(10.0), chance.call(15.0)])
+	var oltre: Dictionary = Forza.car_diff(_carriera({"diff": "dyn", "dynP": Forza.DYN_MAX}))
+	var fissa: Dictionary = Forza.car_diff(_carriera({"diff": "xtr"}))
+	ok("e' lo stesso svantaggio della Estrema fissa; in partita giocata invece le avversarie restano a +12", is_equal_approx(totale, Forza.plus_simulata(fissa) - Difficolta.sim_diff(3.0)) and is_equal_approx(float(oltre["plus"]), 12.0))
