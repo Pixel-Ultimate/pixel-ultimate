@@ -32,7 +32,7 @@ func test_opzioni() -> void:
 	albero.root.add_child(s)
 	await albero.process_frame
 	var diff: Array = s.find_children("diff_*", "Button", true, false)
-	ok("le quattro difficolta' si vedono e si possono scegliere", diff.size() == 4 and diff.all(func(b: Node) -> bool: return not (b as Button).disabled), str(diff.size()))
+	ok("le quattro difficolta' fisse e la Dinamica si vedono e si possono scegliere", diff.size() == 5 and diff.all(func(b: Node) -> bool: return not (b as Button).disabled), str(diff.size()))
 	CarrieraApp.sv.round = 0
 	(s.find_child("diff_hard", true, false) as Button).pressed.emit()
 	await albero.process_frame
@@ -81,6 +81,21 @@ func test_opzioni() -> void:
 	s.chiudi_finestra()
 	uguale("la copia precedente si ripristina", "", CarrieraApp.ripristina_copia())
 	uguale("e riporta la carriera com'era", 9, Forza.car_len(CarrieraApp.sv))
+	CarrieraApp.sv.round = 3
+	CarrieraApp.sv.d["diff"] = "hard"
+	CarrieraApp.sv.d.erase("dynP")
+	CarrieraApp.sv.d.erase("diffMin")
+	ok("passare a Dinamica a stagione in corso avvisa che la stagione non dara' riconoscimenti", CarrieraApp.avviso_difficolta("dyn").contains("non si vincono riconoscimenti"), CarrieraApp.avviso_difficolta("dyn"))
+	(s.find_child("diff_dyn", true, false) as Button).pressed.emit()
+	await albero.process_frame
+	_premi(s, "Passa a Dinamica")
+	await albero.process_frame
+	ok("confermato, la Dinamica parte dal livello che avevi (Difficile) e la stagione e' senza riconoscimenti", CarrieraApp.sv.d["diff"] == "dyn" and CarrieraApp.sv.d.get("dynP") == 6 and RiconoscimentiApp.difficolta(CarrieraApp.sv) == "dyn")
+	ok("le Impostazioni mostrano il livello raggiunto", s.find_children("*", "Label", true, false).any(func(l: Node) -> bool: return (l as Label).text.begins_with("Livello attuale: Difficile")))
+	ok("tornare a una fissa dice che i riconoscimenti tornano dalla prossima stagione", CarrieraApp.avviso_difficolta("med").contains("dalla prossima stagione"), CarrieraApp.avviso_difficolta("med"))
+	CarrieraApp.chiudi()
+	CarrieraApp.apri(1)
+	uguale("il contatore della Dinamica e' nel salvataggio", 6, CarrieraApp.sv.d.get("dynP"))
 	(s.find_child("nuova_carriera", true, false) as Button).pressed.emit()
 	await albero.process_frame
 	ok("ricominciare chiede conferma e la carriera resta", s.finestra_aperta() and ArchivioCarriera.esiste(1))

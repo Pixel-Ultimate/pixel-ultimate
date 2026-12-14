@@ -33,12 +33,15 @@ func _difficolta(dove: VBoxContainer, sv: StatoCarriera) -> void:
 	dove.add_child(TemaPixel.etichetta("Difficoltà", 18, TemaPixel.INTESTAZIONE))
 	var diff: String = str(sv.d.get("diff")) if Forza.CAR_DIFF.has(str(sv.d.get("diff"))) else "easy"
 	_schermata.nota(dove, str(Forza.CAR_DIFF[diff]["txt"]))
-	var r: GridContainer = _griglia(dove, Forza.CAR_DIFF_ORDINE.size())
-	for k in Forza.CAR_DIFF_ORDINE:
+	var fisse: GridContainer = _griglia(dove, Forza.CAR_DIFF_ORDINE.size())
+	var dinamica: GridContainer = _griglia(dove, 1)   # la Dinamica su una riga sua, sotto le quattro fisse
+	for k in Forza.CAR_DIFF_SCELTE:
 		var b: Button = _scelta(str(Forza.CAR_DIFF[k]["name"]), k == diff)
 		b.name = "diff_%s" % k
 		b.pressed.connect(_cambia_difficolta.bind(k))
-		r.add_child(b)
+		(dinamica if k == Forza.DYN else fisse).add_child(b)
+	if diff == Forza.DYN:
+		_schermata.nota(dove, Forza.dyn_stato(sv))
 	_schermata.nota(dove, "Dalla prossima partita. Per i premi conta la difficoltà minima della stagione.")
 
 

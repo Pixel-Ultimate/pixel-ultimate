@@ -361,6 +361,10 @@ func _fine_simulazione(sv: StatoCarriera, r: Dictionary) -> void:
 	var detto: Label = TemaPixel.etichetta(str(r["msg"]), 16, TemaPixel.MUTE)
 	detto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(detto)
+	if str(r.get("dyn", "")) != "":   # la Dinamica ha cambiato livello: conta anche la partita simulata
+		var dyn: Label = TemaPixel.etichetta(str(r["dyn"]), 16, TemaPixel.MUTE)
+		dyn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col.add_child(dyn)
 	var mny: Variant = sv.d.get("lastMoney")
 	if mny is Dictionary:
 		col.add_child(PannelloFine.conti(mny))

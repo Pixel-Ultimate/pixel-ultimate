@@ -25,16 +25,18 @@ static func dopo_meta(g: StatoPartita, mia_squadra: Array, team: int, pull_team:
 	if g.mor_car < 0.0 or RegolePwa.solo_pwa:
 		return
 	var liv: int = clampi(int(g.lvl[1]), 0, 3)
+	var piu: float = Difficolta.scala(PIU, g.lvl_dyn) if g.lvl_dyn >= 0.0 else float(PIU[liv])   # Dinamica: interpolato, oltre Estrema resta quello di Estrema
+	var meno: float = Difficolta.scala(MENO, g.lvl_dyn) if g.lvl_dyn >= 0.0 else float(MENO[liv])
 	var break_mio: bool = team == 0 and pull_team == 0
 	var break_subito: bool = team == 1 and pull_team == 1
 	var peso: float = PESO_BREAK if (break_mio or break_subito) else PESO_META
-	g.mor_car = clampf(g.mor_car + (peso * float(PIU[liv]) if team == 0 else -peso * float(MENO[liv])), 0.0, 100.0)
+	g.mor_car = clampf(g.mor_car + (peso * piu if team == 0 else -peso * meno), 0.0, 100.0)
 	var nuovo: int = g.mor_off - int(signf(float(g.mor_off)))   # l'effetto dura un punto e poi si spegne
 	var forza: float = intensita(g.mor_car)
 	if break_subito:
-		nuovo = int(Js.arrotonda(REAZIONE_ALTA * forza * float(PIU[liv]))) if g.mor_car > CENTRO else -int(Js.arrotonda(REAZIONE_BASSA * forza * float(MENO[liv])))
+		nuovo = int(Js.arrotonda(REAZIONE_ALTA * forza * piu)) if g.mor_car > CENTRO else -int(Js.arrotonda(REAZIONE_BASSA * forza * meno))
 	elif break_mio and g.mor_car > CENTRO:   # un tuo break carica la squadra come un break subito la carica: con il morale basso, invece, non cambia niente
-		nuovo = int(Js.arrotonda(REAZIONE_ALTA * forza * float(PIU[liv])))
+		nuovo = int(Js.arrotonda(REAZIONE_ALTA * forza * piu))
 	_sposta(g, mia_squadra, nuovo)
 
 

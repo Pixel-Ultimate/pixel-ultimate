@@ -91,6 +91,8 @@ static func _carriera(p: PannelliPartita, g: StatoPartita, fin: Dictionary, tito
 		pagine[0].add_child(_migliore(migliori[0]))
 	if str(fin.get("msg", "")) != "":
 		pagine[0].add_child(_testo(fin["msg"], 18, TemaPixel.INK))
+	if str(fin.get("dyn", "")) != "":   # la Dinamica ha cambiato livello (Forza.dyn_aggiorna)
+		pagine[0].add_child(_testo(str(fin["dyn"]), 18, TemaPixel.INK))
 	pagine[0].add_child(conti(fin["mny"]))
 	if not g.st.is_empty():
 		pagine[1].add_child(_statistiche(g, g.my_name, g.opp_name, true))

@@ -16,6 +16,12 @@ static func len_salvata(n: int) -> int:
 	return n if n in [6, 8, 11, 15] else len_ok(n)
 
 
+## Il punteggio obiettivo di un salvataggio (partita sospesa, torneo, file di backup) e' accettabile se il gioco lo sa riprendere com'e':
+## le durate di oggi (5, 7, 9) e quelle delle versioni precedenti (6, 8, 11, 15).
+static func salvata_valida(n: int) -> bool:
+	return len_salvata(n) == n
+
+
 static func scelte() -> Array:
 	var voci: Array = []
 	for n in METE:

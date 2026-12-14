@@ -168,7 +168,7 @@ static func albero(sim: MatchSim) -> Dictionary:
 
 
 ## I campi di StatoPartita che esistono solo nell'app (novita' di docs/DIFFERENZE-NOTE.md): la PWA non li ha, quindi non entrano nell'impronta.
-const CAMPI_SOLO_APP: Array[String] = ["mor_car", "mor_off", "litigio", "litigio_pena", "chem_car", "draft_eroi", "mixed"]
+const CAMPI_SOLO_APP: Array[String] = ["mor_car", "mor_off", "litigio", "litigio_pena", "chem_car", "draft_eroi", "mixed", "lvl_dyn", "ai_dyn"]
 
 
 static func _oggetto(obj: Object, ctx: Dictionary) -> Dictionary:

@@ -155,13 +155,13 @@ static func avvia(sv: StatoCarriera, ctx: ContestoCarriera, sim: MatchSim, resum
 	if not sospesa.is_empty():
 		sv.d = attuali.duplicate()
 		if sospesa.get("inizio") is Dictionary:
-			for chiave in ["diff", "squad", "lineO", "lineD", "autoSub", "mor", "chem", "fac", "staff"]:
+			for chiave in ["diff", "dynP", "squad", "lineO", "lineD", "autoSub", "mor", "chem", "fac", "staff"]:
 				if sospesa["inizio"].has(chiave):
 					sv.d[chiave] = Sospensione._copia(sospesa["inizio"][chiave])
 		sv.d["len"] = int(sospesa["tg"])
 		sv.d["help"] = true
 	var dati: Dictionary = {"len": Forza.car_len(sv), "diff": sv.d.get("diff", "easy")}
-	for k in ["squad", "lineO", "lineD", "autoSub", "mor", "chem", "fac", "staff"]:
+	for k in ["dynP", "squad", "lineO", "lineD", "autoSub", "mor", "chem", "fac", "staff"]:   # dynP: la Dinamica resta al livello d'inizio anche se riprendi la partita sospesa
 		if sv.d.has(k):
 			dati[k] = sv.d[k]
 	sim.dati_iniziali = dati.duplicate(true)
@@ -202,8 +202,12 @@ static func avvia(sv: StatoCarriera, ctx: ContestoCarriera, sim: MatchSim, resum
 	var originali: Array = _presta_forma(sv, sim)
 	var cd: Dictionary = Forza.car_diff(sv)
 	var diff: String = str(sv.d.get("diff")) if Js.vero(sv.d.get("diff")) else "easy"
+	if cd.get("dyn", false):
+		diff = Forza.CAR_DIFF_ORDINE[int(cd["ai"])]   # Dinamica: aiuti e traiettorie come la difficolta' fissa del livello intero
 	g.target = float(Forza.car_len(sv))
 	g.lvl = [0.0, float(int(cd["ai"]))]
+	if cd.get("dyn", false):
+		Difficolta.applica(g, float(cd["liv"]))
 	g.opp_plus = plus
 	g.idn = [null, Punto.team_identity(m["name"], sim.t[1])]
 	g.xtr = diff == "xtr"
@@ -343,6 +347,8 @@ static func chiudi(sv: StatoCarriera, ctx: ContestoCarriera, sim: MatchSim) -> D
 			sv.d[k] = opzioni[k]
 		elif sim.dati_iniziali.has(k):
 			sv.d.erase(k)
+	if str(sim.dati_iniziali.get("diff")) == Forza.DYN and not RegolePwa.solo_pwa:   # conta la difficolta' con cui la partita e' cominciata
+		out["dyn"] = Forza.dyn_aggiorna(sv, int(sim.dati_iniziali.get("len", Forza.car_len(sv))), int(g.score[0]), int(g.score[1]))
 	ctx.salva_ora()
 	return out
 
@@ -375,7 +381,8 @@ static func simula(sv: StatoCarriera, ctx: ContestoCarriera) -> Dictionary:
 	var cd: Dictionary = Forza.car_diff(sv)
 	var opp: float = (Potenza.roster_power(m["roster"]) if m.get("roster") != null else float(m["power"]) - Potenza.PW_LV) + float(cd["plus"])
 	var mia: float = Forza.my_pow(sv, true) + Forza.team_form_b(sv) * 0.8 - Litigi.malus_simulata(sv) + float(Tattica.tactic_plan(sv, m)["edge"])
-	var r: Dictionary = PartiteSimulate.sim_match(ctx.rng, mia + ctx.vantaggio, opp, int(cd["ai"]), Forza.car_len(sv))   # la difficolta' vale anche qui
+	var r: Dictionary = PartiteSimulate.sim_match(ctx.rng, mia + ctx.vantaggio + Difficolta.sim_diff(float(cd["liv"])), opp, -1, Forza.car_len(sv)) if cd.get("dyn", false) \
+			else PartiteSimulate.sim_match(ctx.rng, mia + ctx.vantaggio, opp, int(cd["ai"]), Forza.car_len(sv))   # la difficolta' vale anche qui (Dinamica: col livello decimale)
 	var win: bool = r["a"] > r["b"]
 	var on: Array = lo.duplicate()
 	for id in ld:
@@ -403,5 +410,6 @@ static func simula(sv: StatoCarriera, ctx: ContestoCarriera) -> Dictionary:
 	var msg: String = GiroStagione.record_result(sv, ctx, win, int(r["a"]), int(r["b"]), false)
 	for p in sv.squad:
 		p.erase("m")
+	var dyn: String = Forza.dyn_aggiorna(sv, Forza.car_len(sv), int(r["a"]), int(r["b"])) if cd.get("dyn", false) else ""   # anche la simulata muove la Dinamica
 	ctx.salva_ora()
-	return {"m": m, "su": int(r["a"]), "so": int(r["b"]), "win": win, "msg": msg, "title": career_title_after(sv, was_done, was_eu_champion)}
+	return {"m": m, "su": int(r["a"]), "so": int(r["b"]), "win": win, "msg": msg, "title": career_title_after(sv, was_done, was_eu_champion), "dyn": dyn}

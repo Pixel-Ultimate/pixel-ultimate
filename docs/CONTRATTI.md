@@ -74,6 +74,7 @@ Indice: [Repository e CI](#repository-e-ci) · [Motore e stato](#motore-e-stato)
 
 - **Potenziale in Carriera**. I campi facoltativi dei prospetti salvano tetti, riserva, prove stagionali e numero di aperture. Il campo facoltativo del bacino conserva i livelli iniziali dei club. Un salvataggio senza questi campi continua a usare i propri attributi e i tetti precedenti.
 - **Revisione della Carriera**: campi facoltativi del giocatore `ctr` (stagioni di contratto), `rinn` (aumento dell'ultimo rinnovo), `tnd` (freccia di tendenza) e della carriera `litPausa`; nel litigio `aiuto`, `iv`, `riu`. Un salvataggio senza questi campi assegna i contratti con una durata riproducibile dal nome e parte con la freccia stabile: nessuna migrazione, `SALVATAGGIO_V` invariato.
+- **Difficoltà Dinamica**: `diff` può valere `"dyn"`; il campo facoltativo `dynP` della carriera (intero da 0 a 24) è il contatore, copiato anche nella lega incrociata e nei dati d'inizio della partita (sospensione). `diffMin.k` può valere `"dyn"` (stagione senza riconoscimenti). Un salvataggio senza `dynP` parte dal livello della difficoltà fissa salvata: nessuna migrazione, `SALVATAGGIO_V` invariato. In `StatoPartita` i campi `lvl_dyn` (−1 fuori dalla Dinamica) e `ai_dyn` si azzerano in `Preparazione.new_game()` e li rimette `PartitaCarriera.avvia`.
 - **Invasione di campo**: la chiave facoltativa `invasione` dello slot Carriera identifica la partita in cui la scena è già partita. Il campo facoltativo `tifoso` del registro Premi salva la skin sbloccata sul dispositivo.
 
 ## Online
