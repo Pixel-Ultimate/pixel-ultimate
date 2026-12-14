@@ -123,7 +123,7 @@ func _testata_rosa(sv: StatoCarriera) -> Control:
 		_mostra())
 	riga.add_child(info)
 	for pezzo in ["Rosa", "%d/%d" % [sv.squad.size(), RosaLinee.SQ_MAX]]:
-		var quanti: Label = TemaPixel.etichetta(pezzo, 16, TemaPixel.INK)
+		var quanti: Label = TemaPixel.etichetta(pezzo, 17, TemaPixel.INTESTAZIONE if pezzo == "Rosa" else TemaPixel.ACCENT)
 		quanti.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		riga.add_child(quanti)
 	riga.add_child(TestataRosa.linea(sv, "lineO", "Attacco"))
@@ -147,7 +147,7 @@ func _testata_rosa(sv: StatoCarriera) -> Control:
 	var pulsanti: HBoxContainer = HBoxContainer.new()
 	pulsanti.add_theme_constant_override("separation", 8)
 	var blocco := VBoxContainer.new()
-	blocco.add_child(riga)
+	blocco.add_child(TemaPixel.fascia_riepilogo(riga))
 	var strumenti := HFlowContainer.new()
 	strumenti.add_theme_constant_override("h_separation", 12)
 	blocco.add_child(strumenti)

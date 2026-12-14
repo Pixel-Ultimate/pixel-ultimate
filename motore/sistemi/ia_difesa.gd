@@ -31,6 +31,8 @@ const ANTICIPO_PASSO: float = 0.20
 const ANTICIPO_RECUPERO: float = 0.30
 
 const TENUTA_POSIZIONE: float = 0.8
+const MEMORIA_DIREZIONE: float = 0.35
+var _ultima_direzione: Vector2 = Vector2.ZERO
 var _piazzato: GiocatoreSim
 var _portatore: GiocatoreSim
 var _tenuta: float = 0.0
@@ -80,18 +82,33 @@ func _aggiorna_posizione(dt: float) -> void:
 
 
 func _anticipo_disponibile() -> bool:
-	return g.opt.get("difesa_torneo", false) and s.defman() and not g.auto and g.skip != true and g.mode == "play" and g.poss == 1 and g.pull == null and g.walk == null and not g.scheme_open and g.paused != true and g.freeze <= 0.0 and g.ctrl != null and g.ctrl.dv == null
+	return g.opt.get("difesa_torneo", false) and s.defman() and not g.auto and g.skip != true and g.mode == "play" and g.poss == 1 and g.pull == null and g.walk == null and not g.scheme_open and g.paused != true and g.freeze <= 0.0 and g.ctrl != null and _in_piedi(g.ctrl)
+
+
+func _in_piedi(q: GiocatoreSim) -> bool:
+	if q.dv == null:
+		return true
+	# La posa finisce dopo 0,45 s a terra e 0,6 s di risalita. Il dizionario può restare sul giocatore.
+	return q.dv.get("end") != null and g.tick != null and float(g.tick) - float(q.dv["end"]) >= 1.05
+
+
+func direzione_anticipo() -> Vector2:
+	if g.cdir != null:
+		return Vector2(g.cdir["x"], g.cdir["y"])
+	if copre_linea(g.ctrl) and _tenuta >= TENUTA_POSIZIONE - MEMORIA_DIREZIONE and (g.flight != null or g.holder == _portatore):
+		return _ultima_direzione
+	return Vector2.ZERO
 
 
 func anticipo_pronto() -> bool:
-	return _anticipo_disponibile() and _tempo_anticipo <= 0.0 and g.cdir != null and Vector2(g.cdir["x"], g.cdir["y"]).length_squared() > 0.01
+	return _anticipo_disponibile() and _tempo_anticipo <= 0.0 and direzione_anticipo().length_squared() > 0.01
 
 
 func avvia_anticipo() -> void:
 	if not anticipo_pronto():
 		return
 	_anticipo = g.ctrl
-	_direzione_anticipo = Vector2(g.cdir["x"], g.cdir["y"]).normalized()
+	_direzione_anticipo = direzione_anticipo().normalized()
 	_piazzato = null
 	_portatore = null
 	_tenuta = 0.0
@@ -363,6 +380,7 @@ func update_defenders(dt: float) -> void:
 		if q == g.ctrl and g.cdir != null:   # lo guidi tu
 			var sp: bool = s.mov.sprinting(q)
 			if g.opt.get("difesa_torneo", false) and pp == 1 and g.pull == null and g.walk == null and g.skip != true:
+				_ultima_direzione = Vector2(g.cdir["x"], g.cdir["y"])
 				_piazzato = q
 				_portatore = hh
 				_tenuta = TENUTA_POSIZIONE

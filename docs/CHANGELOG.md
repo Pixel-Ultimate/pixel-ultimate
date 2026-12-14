@@ -5,6 +5,8 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Cambi e difesa**. Titolari in verde, panchina in blu, energia in percentuale e riepiloghi coordinati in Rosa e Mercato. Anticipo indica la direzione dello scatto. Quando compare il cerchio dell’handblock il lanciatore non rimanda più il tiro. I tuffi automatici iniziano in piedi e anche su intercetto in meta la scivolata precede il punto.
+
 - **Difesa, simulazioni e badge**. In Partita veloce e Carriera scegli fra difesa manuale e saltata. In Torneo e Ultimate Team difendi sempre tu. In Ultimate Team giochi ogni punto. La simulazione di una meta o di un possesso procede per passaggi e recuperi. I badge di carriera sbloccano anche le difficoltà inferiori e quelli EUCF i gradini inferiori del podio, anche per i risultati già salvati.
 
 - **Salti e tuffi su telefono**. Il gioco riusa le immagini delle tribune e dei giocatori per alleggerire le animazioni. Se ha ridotto la frequenza in campo, durante la presa riprova a raggiungere 60 fotogrammi al secondo. Se hai scelto 30, mantiene 30.

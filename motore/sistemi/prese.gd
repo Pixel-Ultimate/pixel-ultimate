@@ -193,7 +193,7 @@ func _contesta_in_tuffo(f: Dictionary, l: Dictionary, ricevitore: Dictionary, de
 				try_catch(f, {"p": att, "d": distanza}, def, l)
 			else:
 				_disco_a_terra(f, l)
-	s.ganci.emetti("cine", [{"kind": "dive", "diver": p, "att": false, "p": base, "timing": true, "ricevitore": ricevitore["p"], "verde": _verde(f, p), "resolve": resolve, "apply": apply}])
+	s.ganci.emetti("cine", [{"kind": "dive", "diver": p, "att": false, "p": base, "timing": true, "verde": _verde(f, p), "resolve": resolve, "apply": apply}])
 	return true
 
 ## PWA: catchBy(f,p,msg,ck). Il ricevitore ha preso il disco: nuovo portatore, statistiche, meta se e' nella meta che attacca.
@@ -309,8 +309,10 @@ func finish_turn(f: Dictionary, p: GiocatoreSim, msg: String, spot: Variant, ath
 		turnover(p.t, sp["x"], sp["y"], null, msg, p.t)
 		return
 	if Campo.in_ez(sp, dir_of(p.t)):   # CALLAHAN: intercetto o blocco nella meta che il difensore attacca (la meta avversaria) = punto per il difensore
-		p.x = clampf(sp["x"], 1.0, FIELD_L - 1.0)
-		p.y = clampf(sp["y"], 1.0, FIELD_W - 1.0)
+		var in_tuffo: bool = ath_kind == "tuf" and p.dv != null and p.dv.has("scivola")
+		if not in_tuffo:
+			p.x = clampf(sp["x"], 1.0, FIELD_L - 1.0)
+			p.y = clampf(sp["y"], 1.0, FIELD_W - 1.0)
 		p.vx = 0.0
 		p.vy = 0.0
 		g.st["to"][f["team"]] += 1
@@ -335,6 +337,10 @@ func finish_turn(f: Dictionary, p: GiocatoreSim, msg: String, spot: Variant, ath
 		p.m["vis"] += 1
 		p.m["g"] += 1
 		s.ganci.emetti("shake", [9])
+		if in_tuffo:
+			g.goal_wait = {"team": p.t, "p": p, "kind": "callahan", "t": DIVE_GOAL_WAIT}
+			g.think = 9.0
+			return
 		s.punto.score_goal(p.t, p, "callahan")
 		return
 	var tuf_o_salto: String = "tuffo" if _ha(msg, ["tuffo"]) else ("salto" if _ha(msg, ["salto"]) else "")
