@@ -20,6 +20,20 @@ Regole: ogni test ha uno scopo concreto; si verifica il risultato reale (non l'e
 
 A fine corsa `npm test` stampa un riepilogo: per ogni area «eseguita: superata / FALLITA» oppure «saltata: motivo».
 
+## Verifica dell’IA in partita
+
+Eseguire `godot --headless --path . --script res://tests/esegui.gd -- --area=motore --livello=rapido` dopo l’importazione. Il file `tests/unita/test_ia_partita.gd` verifica le decisioni dell’app a geometria controllata. Per isolare la difficoltà, mantiene fissa la Visione. Per confrontare due rose, mantiene fissa la difficoltà.
+
+Per una verifica più lunga, eseguire `godot --headless --path . --script res://tools/diagnostica/bilancio-ia.gd`. Produce una riga JSON per incontro. Le 24 partite ai 5 punti usano il percorso di Partita veloce, con squadra di casa di forza 62 pilotata dall’IA base, avversaria di forza 50, 62 o 74, quattro livelli e due semi con ricezione iniziale alternata. Gli indici 0 e 1 negli array indicano rispettivamente casa e avversaria.
+
+Controllare che ogni incontro termini. Aggregare punti e completamenti per forza e per livello. Due partite per combinazione servono a evidenziare anomalie grossolane. Per stimare le percentuali di vittoria servono più semi e rose. I campioni di finta sono osservazioni ogni sei passi, una finta può comparire più volte. I percentili in microsecondi misurano il passo del motore senza grafica e risentono del carico della macchina. Usare [la procedura mobile](BENCHMARK-MOBILE.md) per misurare la fluidità sul dispositivo.
+
+### Risultati del 14/12/2026
+
+Con Godot 4.7.2 sono terminati tutti i 24 incontri. Le avversarie di forza 50, 62 e 74 hanno completato rispettivamente il 65,4%, l’81,1% e l’87,0% dei passaggi, sommando prese e lanci su otto incontri per forza. A forza 62 l’avversaria ha vinto otto incontri su otto anche ripetendo la prova a rose e nomi invertiti. La squadra di casa usa sempre il livello base e mantiene lo schema predefinito, mentre l’avversaria può cambiare schema.
+
+In un controllo separato a livello base, con forza 62 per entrambe, ciascuna parte ha vinto quattro incontri su otto. Per riprodurlo usare i semi da 813 a 820, alternando la ricezione a partire dalla squadra di casa. Generare le rose in coppie con i semi testuali `c1` e `a1` per i primi due incontri, fino a `c4` e `a4` per gli ultimi due. Questi risultati dipendono dalle formazioni e dai semi scelti.
+
 ## Misure con renderer attivo
 
 `tools/grafica/misura-menu.gd` misura prima visita, ritorni e prima partita con `--profila-prestazioni`. `tools/grafica/misura-memoria.gd` può aggiungere dieci partite ai 105 cambi di schermata. `tools/grafica/confronto-pubblico.gd` confronta i pixel dei due percorsi del pubblico e verifica che lo stadio senza file eviti l’atlante e che quello piccolo usi una texture di altezza ridotta. Le prove con renderer attivo si lanciano separatamente dalla suite headless. [Comandi e procedura mobile](AUDIT-OTTIMIZZAZIONE-PRESTAZIONI.md#riprodurre-il-confronto)

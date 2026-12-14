@@ -33,6 +33,7 @@ var banner: Variant = null  ## PWA: banner (null|object)
 var auto: bool = false  ## PWA: auto (boolean)
 var zone_t: float = 0.0  ## PWA: zoneT (number)
 var zone_h: Variant = null  ## PWA: zoneH (null|object)
+var minacce_zona: Variant = null  # attaccanti per settore, solo nell’app
 var st: Dictionary = {}  ## PWA: st (object)
 var ctrl: Variant = null  ## PWA: ctrl (null)
 var cdir: Variant = null  ## PWA: cdir (null)

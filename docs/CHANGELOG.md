@@ -5,6 +5,8 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Gioco di squadra**. Prima di partire, i compagni controllano le corsie e i movimenti già avviati. I cutter agili possono fintare contro una marcatura stretta. Dal livello medio il lanciatore valuta anche chi potrà ricevere il passaggio successivo. La zona distribuisce le coperture e i difensori leggono gli incroci e gli scatti in meta. Contano Visione, tratti individuali, stile della squadra e difficoltà.
+- **IA in partita**. I compagni valutano anche il lato opposto prima di un taglio corto. La scelta dipende da Visione, difficoltà e tempo di corsa. ISO e CLEAR interrompono la sequenza in corso. Lo scarico può tornare dopo un dai e vai. Il lanciatore cerca alternative entro gittata, la zona copre il cambio del marcatore e in Torneo il cambio automatico riprende dopo l’Anticipo.
 - **Salti e tuffi su telefono**. Il gioco riusa le immagini delle tribune e dei giocatori per alleggerire le animazioni. Se ha ridotto la frequenza in campo, durante la presa riprova a raggiungere 60 fotogrammi al secondo. Se hai scelto 30, mantiene 30.
 - **Salti e tuffi**. Mentre si muove la barra, il gioco calcola i dati comuni dei tifosi una volta per fila. Le pose e il tempo a disposizione per la presa restano uguali.
 - **Partite**. Abbiamo tolto il tasto di segnalazione e la registrazione in sottofondo che raccoglieva immagini e posizioni dei giocatori per lo sviluppo. I replay delle mete restano disponibili.

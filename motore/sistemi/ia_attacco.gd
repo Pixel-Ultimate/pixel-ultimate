@@ -64,6 +64,8 @@ func pick_cut(p: GiocatoreSim, h: Variant, d: float, sch: String, w: float) -> D
 	var th: GiocatoreSim = h if h is GiocatoreSim else null   # in volo H e' solo il punto d'arrivo: nessuna stima del lanciatore
 	var base: float = 0.24 if (sch == "vert" or sch == "t1" or sch == "side" or sch == "i34") else (0.22 if sch == "horz" else 0.18)
 	var deep_p: float = 0.05 if hand else clampf(clampf(base + (speedy - 55.0) / 100.0 * 0.8, 0.05, 0.8) * s.gittata.deep_appetite(p, th), 0.03, 0.85)   # chi lancia non spara: pochi tagli lunghi
+	if not RegolePwa.solo_pwa and th != null and not hand:
+		deep_p = LetturaGioco.profondita(s, p, th, deep_p)
 	var tx: float
 	var ty: float
 	var deep: bool = false
@@ -81,7 +83,6 @@ func pick_cut(p: GiocatoreSim, h: Variant, d: float, sch: String, w: float) -> D
 			sg = cs_old
 		else:
 			sg = -(cs_old if cs_old != 0.0 else (1.0 if s.rng.prossimo() < 0.5 else -1.0))
-		p.c_side = sg
 		tx = h.x + d * dx
 		ty = h.y + sg * s.rng.intervallo(5.0 if hand else 4.0, 10.0 if hand else 12.0)
 	var gl: float = FIELD_L - EZ if d > 0.0 else EZ
@@ -90,7 +91,36 @@ func pick_cut(p: GiocatoreSim, h: Variant, d: float, sch: String, w: float) -> D
 			tx = gl + d * s.rng.intervallo(9.0, EZ - Playbook.RZ_BACK)
 		else:
 			tx = maxf(tx, gl + 1.5) if d > 0.0 else minf(tx, gl - 1.5)   # vicino alla meta i tagli finiscono dentro la meta
+	if not deep:
+		if not RegolePwa.solo_pwa and th != null:
+			ty = _lato_libero(p, th, clampf(tx, 1.0, FIELD_L - 1.0), ty)
+		p.c_side = signf(ty - h.y)
 	return {"x": clampf(tx, 1.0, FIELD_L - 1.0), "y": clampf(ty, 2.5, FIELD_W - 2.5), "deep": deep}
+
+
+## Confronta i due lati solo alla partenza del taglio corto. Chi legge meno il gioco
+## cambia lato soltanto se il vantaggio è evidente. La corsa più lunga ha un costo.
+func _lato_libero(p: GiocatoreSim, h: GiocatoreSim, x: float, y: float) -> float:
+	var altro: float = 2.0 * h.y - y
+	if altro < 2.5 or altro > FIELD_W - 2.5 or not space_clear(p, x, altro, t[p.t]):
+		return y
+	var spazio: float = 9.0
+	var alternativo: float = 9.0
+	var base: float = clampf(y, 2.5, FIELD_W - 2.5)
+	for q in t[1 - p.t]:
+		spazio = minf(spazio, MathJs.hypot(q.x - x, q.y - base))
+		alternativo = minf(alternativo, MathJs.hypot(q.x - x, q.y - altro))
+	var lettura: float = LetturaGioco.lettura(s, p)
+	if lettura >= 0.45:
+		if not LetturaGioco.corsia_libera(s, p, h, x, altro):
+			return y
+		if not LetturaGioco.corsia_libera(s, p, h, x, base):
+			alternativo += 3.0
+	var soglia: float = lerpf(6.0, 1.0, clampf(lettura, 0.0, 1.0))
+	if alternativo - spazio <= soglia:
+		return y
+	var ritardo: float = maxf(0.0, s.mov.ttr(p, x, altro) - s.mov.ttr(p, x, base))
+	return altro if alternativo - spazio > soglia + 2.0 * ritardo else y
 
 
 ## PWA: settleTgt(p,x,y,dt). Filtro sul punto di formazione: scorre piano verso il nuovo punto, un salto grande lo porta subito.
@@ -110,7 +140,7 @@ func space_clear(p: GiocatoreSim, tx: float, ty: float, mates: Array) -> bool:
 	for q in mates:
 		if q == p or q == g.holder:
 			continue
-		if q.cs == "cut" and MathJs.hypot(q.tx - tx, q.ty - ty) < 10.0:
+		if (q.cs == "cut" or q.cs == "finta") and MathJs.hypot(q.tx - tx, q.ty - ty) < 10.0:
 			return false
 		if MathJs.hypot(q.x - tx, q.y - ty) < 7.0:
 			return false
@@ -213,6 +243,7 @@ func call_iso(p: GiocatoreSim) -> Variant:
 	var k: Variant = call_cut(p, "auto")
 	if k == null:
 		return null
+	_interrompi_sequenza(p.t)
 	g.iso = {"p": p, "t": 3.5}
 	for q in t[p.t]:
 		if q == p or q == g.holder:
@@ -223,10 +254,17 @@ func call_iso(p: GiocatoreSim) -> Variant:
 	return k
 
 
+## ISO e CLEAR sostituiscono la sequenza in corso. Rimane la formazione scelta.
+func _interrompi_sequenza(team: int) -> void:
+	if not RegolePwa.solo_pwa and g.pb.size() > team and g.pb[team] != null:
+		g.pb[team]["active"] = false
+
+
 ## PWA: callClear(team). Tutti tornano in formazione e ripartono con tagli nuovi.
 func call_clear(team: int) -> bool:
 	if g.holder == null or g.holder.t != team or g.flight != null:
 		return false
+	_interrompi_sequenza(team)
 	for q in t[team]:
 		if q == g.holder:
 			continue
@@ -273,7 +311,7 @@ func clear_out(q: GiocatoreSim, h: Variant, arr: bool) -> bool:
 
 ## PWA: cutting(q). Sta tagliando: taglio libero, chiamata rapida o movimento dello schema a sequenza.
 func cutting(q: GiocatoreSim) -> bool:
-	return q.cs == "cut" or q.cmd != null or (q.sq != null and q.sq != 0)
+	return q.cs == "cut" or q.cs == "finta" or q.cmd != null or (q.sq != null and q.sq != 0)
 
 
 ## PWA: laneDodge(p,H,atk). Chi non taglia e sta sulla linea di passaggio verso un compagno che taglia fa un passo di lato.
@@ -288,46 +326,51 @@ func lane_dodge(p: GiocatoreSim, h: Variant, atk: Array) -> Variant:
 			p.dz["t"] -= 1.0 / 60.0
 			if p.dz["t"] <= 0.0:
 				p.dz = null
-	for c in atk:
+	# Nell'app le linee attuali hanno precedenza su quelle future, anche se
+	# il ricevitore viene dopo nell'ordine della rosa. Nessun array per bersaglio.
+	var n := atk.size()
+	var storico := RegolePwa.solo_pwa
+	var margine := DODGE_D if storico else DODGE_D + 1.2 * vis_of(p)
+	for i in n * 2:
+		var c: GiocatoreSim = atk[(i >> 1) if storico else i % n]
 		if c == p or c == h or not cutting(c):
 			continue
-		var punti: Array = [[c.x, c.y]]
-		if c.cmd != null:
-			punti.append([c.cmd["x"], c.cmd["y"]])
-		elif c.sq != null and c.sq != 0 and c.rt != null:
-			punti.append([c.rt["x"], c.rt["y"]])
+		var futuro: bool = i % 2 == 1 if storico else i >= n
+		var vx: float = c.x - h.x
+		var vy: float = c.y - h.y
+		if futuro:
+			var meta: Variant = c.cmd if c.cmd != null else (c.rt if c.sq != null and c.sq != 0 else null)
+			vx = (meta.x if meta != null else c.tx) - h.x
+			vy = (meta.y if meta != null else c.ty) - h.y
+		var l2: float = vx * vx + vy * vy
+		if l2 < 25.0:
+			continue
+		var u: float = ((p.x - h.x) * vx + (p.y - h.y) * vy) / l2
+		if u < 0.1 or u > 0.95:
+			continue
+		var qx: float = h.x + vx * u
+		var qy: float = h.y + vy * u
+		if MathJs.hypot(p.x - qx, p.y - qy) >= margine:
+			continue
+		var l: float = sqrt(l2)
+		var nx: float = -vy / l
+		var ny: float = vx / l
+		var vp: float = p.vx * nx + p.vy * ny
+		var k: float = DODGE_D + DODGE_M
+		# il lato resta quello scelto la prima volta; la prima volta chi corre esce dalla parte verso cui va, chi e' fermo da quella dove si trova
+		var sg: float
+		if p.dz != null and (RegolePwa.solo_pwa or p.dz.get("id") == c.id):
+			sg = p.dz["s"]
+		elif MathJs.hypot(p.vx, p.vy) > 2.5 and absf(vp) > 0.3:
+			sg = signf(vp)
 		else:
-			punti.append([c.tx, c.ty])
-		for tp in punti:
-			var vx: float = tp[0] - h.x
-			var vy: float = tp[1] - h.y
-			var l2: float = vx * vx + vy * vy
-			if l2 < 25.0:
-				continue
-			var u: float = ((p.x - h.x) * vx + (p.y - h.y) * vy) / l2
-			if u < 0.1 or u > 0.95:
-				continue
-			var qx: float = h.x + vx * u
-			var qy: float = h.y + vy * u
-			if MathJs.hypot(p.x - qx, p.y - qy) >= DODGE_D:
-				continue
-			var l: float = sqrt(l2)
-			var nx: float = -vy / l
-			var ny: float = vx / l
-			var vp: float = p.vx * nx + p.vy * ny
-			var k: float = DODGE_D + DODGE_M
-			# il lato resta quello scelto la prima volta; la prima volta chi corre esce dalla parte verso cui va, chi e' fermo da quella dove si trova
-			var sg: float
-			if p.dz != null:
-				sg = p.dz["s"]
-			elif MathJs.hypot(p.vx, p.vy) > 2.5 and absf(vp) > 0.3:
-				sg = signf(vp)
-			else:
-				sg = 1.0 if ((p.x - qx) * nx + (p.y - qy) * ny) >= 0.0 else -1.0
-			if qy + ny * sg * k < 2.0 or qy + ny * sg * k > FIELD_W - 2.0:
-				sg = -sg   # contro la linea laterale: dall'altra parte
-			p.dz = {"x": clampf(qx + nx * sg * k, 1.0, FIELD_L - 1.0), "y": clampf(qy + ny * sg * k, 2.0, FIELD_W - 2.0), "t": DODGE_T, "h": h, "s": sg}
-			return p.dz
+			sg = 1.0 if ((p.x - qx) * nx + (p.y - qy) * ny) >= 0.0 else -1.0
+		if qy + ny * sg * k < 2.0 or qy + ny * sg * k > FIELD_W - 2.0:
+			sg = -sg   # contro la linea laterale: dall'altra parte
+		p.dz = {"x": clampf(qx + nx * sg * k, 1.0, FIELD_L - 1.0), "y": clampf(qy + ny * sg * k, 2.0, FIELD_W - 2.0), "t": DODGE_T, "h": h, "s": sg}
+		if not RegolePwa.solo_pwa:
+			p.dz["id"] = c.id
+		return p.dz
 	return p.dz   # fuori dalla linea: resta ancora un po' dove si e' spostato, poi torna al suo posto
 
 
@@ -386,14 +429,18 @@ func update_attackers(dt: float) -> void:
 	var sch: String = g.sch["att"] if pp == 0 else g.opp["att"]
 	var active: int = 0
 	for p in atk:
-		if p != hh and p.cs == "cut":
+		if p != hh and (p.cs == "cut" or p.cs == "finta"):
 			active += 1
 	if g.iso != null:
 		g.iso["t"] -= dt
 		if g.iso["t"] <= 0.0 or hh == null or g.flight != null or g.iso["p"].cmd == null:
 			g.iso = null
-	if hh != null and g.flight == null and g.stall_t > 4.5 and g.reset_h != hh:
-		g.reset_h = hh
+	# Lo scarico vale per una singola ricezione, anche dopo un dai e vai o un timeout.
+	if not RegolePwa.solo_pwa and (g.reset_h != hh or g.stall_t <= 4.5):
+		g.reset_h = null
+	if hh != null and g.flight == null and g.stall_t > 4.5 and g.reset_h != hh and (RegolePwa.solo_pwa or g.iso == null):
+		if RegolePwa.solo_pwa:
+			g.reset_h = hh
 		var b: GiocatoreSim = null
 		var bd: float = 1e9
 		for p in atk:
@@ -407,7 +454,12 @@ func update_attackers(dt: float) -> void:
 			var open: float = -g.closed_side if g.marker != null else (1.0 if hh.y < MID else -1.0)
 			b.cmd = {"k": "reset", "x": clampf(hh.x - d * 4.5, 2.0, FIELD_L - 2.0), "y": clampf(hh.y + open * 6.5, 3.0, FIELD_W - 3.0), "t": 3.0}
 			b.cs = "cut"
-	ai_iso(pp, hh, dt)   # l'IA isola il cutter che ha un vantaggio sul suo marcatore
+			if not RegolePwa.solo_pwa:
+				g.reset_h = hh
+				b.tx = b.cmd["x"]
+				b.ty = b.cmd["y"]
+	if RegolePwa.solo_pwa or (g.stall_t <= 4.5 and (g.pb.size() <= pp or g.pb[pp] == null or not g.pb[pp]["active"])):
+		ai_iso(pp, hh, dt)   # l'IA isola il cutter che ha un vantaggio sul suo marcatore
 	_fw = pull_fwd(pp, atk, d, side, sch) if g.pull != null else null   # al pull restano dietro al massimo PULL_BACK ricevitori: gli altri salgono
 	_fw_x = pull_fw_x(pp, d) if _fw != null else 0.0
 	_hh = hh
@@ -527,7 +579,9 @@ func update_attackers(dt: float) -> void:
 					if tg3 == null:
 						tg3 = pick_cut(p, h, d, sch, w)
 					var aspetta: bool = false
-					if not tight2 and not hc:
+					if not RegolePwa.solo_pwa and not hc and (active >= cut_cap(v) or not LetturaGioco.corsia_libera(s, p, hh, tg3.x, tg3.y)):
+						aspetta = true
+					elif not tight2 and not hc:
 						if active >= cut_cap(v):
 							aspetta = true
 						elif s.rng.prossimo() < clampf(0.12 + v * 1.1, 0.0, 1.0) and not space_clear(p, tg3["x"], tg3["y"], atk):
@@ -541,12 +595,23 @@ func update_attackers(dt: float) -> void:
 						p.tx = tc["x"]
 						p.ty = tc["y"]
 						p.cut_t = 3.8 if tg3.get("deep", false) else 2.4
+						if not RegolePwa.solo_pwa and not hc and tight2 and LetturaGioco.puo_fintare(s, p, hh):
+							p.cs = "finta"
+							p.cut_t = 0.32 - p.s.agi * 0.001
 						active += 1
-						if iso_t == null and w < 0.5:
+						if iso_t == null and w < 0.5 and (RegolePwa.solo_pwa or (active < cut_cap(v) and not hc)):
 							var n0: float = g.st["pair"][pp]
 							pair_cut(p, bool(tg3.get("deep", false)), h, d, atk)   # taglio in coppia
 							if g.st["pair"][pp] > n0:
 								active += 1
+		elif p.cs == "finta":
+			# Destinazione riservata durante il primo passo in direzione opposta.
+			if p.cut_t <= 0.0 or hh == null or g.stall_t >= 4.0:
+				p.cs = "cut"
+				p.cut_t = 3.8 if (p.tx - h.x) * d >= 22.0 else 2.4
+				_mva(p, p.tx, p.ty, dt)
+			else:
+				_mva(p, p.x - signf(p.tx - p.x) * 2.0, p.y, dt, 1.1)
 		elif p.cs == "cut":
 			p.rt = {"x": p.tx, "y": p.ty}
 			_mva(p, p.tx, p.ty, dt)
@@ -581,7 +646,8 @@ func update_attackers(dt: float) -> void:
 			var a1: Dictionary = spread_from(p, a0["x"], a0["y"], atk, SPREAD_R, SPREAD_K)
 			var a2: Dictionary = away_from(h, a1["x"], a1["y"], MIN_ATT)
 			var a3: Dictionary = away_from(iso_t, a2["x"], a2["y"], 10.0) if iso_t != null else a2
-			var a: Dictionary = settle_tgt(p, a3["x"], a3["y"], dt)
+			var devia: Variant = lane_dodge(p, hh, atk) if not RegolePwa.solo_pwa else null
+			var a: Dictionary = devia if devia != null else settle_tgt(p, a3["x"], a3["y"], dt)
 			var close2: bool = MathJs.hypot(p.x - h.x, p.y - h.y) < MIN_ATT
 			_mva(p, a["x"], a["y"], dt, 1.7 if close2 else 1.0, 1.2 if close2 else 1.0)
 			if MathJs.hypot(p.x - a["x"], p.y - a["y"]) < 2.5:
@@ -623,10 +689,13 @@ func pair_cut(p: GiocatoreSim, deep: bool, h: Variant, d: float, atk: Array) -> 
 	if (0.0 if g.gt == null else g.gt) - g.pair_t[p.t] < PAIR_GAP:
 		return
 	var q: GiocatoreSim = null
+	var pb: Variant = g.pb[p.t] if g.pb.size() > p.t else null
 	var distanza: float = INF
 	for candidato: GiocatoreSim in atk:
 		if candidato == p or candidato == g.holder or candidato.cmd != null or candidato.fl != null \
 				or (candidato.cs != "set" and candidato.cs != "hold") or candidato.role == "H" or not (vis_of(candidato) >= 0.45):
+			continue
+		if not RegolePwa.solo_pwa and pb != null and pb.active and pb.follow.get(candidato.id, false):
 			continue
 		var d0: float = MathJs.hypot(candidato.x - p.x, candidato.y - p.y)
 		if q == null or d0 < distanza:   # a parità di distanza resta il primo nella formazione
@@ -648,6 +717,11 @@ func pair_cut(p: GiocatoreSim, deep: bool, h: Variant, d: float, atk: Array) -> 
 		ty = h.y + away * s.rng.intervallo(6.0, 11.0)   # il primo viene sotto: il secondo attacca la profondita'
 	var tt: Dictionary = spread_from(q, clampf(tx, 1.0, FIELD_L - 1.0), clampf(ty, 3.0, FIELD_W - 3.0), atk, SPREAD_R, SPREAD_K)
 	var tc: Dictionary = away_from(h, tt["x"], tt["y"], MIN_ATT)
+	if not RegolePwa.solo_pwa:
+		if not space_clear(q, tc.x, tc.y, atk) or not LetturaGioco.corsia_libera(s, q, h, tc.x, tc.y):
+			return
+		if MathJs.hypot(tc.x - h.x, tc.y - h.y) > s.gittata.throw_max(h):
+			return
 	q.cs = "cut"
 	q.tx = tc["x"]
 	q.ty = tc["y"]
@@ -672,6 +746,13 @@ func give_go(th: GiocatoreSim, dist: float) -> void:
 	var side: float = (-1.0 if mk.y >= th.y else 1.0) if mk != null else (1.0 if th.y < MID else -1.0)   # riparte dal lato opposto al suo marcatore
 	var x: float = clampf(th.x + d * s.rng.intervallo(10.0, 15.0), 2.0, FIELD_L - 2.0)
 	var y: float = clampf(th.y + side * s.rng.intervallo(3.0, 7.0), 3.0, FIELD_W - 3.0)
+	if not RegolePwa.solo_pwa and g.flight != null:
+		# La continuazione si prepara rispetto alla ricezione, evitando di tornarci sopra.
+		var f: Dictionary = g.flight
+		if MathJs.hypot(x - f.tx, y - f.ty) < 6.0:
+			y = clampf(f.ty - side * 8.0, 3.0, FIELD_W - 3.0)
+		if MathJs.hypot(x - f.tx, y - f.ty) < 5.0 or not space_clear(th, x, y, t[th.t]):
+			return
 	th.cmd = {"k": "go", "x": x, "y": y, "t": 2.6}
 	th.cs = "cut"
 	th.tx = x
