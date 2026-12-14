@@ -8,6 +8,7 @@ var radice: Dictionary = {}
 var rete: bool = true
 var rifiuta: Array[String] = []
 var richieste: Array[Dictionary] = []
+var _proprietari := {}
 var _utenti: int = 0
 var _tempo: int = 0
 
@@ -18,10 +19,13 @@ func richiedi(metodo: String, url: String, _intestazioni: PackedStringArray, cor
 		return {"rete": false, "status": 0, "testo": ""}
 	if url.begins_with("https://identitytoolkit.googleapis.com/"):
 		_utenti += 1
+		_proprietari["rt%d" % _utenti] = "utente%d" % _utenti
 		return _ok({"idToken": "tok%d" % _utenti, "refreshToken": "rt%d" % _utenti, "expiresIn": "3600", "localId": "utente%d" % _utenti})
 	if url.begins_with("https://securetoken.googleapis.com/"):
 		_tempo += 1
-		return _ok({"id_token": "tokR%d" % _tempo, "refresh_token": "rtN%d" % _tempo, "expires_in": "3600", "user_id": "x"})
+		var proprietario = _proprietari.get(corpo.get_slice("refresh_token=", 1).uri_decode(), "x")
+		_proprietari["rtN%d" % _tempo] = proprietario
+		return _ok({"id_token": "tokR%d" % _tempo, "refresh_token": "rtN%d" % _tempo, "expires_in": "3600", "user_id": proprietario})
 	var s: String = url.substr(url.find("/", 8) + 1)   # tolto «https://host/»
 	var q: String = ""
 	if s.contains("?"):
@@ -35,7 +39,7 @@ func richiedi(metodo: String, url: String, _intestazioni: PackedStringArray, cor
 	for kv in q.split("&", false):
 		var i: int = kv.find("=")
 		par[kv.substr(0, i)] = kv.substr(i + 1).uri_decode() if i >= 0 else ""
-	if metodo != "GET" and not par.has("auth") and not percorso.begins_with("ut/stats"):   # solo i contatori anonimi si scrivono senza accesso
+	if not par.has("auth"):
 		return {"rete": true, "status": 401, "testo": "{\"error\":\"Auth token is required\"}"}
 	var dati: Variant = JSON.parse_string(corpo) if corpo != "" else null
 	match metodo:

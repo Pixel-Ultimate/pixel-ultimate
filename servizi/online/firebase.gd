@@ -1,8 +1,8 @@
 class_name Firebase
 extends RefCounted
 ## Il collegamento a Firebase (Realtime Database e accesso anonimo) con richieste web semplici, come nella PWA (04-ut-online.js: UTO_CFG, uoJson, uoSignUp, uoToken, uoDb).
-## L'indirizzo del database e la chiave web sono pubblici per natura: la sicurezza sta nelle regole del database (docs/firebase-rules.json), non qui. Nessuna credenziale di servizio, nessuna
-## frase dell'amministratore nel codice. Le letture sono pubbliche (classifica e squadre); le scritture servono l'accesso anonimo e valgono solo per il proprio nodo.
+## L'indirizzo del database e la chiave web sono pubblici per natura: la sicurezza sta nelle regole del database (firebase/database.rules.json), non qui. Nessuna credenziale di servizio, nessuna
+## frase dell'amministratore nel codice. Anche le letture richiedono un token.
 ## Ogni chiamata (`await`) ritorna un esito: {ok, dati, status, msg, rete}; `rete` e' false se manca la connessione.
 
 const DB: String = "https://ultimate-frisbee-e640e-default-rtdb.europe-west1.firebasedatabase.app"
@@ -13,7 +13,11 @@ var db: String = DB
 var chiave: String = CHIAVE
 ## Un orologio che si puo' sostituire nei test: millisecondi Unix.
 var ora: Callable = func() -> int: return int(Time.get_unix_time_from_system() * 1000.0)
+var uid: String = ""
+var _rt_attivo: String = ""
 var _token: String = ""
+## Il plugin nativo restituisce il token App Check aggiornato, mai un segreto incorporato.
+static var app_check: Callable = Callable()
 var _scade: int = 0
 
 
@@ -27,6 +31,11 @@ func _esito(ok: bool, dati: Variant = null, status: int = 0, msg: String = "", r
 
 ## PWA: uoJson(url,opt). Una richiesta e la sua risposta JSON; un codice che non e' 2xx e' un errore col messaggio del server.
 func _json(metodo: String, url: String, intestazioni: PackedStringArray, corpo: String) -> Dictionary:
+	if app_check.is_valid() and trasporto is TrasportoHttp:
+		var attestazione: String = await app_check.call()
+		if attestazione.is_empty() or attestazione.contains("\n") or attestazione.contains("\r"):
+			return _esito(false, null, 0, "App Check", false)
+		intestazioni.append("X-Firebase-AppCheck: " + attestazione)
 	var r: Dictionary = await trasporto.richiedi(metodo, url, intestazioni, corpo)
 	if not bool(r["rete"]):
 		return _esito(false, null, 0, "", false)
@@ -53,12 +62,17 @@ func sign_up() -> Dictionary:
 	_scade = _vita(j.get("expiresIn", 0))
 	e["id"] = str(j.get("localId", ""))
 	e["rt"] = str(j.get("refreshToken", ""))
+	uid = e["id"]
+	_rt_attivo = e["rt"]
+	if _token == "" or uid == "" or _rt_attivo == "":
+		dimentica_accesso()
+		return _esito(false)
 	return e
 
 
 ## PWA: uoToken(). Il token d'accesso valido (si rinnova col token di rinnovo `rt` del profilo); `rt_nuovo` e' il nuovo token di rinnovo, se e' cambiato. {ok, token, rt_nuovo}.
 func token(rt: String) -> Dictionary:
-	if _token != "" and int(ora.call()) < _scade:
+	if rt != "" and _rt_attivo == rt and _token != "" and int(ora.call()) < _scade:
 		return {"ok": true, "token": _token, "rt_nuovo": ""}
 	if rt == "":
 		return _esito(false, null, 0, "Nessun accesso: scegli il nome")
@@ -69,26 +83,31 @@ func token(rt: String) -> Dictionary:
 	_token = str(j.get("id_token", ""))
 	_scade = _vita(j.get("expires_in", 0))
 	var nuovo: String = str(j.get("refresh_token", ""))
+	uid = str(j.get("user_id", ""))
+	_rt_attivo = nuovo if nuovo != "" else rt
+	if _token == "" or uid == "":
+		dimentica_accesso()
+		return _esito(false)
 	return {"ok": true, "token": _token, "rt_nuovo": nuovo if nuovo != rt else ""}
 
 
 ## Dimentica il token (cambio di profilo).
 func dimentica_accesso() -> void:
 	_token = ""
+	uid = ""
+	_rt_attivo = ""
 	_scade = 0
 
 
-## PWA: uoDb(method,path,body,q). Il database: GET senza accesso, le altre richieste con il token del profilo (`rt`). `q` e' la parte dopo il «?» gia' codificata (orderBy, startAt...).
-## `rt_nuovo` nell'esito: il token di rinnovo e' cambiato, da salvare nel profilo. `anonimo`: una scrittura senza accesso (solo le statistiche anonime: le regole le permettono con un tetto per scrittura).
-func chiama(metodo: String, percorso: String, corpo: Variant = null, q: String = "", rt: String = "", anonimo: bool = false) -> Dictionary:
-	var rt_nuovo: String = ""
-	var auth: String = ""
-	if metodo != "GET" and not anonimo:
-		var t: Dictionary = await token(rt)
-		if not t["ok"]:
-			return t
-		rt_nuovo = str(t["rt_nuovo"])
-		auth = "auth=" + str(t["token"]).uri_encode()
+## RTDB REST. La query è interna e non può sostituire le credenziali.
+func chiama(metodo: String, percorso: String, corpo: Variant = null, q: String = "", rt: String = "") -> Dictionary:
+	if q.uri_decode().to_lower().contains("auth=") or percorso.contains("?") or percorso.contains("#"):
+		return _esito(false)
+	var t: Dictionary = await token(rt)
+	if not t["ok"]:
+		return t
+	var rt_nuovo: String = t["rt_nuovo"]
+	var auth: String = "auth=" + str(t["token"]).uri_encode()
 	var qs: Array = []
 	for x in [auth, q]:
 		if x != "":

@@ -17,7 +17,7 @@ const OVR_OUT={
   'Eulchtimate Open 2':['Tim Tim'],   // l'iscrizione con un nome ripetuto non identifica un giocatore
   'Éclipse Solaire':['Louis Dawans'],  // ... nei Mooncatchers
   'Magic Disc':['Léo Stanguennec','Enzo Stanguennec'],   // ... nel Tchac
-  'Philadelphia Pacmen':['Sam Hill']   // non fa piu' parte della rosa
+  'Philadelphia Pacmen':['Finn Archer']   // non fa piu' parte della rosa
 };
 // Overall voluto a mano, sopra quello del foglio: «nome cognome» per club
 const OVR_FORCE={
@@ -98,8 +98,8 @@ const OVR_PART={
   'KISS - Ultimate Cremona':[['Conti','Carlo',80,0,'','','b']],            // 63 punti a 19 anni nella B (era 91)
   'Frisbaobab':[['Mcgraw','Taylor',80,0,'','','b']],                        // 53 punti a 33 anni (era 86)
   'Cotarica J':[['Nanni','Simone',76,0,'','','b']],                         // 46 punti a 18 anni (era 79)
-  'Donkey Divers (C)':[['Sangalli','Lorenzo',58,0,'','','b']],
-  'CUS Padova Barbafighto':[['Buso','Davide',60,0,'','','b']],              // 53 punti a 17 anni nella C
+  'Donkey Divers (C)':[['Matteoni','Damiano',58,0,'','','b']],
+  'CUS Padova Barbafighto':[['Venturi','Mauro',60,0,'','','b']],              // 53 punti a 17 anni nella C
   'NoMad Goose':[['Bidogia','Leonardo',62,0,'','','b']],
   'Discover CUS Verona (C)':[['Cevoli','Gianmarco',58,0,'','','b']],
   'SBILF CUS Udine':[['Campagna','Francesco',57,0,'','','b']],

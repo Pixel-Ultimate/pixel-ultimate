@@ -30,6 +30,7 @@ const PREDEFINITE: Dictionary = {
 	"stat_avviso": false, # l'avviso delle statistiche anonime e' gia' stato mostrato
 	"cuore": {},          # la squadra del cuore di ogni campionato (PWA: ultimate-cuore): preferenza del dispositivo, non della carriera
 	"lingua": "it",       # it, en, fr, de (PWA: ultimate-lingua)
+	"avviso_simulazione": false, # resta in attesa se si chiude subito dopo la scelta della lingua
 	"lingua_chiedi": false, # primo avvio senza ancora una scelta: la finestra della lingua si ripropone (PWA: ultimate-lingua-chiedi)
 }
 

@@ -120,3 +120,39 @@ func test_campo_facoltativo() -> void:
 	imp.valori = prima
 	imp.primo_avvio = avvio
 	imp.percorso = percorso
+
+
+func test_simulazione_dopo_lingua() -> void:
+	var imp: Node = albero.root.get_node("Impostazioni")
+	var prima: Dictionary = imp.valori.duplicate(true)
+	var avvio: bool = imp.primo_avvio
+	var percorso: String = imp.percorso
+	imp.percorso = "user://prova_simulazione.json"
+	var scena: PackedScene = load("res://app/main.tscn")
+	for lingua in Traduttore.LINGUE:
+		imp.primo_avvio = false
+		imp.valori.merge({"lingua_chiedi": true, "stat_scelta": false, "statistiche": false}, true)
+		var titolo: Node = scena.instantiate()
+		albero.root.add_child(titolo)
+		titolo.find_child("lingua_" + lingua[0], true, false).pressed.emit()
+		await albero.process_frame
+		ok("avviso nella lingua scelta " + lingua[0], titolo.has_node("avviso_simulazione") and not imp.ottieni("stat_scelta"))
+		titolo.queue_free()
+		await albero.process_frame
+		imp.carica()
+		titolo = scena.instantiate()
+		albero.root.add_child(titolo)
+		var avanti := titolo.find_child("continua_simulazione", true, false) as Button
+		ok("l'avviso interrotto si ripresenta", avanti != null)
+		if avanti != null:
+			avanti.pressed.emit()
+			await albero.process_frame
+			imp.carica()
+			ok("continua non decide sulle statistiche", not imp.ottieni("avviso_simulazione") and not imp.ottieni("stat_scelta") and titolo.find_children("*", "Button", true, false).any(func(b: Button) -> bool: return b.text == "Non inviare"))
+		titolo.queue_free()
+		await albero.process_frame
+	Salvataggi.elimina(imp.percorso)
+	imp.valori = prima
+	imp.primo_avvio = avvio
+	imp.percorso = percorso
+	ServizioLingua.applica(prima["lingua"])

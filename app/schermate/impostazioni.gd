@@ -166,7 +166,13 @@ func _generale(blocchi: HBoxContainer) -> void:
 	_lingua(lingua)
 	_interruttore(lingua, "suggerimenti", "Suggerimenti", "Fumetti alla prima visita e consigli nelle prime partite", "Spenti: riaccendendoli si rivedono tutti")
 	var privacy: VBoxContainer = blocco(blocchi, "Privacy", 1.0)
-	_interruttore(privacy, "statistiche", "Statistiche anonime", "Il gioco invia quante partite si giocano e con quali impostazioni, senza dati personali", "Spente: non viene inviato niente")
+	_interruttore(privacy, "statistiche", "Statistiche facoltative", "Conteggi giornalieri con ID tecnico separato", "Spente: non viene inviato niente")
+	var profilo: Dictionary = UtApp.online.profilo_per_premi()
+	if not profilo.is_empty():
+		var elimina := TemaPixel.pulsante("Elimina profilo online", "pericolo")
+		elimina.name = "elimina_online"
+		elimina.pressed.connect(_elimina_online.bind(str(profilo["id"])))
+		privacy.add_child(elimina)
 	var versione: Label = TemaPixel.etichetta("Versione " + Build.descrizione(), 14, TemaPixel.MUTE)   # come nel titolo
 	versione.name = "versione"
 	versione.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -350,3 +356,27 @@ func _interruttore(dove: VBoxContainer, chiave: String, titolo: String, testo_ac
 					CarrieraApp.salva()
 		s.imposta(bool(_imp.ottieni(chiave))))
 	dove.add_child(s)
+
+
+func _elimina_online(id: String) -> void:
+	conferma("Elimina profilo online", "Rimuoverai profilo, rose online, classifiche e premi dal server per entrambe le modalità. Carriera e collezioni locali restano sul dispositivo.", "Continua", false, func() -> void:
+		conferma("Conferma eliminazione", "La richiesta è definitiva. Perderai l’accesso a questo profilo online. Vuoi procedere?", "Elimina", true, func() -> void:
+			_invia_eliminazione(id)))
+
+
+func _invia_eliminazione(id: String) -> void:
+	finestra("Elimina profilo online", "Invio in corso…")
+	var esito: String = await UtApp.online.richiedi_cancellazione(id)
+	if not is_inside_tree():
+		return
+	chiudi_finestra()
+	_mostra()
+	var testo: String = "Richiesta non confermata. Controlla la connessione e riprova."
+	if esito == "richiesta":
+		testo = "Richiesta ricevuta. Il profilo è scollegato. Il team completerà la cancellazione dal server."
+	elif esito == "locale":
+		testo = "Richiesta ricevuta. Per rimuovere i dati di accesso rimasti sul dispositivo, contatta l’assistenza."
+	var col := finestra("Elimina profilo online", testo)
+	var chiudi := TemaPixel.pulsante("Chiudi", "go")
+	chiudi.pressed.connect(chiudi_finestra)
+	col.add_child(chiudi)

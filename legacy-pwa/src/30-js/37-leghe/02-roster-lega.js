@@ -18,7 +18,7 @@ const LN_HOMONYM=US_HOMONYM;
 // LN_DUAL = Overall del giocatore in Europa: il piu' alto tra il valore europeo e quello americano (Fantasy dei Nationals), ma l'America non lo alza di piu' di 5 punti e
 // nessuno supera 92 tranne De Marrée (97: il migliore del mondo) (un solo torneo non fa un fuoriclasse: la regola e' la stessa di US_REP). McHale e Hill sono stati assegnati ai Clapham per scelta del progetto. I quattro che erano stelle del mercato alzano anche il loro Overall in STARS.
 const LN_OUT=new Set(['Orion Cable'].map(usNameKey));
-const LN_DUAL={'Lander Decraene':90,'Sofiène Bontemps':92,'Louis Betrancourt':89,'Gael Ancelin':90,'Daan De Marrée':97,'David Barzasi':92,'Thomas Edmonds':81,'Elliot Bonnet':94,'Connor McHale':90,'Sam Hill':90};   // Overall del foglio di revisione 2026 (00-dati-ovr-2026.js)
+const LN_DUAL={'Lander Decraene':90,'Sofiène Bontemps':92,'Louis Betrancourt':89,'Gael Ancelin':90,'Daan De Marrée':97,'David Barzasi':92,'Thomas Edmonds':81,'Elliot Bonnet':94,'Connor McHale':90,'Finn Archer':90};   // Overall del foglio di revisione 2026 (00-dati-ovr-2026.js)
 let lnDualMap=null;
 const lnDual=(sur,nm)=>{if(!lnDualMap){lnDualMap={};for(const n in LN_DUAL)lnDualMap[usNameKey(n)]=LN_DUAL[n];}return lnDualMap[usNameKey(nm+' '+sur)]|0;};
 for(const r of STARS)r[4]=Math.max(r[4],lnDual(r[0],r[1]));

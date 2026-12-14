@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "8b7c3596f326a91dbd3feb0cdbe0dd394ce2a5ef",
+  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -64,8 +64,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -135,8 +135,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -206,8 +206,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -278,8 +278,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -356,8 +356,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -430,8 +430,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -505,8 +505,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -585,8 +585,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -660,8 +660,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -735,8 +735,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -810,8 +810,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -885,8 +885,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -960,8 +960,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -1040,8 +1040,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       "lupo"
      ],
      "sel": [
@@ -1099,8 +1099,8 @@
       "giraffa",
       null,
       null,
-      "clone",
       null,
+      "clone",
       null
      ],
      "sel": [
@@ -1150,7 +1150,7 @@
       null,
       null,
       null,
-      "ghiaccio",
+      null,
       null,
       null,
       null,
@@ -1158,8 +1158,8 @@
       "polpo",
       null,
       null,
+      "ghiaccio",
       "clone",
-      null,
       null
      ],
      "sel": [
@@ -1575,12 +1575,12 @@
    ],
    "col": [
     [
-     "Codato Gianluca",
+     "De Caro Silvia",
      38,
      "H"
     ],
     [
-     "Bartolozzi Lorenzo",
+     "Codato Gianluca",
      38,
      "H"
     ],
@@ -1610,12 +1610,12 @@
      "H"
     ],
     [
-     "Boldrini Filippo",
+     "Bondi Barbara",
      42,
      "C"
     ],
     [
-     "Chinello Nicola",
+     "Compiano Umberto Amedeo",
      43,
      "H"
     ],
@@ -1645,7 +1645,7 @@
      "C"
     ],
     [
-     "De Pascalis Nicolò",
+     "Ferrari Stefano",
      40,
      "H"
     ],
@@ -1660,7 +1660,7 @@
      "C"
     ],
     [
-     "Beerden Pieterjan",
+     "Costermans Briek",
      49,
      "C"
     ],
@@ -1670,7 +1670,7 @@
      "H"
     ],
     [
-     "Ferrari Stefano",
+     "Finelli Fabio",
      40,
      "H"
     ],
@@ -1680,7 +1680,7 @@
      "C"
     ],
     [
-     "Cortese Tommaso",
+     "Craessaerts Joris",
      51,
      "C"
     ],
@@ -1695,7 +1695,7 @@
      "C"
     ],
     [
-     "Bontrup Stefan",
+     "Briens Quentin",
      66,
      "C"
     ],
@@ -1705,7 +1705,7 @@
      "H"
     ],
     [
-     "Barrett Graham",
+     "Amerighi Andrea",
      67,
      "C"
     ],
@@ -1724,7 +1724,7 @@
   "ha": {
    "vento": "Cloerec Arthur|H",
    "lupo": "Dieterle Francis|C",
-   "giraffa": "Bontrup Stefan|C"
+   "giraffa": "Briens Quentin|C"
   },
   "hcOk": [
    {

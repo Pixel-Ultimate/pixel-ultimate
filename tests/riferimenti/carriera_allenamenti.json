@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "8b7c3596f326a91dbd3feb0cdbe0dd394ce2a5ef",
+  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -1400,18 +1400,18 @@
      {
       "r": "C",
       "s": {
-       "lan": 60,
-       "buc": 64,
-       "spa": 61,
-       "dif": 76,
+       "lan": 63,
+       "buc": 61,
+       "spa": 65,
+       "dif": 75,
        "sal": 76,
-       "sca": 74,
-       "tuf": 72,
-       "vel": 75,
-       "vis": 69,
-       "res": 71,
-       "pre": 71,
-       "agi": 71
+       "sca": 76,
+       "tuf": 74,
+       "vel": 72,
+       "vis": 68,
+       "res": 73,
+       "pre": 70,
+       "agi": 74
       }
      },
      {
@@ -1468,17 +1468,17 @@
      {
       "r": "H",
       "s": {
-       "lan": 78,
-       "buc": 70,
+       "lan": 74,
+       "buc": 77,
        "spa": 72,
-       "dif": 57,
-       "sal": 62,
-       "sca": 59,
-       "tuf": 65,
-       "vel": 58,
+       "dif": 58,
+       "sal": 57,
+       "sca": 58,
+       "tuf": 59,
+       "vel": 62,
        "vis": 73,
-       "res": 59,
-       "pre": 65,
+       "res": 63,
+       "pre": 67,
        "agi": 64
       }
      },
@@ -1588,17 +1588,17 @@
       "r": "H",
       "s": {
        "lan": 72,
-       "buc": 75,
-       "spa": 69,
+       "buc": 74,
+       "spa": 71,
        "dif": 60,
-       "sal": 56,
-       "sca": 63,
-       "tuf": 62,
-       "vel": 56,
-       "vis": 71,
-       "res": 59,
-       "pre": 67,
-       "agi": 63
+       "sal": 61,
+       "sca": 62,
+       "tuf": 61,
+       "vel": 59,
+       "vis": 74,
+       "res": 57,
+       "pre": 63,
+       "agi": 59
       }
      },
      {
