@@ -240,3 +240,25 @@ func test_paragrafi_con_grassetti_tradotti() -> void:
 	ok("in italiano resta com'e'", r.text.begins_with("[b]Handler[/b] lancia"), r.text)
 	r.free()
 	ServizioLingua.applica(prima)
+
+
+func test_consigli_e_monete_nelle_tre_lingue() -> void:
+	var prima: String = Traduttore.lingua
+	var tutorial: SchermataTutorial = SchermataTutorial.new()
+	for codice in ["en", "fr", "de"]:
+		ServizioLingua.applica(codice)
+		var errori: Array[String] = []
+		for voce in TestiManuale.lezioni():
+			var lezione: Dictionary = voce["l"]
+			if not lezione.has("tip"):
+				continue
+			var r: RichTextLabel = tutorial._trucco(lezione["tip"])
+			if r.text.contains(lezione["tip"]) or not r.text.contains("[b]") or r.text.contains("<span"):
+				errori.append(lezione["id"])
+			r.free()
+		ok("%s: i consigli del tutorial sono tradotti, anche quelli con il titolo incluso" % codice, errori.is_empty(), str(errori))
+		var intro: RichTextLabel = TestiManuale.testo_ricco("Ogni schermata ha la stessa cornice: in alto stemma, crediti, Posta e Menu; a sinistra la colonna con le sei sezioni.")
+		ok("%s: la moneta resta un’icona anche nel tutorial tradotto" % codice, intro.text.contains(TraduzioneGioco.MONETA) and not intro.text.contains("Ogni schermata") and not intro.text.contains("<span"), intro.text)
+		intro.free()
+	tutorial.free()
+	ServizioLingua.applica(prima)

@@ -188,8 +188,9 @@ func stemma(cx: float, cy: float, w: float, nome: Variant, alpha: float = 1.0) -
 
 
 ## PWA: ptw(txt,f). Larghezza del testo in pixel.
-static func ptw(txt: String, f: String = "t") -> int:
-	txt = Traduttore.campo(txt)   # PWA: lgC (i testi dipinti non passano dalle etichette)
+static func ptw(txt: String, f: String = "t", letterale: bool = false) -> int:
+	if not letterale:
+		txt = Traduttore.campo(txt)   # PWA: lgC (i testi dipinti non passano dalle etichette)
 	var w: int = ceili(font(f).get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_PX[f]).x)
 	# Chromium misura il carattere del font grande a 16,00003 px (e a 32,00006 px il grandissimo): ceil() da' sempre un pixel in piu' (PWA: ptw e ptext centrato)
 	return w + 1 if (w > 0 and (f == "P" or f == "B")) else w
@@ -197,11 +198,12 @@ static func ptw(txt: String, f: String = "t") -> int:
 
 ## PWA: ptext(txt,x,y,o). o: {f, c (colore), a («l», «c», «r»), o (colore del contorno; false = senza), sh (ombra in pixel)}. (x, y) e' l'alto del testo.
 func ptext(txt: String, x: float, y: float, o: Dictionary = {}) -> int:
-	txt = Traduttore.campo(txt)
+	if not o.get("letterale", false):
+		txt = Traduttore.campo(txt)
 	var f: String = o.get("f", "t")
 	var ff: FontFile = font(f)
 	var dim: int = FONT_PX[f]
-	var w: int = ptw(txt, f)
+	var w: int = ptw(txt, f, true)   # misura quello che disegniamo, senza tradurlo di nuovo
 	var al: String = o.get("a", "c")
 	var xi: int = _ri(x - w / 2.0 if al == "c" else (x - w if al == "r" else x))
 	var yi: int = _ri(y) + roundi(ff.get_ascent(dim))   # textBaseline 'top' della PWA: Godot scrive sulla linea di base

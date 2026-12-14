@@ -176,6 +176,7 @@ func _elenco() -> void:
 		var riga: HBoxContainer = HBoxContainer.new()
 		riga.add_theme_constant_override("separation", 6)
 		var nome: Label = TemaPixel.etichetta(str(p["n"]), 16, TemaPixel.INK)
+		nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nome.clip_text = true
 		riga.add_child(nome)

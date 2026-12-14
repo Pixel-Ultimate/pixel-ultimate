@@ -866,7 +866,7 @@ func disegna_nomi(s: MatchSim, _ing: Dictionary) -> void:
 	for q in nomi:
 		var oro: bool = Js.vero(q.star) or (q.aw is Array and not (q.aw as Array).is_empty()) or (q.ro is Dictionary and Js.vero(q.ro.get("star")))
 		var sopra_costume: int = AspettoSkin.altezza(uni[q.t].get("skin", "")) if not uni.is_empty() else 0
-		p.ptext(q.name, cam.sxw(q.x), cam.syw(q.y) - _ri(PH * EroiAspetto.scala(g, q)) - sopra_costume - 10 - (4 if dv_attivo(g, q) else 0) - EroiAspetto.sopra(g, q), {"f": "t", "c": pal["gold"] if oro else ("#ffffff" if q.t == 0 else "#ffd9d9")})
+		p.ptext(q.name, cam.sxw(q.x), cam.syw(q.y) - _ri(PH * EroiAspetto.scala(g, q)) - sopra_costume - 10 - (4 if dv_attivo(g, q) else 0) - EroiAspetto.sopra(g, q), {"letterale": true, "f": "t", "c": pal["gold"] if oro else ("#ffffff" if q.t == 0 else "#ffd9d9")})
 	# etichetta della situazione sopra chi ha il disco (stall da 6 e ultimo lancio)
 	var hh: GiocatoreSim = g.holder
 	if hh != null and g.flight == null and g.mode == "play":

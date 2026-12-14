@@ -188,7 +188,7 @@ func draw_banner(g: StatoPartita, dt: float, pal: Dictionary, last_fl: Variant) 
 		var l1: String = scorer.name
 		var l2: String = "intercetta e segna" if cal else ("assist " + assist.name if assist != null else "segna")
 		var l3: String = "%s %d - %d %s" % [_abbr(g.my_name, "Blu"), int(g.score[0]), int(g.score[1]), _abbr(g.opp_name, "Rossi")]
-		var rw: int = maxi(Pittore.ptw(l1, "p"), maxi(Pittore.ptw(l2, "t"), Pittore.ptw(l3, "t")))
+		var rw: int = maxi(Pittore.ptw(l1, "p", true), maxi(Pittore.ptw(l2, "t"), Pittore.ptw(l3, "t")))
 		var tf: String = "B"
 		var tw: int = Pittore.ptw(title, "B")
 		if tw + rw + 22 > vw - 8:
@@ -200,7 +200,7 @@ func draw_banner(g: StatoPartita, dt: float, pal: Dictionary, last_fl: Variant) 
 			p.ptext(title, sx, y0 + (7 if tf == "B" else 14) + pop, {"f": tf, "a": "l", "c": "#ffffff" if blink else ((pal["green"] if team == 0 else pal["red"]) if cal else col), "o": false, "sh": 2})
 			if age > 0.4:
 				p.px(rx - 8, y0 + 9, 1, hh - 18, "#3a4466")
-				p.ptext(l1, rx, y0 + 8, {"f": "p", "a": "l", "c": pal["gold"] if Js.vero(scorer.star) else "#ffffff", "o": false})
+				p.ptext(l1, rx, y0 + 8, {"letterale": true, "f": "p", "a": "l", "c": pal["gold"] if Js.vero(scorer.star) else "#ffffff", "o": false})
 				p.ptext(l2, rx, y0 + 19, {"f": "t", "a": "l", "c": "#a9b6d6", "o": false})
 				if age > 0.55:
 					p.ptext(l3, rx, y0 + 29, {"f": "t", "a": "l", "c": "#ffffff", "o": false})

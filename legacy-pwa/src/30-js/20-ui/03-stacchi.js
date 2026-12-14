@@ -426,10 +426,10 @@ function drawCine(){
   const ta=clamp(1-(c.t-0.9)/0.5,0,1)*easeOut(clamp(c.t/0.3,0,1));
   if(ta>0&&c.phase==='aim')outlined(jump?'Salto':'Tuffo',cx,h*0.27,Math.round(h*0.085),'#fff',1,ta);
   for(const pl of plates){
-    const tw=ptw(pl.p.name,'p'),pw2=tw+22,ph=14,x0=ri(pl.x-pw2/2),y0=ri(h*0.085);
+    const tw=ptw(pl.p.name,'p',true),pw2=tw+22,ph=14,x0=ri(pl.x-pw2/2),y0=ri(h*0.085);
     pbox(x0,y0,pw2,ph,PAL.out,null);pbox(x0+1,y0+1,pw2-2,ph-2,'#232b4a',null);
     px(x0+4,y0+4,6,6,PAL.out);px(x0+5,y0+5,4,4,pl.col);
-    ptext(pl.p.name,x0+13,y0+3,{f:'p',a:'l',c:'#fff',o:false});
+    ptext(pl.p.name,x0+13,y0+3,{literal:true,f:'p',a:'l',c:'#fff',o:false});
   }
   if(!aim&&vt>=ct){
     const age=vt-ct;

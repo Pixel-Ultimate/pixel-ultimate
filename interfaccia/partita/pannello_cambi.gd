@@ -82,7 +82,7 @@ static func _testata(p: PannelliPartita, infortunati: Array, ha_inf: bool, deve:
 	if p.ses.sim.g.lines != null and not p._forzato:
 		var linea: Label = TemaPixel.intestazione("Attacco" if str(p.ses.sim.g.line_k) == "o" else "Difesa")
 		linea.add_theme_stylebox_override("normal", TemaPixel.riquadro(TemaPixel.BORDO, TemaPixel.LINE, 1, Vector2(8, 2)))
-		linea.tooltip_text = "Linea %s: i cambi che fai valgono anche per le prossime mete di questa linea." % ("d'attacco" if str(p.ses.sim.g.line_k) == "o" else "di difesa")
+		linea.tooltip_text = "Linea %s: i cambi che fai valgono anche per le prossime mete di questa linea." % ("d’attacco" if str(p.ses.sim.g.line_k) == "o" else "di difesa")
 		testa.add_child(linea)
 	if ha_inf:
 		var auto: Button = TemaPixel.pulsante("Cambio automatico", "sec")

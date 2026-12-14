@@ -33,11 +33,13 @@ func _init(d: Dictionary, volto: Control) -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	focus_mode = Control.FOCUS_NONE
 	tooltip_text = str(d["nome"])
+	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED   # il suggerimento contiene il nome
 	var ruolo: Color = Color(COL_RUOLO.get(d["ruolo"], "#2f7bff"))
 	var fondo: Color = FONDO_IN_LINEA if d["attacco"] or d["difesa"] else FONDO
 	for k in [["normal", fondo], ["hover", fondo.lightened(0.08)], ["pressed", fondo.darkened(0.1)]]:
 		add_theme_stylebox_override(k[0], TemaPixel.blocco(k[1], ruolo, Vector2.ZERO, 3))
 	var v: VBoxContainer = VBoxContainer.new()
+	v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS   # i testi della carta restano traducibili
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.offset_left = 3
 	v.offset_right = -3

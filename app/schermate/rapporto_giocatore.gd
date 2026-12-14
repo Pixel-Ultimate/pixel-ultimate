@@ -87,9 +87,11 @@ static func confronto(a: Dictionary, b: Dictionary, nome_a: String, nome_b: Stri
 	g.columns = 4
 	g.add_theme_constant_override("h_separation", 6 if stretto else 16)
 	g.add_theme_constant_override("v_separation", 1)
-	var cella: Callable = func(testo: String, colore: Color, destra: bool) -> void:
+	var cella: Callable = func(testo: String, colore: Color, destra: bool, nome_proprio: bool = false) -> void:
 		var l: Label = TemaPixel.etichetta(testo, 13 if stretto else 16, colore)
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		if nome_proprio:
+			l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		if destra:
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		g.add_child(l)
@@ -107,8 +109,8 @@ static func confronto(a: Dictionary, b: Dictionary, nome_a: String, nome_b: Stri
 		cella.call(y, TemaPixel.INK, true)
 		cella.call("", TemaPixel.INK, true)
 	cella.call("", TemaPixel.INK, false)
-	cella.call(taglia.call(nome_a), TemaPixel.ACCENT, true)
-	cella.call(taglia.call(nome_b), TemaPixel.ACCENT, true)
+	cella.call(taglia.call(nome_a), TemaPixel.ACCENT, true, true)
+	cella.call(taglia.call(nome_b), TemaPixel.ACCENT, true, true)
 	cella.call("", TemaPixel.INK, false)
 	numero.call("Overall", Overall.ovr(a), Overall.ovr(b))
 	testo.call("Potenziale", pot_txt(a), pot_txt(b))

@@ -327,6 +327,7 @@ func _soprannome(sv: StatoCarriera, i: int) -> void:
 	var col: VBoxContainer = finestra("Soprannome", str(p.get("label", p["name"])), 420.0)
 	var campo: LineEdit = LineEdit.new()
 	campo.name = "campo_soprannome"
+	campo.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	campo.max_length = AzioniGiocatore.NICK_MAX
 	campo.text = str(p.get("nick", ""))
 	campo.placeholder_text = str(p.get("sur")) if Js.vero(p.get("sur")) else str(p["name"])
@@ -381,6 +382,7 @@ func _riga(sv: StatoCarriera, i: int) -> Control:
 	r.add_child(nomi)
 	var inj: int = int(p.get("inj", 0))
 	var nome: Label = TemaPixel.etichetta(str(p.get("label", p["name"])) + (" «%s»" % p["nick"] if Js.vero(p.get("nick")) else ""), 17, TemaPixel.INK)
+	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	var sotto: String = "%d anni · %s" % [int(p["age"]), Overall.POS_NAME[Overall.pos_of(p)]]
 	if inj > 0:
 		sotto += " · %s %d %s" % ["indisponibile" if Js.vero(p.get("abs")) else "infortunato", inj, "partite" if inj > 1 else "partita"]

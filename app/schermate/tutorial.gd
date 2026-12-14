@@ -127,8 +127,11 @@ func _punto(testo: String) -> HBoxContainer:
 	return r
 
 
-## PWA: .tutip. «Trucco.» e il consiglio sono due pezzi di testo: ognuno ha la sua traduzione.
+## La PWA traduce quasi tutti i consigli come blocco unico. Alcuni hanno invece due voci separate.
 func _trucco(tip: String) -> RichTextLabel:
+	var blocco: String = "<b>Trucco.</b> " + tip
+	if ServizioLingua.ricco(blocco) != "":
+		return TestiManuale.testo_ricco(blocco, 19, Color.WHITE)
 	var testo: String = ServizioLingua.ricco(tip)
 	if testo == "":
 		testo = Traduttore.tr_testo(tip)
