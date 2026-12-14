@@ -78,6 +78,8 @@ func ai_team(team: int) -> bool:
 
 ## PWA: AIK(t). I parametri di difficolta' dell'IA per la squadra t (la tua squadra usa sempre il livello 0).
 func aik(team: int) -> Dictionary:
+	if team == 1 and not g.ai_dyn.is_empty():
+		return g.ai_dyn   # difficolta' Dinamica: la riga interpolata, pronta dall'avvio
 	return DIFF_AI[int(g.lvl[1]) if (team == 1 and g.lvl.size() > 1 and g.lvl[1] != null) else 0]
 
 

@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Difficoltà Dinamica in Carriera**. Quinta difficoltà accanto alle quattro fisse: parte da Medio e dopo ogni partita, anche simulata, sale di una tacca se vinci e scende di una se perdi (due con uno scarto di almeno metà dei punti). Tre tacche fanno un livello; si può arrivare oltre Estrema, fino a Estrema +5, con avversarie più forti e più attente. Il livello si vede nelle Impostazioni della carriera e sul pulsante della partita; a fine partita una riga dice quando cambia. Per ora in Dinamica non si vincono riconoscimenti.
 - **Partita e Carriera**. Carte orizzontali nella Rosa e sette carte compatte per riga nei Cambi, tabella con ruolo ed età, Mercato con prezzo e stipendio affiancati. Gli schemi mostrano la descrizione della scelta. Nel Club cambiano Attività di squadra, Record e Stagioni. Real Player mostra anche le carte di chi sta completando le partite di qualificazione. In inglese i tuffi difensivi riusciti mostrano «LAYOUT D».
 
 - **Lingue e nomi dei giocatori**. In inglese, francese e tedesco, nomi e soprannomi come Basso restano invariati in campo, sulle carte e nei messaggi. Completate le traduzioni di consigli, schermate di carriera e sponsor. Corretti i termini dei lanci e della difesa, il titolo francese e le intestazioni inglesi delle classifiche.

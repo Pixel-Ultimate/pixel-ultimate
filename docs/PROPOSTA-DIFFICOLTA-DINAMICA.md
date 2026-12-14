@@ -1,6 +1,6 @@
 # Proposta: difficoltà dinamica in Carriera
 
-Stato: **proposta approvata nelle scelte di gioco (14/12/2026)**, codice non ancora scritto. È una decisione che tocca più sistemi (motore, carriera, salvataggi, riconoscimenti, interfaccia):
+Stato: **approvata e implementata (14/12/2026)**. Le note per chi sviluppa sono in `docs/DIFFERENZE-NOTE.md` («Difficoltà Dinamica in Carriera») e `docs/CONTRATTI.md`; i valori oltre Estrema sono da tarare giocando. È una decisione che tocca più sistemi (motore, carriera, salvataggi, riconoscimenti, interfaccia):
 per `CLAUDE.md` va rivista prima di cominciare. Riguarda solo **Godot**; la PWA è congelata e non cambia.
 
 ## In breve
@@ -63,10 +63,10 @@ Fra due livelli i valori si interpolano. Oltre Estrema crescono solo le leve ele
 | Leva | Oggi | Fra Facile ed Estrema | Oltre Estrema (fino a +5) |
 |---|---|---|---|
 | Bonus statistiche avversari (`DIFF_PLUS`) | 0 / 2 / 4 / 6 | interpolato | 6 + 1.2 per livello → **12** a +5. Ogni statistica resta comunque al massimo 99 (`opp_boost`) |
-| Comportamento dell'IA (`DIFF_AI`, 12 parametri) | 4 righe fisse | interpolato fra le righe | interpolato fra la riga di Estrema e una **riga tetto** nuova (`DIFF_AI_OLTRE`), es. noise 0.6, wander 0.5, react 0.6, smart 1.8, poach 1.5, mark 0.5, hb 1.3, sprint 0.16. `think`, `pat`, `adapt`, `sw` restano come Estrema |
+| Comportamento dell'IA (`DIFF_AI`, 12 parametri) | 4 righe fisse | interpolato fra le righe | interpolato fra la riga di Estrema e una **riga tetto** nuova (`DIFF_AI_OLTRE`), noise 0.6, wander 0.5, react 0.6, smart 1.7, poach 1.5, mark 0.5, hb 1.3, sprint 0.16. `think`, `pat`, `adapt`, `sw` restano come Estrema |
 | Barra di stacco e tuffo (`CINE_DK`) | 1.0 / 0.85 / 0.72 / 0.6 | interpolato | scende fino a **0.5** a +5 |
 | Rischio nei possessi rapidi (±0.008 × livello) | lineare | lineare | si ferma a livello 4 (non oltre ±0.032) |
-| Superpoteri dell'IA (`k1 = (0.6 + 0.25·lv)·dt`) | lineare | lineare | si ferma a livello 4 |
+| Superpoteri dell'IA (`k1 = (0.6 + 0.25·lv)·dt`) | lineare | — | non toccati: in Carriera non ci sono superpoteri |
 | Velocità del pull (`PM_SPD`) | tabella | interpolato | ferma a Estrema |
 | Morale in partita (`PIU`/`MENO`) | tabelle | interpolato | fermo a Estrema |
 

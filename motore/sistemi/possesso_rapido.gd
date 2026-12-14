@@ -66,7 +66,7 @@ func _passaggio(sicuro: bool) -> void:
 	var att: float = (lancio * 0.45 + da.s.vis * 0.15 + a.s.pre * 0.25 + a.s.vel * 0.15) * s.mov.fatigue(da)
 	var dif: float = (marcatore.s.dif * 0.7 + marcatore.s.vel * 0.3) * s.mov.fatigue(marcatore)
 	var rischio: float = (0.34 if lungo else 0.18) + (dif - att) * 0.004
-	rischio += (0.008 if squadra == 0 else -0.008) * float(g.lvl[1] if g.lvl.size() > 1 else 0)
+	rischio += (0.008 if squadra == 0 else -0.008) * (Difficolta.rischio(g) if g.lvl_dyn >= 0.0 else float(g.lvl[1] if g.lvl.size() > 1 else 0))
 	rischio += (0.02 if g.wx != 0 else 0.0) + minf(0.035, absf(g.wind["v"]) * 0.003)
 	if copertura["def"] == "zone":
 		rischio += -0.02 if lungo else 0.015

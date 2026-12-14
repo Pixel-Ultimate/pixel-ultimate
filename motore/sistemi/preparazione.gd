@@ -277,6 +277,8 @@ func restore_form() -> void:
 func new_game() -> void:
 	s.ganci.emetti("new_match")
 	g.finish = null
+	g.lvl_dyn = -1.0   # la Dinamica la rimette la partita di carriera, dopo (Difficolta.applica)
+	g.ai_dyn = {}
 	s.poser.poser_reset()
 	s.eroi.hero_reset()
 	g.draft_eroi.clear()

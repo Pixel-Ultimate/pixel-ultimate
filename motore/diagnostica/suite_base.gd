@@ -111,6 +111,8 @@ func test_match(ra: Array, rb: Array, o: Dictionary = {}) -> Dictionary:
 	g.auto = true
 	var lv: float = float(int(o.get("lvl", 0)))
 	g.lvl = [lv, lv]
+	if o.has("dyn"):
+		Difficolta.applica(g, float(o["dyn"]))   # solo app: la difficolta' Dinamica della Carriera a un livello decimale
 	g.opp_plus = 0.0
 	g.idn = [null, null]
 	g.xtr = false

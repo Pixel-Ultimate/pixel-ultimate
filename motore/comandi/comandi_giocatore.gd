@@ -230,6 +230,8 @@ func pull_mine_now() -> bool:
 func pm_spd() -> float:
 	if g.drill != null:
 		return 0.78
+	if g.lvl_dyn >= 0.0:
+		return Difficolta.scala(PM_SPD_APP, g.lvl_dyn)   # Dinamica: oltre Estrema resta quella di Estrema
 	return (PM_SPD if RegolePwa.solo_pwa else PM_SPD_APP)[_livello()]
 
 

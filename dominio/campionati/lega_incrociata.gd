@@ -185,7 +185,7 @@ static func switch_league(sv: StatoCarriera, ctx: ContestoCarriera, club: String
 	var vecchio: String = sv.team
 	var s: int = sv.season
 	var carry: Dictionary = {}
-	for k in ["hist", "hof", "troph", "ach", "alb", "usAlb", "lnAlb", "rec", "tips", "diff", "diffMin", "len", "autoSub", "played", "jobLast"]:   # diffMin: solo app (CarrieraApp.cambia_difficolta)
+	for k in ["hist", "hof", "troph", "ach", "alb", "usAlb", "lnAlb", "rec", "tips", "diff", "diffMin", "dynP", "len", "autoSub", "played", "jobLast"]:   # diffMin: solo app (CarrieraApp.cambia_difficolta)
 		if sv.d.has(k):
 			carry[k] = sv.d[k]
 	carry["rep"] = int(Js.arrotonda(sv.rep * (0.65 if fired else 0.85)))

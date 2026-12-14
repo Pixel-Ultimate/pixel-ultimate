@@ -183,7 +183,7 @@ func _disegna() -> void:
 		riga.add_theme_constant_override("h_separation", 8)
 		riga.add_theme_constant_override("v_separation", 4)
 		riga.add_child(TemaPixel.etichetta("Difficoltà", 16, TemaPixel.MUTE))
-		for k in Forza.CAR_DIFF_ORDINE:
+		for k in Forza.CAR_DIFF_SCELTE:
 			var bd: Button = TemaPixel.pulsante(str(Forza.CAR_DIFF[k]["name"]), "acceso" if bozza["diff"] == k else "sec")
 			bd.add_theme_font_size_override("font_size", 17)
 			bd.pressed.connect(func() -> void:

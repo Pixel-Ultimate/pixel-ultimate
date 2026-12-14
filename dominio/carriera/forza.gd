@@ -11,8 +11,16 @@ const CAR_DIFF: Dictionary = {
 	"med": {"name": "Medio", "n": 1, "ai": 1, "txt": "Allenamenti a ogni partita. Avversarie che leggono i mismatch e si adattano un po’ al tuo gioco, con +2 a tutte le statistiche."},
 	"hard": {"name": "Difficile", "n": 2, "ai": 2, "txt": "Allenamenti una volta ogni 2 partite. Avversarie che decidono, si posizionano e reagiscono meglio, con +4 a tutte le statistiche."},
 	"xtr": {"name": "Estrema", "n": 3, "ai": 3, "txt": "Avversarie ancora più attente, con +6 a tutte le statistiche; la traiettoria del lancio si vede solo all’inizio."},
+	"dyn": {"name": "Dinamica", "txt": "Parte da Medio e cambia dopo ogni partita, anche simulata: sale quando vinci e scende quando perdi, di più con uno scarto largo. Può superare Estrema, fino a Estrema +5. In Dinamica non si vincono riconoscimenti."},
 }
-const CAR_DIFF_ORDINE: Array[String] = ["easy", "med", "hard", "xtr"]
+const CAR_DIFF_ORDINE: Array[String] = ["easy", "med", "hard", "xtr"]   # le difficolta' fisse, dalla piu' facile
+const CAR_DIFF_SCELTE: Array[String] = ["easy", "med", "hard", "xtr", "dyn"]   # i pulsanti delle schermate
+## Difficolta' Dinamica (solo app, docs/PROPOSTA-DIFFICOLTA-DINAMICA.md): il contatore `dynP` della carriera sale quando vinci e scende quando perdi,
+## 3 tacche per livello, da 0 (Facile) a 24 (Estrema +5). Una carriera nuova parte da Medio. Il motore riceve il livello decimale dynP / 3 (Difficolta).
+const DYN: String = "dyn"
+const DYN_TACCHE: int = 3
+const DYN_MAX: int = 24
+const DYN_INIZIO: int = 3
 
 
 static func _inj(p: Dictionary) -> bool:
@@ -22,13 +30,75 @@ static func _inj(p: Dictionary) -> bool:
 ## PWA: carDiff(). {name, n, plus, ai}: ritmo degli allenamenti, vantaggio delle avversarie e livello dell'IA.
 static func car_diff(sv: StatoCarriera) -> Dictionary:
 	var k: String = str(sv.d.get("diff")) if sv.d.get("diff") else "easy"
-	if not CAR_DIFF.has(k):
+	if not CAR_DIFF.has(k) or (k == DYN and RegolePwa.solo_pwa):
 		k = "easy"
+	if k == DYN:
+		return _car_diff_dinamica(sv)
 	var d: Dictionary = (CAR_DIFF[k] as Dictionary).duplicate()
 	if RegolePwa.solo_pwa and k in ["med", "hard"]:
 		d["n"] += 1
 	d["plus"] = Punto.DIFF_PLUS[CAR_DIFF_ORDINE.find(k)]
 	return d
+
+
+## La Dinamica: ritmo degli allenamenti, affiatamento e litigi seguono il livello intero (`ai`, fermo a Estrema); bonus delle avversarie e IA seguono il livello decimale (`liv`).
+static func _car_diff_dinamica(sv: StatoCarriera) -> Dictionary:
+	var p: int = dyn_punti(sv)
+	var d: Dictionary = (CAR_DIFF[CAR_DIFF_ORDINE[mini(CAR_DIFF_ORDINE.size() - 1, _dyn_gradino(p))]] as Dictionary).duplicate()
+	var l: float = float(p) / float(DYN_TACCHE)
+	d["name"] = "Dinamica · %s" % dyn_nome(p)
+	d["txt"] = CAR_DIFF[DYN]["txt"]
+	d["plus"] = Difficolta.plus(l)
+	d["liv"] = l
+	d["dyn"] = true
+	return d
+
+
+## Il contatore della Dinamica. Senza `dynP` (carriera mai giocata in Dinamica) vale il livello della difficolta' fissa scelta, o Medio.
+static func dyn_punti(sv: StatoCarriera) -> int:
+	var p: Variant = sv.d.get("dynP")
+	if p is int or p is float:
+		return clampi(int(p), 0, DYN_MAX)
+	var i: int = CAR_DIFF_ORDINE.find(str(sv.d.get("diff")))
+	return DYN_INIZIO if i < 0 else i * DYN_TACCHE
+
+
+static func _dyn_gradino(p: int) -> int:
+	return floori(float(p) / float(DYN_TACCHE))
+
+
+## Di quanto si muove il contatore dopo una partita a `durata` punti finita `su` a `so`: 1 tacca, 2 con uno scarto di almeno meta' della durata (per eccesso).
+static func dyn_passo(durata: int, su: int, so: int) -> int:
+	if su == so:
+		return 0
+	var largo: bool = absi(su - so) >= int(ceilf(float(durata) / 2.0))
+	return (2 if largo else 1) * (1 if su > so else -1)
+
+
+## Aggiorna il contatore dopo una partita di carriera giocata in Dinamica. Ritorna la frase da mostrare se cambia il livello, altrimenti "".
+static func dyn_aggiorna(sv: StatoCarriera, durata: int, su: int, so: int) -> String:
+	var da: int = dyn_punti(sv)
+	var a: int = clampi(da + dyn_passo(durata, su, so), 0, DYN_MAX)
+	sv.d["dynP"] = a
+	if _dyn_gradino(a) == _dyn_gradino(da):
+		return ""
+	return ("Difficoltà dinamica: sali a %s." if a > da else "Difficoltà dinamica: scendi a %s.") % dyn_nome(a)
+
+
+## Il nome del livello: Facile, Medio, Difficile, Estrema, Estrema +1 ... +5.
+static func dyn_nome(p: int) -> String:
+	var gr: int = _dyn_gradino(clampi(p, 0, DYN_MAX))
+	if gr < CAR_DIFF_ORDINE.size():
+		return str(CAR_DIFF[CAR_DIFF_ORDINE[gr]]["name"])
+	return "Estrema +%d" % (gr - CAR_DIFF_ORDINE.size() + 1)
+
+
+## Dove sei arrivato in Dinamica, per le Impostazioni: il livello e le tacche verso il successivo.
+static func dyn_stato(sv: StatoCarriera) -> String:
+	var p: int = dyn_punti(sv)
+	if p >= DYN_MAX:
+		return "Livello attuale: %s, il più alto." % dyn_nome(p)
+	return "Livello attuale: %s. Tacche verso %s: %d su %d." % [dyn_nome(p), dyn_nome((_dyn_gradino(p) + 1) * DYN_TACCHE), p % DYN_TACCHE, DYN_TACCHE]
 
 
 ## PWA: carLen(). Durata delle partite di carriera: 5, 7 o 9 punti.

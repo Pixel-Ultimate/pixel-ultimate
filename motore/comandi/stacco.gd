@@ -24,7 +24,7 @@ func inizia(spec: Dictionary) -> void:
 	else:
 		mp = spec["diver"]
 	var stat: float = s.atl.ath_stat(mp, sk)
-	var dk: float = CINE_DK[clampi(int(g.lvl[1]), 0, 3) if g.lvl.size() > 1 and g.lvl[1] != null else 0]
+	var dk: float = Difficolta.scala(CINE_DK, g.lvl_dyn, Difficolta.CINE_DK_TETTO) if g.lvl_dyn >= 0.0 else CINE_DK[clampi(int(g.lvl[1]), 0, 3) if g.lvl.size() > 1 and g.lvl[1] != null else 0]
 	var k: float = clampf((stat - 40.0) / 60.0, 0.0, 1.0)
 	var hw: float = (0.012 + 0.058 * k) * dk   # verde: da 2,4% (Salto o Tuffo 40) a 14% (100) della barra a Facile
 	hw *= float(spec.get("verde", 1.0))

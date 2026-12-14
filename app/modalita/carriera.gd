@@ -39,6 +39,8 @@ static func nuova(nome: String, slot_n: int, coach: Variant = null, diff: String
 	slot = slot_n
 	sv = AvvioCarriera.inizia(nome, ctx, {"coach": coach, "slot": slot_n, "relief": relief})
 	sv.d["diff"] = diff if Forza.CAR_DIFF.has(diff) else "easy"   # scelta con l'allenatore
+	if sv.d["diff"] == Forza.DYN:
+		sv.d["dynP"] = Forza.DYN_INIZIO   # la Dinamica parte da Medio
 	messaggio = ""
 	stampa = null
 	salva()
@@ -54,6 +56,8 @@ static func cambia_difficolta(k: String) -> void:
 		sv.d.erase("diffMin")
 	else:
 		sv.d["diffMin"] = {"s": sv.season, "k": RiconoscimentiApp.piu_bassa(RiconoscimentiApp.difficolta(sv), k)}
+	if k == Forza.DYN and not sv.d.has("dynP"):
+		sv.d["dynP"] = Forza.dyn_punti(sv)   # la prima volta in Dinamica si parte dal livello della difficolta' fissa; poi si riprende da dove eri rimasto
 	sv.d["diff"] = k
 	salva()
 
@@ -69,6 +73,10 @@ static func avviso_difficolta(k: String) -> String:
 	var adesso: String = RiconoscimentiApp.difficolta(sv)
 	var dopo: String = RiconoscimentiApp.piu_bassa(adesso, k)
 	var nuova: String = str(Forza.CAR_DIFF[k]["name"])
+	if k == Forza.DYN and adesso != Forza.DYN:
+		return "In Dinamica non si vincono riconoscimenti: se passi ora, questa stagione non ne darà, anche se più avanti torni a una difficoltà fissa."
+	if adesso == Forza.DYN:
+		return "In questa stagione hai già giocato in Dinamica, quindi non darà riconoscimenti. Con %s li vinci dalla prossima stagione." % nuova if k != Forza.DYN else ""
 	if dopo != k:
 		return "In questa stagione hai già giocato in %s: se vinci un campionato, il badge di questa stagione sarà quello di %s, non quello di %s. Il badge di %s vale dalla prossima stagione." % [Forza.CAR_DIFF[dopo]["name"], Forza.CAR_DIFF[dopo]["name"], nuova, nuova]
 	if dopo != adesso:
