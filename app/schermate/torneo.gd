@@ -243,8 +243,8 @@ static func _nome_lega(lk: String) -> String:
 			return "Campionato italiano"
 		"US":
 			return "USA Men’s Club"
-		"UW":
-			return str(Campionato.SERIES_NAME["UW"])
+		"UW", "UM":
+			return str(Campionato.SERIES_NAME[lk])
 		_:
 			return str(FormatiLeghe.def(lk)["name"])
 

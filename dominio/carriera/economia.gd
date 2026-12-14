@@ -7,7 +7,7 @@ extends RefCounted
 static var SR_K: Dictionary = _sr_k_iniziale()
 
 static func _sr_k_iniziale() -> Dictionary:
-	var out: Dictionary = {"C": 1.0, "B": 1.3, "A": 1.65, "U": 1.65, "UW": 1.65}
+	var out: Dictionary = {"C": 1.0, "B": 1.3, "A": 1.65, "U": 1.65, "UW": 1.65, "UM": 1.65}   # UM: solo app, come le altre leghe USA
 	var liv: Dictionary = FormatiLeghe.livelli_registrati()
 	for k in liv:
 		out[k] = float(liv[k]["t"]["k"])

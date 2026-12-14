@@ -1,11 +1,11 @@
 class_name StagioneUsa
 extends RefCounted
-## La stagione del campionato USA (maschile e Women). PWA: 35-usa/03-stagione-usa.js.
+## La stagione del campionato USA (maschile, Women e, solo app, Mixed). PWA: 35-usa/03-stagione-usa.js.
 ## 1) STAGIONE REGOLARE: 5 giornate nella propria Conference (6 club, sola andata) e 7 interregionali (una contro ogni altra Conference). Classifica: vittorie, scontri diretti, differenza mete.
 ## 2) PLAY-IN: da 1 a 4 posti per regione secondo il ranking, con accessi diretti e spareggi (usBidSplit).
 ## 3) NATIONALS: 16 club in 4 gironi da 4 (`Torneo16`). Le prime ai quarti, le seconde e le terze ai prequarti, le quarte fuori.
 ## 4) RANKING NAZIONALE (SV.us.pr): punteggio Elo aggiornato dopo ogni partita ufficiale. 5) INTERREGIONALI: 7 «strati» (usCrossPlan) che legano le Conference nel ranking; contano solo per il ranking.
-## Stato: SV.us = {cf, conf, ph, pr, pr0, fin, pin, bids, q, nat, stage, ci, xn, xp, xl, lp, bq, pl}. SV.sr = U o UW, SV.mem[SV.sr] = i club della tua Conference, SV.lg = le altre sette Conference.
+## Stato: SV.us = {cf, conf, ph, pr, pr0, fin, pin, bids, q, nat, stage, ci, xn, xp, xl, lp, bq, pl}. SV.sr = U, UW o UM, SV.mem[SV.sr] = i club della tua Conference, SV.lg = le altre sette Conference.
 ## ph: reg (stagione regolare), pin (Play-in), nat (Nationals), done.
 
 const US_POOL: Array = ["A", "B", "C", "D"]
@@ -26,9 +26,9 @@ static func conf_of(n: String) -> Variant:
 	return t["conf"] if t != null else null
 
 
-## PWA: usLeagueName(lk).
+## PWA: usLeagueName(lk). Solo app: «UM», USA Mixed.
 static func league_name(lk: String) -> String:
-	return "USA Women’s Club" if lk == "UW" else "USA Men’s Club"
+	return str(Campionato.SERIES_NAME[ClubUsa.serie(lk)])
 
 
 static func _clubs(sv: StatoCarriera) -> Array:

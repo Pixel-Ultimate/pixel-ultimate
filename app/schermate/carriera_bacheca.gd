@@ -116,7 +116,7 @@ static func nomi_stagione(sv: StatoCarriera, x: Dictionary) -> Dictionary:
 	var sr: String = str(x.get("sr", ""))
 	var tier: Variant = FormatiLeghe.livelli_registrati().get(sr)
 	var lk: String = str(tier["lk"]) if tier != null else ""
-	var usa: bool = sr == "U" or sr == "UW"
+	var usa: bool = sr == "U" or sr == "UW" or sr == "UM"
 	var lega: String
 	if usa:
 		lega = StagioneUsa.conf_name(str(x["us"]["conf"])) if (x.get("us") is Dictionary and x["us"].get("conf") != null) else Campionato.SERIES_NAME.get(sr, sr)
@@ -299,7 +299,7 @@ static func hall(sv: StatoCarriera) -> Control:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	if Js.vero(sv.d.get("coach")):
-		v.add_child(_nota(Traduttore.tr_testo("In panchina · %s · stagione %d con %s · vittorie %d · titoli %d") % [Allenatore.nome(sv), sv.season, sv.team, Traguardi.wins_tot(sv), Traguardi.italian_titles(sv) + Traguardi.trophy(sv, "U") + Traguardi.trophy(sv, "UW")], TemaPixel.INK))
+		v.add_child(_nota(Traduttore.tr_testo("In panchina · %s · stagione %d con %s · vittorie %d · titoli %d") % [Allenatore.nome(sv), sv.season, sv.team, Traguardi.wins_tot(sv), Traguardi.italian_titles(sv) + Traguardi.trophy(sv, "U") + Traguardi.trophy(sv, "UW") + Traguardi.trophy(sv, "UM")], TemaPixel.INK))
 	var hof: Array = sv.d.get("hof", [])
 	if hof.is_empty():
 		v.add_child(_nota("I grandi giocatori che si ritirano dopo una carriera speciale (molte partite e mete, due premi o tre titoli) entrano qui."))

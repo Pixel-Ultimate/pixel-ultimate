@@ -40,15 +40,14 @@ func test_mondo_a_parte() -> void:
 	var sv: StatoCarriera = StatoCarriera.new()
 	sv.d["lk"] = "IM"
 	var club: Array = Mondo.all_clubs(sv)
-	ok("una carriera Mixed vede solo club Mixed", club.size() == (Dati.mixed()["cl"]["IM"] as Array).size() + (Dati.mixed()["cl"]["UM"] as Array).size() and club.all(func(n: String) -> bool: return Mondo.club_mixed(n)), str(club.size()))
+	ok("una carriera Mixed vede solo club Mixed", club.size() == (Dati.mixed()["cl"]["IM"] as Array).size() + ClubUsa.m_names().size() and club.all(func(n: String) -> bool: return Mondo.club_mixed(n)), str(club.size()))
 	sv.d["lk"] = ""
 	ok("una carriera Open non vede club Mixed", not Mondo.all_clubs(sv).any(func(n: String) -> bool: return Mondo.club_mixed(n)))
 
 
 func test_rose() -> void:
 	var corte: Array[String] = []
-	for r in Dati.mixed()["cl"]["IM"] + Dati.mixed()["cl"]["UM"]:
-		var club: String = r[0]
+	for club in (Dati.mixed()["cl"]["IM"] as Array).map(func(r: Array) -> String: return r[0]) + ClubUsa.m_names():
 		var rosa: Array = Mondo.q_roster(club, 7, 1)
 		var donne: int = rosa.filter(func(g: Dictionary) -> bool: return bool(g["f"])).size()
 		if rosa.size() < RoseMixed.ROSA_MIN or donne < RoseMixed.GENERE_MIN or rosa.size() - donne < RoseMixed.GENERE_MIN:
@@ -63,20 +62,32 @@ func test_rose() -> void:
 	vicino("la forza di BFD Mix White resta vicina a quella delle liste", 84.7, Potenza.roster_power(Mondo.q_roster("BFD Mix White", 7, 1)), 6.0)
 
 
-## USA Mixed: 48 club in 8 gironi; i club con pochi nomi noti si completano con i «posti» delle liste (ruolo e Overall dati, nomi americani).
+## USA Mixed gioca nel formato USA di Open e Women: 8 Conference da 6 (le regioni vere), rose dal foglio completate con i roster ufficiali.
 func test_usa() -> void:
-	uguale("48 club USA Mixed", 48, (Dati.mixed()["cl"]["UM"] as Array).size())
-	var posti: Dictionary = Dati.mixed()["posti"]
-	var club: String = posti.keys()[0]
-	var rosa: Array = Mondo.q_roster(club, 7, 1)
-	var inventati: Array = rosa.filter(func(g: Dictionary) -> bool: return bool(g.get("gen", false)))
-	var vere: int = (Dati.mixed()["pl"]["UM"] as Dictionary).get(club, []).size()
-	ok("%s: i posti diventano giocatori inventati" % club, inventati.size() >= mini((posti[club] as Array).size(), RosaLinee.SQ_MAX - vere))
-	var donne: int = inventati.filter(func(g: Dictionary) -> bool: return bool(g["f"])).size()
-	ok("gli inventati sono divisi tra uomini e donne", absi(donne * 2 - inventati.size()) <= 3, "%d donne su %d" % [donne, inventati.size()])
-	vicino("la forza resta quella delle liste", float(FormatiLeghe.by()[club]["p"]), Potenza.roster_power(rosa), 6.0)
-	ok("nomi americani", inventati.all(func(g: Dictionary) -> bool: return (Dati.usa()["ln"] as Array).has(str(g["label"]).get_slice(" ", str(g["label"]).get_slice_count(" ") - 1))))
+	var gr: Dictionary = ClubUsa.groups("UM")
+	ok("48 club USA Mixed in 8 Conference da 6", ClubUsa.m_names().size() == 48 and gr.size() == 8 and gr.values().all(func(v: Array) -> bool: return v.size() == 6), str(gr.values().map(func(v: Array) -> int: return v.size())))
+	ok("ognuno nella sua regione vera", StagioneUsa.conf_of("Hybrid") == "GL" and StagioneUsa.conf_of("XIST") == "NE" and StagioneUsa.conf_of("Odyssée") == "NE" and StagioneUsa.conf_of("Austin Disco Club") == "SC")
+	ok("e' una lega USA e Mixed", Mondo.club_lega("Hybrid") == "UM" and Mondo.us_league("UM") and Mondo.club_mixed("Hybrid") and not Mondo.club_donne("Hybrid") and not FormatiLeghe.esiste("UM"))
+	uguale("il nome della lega", "USA Mixed Club", StagioneUsa.league_name("UM"))
+	ok("i club USA Mixed non sono fra Open e Women", not ClubUsa.names().has("Hybrid") and not ClubUsa.w_names().has("Hybrid"))
+	# Good Company: il foglio dava un solo nome e 20 posti; ora i posti hanno i nomi del roster ufficiale, con l'Overall dei posti
+	var rosa: Array = Mondo.q_roster("Good Company", 7, 1)
+	var veri: Array = rosa.filter(func(g: Dictionary) -> bool: return not bool(g.get("gen", false)))
+	var donne: int = rosa.filter(func(g: Dictionary) -> bool: return bool(g["f"])).size()
+	ok("Good Company ha la rosa vera", veri.size() >= 21 and rosa.size() <= RosaLinee.SQ_MAX, "%d veri su %d" % [veri.size(), rosa.size()])
+	ok("con uomini e donne quasi alla pari", absi(donne * 2 - rosa.size()) <= 4, "%d donne su %d" % [donne, rosa.size()])
+	vicino("e la forza delle liste", float(ClubUsa.team()["Good Company"]["power"]), Potenza.roster_power(rosa), 4.0)
 	ok("Robin Meyers e' in rosa come uomo (fonte trovata)", Mondo.q_roster("Mischief", 7, 1).any(func(g: Dictionary) -> bool: return g["label"] == "Robin Meyers" and not bool(g["f"])))
+	ok("Shannon Granger gioca da uomo (pronome dichiarato)", Mondo.q_roster("Good Company", 7, 1).any(func(g: Dictionary) -> bool: return g["label"] == "Shannon Granger" and not bool(g["f"])))
+	# un club che il foglio non aveva: forza stimata dal rating USA Ultimate, rosa tutta vera
+	var nuova: Array = Mondo.q_roster("Dispatch", 7, 1)
+	ok("Dispatch (club nuovo) ha una rosa vera", nuova.size() >= RoseMixed.ROSA_MIN and nuova.all(func(g: Dictionary) -> bool: return not bool(g.get("gen", false))))
+	vicino("con la forza stimata", float(ClubUsa.team()["Dispatch"]["power"]), Potenza.roster_power(nuova), 4.0)
+	var inventati: Array = []
+	for i in 40:
+		inventati.append(GiocatoriGenerati.gen_player(70.0, 20, "prova|%d" % i, -1.0, "UM"))
+	var w_fn: Array = Dati.usa()["w_fn"]
+	ok("i giovani inventati di USA Mixed hanno nomi americani", inventati.filter(func(g: Dictionary) -> bool: return bool(g.get("f"))).all(func(g: Dictionary) -> bool: return w_fn.has(str(g["n"]))))
 
 
 func test_mancanti() -> void:

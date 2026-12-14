@@ -159,6 +159,8 @@ static func us_roster(club: String, seed_str: String, opt: Dictionary, stagione:
 	var usa: Dictionary = Dati.usa()
 	if usa["w_rosters"].has(club):
 		return RoseDonne.uw_roster(club, seed_str, stagione)
+	if ClubUsa.team()[club]["series"] == "UM":   # solo app: USA Mixed
+		return RoseMixed.rosa(club, seed_str, stagione)
 	var P: float = float(ClubUsa.team()[club]["power"])
 	var rg: Rng = Rng.new(Js.hash_str(seed_str + "|usr|" + club))
 	var specs: Array = []

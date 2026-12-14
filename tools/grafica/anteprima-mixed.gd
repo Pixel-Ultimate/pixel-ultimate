@@ -1,6 +1,6 @@
 extends SceneTree
 ## Anteprima della categoria Mixed: Partita veloce sulla divisione Mixed, la scelta della divisione e del campionato in Carriera,
-## i club della Serie A Mixed e una partita Mixed con il pannello dei cambi (la nota del rapporto 4-3). Serve uno schermo (anche virtuale) con OpenGL:
+## i club della Serie A Mixed e di una Conference USA Mixed e una partita Mixed con il pannello dei cambi (la nota del rapporto 4-3). Serve uno schermo (anche virtuale) con OpenGL:
 ##   SALVA=cartella xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 844x390 --script res://tools/grafica/anteprima-mixed.gd
 
 
@@ -28,7 +28,7 @@ func _initialize() -> void:
 	await _foto("1_partita_veloce", dove, 20)
 	sc.free()
 	var squadra: GDScript = load("res://app/schermate/carriera_squadra.gd") as GDScript
-	for voce in [["2_divisione", {}], ["3_campionati", {"div": "x", "lega": "", "gruppo": ""}], ["4_serie_a", {"div": "x", "lega": "IM", "gruppo": "A"}]]:
+	for voce in [["2_divisione", {}], ["3_campionati", {"div": "x", "lega": "", "gruppo": ""}], ["4_serie_a", {"div": "x", "lega": "IM", "gruppo": "A"}], ["4b_usa_mixed", {"div": "x", "lega": "UM", "gruppo": "NE"}]]:
 		squadra.set("ripresa", voce[1])
 		sc = _scena("res://app/schermate/carriera_squadra.tscn")
 		await _foto(str(voce[0]), dove, 20)
