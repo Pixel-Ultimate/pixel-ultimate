@@ -55,9 +55,9 @@ static func costruisci(p: PannelliPartita, infortunati: Array) -> void:
 		if gruppo == panchina:
 			col.add_child(_sezione("Panchina", TemaPixel.INTESTAZIONE))
 		var fila: GridContainer = GridContainer.new()
-		fila.columns = clampi(int((largo - 16.0) / (CartaCambio.MISURA + 5.0)), 1, 4)
+		fila.columns = clampi(int((largo - 16.0) / (CartaCambio.MISURA + 5.0)), 1, 7)
 		fila.resized.connect(func() -> void:
-			fila.columns = clampi(int((fila.size.x + 5.0) / (CartaCambio.MISURA + 5.0)), 1, 4))
+			fila.columns = clampi(int((fila.size.x + 5.0) / (CartaCambio.MISURA + 5.0)), 1, 7))
 		fila.add_theme_constant_override("h_separation", 5)
 		fila.add_theme_constant_override("v_separation", 5)
 		col.add_child(fila)
@@ -124,7 +124,7 @@ static func _carta(p: PannelliPartita, q: GiocatoreSim, in_campo: Array, scelto:
 	if inj:
 		var stato_assenza: String = "indisponibile" if Js.vero(q.abs) else ("infortunata" if q.f else "infortunato")
 		sotto = "%s, %d %s" % [stato_assenza, int(q.inj), "partite" if q.inj > 1.0 else "partita"]
-	var volto: TextureRect = Ritratti.controllo({"look": q.look if not q.look.is_empty() else null, "label": q.label, "full": q.full, "name": q.name, "gen": q.gen, "f": q.f}, 55, str(p.ses.sim.g.my_name))
+	var volto: TextureRect = Ritratti.controllo({"look": q.look if not q.look.is_empty() else null, "label": q.label, "full": q.full, "name": q.name, "gen": q.gen, "f": q.f}, 34, str(p.ses.sim.g.my_name))
 	var c: CartaCambio = CartaCambio.new({"ruolo": q.role, "nome": q.name, "sotto": sotto, "ovr": Overall.ovr({"s": _vere(q), "role": q.role}), "energia": q.st, "stato": stato, "in_campo": campo, "infortunato": inj}, volto)
 	c.disabled = inj and not campo
 	var id: int = q.id

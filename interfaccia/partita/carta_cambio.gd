@@ -3,8 +3,8 @@ extends Button
 ## La carta di un giocatore nei Cambi: ritratto, nome, ruolo, Overall e barra dell'energia. PWA: chip in renderLineupBox, .lu button.
 ## Riceve tutto gia' pronto da chi la crea.
 
-const MISURA: float = 165.0
-const ALTEZZA: float = 91.0
+const MISURA: float = 92.0
+const ALTEZZA: float = 98.0
 
 var _tratteggio: bool = false
 
@@ -16,9 +16,11 @@ func _init(d: Dictionary, volto: Control) -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	custom_minimum_size = Vector2(MISURA, ALTEZZA)
 	var scelto: bool = d["stato"] == "sel"
-	var fondo := Color("#294463") if d["in_campo"] else CartaGiocatore.FONDO
-	var bordo := TemaPixel.BAD if d["infortunato"] else (TemaPixel.ACCENT if scelto else CartaGiocatore.tinta(d["ruolo"]))
-	var s := TemaPixel.riquadro(Color("#59481e") if scelto else fondo, bordo, 3 if scelto else 2, Vector2.ZERO)
+	var inchiostro: Color = Color("#1d1700") if scelto else Color.WHITE
+	var ruolo: Color = CartaGiocatore.tinta(d["ruolo"])
+	var fondo: Color = Color("#385579") if d["in_campo"] else CartaGiocatore.FONDO
+	var bordo: Color = TemaPixel.BAD if d["infortunato"] else (TemaPixel.ACCENT if scelto else (TemaPixel.GOOD if d["in_campo"] else TemaPixel.LINE))
+	var s: StyleBoxFlat = TemaPixel.riquadro(TemaPixel.ACCENT if scelto else fondo, bordo, 2, Vector2.ZERO)
 	for k in ["normal", "hover", "pressed", "disabled", "focus"]:
 		add_theme_stylebox_override(k, s)
 	var v: VBoxContainer = VBoxContainer.new()
@@ -29,21 +31,38 @@ func _init(d: Dictionary, volto: Control) -> void:
 	v.offset_bottom = -4
 	v.add_theme_constant_override("separation", 1)
 	add_child(v)
-	v.add_child(CartaGiocatore.identita(d, volto))
-	v.add_child(CartaGiocatore.energia(float(d["energia"])))
-	var stato := HBoxContainer.new()
-	stato.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(stato)
+	var testa: PanelContainer = PanelContainer.new()
+	testa.add_theme_stylebox_override("panel", TemaPixel.riquadro(ruolo, Color.TRANSPARENT, 0, Vector2(2, 0)))
+	v.add_child(testa)
+	var r: HBoxContainer = HBoxContainer.new()
+	testa.add_child(r)
+	var sigla: Label = TemaPixel.etichetta(CartaGiocatore.ABB_RUOLO.get(d["ruolo"], ""), 8, Color("#101d31"), true)
+	sigla.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r.add_child(sigla)
+	r.add_child(CartaGiocatore.bollo_ovr(int(d["ovr"]), 9))
+	var faccia: PanelContainer = PanelContainer.new()
+	faccia.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	faccia.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#1a2234"), Color.BLACK, 2, Vector2.ZERO))
+	volto.custom_minimum_size = Vector2(34, 34)
+	faccia.add_child(volto)
+	v.add_child(faccia)
 	if d["infortunato"]:
-		var nota := TemaPixel.etichetta("!", 14, TemaPixel.BAD, true)
-		stato.add_child(nota)
-		var assenza := TemaPixel.etichetta(str(d["sotto"]), 14, TemaPixel.INK)
-		assenza.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		assenza.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		stato.add_child(assenza)
-	else:
-		stato.add_child(TemaPixel.etichetta("In campo" if d["in_campo"] else "Panchina", 14, TemaPixel.GOOD if d["in_campo"] else TemaPixel.INTESTAZIONE))
-		stato.add_child(TemaPixel.etichetta("· %d%%" % roundi(d["energia"]), 14, TemaPixel.INK))
+		var dd: Label = TemaPixel.etichetta("!", 14)
+		dd.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#ba303a"), Color.BLACK, 1, Vector2(3, 0)))
+		dd.position = Vector2(26, 17)
+		volto.add_child(dd)
+	var nome: Label = TemaPixel.etichetta(str(d["nome"]), 16, inchiostro)
+	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nome.autowrap_mode = TextServer.AUTOWRAP_OFF
+	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nome.clip_text = true
+	v.add_child(nome)
+	var stato: Label = TemaPixel.etichetta(str(d["sotto"]) if d["infortunato"] else "%d%%" % roundi(d["energia"]), 14, inchiostro)
+	stato.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stato.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(stato)
+	v.add_child(CartaGiocatore.energia(float(d["energia"])))
 	_tratteggio = d["stato"] == "tgt"
 	if d["stato"] == "dim":
 		modulate.a = 0.38
