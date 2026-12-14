@@ -100,9 +100,12 @@ static func divisione(lk: String) -> String:
 
 
 ## Tutti i campionati: quelli della PWA nel loro ordine, poi i Mixed (solo app) in fondo,
-## cosi' gli elenchi e le estrazioni della PWA restano identici.
+## cosi' gli elenchi e le estrazioni della PWA restano identici. USA Mixed gioca nel formato USA, non sta fra le leghe europee.
 static func tutte_leghe() -> Array:
-	return LEGHE_ORDINE + FormatiLeghe.ids_mixed()
+	var out: Array = LEGHE_ORDINE + FormatiLeghe.ids_mixed()
+	if not ClubUsa.m_names().is_empty():
+		out.append("UM")
+	return out
 
 
 ## PWA: qLgs(d). I campionati della divisione.
@@ -115,7 +118,7 @@ static func club(lk: String, gruppo: String = "") -> Array:
 	var tutti: Array
 	if lk == "IT":
 		tutti = Dati.italia()["serie"]["A"] + Dati.italia()["serie"]["B"] + Dati.italia()["serie"]["C"]
-	elif lk == "US" or lk == "UW":
+	elif Mondo.us_league(lk):
 		tutti = ClubUsa.clubs(lk)
 	else:
 		tutti = Mondo.ln_clubs(lk)
@@ -160,6 +163,8 @@ static func linguetta(lk: String) -> String:
 			return "USA"
 		"UW":
 			return "USA Women"
+		"UM":
+			return "USA Mixed"
 		_:
 			return str(FormatiLeghe.def(lk)["cc"])
 

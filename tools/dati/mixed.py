@@ -8,9 +8,19 @@ Due passi, come per gli altri dati: le liste CSV sono quelle che si leggono e si
 
 Dei giocatori reali entrano solo nome, ruolo, Overall, genere (serve alla regola 4-3 del Mixed) ed eta' quando il gioco
 la conosce gia' da un'altra rosa. Le statistiche del foglio non entrano: le ricava il gioco da ruolo e Overall, come per
-tutte le altre rose. Il genere viene dalla colonna «Categoria M/F» del foglio; dove il foglio dice «Da verificare» lo da'
-la lista docs/dati/mixed-genere-stime-2026.csv (stime dal nome, su richiesta del proprietario). Nella lista delle rose la
-colonna «verifica» ricorda chi va ancora controllato: e' solo per chi corregge i dati, nel gioco non compare.
+tutte le altre rose.
+
+Il genere viene dalla colonna «Categoria M/F» del foglio e dalla lista docs/dati/mixed-genere-2026.csv. Nella lista, una
+riga con la colonna «verifica» vuota e' confermata da una fonte (il «motivo»: pronome dichiarato nel roster USA Ultimate,
+roster di una squadra femminile o maschile) e vale anche sopra il foglio; una riga «da verificare» e' una stima dal nome
+e vale solo dove il foglio non dice niente. La colonna «verifica» serve solo a chi corregge i dati: nel gioco non compare.
+
+USA Mixed gioca nel formato USA di Open e Women (8 Conference da 6, Play-in, Nationals):
+- docs/dati/mixed-usa-club-2026.csv: i 48 club (i 6 migliori del ranking USA Ultimate 2026 in ogni regione), con Conference,
+  ranking, rating e citta'; «potenza» vuota = quella del foglio, altrimenti stimata dal rating (club che il foglio non ha);
+- docs/dati/mixed-usa-roster-2026.csv: i roster ufficiali USA Ultimate 2026 (nome e ruolo, se il roster lo dice), in ordine di
+  priorita'. Chi non e' gia' nel foglio completa la rosa fino a 28 giocatori, alternando i generi: prende il ruolo e l'Overall dei
+  «posti» del foglio, nei club che il foglio non ha quelli di POSTI_TIPO, e oltre i posti quelli della panchina.
 """
 
 import csv
@@ -26,7 +36,14 @@ CARTELLA = os.path.join(RADICE, "docs", "dati")
 CLUB_CSV = os.path.join(CARTELLA, "mixed-club-2026.csv")
 ROSE_CSV = os.path.join(CARTELLA, "mixed-rose-2026.csv")
 POSTI_CSV = os.path.join(CARTELLA, "mixed-posti-2026.csv")
-STIME_CSV = os.path.join(CARTELLA, "mixed-genere-stime-2026.csv")
+GENERE_CSV = os.path.join(CARTELLA, "mixed-genere-2026.csv")
+USA_CLUB_CSV = os.path.join(CARTELLA, "mixed-usa-club-2026.csv")
+USA_ROSTER_CSV = os.path.join(CARTELLA, "mixed-usa-roster-2026.csv")
+SQ_MAX = 28   # RosaLinee.SQ_MAX: i giocatori che una rosa Mixed legge
+# I posti di un club USA Mixed che il foglio non ha: scarto dalla potenza e ruolo, la media dei club del foglio con 21 posti.
+POSTI_TIPO = [(4.0, "H"), (3.4, "C"), (2.6, "C"), (1.9, "H"), (1.3, "D"), (0.7, "C"), (0.0, "D"), (-0.5, "H"), (-1.1, "C"), (-1.9, "C"), (-2.5, "H"),
+              (-3.1, "D"), (-3.8, "C"), (-4.5, "D"), (-5.2, "H"), (-5.7, "C"), (-6.3, "C"), (-7.1, "H"), (-7.7, "D"), (-8.5, "C"), (-9.0, "D")]
+PANCHINA_RUOLI = ["C", "H", "C", "D"]
 USCITA = os.path.join(RADICE, "dati", "json", "mixed.json")
 
 # Le particelle restano attaccate al cognome («De Rieck», «Van Engeland»), come nelle rose del gioco.
@@ -119,11 +136,11 @@ def _nomi_club(club_foglio):
     return out
 
 
-def _stime():
-    """(lega, squadra del foglio, atleta) -> (genere, verifica) dalla lista delle stime."""
-    if not os.path.exists(STIME_CSV):
+def _generi():
+    """(lega, squadra nel gioco, atleta) -> (genere, verifica) dalla lista dei generi."""
+    if not os.path.exists(GENERE_CSV):
         return {}
-    return {(r["lega"], r["squadra"], r["atleta"]): (r["genere"], r["verifica"]) for r in _leggi(STIME_CSV)}
+    return {(r["lega"], r["squadra"], r["atleta"]): (r["genere"], r["verifica"]) for r in _leggi(GENERE_CSV)}
 
 
 def importa(foglio):
@@ -131,7 +148,7 @@ def importa(foglio):
 
     wb = openpyxl.load_workbook(foglio, data_only=True)
     noti = _nomi_noti()
-    stime = _stime()
+    generi = _generi()
     club = []
     hc = [x.value for x in wb["Club"][1]]
     for r in wb["Club"].iter_rows(min_row=2, values_only=True):
@@ -158,9 +175,11 @@ def importa(foglio):
             sur, nm, eta = _dividi(atleta, noti)
             genere = d.get("Categoria M/F") if d.get("Categoria M/F") in ("M", "F") else ""
             verifica = "da verificare" if d.get("Riscontro M/F") == "Da verificare" else ""
-            if not genere and (lega, d["Squadra"], atleta) in stime:
-                genere, verifica = stime[(lega, d["Squadra"], atleta)]
-            rose.append({"lega": lega, "squadra": per_foglio[(lega, d["Squadra"])], "cognome": sur, "nome": nm, "ruolo": d["Ruolo"], "ovr": int(d["OVR"]),
+            squadra = per_foglio[(lega, d["Squadra"])]
+            g = generi.get((lega, squadra, atleta))
+            if g and (not genere or not g[1]):   # una fonte vale sopra il foglio, una stima solo dove il foglio tace
+                genere, verifica = g
+            rose.append({"lega": lega, "squadra": squadra, "cognome": sur, "nome": nm, "ruolo": d["Ruolo"], "ovr": int(d["OVR"]),
                          "genere": genere, "eta": eta, "verifica": verifica})
     posti = []
     for r in wb["Posti USA"].iter_rows(min_row=2, values_only=True):
@@ -188,64 +207,113 @@ def _leggi(percorso):
 
 
 # I formati dei campionati: stessa forma di LN_DEF (dati/json/leghe.json). Il Mixed non manda squadre all'EUCF (eu 0).
+# USA Mixed non e' qui: gioca nel formato USA (ClubUsa, StagioneUsa) con i club di «us».
 DEF = {
     "IM": {"id": "IM", "cc": "Italia Mixed", "de": "italiano Mixed", "name": "Italia · Mixed", "x": True, "eu": 0, "mv": [2],
            "sub": "Campionato italiano Mixed · Serie A e Serie B · 30 squadre",
            "txt": "Club italiani Mixed dei CIU 2026. Serie A: girone unico di sola andata, playoff fra le prime 4. Serie B: girone unico di sola andata, 1ª promossa, 2ª-5ª spareggio per la promozione. Due promosse e due retrocesse.",
            "tiers": [{"id": "A", "name": "Serie A", "k": 1.3, "comps": 1, "pools": 1, "fin": [{"f": 1, "t": 4, "m": "k4"}]},
                      {"id": "B", "name": "Serie B", "k": 1, "comps": 1, "pools": 1, "fin": [{"f": 2, "t": 5, "m": "k4"}]}]},
-    "UM": {"id": "UM", "cc": "USA Mixed", "de": "USA Mixed", "name": "USA · Mixed", "x": True, "eu": 0, "mv": [],
-           "sub": "USA Mixed Club · 48 squadre",
-           "txt": "Club statunitensi Mixed 2026. Girone unico da 48 squadre: 8 partite a testa, poi quarti di finale fra le prime 8. Niente promozioni né retrocessioni.",
-           "tiers": [{"id": "N1", "name": "Mixed Club", "k": 1.65, "comps": 1, "pools": 1, "groupGames": 8, "fin": [{"f": 1, "t": 8, "m": "c8"}]}]},
 }
+
+
+def _stesso(a, b):
+    """Stessa persona in due elenchi: stesso nome, oppure stesso cognome e un nome che inizia come l'altro («Matt» e «Matthew»)."""
+    ka, kb = _chiave(a).split(), _chiave(b).split()
+    if ka == kb:
+        return True
+    if len(ka) < 2 or len(kb) < 2 or ka[-1] != kb[-1]:
+        return False
+    na, nb = ka[0], kb[0]
+    return len(na) >= 3 and len(nb) >= 3 and (na.startswith(nb) or nb.startswith(na))
+
+
+def _panchina(ultimo, n, forza):
+    """n posti di panchina dopo un Overall: uno in meno a ogni posto, mai sotto 16 punti dalla forza del club."""
+    return [[PANCHINA_RUOLI[i % len(PANCHINA_RUOLI)], max(int(round(forza)) - 16, ultimo - 1 - i)] for i in range(n)]
+
+
+def _usa(rose, posti, club_foglio, generi, noti):
+    """USA Mixed: i club per Conference e le rose, il foglio completato con i roster ufficiali. Ritorna (us, pl, posti, mancano)."""
+    club = _leggi(USA_CLUB_CSV)
+    roster = {}
+    for r in _leggi(USA_ROSTER_CSV):
+        roster.setdefault(r["squadra"], []).append(r)
+    us, pl, po, mancano = [], {}, {}, []
+    for c in club:
+        nome = c["squadra"]
+        forza = float(c["potenza"]) if c["potenza"] else float(club_foglio[nome]["potenza"])
+        us.append([nome, c["conference"], int(c["rating"]), _decimale(forza), c["citta"]])
+        foglio = [r for r in rose if r["lega"] == "UM" and r["squadra"] == nome]
+        righe = [[r["cognome"], r["nome"], int(r["eta"] or 0), r["ruolo"], int(r["ovr"]), 1 if r["genere"] == "F" else 0] for r in foglio]
+        nuovi = {"F": [], "M": []}
+        for r in roster.get(nome, []):
+            if any(_stesso(r["atleta"], f["nome"] + " " + f["cognome"]) for f in foglio):
+                continue
+            g = generi.get(("UM", nome, r["atleta"]))
+            if not g or g[0] not in ("M", "F"):
+                mancano.append("%s, %s" % (nome, r["atleta"]))
+                continue
+            nuovi[g[0]].append(r)
+        n = min(SQ_MAX, len(righe) + len(nuovi["F"]) + len(nuovi["M"]))
+        k = max(0, n - len(righe))
+        donne = sum(x[5] for x in righe)
+        f = min(len(nuovi["F"]), max(0, n // 2 - donne))
+        m = min(len(nuovi["M"]), k - f)
+        f = min(len(nuovi["F"]), k - m)
+        scelti = []   # alternati, cosi' i due generi si dividono i posti migliori
+        for i in range(max(f, m)):
+            scelti += [("F", nuovi["F"][i])] if i < f else []
+            scelti += [("M", nuovi["M"][i])] if i < m else []
+        if nome in club_foglio:
+            liberi = sorted(posti.get(nome, []), key=lambda p: -p[1])
+        else:
+            liberi = [[ruolo, int(round(forza + d))] for d, ruolo in POSTI_TIPO]
+        base = len(liberi)
+        ultimo = liberi[-1][1] if liberi else (min(x[4] for x in righe) if righe else int(round(forza)))
+        liberi = liberi + _panchina(ultimo, max(0, k - base), forza)
+        for (g, r), (ruolo, ovr) in zip(scelti, liberi):
+            sur, nm, eta = _dividi(r["atleta"], noti)
+            righe.append([sur, nm, eta, r["ruolo"] or ruolo, ovr, 1 if g == "F" else 0])
+        pl[nome] = righe
+        if len(scelti) < base:   # i posti senza un nome vero restano posti: li riempie il gioco (RoseMixed)
+            po[nome] = liberi[len(scelti):base]
+    return us, pl, po, mancano
 
 
 def genera():
     club = _leggi(CLUB_CSV)
     rose = _leggi(ROSE_CSV)
     posti = _leggi(POSTI_CSV)
-    # una lega entra solo quando ogni suo giocatore ha il genere: senza, la regola 4-3 non si puo' rispettare
-    attesa = {r["lega"] for r in rose if r["genere"] not in ("M", "F")}
-    attesa.discard("IM")   # in Italia mancano pochi nomi: la lega entra, quei giocatori aspettano
-    club = [c for c in club if c["lega"] not in attesa]
-    rose_tutte = rose
-    rose = [r for r in rose if r["lega"] not in attesa]
-    posti = [p for p in posti if p["lega"] not in attesa]
-    cl = {lk: [] for lk in DEF if lk not in attesa}
-    for c in club:
-        cl[c["lega"]].append([c["squadra"], c["serie"] if c["lega"] == "IM" else "N1", "A", _decimale(c["potenza"])])
-    pl = {lk: {} for lk in cl}
-    senza = []
+    senza = ["%s, %s %s" % (r["squadra"], r["nome"], r["cognome"]) for r in rose if r["genere"] not in ("M", "F")]
+    cl = {"IM": [[c["squadra"], c["serie"], "A", _decimale(c["potenza"])] for c in club if c["lega"] == "IM"]}
+    pl = {"IM": {}}
     for r in rose:
-        if r["genere"] not in ("M", "F"):
-            senza.append("%s, %s %s" % (r["squadra"], r["nome"], r["cognome"]))
-            continue
-        # [cognome, nome, eta' (0 = la stima il gioco), ruolo, Overall, 1 se donna]
-        pl[r["lega"]].setdefault(r["squadra"], []).append([r["cognome"], r["nome"], int(r["eta"] or 0), r["ruolo"], int(r["ovr"]), 1 if r["genere"] == "F" else 0])
-    po = {}
+        if r["lega"] == "IM" and r["genere"] in ("M", "F"):
+            # [cognome, nome, eta' (0 = la stima il gioco), ruolo, Overall, 1 se donna]
+            pl["IM"].setdefault(r["squadra"], []).append([r["cognome"], r["nome"], int(r["eta"] or 0), r["ruolo"], int(r["ovr"]), 1 if r["genere"] == "F" else 0])
+    posti_um = {}
     for p in posti:
-        po.setdefault(p["squadra"], []).append([p["ruolo"], int(p["ovr"])])
-    dati = {"def": {lk: json.loads(json.dumps(d)) for lk, d in DEF.items() if lk in cl}, "cl": cl, "pl": pl, "posti": po}
+        if p["lega"] == "UM":
+            posti_um.setdefault(p["squadra"], []).append([p["ruolo"], int(p["ovr"])])
+    club_um = {c["squadra"]: c for c in club if c["lega"] == "UM"}
+    us, pl["UM"], po, mancano = _usa([r for r in rose if r["genere"] in ("M", "F")], posti_um, club_um, _generi(), _nomi_noti())
+    dati = {"def": json.loads(json.dumps(DEF)), "cl": cl, "pl": pl, "posti": po, "us": us}
     for d in dati["def"].values():
         for t in d["tiers"]:
             t["k"] = _decimale(t["k"])
-    uscita = {"origine": {"generato_da": "tools/dati/mixed.py genera", "sorgenti": ["docs/dati/mixed-club-2026.csv", "docs/dati/mixed-rose-2026.csv", "docs/dati/mixed-posti-2026.csv"],
-                          "senza_genere": len(senza), "in_attesa": sorted(attesa)}, "dati": dati}
+    sorgenti = [os.path.relpath(x, RADICE) for x in (CLUB_CSV, ROSE_CSV, POSTI_CSV, GENERE_CSV, USA_CLUB_CSV, USA_ROSTER_CSV)]
+    uscita = {"origine": {"generato_da": "tools/dati/mixed.py genera", "sorgenti": sorgenti, "senza_genere": len(senza) + len(mancano)}, "dati": dati}
     with open(USCITA, "w", encoding="utf-8") as f:
         json.dump(uscita, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
     n = sum(len(v) for lega in pl.values() for v in lega.values())
-    print("dati/json/mixed.json: %d squadre, %d giocatori." % (len(club), n))
-    for lk in sorted(attesa):
-        n_attesa = sum(1 for r in rose_tutte if r["lega"] == lk and r["genere"] not in ("M", "F"))
-        print("%s resta fuori: %d giocatori senza genere (colonna «Genere» del foglio o lista %s)." % (DEF[lk]["cc"], n_attesa, os.path.relpath(ROSE_CSV, RADICE)))
-    if senza:
-        print("Senza genere (non entrano finche' non si scrive M o F in %s): %d" % (os.path.relpath(ROSE_CSV, RADICE), len(senza)))
-        for s in senza[:12]:
-            print("  " + s)
-        if len(senza) > 12:
-            print("  ...")
+    print("dati/json/mixed.json: %d club italiani, %d club USA, %d giocatori veri, %d posti." % (len(cl["IM"]), len(us), n, sum(len(v) for v in po.values())))
+    for titolo, elenco in (("dal foglio", senza), ("dai roster USA Ultimate (manca la riga in %s)" % os.path.relpath(GENERE_CSV, RADICE), mancano)):
+        if elenco:
+            print("Senza genere, non entrano (%s): %d" % (titolo, len(elenco)))
+            for x in elenco[:12]:
+                print("  " + x)
 
 
 if __name__ == "__main__":

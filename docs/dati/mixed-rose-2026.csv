@@ -621,7 +621,7 @@ UM,Hybrid,Cunningham,Chase,H,85,M,0,
 UM,Hybrid,Bequette,Eileen,D,85,F,0,
 UM,Hybrid,Weis,Jeffrey,D,84,M,0,
 UM,Hybrid,Schwallie,Jared,C,85,M,0,da verificare
-UM,Hybrid,Nitz,Sara,D,84,F,0,da verificare
+UM,Hybrid,Nitz,Sara,D,84,F,0,
 UM,Hybrid,Mast,Jonathan,H,83,M,0,
 UM,Hybrid,Whitton,Mark,H,83,M,0,
 UM,Hybrid,Creed,Kai,H,82,M,0,
@@ -645,12 +645,12 @@ UM,XIST,Contreras,Axel Agami,C,97,M,0,
 UM,XIST,Jezierski,Sadie,H,97,F,0,
 UM,XIST,Krebs,Jolie,H,94,F,0,
 UM,XIST,Chartock,Oliver,C,92,M,0,
-UM,XIST,Barrett,Emily,C,89,F,0,da verificare
+UM,XIST,Barrett,Emily,C,89,F,0,
 UM,XIST,Cheng,Abagael,D,89,F,0,
 UM,XIST,Simmons,Ben,D,88,M,0,
 UM,XIST,Shapinsky,Theo,H,88,M,0,
 UM,XIST,Kohut,Oscar,H,87,M,0,
-UM,XIST,Levey-Swain,Elias,D,87,M,0,da verificare
+UM,XIST,Levey-Swain,Elias,D,87,M,0,
 UM,XIST,Drost,Ryan,H,87,M,0,
 UM,XIST,Yu,Theresa,H,86,F,0,
 UM,XIST,Mccarter,Keali,D,86,M,0,
@@ -660,8 +660,8 @@ UM,XIST,Bemis,Eliot,C,85,M,0,
 UM,XIST,Parrott,Audrey,C,84,F,0,
 UM,XIST,Ling,Matthias,H,84,M,0,
 UM,XIST,Thornton,Daniel,D,83,M,0,da verificare
-UM,XIST,Mayer,Nola Kim,C,83,F,0,da verificare
-UM,XIST,Neves,Luisa Maria,H,83,F,0,da verificare
+UM,XIST,Mayer,Nola Kim,C,83,F,0,
+UM,XIST,Neves,Luisa Maria,H,83,F,0,
 UM,XIST,Zheng,Jolene,C,81,F,0,
 UM,XIST,Wiener,Matt,C,81,M,0,da verificare
 UM,XIST,Piorier,Emma,C,81,F,0,
@@ -675,10 +675,10 @@ UM,XIST,Ding,Eastelle,C,79,F,0,
 UM,Slow,Whitehead,Davis,H,93,M,0,
 UM,Slow,Xiao,Yuge,H,90,F,0,
 UM,Slow,Tetreault,Raymond,C,88,M,0,
-UM,Slow,Hampton,Olivia,C,88,F,0,da verificare
+UM,Slow,Hampton,Olivia,C,88,F,0,
 UM,Slow,Carreiro,Jac,D,87,M,0,
 UM,Slow,MacNaughton,Piers,H,86,M,0,da verificare
-UM,Slow,Jeung,Sarah,D,86,F,0,da verificare
+UM,Slow,Jeung,Sarah,D,86,F,0,
 UM,Slow,Rea,Erin,C,85,F,0,
 UM,Slow,Hartl,Geir,H,84,M,0,
 UM,Slow,Haflin,Gustav,C,84,M,0,
@@ -686,19 +686,19 @@ UM,Slow,McGuinness,Jackson,D,83,M,0,
 UM,Slow,Foster,Christian,H,83,M,0,
 UM,Slow,Cruz,Jaelee,C,83,F,0,
 UM,Slow,Chan,Tyler,H,79,M,0,
-UM,Slow,Cardinal,Ryan,H,82,M,0,da verificare
+UM,Slow,Cardinal,Ryan,H,82,M,0,
 UM,Slow,Kapiamba,Alex,C,81,M,0,
 UM,Slow,Prial,Peter,C,81,M,0,
 UM,Slow,de Campos,Chloe,D,81,F,0,da verificare
 UM,Slow,Rowse,Chloe,C,80,F,0,
 UM,Slow,Yan,Wes,D,81,M,0,
-UM,Slow,MacNaughton,Anna,C,80,F,0,da verificare
+UM,Slow,MacNaughton,Anna,C,80,F,0,
 UM,Slow,Reardon,Delaney,H,79,F,0,da verificare
 UM,Slow,Palacio,Emma,C,79,F,0,
 UM,Slow,Liou,Tomo,C,70,M,0,
 UM,Slow,Sadok,Benjamin,C,84,M,0,
 UM,Slow,Remien,Emma,C,79,F,0,
-UM,Slow,Yan,Lily,C,78,F,0,da verificare
+UM,Slow,Yan,Lily,C,78,F,0,
 UM,Slow,Raymond,Malachi,C,78,M,0,
 UM,Slow,Widmyer,Ella,C,77,F,0,
 UM,Slow,Brock,Kat,C,77,F,0,da verificare
@@ -718,7 +718,7 @@ UM,Drag'n Thrust,Jagt,Gabriel,D,82,M,0,
 UM,Drag'n Thrust,Mccosky,Ian,H,83,M,0,
 UM,Drag'n Thrust,Tschida,Jason,H,83,M,0,
 UM,Drag'n Thrust,Barcus,Tanner,D,82,M,0,
-UM,Drag'n Thrust,Hart,Liz,C,80,F,0,da verificare
+UM,Drag'n Thrust,Hart,Liz,C,80,F,0,
 UM,Drag'n Thrust,Adams,Marty,C,79,M,0,
 UM,Drag'n Thrust,Pesch,Ryan,H,79,M,0,
 UM,Drag'n Thrust,Cohen,Emily,D,79,F,0,
@@ -730,10 +730,10 @@ UM,Drag'n Thrust,Ehrhardt,Alyssa,C,77,F,0,
 UM,Drag'n Thrust,Fischer,Mia,C,77,F,0,
 UM,Drag'n Thrust,Beck,Louise,D,77,F,0,
 UM,Drag'n Thrust,Karlen,Jack,C,70,M,0,
-UM,Drag'n Thrust,Ashland,Cade,C,77,M,0,da verificare
+UM,Drag'n Thrust,Ashland,Cade,C,77,M,0,
 UM,Drag'n Thrust,Johnson,Rachel,C,77,F,0,
 UM,Drag'n Thrust,McKee,Allegra Johnson,H,77,F,0,
-UM,Drag'n Thrust,Krawczak-Kummrow,Cassidy,C,77,F,0,da verificare
+UM,Drag'n Thrust,Krawczak-Kummrow,Cassidy,C,77,F,0,
 UM,Drag'n Thrust,Kischner,Aria,C,76,F,0,
 UM,Drag'n Thrust,Lee,Claire,C,75,F,0,
 UM,Austin Disco Club,Armstrong,Myles,H,92,M,0,
@@ -752,15 +752,15 @@ UM,Austin Disco Club,Welkener,Daniel,D,84,M,0,
 UM,Austin Disco Club,Garrett,Carley,C,83,F,0,
 UM,Austin Disco Club,Atwell,Carly,H,83,F,0,
 UM,Austin Disco Club,Stevens,Ria,C,82,F,0,
-UM,Austin Disco Club,Morrison,Karalie,C,82,F,0,da verificare
+UM,Austin Disco Club,Morrison,Karalie,C,82,F,0,
 UM,Austin Disco Club,Gilbert,Susan,C,82,F,0,da verificare
 UM,Austin Disco Club,Stone,Hayden,D,82,M,0,
 UM,Austin Disco Club,Gust,Claire,D,80,F,0,
 UM,Austin Disco Club,Brady,Sean,C,80,M,0,
-UM,Austin Disco Club,Kamatar,Advika,C,80,F,0,da verificare
+UM,Austin Disco Club,Kamatar,Advika,C,80,F,0,
 UM,Austin Disco Club,Wooldridge,Brooke,H,79,F,0,
 UM,Austin Disco Club,Stone,Caroline,C,79,F,0,
-UM,Austin Disco Club,Palladino,Megan,C,79,F,0,da verificare
+UM,Austin Disco Club,Palladino,Megan,C,79,F,0,
 UM,Austin Disco Club,McMinn,Sesha,C,79,F,0,
 UM,Austin Disco Club,Palchuru,Saaketh,H,79,M,0,
 UM,Austin Disco Club,Stewart,Clara,H,78,F,0,
@@ -773,10 +773,10 @@ UM,BFG,Hasbrook,Julia,C,86,F,0,
 UM,BFG,Hsu,Cheryl,C,85,F,0,
 UM,BFG,Yun,Jason,C,85,M,0,
 UM,BFG,Fina,Naomi,D,84,F,0,
-UM,BFG,Mot,Collefas,C,84,M,0,da verificare
+UM,BFG,Mot,Collefas,C,84,F,0,da verificare
 UM,BFG,Wolf,Aaron,C,90,M,0,
 UM,BFG,Kirkland,Alexa,H,83,F,0,
-UM,BFG,Goss,Anthony,C,83,M,0,da verificare
+UM,BFG,Goss,Anthony,C,83,M,0,
 UM,BFG,Pape,AnnaMaria,C,83,F,0,
 UM,BFG,Simmons,Leah Bar-On,C,83,F,0,da verificare
 UM,BFG,Soo,Linnea,C,82,F,0,
@@ -784,7 +784,7 @@ UM,BFG,O'Brien,Michael,C,82,M,0,da verificare
 UM,BFG,Williams,Lucia,H,82,F,0,da verificare
 UM,BFG,Lin,Tommy,C,82,M,0,
 UM,BFG,O'Brien,Mario,H,81,M,0,
-UM,BFG,Li,Thomas,C,81,M,0,da verificare
+UM,BFG,Li,Thomas,C,81,M,0,
 UM,BFG,Leahy,Gavin,H,80,M,0,
 UM,BFG,Schlesinger,Kimberly,C,81,F,0,da verificare
 UM,BFG,Moskovitz,Eliana,C,80,F,0,da verificare
@@ -794,7 +794,7 @@ UM,shame.,Russell,Matthew,H,91,M,0,
 UM,shame.,McLaughlin,Jade,C,91,F,0,
 UM,shame.,Goldstein,Sam,H,87,M,0,
 UM,shame.,Veldman,Rory,H,87,F,0,
-UM,shame.,Anderson,Kasey,D,85,M,0,da verificare
+UM,shame.,Anderson,Kasey,D,85,M,0,
 UM,shame.,Wallin,Cole,H,82,M,0,
 UM,shame.,Montague,Simon,H,82,M,0,
 UM,shame.,Tibbs,Spencer,D,82,M,0,da verificare
@@ -807,13 +807,13 @@ UM,shame.,Dietrich,Aubree,C,81,F,0,
 UM,shame.,Jameson,Megan,C,80,F,0,
 UM,shame.,Finley,Edwin,D,80,M,0,
 UM,shame.,Pesch,Sarah,H,79,F,0,
-UM,shame.,Tilmo,Mohammud,H,79,M,0,da verificare
+UM,shame.,Tilmo,Mohammud,H,79,M,0,
 UM,shame.,Ives,Joel,D,79,M,0,da verificare
-UM,shame.,Brock,Shayna,C,79,F,0,da verificare
+UM,shame.,Brock,Shayna,C,79,F,0,
 UM,shame.,Brown,Sandy,H,78,M,0,
-UM,shame.,Murphy,Elizabeth,D,78,F,0,da verificare
+UM,shame.,Murphy,Elizabeth,D,78,F,0,
 UM,shame.,Reich,Marilyn,C,78,F,0,
-UM,shame.,Gauen,Chris,C,78,M,0,da verificare
+UM,shame.,Gauen,Chris,C,78,F,0,da verificare
 UM,shame.,Wu,Casey,C,78,M,0,
 UM,shame.,Love,Danielle,H,77,F,0,da verificare
 UM,shame.,Jencyowski,Linda,C,76,F,0,da verificare
@@ -824,7 +824,7 @@ UM,AMP,Sarles,Ethan,C,91,M,0,
 UM,AMP,Maroon,Grace,C,89,F,0,
 UM,AMP,Morse,Linda,D,86,F,0,
 UM,AMP,Pollard,James,H,84,M,0,
-UM,AMP,Steinberg,Olivia,D,84,F,0,da verificare
+UM,AMP,Steinberg,Olivia,D,84,F,0,
 UM,AMP,Rawlins,Chase,H,84,M,0,
 UM,AMP,Nardelli,Eric,D,84,M,0,
 UM,AMP,Shields,Emily,H,82,F,0,
@@ -848,32 +848,32 @@ UM,AMP,Thompson,Abby,C,76,F,0,
 UM,AMP,Morton,Colleen,C,75,F,0,
 UM,Sprocket,Johnson-Go,Tannor,H,91,M,0,
 UM,Sprocket,Singer,Zach,H,94,M,0,
-UM,Sprocket,Graff,Wilhelmina,H,84,F,0,da verificare
+UM,Sprocket,Graff,Wilhelmina,H,84,F,0,
 UM,Sprocket,Donadio,Alexander,D,83,M,0,
 UM,Sprocket,Blooston,Leo,C,83,M,0,
-UM,Sprocket,Johnson,Tess,C,82,F,0,da verificare
+UM,Sprocket,Johnson,Tess,C,82,F,0,
 UM,Sprocket,Tran,Ivan,H,81,M,0,
 UM,Sprocket,Flamberg,Ryan,C,81,M,0,
 UM,Sprocket,Quinn,Devin,C,80,F,0,
 UM,Sprocket,Demiralp,Yigit,C,80,M,0,
 UM,Sprocket,Ostrowski,Hazel,C,80,F,0,
 UM,Sprocket,Robinson,Eli,H,79,M,0,
-UM,Sprocket,Buonaccorsi,Gene,C,79,M,0,da verificare
+UM,Sprocket,Buonaccorsi,Gene,C,79,M,0,
 UM,Sprocket,Pria,Victor,C,78,M,0,
-UM,Sprocket,Go,Caitlin,C,78,F,0,da verificare
+UM,Sprocket,Go,Caitlin,C,78,F,0,
 UM,Sprocket,Flowerman,Camila,C,78,F,0,
 UM,Sprocket,Shriver,Michael,C,78,M,0,
 UM,Sprocket,Wohl,Shirlee,H,77,F,0,
-UM,Sprocket,Lowenstein,Emma,H,77,F,0,da verificare
+UM,Sprocket,Lowenstein,Emma,H,77,F,0,
 UM,Sprocket,Joyce,Phillip,C,77,M,0,
-UM,Sprocket,Kwon,Jack,C,76,M,0,da verificare
-UM,Sprocket,Palermo,Gabriella,C,75,F,0,da verificare
+UM,Sprocket,Kwon,Jack,C,76,M,0,
+UM,Sprocket,Palermo,Gabriella,C,75,F,0,
 UM,Toro,Sanner,Grayson,C,94,M,0,
 UM,Toro,Bidigare-Curtis,Claire,C,90,F,0,
-UM,Toro,Gunshefski,Robert,D,85,M,0,da verificare
+UM,Toro,Gunshefski,Robert,D,85,M,0,
 UM,Toro,Gross,Caitlin,H,84,F,0,
 UM,Toro,Byrnes,Zac,D,84,M,0,
-UM,Toro,Proksch,Tatiana,D,83,F,0,da verificare
+UM,Toro,Proksch,Tatiana,D,83,F,0,
 UM,Toro,Miller,Dane,D,83,M,0,
 UM,Toro,Long,Elijah,H,83,M,0,
 UM,Toro,Hoffmann,Julia,C,82,F,0,
@@ -882,7 +882,7 @@ UM,Toro,McKelvey,Andrew,C,82,M,0,
 UM,Toro,Krumme,Noah,D,82,M,0,
 UM,Toro,Tse,Georgia,D,82,F,0,
 UM,Toro,Wilson,Matthew,H,81,M,0,da verificare
-UM,Toro,Bryson,Jamie,D,80,M,0,da verificare
+UM,Toro,Bryson,Jamie,D,80,M,0,
 UM,Toro,Matzuka,Brett,H,80,M,0,
 UM,Toro,Cutler,Sadie,C,80,F,0,
 UM,Toro,Prucha,Austin,H,79,F,0,
@@ -890,7 +890,7 @@ UM,Toro,King,Aston,C,79,M,0,da verificare
 UM,Toro,Neville,Justine,C,79,F,0,
 UM,Toro,Tormey,Carmen,C,78,F,0,
 UM,Toro,Murray,Lucy,C,78,F,0,
-UM,Toro,Tice,Jacob,D,78,M,0,da verificare
+UM,Toro,Tice,Jacob,D,78,M,0,
 UM,Toro,Garlock,Daniel,C,78,M,0,
 UM,Toro,Kinnaman,Carinna,H,78,F,0,da verificare
 UM,Toro,von Alten,Austin,H,78,M,0,da verificare
@@ -910,29 +910,29 @@ UM,Tower,Madigan,Julianna,C,82,F,0,
 UM,Tower,Treacy,Sean,H,81,M,0,
 UM,Tower,Glanzmann,Kyle,D,81,M,0,da verificare
 UM,Tower,DeClerck,Dylan,C,80,M,0,
-UM,Tower,Weyenberg,Kristin,C,80,F,0,da verificare
+UM,Tower,Weyenberg,Kristin,C,80,F,0,
 UM,Tower,Harper,Kaitlyn,C,79,F,0,
 UM,Tower,Miller,Jacob,C,70,M,0,
-UM,Tower,Bigham,Cori,D,77,F,0,da verificare
+UM,Tower,Bigham,Cori,D,77,F,0,
 UM,Tower,Angstadt-Leto,Katie,C,77,F,0,
 UM,Tower,Egemo,Adam,C,76,M,0,da verificare
 UM,Tower,Smith,Colin,H,76,M,0,
-UM,Tower,McKelvey,Keenan,H,75,M,0,da verificare
-UM,Tower,Eckburg,Anders,H,75,M,0,da verificare
+UM,Tower,McKelvey,Keenan,H,75,M,0,
+UM,Tower,Eckburg,Anders,H,75,M,0,
 UM,Tower,Zaccaro,Sonny,H,75,M,0,
 UM,Tower,Rowsey,Katrina,C,75,F,0,da verificare
-UM,Tower,Marshall,Tanner,C,75,M,0,da verificare
-UM,Tower,Seidler,Zack,C,74,M,0,da verificare
-UM,Tower,White,Alec,C,74,M,0,da verificare
+UM,Tower,Marshall,Tanner,C,75,M,0,
+UM,Tower,Seidler,Zack,C,74,M,0,
+UM,Tower,White,Alec,C,74,M,0,
 UM,Tower,Villanueva,Alan,C,75,M,0,da verificare
 UM,Tower,Marin,Breana,C,75,F,0,
 UM,Tower,Burns,Samantha,C,75,F,0,da verificare
 UM,Tower,Lu,April,H,74,F,0,
-UM,Tower,Berberian,Reilly,H,73,F,0,da verificare
+UM,Tower,Berberian,Reilly,H,73,M,0,
 UM,Tower,Endries,Riley,C,73,F,0,da verificare
 UM,Tower,Strong,Morgan,H,74,F,0,
 UM,Tower,Kaplan,Eliza,C,73,F,0,
-UM,Rally,Ruh,Ethan,H,87,M,0,da verificare
+UM,Rally,Ruh,Ethan,H,87,M,0,
 UM,Rally,Lamberty,Brandon,H,87,M,0,
 UM,Rally,Kikuchi,Maya,D,86,F,0,
 UM,Rally,Harris,Julia,C,82,F,0,
@@ -946,7 +946,7 @@ UM,Rally,Webster,Gabriel,C,79,M,0,
 UM,Rally,Pendleton,Margaret,C,80,F,0,da verificare
 UM,Rally,Newberger,Noah,C,79,M,0,da verificare
 UM,Rally,Clarke,Jimmy,C,79,M,0,
-UM,Rally,Sadis,Ben,C,79,M,0,da verificare
+UM,Rally,Sadis,Ben,C,79,M,0,
 UM,Rally,Driver,Rebecca,C,79,F,0,
 UM,Rally,Jones,Shane,C,78,M,0,da verificare
 UM,Rally,Kiver,Emily,H,78,F,0,
@@ -954,7 +954,7 @@ UM,Rally,Thaw,Marcus,H,78,M,0,
 UM,Rally,Fey,Jenny,H,77,F,0,
 UM,Rally,Rehder,Sydney,H,76,F,0,
 UM,Rally,Gribbin,Daniel,C,71,M,0,
-UM,Rally,Crook,Keara,C,75,F,0,da verificare
+UM,Rally,Crook,Keara,C,75,F,0,
 UM,Rally,Bartenstein,Austin,H,74,M,0,
 UM,Polar Bears,Magsig,Evan,H,90,M,0,
 UM,Polar Bears,Crawford,Matthew,H,90,M,0,
@@ -975,7 +975,7 @@ UM,Polar Bears,Fong,Noah,D,75,F,0,
 UM,Polar Bears,Nolan,Sara,C,75,F,0,da verificare
 UM,Polar Bears,Donahue,Margo,C,75,F,0,
 UM,Polar Bears,Gelfand,ZsaZsa,C,75,F,0,
-UM,Polar Bears,Hoffman,Ryan,C,74,M,0,da verificare
+UM,Polar Bears,Hoffman,Ryan,C,74,M,0,
 UM,Polar Bears,Fong,Micah,C,74,M,0,
 UM,Polar Bears,Dinsmore,Jack,C,74,M,0,
 UM,Polar Bears,Holton,Emmet,D,75,M,0,
@@ -985,7 +985,7 @@ UM,Polar Bears,Stert,Margot,H,75,F,0,
 UM,Polar Bears,Greenley,Courtney,C,74,F,0,
 UM,Polar Bears,Brooks,Carolynn,C,74,F,0,
 UM,Polar Bears,Nishida,Brooke,H,74,F,0,
-UM,Polar Bears,Drewry,Devin,C,74,M,0,da verificare
+UM,Polar Bears,Drewry,Devin,C,74,M,0,
 UM,Polar Bears,Munson,Molly,H,74,F,0,
 UM,Polar Bears,Bruner,Cassidy,C,73,F,0,da verificare
 UM,Seattle Mixtape,Raunig,Zeppelin,C,91,M,0,
@@ -1032,10 +1032,10 @@ UM,California Burrito,Horanic,Sydney,D,76,F,0,
 UM,California Burrito,Shklar,Abe,H,76,M,0,
 UM,California Burrito,Zettner,Theresa,C,76,F,0,
 UM,California Burrito,Konogeris,Thomas,D,75,M,0,
-UM,California Burrito,Klacik,Tim,C,75,M,0,da verificare
+UM,California Burrito,Klacik,Tim,C,75,M,0,
 UM,California Burrito,Guzman,Naomi,H,74,F,0,
 UM,California Burrito,Mansfield,Jenna,C,72,F,0,
-UM,California Burrito,Allen,Sarah,C,72,F,0,da verificare
+UM,California Burrito,Allen,Sarah,C,72,F,0,
 UM,California Burrito,Schmalenberger,Nolan,C,73,M,0,
 UM,California Burrito,Nelson,Matthew,C,73,M,0,da verificare
 UM,California Burrito,Jarman,Christy,C,72,F,0,da verificare
@@ -1047,16 +1047,16 @@ UM,California Burrito,Ladner,Ian,H,72,M,0,
 UM,California Burrito,Eve,Elliott,C,72,M,0,
 UM,California Burrito,Ruden,Anders,C,71,M,0,da verificare
 UM,California Burrito,Lenz,Peter,H,72,M,0,
-UM,California Burrito,Zhang,Sara,C,72,F,0,da verificare
+UM,California Burrito,Zhang,Sara,C,72,F,0,
 UM,California Burrito,Hanna,Ava,H,72,F,0,
-UM,California Burrito,Michaud,Liana,C,71,F,0,da verificare
+UM,California Burrito,Michaud,Liana,C,71,F,0,
 UM,California Burrito,Weatherwax,Danielle,C,76,F,0,
 UM,California Burrito,Tseng,Sharon,C,71,F,0,da verificare
 UM,Oregon Scorch,Whitenack,Benjamin,H,92,M,0,
 UM,Oregon Scorch,Olson,Topher,H,86,M,0,
 UM,Oregon Scorch,Riley,Jackie,C,86,F,0,
 UM,Oregon Scorch,Wagner,Charlie,D,83,M,0,
-UM,Oregon Scorch,Pike,Braque,D,80,F,0,da verificare
+UM,Oregon Scorch,Pike,Braque,D,80,M,0,
 UM,Oregon Scorch,Peacock,Valerie,C,79,F,0,
 UM,Oregon Scorch,Taylor,Avi,D,79,M,0,
 UM,Oregon Scorch,Kaghazwala,Amir,H,79,M,0,
@@ -1075,11 +1075,11 @@ UM,Oregon Scorch,Barnes,Sylvi,C,76,F,0,
 UM,Oregon Scorch,Mkaouri,Nahlah,C,76,F,0,
 UM,Oregon Scorch,Stahl,Levi,C,76,M,0,
 UM,Oregon Scorch,Armstrong,Eva,D,76,F,0,da verificare
-UM,Oregon Scorch,Jacquinot,Carey,D,75,M,0,da verificare
-UM,Oregon Scorch,Vencill,Alexander,C,76,M,0,da verificare
+UM,Oregon Scorch,Jacquinot,Carey,D,75,F,0,da verificare
+UM,Oregon Scorch,Vencill,Alexander,C,76,M,0,
 UM,Oregon Scorch,Young,Daniel,H,75,M,0,
 UM,Oregon Scorch,Kamrat,Raina,C,75,F,0,
-UM,Oregon Scorch,Akins,Andrew,C,75,M,0,da verificare
+UM,Oregon Scorch,Akins,Andrew,C,75,M,0,
 UM,Oregon Scorch,Likhonina,Lyudmila,C,75,F,0,da verificare
 UM,Oregon Scorch,Laliberte,Avery,C,74,F,0,
 UM,Oregon Scorch,Matonis,Jackie,C,73,F,0,
@@ -1091,7 +1091,7 @@ UM,Mischief,Wang,Pin-Wen,C,80,F,0,
 UM,Mischief,Sayasene,Mitchell,C,80,M,0,
 UM,Mischief,Steponaitis,Lily,C,80,F,0,
 UM,Mischief,Jay,Liam,H,80,M,0,
-UM,Mischief,Johnson,Kyle,C,80,M,0,da verificare
+UM,Mischief,Johnson,Kyle,C,80,M,0,
 UM,Mischief,Mankoff,Julia,H,79,F,0,
 UM,Mischief,Brownschidle,Jess,H,80,F,0,da verificare
 UM,Mischief,Wataoka,Jaclyn,C,80,F,0,
@@ -1100,24 +1100,24 @@ UM,Mischief,Burns,Dylan,C,80,M,0,
 UM,Mischief,Fauver,Cory,C,79,M,0,da verificare
 UM,Mischief,Kirkland,Cody,H,80,M,0,
 UM,Mischief,Lung,Chris,C,79,M,0,
-UM,Mischief,Bernard,Chris,D,80,M,0,da verificare
+UM,Mischief,Bernard,Chris,D,80,M,0,
 UM,Mischief,Petersen,Brett,H,80,M,0,
 UM,Mischief,Daviess,Beth,C,80,F,0,
 UM,Mischief,Brown,Andrea,H,80,F,0,da verificare
 UM,Mischief,Khem,Adeleen,D,80,F,0,da verificare
 UM,Mischief,Berreman,Wyatt,H,79,M,0,
-UM,Mischief,Chang,William,D,79,M,0,da verificare
+UM,Mischief,Chang,William,D,79,M,0,
 UM,Mischief,Xu,Patrick,H,79,M,0,
 UM,Mischief,Bauman,Conor,C,78,M,0,
 UM,Mischief,Chen,Christine,C,79,F,0,da verificare
-UM,Mischief,Kaiser-Nyman,Chris,D,78,M,0,da verificare
+UM,Mischief,Kaiser-Nyman,Chris,D,78,F,0,da verificare
 UM,Mischief,Cheung,Kitty,C,77,F,0,
 UM,Lotus,Lyle,Jonathan,H,83,M,0,
 UM,Lotus,Falat,Ethan,D,85,M,0,
 UM,Lotus,McDougall,Sean,C,82,M,0,
 UM,Lotus,Russo,Francesco,C,73,M,0,
 UM,Lotus,Levinsky,Benjamin,D,79,M,0,
-UM,Lotus,Martinez,Jessica,D,79,F,0,da verificare
+UM,Lotus,Martinez,Jessica,D,79,F,0,
 UM,Lotus,Tien,Kevin,C,79,M,0,
 UM,Lotus,Cason,Brady,C,79,M,0,da verificare
 UM,Lotus,Van Deusen,Brandon,H,79,M,0,
@@ -1136,21 +1136,21 @@ UM,Lotus,Mitchell,Grant,H,75,M,0,
 UM,Lotus,Dahl,Jorre,C,74,M,0,
 UM,Lotus,Cox,Devin,H,74,M,0,
 UM,Lotus,Zhu,Charlotte,C,74,F,0,da verificare
-UM,Lotus,Nadres,Brandon,C,74,M,0,da verificare
+UM,Lotus,Nadres,Brandon,C,74,M,0,
 UM,Lotus,Meister,Nadine,C,74,F,0,
 UM,Lotus,Zhao,Jeff,H,74,M,0,
 UM,Lotus,Lee,Amy,C,74,F,0,
 UM,Lotus,Tan,Charlize,H,72,F,0,
 UM,Lotus,Yee,Veronica,C,73,F,0,
-UM,Pittsburgh Port Authority,Asterin,Kit,H,89,F,0,da verificare
-UM,Pittsburgh Port Authority,Thomas,Alexander,H,85,M,0,da verificare
+UM,Pittsburgh Port Authority,Asterin,Kit,H,89,F,0,
+UM,Pittsburgh Port Authority,Thomas,Alexander,H,85,M,0,
 UM,Pittsburgh Port Authority,Towle,Jimmy,C,84,M,0,
 UM,Pittsburgh Port Authority,Nicholl,Kevin,C,80,M,0,
 UM,Pittsburgh Port Authority,Warrington,Alex,C,80,M,0,
 UM,Pittsburgh Port Authority,McMullen,Patrick,H,80,M,0,
 UM,Pittsburgh Port Authority,Murray,Jake,C,79,M,0,
 UM,Pittsburgh Port Authority,Best,Dylan,C,79,M,0,
-UM,Pittsburgh Port Authority,Shen,Vivian,D,79,F,0,da verificare
+UM,Pittsburgh Port Authority,Shen,Vivian,D,79,F,0,
 UM,Pittsburgh Port Authority,Thomas,Lexie,D,79,F,0,
 UM,Pittsburgh Port Authority,Reppermund,Darra,D,77,F,0,da verificare
 UM,Pittsburgh Port Authority,Christie,Lucius,D,78,M,0,
@@ -1158,7 +1158,7 @@ UM,Pittsburgh Port Authority,Dudley,Kristin,H,77,F,0,
 UM,Pittsburgh Port Authority,Sheppard,Max,C,81,M,0,
 UM,Pittsburgh Port Authority,Ward,Ryan,H,77,M,0,da verificare
 UM,Pittsburgh Port Authority,Kindell,Ryan,C,77,M,0,
-UM,Pittsburgh Port Authority,Lynch,Sarah,C,77,F,0,da verificare
+UM,Pittsburgh Port Authority,Lynch,Sarah,C,77,F,0,
 UM,Pittsburgh Port Authority,Kingsley-Hart,Sarah,H,76,F,0,
 UM,Pittsburgh Port Authority,Piper,Ian,H,76,M,0,
 UM,Pittsburgh Port Authority,O'Neal-Freeman,Griffin,H,76,M,0,da verificare
@@ -1180,7 +1180,7 @@ UM,Space Force,Connole,Sean,C,79,M,0,
 UM,Space Force,Radcliffe,Tom,C,78,M,0,
 UM,Space Force,Jaime,Elijah,C,78,M,0,
 UM,Space Force,Radcliffe,Matthew,H,77,M,0,da verificare
-UM,Space Force,Mobley,Michael,H,77,M,0,da verificare
+UM,Space Force,Mobley,Michael,H,77,M,0,
 UM,Space Force,Branson,Emily,H,77,F,0,da verificare
 UM,Space Force,Griner,Mia,C,76,F,0,
 UM,Space Force,Ekwurtzel,Karl,C,77,M,0,
@@ -1188,11 +1188,11 @@ UM,Space Force,Sillivant,Savannah,C,77,F,0,
 UM,Space Force,Smith,Elley,H,82,F,0,
 UM,Space Force,Radcliffe,Victoria,C,76,F,0,da verificare
 UM,Space Force,Bianca,William,C,76,M,0,
-UM,Space Force,Williams,Evelyn,C,75,F,0,da verificare
+UM,Space Force,Williams,Evelyn,C,75,F,0,
 UM,Space Force,Lee,Anna,C,75,F,0,
 UM,Space Force,Brown,Sylvia,H,75,F,0,
 UM,Space Force,Bekken,Brian,C,74,M,0,
-UM,Space Force,Allman,Lindsi,C,74,F,0,da verificare
+UM,Space Force,Allman,Lindsi,C,74,F,0,
 UM,Space Force,Bekken,Daniel,C,74,M,0,da verificare
 UM,Mile High Trash,Thorpe,Abby,H,89,F,0,
 UM,Mile High Trash,Muller,Andrew,D,82,M,0,
@@ -1201,24 +1201,24 @@ UM,Mile High Trash,Rasmussen,Drew,D,80,M,0,
 UM,Mile High Trash,McDonald,Will,C,78,M,0,
 UM,Mile High Trash,Cannon,Charles,D,77,M,0,
 UM,Mile High Trash,Nelson,Ari,H,77,F,0,
-UM,Mile High Trash,Mockrish,Janie,D,77,F,0,da verificare
+UM,Mile High Trash,Mockrish,Janie,D,77,F,0,
 UM,Mile High Trash,Gould,Austin,D,76,M,0,
 UM,Mile High Trash,Nager,Zachary,C,75,M,0,da verificare
 UM,Mile High Trash,Ngai,Courtney,C,74,F,0,
 UM,Mile High Trash,Hamilton,Maxwell,H,74,M,0,da verificare
-UM,Mile High Trash,Shafer-White,Dexter,C,74,M,0,da verificare
+UM,Mile High Trash,Shafer-White,Dexter,C,74,M,0,
 UM,Mile High Trash,Pronove,Felix,H,75,M,0,
 UM,Mile High Trash,Havel,Nicole,C,74,F,0,
 UM,Mile High Trash,Stirk,Jonathan,C,74,M,0,da verificare
 UM,Mile High Trash,Dunham,Hallie,H,74,F,0,da verificare
 UM,Mile High Trash,Hinchsliff,Jack,H,72,M,0,da verificare
 UM,Mile High Trash,Mueller,Kelsey,C,72,F,0,da verificare
-UM,Mile High Trash,Sanner,Haley,C,72,F,0,da verificare
+UM,Mile High Trash,Sanner,Haley,C,72,F,0,
 UM,Mile High Trash,Moorcroft,Fern Beetle,C,72,F,0,
 UM,Mile High Trash,Brown,Grace,H,72,F,0,
 UM,Mile High Trash,Lovoy,Bristol,H,72,F,0,
 UM,Good Company,Hutchings,Eliza,H,80,F,0,
-UM,Sego,Hayes,Eva,C,80,F,0,da verificare
+UM,Sego,Hayes,Eva,C,80,F,0,
 UM,'Shine,Ghitterman,Avi,D,83,M,0,
 UM,'Shine,Ractliffe,Matt,D,81,M,0,da verificare
 UM,'Shine,Calhoun,Christopher,C,81,M,0,
@@ -1226,13 +1226,13 @@ UM,'Shine,Kramer,Rachel,H,79,F,0,
 UM,'Shine,Richardson,Doug,C,79,M,0,
 UM,'Shine,Henley,Rebecca,C,78,F,0,da verificare
 UM,'Shine,Flowers,Jacob,D,78,M,0,
-UM,'Shine,Reiland,Mikeie,H,76,M,0,da verificare
+UM,'Shine,Reiland,Mikeie,H,76,M,0,
 UM,'Shine,Motycka,Eli,C,77,M,0,
 UM,'Shine,Adams,Trip,H,75,M,0,
 UM,'Shine,Carr,Adam,H,75,M,0,
 UM,'Shine,Taylor,Tori,C,75,F,0,
 UM,'Shine,Quinn,Margaret,H,75,F,0,da verificare
-UM,'Shine,Castro,Grace,C,74,F,0,da verificare
+UM,'Shine,Castro,Grace,C,74,F,0,
 UM,'Shine,Letterie,Mia,H,74,F,0,da verificare
 UM,'Shine,Hill,Jordan,C,74,M,0,
 UM,'Shine,Barr,Rachel,C,73,F,0,
@@ -1261,8 +1261,8 @@ UM,Lawless,Lacy,Ryan,H,74,M,0,
 UM,Lawless,Newton,Holt,H,74,M,0,da verificare
 UM,Lawless,Gesell,Kez,C,74,F,0,
 UM,Lawless,Zetsch,Mason,H,73,M,0,
-UM,Lawless,Chambliss,Olivia,C,73,F,0,da verificare
-UM,Lawless,Sidhu,Nihaal,C,73,M,0,da verificare
+UM,Lawless,Chambliss,Olivia,C,73,F,0,
+UM,Lawless,Sidhu,Nihaal,C,73,M,0,
 UM,Lawless,Li,Ethan,C,73,M,0,
 UM,Lawless,Jameson,Leah,C,71,F,0,
 UM,Roma Ultima,Jarriel,Megan,C,79,F,0,
@@ -1271,29 +1271,29 @@ UM,Big Rig,Rafter,Marissa,C,83,F,0,
 UM,Big Rig,Winslow,Elsa,H,79,F,0,
 UM,Asheville Parliament,Fontaine,Sam,C,75,M,0,
 UM,Asheville Parliament,Erickson,Elliott,H,75,M,0,
-UM,Asheville Parliament,Brown,Audrey,D,76,F,0,da verificare
+UM,Asheville Parliament,Brown,Audrey,D,76,F,0,
 UM,MOONDOG,Perkel,Ben,H,75,M,0,da verificare
 UM,MOONDOG,Shanafelt,Andrew,D,74,M,0,da verificare
 UM,MOONDOG,Mossman,Davis,C,73,M,0,
 UM,MOONDOG,Ralston,Jake,C,73,M,0,da verificare
-UM,MOONDOG,Stewart,William,H,73,M,0,da verificare
+UM,MOONDOG,Stewart,William,H,73,M,0,
 UM,MOONDOG,Yourd,Ethan,H,73,M,0,da verificare
 UM,MOONDOG,Grimes,Emily,C,72,F,0,
 UM,MOONDOG,Lober,Carolyn,H,72,F,0,da verificare
-UM,MOONDOG,Hubbard,Cooper,C,71,M,0,da verificare
-UM,MOONDOG,Hines,Sam,D,71,F,0,da verificare
+UM,MOONDOG,Hubbard,Cooper,C,71,M,0,
+UM,MOONDOG,Hines,Sam,D,71,M,0,
 UM,MOONDOG,Crisp,Kyla,C,71,F,0,da verificare
 UM,MOONDOG,Shelkey,Kari,C,71,F,0,
 UM,MOONDOG,Thompson,Addie,C,70,F,0,
 UM,MOONDOG,Lokowich,Jack,H,70,M,0,
 UM,MOONDOG,Rabut,Beeman,C,70,F,0,da verificare
 UM,MOONDOG,Baumann,Zach,H,70,M,0,da verificare
-UM,MOONDOG,Hustis,Abbey,C,69,F,0,da verificare
-UM,MOONDOG,Rick,Brianna,C,69,F,0,da verificare
+UM,MOONDOG,Hustis,Abbey,C,69,F,0,
+UM,MOONDOG,Rick,Brianna,C,69,F,0,
 UM,MOONDOG,Faller,Lewis,H,68,M,0,da verificare
-UM,MOONDOG,Stanek,Caleb,C,68,M,0,da verificare
-UM,MOONDOG,Armstrong,Caldwell,C,68,M,0,da verificare
-UM,MOONDOG,Harris,Chaz,H,68,M,0,da verificare
+UM,MOONDOG,Stanek,Caleb,C,68,M,0,
+UM,MOONDOG,Armstrong,Caldwell,C,68,F,0,da verificare
+UM,MOONDOG,Harris,Chaz,H,68,M,0,
 UM,MOONDOG,Keller,Lisa,C,67,F,0,da verificare
 UM,MOONDOG,Battaglin,Artie,C,68,M,0,da verificare
 UM,MOONDOG,Obresley,Kristin,C,68,F,0,da verificare

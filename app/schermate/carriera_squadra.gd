@@ -67,10 +67,10 @@ func _leghe_di(div: String) -> Array:
 func _nome_lega(lk: String, divisione_visibile: bool = false) -> String:
 	if lk == "IT":
 		return "Campionato italiano"
-	if lk == "UW" and divisione_visibile:
+	if (lk == "UW" or lk == "UM") and divisione_visibile:
 		return "USA"
-	if lk == "US" or lk == "UW":
-		return str(Campionato.SERIES_NAME["U" if lk == "US" else "UW"])
+	if Mondo.us_league(lk):
+		return StagioneUsa.league_name(lk)
 	var nome: String = str(FormatiLeghe.def(lk)["name"])
 	return nome.trim_suffix(" · Women").trim_suffix(" · Mixed") if divisione_visibile and (_donne(lk) or Mondo.lega_mixed(lk)) else nome
 
@@ -79,7 +79,7 @@ func _nome_lega(lk: String, divisione_visibile: bool = false) -> String:
 func _serie_lega(lk: String) -> String:
 	if lk == "IT":
 		return "Serie A · Serie B · Serie C"
-	if lk == "US" or lk == "UW":
+	if Mondo.us_league(lk):
 		return "%d Conference" % StagioneUsa.ck().size()
 	return " · ".join((FormatiLeghe.def(lk)["tiers"] as Array).map(func(t: Dictionary) -> String: return str(t["name"])))
 
@@ -88,7 +88,7 @@ func _serie_lega(lk: String) -> String:
 func _gruppi(lk: String) -> Array:
 	if lk == "IT":
 		return ["A", "B", "C"].map(func(s: String) -> Array: return [s, Campionato.SERIES_NAME[s]])
-	if lk == "US" or lk == "UW":
+	if Mondo.us_league(lk):
 		return StagioneUsa.ck().map(func(c: String) -> Array: return [c, str(Dati.usa()["conf"][c])])
 	return (FormatiLeghe.def(lk)["tiers"] as Array).map(func(t: Dictionary) -> Array: return [t["id"], t["name"]])
 
@@ -98,7 +98,7 @@ func _club(lk: String, g: String) -> Array:
 	var out: Array = []
 	if lk == "IT":
 		out = (Dati.italia()["serie"][g] as Array).duplicate()
-	elif lk == "US" or lk == "UW":
+	elif Mondo.us_league(lk):
 		var team: Dictionary = ClubUsa.team()
 		out = ClubUsa.clubs(lk).filter(func(n: String) -> bool: return team[n]["conf"] == g)
 		out = Js.ordina_stabile(out, func(a: String, b: String) -> float: return float(team[a]["rank"]) - float(team[b]["rank"]))
@@ -124,7 +124,7 @@ func _tutti_i_club(lk: String) -> Array:
 static func rosa_anteprima(lk: String, n: String) -> Array:
 	if lk == "IT":
 		return Italia.rosa_anteprima(n)
-	if lk == "US" or lk == "UW":
+	if Mondo.us_league(lk):
 		return RoseUsa.us_roster(n, "preview|" + n, {}, 1)
 	return RoseLega.ln_roster(n, "preview|" + n, {}, 1)
 
@@ -364,7 +364,7 @@ func _mostra_squadre(col: Container) -> void:
 	var tr: Dictionary = {}
 	if _lega == "IT":
 		_nota(col, str(FORMATO_IT[_gruppo]) + " Tocca una squadra per vederne la rosa. Il numero accanto al nome è la forza della squadra (contano soprattutto i 7 migliori, poi la panchina).")
-	elif _lega == "US" or _lega == "UW":
+	elif Mondo.us_league(_lega):
 		_nota(col, StagioneUsa.league_name(_lega) + " · 48 club veri in 8 Conference da 6. Giochi 5 partite nella tua Conference e 7 contro le altre (interregionali), poi Play-in e Nationals. Niente promozioni né retrocessioni. Il numero accanto al nome è la forza del club.")
 	else:
 		for t in FormatiLeghe.def(_lega)["tiers"]:
@@ -376,7 +376,7 @@ func _mostra_squadre(col: Container) -> void:
 	_schede_club.avvia(club.size(), func(i: int) -> bool:
 		var n: String = club[i]
 		var sotto: String = ""
-		if _lega == "US" or _lega == "UW":
+		if Mondo.us_league(_lega):
 			var t: Dictionary = ClubUsa.team()[n]
 			sotto = ("%s · " % t["city"] if Js.vero(t.get("city")) else "") + "n° %d" % int(t["rank"])
 		elif _lega != "IT":
@@ -425,7 +425,7 @@ func _apri_rosa(n: String) -> void:
 	var dove: String
 	if _lega == "IT":
 		dove = str(Campionato.SERIES_NAME[Dati.italia()["team"][n]["series"]])
-	elif _lega == "US":
+	elif _lega == "US" or _lega == "UM":
 		dove = "%s · %s" % [ClubUsa.team()[n]["city"], StagioneUsa.conf_name(ClubUsa.team()[n]["conf"])]
 	elif _lega == "UW":
 		dove = StagioneUsa.conf_name(ClubUsa.team()[n]["conf"])

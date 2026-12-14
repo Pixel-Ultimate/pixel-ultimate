@@ -7,9 +7,9 @@ extends RefCounted
 static var _ln_lvl: Dictionary = {}
 
 
-## PWA: usLeague(lk).
+## PWA: usLeague(lk). Solo app: anche «UM», USA Mixed, che gioca nel formato USA.
 static func us_league(lk: String) -> bool:
-	return lk == "US" or lk == "UW"
+	return lk == "US" or lk == "UW" or lk == "UM"
 
 
 ## PWA: isUS().
@@ -34,9 +34,9 @@ static func donne_ora(sv: StatoCarriera) -> bool:
 	return lk != "" and lega_donne(lk)
 
 
-## Solo app: la lega e' Mixed.
+## Solo app: la lega e' Mixed (USA Mixed o una lega Mixed del formato europeo).
 static func lega_mixed(lk: String) -> bool:
-	return FormatiLeghe.esiste(lk) and FormatiLeghe.mixed(lk)
+	return lk == "UM" or (FormatiLeghe.esiste(lk) and FormatiLeghe.mixed(lk))
 
 
 ## Solo app: la carriera e' in una lega Mixed.
@@ -47,8 +47,7 @@ static func mixed_ora(sv: StatoCarriera) -> bool:
 
 ## Solo app: il club gioca nel Mixed.
 static func club_mixed(n: String) -> bool:
-	var b: Variant = FormatiLeghe.by().get(n)
-	return b != null and lega_mixed(b["lk"])
+	return lega_mixed(club_lega(n))
 
 
 ## PWA: isWomenClub(n).
@@ -59,11 +58,11 @@ static func club_donne(n: String) -> bool:
 	return b != null and lega_donne(b["lk"])
 
 
-## PWA: clubLega(n). La lega di un club: «US», «UW», la sigla di una lega europea o «IT».
+## PWA: clubLega(n). La lega di un club: «US», «UW», «UM» (solo app), la sigla di una lega europea o «IT».
 static func club_lega(n: String) -> String:
 	var t: Variant = ClubUsa.team().get(n)
 	if t != null:
-		return "UW" if t["series"] == "UW" else "US"
+		return "US" if t["series"] == "U" else str(t["series"])
 	var b: Variant = FormatiLeghe.by().get(n)
 	return b["lk"] if b != null else "IT"
 
@@ -78,7 +77,7 @@ static func lg_now(sv: StatoCarriera) -> String:
 ## PWA: lgName(lk).
 static func lg_name(lk: String) -> String:
 	if us_league(lk):
-		return "USA Women’s Club" if lk == "UW" else "USA Men’s Club"
+		return StagioneUsa.league_name(lk)
 	return "campionato " + str(FormatiLeghe.def(lk)["de"]) if FormatiLeghe.esiste(lk) else "campionato italiano"
 
 
@@ -143,6 +142,7 @@ static func all_clubs(sv: StatoCarriera) -> Array:
 	if mixed_ora(sv):   # solo app: il Mixed e' un mondo a parte, come le squadre femminili
 		for lk in FormatiLeghe.ids_mixed():
 			out.append_array(ln_clubs(lk))
+		out.append_array(ClubUsa.m_names())
 		return out
 	if donne_ora(sv):
 		out.append_array(ClubUsa.w_names())
