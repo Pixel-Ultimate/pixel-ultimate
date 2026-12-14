@@ -18,8 +18,8 @@ func _init(d: Dictionary, volto: Control) -> void:
 	custom_minimum_size = Vector2(MISURA, ALTEZZA)
 	var scelto: bool = d["stato"] == "sel"
 	var inchiostro: Color = Color("#1d1700") if scelto else Color.WHITE
-	var ruolo: Color = Color(CartaGiocatore.COL_RUOLO.get(d["ruolo"], "#2f7bff"))
-	var fondo: Color = Color("#23585a") if d["in_campo"] else Color("#22324e")
+	var ruolo: Color = CartaGiocatore.tinta(d["ruolo"])
+	var fondo: Color = Color("#385579") if d["in_campo"] else CartaGiocatore.FONDO
 	var bordo: Color = TemaPixel.BAD if d["infortunato"] else (TemaPixel.ACCENT if scelto else (TemaPixel.GOOD if d["in_campo"] else TemaPixel.LINE))
 	var s: StyleBoxFlat = TemaPixel.riquadro(TemaPixel.ACCENT if scelto else fondo, bordo, 2, Vector2.ZERO)
 	for k in ["normal", "hover", "pressed", "disabled", "focus"]:
@@ -34,11 +34,11 @@ func _init(d: Dictionary, volto: Control) -> void:
 	v.add_theme_constant_override("separation", 1)
 	add_child(v)
 	var testa: PanelContainer = PanelContainer.new()
-	testa.add_theme_stylebox_override("panel", TemaPixel.riquadro(ruolo.lerp(Color("#141a28"), 0.42), Color.TRANSPARENT, 0, Vector2(2, 0)))
+	testa.add_theme_stylebox_override("panel", TemaPixel.riquadro(ruolo, Color.TRANSPARENT, 0, Vector2(2, 0)))
 	v.add_child(testa)
 	var r: HBoxContainer = HBoxContainer.new()
 	testa.add_child(r)
-	var sigla: Label = TemaPixel.etichetta(CartaGiocatore.ABB_RUOLO.get(d["ruolo"], ""), 8, Color.WHITE, true)
+	var sigla: Label = TemaPixel.etichetta(CartaGiocatore.ABB_RUOLO.get(d["ruolo"], ""), 8, Color("#101d31"), true)
 	sigla.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	r.add_child(sigla)
 	r.add_child(CartaGiocatore.bollo_ovr(int(d["ovr"]), 9))
@@ -64,15 +64,7 @@ func _init(d: Dictionary, volto: Control) -> void:
 	stato.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stato.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(stato)
-	var energia: ColorRect = ColorRect.new()
-	energia.color = Color.BLACK
-	energia.custom_minimum_size = Vector2(0, 5)
-	var piena: ColorRect = ColorRect.new()
-	piena.color = SegniGiocatore.colore_barra(float(d["energia"]))
-	piena.anchor_right = clampf(float(d["energia"]) / 100.0, 0.0, 1.0)
-	piena.anchor_bottom = 1.0
-	energia.add_child(piena)
-	v.add_child(energia)
+	v.add_child(CartaGiocatore.energia(float(d["energia"])))
 	_tratteggio = d["stato"] == "tgt"
 	if d["stato"] == "dim":
 		modulate.a = 0.38

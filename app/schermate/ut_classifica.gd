@@ -28,6 +28,8 @@ func _ready() -> void:
 	corpo.add_child(_nota)
 	_stagione = TemaPixel.etichetta("", 15, TemaPixel.MUTE)
 	corpo.add_child(_stagione)
+	_stagione.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_stagione.add_theme_stylebox_override("normal", TemaPixel.riquadro(TemaPixel.BORDO, TemaPixel.LINE, 1, Vector2(8, 4)))
 	_stagione.hide()
 	var scorri: ScrollContainer = ScrollContainer.new()
 	scorri.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -74,7 +76,7 @@ func _riga(r: Dictionary, pos: int, testo: String) -> void:
 	h.add_child(TemaPixel.etichetta(testo, 15, TemaPixel.MUTE))
 	h.add_child(TemaPixel.etichetta(str(r["p"]), 19, TemaPixel.ACCENT))
 	if pos == 0:
-		fondo.modulate.a = 0.7
+		fondo.modulate.a = 1.0 if io else 0.9
 	_lista.add_child(fondo)
 
 
@@ -128,7 +130,8 @@ func _carica() -> void:
 		_classificati(fatti)
 		if not attesa.is_empty():
 			_lista.add_child(TemaPixel.etichetta("Meno di %d partite" % ClassificaUt.UTO_SEASON_G, 15, TemaPixel.ACCENT))
-			for a in attesa:
+			_classificati(attesa, true)
+			for a in attesa.slice(3):
 				_riga(a, 0, "%d partite · forza %d" % [int(a["g"]), int(a["pw"])])
 	else:
 		_nota.text = ""
@@ -137,7 +140,7 @@ func _carica() -> void:
 		_classificati(r["fatti"])
 
 
-func _classificati(fatti: Array) -> void:
+func _classificati(fatti: Array, provvisori: bool = false) -> void:
 	if fatti.is_empty():
 		return
 	var podio: HFlowContainer = HFlowContainer.new()
@@ -147,6 +150,8 @@ func _classificati(fatti: Array) -> void:
 	var colori: Array[Color] = [Color("#ffcf53"), Color("#cbdceb"), Color("#edac78")]
 	for i in mini(3, fatti.size()):
 		var x: Dictionary = fatti[i]
+		if provvisori:
+			colori[i] = TemaPixel.ACCENT if x["id"] == UtApp.online.p.get("id") else TemaPixel.INTESTAZIONE
 		var carta: PanelContainer = PanelContainer.new()
 		carta.custom_minimum_size.x = 150
 		carta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -156,15 +161,21 @@ func _classificati(fatti: Array) -> void:
 		carta.add_child(col)
 		var testata: HBoxContainer = HBoxContainer.new()
 		col.add_child(testata)
-		testata.add_child(_badge(ClassificaUt.uto_season_badge(i + 1), 31))
-		testata.add_child(TemaPixel.etichetta("#%d" % (i + 1), 18, colori[i], true))
+		if provvisori:
+			testata.add_child(TemaPixel.etichetta("%d / %d" % [int(x["g"]), ClassificaUt.UTO_SEASON_G], 13, colori[i], true))
+		else:
+			testata.add_child(_badge(ClassificaUt.uto_season_badge(i + 1), 31))
+			testata.add_child(TemaPixel.etichetta("#%d" % (i + 1), 18, colori[i], true))
 		var nome: Label = TemaPixel.etichetta(str(x["n"]), 19, TemaPixel.INK)
 		nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		nome.clip_text = true
 		nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		col.add_child(nome)
 		col.add_child(TemaPixel.etichetta("★ %d" % int(x["p"]), 23, colori[i]))
-		col.add_child(TemaPixel.etichetta(_record(x), 14, TemaPixel.MUTE))
+		var dettaglio: String = "%d partite · forza %d" % [int(x["g"]), int(x["pw"])] if provvisori else _record(x)
+		col.add_child(TemaPixel.etichetta(dettaglio, 14, TemaPixel.MUTE))
+	if provvisori:
+		return
 	for i in range(3, fatti.size()):
 		if i == 3:
 			_lista.add_child(TemaPixel.intestazione("Top 10", 16))

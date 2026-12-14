@@ -3,13 +3,8 @@ extends RefCounted
 ## I pezzi grafici del Mercato (PWA: .mcard, .rchk e i dettagli .mdt di renderMarket): disegnano, non decidono nulla. I pulsanti `dettagli`, `compra` e
 ## `osserva` si collegano da chi li chiede.
 
-# Stili immutabili condivisi fra le carte (tre ruoli).
-static var _bordi: Dictionary = {}
-static var _cornice: StyleBoxFlat
-static var _scarto: StyleBoxFlat
-
-const LARGA: float = 240.0   # PWA: .mgrid, colonne di almeno 250px
-const FONDO: Color = Color("#374f70")
+const LARGA: float = 230.0
+const FONDO: Color = Color("#2b405e")
 
 ## PWA: MK_INFO.
 const INFO: Array[String] = [
@@ -26,64 +21,70 @@ static func carta(c: Dictionary) -> PanelContainer:
 	var p: PanelContainer = PanelContainer.new()
 	p.custom_minimum_size = Vector2(LARGA, 0)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if not _bordi.has(pos):
-		var stile: StyleBoxFlat = TemaPixel.riquadro(FONDO, Color(CartaGiocatore.COL_RUOLO.get(pos, "#2f7bff")), 2, Vector2(7, 4))
-		stile.border_width_top = 4
-		stile.shadow_color = Color.BLACK
-		stile.shadow_size = 1
-		stile.shadow_offset = Vector2(0, 3)
-		_bordi[pos] = stile
-	p.add_theme_stylebox_override("panel", _bordi[pos])
-	var v: VBoxContainer = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 2)
+	var tinta := CartaGiocatore.tinta(pos)
+	p.add_theme_stylebox_override("panel", TemaPixel.riquadro(CartaGiocatore.FONDO, Color("#122138"), 2, Vector2(3, 3)))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
 	p.add_child(v)
-	var testa: HBoxContainer = HBoxContainer.new()
-	testa.add_theme_constant_override("separation", 5)
+	var linea := ColorRect.new()
+	linea.color = tinta
+	linea.custom_minimum_size.y = 4
+	v.add_child(linea)
 	var identita := PanelContainer.new()
-	var tinta: Color = Color(CartaGiocatore.COL_RUOLO.get(pos, "#2f7bff"))
-	identita.add_theme_stylebox_override("panel", TemaPixel.riquadro(TemaPixel.BORDO.lerp(tinta, 0.18), tinta, 0, Vector2(3, 2)))
+	var fondo := Color(CartaGiocatore.FASCE.get(pos, "#314b73")).darkened(0.35)
+	identita.add_theme_stylebox_override("panel", TemaPixel.riquadro(fondo, Color.TRANSPARENT, 0, Vector2(4, 3)))
 	v.add_child(identita)
+	var testa := HBoxContainer.new()
+	testa.add_theme_constant_override("separation", 6)
 	identita.add_child(testa)
-	var cornice: PanelContainer = PanelContainer.new()
-	if _cornice == null:
-		_cornice = TemaPixel.riquadro(Color(0, 0, 0, 0.25), Color.BLACK, 2, Vector2.ZERO)
-	cornice.add_theme_stylebox_override("panel", _cornice)
-	cornice.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cornice.add_child(Ritratti.controllo(c["volto"], 46, sv.team))
-	testa.add_child(cornice)
-	var t: VBoxContainer = VBoxContainer.new()
+	var foto := PanelContainer.new()
+	foto.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#192236"), Color.TRANSPARENT, 0, Vector2.ZERO))
+	foto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foto.add_child(Ritratti.controllo(c["volto"], 67, sv.team))
+	testa.add_child(foto)
+	var t := VBoxContainer.new()
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.add_theme_constant_override("separation", -3)
+	t.alignment = BoxContainer.ALIGNMENT_CENTER
+	t.add_theme_constant_override("separation", 1)
 	testa.add_child(t)
-	var nome_giocatore: Label = _due_righe("%s%s" % [str(o.get("label", o.get("n"))), "  ★" if m.get("star") else ""], 19, TemaPixel.INK)
-	nome_giocatore.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	t.add_child(nome_giocatore)
-	t.add_child(_testo("%s · %d" % [Traduttore.tr_testo(Overall.POS_NAME[pos]), int(o["age"])], 16, TemaPixel.INTESTAZIONE))
-	testa.add_child(CartaGiocatore.bollo_ovr(c["ovr"], 22))
-	# la griglia dà a tutte le carte di una riga l'altezza della più alta (nome o motivazione su più righe):
-	# lo spazio elastico porta potenziale, prezzo e pulsanti in fondo, allineati da una carta all'altra
-	var spinta: Control = Control.new()
-	spinta.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	spinta.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(spinta)
-	var dati: HFlowContainer = HFlowContainer.new()
-	dati.add_theme_constant_override("h_separation", 10)
-	v.add_child(dati)
-	dati.add_child(_fisso("Pot.", 15, RiquadriCasa.SCRITTA))
-	dati.add_child(_fisso(str(c["pot"]), 15, TemaPixel.ACCENT))
+	var nome := _due_righe("%s%s" % [str(o.get("label", o.get("n"))), "  ★" if m.get("star") else ""], 19, TemaPixel.INK)
+	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	t.add_child(nome)
+	t.add_child(_testo("%s · %s" % [Traduttore.tr_testo(Overall.POS_NAME[pos]), Traduttore.tr_testo("%d anni" % int(o["age"]))], 16, tinta.lightened(0.42)))
+	var voto := HBoxContainer.new()
+	voto.add_theme_constant_override("separation", 9)
+	t.add_child(voto)
+	voto.add_child(TemaPixel.etichetta(str(c["ovr"]), 17, Color.WHITE, true))
+	voto.add_child(_fisso("POT  %s" % c["pot"], 15, TemaPixel.INTESTAZIONE))
+	var confronto_ruolo := VBoxContainer.new()
+	confronto_ruolo.custom_minimum_size.y = 28
+	confronto_ruolo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	confronto_ruolo.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(confronto_ruolo)
 	if c.has("scarto"):
 		var d: int = c["scarto"]
-		var cambio: Label = _fisso("%s %s%d su %s" % ["▲" if d > 0 else ("▼" if d < 0 else "="), "+" if d > 0 else "", d, c["al_posto_di"]], 14, Color("#8cf0a8") if d > 0 else (Color("#ff8a8d") if d < 0 else TemaPixel.INK))
-		if _scarto == null:
-			_scarto = TemaPixel.riquadro(Color("#1d293c"), Color.BLACK, 2, Vector2(6, 1))
-		cambio.add_theme_stylebox_override("normal", _scarto)
-		dati.add_child(cambio)
-	var soldi: HBoxContainer = HBoxContainer.new()
-	v.add_child(soldi)
-	var paga: Label = _fisso("stip. %s/partita" % Js.stringa(Js.arrotonda(Economia.wage_of(o) / 1.5) / 10.0).replace(".", ","), 13, Color("#d1deec"))
-	paga.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var cambio := _testo("%s %s%d su %s" % ["▲" if d > 0 else ("▼" if d < 0 else "="), "+" if d > 0 else "", d, c["al_posto_di"]], 16, Color("#51e4c4") if d > 0 else (Color("#ff8a8d") if d < 0 else TemaPixel.INK))
+		cambio.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color.TRANSPARENT, Color.TRANSPARENT, 0, Vector2(6, 1)))
+		confronto_ruolo.add_child(cambio)
+	var conto := PanelContainer.new()
+	conto.add_theme_stylebox_override("panel", TemaPixel.riquadro(FONDO, Color.TRANSPARENT, 0, Vector2(7, 5)))
+	v.add_child(conto)
+	var soldi := HBoxContainer.new()
+	conto.add_child(soldi)
+	var prezzo := VBoxContainer.new()
+	prezzo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	soldi.add_child(prezzo)
+	prezzo.add_child(_fisso("PREZZO", 13, TemaPixel.INTESTAZIONE))
+	prezzo.add_child(_fisso("%d %s" % [int(m["price"]), TraduzioneGioco.MONETA], 21, TemaPixel.ACCENT))
+	var paga := VBoxContainer.new()
 	soldi.add_child(paga)
-	soldi.add_child(_fisso("%d %s" % [int(m["price"]), TraduzioneGioco.MONETA], 19, TemaPixel.ACCENT))
+	var stipendio: String = Js.stringa(Js.arrotonda(Economia.wage_of(o) / 1.5) / 10.0).replace(".", ",")
+	for l in [_fisso("STIPENDIO", 13, TemaPixel.INTESTAZIONE), _fisso(Traduttore.tr_testo("%s / partita") % stipendio, 16, TemaPixel.INK)]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		paga.add_child(l)
+	var spazio := Control.new()
+	spazio.custom_minimum_size.y = 6
+	v.add_child(spazio)
 	var azioni: HBoxContainer = HBoxContainer.new()
 	azioni.add_theme_constant_override("separation", 6)
 	v.add_child(azioni)
@@ -93,6 +94,7 @@ static func carta(c: Dictionary) -> PanelContainer:
 	var compra: Button = TemaPixel.pulsante("Acquista" if perche == "" else perche, "go" if perche == "" else "sec")
 	compra.name = "compra"
 	compra.disabled = perche != ""
+	compra.size_flags_stretch_ratio = 1.9
 	for b in [dettagli, compra]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, 36)
@@ -152,13 +154,13 @@ static func casella(testo: String, spuntata: bool) -> Button:
 	b.text = testo
 	b.add_theme_font_override("font", TemaPixel.font(TemaPixel.FONT_TESTO))
 	b.add_theme_font_size_override("font_size", 16)
-	var spazio: StyleBoxEmpty = StyleBoxEmpty.new()
+	var spazio := TemaPixel.riquadro(TemaPixel.CHIP, TemaPixel.BORDO, 1, Vector2(6, 2))
 	spazio.content_margin_left = 30.0
 	for stato in ["normal", "hover", "pressed", "focus", "disabled"]:
 		b.add_theme_stylebox_override(stato, spazio)
 	b.custom_minimum_size = Vector2(0, 34)
 	b.draw.connect(func() -> void:
-		var r: Rect2 = Rect2(0, (b.size.y - 20.0) / 2.0, 20, 20)
+		var r: Rect2 = Rect2(5, (b.size.y - 20.0) / 2.0, 20, 20)
 		b.draw_rect(r, TemaPixel.ACCENT if spuntata else Color.WHITE)
 		if spuntata:
 			b.draw_polyline(PackedVector2Array([r.position + Vector2(4, 10), r.position + Vector2(8, 14), r.position + Vector2(16, 6)]), Color("#1d1700"), 3.0))

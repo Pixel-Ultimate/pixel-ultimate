@@ -83,7 +83,6 @@ func _mostra() -> void:
 	var scorri: ScrollContainer = ScrollContainer.new()
 	scorri.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scorri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	corpo.add_child(TemaPixel.fascia_riepilogo(_testata_mercato(sv)))
 	corpo.add_child(_linguette(mercato))
 	corpo.add_child(scorri)
 	_scorri = scorri
@@ -110,13 +109,13 @@ func _mostra() -> void:
 			var motivo: String = Mercato.can_sign(sv, mercato[i])
 			esiti[i] = motivo
 			possibili += int(motivo.is_empty())
-	corpo.add_child(_barra_scelte(possibili))
+	corpo.add_child(CartaGiocatore.riepilogo(_testata_mercato(sv, possibili)))
 	corpo.move_child(scorri, -1)
 	var griglia: GridContainer = GridContainer.new()
 	griglia.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	griglia.add_theme_constant_override("h_separation", 8)
 	griglia.add_theme_constant_override("v_separation", 8)
-	var colonne: Callable = func() -> void: griglia.columns = maxi(1, int((scorri.size.x - 14.0 + 8.0) / (PezziMercato.LARGA + 8.0)))
+	var colonne: Callable = func() -> void: griglia.columns = clampi(int((scorri.size.x - 6.0) / (PezziMercato.LARGA + 8.0)), 1, 3)
 	scorri.resized.connect(colonne)
 	var visibili: Array = righe(sv, mercato, esiti)
 	var deboli: Dictionary = _deboli_per_ruolo(sv)
@@ -150,7 +149,7 @@ func _exit_tree() -> void:
 
 
 ## PWA: .rtop del mercato: la «i», quanti in rosa e fin dove arriva la reputazione (scritte separate, come i nodi di testo del web).
-func _testata_mercato(sv: StatoCarriera) -> Control:
+func _testata_mercato(sv: StatoCarriera, possibili: int) -> Control:
 	var r: HFlowContainer = HFlowContainer.new()
 	r.add_theme_constant_override("h_separation", 5)
 	var info: Button = TemaPixel.pulsante("i", "acceso" if _info else "sec")
@@ -163,17 +162,20 @@ func _testata_mercato(sv: StatoCarriera) -> Control:
 		_info = not _info
 		_mostra())
 	r.add_child(info)
-	var pezzi: Array = [["Rosa", RiquadriCasa.SCRITTA], ["%d/%d" % [sv.squad.size(), RosaLinee.SQ_MAX], TemaPixel.INK], ["Reputazione", RiquadriCasa.SCRITTA],
-		[str(int(Js.arrotonda(sv.rep))), TemaPixel.INK], [": firmano giocatori fino a OVR", RiquadriCasa.SCRITTA], [str(int(floorf(Economia.rep_cap(sv)))), TemaPixel.INK]]
-	var attaccate: HBoxContainer = HBoxContainer.new()   # il numero e i due punti stanno attaccati
-	attaccate.add_theme_constant_override("separation", 0)
-	for k in pezzi.size():
-		var l: Label = TemaPixel.etichetta(pezzi[k][0], 17, TemaPixel.ACCENT if k == 5 else pezzi[k][1])
-		l.autowrap_mode = TextServer.AUTOWRAP_OFF
-		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		if k == 3:
-			r.add_child(attaccate)
-		(attaccate if k == 3 or k == 4 else r).add_child(l)
+	for coppia in [["Rosa", "%d/%d" % [sv.squad.size(), RosaLinee.SQ_MAX]], ["Reputazione", str(int(Js.arrotonda(sv.rep)))], ["Fino a OVR", str(int(floorf(Economia.rep_cap(sv))))]]:
+		var settore := HBoxContainer.new()
+		settore.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		settore.alignment = BoxContainer.ALIGNMENT_CENTER
+		settore.add_child(TemaPixel.etichetta(coppia[0], 15, TemaPixel.INTESTAZIONE))
+		settore.add_child(TemaPixel.etichetta(coppia[1], 15, TemaPixel.INTESTAZIONE))
+		if coppia[0] != "Rosa":
+			settore.add_child(TemaPixel.etichetta("·", 15, TemaPixel.MUTE))
+			settore.move_child(settore.get_child(-1), 0)
+		r.add_child(settore)
+	var spazio := Control.new()
+	spazio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r.add_child(spazio)
+	r.add_child(_barra_scelte(possibili))
 	return r
 
 
@@ -267,18 +269,14 @@ func _valore_ordine(m: Dictionary) -> float:
 
 ## PWA: .rbar: «Solo chi posso prendere» (la casella) e «Ordina per» (la tendina).
 func _barra_scelte(possibili: int) -> Control:
-	var r: HFlowContainer = HFlowContainer.new()
-	r.add_theme_constant_override("h_separation", 12)
-	var solo: Button = PezziMercato.casella("Solo chi posso prendere (%d)" % possibili, solo_possibili)
+	var r: HBoxContainer = HBoxContainer.new()
+	r.add_theme_constant_override("separation", 6)
+	var solo: Button = PezziMercato.casella(Traduttore.tr_testo("Solo disponibili (%d)") % possibili, solo_possibili)
 	solo.name = "solo_possibili"
 	solo.pressed.connect(func() -> void:
 		solo_possibili = not solo_possibili
 		_mostra())
 	r.add_child(solo)
-	var per: Label = TemaPixel.etichetta("Ordina per", 16, RiquadriCasa.SCRITTA)
-	per.autowrap_mode = TextServer.AUTOWRAP_OFF
-	per.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	r.add_child(per)
 	var scelta: Tendina = Tendina.new()
 	scelta.name = "ordina"
 	scelta.custom_minimum_size = Vector2(130, 34)

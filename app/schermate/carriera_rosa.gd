@@ -64,7 +64,7 @@ func _mostra() -> void:
 	if _info:
 		for paragrafo in TestataRosa.INFO:
 			lista.add_child(TestiManuale.testo_ricco(Traduttore.tr_testo(paragrafo), 16, TemaPixel.MUTE))
-	var testo: String = _nota if _nota != "" else TestataRosa.avviso(sv)
+	var testo: String = _nota if _nota != "" else TestataRosa.avviso(sv, false)
 	if testo != "":
 		lista.add_child(TestataRosa.riga_avviso(testo))
 
@@ -75,20 +75,32 @@ func _mostra() -> void:
 			lista.add_child(_riga(sv, ordine[i]))
 			return true, 8)
 		return
-	var griglia: HFlowContainer = HFlowContainer.new()   # tante carte per riga quante ce ne stanno, anche con i margini del notch
+	# Il flusso può restringersi fino a una carta senza imporre al pannello
+	# la somma delle larghezze della riga precedente quando cambiano i margini.
+	var griglia := HFlowContainer.new()
+	griglia.resized.connect(func() -> void:
+		var larghezza := _larghezza_carta(griglia.size.x)
+		for figlio in griglia.get_children():
+			var carta := figlio as CartaGiocatore
+			carta.larghezza_colonna(larghezza))
 	griglia.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	griglia.add_theme_constant_override("h_separation", 6)
-	griglia.add_theme_constant_override("v_separation", 8)
+	griglia.add_theme_constant_override("v_separation", 3)
 	lista.add_child(griglia)
 	_righe.avvia(ordine.size(), func(indice: int) -> bool:
 		var i: int = ordine[indice]
 		var c: CartaGiocatore = SchedaGiocatore.carta(sv, sv.squad[i])
 		c.name = "carta%d" % i
-		c.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		c.larghezza_colonna(_larghezza_carta(griglia.size.x))
 		c.pressed.connect(_scheda.bind(sv, i))
 		c.linea_premuta.connect(_linea.bind(sv, sv.squad[i]))
 		griglia.add_child(c)
 		return true, 8)
+
+
+static func _larghezza_carta(spazio: float) -> float:
+	var colonne := clampi(int((spazio + 6.0) / (CartaGiocatore.MISURA.x + 6.0)), 1, 4)
+	return maxf(CartaGiocatore.MISURA.x, floorf((spazio + 6.0) / colonne) - 6.0)
 
 
 func _torna() -> void:
@@ -128,9 +140,11 @@ func _testata_rosa(sv: StatoCarriera) -> Control:
 		riga.add_child(quanti)
 	riga.add_child(TestataRosa.linea(sv, "lineO", "Attacco"))
 	riga.add_child(TestataRosa.linea(sv, "lineD", "Difesa"))
-	var spazio: Control = Control.new()
-	spazio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	riga.add_child(spazio)
+	var doppi: int = (sv.d["lineO"] as Array).filter(func(id: Variant) -> bool: return (sv.d["lineD"] as Array).has(id)).size()
+	if doppi > 0:
+		var avviso := TemaPixel.etichetta(Traduttore.tr_testo("%d in doppia linea · −%d e fatica x2") % [doppi, int(RoseSim.DBL_PEN)], 14, RiquadriCasa.ARANCIO)
+		avviso.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		riga.add_child(avviso)
 	var consigliate: Button = TemaPixel.pulsante("Linee consigliate", "sec")
 	consigliate.add_theme_font_size_override("font_size", 16)
 	consigliate.pressed.connect(func() -> void:
@@ -147,11 +161,13 @@ func _testata_rosa(sv: StatoCarriera) -> Control:
 	var pulsanti: HBoxContainer = HBoxContainer.new()
 	pulsanti.add_theme_constant_override("separation", 8)
 	var blocco := VBoxContainer.new()
-	blocco.add_child(TemaPixel.fascia_riepilogo(riga))
+	blocco.add_child(CartaGiocatore.riepilogo(riga))
 	var strumenti := HFlowContainer.new()
 	strumenti.add_theme_constant_override("h_separation", 12)
 	blocco.add_child(strumenti)
-	strumenti.add_child(_barra_viste())
+	var viste := _barra_viste()
+	viste.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	strumenti.add_child(viste)
 	strumenti.add_child(pulsanti)
 	pulsanti.add_child(consigliate)
 	var cambi: Button = TemaPixel.pulsante("Cambi intelligenti: sì" if Js.vero(sv.d.get("autoSub")) else "Cambi intelligenti: no", "sec")
@@ -180,9 +196,6 @@ func _barra_viste() -> Control:
 	var spazio: Control = Control.new()
 	spazio.custom_minimum_size = Vector2(8, 0)
 	barra.add_child(spazio)
-	var l: Label = TemaPixel.etichetta("Ordina per", 16, RiquadriCasa.SCRITTA)
-	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	barra.add_child(l)
 	var scelta: Tendina = Tendina.new()
 	scelta.name = "ordina"
 	scelta.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -364,18 +377,25 @@ func _intestazione_tabella() -> Control:
 	var g: Label = TemaPixel.etichetta("Giocatore", 15, TemaPixel.MUTE)
 	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	r.add_child(g)
+	r.add_child(_cella("Ruolo", 86, TemaPixel.MUTE))
+	r.add_child(_cella("Età", 36, TemaPixel.MUTE))
 	for c in COLONNE:
 		var l: Label = _cella(c[0], c[1], TemaPixel.MUTE)
 		r.add_child(l)
-	return r
+	return CartaGiocatore.riepilogo(r)
 
 
 func _riga(sv: StatoCarriera, i: int) -> Control:
 	var p: Dictionary = sv.squad[i]
 	var r: HBoxContainer = HBoxContainer.new()
 	r.add_theme_constant_override("separation", 6)
-	r.add_child(Ritratti.controllo(p, 30, sv.team))
-	r.add_child(SegniGiocatore.umore(Tifosi.mood_key(sv, p)))
+	var pos: String = Overall.pos_of(p)
+	var tinta := CartaGiocatore.tinta(pos)
+	var lato := ColorRect.new()
+	lato.color = tinta
+	lato.custom_minimum_size.x = 6
+	r.add_child(lato)
+	r.add_child(Ritratti.controllo(p, 32, sv.team))
 	var nomi: VBoxContainer = VBoxContainer.new()
 	nomi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nomi.add_theme_constant_override("separation", -3)
@@ -383,27 +403,35 @@ func _riga(sv: StatoCarriera, i: int) -> Control:
 	var inj: int = int(p.get("inj", 0))
 	var nome: Label = TemaPixel.etichetta(str(p.get("label", p["name"])) + (" «%s»" % p["nick"] if Js.vero(p.get("nick")) else ""), 17, TemaPixel.INK)
 	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	var sotto: String = "%d anni · %s" % [int(p["age"]), Overall.POS_NAME[Overall.pos_of(p)]]
-	if inj > 0:
-		sotto += " · %s %d %s" % ["indisponibile" if Js.vero(p.get("abs")) else "infortunato", inj, "partite" if inj > 1 else "partita"]
-	elif Contratti.in_scadenza(p):
-		sotto += " · contratto in scadenza"
-	for l in [nome, TemaPixel.etichetta(sotto, 14, TemaPixel.BAD if inj > 0 else TemaPixel.MUTE)]:
-		l.autowrap_mode = TextServer.AUTOWRAP_OFF
-		l.clip_text = true
-		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		nomi.add_child(l)
+	nome.clip_text = true
+	nome.autowrap_mode = TextServer.AUTOWRAP_OFF
+	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nomi.alignment = BoxContainer.ALIGNMENT_CENTER
+	nomi.add_child(nome)
+	if inj > 0 or Contratti.in_scadenza(p):
+		var messaggio := "%s %d" % ["IND" if Js.vero(p.get("abs")) else "INF", inj] if inj > 0 else "Contratto in scadenza"
+		var nota := TemaPixel.etichetta(messaggio, 13, TemaPixel.BAD)
+		nota.clip_text = true
+		nomi.add_child(nota)
+	r.add_child(SegniGiocatore.umore(Tifosi.mood_key(sv, p)))
+	var ruolo := _cella(Overall.POS_NAME[pos], 86, Color("#101d31"))
+	ruolo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ruolo.add_theme_stylebox_override("normal", TemaPixel.riquadro(tinta, Color.TRANSPARENT, 0, Vector2(3, 5)))
+	r.add_child(ruolo)
+	r.add_child(_cella(str(int(p["age"])), 36, TemaPixel.INK))
 	var voto: HBoxContainer = HBoxContainer.new()
 	voto.alignment = BoxContainer.ALIGNMENT_CENTER
 	voto.add_theme_constant_override("separation", 4)
 	voto.custom_minimum_size = Vector2(COLONNE[0][1], 0)
-	voto.add_child(CartaGiocatore.bollo_ovr(Overall.ovr(p), 10))
+	voto.add_child(TemaPixel.etichetta(str(Overall.ovr(p)), 12, CartaGiocatore.colore_ovr(Overall.ovr(p)), true))
 	if not RegolePwa.solo_pwa:
 		voto.add_child(SegniGiocatore.tendenza(Tendenza.verso(p), Tendenza.nome(p)))
 	r.add_child(voto)
 	var pot: Array = Progressione.pot_range(p)
 	r.add_child(_cella(str(int(pot[0])) if pot[0] == pot[1] else "%d–%d" % [int(pot[0]), int(pot[1])], COLONNE[1][1], TemaPixel.INK))
-	var cond: SegniGiocatore = SegniGiocatore.barra(float(p.get("cond", 100)), COLONNE[2][1], 8.0)
+	var cond := CartaGiocatore.energia(float(p.get("cond", 100)))
+	cond.custom_minimum_size = Vector2(COLONNE[2][1], 7)
+	cond.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	r.add_child(cond)
 	for k in [["lineO", "ATT"], ["lineD", "DIF"]]:
 		var dentro: bool = (sv.d[k[0]] as Array).has(p["full"])
@@ -417,7 +445,10 @@ func _riga(sv: StatoCarriera, i: int) -> Control:
 	apri.custom_minimum_size = Vector2(COLONNE[4][1], 0)
 	apri.pressed.connect(_scheda.bind(sv, i))
 	r.add_child(apri)
-	return r
+	var pannello := PanelContainer.new()
+	pannello.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#2b4364") if i % 2 == 0 else Color("#223852"), Color.TRANSPARENT, 0, Vector2(0, 1)))
+	pannello.add_child(r)
+	return pannello
 
 
 func _cella(t: String, larghezza: float, c: Color) -> Label:
