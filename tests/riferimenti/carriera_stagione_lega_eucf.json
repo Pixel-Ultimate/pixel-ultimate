@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "8b7c3596f326a91dbd3feb0cdbe0dd394ce2a5ef",
+  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -6092,8 +6092,8 @@
         "Mooncatchers": "f:4098382fd287b000",
         "Jetset Open": "f:4096b8b1f6f16000",
         "Gentle Open": "f:4095d64949d9e000",
-        "NLSU": "f:4097f73358a62e38",
-        "PUC Ultimate": "f:40957a851eb851ec",
+        "NLSU": "f:4097f73c8ff1f4e0",
+        "PUC Ultimate": "f:40957a45ecb0b691",
         "Tchac": "f:4098e67632e84d3d",
         "Wall City": "f:40982ac149589000",
         "BORA": "f:409534d446fcc800",
@@ -9493,7 +9493,7 @@
       "riep": {
        "NLSU": [
         20,
-        18667,
+        18666,
         513
        ],
        "Stade Bordelais": [
@@ -9513,12 +9513,12 @@
        ],
        "Magic Disc": [
         20,
-        17201,
+        17232,
         525
        ],
        "PUC Ultimate": [
         16,
-        13690,
+        13713,
         429
        ],
        "F5": [
@@ -11340,7 +11340,7 @@
        "win": true,
        "att": 0,
        "cap": 0,
-       "dem": 703,
+       "dem": 704,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -12812,7 +12812,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con SMOG Open: sfidarla vale di più."
        ],
        "nAlerts": 4,
@@ -12838,13 +12838,6 @@
         [
          0,
          100,
-         17,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
          33,
          0,
          0
@@ -12853,6 +12846,13 @@
          0,
          100,
          40,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
+         17,
          0,
          0
         ],
@@ -13044,8 +13044,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -13260,7 +13260,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con SMOG Open: sfidarla vale di più."
        ],
        "nAlerts": 5,
@@ -13286,21 +13286,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          1
         ],
         [
          0,
          100,
-         33,
+         40,
          0,
          0
         ],
         [
          0,
          100,
-         40,
+         17,
          0,
          0
         ],
@@ -13492,8 +13492,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -13708,7 +13708,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con SMOG Open: sfidarla vale di più."
        ],
        "nAlerts": 5,
@@ -13734,21 +13734,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          2
         ],
         [
          0,
          100,
-         33,
+         40,
          0,
          0
         ],
         [
          0,
          100,
-         40,
+         17,
          0,
          0
         ],
@@ -13940,8 +13940,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -14157,7 +14157,7 @@
        "news": [
         "Traguardo raggiunto: Stadio pieno. Premio 25 crediti.",
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 6,
        "alerts": [
@@ -14182,13 +14182,6 @@
         [
          0,
          100,
-         17,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
          33,
          0,
          0
@@ -14197,6 +14190,13 @@
          0,
          100,
          40,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
+         17,
          0,
          0
         ],
@@ -14388,8 +14388,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -14605,7 +14605,7 @@
        "news": [
         "Traguardo raggiunto: Stadio pieno. Premio 25 crediti.",
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 6,
        "alerts": [
@@ -14630,13 +14630,6 @@
         [
          0,
          100,
-         17,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
          33,
          0,
          0
@@ -14645,6 +14638,13 @@
          0,
          100,
          40,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
+         17,
          0,
          0
         ],
@@ -14836,8 +14836,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -15053,7 +15053,7 @@
        "news": [
         "Traguardo raggiunto: Stadio pieno. Premio 25 crediti.",
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 9,
        "alerts": [
@@ -15078,21 +15078,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          1
         ],
         [
          0,
          100,
-         33,
+         40,
          0,
          0
         ],
         [
          0,
          100,
-         40,
+         17,
          0,
          0
         ],
@@ -15284,8 +15284,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -15501,7 +15501,7 @@
        "news": [
         "Traguardo raggiunto: Stadio pieno. Premio 25 crediti.",
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 9,
        "alerts": [
@@ -15526,21 +15526,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          0
         ],
         [
          0,
          100,
-         33,
+         40,
          0,
          1
         ],
         [
          0,
          100,
-         40,
+         17,
          0,
          0
         ],
@@ -15732,8 +15732,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -15974,13 +15974,6 @@
         [
          0,
          100,
-         17,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
          33,
          0,
          0
@@ -15989,6 +15982,13 @@
          0,
          100,
          40,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
+         17,
          0,
          0
         ],
@@ -16180,8 +16180,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -16422,21 +16422,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          1
         ],
         [
          2,
          100,
-         33,
+         40,
          0,
          0
         ],
         [
          0,
          100,
-         40,
+         17,
          0,
          1
         ],
@@ -16628,8 +16628,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -16877,21 +16877,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          2
         ],
         [
          1,
          100,
-         33,
+         40,
          0,
          0
         ],
         [
          0,
          100,
-         40,
+         17,
          0,
          0
         ],
@@ -17083,8 +17083,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -17312,7 +17312,7 @@
        "nAlerts": 19,
        "alerts": [
         "Henry Brooking si è infortunato in modo serio: 6 partite di stop.",
-        "Connor McHale è guarito ed è di nuovo disponibile."
+        "Justin Foord è guarito ed è di nuovo disponibile."
        ],
        "sq": [
         [
@@ -17332,21 +17332,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          3
         ],
         [
          0,
          100,
-         33,
+         40,
          0,
          1
         ],
         [
          0,
          100,
-         40,
+         17,
          0,
          1
         ],
@@ -17538,8 +17538,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -17787,21 +17787,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          4
         ],
         [
          0,
          100,
-         33,
+         40,
          0,
          2
         ],
         [
          0,
          100,
-         40,
+         17,
          0,
          2
         ],
@@ -17993,8 +17993,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -18235,21 +18235,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          0
         ],
         [
          0,
          100,
-         33,
+         40,
          0,
          3
         ],
         [
          1,
          100,
-         40,
+         17,
          0,
          0
         ],
@@ -18464,8 +18464,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "eu",
@@ -18758,9 +18758,9 @@
         "Wall City": "f:4097573e6e14e800",
         "BORA": "f:4095348891792000",
         "Bad Skid": "f:4094b0fcf3c4e800",
-        "Clapham Ultimate": "f:40994d0d2a6c4060",
+        "Clapham Ultimate": "f:40994cbe2be2be2d",
         "Chevron Action Flash": "f:4097eb3277f44c12",
-        "Bristol Open": "f:40967333ee721a55",
+        "Bristol Open": "f:409672f4bc6a7efb",
         "Cotarica Runners": "f:4097e39d8142bccd"
        },
        "stage": 0,
@@ -18877,7 +18877,7 @@
        "win": false,
        "att": 0,
        "cap": 0,
-       "dem": 851,
+       "dem": 850,
        "full": false,
        "gate": 41,
        "rent": 0,
@@ -19009,13 +19009,6 @@
         [
          0,
          98,
-         17,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
          33,
          0,
          0
@@ -19024,6 +19017,13 @@
          0,
          100,
          40,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
+         17,
          0,
          0
         ],
@@ -19238,8 +19238,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -19480,13 +19480,6 @@
         [
          0,
          100,
-         17,
-         0,
-         1
-        ],
-        [
-         0,
-         100,
          33,
          0,
          1
@@ -19495,6 +19488,13 @@
          0,
          100,
          40,
+         0,
+         1
+        ],
+        [
+         0,
+         100,
+         17,
          0,
          1
         ],
@@ -19709,8 +19709,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -19951,21 +19951,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          0
         ],
         [
          1,
          100,
-         33,
+         40,
          0,
          1
         ],
         [
          0,
          100,
-         40,
+         17,
          0,
          2
         ],
@@ -20180,8 +20180,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056280bb3ee721c"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:405627c57c57c57d"
      },
      {
       "op": "risultato",
@@ -20422,21 +20422,21 @@
         [
          0,
          100,
-         17,
+         33,
          0,
          1
         ],
         [
          0,
          100,
-         33,
+         40,
          0,
          0
         ],
         [
          0,
          100,
-         40,
+         17,
          0,
          0
         ],
@@ -20651,8 +20651,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056280bb3ee721c",
-      "sqp": "f:4056274718488ec8"
+      "sqp0": "f:405627c57c57c57d",
+      "sqp": "f:40562700e0b1e229"
      },
      {
       "op": "risultato",
@@ -20893,13 +20893,6 @@
         [
          0,
          100,
-         17,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
          33,
          0,
          0
@@ -20908,6 +20901,13 @@
          0,
          100,
          40,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
+         17,
          0,
          0
         ],
@@ -21122,8 +21122,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:4056274718488ec8",
-      "sqp": "f:40562617fda8d050"
+      "sqp0": "f:40562700e0b1e229",
+      "sqp": "f:405625d1c61223b2"
      },
      {
       "op": "risultato",
@@ -21364,13 +21364,6 @@
         [
          0,
          100,
-         17,
-         0,
-         1
-        ],
-        [
-         0,
-         100,
          33,
          0,
          1
@@ -21379,6 +21372,13 @@
          0,
          100,
          40,
+         0,
+         1
+        ],
+        [
+         0,
+         100,
+         17,
          0,
          1
         ],
@@ -21593,8 +21593,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:40562617fda8d050",
-      "sqp": "f:405625ea5986e01c"
+      "sqp0": "f:405625d1c61223b2",
+      "sqp": "f:405625a421f0337e"
      },
      {
       "op": "fine",
@@ -21678,7 +21678,7 @@
         },
         {
          "k": "Rivelazione dell’anno",
-         "name": "Enrique Albarracin",
+         "name": "Finn Parker",
          "team": "Bristol Open",
          "txt": "17 anni: 3 mete, 8 assist, 5 difese",
          "mine": false
@@ -21872,8 +21872,8 @@
        "res": 0,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Finn Archer (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -21899,13 +21899,6 @@
         [
          0,
          100,
-         18,
-         0,
-         1
-        ],
-        [
-         0,
-         100,
          34,
          0,
          1
@@ -21914,6 +21907,13 @@
          0,
          100,
          41,
+         0,
+         1
+        ],
+        [
+         0,
+         100,
+         18,
          0,
          1
         ],
@@ -22125,7 +22125,7 @@
        ],
        "Bristol Open": [
         20,
-        17632,
+        17634,
         482
        ],
        "Alba": [
@@ -22201,26 +22201,6 @@
         "sk": 1
        },
        {
-        "full": "Hill Sam",
-        "age": 18,
-        "s": {
-         "lan": 92,
-         "buc": 88,
-         "spa": 89,
-         "dif": 89,
-         "sal": 90,
-         "sca": 95,
-         "tuf": 94,
-         "vel": 94,
-         "vis": 88,
-         "res": 92,
-         "pre": 91,
-         "agi": 90
-        },
-        "tl": 99,
-        "sk": 1
-       },
-       {
         "full": "McHale Connor",
         "age": 34,
         "s": {
@@ -22229,8 +22209,8 @@
          "spa": 91,
          "dif": 89,
          "sal": 85,
-         "sca": 88,
-         "tuf": 84,
+         "sca": 87,
+         "tuf": 85,
          "vel": 85,
          "vis": 90,
          "res": 83,
@@ -22247,18 +22227,38 @@
          "lan": 84,
          "buc": 89,
          "spa": 88,
-         "dif": 90,
-         "sal": 87,
+         "dif": 91,
+         "sal": 86,
          "sca": 89,
-         "tuf": 89,
+         "tuf": 88,
          "vel": 86,
          "vis": 90,
-         "res": 87,
-         "pre": 89,
-         "agi": 88
+         "res": 86,
+         "pre": 90,
+         "agi": 89
         },
         "tl": 96,
         "sk": 3
+       },
+       {
+        "full": "Archer Finn",
+        "age": 18,
+        "s": {
+         "lan": 88,
+         "buc": 84,
+         "spa": 82,
+         "dif": 92,
+         "sal": 86,
+         "sca": 94,
+         "tuf": 91,
+         "vel": 91,
+         "vis": 86,
+         "res": 95,
+         "pre": 88,
+         "agi": 94
+        },
+        "tl": 99,
+        "sk": 1
        },
        {
         "full": "Awcock Josh",
@@ -22891,7 +22891,7 @@
        "win": true,
        "att": 617,
        "cap": 617,
-       "dem": 621,
+       "dem": 620,
        "full": true,
        "gate": 59,
        "rent": 0,
@@ -22996,8 +22996,8 @@
        "res": 1,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Finn Archer (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -23023,21 +23023,21 @@
         [
          0,
          100,
-         18,
+         34,
          0,
          0
         ],
         [
          0,
          100,
-         34,
+         41,
          0,
          2
         ],
         [
          0,
          100,
-         41,
+         18,
          0,
          0
         ],
@@ -23231,8 +23231,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405612e147ae147c",
-      "sqp": "f:405612e147ae147c"
+      "sqp0": "f:405611f28aadc995",
+      "sqp": "f:405611f28aadc995"
      },
      {
       "op": "risultato",
@@ -23443,8 +23443,8 @@
        "res": 2,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Finn Archer (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -23470,13 +23470,6 @@
         [
          0,
          100,
-         18,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
          34,
          0,
          0
@@ -23485,6 +23478,13 @@
          0,
          100,
          41,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
+         18,
          0,
          0
         ],
@@ -23678,8 +23678,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405612e147ae147c",
-      "sqp": "f:405612e147ae147c"
+      "sqp0": "f:405611f28aadc995",
+      "sqp": "f:405611f28aadc995"
      },
      {
       "op": "risultato",
@@ -23890,8 +23890,8 @@
        "res": 3,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Finn Archer (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -23917,21 +23917,21 @@
         [
          0,
          100,
-         18,
+         34,
          0,
          0
         ],
         [
          0,
          100,
-         34,
+         41,
          0,
          1
         ],
         [
          0,
          100,
-         41,
+         18,
          0,
          0
         ],
@@ -24125,8 +24125,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405612e147ae147c",
-      "sqp": "f:405612e147ae147c"
+      "sqp0": "f:405611f28aadc995",
+      "sqp": "f:405611f28aadc995"
      },
      {
       "op": "risultato",
@@ -24337,8 +24337,8 @@
        "res": 4,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Finn Archer (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -24364,21 +24364,21 @@
         [
          0,
          100,
-         18,
+         34,
          0,
          0
         ],
         [
          0,
          100,
-         34,
+         41,
          0,
          2
         ],
         [
          0,
          100,
-         41,
+         18,
          0,
          1
         ],
@@ -24572,8 +24572,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405612e147ae147c",
-      "sqp": "f:405612e147ae147c"
+      "sqp0": "f:405611f28aadc995",
+      "sqp": "f:405611f28aadc995"
      },
      {
       "op": "risultato",
@@ -24784,8 +24784,8 @@
        "res": 5,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Finn Archer (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Finn Archer vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -24811,21 +24811,21 @@
         [
          0,
          100,
-         18,
+         34,
          0,
          1
         ],
         [
          0,
          100,
-         34,
+         41,
          0,
          0
         ],
         [
          0,
          100,
-         41,
+         18,
          0,
          2
         ],
@@ -25019,8 +25019,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405612e147ae147c",
-      "sqp": "f:405612e147ae147c"
+      "sqp0": "f:405611f28aadc995",
+      "sqp": "f:405611f28aadc995"
      }
     ]
    },
@@ -29476,7 +29476,7 @@
        "news": [
         "Stagione 1 conclusa: Siete campionesse italiano femminile! Premio di 39 crediti, bonus dello sponsor (+130).",
         "Traguardo raggiunto: Scudetto Women. Premio 100 crediti.",
-        "MVP del campionato: Agata Benzi (Tequila Junior)."
+        "MVP del campionato: Lara Vignoli (Tequila Junior)."
        ],
        "nAlerts": 36,
        "alerts": [
@@ -30000,7 +30000,7 @@
        "rk": {
         "BFD Shout": "f:4099926721a54d89",
         "Tequila Boom Boom": "f:40989eaecfb9c86a",
-        "CUS Padova Tane Malefiche": "f:4096c32608c6f2d7",
+        "CUS Padova Tane Malefiche": "f:4096c36e721a54d9",
         "Mooncup Astra": "f:40983f5968b66c7b",
         "Mooncup Nova": "f:4097a9ac5e2502e1",
         "Wuf.": "f:409785009ad2ec7b",
@@ -32760,16 +32760,16 @@
        "aw": [
         {
          "k": "MVP del campionato",
-         "name": "Agata Benzi",
+         "name": "Lara Vignoli",
          "team": "Tequila Junior",
          "txt": "0 mete, 17 assist, 14 difese",
          "mine": false
         },
         {
          "k": "Attaccante dell’anno",
-         "name": "Lucrezia Grossi",
-         "team": "Tequila Boom Boom",
-         "txt": "17 tra mete e assist",
+         "name": "Marta Degli Stefani",
+         "team": "CUS Padova Tane Malefiche",
+         "txt": "20 tra mete e assist",
          "mine": false
         },
         {
@@ -32781,21 +32781,21 @@
         },
         {
          "k": "Capocannoniere",
-         "name": "Chiara Varotto",
+         "name": "Marta Degli Stefani",
          "team": "CUS Padova Tane Malefiche",
-         "txt": "10 mete",
+         "txt": "14 mete",
          "mine": false
         },
         {
          "k": "Re degli assist",
-         "name": "Agata Benzi",
+         "name": "Lara Vignoli",
          "team": "Tequila Junior",
          "txt": "17 assist",
          "mine": false
         },
         {
          "k": "Rivelazione dell’anno",
-         "name": "Agata Benzi",
+         "name": "Lara Vignoli",
          "team": "Tequila Junior",
          "txt": "17 anni: 0 mete, 17 assist, 14 difese",
          "mine": false
@@ -32810,7 +32810,7 @@
        ],
        "best7": [
         {
-         "name": "Agata Benzi",
+         "name": "Lara Vignoli",
          "team": "Tequila Junior",
          "pos": "H",
          "mine": false
@@ -32822,9 +32822,15 @@
          "mine": false
         },
         {
-         "name": "Rebecca Rampazzo",
+         "name": "Ada Montesi",
          "team": "CUS Padova Tane Malefiche",
          "pos": "H",
+         "mine": false
+        },
+        {
+         "name": "Marta Degli Stefani",
+         "team": "CUS Padova Tane Malefiche",
+         "pos": "C",
          "mine": false
         },
         {
@@ -32840,14 +32846,8 @@
          "mine": false
         },
         {
-         "name": "Marta Degli Stefani",
+         "name": "Elena Montesi",
          "team": "CUS Padova Tane Malefiche",
-         "pos": "C",
-         "mine": false
-        },
-        {
-         "name": "Gaia Sdruscia",
-         "team": "BFD Cheetahs",
          "pos": "C",
          "mine": false
         }
@@ -32967,12 +32967,12 @@
          0,
          0
         ],
-        "DiscoBolo Women": [
+        "Donkey Ladies": [
          0,
          0,
          0
         ],
-        "Donkey Ladies": [
+        "DiscoBolo Women": [
          0,
          0,
          0
@@ -32998,9 +32998,9 @@
        "news": [
         "Preparazione estiva. I maggiori progressi: Matilde Simonazzi (Overall 71, +1), Alessandra Pivetta (Overall 86, +1).",
         "Obiettivi personali di questa stagione: Charlotte Schall vuole segnare almeno 4 mete; Irene Scazzieri vuole segnare almeno 4 mete; Arianna Ascari vuole arrivare a Overall 90. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
-        "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
+        "Mercato delle altre squadre: 11 trasferimenti, nuovi giovani in ogni rosa."
        ],
-       "nAlerts": 58,
+       "nAlerts": 57,
        "alerts": [
         "Letizia Capello (34 anni) comincia a pensare al ritiro: se gioca poco o cala, potrebbe smettere già a fine stagione.",
         "Sofia Scazzieri (35 anni) comincia a pensare al ritiro: se gioca poco o cala, potrebbe smettere già a fine stagione."
@@ -33226,84 +33226,84 @@
       },
       "riep": {
        "Tequila Boom Boom": [
-        19,
-        19326,
-        424
+        20,
+        20107,
+        462
        ],
        "BFD Cheetahs": [
         20,
-        17693,
-        520
+        17703,
+        494
        ],
        "Tequila Junior": [
         15,
-        13810,
-        279
+        13590,
+        281
        ],
        "CUS Padova Tane Malefiche": [
         20,
-        18213,
-        494
+        17889,
+        488
        ],
        "Donkey Ladies": [
         20,
-        16307,
-        447
+        16633,
+        444
        ],
        "DiscoBolo Women": [
         18,
-        14960,
-        496
+        15135,
+        498
        ],
        "METACARPE": [
-        15,
-        12009,
-        296
+        17,
+        13779,
+        342
        ],
        "Timanfaya": [
-        19,
-        14765,
-        457
+        20,
+        15421,
+        475
        ],
        "One Tribe Women": [
-        16,
-        12433,
-        333
+        15,
+        12041,
+        310
        ],
        "36MAdonnine": [
         14,
-        10886,
-        256
+        10325,
+        277
        ],
        "AUT FireFlies": [
         20,
-        14189,
-        526
+        13716,
+        520
        ],
        "Tequila U17": [
         17,
-        11658,
-        277
+        11601,
+        275
        ],
        "Voladora Women": [
-        20,
-        14758,
-        534
+        19,
+        13302,
+        521
        ],
        "HUB": [
         15,
-        10365,
-        378
+        10118,
+        387
        ],
        "DiscoBolo Rookies Women": [
-        17,
-        11050,
-        375
+        19,
+        12109,
+        406
        ],
        "BFD Borealis": [
         20,
-        12490,
-        473
+        12360,
+        477
        ]
       },
       "sq": [
@@ -33835,8 +33835,8 @@
         "CUS Padova Tane Malefiche",
         "Tequila Junior",
         "BFD Cheetahs",
-        "DiscoBolo Women",
         "Donkey Ladies",
+        "DiscoBolo Women",
         "Timanfaya",
         "36MAdonnine",
         "Voladora Women"
@@ -33901,8 +33901,8 @@
            "CUS Padova Tane Malefiche",
            "Tequila Junior",
            "BFD Cheetahs",
-           "DiscoBolo Women",
            "Donkey Ladies",
+           "DiscoBolo Women",
            "Timanfaya",
            "36MAdonnine",
            "Voladora Women"
@@ -34093,21 +34093,21 @@
         "Tequila Junior": [
          3,
          7,
-         1
+         2
         ],
         "BFD Cheetahs": [
          3,
          7,
          2
         ],
-        "DiscoBolo Women": [
+        "Donkey Ladies": [
          0,
          2,
          7
         ],
-        "Donkey Ladies": [
+        "DiscoBolo Women": [
          0,
-         1,
+         2,
          7
         ],
         "Timanfaya": [
@@ -34131,9 +34131,9 @@
        "news": [
         "Preparazione estiva. I maggiori progressi: Matilde Simonazzi (Overall 71, +1), Alessandra Pivetta (Overall 86, +1).",
         "Obiettivi personali di questa stagione: Charlotte Schall vuole segnare almeno 4 mete; Irene Scazzieri vuole segnare almeno 4 mete; Arianna Ascari vuole arrivare a Overall 90. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
-        "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
+        "Mercato delle altre squadre: 11 trasferimenti, nuovi giovani in ogni rosa."
        ],
-       "nAlerts": 59,
+       "nAlerts": 58,
        "alerts": [
         "Charlotte Schall si è infortunata: 2 partite di stop.",
         "Letizia Capello (34 anni) comincia a pensare al ritiro: se gioca poco o cala, potrebbe smettere già a fine stagione."
@@ -34493,7 +34493,7 @@
        "stf": 0,
        "net": 26
       },
-      "msg": "Giornata 2 di 9 conclusa: 4° nel girone. Prossima: Timanfaya.",
+      "msg": "Giornata 2 di 9 conclusa: 2° nel girone. Prossima: Timanfaya.",
       "s": {
        "season": 2,
        "round": 2,
@@ -34515,37 +34515,37 @@
         "Tequila Boom Boom": [
          6,
          14,
-         1
+         2
         ],
         "CUS Padova Tane Malefiche": [
-         6,
-         14,
-         2
+         3,
+         13,
+         7
         ],
         "Tequila Junior": [
          6,
          14,
-         5
+         8
         ],
         "BFD Cheetahs": [
          3,
-         11,
+         13,
          9
+        ],
+        "Donkey Ladies": [
+         3,
+         9,
+         13
         ],
         "DiscoBolo Women": [
          0,
          4,
          14
         ],
-        "Donkey Ladies": [
-         0,
-         2,
-         14
-        ],
         "Timanfaya": [
          3,
          7,
-         12
+         9
         ],
         "36MAdonnine": [
          0,
@@ -34554,7 +34554,7 @@
         ],
         "Voladora Women": [
          0,
-         9,
+         6,
          14
         ]
        },
@@ -34912,7 +34912,7 @@
        "win": false,
        "att": 0,
        "cap": 0,
-       "dem": 728,
+       "dem": 729,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -34925,7 +34925,7 @@
        "stf": 0,
        "net": -47
       },
-      "msg": "Giornata 3 di 9 conclusa: 5° nel girone. Prossima: Donkey Ladies.",
+      "msg": "Giornata 3 di 9 conclusa: 5° nel girone. Prossima: DiscoBolo Women.",
       "s": {
        "season": 2,
        "round": 3,
@@ -34947,46 +34947,46 @@
         "Tequila Boom Boom": [
          9,
          21,
-         1
+         2
         ],
         "CUS Padova Tane Malefiche": [
-         9,
-         21,
-         6
+         6,
+         20,
+         9
         ],
         "Tequila Junior": [
          6,
-         18,
-         12
+         16,
+         15
         ],
         "BFD Cheetahs": [
          3,
-         11,
+         13,
          16
+        ],
+        "Donkey Ladies": [
+         6,
+         16,
+         13
         ],
         "DiscoBolo Women": [
          3,
          11,
-         16
-        ],
-        "Donkey Ladies": [
-         3,
-         9,
-         17
+         15
         ],
         "Timanfaya": [
          6,
          14,
-         14
+         11
         ],
         "36MAdonnine": [
          0,
-         7,
+         5,
          21
         ],
         "Voladora Women": [
          0,
-         11,
+         6,
          21
         ]
        },
@@ -35317,11 +35317,11 @@
         0
        ]
       },
-      "prima": "Donkey Ladies",
+      "prima": "DiscoBolo Women",
       "label": "Giornata 4 di 9",
       "mm": {
        "v": "H",
-       "opp": "Donkey Ladies",
+       "opp": "DiscoBolo Women",
        "win": true,
        "att": 626,
        "cap": 626,
@@ -35340,7 +35340,7 @@
       },
       "lm": {
        "v": "H",
-       "opp": "Donkey Ladies",
+       "opp": "DiscoBolo Women",
        "win": true,
        "att": 626,
        "cap": 626,
@@ -35357,7 +35357,7 @@
        "stf": 0,
        "net": 26
       },
-      "msg": "Giornata 4 di 9 conclusa: 4° nel girone. Prossima: DiscoBolo Women.",
+      "msg": "Giornata 4 di 9 conclusa: 4° nel girone. Prossima: Donkey Ladies.",
       "s": {
        "season": 2,
        "round": 4,
@@ -35379,46 +35379,46 @@
         "Tequila Boom Boom": [
          12,
          28,
-         2
+         3
         ],
         "CUS Padova Tane Malefiche": [
-         9,
-         22,
-         13
+         6,
+         21,
+         16
         ],
         "Tequila Junior": [
          9,
-         25,
-         12
+         23,
+         15
         ],
         "BFD Cheetahs": [
          6,
-         18,
+         20,
          16
         ],
-        "DiscoBolo Women": [
-         6,
-         18,
-         21
-        ],
         "Donkey Ladies": [
+         9,
+         23,
+         18
+        ],
+        "DiscoBolo Women": [
          3,
-         15,
-         24
+         17,
+         22
         ],
         "Timanfaya": [
          6,
          19,
-         21
+         18
         ],
         "36MAdonnine": [
          0,
-         7,
+         5,
          28
         ],
         "Voladora Women": [
          0,
-         11,
+         6,
          28
         ]
        },
@@ -35749,11 +35749,11 @@
         0
        ]
       },
-      "prima": "DiscoBolo Women",
+      "prima": "Donkey Ladies",
       "label": "Giornata 5 di 9",
       "mm": {
        "v": "A",
-       "opp": "DiscoBolo Women",
+       "opp": "Donkey Ladies",
        "win": true,
        "att": 0,
        "cap": 0,
@@ -35772,7 +35772,7 @@
       },
       "lm": {
        "v": "A",
-       "opp": "DiscoBolo Women",
+       "opp": "Donkey Ladies",
        "win": true,
        "att": 0,
        "cap": 0,
@@ -35789,7 +35789,7 @@
        "stf": 0,
        "net": -39
       },
-      "msg": "Giornata 5 di 9 conclusa: 4° nel girone. Prossima: BFD Cheetahs.",
+      "msg": "Giornata 5 di 9 conclusa: 3° nel girone. Prossima: BFD Cheetahs.",
       "s": {
        "season": 2,
        "round": 5,
@@ -35811,46 +35811,46 @@
         "Tequila Boom Boom": [
          15,
          35,
-         2
+         3
         ],
         "CUS Padova Tane Malefiche": [
-         12,
-         29,
-         13
+         9,
+         28,
+         16
         ],
         "Tequila Junior": [
          12,
-         32,
-         12
+         30,
+         15
         ],
         "BFD Cheetahs": [
          9,
-         25,
+         27,
          17
         ],
-        "DiscoBolo Women": [
-         6,
-         20,
-         28
-        ],
         "Donkey Ladies": [
+         9,
+         25,
+         25
+        ],
+        "DiscoBolo Women": [
          3,
-         16,
-         31
+         18,
+         29
         ],
         "Timanfaya": [
          6,
          19,
-         28
+         25
         ],
         "36MAdonnine": [
          0,
-         7,
+         5,
          35
         ],
         "Voladora Women": [
          0,
-         11,
+         6,
          35
         ]
        },
@@ -39447,7 +39447,7 @@
        "win": true,
        "att": 0,
        "cap": 0,
-       "dem": 837,
+       "dem": 836,
        "full": false,
        "gate": 39,
        "rent": 0,
@@ -42717,7 +42717,7 @@
        "win": true,
        "att": 0,
        "cap": 0,
-       "dem": 834,
+       "dem": 833,
        "full": false,
        "gate": 39,
        "rent": 0,
@@ -43940,7 +43940,7 @@
          "k": "MVP del campionato",
          "name": "Lotta Müller",
          "team": "Zamperl",
-         "txt": "1 mete, 19 assist, 6 difese",
+         "txt": "1 mete, 18 assist, 5 difese",
          "mine": false
         },
         {
@@ -43959,8 +43959,8 @@
         },
         {
          "k": "Capocannoniere",
-         "name": "Annemiek von Stietencron",
-         "team": "Zamperl",
+         "name": "Greta Fischer",
+         "team": "Hucks Ultimate Club Berlin Women",
          "txt": "9 mete",
          "mine": false
         },
@@ -43968,7 +43968,7 @@
          "k": "Re degli assist",
          "name": "Lotta Müller",
          "team": "Zamperl",
-         "txt": "19 assist",
+         "txt": "18 assist",
          "mine": false
         },
         {
@@ -44388,7 +44388,7 @@
        ],
        "Jinx Midnight": [
         18,
-        18056,
+        18078,
         484
        ],
        "Black Foxx": [
@@ -44398,7 +44398,7 @@
        ],
        "Zamperl": [
         17,
-        15367,
+        15369,
         422
        ],
        "Mainz Ultimate": [
@@ -44423,7 +44423,7 @@
        ],
        "Endamazonis": [
         19,
-        16009,
+        16023,
         489
        ],
        "SPOKO": [

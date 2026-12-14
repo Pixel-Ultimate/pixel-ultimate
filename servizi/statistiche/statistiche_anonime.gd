@@ -1,11 +1,8 @@
 class_name StatisticheAnonime
 extends RefCounted
-## Statistiche anonime d'uso (PWA: 04-ut-online.js, uos*): da ogni dispositivo, anche senza profilo online, solo contatori («oggi, carriera, +1»): nessun nome, nessun id, nessun account. Il gioco mostra un
-## avviso la prima volta e si spegne da Impostazioni (voce «statistiche»). Le richieste non hanno accesso: le regole di `ut/stats` le permettono con un tetto di +100 per scrittura. I contatori si accumulano in un
-## file e partono al massimo una volta al minuto; senza rete restano li' e ripartono alla prossima occasione. Una volta al giorno per dispositivo si conta anche come si gioca: difesa automatica, manuale o
-## saltata (`dauto`, `dmanual`, `dsalta`: la somma e' il numero di dispositivi che hanno giocato) e scene laterali accese o spente (`lato`, `nolato`), e un'«apertura» del gioco (`apre`).
-## Per l'amministratore: `ut/stats/<giorno>/<modalita'>`. Modalita': carriera, veloce, utteam, sfide, poteri, torneo, allenam; le simulate hanno la x davanti.
-
+## Statistiche facoltative: contatori aggregati e credenziale Firebase tecnica indipendente dalla rosa.
+## L'orario dell'ultimo invio per UID tecnico serve a limitare le scritture.
+const ACCESSO := "stat_accesso"
 const CHIAVE: String = "statistiche"
 const VERSIONE: int = 1
 const MODALITA: Array[String] = ["carriera", "veloce", "utteam", "sfide", "poteri", "torneo", "allenam"]
@@ -18,6 +15,7 @@ var cartella: String = Salvataggi.CARTELLA
 ## Le impostazioni (l'autoload «Impostazioni»); senza una scelta esplicita le statistiche restano spente.
 var impostazioni: Node = null
 var _no_stat: bool = false
+var _ritiro := false
 var _occupato: bool = false
 var _ultimo_invio: int = 0
 
@@ -59,6 +57,41 @@ func imposta(acceso: bool) -> void:
 	if i != null:
 		i.imposta("statistiche", acceso)
 		i.imposta("stat_scelta", true)
+	if not acceso:
+		_ritiro = true
+		_ritira_accesso()
+	else:
+		_no_stat = false
+
+
+func _ritira_accesso() -> void:
+	var file := cartella + ACCESSO + ".json"
+	var dati := Salvataggi.leggi(ACCESSO, file, VERSIONE)
+	if not dati["ok"] or not dati["contenuto"] is Dictionary:
+		_ritiro = _occupato
+		return
+	var rt := str(dati["contenuto"].get("rt", ""))
+	if rt.is_empty():
+		return
+	_ritiro = true
+	_salva_accesso(rt)
+	if _occupato:
+		return
+	_occupato = true
+	var t := await fb.token(rt)
+	if t.ok:
+		if t.rt_nuovo != "":
+			rt = t.rt_nuovo
+			_salva_accesso(rt)
+		var path := "deletionRequests/" + fb.uid
+		var esito := await fb.chiama("PUT", path, {".sv": "timestamp"}, "", rt)
+		if not esito.ok and Firebase.negato(esito):
+			esito = await fb.chiama("GET", path, null, "", rt)
+		if esito.ok and esito.dati != null:
+			Salvataggi.elimina(file)
+			fb.dimentica_accesso()
+			_ritiro = false
+	_occupato = false
 
 
 ## L'avviso della prima volta: ritorna true se va mostrato adesso.
@@ -88,6 +121,11 @@ func conta(modo: String, simulata: bool = false, difesa: int = 0, scene: bool = 
 
 ## PWA: uosStart(). Un'«apertura» al giorno per dispositivo (anche per chi poi non gioca).
 func apertura(ora_ms: int = -1) -> void:
+	if avviso_da_mostrare():
+		return
+	var dati := Salvataggi.leggi(ACCESSO, cartella + ACCESSO + ".json", VERSIONE)
+	if dati.ok and dati.contenuto is Dictionary and (not attive() or dati.contenuto.get("ritira", false)):
+		await _ritira_accesso()
 	if not attive():
 		return
 	var t: int = ora_ms if ora_ms >= 0 else int(fb.ora.call())
@@ -103,15 +141,44 @@ func apertura(ora_ms: int = -1) -> void:
 
 
 ## PWA: uosFlush(). Manda i contatori (al massimo +100 per volta, una volta al minuto); si toglie solo quello inviato: le partite giocate nel frattempo restano.
+func _salva_accesso(rt: String) -> bool:
+	return Salvataggi.scrivi(ACCESSO, cartella + ACCESSO + ".json", {"rt": rt, "ritira": _ritiro}, VERSIONE) == OK
+
+
+func _accesso() -> String:
+	var dati := Salvataggi.leggi(ACCESSO, cartella + ACCESSO + ".json", VERSIONE)
+	var rt: String = str(dati["contenuto"].get("rt", "")) if dati["ok"] and dati["contenuto"] is Dictionary else ""
+	if rt == "":
+		var a := await fb.sign_up()
+		if not a["ok"] or not _salva_accesso(a["rt"]):
+			return ""
+		return a["rt"]
+	var t := await fb.token(rt)
+	if not t["ok"]:
+		return ""
+	if t["rt_nuovo"] != "":
+		rt = t["rt_nuovo"]
+		if not _salva_accesso(rt):
+			return ""
+	return rt
+
+
 func invia(forza: bool = false) -> void:
 	var o0: Dictionary = _carica()
-	if not attive() or _occupato or _no_stat or not fb.configurato() or (o0["c"] as Dictionary).is_empty():
+	if _ritiro or not attive() or _occupato or _no_stat or not fb.configurato() or (o0["c"] as Dictionary).is_empty():
 		return
 	var ora: int = int(fb.ora.call())
 	if not forza and ora - _ultimo_invio < 60000:
 		return
 	_ultimo_invio = ora
 	_occupato = true
+	var rt := await _accesso()
+	if rt == "" or not attive() or _ritiro:
+		_occupato = false
+		if _ritiro:
+			_ritira_accesso()
+		return
+	var patch := {}
 	var inviato: Dictionary = {}
 	var re: RegEx = RegEx.create_from_string("^[a-z]{3,12}$")
 	for d in o0["c"]:
@@ -123,14 +190,22 @@ func invia(forza: bool = false) -> void:
 				if n > 0 and re.search(str(m)) != null:
 					corpo[m] = {".sv": {"increment": n}}   # le regole accettano al massimo +100 per volta
 					inviato[d][m] = n
-			if attive() and not corpo.is_empty():
-				var e: Dictionary = await fb.chiama("PATCH", "ut/stats/" + str(d), corpo, "", "", true)
-				if not e["ok"]:
-					if Firebase.negato(e):
-						_no_stat = true   # senza le regole nuove si smette per la sessione
-					inviato = {}
-					break
+			if not corpo.is_empty():
+				for metrica in corpo:
+					patch["stats/" + str(d) + "/" + metrica] = corpo[metrica]
+	if not patch.is_empty() and attive():
+		patch["statRate/" + fb.uid] = {".sv": "timestamp"}
+		var e := await fb.chiama("PATCH", "ut", patch, "", rt)
+		if e.get("rt_nuovo", "") != "":
+			_salva_accesso(e["rt_nuovo"])
+		if not e["ok"]:
+			if Firebase.negato(e):
+				_no_stat = true
+			inviato = {}
 	_occupato = false
+	if _ritiro:
+		_ritira_accesso()
+		return
 	if not attive():
 		return
 	var o: Dictionary = _carica()

@@ -8,16 +8,16 @@
    I roster completi dei campionati tedeschi sono sul portale della federazione solo per gli utenti registrati: i club senza nomi restano a riempimento generato. */
 const LN_PL_PLUS={
   BE:{
-    'Gentle Open':[['De Rieck','Emiel',0,0,'H',3.0],['Ongenaet','Stern',0,0,'C',1.5],['Pisano','Han',0,0,'C',-0.5],['Vandamme','Bono',0,0,'H',-1.0],['Pannemans','Leon',0,0,'C',-1.5],['Declerck','Stan',0,0,'C',-2.0]],
+    'Gentle Open':[['De Rieck','Emiel',0,0,'H',3.0],['Verdon','Oliver',0,0,'C',1.5],['Claes','Jules',0,0,'C',-0.5],['Janssens','Robin',0,0,'H',-1.0],['Verdon','Sven',0,0,'C',-1.5],['Declerck','Stan',0,0,'C',-2.0]],
     'Mooncatchers':[['Dawans','Louis',0,0,'C',-3.0]],
-    'Freezzz Beezzz one':[['Van Mullem','Kamiel',0,0,'H',3.0],['Coppejans','Stan',0,0,'C',0.0],['Delanote','Bavo',0,0,'H',0.0]]
+    'Freezzz Beezzz one':[['Van Mullem','Kamiel',0,0,'H',3.0],['Coppejans','Stan',0,0,'C',0.0],['Vervoort','Robin',0,0,'H',0.0]]
   },
   FR:{
     'Tchac':[['Stanguennec','Léo',0,0,'C',4.5],['Stanguennec','Enzo',0,0,'C',2.5],['Gréau','Corentin',0,0,'C',0.0],['Chevalier','Bastien',0,0,'C',-2.0],['Broussard','Benjamin',0,0,'D',-3.0]]
   },
   DE:{
     'Wall City':[['Sither','Ted',0,0,'H',3.0],['Eichler','Léo',0,0,'C',1.5],['Rickerts','Paul',0,0,'H',-2.0],['Clutton','Joel',0,0,'C',-2.5],['Dieckmann','Jakob',0,0,'C',-1.5],['Kaye','Phillip',0,0,'D',-3.0]],
-    'Heidees':[['Ossmann','Franz',0,0,'C',7.0],['Meienburg','Florian',0,0,'C',-2.0],['Boehm','Konrad',0,0,'C',-2.5],['Teichert','Lars',0,0,'C',-3.0],['Geißler','Till',0,0,'C',-3.0]],
+    'Heidees':[['Ossmann','Franz',0,0,'C',7.0],['Meienburg','Florian',0,0,'C',-2.0],['Meyer','Joel',0,0,'C',-2.5],['Teichert','Lars',0,0,'C',-3.0],['Geißler','Till',0,0,'C',-3.0]],
     'M.U.C.':[['Basov','Vladislav',0,0,'C',2.0],['Holzer','Denis',0,0,'C',2.0],['Hörnschemeyer','Torben',0,0,'C',2.0],['Maierhofer','Tobias',0,0,'C',2.0],['Wagner','Vincent',0,0,'C',2.0],['Stops','Michael',0,0,'C',2.0],['Wallace','Justin',0,0,'C',2.0]],
     'Ars Ludendi':[['Datum','Julian',0,0,'C',2.0],['Huyeng','Tim',0,0,'C',2.0],['Mock','Markus',0,0,'C',2.0],['Klein','Lucas',0,0,'C',2.0]],
     'Hardfisch':[['Marquardt','Kenichiro',0,0,'C',2.0],['Spanuth','Malte',0,0,'C',2.0]],
@@ -64,7 +64,7 @@ const LN_POW_FIX={
 // livello (bonus) dei giocatori corretto a mano, con la fonte: Freezzz Beezzz one. I bonus dei dati generati seguivano poco le statistiche (correlazione 0,54 con mete+assist a partita del
 // WUCC 2026, contro 0,76-0,87 degli altri club Open) e Victor Weller (2,0 punti a partita, terzo della squadra) era fuori dalla rosa; con le 10 partite Open del WUCC 2026 (Limerick, portali
 // WFDF) il bonus e' la media tra il vecchio e la retta ricavata dagli altri club (bonus = -3,14 + 2,41 x punti a partita), solo la retta per chi non aveva dati; a meta' interi.
-const LN_BONUS_FIX={'Freezzz Beezzz one':{'Lucca Rogissart':4,'Kamiel Van Mullem':2.5,'Corneel Descan':2,'Arthur Moyersoen':2,'Victor Weller':1.5,'Arne Geernaert':1,'Stan Vanhecke':1,'Tom Van Quathem':0.5,'August Smessaert':0.5,'Adrien Aurousseau':0.5,'Raf De Vlaemynck':-0.5,'Raven Proot':-0.5,'Ewoud Delanote':-0.5,'Stan Coppejans':-1,'Emile Willems':-1.5,'William Dumon':-1.5,'Bavo Delanote':-1.5,'Broes Delanote':-2,'Robbe Wets':-2,'Joseph Delachat':-2,'Lars Vanderbeck':-2.5,'Seppe Demeulemeester':-2.5}};
+const LN_BONUS_FIX={'Freezzz Beezzz one':{'Lucca Rogissart':4,'Kamiel Van Mullem':2.5,'Corneel Descan':2,'Arthur Moyersoen':2,'Victor Weller':1.5,'Arne Geernaert':1,'Stan Vanhecke':1,'Tom Van Quathem':0.5,'August Smessaert':0.5,'Adrien Aurousseau':0.5,'Raf De Vlaemynck':-0.5,'Raven Proot':-0.5,'Ewoud Delanote':-0.5,'Stan Coppejans':-1,'Emile Willems':-1.5,'William Dumon':-1.5,'Robin Vervoort':-1.5,'Broes Delanote':-2,'Robbe Wets':-2,'Joseph Delachat':-2,'Lars Vanderbeck':-2.5,'Seppe Demeulemeester':-2.5}};
 
 
 // M.U.C. 2026: riscontri Mixed nelle finali EUCF (Tiefseetaucher e Zamperl) e ai WUCC.

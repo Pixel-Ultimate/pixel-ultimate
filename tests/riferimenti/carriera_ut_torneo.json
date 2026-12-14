@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "8b7c3596f326a91dbd3feb0cdbe0dd394ce2a5ef",
+  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -12,6 +12,30 @@
     "before": 0,
     "pity": 1,
     "cards": [
+     {
+      "full": "De Caro Silvia",
+      "ovr": 38,
+      "r": "H",
+      "age": 29,
+      "trait": null,
+      "gen": false,
+      "cl": "Discover CUS Verona (C)",
+      "pos": null,
+      "s": {
+       "lan": 39,
+       "buc": 38,
+       "spa": 36,
+       "dif": 36,
+       "sal": 37,
+       "sca": 35,
+       "tuf": 38,
+       "vel": 37,
+       "vis": 39,
+       "res": 38,
+       "pre": 38,
+       "agi": 39
+      }
+     },
      {
       "full": "Codato Gianluca",
       "ovr": 38,
@@ -34,30 +58,6 @@
        "res": 39,
        "pre": 36,
        "agi": 36
-      }
-     },
-     {
-      "full": "Bartolozzi Lorenzo",
-      "ovr": 38,
-      "r": "H",
-      "age": 37,
-      "trait": null,
-      "gen": false,
-      "cl": "ExtraFut",
-      "pos": null,
-      "s": {
-       "lan": 46,
-       "buc": 45,
-       "spa": 43,
-       "dif": 28,
-       "sal": 31,
-       "sca": 32,
-       "tuf": 30,
-       "vel": 31,
-       "vis": 42,
-       "res": 29,
-       "pre": 30,
-       "agi": 30
       }
      },
      {
@@ -181,51 +181,51 @@
       }
      },
      {
-      "full": "Boldrini Filippo",
+      "full": "Bondi Barbara",
       "ovr": 42,
       "r": "C",
-      "age": 16,
-      "trait": "deep",
+      "age": 53,
+      "trait": null,
       "gen": false,
-      "cl": "One Tribe U17",
+      "cl": "Grem",
       "pos": null,
       "s": {
-       "lan": 34,
-       "buc": 30,
-       "spa": 36,
-       "dif": 44,
-       "sal": 44,
-       "sca": 40,
-       "tuf": 42,
-       "vel": 44,
-       "vis": 36,
-       "res": 46,
+       "lan": 39,
+       "buc": 37,
+       "spa": 41,
+       "dif": 43,
+       "sal": 40,
+       "sca": 39,
+       "tuf": 43,
+       "vel": 41,
+       "vis": 35,
+       "res": 44,
        "pre": 42,
-       "agi": 39
+       "agi": 44
       }
      },
      {
-      "full": "Chinello Nicola",
+      "full": "Compiano Umberto Amedeo",
       "ovr": 43,
       "r": "H",
-      "age": 19,
-      "trait": "general",
+      "age": 41,
+      "trait": null,
       "gen": false,
-      "cl": "CUS Padova Barbafighto",
+      "cl": "ExtraFut",
       "pos": null,
       "s": {
-       "lan": 46,
-       "buc": 42,
-       "spa": 40,
-       "dif": 43,
-       "sal": 41,
+       "lan": 44,
+       "buc": 50,
+       "spa": 48,
+       "dif": 39,
+       "sal": 38,
        "sca": 42,
-       "tuf": 42,
-       "vel": 41,
-       "vis": 47,
-       "res": 42,
-       "pre": 45,
-       "agi": 41
+       "tuf": 41,
+       "vel": 38,
+       "vis": 45,
+       "res": 36,
+       "pre": 37,
+       "agi": 39
       }
      },
      {
@@ -358,7 +358,7 @@
      11,
      10
     ],
-    "power": 49
+    "power": 48
    },
    {
     "v": 1,
@@ -367,27 +367,27 @@
     "pity": 2,
     "cards": [
      {
-      "full": "De Pascalis Nicolò",
+      "full": "Ferrari Stefano",
       "ovr": 40,
       "r": "H",
-      "age": 17,
+      "age": 41,
       "trait": null,
       "gen": false,
-      "cl": "Donkey Divers (C)",
+      "cl": "Brigata Treseizero",
       "pos": null,
       "s": {
-       "lan": 43,
-       "buc": 45,
-       "spa": 42,
-       "dif": 35,
-       "sal": 36,
-       "sca": 37,
-       "tuf": 38,
-       "vel": 33,
-       "vis": 42,
+       "lan": 42,
+       "buc": 40,
+       "spa": 40,
+       "dif": 37,
+       "sal": 38,
+       "sca": 41,
+       "tuf": 39,
+       "vel": 42,
+       "vis": 41,
        "res": 39,
-       "pre": 38,
-       "agi": 36
+       "pre": 41,
+       "agi": 39
       }
      },
      {
@@ -439,26 +439,26 @@
       }
      },
      {
-      "full": "Beerden Pieterjan",
+      "full": "Costermans Briek",
       "ovr": 49,
       "r": "C",
-      "age": 31,
-      "trait": "deep",
+      "age": 30,
+      "trait": null,
       "gen": false,
-      "cl": "Jetset Propellers",
+      "cl": "Helgtre Knallers",
       "pos": null,
       "s": {
-       "lan": 38,
-       "buc": 34,
-       "spa": 37,
-       "dif": 48,
-       "sal": 49,
-       "sca": 51,
-       "tuf": 53,
-       "vel": 52,
-       "vis": 38,
+       "lan": 36,
+       "buc": 30,
+       "spa": 31,
+       "dif": 50,
+       "sal": 50,
+       "sca": 46,
+       "tuf": 47,
+       "vel": 46,
+       "vis": 41,
        "res": 52,
-       "pre": 50,
+       "pre": 51,
        "agi": 50
       }
      },
@@ -505,27 +505,27 @@
     "pity": 3,
     "cards": [
      {
-      "full": "Ferrari Stefano",
+      "full": "Finelli Fabio",
       "ovr": 40,
       "r": "H",
-      "age": 41,
+      "age": 57,
       "trait": null,
       "gen": false,
-      "cl": "Brigata Treseizero",
+      "cl": "One Tribe Wise",
       "pos": null,
       "s": {
-       "lan": 42,
-       "buc": 40,
-       "spa": 40,
-       "dif": 37,
-       "sal": 38,
-       "sca": 41,
-       "tuf": 39,
-       "vel": 42,
-       "vis": 41,
-       "res": 39,
-       "pre": 41,
-       "agi": 39
+       "lan": 45,
+       "buc": 47,
+       "spa": 47,
+       "dif": 38,
+       "sal": 36,
+       "sca": 32,
+       "tuf": 32,
+       "vel": 37,
+       "vis": 39,
+       "res": 37,
+       "pre": 32,
+       "agi": 37
       }
      },
      {
@@ -553,27 +553,27 @@
       }
      },
      {
-      "full": "Cortese Tommaso",
+      "full": "Craessaerts Joris",
       "ovr": 51,
       "r": "C",
-      "age": 17,
-      "trait": "explosive",
+      "age": 25,
+      "trait": null,
       "gen": false,
-      "cl": "Brigata Treseizero",
+      "cl": "Jetset Zeppelins",
       "pos": null,
       "s": {
-       "lan": 40,
-       "buc": 41,
-       "spa": 43,
-       "dif": 51,
-       "sal": 49,
-       "sca": 54,
-       "tuf": 52,
-       "vel": 49,
-       "vis": 46,
+       "lan": 36,
+       "buc": 35,
+       "spa": 35,
+       "dif": 52,
+       "sal": 50,
+       "sca": 55,
+       "tuf": 50,
+       "vel": 48,
+       "vis": 43,
        "res": 55,
-       "pre": 48,
-       "agi": 55
+       "pre": 53,
+       "agi": 48
       }
      },
      {
@@ -610,18 +610,18 @@
       "cl": "PUC Ultimate",
       "pos": "D",
       "s": {
-       "lan": 62,
-       "buc": 64,
+       "lan": 63,
+       "buc": 65,
        "spa": 61,
        "dif": 75,
        "sal": 72,
-       "sca": 68,
+       "sca": 69,
        "tuf": 71,
        "vel": 74,
        "vis": 71,
-       "res": 73,
+       "res": 74,
        "pre": 66,
-       "agi": 70
+       "agi": 71
       }
      }
     ],
@@ -643,27 +643,27 @@
     "pity": 4,
     "cards": [
      {
-      "full": "Mattei Alessandro",
+      "full": "Nones Marco",
       "ovr": 38,
       "r": "H",
-      "age": 23,
+      "age": 52,
       "trait": null,
       "gen": false,
-      "cl": "SBILF CUS Udine",
+      "cl": "UFO (C)",
       "pos": null,
       "s": {
-       "lan": 40,
+       "lan": 41,
        "buc": 38,
-       "spa": 33,
-       "dif": 38,
-       "sal": 37,
-       "sca": 34,
+       "spa": 35,
+       "dif": 40,
+       "sal": 36,
+       "sca": 35,
        "tuf": 40,
        "vel": 35,
-       "vis": 40,
-       "res": 37,
-       "pre": 38,
-       "agi": 37
+       "vis": 34,
+       "res": 38,
+       "pre": 41,
+       "agi": 41
       }
      },
      {
@@ -781,27 +781,27 @@
       }
      },
      {
-      "full": "Lamm Patrick",
+      "full": "Donelli Neri",
       "ovr": 44,
       "r": "C",
-      "age": 36,
+      "age": 17,
       "trait": null,
       "gen": false,
-      "cl": "DJ Dahlem",
+      "cl": "CUS Padova Barbafighto",
       "pos": null,
       "s": {
-       "lan": 27,
-       "buc": 29,
-       "spa": 30,
-       "dif": 42,
+       "lan": 40,
+       "buc": 35,
+       "spa": 36,
+       "dif": 44,
        "sal": 46,
-       "sca": 45,
-       "tuf": 41,
-       "vel": 44,
-       "vis": 37,
-       "res": 45,
-       "pre": 44,
-       "agi": 48
+       "sca": 42,
+       "tuf": 45,
+       "vel": 43,
+       "vis": 38,
+       "res": 46,
+       "pre": 49,
+       "agi": 46
       }
      }
     ],
@@ -823,27 +823,27 @@
     "pity": 0,
     "cards": [
      {
-      "full": "Dannaux Jolan",
+      "full": "Elestici Lorenzo",
       "ovr": 39,
       "r": "C",
       "age": 25,
       "trait": null,
       "gen": false,
-      "cl": "Jetset Zeppelins",
+      "cl": "DiscoBolo NewGen",
       "pos": null,
       "s": {
-       "lan": 25,
-       "buc": 25,
-       "spa": 25,
-       "dif": 39,
+       "lan": 34,
+       "buc": 37,
+       "spa": 32,
+       "dif": 38,
        "sal": 44,
-       "sca": 37,
-       "tuf": 43,
-       "vel": 40,
-       "vis": 28,
-       "res": 38,
-       "pre": 37,
-       "agi": 36
+       "sca": 39,
+       "tuf": 39,
+       "vel": 41,
+       "vis": 39,
+       "res": 40,
+       "pre": 39,
+       "agi": 37
       }
      },
      {
@@ -895,27 +895,27 @@
       }
      },
      {
-      "full": "Gerbec Andrej",
+      "full": "Hanquin Benjamin",
       "ovr": 68,
       "r": "H",
-      "age": 37,
-      "trait": "poser",
+      "age": 24,
+      "trait": null,
       "gen": false,
-      "cl": "Frisbaobab",
+      "cl": "XL Open 1",
       "pos": null,
       "s": {
-       "lan": 79,
-       "buc": 75,
-       "spa": 75,
-       "dif": 60,
-       "sal": 58,
-       "sca": 58,
-       "tuf": 58,
-       "vel": 58,
-       "vis": 70,
-       "res": 59,
-       "pre": 58,
-       "agi": 58
+       "lan": 70,
+       "buc": 73,
+       "spa": 72,
+       "dif": 59,
+       "sal": 63,
+       "sca": 59,
+       "tuf": 64,
+       "vel": 65,
+       "vis": 71,
+       "res": 64,
+       "pre": 67,
+       "agi": 67
       }
      },
      {
@@ -961,51 +961,51 @@
     "pity": 1,
     "cards": [
      {
-      "full": "Baldi Giovanni",
+      "full": "Bernier Paul Joseph Herman Bernier",
       "ovr": 39,
       "r": "H",
-      "age": 15,
+      "age": 63,
       "trait": null,
       "gen": false,
-      "cl": "Ultimate Frisbee Fano",
+      "cl": "One Tribe Wise",
       "pos": null,
       "s": {
-       "lan": 41,
-       "buc": 39,
-       "spa": 38,
-       "dif": 41,
-       "sal": 40,
-       "sca": 37,
-       "tuf": 40,
-       "vel": 38,
-       "vis": 41,
-       "res": 36,
-       "pre": 41,
-       "agi": 36
+       "lan": 46,
+       "buc": 44,
+       "spa": 46,
+       "dif": 34,
+       "sal": 28,
+       "sca": 32,
+       "tuf": 33,
+       "vel": 28,
+       "vis": 43,
+       "res": 28,
+       "pre": 32,
+       "agi": 30
       }
      },
      {
-      "full": "Ferri Paolo",
+      "full": "Negri Yetl Wanadi",
       "ovr": 40,
       "r": "H",
-      "age": 16,
+      "age": 25,
       "trait": null,
       "gen": false,
-      "cl": "Brigata Treseizero",
+      "cl": "SBILF CUS Udine",
       "pos": null,
       "s": {
-       "lan": 40,
-       "buc": 39,
-       "spa": 44,
-       "dif": 42,
-       "sal": 38,
-       "sca": 36,
-       "tuf": 39,
-       "vel": 40,
-       "vis": 42,
-       "res": 39,
-       "pre": 38,
-       "agi": 35
+       "lan": 43,
+       "buc": 47,
+       "spa": 47,
+       "dif": 34,
+       "sal": 37,
+       "sca": 31,
+       "tuf": 32,
+       "vel": 34,
+       "vis": 43,
+       "res": 33,
+       "pre": 37,
+       "agi": 34
       }
      },
      {
@@ -1033,51 +1033,51 @@
       }
      },
      {
-      "full": "De Mesmaeker Nicolas",
+      "full": "De Baets Nathan",
       "ovr": 57,
       "r": "C",
-      "age": 30,
-      "trait": "deep",
+      "age": 37,
+      "trait": null,
       "gen": false,
-      "cl": "Éclipse Solaire",
+      "cl": "Disco Duro",
       "pos": null,
       "s": {
-       "lan": 39,
+       "lan": 46,
        "buc": 43,
-       "spa": 44,
-       "dif": 55,
-       "sal": 59,
-       "sca": 59,
-       "tuf": 57,
-       "vel": 57,
-       "vis": 44,
-       "res": 54,
-       "pre": 58,
+       "spa": 46,
+       "dif": 58,
+       "sal": 56,
+       "sca": 56,
+       "tuf": 55,
+       "vel": 59,
+       "vis": 45,
+       "res": 58,
+       "pre": 54,
        "agi": 61
       }
      },
      {
-      "full": "Beers Matthew",
+      "full": "Bauman Daniel",
       "ovr": 73,
       "r": "C",
-      "age": 31,
-      "trait": null,
+      "age": 33,
+      "trait": "deep",
       "gen": false,
-      "cl": "Kansas City Smokestack",
+      "cl": "Denver Johnny Bravo",
       "pos": null,
       "s": {
-       "lan": 61,
-       "buc": 62,
-       "spa": 59,
-       "dif": 73,
-       "sal": 71,
-       "sca": 75,
-       "tuf": 73,
-       "vel": 74,
-       "vis": 71,
-       "res": 71,
-       "pre": 77,
-       "agi": 72
+       "lan": 62,
+       "buc": 61,
+       "spa": 64,
+       "dif": 74,
+       "sal": 76,
+       "sca": 72,
+       "tuf": 71,
+       "vel": 75,
+       "vis": 63,
+       "res": 73,
+       "pre": 74,
+       "agi": 71
       }
      }
     ],
@@ -1099,27 +1099,27 @@
     "pity": 2,
     "cards": [
      {
-      "full": "Bisi Simone",
+      "full": "Bonzagni Marco",
       "ovr": 39,
       "r": "H",
-      "age": 27,
+      "age": 57,
       "trait": null,
       "gen": false,
-      "cl": "RAMS WHITE",
+      "cl": "One Tribe Wise",
       "pos": null,
       "s": {
-       "lan": 46,
-       "buc": 47,
-       "spa": 46,
-       "dif": 32,
-       "sal": 28,
-       "sca": 30,
-       "tuf": 30,
-       "vel": 28,
-       "vis": 42,
-       "res": 33,
-       "pre": 28,
-       "agi": 34
+       "lan": 40,
+       "buc": 43,
+       "spa": 42,
+       "dif": 34,
+       "sal": 40,
+       "sca": 38,
+       "tuf": 38,
+       "vel": 41,
+       "vis": 38,
+       "res": 37,
+       "pre": 34,
+       "agi": 40
       }
      },
      {
@@ -1195,27 +1195,27 @@
       }
      },
      {
-      "full": "Bernat Julien",
+      "full": "Bellari Mattia",
       "ovr": 78,
       "r": "H",
-      "age": 26,
-      "trait": "general",
+      "age": 17,
+      "trait": "poser",
       "gen": false,
-      "cl": "Montréal Mephisto",
+      "cl": "One Tribe Next Gen",
       "pos": null,
       "s": {
-       "lan": 80,
+       "lan": 85,
        "buc": 81,
-       "spa": 86,
-       "dif": 71,
-       "sal": 76,
-       "sca": 73,
-       "tuf": 75,
-       "vel": 75,
-       "vis": 84,
+       "spa": 80,
+       "dif": 72,
+       "sal": 73,
+       "sca": 71,
+       "tuf": 76,
+       "vel": 72,
+       "vis": 81,
        "res": 71,
-       "pre": 75,
-       "agi": 73
+       "pre": 73,
+       "agi": 76
       }
      }
     ],
@@ -1237,27 +1237,27 @@
     "pity": 0,
     "cards": [
      {
-      "full": "De Bruyn Kieran",
+      "full": "Dalleri Ivan",
       "ovr": 42,
       "r": "H",
-      "age": 23,
-      "trait": "poser",
+      "age": 16,
+      "trait": null,
       "gen": false,
-      "cl": "PUF",
+      "cl": "DiscoBolo NewGen",
       "pos": null,
       "s": {
-       "lan": 49,
-       "buc": 47,
-       "spa": 51,
-       "dif": 35,
-       "sal": 34,
-       "sca": 32,
-       "tuf": 35,
-       "vel": 35,
-       "vis": 46,
-       "res": 34,
-       "pre": 39,
-       "agi": 37
+       "lan": 42,
+       "buc": 43,
+       "spa": 46,
+       "dif": 41,
+       "sal": 42,
+       "sca": 37,
+       "tuf": 41,
+       "vel": 44,
+       "vis": 41,
+       "res": 43,
+       "pre": 43,
+       "agi": 39
       }
      },
      {
@@ -1285,51 +1285,51 @@
       }
      },
      {
-      "full": "Bork Tobias",
+      "full": "Bonali Filippo",
       "ovr": 60,
       "r": "C",
-      "age": 32,
+      "age": 47,
       "trait": null,
       "gen": false,
-      "cl": "Frizzly Bears",
+      "cl": "KISS - Ultimate Cremona",
       "pos": null,
       "s": {
-       "lan": 42,
-       "buc": 42,
-       "spa": 46,
+       "lan": 64,
+       "buc": 64,
+       "spa": 65,
        "dif": 60,
-       "sal": 60,
-       "sca": 59,
-       "tuf": 60,
-       "vel": 62,
-       "vis": 47,
+       "sal": 59,
+       "sca": 58,
+       "tuf": 58,
+       "vel": 61,
+       "vis": 62,
        "res": 63,
-       "pre": 58,
-       "agi": 63
+       "pre": 62,
+       "agi": 59
       }
      },
      {
-      "full": "Beernaert Adriaan",
+      "full": "Bastin Hugues",
       "ovr": 66,
       "r": "C",
       "age": 30,
       "trait": "lock",
       "gen": false,
-      "cl": "Gentle Rockets",
+      "cl": "Armada Open",
       "pos": "D",
       "s": {
        "lan": 51,
-       "buc": 49,
-       "spa": 55,
-       "dif": 72,
-       "sal": 66,
+       "buc": 51,
+       "spa": 53,
+       "dif": 70,
+       "sal": 63,
        "sca": 61,
-       "tuf": 63,
-       "vel": 66,
-       "vis": 62,
+       "tuf": 66,
+       "vel": 63,
+       "vis": 64,
        "res": 65,
-       "pre": 57,
-       "agi": 65
+       "pre": 60,
+       "agi": 68
       }
      },
      {
@@ -1375,27 +1375,27 @@
     "pity": 0,
     "cards": [
      {
-      "full": "Bontrup Stefan",
+      "full": "Briens Quentin",
       "ovr": 66,
       "r": "C",
-      "age": 29,
+      "age": 31,
       "trait": null,
       "gen": false,
-      "cl": "7Schwaben",
+      "cl": "Roazhon Ultimate",
       "pos": null,
       "s": {
-       "lan": 55,
-       "buc": 52,
-       "spa": 54,
+       "lan": 53,
+       "buc": 51,
+       "spa": 49,
        "dif": 65,
-       "sal": 67,
+       "sal": 71,
        "sca": 69,
-       "tuf": 67,
-       "vel": 66,
-       "vis": 53,
+       "tuf": 68,
+       "vel": 63,
+       "vis": 60,
        "res": 65,
-       "pre": 67,
-       "agi": 69
+       "pre": 65,
+       "agi": 64
       }
      },
      {
@@ -1423,27 +1423,27 @@
       }
      },
      {
-      "full": "Barrett Graham",
+      "full": "Amerighi Andrea",
       "ovr": 67,
       "r": "C",
-      "age": 21,
-      "trait": "deep",
+      "age": 18,
+      "trait": null,
       "gen": false,
-      "cl": "Chattanooga Tanasi",
+      "cl": "One Tribe U20",
       "pos": null,
       "s": {
-       "lan": 53,
-       "buc": 55,
-       "spa": 52,
-       "dif": 67,
-       "sal": 67,
-       "sca": 70,
-       "tuf": 65,
-       "vel": 70,
-       "vis": 56,
-       "res": 63,
-       "pre": 62,
-       "agi": 67
+       "lan": 63,
+       "buc": 56,
+       "spa": 61,
+       "dif": 68,
+       "sal": 64,
+       "sca": 71,
+       "tuf": 71,
+       "vel": 68,
+       "vis": 62,
+       "res": 65,
+       "pre": 64,
+       "agi": 64
       }
      },
      {
@@ -1458,10 +1458,10 @@
       "s": {
        "lan": 49,
        "buc": 55,
-       "spa": 53,
+       "spa": 54,
        "dif": 67,
        "sal": 66,
-       "sca": 67,
+       "sca": 68,
        "tuf": 70,
        "vel": 66,
        "vis": 59,
@@ -1585,51 +1585,51 @@
       }
      },
      {
-      "full": "Gaeta Filippo",
+      "full": "Gawish Ahmed",
       "ovr": 42,
       "r": "H",
-      "age": 17,
+      "age": 27,
       "trait": null,
       "gen": false,
-      "cl": "CUS Padova Barbafighto",
+      "cl": "Donkey Divers (C)",
       "pos": null,
       "s": {
-       "lan": 42,
+       "lan": 44,
        "buc": 42,
-       "spa": 40,
-       "dif": 39,
+       "spa": 47,
+       "dif": 42,
        "sal": 39,
-       "sca": 39,
+       "sca": 37,
        "tuf": 39,
-       "vel": 45,
-       "vis": 46,
-       "res": 46,
-       "pre": 42,
-       "agi": 41
+       "vel": 44,
+       "vis": 42,
+       "res": 44,
+       "pre": 39,
+       "agi": 39
       }
      },
      {
-      "full": "Colson Sebastian",
+      "full": "Brisetti Dario",
       "ovr": 48,
       "r": "C",
-      "age": 28,
-      "trait": "deep",
+      "age": 17,
+      "trait": null,
       "gen": false,
-      "cl": "Frisco Duro",
+      "cl": "Brigata Treseizero",
       "pos": null,
       "s": {
-       "lan": 33,
-       "buc": 29,
-       "spa": 35,
-       "dif": 49,
-       "sal": 48,
+       "lan": 45,
+       "buc": 42,
+       "spa": 39,
+       "dif": 48,
+       "sal": 50,
        "sca": 48,
-       "tuf": 49,
-       "vel": 50,
-       "vis": 36,
-       "res": 52,
-       "pre": 49,
-       "agi": 50
+       "tuf": 46,
+       "vel": 46,
+       "vis": 46,
+       "res": 51,
+       "pre": 51,
+       "agi": 45
       }
      }
     ],
@@ -1870,7 +1870,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -1878,7 +1878,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -1926,7 +1926,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -1934,7 +1934,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -1982,7 +1982,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -2006,7 +2006,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -2022,7 +2022,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -2038,7 +2038,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -2062,7 +2062,7 @@
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -2102,7 +2102,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -2110,7 +2110,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -2134,7 +2134,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -2150,7 +2150,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -2158,7 +2158,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -2174,7 +2174,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -2182,7 +2182,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        1,
@@ -2190,7 +2190,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -2222,7 +2222,7 @@
        0
       ],
       [
-       "Bernat Julien",
+       "Bellari Mattia",
        78,
        "H",
        1,
@@ -2230,7 +2230,7 @@
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -2246,7 +2246,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -2254,7 +2254,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -2270,7 +2270,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -2286,7 +2286,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -2334,7 +2334,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -2342,7 +2342,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -2402,7 +2402,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -2410,7 +2410,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -2458,7 +2458,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -2466,7 +2466,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -2514,7 +2514,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -2538,7 +2538,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -2554,7 +2554,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -2570,7 +2570,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -2594,7 +2594,7 @@
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -2634,7 +2634,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -2642,7 +2642,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -2666,7 +2666,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -2682,7 +2682,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -2690,7 +2690,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -2706,7 +2706,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -2714,7 +2714,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        2,
@@ -2722,7 +2722,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -2754,7 +2754,7 @@
        0
       ],
       [
-       "Bernat Julien",
+       "Bellari Mattia",
        78,
        "H",
        2,
@@ -2762,7 +2762,7 @@
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -2778,7 +2778,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -2786,7 +2786,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -2802,7 +2802,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -2818,7 +2818,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -2866,7 +2866,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -2874,7 +2874,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -2935,7 +2935,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -2943,7 +2943,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -2991,7 +2991,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -2999,7 +2999,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -3047,7 +3047,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -3071,7 +3071,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -3087,7 +3087,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -3103,7 +3103,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -3127,7 +3127,7 @@
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -3167,7 +3167,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -3175,7 +3175,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -3199,7 +3199,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -3215,7 +3215,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -3223,7 +3223,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -3239,7 +3239,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -3247,7 +3247,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        3,
@@ -3255,7 +3255,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -3287,7 +3287,7 @@
        0
       ],
       [
-       "Bernat Julien",
+       "Bellari Mattia",
        78,
        "H",
        3,
@@ -3295,7 +3295,7 @@
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -3311,7 +3311,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -3319,7 +3319,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -3335,7 +3335,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -3351,7 +3351,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -3399,7 +3399,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -3407,7 +3407,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -3468,7 +3468,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -3476,7 +3476,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -3524,7 +3524,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -3532,7 +3532,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -3580,7 +3580,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -3604,7 +3604,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -3620,7 +3620,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -3636,7 +3636,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -3653,14 +3653,14 @@
       ],
       [
        "Dieterle Francis",
-       72,
+       73,
        "C",
        4,
        1,
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -3700,7 +3700,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -3708,7 +3708,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -3732,7 +3732,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -3748,7 +3748,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -3756,7 +3756,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -3772,7 +3772,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -3780,7 +3780,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        4,
@@ -3788,7 +3788,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -3820,7 +3820,7 @@
        0
       ],
       [
-       "Bernat Julien",
+       "Bellari Mattia",
        78,
        "H",
        4,
@@ -3828,7 +3828,7 @@
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -3844,7 +3844,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -3852,7 +3852,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -3868,7 +3868,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -3884,7 +3884,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -3932,7 +3932,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -3940,7 +3940,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -3996,7 +3996,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -4004,7 +4004,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -4052,7 +4052,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -4060,7 +4060,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -4108,7 +4108,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -4132,7 +4132,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -4148,7 +4148,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -4164,7 +4164,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -4181,14 +4181,14 @@
       ],
       [
        "Dieterle Francis",
-       72,
+       73,
        "C",
        4,
        1,
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -4228,7 +4228,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -4236,7 +4236,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -4260,7 +4260,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -4276,7 +4276,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -4284,7 +4284,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -4300,7 +4300,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -4308,7 +4308,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        4,
@@ -4316,7 +4316,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -4348,7 +4348,7 @@
        0
       ],
       [
-       "Bernat Julien",
+       "Bellari Mattia",
        78,
        "H",
        4,
@@ -4356,7 +4356,7 @@
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -4372,7 +4372,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -4380,7 +4380,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -4396,7 +4396,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -4412,7 +4412,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -4460,7 +4460,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -4468,7 +4468,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -4557,7 +4557,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -4565,7 +4565,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -4613,7 +4613,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -4621,7 +4621,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -4669,7 +4669,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -4693,7 +4693,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -4709,7 +4709,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -4725,7 +4725,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -4742,14 +4742,14 @@
       ],
       [
        "Dieterle Francis",
-       72,
+       73,
        "C",
        5,
        1,
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -4789,7 +4789,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -4797,7 +4797,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -4821,7 +4821,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -4837,7 +4837,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -4845,7 +4845,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -4861,7 +4861,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -4869,7 +4869,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        5,
@@ -4877,7 +4877,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -4909,7 +4909,7 @@
        0
       ],
       [
-       "Bernat Julien",
+       "Bellari Mattia",
        78,
        "H",
        5,
@@ -4917,7 +4917,7 @@
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -4933,7 +4933,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -4941,7 +4941,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -4957,7 +4957,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -4973,7 +4973,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -5021,7 +5021,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -5029,7 +5029,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -5093,7 +5093,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -5101,7 +5101,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -5149,7 +5149,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -5157,7 +5157,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -5205,7 +5205,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -5229,7 +5229,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -5245,7 +5245,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -5261,7 +5261,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -5278,14 +5278,14 @@
       ],
       [
        "Dieterle Francis",
-       72,
+       73,
        "C",
        6,
        1,
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -5325,7 +5325,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -5333,7 +5333,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -5357,7 +5357,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -5373,7 +5373,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -5381,7 +5381,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -5397,7 +5397,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -5405,7 +5405,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        6,
@@ -5413,7 +5413,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -5445,7 +5445,7 @@
        0
       ],
       [
-       "Bernat Julien",
+       "Bellari Mattia",
        78,
        "H",
        6,
@@ -5453,7 +5453,7 @@
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -5469,7 +5469,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -5477,7 +5477,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -5493,7 +5493,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -5509,7 +5509,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -5557,7 +5557,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -5565,7 +5565,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -5630,7 +5630,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -5638,7 +5638,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -5686,7 +5686,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -5694,7 +5694,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -5742,7 +5742,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -5766,7 +5766,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -5782,7 +5782,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -5798,7 +5798,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -5815,14 +5815,14 @@
       ],
       [
        "Dieterle Francis",
-       72,
+       73,
        "C",
        7,
        1,
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -5862,7 +5862,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -5870,7 +5870,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -5894,7 +5894,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -5910,7 +5910,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -5918,7 +5918,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -5934,7 +5934,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -5942,7 +5942,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        7,
@@ -5950,7 +5950,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -5982,7 +5982,7 @@
        0
       ],
       [
-       "Bernat Julien",
+       "Bellari Mattia",
        78,
        "H",
        7,
@@ -5990,7 +5990,7 @@
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -6006,7 +6006,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -6014,7 +6014,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -6030,7 +6030,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -6046,7 +6046,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -6094,7 +6094,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -6102,7 +6102,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -6168,7 +6168,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -6176,7 +6176,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -6224,7 +6224,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -6232,7 +6232,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -6280,7 +6280,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -6304,7 +6304,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -6320,7 +6320,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -6336,7 +6336,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -6360,7 +6360,7 @@
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -6400,7 +6400,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -6408,7 +6408,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -6432,7 +6432,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -6448,7 +6448,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -6456,7 +6456,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -6472,7 +6472,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -6480,7 +6480,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        8,
@@ -6488,7 +6488,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -6520,15 +6520,15 @@
        0
       ],
       [
-       "Bernat Julien",
-       78,
+       "Bellari Mattia",
+       79,
        "H",
        8,
        2,
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -6544,7 +6544,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -6552,7 +6552,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -6568,7 +6568,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -6584,7 +6584,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -6632,7 +6632,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -6640,7 +6640,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -6706,7 +6706,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -6714,7 +6714,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -6762,7 +6762,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -6770,7 +6770,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -6818,7 +6818,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -6842,7 +6842,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -6858,7 +6858,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -6874,7 +6874,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -6898,7 +6898,7 @@
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -6938,7 +6938,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -6946,7 +6946,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -6970,7 +6970,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -6986,7 +6986,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -6994,7 +6994,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -7010,7 +7010,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -7018,7 +7018,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        9,
@@ -7026,7 +7026,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -7058,15 +7058,15 @@
        0
       ],
       [
-       "Bernat Julien",
-       78,
+       "Bellari Mattia",
+       79,
        "H",
        9,
        2,
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -7082,7 +7082,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -7090,7 +7090,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -7106,7 +7106,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -7122,7 +7122,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -7170,7 +7170,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -7178,7 +7178,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -7238,7 +7238,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -7246,7 +7246,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -7294,7 +7294,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -7302,7 +7302,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -7350,7 +7350,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -7374,7 +7374,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -7390,7 +7390,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -7406,7 +7406,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -7430,7 +7430,7 @@
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -7470,7 +7470,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -7478,7 +7478,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -7502,7 +7502,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -7518,7 +7518,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -7526,7 +7526,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -7542,7 +7542,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -7550,7 +7550,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        9,
@@ -7558,7 +7558,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -7590,15 +7590,15 @@
        0
       ],
       [
-       "Bernat Julien",
-       78,
+       "Bellari Mattia",
+       79,
        "H",
        9,
        2,
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -7614,7 +7614,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -7622,7 +7622,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -7638,7 +7638,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -7654,7 +7654,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -7702,7 +7702,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -7710,7 +7710,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -7770,7 +7770,7 @@
      },
      "col": [
       [
-       "Codato Gianluca",
+       "De Caro Silvia",
        38,
        "H",
        0,
@@ -7778,7 +7778,7 @@
        0
       ],
       [
-       "Bartolozzi Lorenzo",
+       "Codato Gianluca",
        38,
        "H",
        0,
@@ -7826,7 +7826,7 @@
        0
       ],
       [
-       "Boldrini Filippo",
+       "Bondi Barbara",
        42,
        "C",
        0,
@@ -7834,7 +7834,7 @@
        0
       ],
       [
-       "Chinello Nicola",
+       "Compiano Umberto Amedeo",
        43,
        "H",
        0,
@@ -7882,7 +7882,7 @@
        0
       ],
       [
-       "De Pascalis Nicolò",
+       "Ferrari Stefano",
        40,
        "H",
        0,
@@ -7906,7 +7906,7 @@
        0
       ],
       [
-       "Beerden Pieterjan",
+       "Costermans Briek",
        49,
        "C",
        0,
@@ -7922,7 +7922,7 @@
        0
       ],
       [
-       "Ferrari Stefano",
+       "Finelli Fabio",
        40,
        "H",
        0,
@@ -7938,7 +7938,7 @@
        0
       ],
       [
-       "Cortese Tommaso",
+       "Craessaerts Joris",
        51,
        "C",
        0,
@@ -7962,7 +7962,7 @@
        0
       ],
       [
-       "Mattei Alessandro",
+       "Nones Marco",
        38,
        "H",
        0,
@@ -8002,7 +8002,7 @@
        0
       ],
       [
-       "Lamm Patrick",
+       "Donelli Neri",
        44,
        "C",
        0,
@@ -8010,7 +8010,7 @@
        0
       ],
       [
-       "Dannaux Jolan",
+       "Elestici Lorenzo",
        39,
        "C",
        0,
@@ -8034,7 +8034,7 @@
        0
       ],
       [
-       "Gerbec Andrej",
+       "Hanquin Benjamin",
        68,
        "H",
        0,
@@ -8050,7 +8050,7 @@
        0
       ],
       [
-       "Baldi Giovanni",
+       "Bernier Paul Joseph Herman Bernier",
        39,
        "H",
        0,
@@ -8058,7 +8058,7 @@
        0
       ],
       [
-       "Ferri Paolo",
+       "Negri Yetl Wanadi",
        40,
        "H",
        0,
@@ -8074,7 +8074,7 @@
        0
       ],
       [
-       "De Mesmaeker Nicolas",
+       "De Baets Nathan",
        57,
        "C",
        0,
@@ -8082,7 +8082,7 @@
        0
       ],
       [
-       "Beers Matthew",
+       "Bauman Daniel",
        73,
        "C",
        9,
@@ -8090,7 +8090,7 @@
        0
       ],
       [
-       "Bisi Simone",
+       "Bonzagni Marco",
        39,
        "H",
        0,
@@ -8122,15 +8122,15 @@
        0
       ],
       [
-       "Bernat Julien",
-       78,
+       "Bellari Mattia",
+       79,
        "H",
        9,
        2,
        0
       ],
       [
-       "De Bruyn Kieran",
+       "Dalleri Ivan",
        42,
        "H",
        0,
@@ -8146,7 +8146,7 @@
        0
       ],
       [
-       "Bork Tobias",
+       "Bonali Filippo",
        60,
        "C",
        0,
@@ -8154,7 +8154,7 @@
        0
       ],
       [
-       "Beernaert Adriaan",
+       "Bastin Hugues",
        66,
        "C",
        0,
@@ -8170,7 +8170,7 @@
        0
       ],
       [
-       "Bontrup Stefan",
+       "Briens Quentin",
        66,
        "C",
        0,
@@ -8186,7 +8186,7 @@
        0
       ],
       [
-       "Barrett Graham",
+       "Amerighi Andrea",
        67,
        "C",
        0,
@@ -8234,7 +8234,7 @@
        0
       ],
       [
-       "Gaeta Filippo",
+       "Gawish Ahmed",
        42,
        "H",
        0,
@@ -8242,7 +8242,7 @@
        0
       ],
       [
-       "Colson Sebastian",
+       "Brisetti Dario",
        48,
        "C",
        0,
@@ -8419,7 +8419,7 @@
   },
   "upgrade": {
    "i": 44,
-   "costo": 74,
+   "costo": 76,
    "why": ""
   },
   "dopoUp": {
@@ -8427,7 +8427,7 @@
    "round": 4,
    "st": "out",
    "res": "Eliminati in semifinale. Puoi iniziare un nuovo torneo e tenere i tuoi giocatori. +15 gettoni.",
-   "coins": 871,
+   "coins": 869,
    "packs": [
     0,
     1,
@@ -8469,7 +8469,7 @@
    },
    "col": [
     [
-     "Codato Gianluca",
+     "De Caro Silvia",
      38,
      "H",
      0,
@@ -8477,7 +8477,7 @@
      0
     ],
     [
-     "Bartolozzi Lorenzo",
+     "Codato Gianluca",
      38,
      "H",
      0,
@@ -8525,7 +8525,7 @@
      0
     ],
     [
-     "Boldrini Filippo",
+     "Bondi Barbara",
      42,
      "C",
      0,
@@ -8533,7 +8533,7 @@
      0
     ],
     [
-     "Chinello Nicola",
+     "Compiano Umberto Amedeo",
      43,
      "H",
      0,
@@ -8581,7 +8581,7 @@
      0
     ],
     [
-     "De Pascalis Nicolò",
+     "Ferrari Stefano",
      40,
      "H",
      0,
@@ -8605,7 +8605,7 @@
      0
     ],
     [
-     "Beerden Pieterjan",
+     "Costermans Briek",
      49,
      "C",
      0,
@@ -8621,7 +8621,7 @@
      0
     ],
     [
-     "Ferrari Stefano",
+     "Finelli Fabio",
      40,
      "H",
      0,
@@ -8637,7 +8637,7 @@
      0
     ],
     [
-     "Cortese Tommaso",
+     "Craessaerts Joris",
      51,
      "C",
      0,
@@ -8661,7 +8661,7 @@
      0
     ],
     [
-     "Mattei Alessandro",
+     "Nones Marco",
      38,
      "H",
      0,
@@ -8701,7 +8701,7 @@
      0
     ],
     [
-     "Lamm Patrick",
+     "Donelli Neri",
      44,
      "C",
      0,
@@ -8709,7 +8709,7 @@
      0
     ],
     [
-     "Dannaux Jolan",
+     "Elestici Lorenzo",
      39,
      "C",
      0,
@@ -8733,7 +8733,7 @@
      0
     ],
     [
-     "Gerbec Andrej",
+     "Hanquin Benjamin",
      68,
      "H",
      0,
@@ -8749,7 +8749,7 @@
      0
     ],
     [
-     "Baldi Giovanni",
+     "Bernier Paul Joseph Herman Bernier",
      39,
      "H",
      0,
@@ -8757,7 +8757,7 @@
      0
     ],
     [
-     "Ferri Paolo",
+     "Negri Yetl Wanadi",
      40,
      "H",
      0,
@@ -8773,7 +8773,7 @@
      0
     ],
     [
-     "De Mesmaeker Nicolas",
+     "De Baets Nathan",
      57,
      "C",
      0,
@@ -8781,7 +8781,7 @@
      0
     ],
     [
-     "Beers Matthew",
+     "Bauman Daniel",
      73,
      "C",
      9,
@@ -8789,7 +8789,7 @@
      0
     ],
     [
-     "Bisi Simone",
+     "Bonzagni Marco",
      39,
      "H",
      0,
@@ -8821,7 +8821,7 @@
      0
     ],
     [
-     "Bernat Julien",
+     "Bellari Mattia",
      80,
      "H",
      9,
@@ -8829,7 +8829,7 @@
      1
     ],
     [
-     "De Bruyn Kieran",
+     "Dalleri Ivan",
      42,
      "H",
      0,
@@ -8845,7 +8845,7 @@
      0
     ],
     [
-     "Bork Tobias",
+     "Bonali Filippo",
      60,
      "C",
      0,
@@ -8853,7 +8853,7 @@
      0
     ],
     [
-     "Beernaert Adriaan",
+     "Bastin Hugues",
      66,
      "C",
      0,
@@ -8869,7 +8869,7 @@
      0
     ],
     [
-     "Bontrup Stefan",
+     "Briens Quentin",
      66,
      "C",
      0,
@@ -8885,7 +8885,7 @@
      0
     ],
     [
-     "Barrett Graham",
+     "Amerighi Andrea",
      67,
      "C",
      0,
@@ -8933,7 +8933,7 @@
      0
     ],
     [
-     "Gaeta Filippo",
+     "Gawish Ahmed",
      42,
      "H",
      0,
@@ -8941,7 +8941,7 @@
      0
     ],
     [
-     "Colson Sebastian",
+     "Brisetti Dario",
      48,
      "C",
      0,

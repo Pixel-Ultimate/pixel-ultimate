@@ -88,7 +88,7 @@ func test_assegnati_e_ricevuti() -> void:
 	var el: Dictionary = await adm.giocatori()
 	var nomi: Array = (el.get("giocatori", []) as Array).map(func(p: Dictionary) -> String: return p["n"])
 	ok("elenca chi ha un profilo, in ordine di nome", el["ok"] and nomi == ["Capo", "Tifoso"], str(nomi))
-	ok("il profilo dell'amministratore si registra", db.radice["ut"]["admins"].get(capo.p["id"]) == true)
+	ok("il profilo dell'amministratore si registra", db.radice["ut"]["sessions"].has(capo.p["id"]))
 	var lui: Dictionary = el["giocatori"][1]
 	var premi: Dictionary = el["premi"]
 	var salvato: Dictionary = await adm.salva_premi([lui], premi, func(g: Dictionary) -> void: g["d"] = true)

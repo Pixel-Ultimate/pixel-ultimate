@@ -144,8 +144,8 @@ const LN_DE_ADD={
   ],
   "Windhosen Wilhelmshaven":[
     // https://www.frisbeesportverband.de/u20-ultimate-frisbee-nationalteam/
-    ["Loos","Jakob"],
-    ["Marx","Willy"],
+    ["Falk","Arthur"],
+    ["Brandt","Julian"],
     ["Kurth","Mathis"],
   ],
   "Hucks Ultimate Club Berlin":[
@@ -312,11 +312,11 @@ const LN_DE_AGE={
   "gietzen kim":[31,0],
   "glenn poole":[31,0],
   // https://www.frisbeesportverband.de/u20-ultimate-frisbee-nationalteam/
-  "benjamin schenk":[0,19],
+  "adler simon":[0,19],
   "emil fernkorn":[0,19],
-  "jakob loos":[0,19],
+  "arthur falk":[0,19],
   "kurth mathis":[0,20],
-  "marx willy":[0,19],
+  "brandt julian":[0,19],
   "michael schutz":[0,19],
   // https://www.frisbeesportverband.de/u24-ultimate-frisbee-nationalteams/
   "alsaleh mohammed":[0,24],

@@ -1,0 +1,270 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "ut": {
+      "players": {
+        ".read": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && query.orderByChild === 'p' && ((query.limitToFirst != null && query.limitToFirst <= 40) || (query.limitToLast != null && query.limitToLast <= 50)) || (auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && root.child('ut/adminKey').isString() && root.child('ut/adminKey').val().length > 0 && root.child('ut/sessions').child(auth.uid).child('k').val() === root.child('ut/adminKey').val() && root.child('ut/sessions').child(auth.uid).child('at').val() > now - 120000)",
+        ".indexOn": [
+          "p",
+          "u"
+        ],
+        "$uid": {
+          ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.hasChildren(['n','p','w','l','g','pw','u']) && (data.exists() ? ((newData.child('s').val() === data.child('s').val() && newData.child('g').val() >= data.child('g').val() && (newData.child('p').val() === data.child('p').val() || (newData.child('g').val() === data.child('g').val() + 1 && newData.child('p').val() - data.child('p').val() <= 32 && data.child('p').val() - newData.child('p').val() <= 32))) || (newData.child('s').exists() && newData.child('s').val() !== data.child('s').val() && newData.child('g').val() === data.child('g').val() && (data.child('s').exists() ? ((data.child('p').val() >= 1200 && newData.child('p').val() === data.child('p').val() - 200) || (data.child('p').val() < 1200 && newData.child('p').val() === 1000)) : newData.child('p').val() === data.child('p').val()))) : (newData.child('p').val() === 1000 && newData.child('g').val() === 0))",
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 16"
+          },
+          "p": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000 && newData.val() % 1 === 0"
+          },
+          "w": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && newData.val() % 1 === 0"
+          },
+          "l": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && newData.val() % 1 === 0"
+          },
+          "g": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200000 && newData.val() % 1 === 0"
+          },
+          "pw": {
+            ".validate": "newData.isNumber() && newData.val() >= 25 && newData.val() <= 99 && newData.val() % 1 === 0"
+          },
+          "u": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() % 1 === 0"
+          },
+          "s": {
+            ".validate": "newData.isString() && newData.val().matches(/^20[0-9][0-9]-(0[1-9]|1[0-2])([.][0-9][0-9])?$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "teams": {
+        "$uid": {
+          ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.hasChild('m')",
+          "m": {
+            "$i": {
+              ".validate": "$i.matches(/^([0-9]|1[0-3])$/) && newData.hasChildren(['n','r','a','s'])",
+              "n": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+              },
+              "r": {
+                ".validate": "newData.val() === 'H' || newData.val() === 'C'"
+              },
+              "a": {
+                ".validate": "newData.isNumber() && newData.val() >= 16 && newData.val() <= 60"
+              },
+              "x": {
+                ".validate": "newData.isString() && newData.val().length <= 12"
+              },
+              "s": {
+                ".validate": "newData.hasChildren(['lan','buc','spa','dif','sal','sca','tuf','vel','vis','res','pre','agi'])",
+                "$k": {
+                  ".validate": "$k.matches(/^(lan|buc|spa|dif|sal|sca|tuf|vel|vis|res|pre|agi)$/) && newData.isNumber() && newData.val() >= 25 && newData.val() <= 99"
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
+          },
+          ".read": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists()"
+        }
+      },
+      "meta": {
+        ".read": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists()",
+        ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && root.child('ut/adminKey').isString() && root.child('ut/adminKey').val().length > 0 && root.child('ut/sessions').child(auth.uid).child('k').val() === root.child('ut/adminKey').val() && root.child('ut/sessions').child(auth.uid).child('at').val() > now - 120000 && newData.exists()",
+        ".validate": "newData.hasChildren(['s','p','at']) && newData.child('s').isString() && newData.child('s').val().matches(/^20[0-9][0-9]-(0[1-9]|1[0-2])[.][0-9][0-9]$/) && newData.child('p').isString() && newData.child('at').isNumber() && newData.child('at').val() <= now + 60000",
+        "s": {
+          ".validate": true
+        },
+        "p": {
+          ".validate": true
+        },
+        "at": {
+          ".validate": true
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "seasons": {
+        "$sid": {
+          ".read": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && query.orderByChild === 'p' && query.limitToLast != null && query.limitToLast <= 60",
+          ".indexOn": [
+            "p"
+          ],
+          "$uid": {
+            ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid && newData.exists()",
+            ".validate": "newData.hasChildren(['n','p','w','l','g','pw','u']) && $sid.matches(/^20[0-9][0-9]-(0[1-9]|1[0-2])([.][0-9][0-9])?$/) && root.child('ut/players/' + $uid + '/s').val() === $sid && newData.child('p').val() === root.child('ut/players/' + $uid + '/p').val() && newData.child('g').val() <= root.child('ut/players/' + $uid + '/g').val() && (!data.exists() || newData.child('g').val() >= data.child('g').val())",
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 16"
+            },
+            "p": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000 && newData.val() % 1 === 0"
+            },
+            "w": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && newData.val() % 1 === 0"
+            },
+            "l": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && newData.val() % 1 === 0"
+            },
+            "g": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200000 && newData.val() % 1 === 0"
+            },
+            "pw": {
+              ".validate": "newData.isNumber() && newData.val() >= 25 && newData.val() <= 99 && newData.val() % 1 === 0"
+            },
+            "u": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() % 1 === 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "gifts": {
+        ".read": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && root.child('ut/adminKey').isString() && root.child('ut/adminKey').val().length > 0 && root.child('ut/sessions').child(auth.uid).child('k').val() === root.child('ut/adminKey').val() && root.child('ut/sessions').child(auth.uid).child('at').val() > now - 120000",
+        "$uid": {
+          ".read": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid",
+          ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && root.child('ut/adminKey').isString() && root.child('ut/adminKey').val().length > 0 && root.child('ut/sessions').child(auth.uid).child('k').val() === root.child('ut/adminKey').val() && root.child('ut/sessions').child(auth.uid).child('at').val() > now - 120000 && (!newData.exists() || (!root.child('deletionRequests').child($uid).exists() && !root.child('blockedUntil').child($uid).exists()))",
+          ".validate": "newData.hasChildren(['k','d','w','at'])",
+          "k": {
+            ".validate": "newData.isBoolean()"
+          },
+          "d": {
+            ".validate": "newData.isBoolean()"
+          },
+          "w": {
+            ".validate": "newData.isBoolean()"
+          },
+          "at": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "stats": {
+        ".read": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && root.child('ut/adminKey').isString() && root.child('ut/adminKey').val().length > 0 && root.child('ut/sessions').child(auth.uid).child('k').val() === root.child('ut/adminKey').val() && root.child('ut/sessions').child(auth.uid).child('at').val() > now - 120000",
+        "$d": {
+          "$m": {
+            ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && newData.exists() && newData.parent().parent().parent().child('statRate').child(auth.uid).val() === now",
+            ".validate": "$d.matches(/^20[0-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/) && $m.matches(/^(apre|dauto|dmanual|dsalta|lato|nolato|x?(carriera|veloce|utteam|sfide|poteri|torneo|allenam))$/) && newData.isNumber() && newData.val() > (data.exists() ? data.val() : 0) && newData.val() <= (data.exists() ? data.val() : 0) + 100 && newData.val() % 1 === 0"
+          }
+        }
+      },
+      "sessions": {
+        "$uid": {
+          ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid && (!newData.exists() || (root.child('ut/adminKey').isString() && root.child('ut/adminKey').val().length > 0 && newData.child('k').val() === root.child('ut/adminKey').val() && newData.child('at').val() === now))",
+          ".validate": "newData.hasChildren(['k','at'])",
+          "k": {
+            ".validate": "newData.isString()"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "statRate": {
+        "$uid": {
+          ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid && newData.val() === now && (!data.exists() || data.val() <= now - 30000)",
+          ".validate": "newData.isNumber()"
+        }
+      }
+    },
+    "uh": {
+      "players": {
+        ".read": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && query.orderByChild === 'p' && ((query.limitToFirst != null && query.limitToFirst <= 40) || (query.limitToLast != null && query.limitToLast <= 50)) || (auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && root.child('ut/adminKey').isString() && root.child('ut/adminKey').val().length > 0 && root.child('ut/sessions').child(auth.uid).child('k').val() === root.child('ut/adminKey').val() && root.child('ut/sessions').child(auth.uid).child('at').val() > now - 120000)",
+        ".indexOn": [
+          "p"
+        ],
+        "$uid": {
+          ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.hasChildren(['n','p','w','l','g','pw','u']) && (data.exists() ? (newData.child('g').val() >= data.child('g').val() && (newData.child('p').val() === data.child('p').val() || (newData.child('g').val() === data.child('g').val() + 1 && newData.child('p').val() - data.child('p').val() <= 32 && data.child('p').val() - newData.child('p').val() <= 32))) : (newData.child('p').val() === 1000 && newData.child('g').val() === 0))",
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 16"
+          },
+          "p": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000 && newData.val() % 1 === 0"
+          },
+          "w": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && newData.val() % 1 === 0"
+          },
+          "l": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && newData.val() % 1 === 0"
+          },
+          "g": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200000 && newData.val() % 1 === 0"
+          },
+          "pw": {
+            ".validate": "newData.isNumber() && newData.val() >= 25 && newData.val() <= 99 && newData.val() % 1 === 0"
+          },
+          "u": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() % 1 === 0"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "teams": {
+        "$uid": {
+          ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.hasChild('m')",
+          "m": {
+            "$i": {
+              ".validate": "$i.matches(/^([0-9]|1[0-3])$/) && newData.hasChildren(['n','r','a','s'])",
+              "n": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+              },
+              "r": {
+                ".validate": "newData.val() === 'H' || newData.val() === 'C'"
+              },
+              "a": {
+                ".validate": "newData.isNumber() && newData.val() >= 16 && newData.val() <= 60"
+              },
+              "x": {
+                ".validate": "newData.isString() && newData.val().length <= 12"
+              },
+              "h": {
+                ".validate": "newData.isString() && newData.val().matches(/^(lupo|giraffa|polpo|tele|clone|ghiaccio|mietitore|vento|tempo)[1-5]$/)"
+              },
+              "s": {
+                ".validate": "newData.hasChildren(['lan','buc','spa','dif','sal','sca','tuf','vel','vis','res','pre','agi'])",
+                "$k": {
+                  ".validate": "$k.matches(/^(lan|buc|spa|dif|sal|sca|tuf|vel|vis|res|pre|agi)$/) && newData.isNumber() && newData.val() >= 25 && newData.val() <= 99"
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
+          },
+          ".read": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists()"
+        }
+      }
+    },
+    "deletionRequests": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && !root.child('blockedUntil').child(auth.uid).exists() && newData.val() === now && !data.exists()",
+        ".read": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isNumber()"
+      }
+    }
+  }
+}

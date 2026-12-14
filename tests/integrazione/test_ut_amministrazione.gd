@@ -45,7 +45,7 @@ func test_senza_squadra_online() -> void:
 	ok("un codice rifiutato non si salva nemmeno senza squadra", not no["ok"] and no["rifiutato"] and adm.codice() == "")
 	db.rifiuta = []
 	var si: Dictionary = await adm.entra("codice-di-prova")
-	ok("il codice si accetta anche senza aver scelto un nome", si["ok"] and adm.codice() == "codice-di-prova" and db.radice["ut"]["ctl"]["k"] == "codice-di-prova")
+	ok("il codice si accetta anche senza aver scelto un nome", si["ok"] and adm.codice() == "codice-di-prova" and db.radice["ut"]["sessions"][s.fb.uid]["k"] == "codice-di-prova")
 	ok("non nasce nessun profilo online: solo un accesso di servizio, creato una volta", s.p.is_empty() and int(iscrizioni.call()) == 1)
 	ok("i numeri d'uso si leggono con quell'accesso", (await adm.statistiche())["ok"])
 	await adm.entra("codice-di-prova")
@@ -76,7 +76,7 @@ func test_amministratore() -> void:
 	db.rifiuta = []
 	var si: Dictionary = await adm.entra("codice-di-prova")
 	ok("un codice accettato si salva su questo dispositivo", si["ok"] and adm.codice() == "codice-di-prova")
-	ok("la scrittura porta il codice e l'ora del server", db.radice["ut"]["ctl"]["k"] == "codice-di-prova" and db.radice["ut"]["ctl"]["at"][".sv"] == "timestamp")
+	ok("la scrittura porta il codice e l'ora del server", db.radice["ut"]["sessions"][s.fb.uid]["k"] == "codice-di-prova" and db.radice["ut"]["sessions"][s.fb.uid]["at"][".sv"] == "timestamp")
 	var ut: Dictionary = UltimateTeam.nuovo()
 	# Apri il negozio dal torneo locale, prima di caricare il profilo online.
 	s.p = {}

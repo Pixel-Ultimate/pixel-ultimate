@@ -1,0 +1,12 @@
+{
+  "name": "pixel-ultimate-firebase",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "dependencies": {"firebase-admin": "^13.0.0"},
+  "devDependencies": {"firebase-tools": "^14.0.0", "firebase": "^12.0.0", "@firebase/rules-unit-testing": "^5.0.0"},
+  "scripts": {
+    "test": "node --test worker.test.mjs",
+    "emulator": "firebase emulators:exec --project demo-pixel-ultimate --only database 'node --test rules.test.mjs'"
+  }
+}
