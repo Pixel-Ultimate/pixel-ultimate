@@ -115,6 +115,8 @@
         "tests/parita/test_motore_partite.gd",
         "tests/riferimenti/motore_partite.json",
         "tests/unita/test_ciclo_vita_motore.gd",
+        "tests/unita/test_ia_partita.gd",
+        "tools/diagnostica/bilancio-ia.gd",
         "motore/diagnostica/",
         "tests/parita/test_suite_motore.gd",
         "tests/riferimenti/suite_motore.json",

@@ -50,6 +50,18 @@ func ai_pick(th: GiocatoreSim, refine: bool = false) -> Dictionary:
 	for q in t[pp]:
 		if q != th:
 			mates.append(q)
+	# Prima di vincolare la scelta allo schema, conserva le alternative giocabili.
+	# Se sono tutti lontani resta la valutazione normale, anche a fine stall.
+	var mr: float = s.gittata.throw_max(th)
+	var cr: float = s.gittata.throw_comf(th)
+	if not RegolePwa.solo_pwa:
+		var raggiungibili: Array = []
+		for q in mates:
+			var distanza: float = MathJs.hypot(q.x - th.x, q.y - th.y)
+			if distanza >= 3.5 and distanza <= mr:
+				raggiungibili.append(q)
+		if not raggiungibili.is_empty():
+			mates = raggiungibili
 	var al: Variant = s.playbook.pb_allowed(th)
 	if al != null:
 		var fr: float = Playbook.PB_FREE - Playbook.PB_FREE_D * clampf((s.ia_att.vis_of(th) - 0.5) / 0.3, 0.0, 1.0)
@@ -99,8 +111,6 @@ func ai_pick(th: GiocatoreSim, refine: bool = false) -> Dictionary:
 				o2 = minf(o2, MathJs.hypot(df.x + df.vx * tt * 0.6 - lx, df.y + df.vy * tt * 0.6 - ly))
 			open = lerpf(open, minf(o2, 12.0), 0.45 * lv["smart"])
 		var sc: float = minf(open, 9.0) + minf(lane, 6.0) * 0.8 + fwd * 0.11 * (1.0 + 0.4 * idn["deep"]) - dist * 0.06 - c * 4.0 + s.rng.intervallo(0.0, maxf(1.0, 3.8 + (0.6 - th.s.vis / 100.0) * 9.0)) * lv["noise"]
-		var cr: float = s.gittata.throw_comf(th)
-		var mr: float = s.gittata.throw_max(th)
 		if dist > cr:
 			sc -= (dist - cr) * 0.15
 		if dist > mr:
@@ -156,6 +166,15 @@ func ai_pick(th: GiocatoreSim, refine: bool = false) -> Dictionary:
 			if lungo > Intercetti.LANE_END and lungo < dist:
 				var laterale: float = absf((difensore.x - th.x) * dy - (difensore.y - th.y) * dx) / dist
 				sc -= 5.0 * clampf(1.0 - laterale / 1.5, 0.0, 1.0)
+		if not RegolePwa.solo_pwa:
+			if g.iso != null and g.iso.p == q and open >= 2.5:
+				sc += 2.0 * lv.smart
+			if q.cmd != null and q.cmd.k == "reset" and g.stall_t > 5.0 and open >= 2.0:
+				sc += (g.stall_t - 5.0) * (1.0 + lv.smart * 0.4)
+			if q.cs == "finta":
+				sc -= lv.smart * 2.0
+			if q.tratto == "hands" and g.stall_t > 4.5:
+				sc += 0.8 * lv.smart
 		if sc > bs:
 			bs = sc
 			best = q
@@ -166,6 +185,8 @@ func ai_pick(th: GiocatoreSim, refine: bool = false) -> Dictionary:
 		var wk: float = 8.0 * lv["smart"]
 		for i in mini(3, cands.size()):
 			var v: float = cands[i][0] + wk * ai_prob(th, cands[i][1])
+			if not RegolePwa.solo_pwa and g.stall_t < 6.5:
+				v += LetturaGioco.continuazione(s, th, cands[i][1], defs)
 			if v > bv:
 				bv = v
 				best = cands[i][1]
@@ -220,21 +241,24 @@ func ai_throw(th: GiocatoreSim) -> void:
 				ba = [x, y]
 		return {"a": ba, "v": bv}
 	var style: int = 0
+	var mira: Array = []
 	if dist < SPARO_D:
 		if lv["smart"] >= 0.7:   # SCELTA DEL LANCIO: prova gli stili che sa fare e tira quello che ha piu' probabilita' di arrivare
 			var bp: float = -1.0
 			for st in [0, 1]:
-				var e2: float = space.call(st)["v"] + (0.03 if st == 0 else 0.0) + s.rng.intervallo(0.0, 0.05)
+				var prova: Dictionary = space.call(st)
+				var e2: float = prova["v"] + (0.03 if st == 0 else 0.0) + s.rng.intervallo(0.0, 0.05)
 				if e2 > bp:
 					bp = e2
 					style = st
+					mira = prova["a"]
 		else:   # livello facile: regole semplici
 			var lb: Variant = s.lanci.lane_block(th, best.x, best.y, s.lanci.plan_throw(th, best.x, best.y, 0))
 			if open < 4.0 and dist > 14.0 and s.rng.prossimo() < 0.4:
 				style = 1
 			elif lb != null and lb["prob"] > 0.14 and s.rng.prossimo() < 0.35 + th.s.vis * 0.004:
 				style = 1
-	var a: Array = space.call(style)["a"]
+	var a: Array = space.call(style)["a"] if mira.is_empty() else mira
 	s.lanci.do_throw(th, a[0], a[1], best, style)
 
 

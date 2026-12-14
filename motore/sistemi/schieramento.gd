@@ -239,7 +239,7 @@ func opp_schemes() -> void:
 			if not bad.call(k):
 				ok.append(k)
 		ok = Js.ordina_stabile(ok, func(a: String, b: String) -> float: return SchemiDati.SCH_EFF[b][sd] - SchemiDati.SCH_EFF[a][sd])
-		g.opp["att"] = ok[0]
+		g.opp["att"] = ok[0] if not ok.is_empty() else _wpick(SchemiDati.SCH_ATT, w_a2)
 	else:
 		g.opp["att"] = _wpick(SchemiDati.SCH_ATT, w_a2)
 	if sa != null and s.rng.prossimo() < lv["adapt"]:

@@ -3,6 +3,17 @@
 Qui si annotano i punti in cui Godot **non** fa esattamente come la PWA, con il motivo e chi l'ha deciso, e i difetti della PWA trovati durante il porting
 (che si correggono dopo, con una pull request a parte: regola «Parità» di `CLAUDE.md`). Una riga per differenza; chi la cambia aggiorna anche la data.
 
+## IA in partita (14/12/2026)
+
+- I tagli corti liberi confrontano i due lati in base a Visione, lettura tattica, spazi e tempo di corsa. Restano i profili, le statistiche e i bonus di difficoltà precedenti.
+- ISO e CLEAR chiudono la sequenza corrente mantenendo la formazione. Lo scarico automatico vale per una singola ricezione e può riprovare se gli handler sono impegnati.
+- Prima di restringere la scelta ai ruoli dello schema, il lanciatore cerca compagni entro gittata e ad almeno 3,5 m. Senza candidati mantiene la valutazione di emergenza.
+- A zona il vecchio marcatore eredita il posto del nuovo. Se tutti gli schemi offensivi hanno reso poco, la selezione tattica usa i pesi della squadra.
+- Prima di un taglio libero si controlla anche lo spazio lungo la corsia. Le linee verso ricevitori già in posizione hanno precedenza su quelle previste. Un cutter marcato può iniziare con un passo opposto se ha tempo, energia e agilità. Il compagno del taglio in coppia rispetta spazio e gittata. Il dai e vai considera il punto di caduta.
+- Dal livello medio la scelta finale fra i tre migliori ricevitori considera anche l’appoggio successivo finché lo stall resta sotto 6,5. Il regista dà più peso alla continuità. Le specializzazioni sul lungo e lo stile della squadra influenzano la profondità dei tagli. I bonus di difficoltà restano 0, 2, 4 e 6.
+- A uomo un difensore cambia marcatura al massimo una volta per valutazione. Vicino alla meta i difensori più attenti proteggono la profondità contro uno scatto. A zona ogni settore segue una minaccia distinta mentre il portatore ha il disco. Le coperture si aggiornano al cambio di portatore e ogni 0,65–0,88 secondi di simulazione secondo la difficoltà.
+- Le prove di parità conservano le decisioni storiche con `RegolePwa.solo_pwa`. Le prove dell’app sono in `tests/unita/test_ia_partita.gd`.
+
 ## Differenze volute
 
 | # | Dove | PWA | Godot | Perché, decisione | Data |
