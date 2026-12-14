@@ -239,7 +239,7 @@ func tocco_anticipo(pos: Vector2) -> bool:
 
 ## PWA: updateHUD(dt), la parte dei pulsanti e dei messaggi.
 func _inizia_simulazione() -> void:
-	if simulando or ses.sim.g.mode != "ready" or ses.sim.g.paused == true:
+	if simulando or ses.sim.g.opt.get("ultimate_team", false) or ses.sim.g.mode != "ready" or ses.sim.g.paused == true:
 		return
 	if ses.registrazione != null:
 		ses.comando("simula_meta")
@@ -285,7 +285,7 @@ func aggiorna() -> void:
 	_ctrl.visible = visibile
 	_schemi.visible = g.mode == "ready" and g.drill == null and (not Js.vero(g.primi) or g.primi == "schemi")
 	_cambi.visible = ready_ok
-	_sim_meta.visible = ready_ok
+	_sim_meta.visible = ready_ok and not g.opt.get("ultimate_team", false)
 	var difesa: bool = cmd.in_defense()
 	var man: bool = s.defman()
 	var hb_pronto: bool = difesa and s.lanci.hb_window() != null and g.hb_att == null

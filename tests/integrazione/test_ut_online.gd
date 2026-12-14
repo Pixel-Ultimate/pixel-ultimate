@@ -519,12 +519,16 @@ func test_nome_e_obiettivi_non_salvabili() -> void:
 	_chiudi_sfida()
 
 
-func test_ultima_meta_simulata_e_chiusura() -> void:
+func test_ultima_meta_e_chiusura() -> void:
 	var partita: PartitaApp = await _prepara_sfida(1000)
 	var g: StatoPartita = partita.sim.g
 	g.score = [float(g.target) - 1.0, float(g.target) - 1.0]
 	partita.sim.rng = Rng.new(267)
-	ok("la meta simulata decide la sfida fuori dal fotogramma", partita.sessione.comando("simula_meta") and g.recorded and g.mode == "banner")
+	ok("in Ultimate Team non si simula la meta", not partita.sessione.comando("simula_meta"))
+	partita.sessione.comando("difesa_modo", [2])
+	ok("in Ultimate Team resta la difesa manuale", partita.sim.defman() and partita.sessione.comandi.difesa_obbligatoria())
+	partita.sim.punto.score_goal(0, partita.sim.t[0][0])
+	ok("la meta decide la sfida fuori dal fotogramma", g.recorded and g.mode == "banner")
 	var vinta: bool = g.score[0] > g.score[1]
 	var profilo: Dictionary = UtApp.online.p.duplicate(true)
 	var monete: int = int(UtApp.ut["coins"])

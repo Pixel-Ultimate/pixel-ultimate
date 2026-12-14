@@ -14,6 +14,14 @@ static var lette: Dictionary = {}
 
 ## Paragrafi dell'app che non sono piu' quelli della PWA (docs/DIFFERENZE-NOTE.md): il testo vecchio e quello nuovo. Le traduzioni dei nuovi stanno in dati/lingue/app.json («ricchi»).
 const PARAGRAFI_NUOVI: Dictionary = {
+	"<b>Simula meta</b>: a inizio meta, accanto a «Schemi» e «Cambi». La meta la gioca il computer anche per la tua squadra, con le stesse statistiche, la stessa fatica e gli stessi schemi, e i giocatori fanno la stessa esperienza. Non c’è nel menu di pausa.":
+		"<b>Simula meta</b>. Prima del pull il computer può simulare passaggi, recuperi e meta. In Ultimate Team giochi sempre tu.",
+	"<b>Tuffo difensivo</b>: al rallentatore si illumina il pulsante rosso del tuffo. Premilo quando il cerchio raggiunge l’anello interno. In difesa automatica puoi toccare il campo.":
+		"<b>Tuffo difensivo</b>. Tocca il pulsante rosso quando il cerchio raggiunge l’anello interno.",
+	"<b>Difesa automatica</b> (predefinita): i tuoi difendono da soli seguendo lo schema scelto e il gioco scorre più in fretta.":
+		"<b>Difesa manuale</b> attiva di serie. In Torneo e Ultimate Team è obbligatoria.",
+	"Difendere: automatica o manuale":
+		"Difesa manuale e saltata",
 	"I Primi passi si aprono nella tua prima partita. Puoi fare le prove al tuo ritmo.":
 		"Apri <b>Altro › Allenamento</b> per provare le azioni senza modificare la Carriera.",
 	"<b>Touch e mouse</b>: per lanciare trascina il dito all’indietro e rilascia; per chiamare un compagno toccalo; in difesa usa i pulsanti rossi in basso.":
@@ -23,7 +31,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"Puoi saltare una prova o uscire dal tutorial. Per rifarlo, spegni e riaccendi i Suggerimenti in Impostazioni › Partita.":
 		"Gestisci i consigli in <b>Impostazioni › Generali</b>.",
 	"<b>Automatica</b> (predefinita): i tuoi difendono da soli. Quando vuoi tocchi <b>Salta</b> (Invio, Y sul controller): il possesso avversario si gioca in un istante. Ogni tanto arriva un momento a tempo (un tuffo o un duello in salto).":
-		"<b>Automatica</b>. La squadra difende da sola. Tocca Salta per simulare il possesso avversario.",
+		"La difesa è <b>manuale</b> di serie. Puoi scegliere <b>Saltata</b> in Partita veloce e Carriera. In Torneo e Ultimate Team difendi sempre tu.",
 	"Il pulsante <b>Marcatura</b> (tasto F) sceglie tra <b>contenimento</b> (dietro all’uomo, protegge il profondo) e <b>anticipo</b> (davanti all’uomo: toglie i passaggi corti ma rischia sui lanci lunghi).":
 		"<b>Marcatura</b>. Il contenimento protegge il profondo. L’anticipo copre i passaggi corti e rischia sui lanci lunghi.",
 	"<i>Comandi</i>: sensibilità del lancio, carica con tastiera e controller, pulsanti di gioco.":
@@ -31,7 +39,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"Il <b>Tutorial</b> è nel menu iniziale in «Altro» e in alto in questa guida. È diviso in capitoli e lezioni brevi.":
 		"Apri la <b>Guida passo passo</b> in alto nella Guida per leggere le lezioni.",
 	"Con «Salta» (Invio, Y sul controller) il possesso avversario si gioca in un istante, con le stesse statistiche, e una fascia dice com’è finito.":
-		"Tocca <b>Salta</b> per simulare il possesso avversario. Una fascia indica il risultato.",
+		"In Partita veloce e Carriera puoi toccare <b>Salta</b> per simulare il possesso avversario. In Ultimate Team ogni meta si gioca.",
 	"I <b>Primi passi</b> partono nella prima partita. Leggi le spiegazioni a gioco fermo, poi prova le azioni senza rischiare mete. Per rifarli, spegni e riaccendi i Suggerimenti in Impostazioni › Partita.":
 		"Nelle partite i consigli fermano il gioco per spiegare un’azione. <b>Il risultato conta.</b>",
 	"<b>Marcatura</b> (pulsante in basso a sinistra, tasto F): <i>contenimento</i> = dietro all’uomo, protegge il profondo; <i>anticipo</i> = davanti all’uomo, toglie i passaggi corti ma rischia sui lanci lunghi (anello arancione).":

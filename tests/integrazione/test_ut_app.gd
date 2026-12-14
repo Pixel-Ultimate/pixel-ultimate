@@ -66,7 +66,7 @@ func test_giro_di_ultimate_team() -> void:
 	await albero.process_frame
 	var gioca: Button = com.find_child("gioca", true, false) as Button
 	var simula: Button = com.find_child("simula", true, false) as Button
-	ok("il torneo ha «Gioca» e «Simula» attivi", gioca != null and not gioca.disabled and simula != null and not simula.disabled)
+	ok("il torneo permette solo Gioca", gioca != null and not gioca.disabled and simula == null)
 	(com.find_child("obiettivi", true, false) as Button).pressed.emit()
 	var scritte: Array = com.find_children("*", "Label", true, false).map(func(l: Node) -> String: return (l as Label).text)
 	(com as GuscioSchermata).chiudi_finestra()
@@ -154,6 +154,7 @@ func test_giro_di_ultimate_team() -> void:
 	var turno0: int = int(UtApp.ut["round"])
 	PartitaApp.ut_attivo = true
 	var partita: PartitaApp = _scena("res://app/partita/partita.tscn") as PartitaApp
+	ok("UT CPU richiede difesa manuale e ogni meta giocata", partita.sim.defman() and not partita.sessione.comando("simula_meta"))
 	ok("gli schemi UT sono indipendenti dalla carriera", not partita.pannelli.schemi_carriera)
 	await albero.process_frame
 	await albero.process_frame

@@ -3,7 +3,7 @@ extends RefCounted
 ## Il contenuto della pausa su due colonne, come nel web: a sinistra le azioni e il tabellone, a destra le impostazioni che si cambiano al volo.
 ## La finestra e il suo stato stanno in PannelliPartita. PWA: #pause (08-avvisi-opzioni-pausa-fine.html, 11-pausa.css), pauseBoard, syncToggles.
 
-const NOMI_DIFESA: Array = ["automatica", "manuale", "saltata"]
+const NOMI_DIFESA: Array = ["manuale", "saltata"]
 const AZZURRO: Color = Color("#8db5ff")
 const ROSSO: Color = Color("#ff9a9a")
 
@@ -110,11 +110,11 @@ static func _impostazioni(pannelli: PannelliPartita, dove: VBoxContainer) -> voi
 					g.opt["cine"] = bool(imp.ottieni(chiave))
 				pannelli.ridisegna_pausa())
 	var modo: int = int(g.opt.get("def", 0))
-	var dif: Button = _levetta(dove, "Difesa: %s" % NOMI_DIFESA[modo], true)
+	var dif: Button = _levetta(dove, "Difesa: %s" % NOMI_DIFESA[1 if modo == 2 else 0], true)
 	dif.name = "pausa_difesa"
-	dif.disabled = Js.vero(g.primi_manual) or g.opt.get("difesa_torneo", false)
+	dif.disabled = Js.vero(g.primi_manual) or pannelli.ses.comandi.difesa_obbligatoria()
 	dif.pressed.connect(func() -> void:
-		var nuovo: int = (int(g.opt.get("def", 0)) + 1) % 3
+		var nuovo: int = 1 if modo == 2 else 2
 		pannelli.ses.comando("difesa_modo", [nuovo])
 		if imp != null:
 			imp.imposta("difesa", nuovo)
