@@ -41,6 +41,13 @@ func test_barra_e_pausa() -> void:
 	p.hud.aggiorna()
 	var bordo: int = Layout.dal_bordo("left", Layout.DISTANZA_TASTI)
 	ok("la meta usa il margine sicuro e il vecchio tasto non intercetta i tocchi", p.vista.inizio_meta == bordo and not p.hud.copre(Vector2(bordo + 20, 14)))
+	# i numeri grandi del punteggio (16 pixel di gioco) stanno nella barra anche dove un pixel di gioco e' grande (tablet: 12 nella PWA)
+	uguale("barra con i pixel di gioco piccoli: 28 px logici", 28, SchermoPixel.altezza_barra(1.0))
+	var basse: Array = []
+	for pxs in [1.5, 1.654, 2.0, 2.53, 3.0, 4.0]:
+		if SchermoPixel.altezza_barra(pxs) <= Pittore.FONT_PX["P"]:
+			basse.append(pxs)
+	ok("i numeri del punteggio non si tagliano su nessuno schermo", basse.is_empty(), str(basse))
 	ok("la pausa resta raggiungibile dalla barra", p.hud._pausa.is_visible_in_tree() and p.hud.copre(p.hud._pausa.get_global_rect().get_center()))
 	p.hud._pausa.pressed.emit()
 	ok("la pausa ferma la partita senza proporre la segnalazione", p.pannelli.in_pausa() and p.sim.g.paused == true and _tasto(p, "Segnala un problema") == null)

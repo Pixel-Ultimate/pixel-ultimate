@@ -4,7 +4,6 @@ extends Control
 ## fa frame() della PWA (90-avvio/02-audio-ciclo.js): la sessione simula, la camera segue, la vista si ridisegna. A fine partita (o uscendo dalla scena)
 ## chiama SessioneMotore.chiudi() (contratto C4). Per ora parte una partita di prova con rose generate (la partita veloce con le squadre vere: tappa M6).
 
-const BARRA_CSS: float = 28.0   # altezza della barra nera in alto in pixel logici (BAR della PWA)
 const MISURA_FOTOGRAMMI: int = 3600   # misura C3: un minuto a 60 Hz
 
 ## Misura C3 del cancello G3: l'IA gioca da sola (G.auto) e si misura ogni fotogramma (motore, disegno, durata). Si accende prima di aprire la scena.
@@ -516,7 +515,7 @@ func _ridimensiona() -> void:
 	viewport_gioco.size = Vector2i(dim["vw"], dim["vh"])
 	contenitore.size = Vector2(dim["vw"], dim["vh"])
 	contenitore.scale = Vector2(_pxs, _pxs)
-	cam.dimensioni(dim["vw"], dim["vh"], ceili(BARRA_CSS / _pxs))
+	cam.dimensioni(dim["vw"], dim["vh"], SchermoPixel.altezza_barra(_pxs))
 	vista.mira.pxs = _pxs
 	gesti.altezza_logica = sz.y
 	gesti.scala_buffer = 1.0 / _pxs

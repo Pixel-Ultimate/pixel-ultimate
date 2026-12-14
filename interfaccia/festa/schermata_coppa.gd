@@ -17,6 +17,8 @@ var _tela: Node2D
 var _quadro: TextureRect
 var _titolo: Label
 var _squadra: Label
+var _targa: PanelContainer
+var _sopra: Control   # lo spazio sopra la targa: la scritta scende un po' sotto il bordo dello schermo
 var _avanti: Button
 
 
@@ -53,10 +55,21 @@ func _ready() -> void:
 	add_child(margini)
 	var colonna: VBoxContainer = VBoxContainer.new()
 	margini.add_child(colonna)
+	_sopra = Control.new()
+	colonna.add_child(_sopra)
+	# titolo e squadra dentro una targa come l'insegna del titolo (solo app: la PWA li scrive sopra la festa senza fondo)
+	_targa = PanelContainer.new()
+	_targa.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_targa.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_targa.draw.connect(_disegna_targa)
+	colonna.add_child(_targa)
+	var righe: VBoxContainer = VBoxContainer.new()
+	righe.add_theme_constant_override("separation", 0)
+	_targa.add_child(righe)
 	_titolo = _scritta(str(_dati["titolo"]).to_upper(), TemaPixel.ACCENT)
-	colonna.add_child(_titolo)
+	righe.add_child(_titolo)
 	_squadra = _scritta(str(_dati["team"]), Color.WHITE)
-	colonna.add_child(_squadra)
+	righe.add_child(_squadra)
 	var vuoto: Control = Control.new()
 	vuoto.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	colonna.add_child(vuoto)
@@ -93,9 +106,50 @@ func _adatta() -> void:
 		_squadra.add_theme_font_size_override("font_size", int(clampf(size.y * 0.021, 7.0, 11.0)))
 	else:
 		# solo app: titolo e squadra piu' grandi (su un telefono in orizzontale erano 14 e 8 px, quasi illeggibili sopra la festa)
-		_titolo.add_theme_font_size_override("font_size", int(clampf(size.y * 0.06, 12.0, 34.0)))
-		_squadra.add_theme_font_size_override("font_size", int(clampf(size.y * 0.036, 9.0, 20.0)))
+		var corpo: int = int(clampf(size.y * 0.06, 12.0, 34.0))
+		var piccolo: int = int(clampf(size.y * 0.036, 9.0, 20.0))
+		# dentro la targa il titolo resta su una riga: se non ci sta, il carattere scende (la squadra in proporzione)
+		var posto: float = size.x - float(Layout.margine("left") + Layout.margine("right")) - 24.0
+		var f: Font = _titolo.get_theme_font("font")
+		var largo: float = f.get_string_size(_titolo.text, HORIZONTAL_ALIGNMENT_LEFT, -1, corpo).x * 1.15   # con i margini della targa
+		if largo > posto:
+			var k: float = posto / largo
+			corpo = maxi(12, int(corpo * k))
+			piccolo = maxi(9, int(piccolo * k))
+		_titolo.add_theme_font_size_override("font_size", corpo)
+		_squadra.add_theme_font_size_override("font_size", piccolo)
+		# nella targa l'ombra piena dell'insegna al posto del contorno, e un po' di aria sopra
+		var ombra: int = maxi(2, roundi(corpo / 8.0))
+		for l: Label in [_titolo, _squadra]:
+			l.add_theme_constant_override("outline_size", 0)
+			l.add_theme_color_override("font_shadow_color", Color.BLACK)
+			l.add_theme_constant_override("shadow_offset_x", ombra)
+			l.add_theme_constant_override("shadow_offset_y", ombra)
+			l.add_theme_constant_override("shadow_outline_size", 0)
+		var dentro: StyleBoxEmpty = StyleBoxEmpty.new()
+		dentro.content_margin_left = corpo * 0.5
+		dentro.content_margin_right = corpo * 0.5
+		dentro.content_margin_top = corpo * 0.3
+		dentro.content_margin_bottom = corpo * 0.35
+		_targa.add_theme_stylebox_override("panel", dentro)
+		# la targa si stringe sul testo; una squadra dal nome lunghissimo va a capo invece di uscire dallo schermo
+		for l: Label in [_titolo, _squadra]:
+			var w: float = f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x + ombra
+			l.custom_minimum_size.x = ceilf(minf(w, maxf(posto - corpo, 40.0)))
+		_sopra.custom_minimum_size.y = roundf(size.y * 0.045)
+	_targa.queue_redraw()
 	_tela.queue_redraw()
+
+
+## La targa sotto titolo e squadra, con gli stessi colori dell'insegna del titolo (InsegnaTitolo): ombra, fondo blu, filo scuro e filo d'oro.
+func _disegna_targa() -> void:
+	if RegolePwa.solo_pwa:
+		return
+	var r: Rect2 = Rect2(Vector2.ZERO, _targa.size)
+	_targa.draw_rect(Rect2(r.position + Vector2(-3, 8), r.size + Vector2(6, 0)), Color(0, 0, 0, 0.25))
+	_targa.draw_rect(r, Color("#2f4463e6"))
+	_targa.draw_rect(r.grow(-1.5), TemaPixel.BORDO, false, 3.0)
+	_targa.draw_rect(r.grow(1.5), TemaPixel.ACCENT, false, 3.0)
 
 
 func _process(dt: float) -> void:

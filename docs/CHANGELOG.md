@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Punteggio e festa del titolo**. I numeri del punteggio non si tagliano più sugli schermi in cui la barra in alto era troppo bassa (tablet e alcuni telefoni). Nella festa del titolo la scritta dei campioni scende un po' e sta in una targa con il filo d'oro, come l'insegna del titolo.
 - **Cambi e difesa**. Titolari in verde, panchina in blu, energia in percentuale e riepiloghi coordinati in Rosa e Mercato. Anticipo indica la direzione dello scatto. Quando compare il cerchio dell’handblock il lanciatore non rimanda più il tiro. I tuffi automatici iniziano in piedi e anche su intercetto in meta la scivolata precede il punto.
 
 - **Difesa, simulazioni e badge**. In Partita veloce e Carriera scegli fra difesa manuale e saltata. In Torneo e Ultimate Team difendi sempre tu. In Ultimate Team giochi ogni punto. La simulazione di una meta o di un possesso procede per passaggi e recuperi. I badge di carriera sbloccano anche le difficoltà inferiori e quelli EUCF i gradini inferiori del podio, anche per i risultati già salvati.
