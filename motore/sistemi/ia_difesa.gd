@@ -126,7 +126,6 @@ func avvia_anticipo() -> void:
 			var coseno: float = MathJs.cos(angolo / 3.0)
 			_direzione_anticipo = Vector2(direzione.x * coseno - direzione.y * seno, direzione.x * seno + direzione.y * coseno)
 	_tempo_anticipo = ANTICIPO_PASSO + ANTICIPO_RECUPERO
-	g.ctrl_by = true
 	s.ganci.emetti("vibe", [12])
 
 
@@ -149,7 +148,7 @@ func auto_ctrl() -> void:
 		return
 	var f: Variant = g.flight
 	if g.opt.get("difesa_torneo", false):
-		if g.ctrl_by == true and t[0].has(g.ctrl):
+		if (g.ctrl_by == true or impegnato(g.ctrl)) and t[0].has(g.ctrl):
 			return
 		var uomo: GiocatoreSim = f["intended"] if f != null else g.holder
 		for q in t[0]:
@@ -288,13 +287,16 @@ func update_defenders(dt: float) -> void:
 					break
 			if mk == null:
 				mk = s.mov.nearest_to(d_t, hh.x, hh.y)
+	# A zona il vecchio marcatore eredita il posto lasciato da quello nuovo.
+	if not RegolePwa.solo_pwa and sch == "zone" and mk != null and g.marker != null and g.marker != mk and g.zone_h == hh:
+		g.marker.zs = mk.zs
 	g.marker = mk
 	if pp == 1 and not g.auto and s.defman():   # scelta automatica del difensore che guidi: cambia a ogni nuovo portatore e a ogni lancio
 		if g.flight != null:
 			if not is_same(g.ctrl_f, g.flight):
 				g.ctrl_f = g.flight
 				auto_ctrl()
-		elif hh != null and (g.ctrl_h != hh or g.ctrl == null or not d_t.has(g.ctrl)):
+		elif hh != null and not impegnato(g.ctrl) and (g.ctrl_h != hh or g.ctrl == null or not d_t.has(g.ctrl)):
 			g.ctrl_h = hh
 			g.ctrl_by = false
 			auto_ctrl()
@@ -309,7 +311,9 @@ func update_defenders(dt: float) -> void:
 	g.zone_t -= dt
 	if sch == "zone" and (g.zone_t <= 0.0 or g.zone_h != hh):
 		zone_assign()
-		g.zone_t = 1.2
+		if not RegolePwa.solo_pwa:
+			g.minacce_zona = LetturaGioco.minacce(s) if hh != null else null
+		g.zone_t = 1.2 if RegolePwa.solo_pwa or hh == null else 0.95 - 0.2 * s.punto.aik(1 - pp).smart
 		g.zone_h = hh
 	var d_team: int = 1 - pp
 	var ai: bool = s.punto.ai_team(d_team)
@@ -338,17 +342,25 @@ func update_defenders(dt: float) -> void:
 	g.sw_t = (0.0 if g.sw_t == null else g.sw_t) - dt
 	if sch != "zone" and g.sw_t <= 0.0 and hh != null:
 		g.sw_t = 0.45
+		var scambiati := {}
 		for i in d_t.size():
 			for j in range(i + 1, d_t.size()):
 				var a: GiocatoreSim = d_t[i]
 				var b: GiocatoreSim = d_t[j]
+				if not RegolePwa.solo_pwa and (scambiati.has(a) or scambiati.has(b)):
+					continue
 				if g.opt.get("difesa_torneo", false) and (a == g.ctrl or b == g.ctrl):
 					continue
 				if a == mk or b == mk or a.mark == null or b.mark == null or a.fl != null or b.fl != null or (a == g.ctrl and g.cdir != null) or (b == g.ctrl and g.cdir != null):
 					continue
 				var now: float = MathJs.hypot(a.x - a.mark.x, a.y - a.mark.y) + MathJs.hypot(b.x - b.mark.x, b.y - b.mark.y)
 				var sw: float = MathJs.hypot(a.x - b.mark.x, a.y - b.mark.y) + MathJs.hypot(b.x - a.mark.x, b.y - a.mark.y)
-				if sw + 3.0 < now and s.rng.prossimo() < lv_d["sw"]:
+				var margine := 3.0
+				if not RegolePwa.solo_pwa:
+					margine = 4.5 - 2.5 * minf(LetturaGioco.lettura(s, a), LetturaGioco.lettura(s, b))
+				if sw + margine < now and s.rng.prossimo() < lv_d["sw"]:
+					scambiati[a] = true
+					scambiati[b] = true
 					var tm: GiocatoreSim = a.mark
 					a.mark = b.mark
 					b.mark = tm
@@ -410,17 +422,27 @@ func update_defenders(dt: float) -> void:
 			var sx: float = clampf(ref["x"] + d * sl[0], 1.0, FIELD_L - 1.0)
 			var sy: float = clampf(ref["y"] + sl[1], 3.0, FIELD_W - 3.0)
 			var near: GiocatoreSim = null
-			var nd: float = 22.0
-			for a in a_t:
-				if a == hh:
-					continue
-				var dd: float = MathJs.hypot(a.x - sx, a.y - sy)
-				if dd < nd:
-					nd = dd
-					near = a
-			if near != null:
-				sx = lerpf(sx, near.x + d * 0.8, 0.95)
-				sy = lerpf(sy, near.y, 0.95)
+			if g.minacce_zona != null and hh != null:
+				near = g.minacce_zona[int(q.zs)]
+				if near != null:
+					var lettura := LetturaGioco.lettura(s, q)
+					var peso := 0.62 + 0.22 * lettura
+					if Campo.in_ez(near, d) or near_goal:
+						peso = minf(0.96, peso + 0.12)
+					sx = lerpf(sx, near.x + near.vx * 0.22 * lettura + d * 0.65, peso)
+					sy = lerpf(sy, near.y + near.vy * 0.22 * lettura, peso)
+			else:
+				var nd: float = 22.0
+				for a in a_t:
+					if a == hh:
+						continue
+					var dd: float = MathJs.hypot(a.x - sx, a.y - sy)
+					if dd < nd:
+						nd = dd
+						near = a
+				if near != null:
+					sx = lerpf(sx, near.x + d * 0.8, 0.95)
+					sy = lerpf(sy, near.y, 0.95)
 			var z0: Dictionary = s.ia_att.spread_from(q, sx + q.nx, sy + q.ny, d_t, IaAttacco.SPREAD_DR, IaAttacco.SPREAD_DK)
 			var zt: Dictionary = s.ia_att.away_from(hd, z0["x"], z0["y"], MIN_DEF) if hd != null else z0
 			s.mov.move_to(q, zt["x"], zt["y"], dt, 1.7 if (hd != null and MathJs.hypot(q.x - hd.x, q.y - hd.y) < MIN_DEF) else 1.0)
@@ -429,9 +451,13 @@ func update_defenders(dt: float) -> void:
 			if a2 == null:
 				continue
 			var react: float = clampf(0.42 - s.atl.ath_stat(q, "dif") * 0.0034 + 0.06 + (0.6 - q.s.vis / 100.0) * 0.4, 0.08, 0.55) * (0.7 if q.tratto == "lock" else 1.0) * (1.0 + ADAPT_LEAD * ak) * (1.0 + FIT_LEAD * ft)   # piu' anticipo sul taglio
+			if not RegolePwa.solo_pwa and a2.cs == "finta":
+				# Chi legge bene la finta si sbilancia meno sul primo passo.
+				react *= 1.4 - LetturaGioco.lettura(s, q)
 			var px: float = a2.x + a2.vx * react + d * 0.9 + q.nx
 			var py: float = a2.y + a2.vy * react + q.ny
-			if front and hd != null:
+			var protegge: bool = not RegolePwa.solo_pwa and ai and hd != null and near_goal and a2.vx * d > DEEP_RUN and (a2.x - hd.x) * d > 3.0 and LetturaGioco.lettura(s, q) >= 0.55
+			if front and hd != null and not protegge:
 				var ax: float = hd.x - a2.x
 				var ay: float = hd.y - a2.y
 				var al: float = MathJs.hypot(ax, ay)
@@ -457,7 +483,7 @@ func update_defenders(dt: float) -> void:
 				var w: float = 0.45 + 0.3 * ak
 				px = lerpf(px, e["x"], w)
 				py = lerpf(py, e["y"], w)   # ha riconosciuto lo schema: si mette sulla traiettoria del taglio previsto
-			var run: bool = hd != null and not front and a2.vx * d > DEEP_RUN and (a2.x - hd.x) * d > 4.0   # scatta verso la meta davanti al disco: il difensore gli resta dalla parte della meta
+			var run: bool = hd != null and (not front or protegge) and a2.vx * d > DEEP_RUN and (a2.x - hd.x) * d > 4.0   # scatta verso la meta davanti al disco: il difensore gli resta dalla parte della meta
 			if run:
 				px += d * DEEP_CUSH * (0.6 + 0.4 * q.s.vis / 100.0)
 			var close: bool = MathJs.hypot(q.x - a2.x, q.y - a2.y) < 8.0
@@ -465,7 +491,14 @@ func update_defenders(dt: float) -> void:
 			var mt: Dictionary = mark_tgt(q, mt0["x"], mt0["y"], dt, run)   # il punto del marcatore scorre piano (filtro), cosi' non scatta a ogni cambio dell'attaccante
 			s.mov.move_to(q, mt["x"], mt["y"], dt, 1.7 if (hd != null and MathJs.hypot(q.x - hd.x, q.y - hd.y) < MIN_DEF) else (0.85 + s.atl.ath_stat(q, "dif") / 180.0 if close else 1.0))
 	drill_park(pp, d_t)
-	_tempo_anticipo = maxf(0.0, _tempo_anticipo - dt)
+	if _tempo_anticipo > 0.0:
+		_tempo_anticipo = maxf(0.0, _tempo_anticipo - dt)
+		if _tempo_anticipo == 0.0:
+			_anticipo = null
+			# Solo un lancio in corso richiede il cambio rinviato. A disco fermo
+			# il cambio avviene al nuovo portatore, come di consueto.
+			if g.flight != null:
+				auto_ctrl()
 
 
 # ---------------------------------------------------------------- campo di allenamento (tutorial, allenamento libero, sfide)
