@@ -208,7 +208,7 @@ func _crea_partita() -> void:
 		g.opt["def"] = 1
 		var a: String = Torneo.attuale["team"]
 		var b: String = Torneo.avversario()
-		sim.prep.avvia_veloce(a, b, SchermataPartitaVeloce.rosa(a, 9), SchermataPartitaVeloce.rosa(b, 7), int(Torneo.attuale["d"]), int(Torneo.attuale["len"]), 1)
+		sim.prep.avvia_veloce(a, b, SchermataPartitaVeloce.rosa(a, 9), SchermataPartitaVeloce.rosa(b, 7), int(Torneo.attuale["d"]), int(Torneo.attuale["len"]), 1, Mondo.club_mixed(a))
 		g.match_label = "Torneo · " + Torneo.nome_turno((Torneo.turno_corrente() as Array).size())   # PWA: matchLabel
 		g.auto = false
 	elif not veloce.is_empty() and not misura:
@@ -216,7 +216,7 @@ func _crea_partita() -> void:
 		if _campione_veloce:
 			_seme_profilazione = int(ProjectSettings.get_setting("diagnostica/seme", 2026))
 			sim.rng = Rng.new(_seme_profilazione)
-		sim.prep.avvia_veloce(veloce["a"], veloce["b"], veloce["rosa_a"], veloce["rosa_b"], int(veloce["d"]), int(veloce["len"]), int(veloce["s"]))
+		sim.prep.avvia_veloce(veloce["a"], veloce["b"], veloce["rosa_a"], veloce["rosa_b"], int(veloce["d"]), int(veloce["len"]), int(veloce["s"]), Mondo.club_mixed(str(veloce["a"])))
 		g.match_label = "Partita veloce"
 		g.auto = false
 	else:

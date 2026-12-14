@@ -99,7 +99,7 @@ static func _indice(ro: Array, o: Dictionary) -> int:
 
 ## PWA: faAdd(o,club). Un giocatore lasciato libero da un club entra tra gli svincolati (i piu' forti, se sono troppi).
 static func fa_add(sv: StatoCarriera, o: Dictionary, club: String = "") -> void:
-	if int(o.get("ret", 0)) == 1 or int(o["age"]) > MK_FA_AGE or Mondo.donne_ora(sv) != Js.vero(o.get("f")):
+	if int(o.get("ret", 0)) == 1 or int(o["age"]) > MK_FA_AGE or (Mondo.donne_ora(sv) != Js.vero(o.get("f")) and not Mondo.mixed_ora(sv)):   # nel Mixed entrano tutti
 		return
 	var fa: Array = sv.d.get("fa", [])
 	sv.d["fa"] = fa

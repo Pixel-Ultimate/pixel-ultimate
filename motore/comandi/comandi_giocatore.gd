@@ -181,7 +181,7 @@ func tocca_cambio(id: int) -> void:
 	if swap_sel == id:
 		swap_sel = null
 		return
-	if _in_campo(int(swap_sel)) != _in_campo(id):
+	if _in_campo(int(swap_sel)) != _in_campo(id) and not (g.mixed and s.sq[int(swap_sel)].f != s.sq[id].f):   # nel Mixed (solo app) si cambia solo tra lo stesso genere
 		var out: int = int(swap_sel) if _in_campo(int(swap_sel)) else id
 		var inn: int = id if _in_campo(int(swap_sel)) else int(swap_sel)
 		var nuova: Array = []

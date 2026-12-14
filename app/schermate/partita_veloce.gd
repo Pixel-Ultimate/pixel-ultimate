@@ -92,9 +92,22 @@ static func forza(nome: String) -> int:
 	return int(Js.arrotonda(forza_vera(nome)))
 
 
+## La divisione di un campionato: «m» Open, «w» Women, «x» Mixed (solo app).
+static func divisione(lk: String) -> String:
+	if Mondo.lega_mixed(lk):
+		return "x"
+	return "w" if Mondo.lega_donne(lk) else "m"
+
+
+## Tutti i campionati: quelli della PWA nel loro ordine, poi i Mixed (solo app) in fondo,
+## cosi' gli elenchi e le estrazioni della PWA restano identici.
+static func tutte_leghe() -> Array:
+	return LEGHE_ORDINE + FormatiLeghe.ids_mixed()
+
+
 ## PWA: qLgs(d). I campionati della divisione.
 static func leghe(div: String) -> Array:
-	return LEGHE_ORDINE.filter(func(lk: String) -> bool: return Mondo.lega_donne(lk) == (div == "w"))
+	return tutte_leghe().filter(func(lk: String) -> bool: return divisione(lk) == div)
 
 
 ## PWA: LEAGUES[].clubs(), tutti o di una categoria.
@@ -112,7 +125,7 @@ static func club(lk: String, gruppo: String = "") -> Array:
 ## PWA: qCatMap, qLgOf.
 static func lega_di(n: String) -> String:
 	if _lega_per_club.is_empty():
-		for lk in LEGHE_ORDINE:
+		for lk in tutte_leghe():
 			for nome in club(lk):
 				if not _lega_per_club.has(nome):
 					_lega_per_club[nome] = lk
@@ -179,7 +192,7 @@ class PreparazioneDivisione:
 		b = SchermataPartitaVeloce.scelte["b"]
 		if not tutti.has(a):
 			var mia: String = CarrieraApp.sv.team if CarrieraApp.attiva() else ""
-			a = mia if tutti.has(mia) else (str(tutti[1]) if div == "w" else "Grem")
+			a = mia if tutti.has(mia) else (str(tutti[1]) if div == "w" else (str(tutti[0]) if div == "x" else "Grem"))
 		if not tutti.has(b) or b == a:
 			var lega: String = SchermataPartitaVeloce.lega_di(a)
 			var altri: Array = tutti.filter(func(n: String) -> bool: return n != a)
@@ -242,7 +255,7 @@ static func prepara_divisione(div: String) -> void:
 func _ready() -> void:
 	var divisione: String = scelte["div"]
 	if divisione == "":
-		divisione = "w" if CarrieraApp.attiva() and Mondo.donne_ora(CarrieraApp.sv) else "m"
+		divisione = "x" if CarrieraApp.attiva() and Mondo.mixed_ora(CarrieraApp.sv) else ("w" if CarrieraApp.attiva() and Mondo.donne_ora(CarrieraApp.sv) else "m")
 	costruisci("Partita veloce")
 	_div_tasti = HBoxContainer.new()
 	_div_tasti.add_theme_constant_override("separation", 6)
@@ -310,7 +323,7 @@ func _disegna_divisioni(div: String) -> void:
 	for c in _div_tasti.get_children():
 		_div_tasti.remove_child(c)
 		c.queue_free()
-	for d in [["m", "Maschile"], ["w", "Femminile"]]:
+	for d in [["m", "Maschile"], ["w", "Femminile"], ["x", "Mixed"]]:
 		var b: Button = TemaPixel.pulsante(d[1], "acceso" if div == d[0] else "sec")
 		b.add_theme_font_size_override("font_size", 17)
 		b.pressed.connect(_imposta_divisione.bind(d[0]))

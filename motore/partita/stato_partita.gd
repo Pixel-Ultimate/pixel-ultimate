@@ -139,3 +139,4 @@ var recorded: Variant = null  ## PWA: recorded (boolean): il risultato della par
 var my_name: Variant = null  ## PWA: myName (string): il nome della tua squadra (lo scrive l'avvio della partita)
 var opp_name: Variant = null  ## PWA: oppName (string): il nome della squadra avversaria
 var match_label: Variant = null  ## PWA: matchLabel (string): l'etichetta della partita (giornata, finale...), per il titolo della schermata
+var mixed: bool = false  # solo app: partita Mixed, in campo 4 di un genere e 3 dell'altro (RoseSim.maschi_ora); lo accende chi avvia la partita dopo new_game

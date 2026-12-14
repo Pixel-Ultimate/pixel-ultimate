@@ -26,8 +26,10 @@ static func _terra(kind: String, team: String) -> String:
 	if kind == "eu":
 		return "EU"
 	var land: String = Mondo.club_lega(team)
-	if land == "IW":
+	if land == "IW" or land == "IM":
 		return "IT"
+	if land == "UM":
+		return "US"
 	var def: Dictionary = Dati.leghe()["def"]
 	return land.left(2) if (def.has(land) and FormatiLeghe.donne(land)) else land
 

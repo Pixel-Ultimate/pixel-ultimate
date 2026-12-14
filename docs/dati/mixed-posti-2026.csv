@@ -1,0 +1,492 @@
+lega,squadra,ruolo,ovr
+UM,Good Company,H,81
+UM,Good Company,C,81
+UM,Good Company,C,80
+UM,Good Company,H,79
+UM,Good Company,D,79
+UM,Good Company,C,79
+UM,Good Company,D,77
+UM,Good Company,H,77
+UM,Good Company,C,76
+UM,Good Company,C,76
+UM,Good Company,H,75
+UM,Good Company,D,75
+UM,Good Company,C,74
+UM,Good Company,D,73
+UM,Good Company,H,72
+UM,Good Company,C,72
+UM,Good Company,C,71
+UM,Good Company,H,71
+UM,Good Company,D,70
+UM,Good Company,C,69
+UM,Sego,H,81
+UM,Sego,C,81
+UM,Sego,C,80
+UM,Sego,H,79
+UM,Sego,D,79
+UM,Sego,C,78
+UM,Sego,D,77
+UM,Sego,H,77
+UM,Sego,C,76
+UM,Sego,C,76
+UM,Sego,H,74
+UM,Sego,D,74
+UM,Sego,C,73
+UM,Sego,D,73
+UM,Sego,H,72
+UM,Sego,C,71
+UM,Sego,C,71
+UM,Sego,H,70
+UM,Sego,D,69
+UM,Sego,C,69
+UM,Roma Ultima,H,79
+UM,Roma Ultima,C,79
+UM,Roma Ultima,C,78
+UM,Roma Ultima,H,78
+UM,Roma Ultima,D,77
+UM,Roma Ultima,C,76
+UM,Roma Ultima,D,76
+UM,Roma Ultima,H,75
+UM,Roma Ultima,C,74
+UM,Roma Ultima,C,74
+UM,Roma Ultima,H,73
+UM,Roma Ultima,D,72
+UM,Roma Ultima,C,72
+UM,Roma Ultima,D,70
+UM,Roma Ultima,H,70
+UM,Roma Ultima,C,70
+UM,Roma Ultima,C,69
+UM,Roma Ultima,H,68
+UM,Roma Ultima,D,68
+UM,Big Rig,H,80
+UM,Big Rig,C,79
+UM,Big Rig,C,79
+UM,Big Rig,H,78
+UM,Big Rig,D,77
+UM,Big Rig,C,77
+UM,Big Rig,D,76
+UM,Big Rig,H,75
+UM,Big Rig,C,74
+UM,Big Rig,C,74
+UM,Big Rig,H,74
+UM,Big Rig,D,73
+UM,Big Rig,C,72
+UM,Big Rig,D,71
+UM,Big Rig,H,70
+UM,Big Rig,C,70
+UM,Big Rig,C,69
+UM,Big Rig,H,69
+UM,Big Rig,D,68
+UM,Spice Mixed,H,79
+UM,Spice Mixed,C,79
+UM,Spice Mixed,C,78
+UM,Spice Mixed,H,77
+UM,Spice Mixed,D,77
+UM,Spice Mixed,C,76
+UM,Spice Mixed,D,76
+UM,Spice Mixed,H,75
+UM,Spice Mixed,C,74
+UM,Spice Mixed,C,73
+UM,Spice Mixed,H,73
+UM,Spice Mixed,D,72
+UM,Spice Mixed,C,72
+UM,Spice Mixed,D,71
+UM,Spice Mixed,H,70
+UM,Spice Mixed,C,70
+UM,Spice Mixed,C,69
+UM,Spice Mixed,H,68
+UM,Spice Mixed,D,68
+UM,Spice Mixed,C,67
+UM,Spice Mixed,D,67
+UM,Spoke,H,79
+UM,Spoke,C,78
+UM,Spoke,C,77
+UM,Spoke,H,77
+UM,Spoke,D,77
+UM,Spoke,C,76
+UM,Spoke,D,75
+UM,Spoke,H,75
+UM,Spoke,C,74
+UM,Spoke,C,73
+UM,Spoke,H,72
+UM,Spoke,D,71
+UM,Spoke,C,72
+UM,Spoke,D,70
+UM,Spoke,H,70
+UM,Spoke,C,69
+UM,Spoke,C,69
+UM,Spoke,H,68
+UM,Spoke,D,67
+UM,Spoke,C,66
+UM,Spoke,D,66
+UM,Grand Army,H,79
+UM,Grand Army,C,78
+UM,Grand Army,C,77
+UM,Grand Army,H,77
+UM,Grand Army,D,75
+UM,Grand Army,C,76
+UM,Grand Army,D,75
+UM,Grand Army,H,74
+UM,Grand Army,C,73
+UM,Grand Army,C,73
+UM,Grand Army,H,72
+UM,Grand Army,D,71
+UM,Grand Army,C,71
+UM,Grand Army,D,70
+UM,Grand Army,H,69
+UM,Grand Army,C,69
+UM,Grand Army,C,68
+UM,Grand Army,H,68
+UM,Grand Army,D,67
+UM,Grand Army,C,66
+UM,Grand Army,D,65
+UM,Wild Card,H,78
+UM,Wild Card,C,77
+UM,Wild Card,C,76
+UM,Wild Card,H,76
+UM,Wild Card,D,75
+UM,Wild Card,C,75
+UM,Wild Card,D,74
+UM,Wild Card,H,73
+UM,Wild Card,C,73
+UM,Wild Card,C,72
+UM,Wild Card,H,71
+UM,Wild Card,D,71
+UM,Wild Card,C,70
+UM,Wild Card,D,70
+UM,Wild Card,H,68
+UM,Wild Card,C,68
+UM,Wild Card,C,68
+UM,Wild Card,H,67
+UM,Wild Card,D,66
+UM,Wild Card,C,66
+UM,Wild Card,D,65
+UM,Asheville Parliament,H,77
+UM,Asheville Parliament,C,76
+UM,Asheville Parliament,C,75
+UM,Asheville Parliament,H,74
+UM,Asheville Parliament,D,74
+UM,Asheville Parliament,C,73
+UM,Asheville Parliament,D,72
+UM,Asheville Parliament,H,72
+UM,Asheville Parliament,C,71
+UM,Asheville Parliament,C,71
+UM,Asheville Parliament,H,69
+UM,Asheville Parliament,D,70
+UM,Asheville Parliament,C,68
+UM,Asheville Parliament,D,68
+UM,Asheville Parliament,H,67
+UM,Asheville Parliament,C,66
+UM,Asheville Parliament,C,65
+UM,Asheville Parliament,H,66
+UM,Brunch Club,H,77
+UM,Brunch Club,C,77
+UM,Brunch Club,C,76
+UM,Brunch Club,H,75
+UM,Brunch Club,D,75
+UM,Brunch Club,C,74
+UM,Brunch Club,D,73
+UM,Brunch Club,H,73
+UM,Brunch Club,C,72
+UM,Brunch Club,C,72
+UM,Brunch Club,H,71
+UM,Brunch Club,D,70
+UM,Brunch Club,C,70
+UM,Brunch Club,D,69
+UM,Brunch Club,H,69
+UM,Brunch Club,C,67
+UM,Brunch Club,C,67
+UM,Brunch Club,H,66
+UM,Brunch Club,D,65
+UM,Brunch Club,C,65
+UM,Brunch Club,D,65
+UM,Darkwing,H,77
+UM,Darkwing,C,76
+UM,Darkwing,C,76
+UM,Darkwing,H,75
+UM,Darkwing,D,74
+UM,Darkwing,C,74
+UM,Darkwing,D,73
+UM,Darkwing,H,72
+UM,Darkwing,C,72
+UM,Darkwing,C,71
+UM,Darkwing,H,71
+UM,Darkwing,D,70
+UM,Darkwing,C,69
+UM,Darkwing,D,68
+UM,Darkwing,H,67
+UM,Darkwing,C,67
+UM,Darkwing,C,67
+UM,Darkwing,H,66
+UM,Darkwing,D,66
+UM,Darkwing,C,64
+UM,Darkwing,D,64
+UM,Zero Strategy,H,76
+UM,Zero Strategy,C,75
+UM,Zero Strategy,C,75
+UM,Zero Strategy,H,74
+UM,Zero Strategy,D,73
+UM,Zero Strategy,C,73
+UM,Zero Strategy,D,72
+UM,Zero Strategy,H,72
+UM,Zero Strategy,C,71
+UM,Zero Strategy,C,70
+UM,Zero Strategy,H,69
+UM,Zero Strategy,D,69
+UM,Zero Strategy,C,68
+UM,Zero Strategy,D,67
+UM,Zero Strategy,H,67
+UM,Zero Strategy,C,67
+UM,Zero Strategy,C,65
+UM,Zero Strategy,H,65
+UM,Zero Strategy,D,65
+UM,Zero Strategy,C,64
+UM,Zero Strategy,D,63
+UM,Murmur,H,75
+UM,Murmur,C,74
+UM,Murmur,C,74
+UM,Murmur,H,73
+UM,Murmur,D,72
+UM,Murmur,C,71
+UM,Murmur,D,71
+UM,Murmur,H,70
+UM,Murmur,C,69
+UM,Murmur,C,69
+UM,Murmur,H,68
+UM,Murmur,D,68
+UM,Murmur,C,67
+UM,Murmur,D,66
+UM,Murmur,H,65
+UM,Murmur,C,65
+UM,Murmur,C,64
+UM,Murmur,H,64
+UM,Murmur,D,63
+UM,FlyTrap,H,74
+UM,FlyTrap,C,74
+UM,FlyTrap,C,73
+UM,FlyTrap,H,73
+UM,FlyTrap,D,72
+UM,FlyTrap,C,71
+UM,FlyTrap,D,71
+UM,FlyTrap,H,70
+UM,FlyTrap,C,69
+UM,FlyTrap,C,68
+UM,FlyTrap,H,69
+UM,FlyTrap,D,67
+UM,FlyTrap,C,66
+UM,FlyTrap,D,66
+UM,FlyTrap,H,65
+UM,FlyTrap,C,65
+UM,FlyTrap,C,64
+UM,FlyTrap,H,64
+UM,FlyTrap,D,62
+UM,FlyTrap,C,62
+UM,Revival,H,75
+UM,Revival,C,75
+UM,Revival,C,73
+UM,Revival,H,73
+UM,Revival,D,72
+UM,Revival,C,71
+UM,Revival,D,71
+UM,Revival,H,70
+UM,Revival,C,70
+UM,Revival,C,69
+UM,Revival,H,69
+UM,Revival,D,68
+UM,Revival,C,67
+UM,Revival,D,67
+UM,Revival,H,65
+UM,Revival,C,65
+UM,Revival,C,65
+UM,Revival,H,64
+UM,Revival,D,63
+UM,Revival,C,63
+UM,Revival,D,62
+UM,Landsharks,H,74
+UM,Landsharks,C,74
+UM,Landsharks,C,73
+UM,Landsharks,H,72
+UM,Landsharks,D,72
+UM,Landsharks,C,71
+UM,Landsharks,D,70
+UM,Landsharks,H,69
+UM,Landsharks,C,69
+UM,Landsharks,C,69
+UM,Landsharks,H,67
+UM,Landsharks,D,67
+UM,Landsharks,C,67
+UM,Landsharks,D,66
+UM,Landsharks,H,65
+UM,Landsharks,C,65
+UM,Landsharks,C,64
+UM,Landsharks,H,63
+UM,Landsharks,D,62
+UM,Landsharks,C,62
+UM,Landsharks,D,61
+UM,Bar None,H,74
+UM,Bar None,C,73
+UM,Bar None,C,73
+UM,Bar None,H,73
+UM,Bar None,D,71
+UM,Bar None,C,70
+UM,Bar None,D,70
+UM,Bar None,H,70
+UM,Bar None,C,69
+UM,Bar None,C,68
+UM,Bar None,H,68
+UM,Bar None,D,67
+UM,Bar None,C,66
+UM,Bar None,D,66
+UM,Bar None,H,65
+UM,Bar None,C,64
+UM,Bar None,C,64
+UM,Bar None,H,63
+UM,Bar None,D,62
+UM,Bar None,C,62
+UM,Bar None,D,61
+UM,Spectre,H,75
+UM,Spectre,C,75
+UM,Spectre,C,74
+UM,Spectre,H,74
+UM,Spectre,D,73
+UM,Spectre,C,72
+UM,Spectre,D,71
+UM,Spectre,H,71
+UM,Spectre,C,70
+UM,Spectre,C,70
+UM,Spectre,H,69
+UM,Spectre,D,68
+UM,Spectre,C,67
+UM,Spectre,D,67
+UM,Spectre,H,66
+UM,Spectre,C,65
+UM,Spectre,C,65
+UM,Spectre,H,64
+UM,Spectre,D,64
+UM,Spectre,C,63
+UM,Lights Out,H,73
+UM,Lights Out,C,73
+UM,Lights Out,C,72
+UM,Lights Out,H,71
+UM,Lights Out,D,70
+UM,Lights Out,C,70
+UM,Lights Out,D,69
+UM,Lights Out,H,69
+UM,Lights Out,C,68
+UM,Lights Out,C,67
+UM,Lights Out,H,67
+UM,Lights Out,D,66
+UM,Lights Out,C,65
+UM,Lights Out,D,65
+UM,Lights Out,H,64
+UM,Lights Out,C,64
+UM,Lights Out,C,63
+UM,Lights Out,H,62
+UM,Lights Out,D,62
+UM,Lights Out,C,61
+UM,Lights Out,D,60
+UM,LIT Ultimate,H,72
+UM,LIT Ultimate,C,73
+UM,LIT Ultimate,C,72
+UM,LIT Ultimate,H,70
+UM,LIT Ultimate,D,70
+UM,LIT Ultimate,C,69
+UM,LIT Ultimate,D,69
+UM,LIT Ultimate,H,69
+UM,LIT Ultimate,C,68
+UM,LIT Ultimate,C,67
+UM,LIT Ultimate,H,66
+UM,LIT Ultimate,D,66
+UM,LIT Ultimate,C,65
+UM,LIT Ultimate,D,64
+UM,LIT Ultimate,H,63
+UM,LIT Ultimate,C,63
+UM,LIT Ultimate,C,63
+UM,LIT Ultimate,H,62
+UM,LIT Ultimate,D,61
+UM,LIT Ultimate,C,60
+UM,LIT Ultimate,D,60
+UM,Classy,H,73
+UM,Classy,C,72
+UM,Classy,C,71
+UM,Classy,H,70
+UM,Classy,D,70
+UM,Classy,C,69
+UM,Classy,D,69
+UM,Classy,H,68
+UM,Classy,C,67
+UM,Classy,C,67
+UM,Classy,H,66
+UM,Classy,D,66
+UM,Classy,C,65
+UM,Classy,D,64
+UM,Classy,H,64
+UM,Classy,C,63
+UM,Classy,C,62
+UM,Classy,H,61
+UM,Classy,D,61
+UM,Classy,C,60
+UM,Classy,D,59
+UM,Anthem,H,73
+UM,Anthem,C,72
+UM,Anthem,C,71
+UM,Anthem,H,70
+UM,Anthem,D,69
+UM,Anthem,C,69
+UM,Anthem,D,69
+UM,Anthem,H,68
+UM,Anthem,C,68
+UM,Anthem,C,66
+UM,Anthem,H,66
+UM,Anthem,D,66
+UM,Anthem,C,65
+UM,Anthem,D,64
+UM,Anthem,H,64
+UM,Anthem,C,63
+UM,Anthem,C,62
+UM,Anthem,H,61
+UM,Anthem,D,60
+UM,Anthem,C,61
+UM,Anthem,D,60
+UM,Donuts,H,72
+UM,Donuts,C,71
+UM,Donuts,C,71
+UM,Donuts,H,70
+UM,Donuts,D,70
+UM,Donuts,C,68
+UM,Donuts,D,69
+UM,Donuts,H,68
+UM,Donuts,C,67
+UM,Donuts,C,66
+UM,Donuts,H,66
+UM,Donuts,D,65
+UM,Donuts,C,65
+UM,Donuts,D,63
+UM,Donuts,H,63
+UM,Donuts,C,62
+UM,Donuts,C,62
+UM,Donuts,H,61
+UM,Donuts,D,60
+UM,Donuts,C,59
+UM,Donuts,D,59
+UM,Minnesota Star Power,H,72
+UM,Minnesota Star Power,C,71
+UM,Minnesota Star Power,C,70
+UM,Minnesota Star Power,H,70
+UM,Minnesota Star Power,D,69
+UM,Minnesota Star Power,C,69
+UM,Minnesota Star Power,D,67
+UM,Minnesota Star Power,H,67
+UM,Minnesota Star Power,C,66
+UM,Minnesota Star Power,C,66
+UM,Minnesota Star Power,H,65
+UM,Minnesota Star Power,D,64
+UM,Minnesota Star Power,C,63
+UM,Minnesota Star Power,D,63
+UM,Minnesota Star Power,H,63
+UM,Minnesota Star Power,C,62
+UM,Minnesota Star Power,C,61
+UM,Minnesota Star Power,H,61
+UM,Minnesota Star Power,D,60
+UM,Minnesota Star Power,C,59
+UM,Minnesota Star Power,D,59

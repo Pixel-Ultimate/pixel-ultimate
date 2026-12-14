@@ -38,7 +38,9 @@ func test_sorteggio() -> void:
 func test_tutti_i_campionati() -> void:
 	var donne: Array = Torneo.catalogo("w")
 	var uomini: Array = Torneo.catalogo("m")
-	ok("le due divisioni insieme fanno tutti i club", donne.size() > 0 and donne.size() + uomini.size() == Torneo.club().size() and Torneo.club().size() > 300)
+	var mixed: Array = Torneo.catalogo("x")
+	ok("le tre divisioni insieme fanno tutti i club", donne.size() > 0 and mixed.size() > 0 and donne.size() + uomini.size() + mixed.size() == Torneo.club().size() and Torneo.club().size() > 300)
+	ok("il Mixed non entra fra Open e Women", mixed.all(func(n: String) -> bool: return Mondo.club_mixed(n) and not uomini.has(n) and not donne.has(n)))
 	ok("la ricerca non guarda maiuscole", Torneo.catalogo("", "IT", "", "grem").has("Grem"))
 	var team: String = donne[0]
 	Torneo.percorso = "user://prova_torneo.json"
@@ -47,6 +49,12 @@ func test_tutti_i_campionati() -> void:
 	Torneo.attuale = {}
 	Torneo.carica()
 	uguale("un torneo di un altro campionato si rilegge", team, str(Torneo.attuale.get("team", "")))
+	Torneo.nuovo()
+	Torneo.crea(Rng.new(6), str(mixed[0]), 16, "all", 0, 7)
+	ok("le Mixed giocano solo tra loro", Torneo.turno_corrente().size() == 16 and Torneo.turno_corrente().all(func(n: String) -> bool: return mixed.has(n)))
+	Torneo.attuale = {}
+	Torneo.carica()
+	uguale("un torneo Mixed si rilegge", str(mixed[0]), str(Torneo.attuale.get("team", "")))
 	Torneo.nuovo()
 
 

@@ -198,6 +198,7 @@ static func avvia(sv: StatoCarriera, ctx: ContestoCarriera, sim: MatchSim, resum
 	g.my_name = sv.team
 	g.match_label = m["label"]
 	prep.new_game()
+	g.mixed = Mondo.mixed_ora(sv)   # solo app: la regola 4-3 delle partite Mixed
 	var originali: Array = _presta_forma(sv, sim)
 	var cd: Dictionary = Forza.car_diff(sv)
 	var diff: String = str(sv.d.get("diff")) if Js.vero(sv.d.get("diff")) else "easy"

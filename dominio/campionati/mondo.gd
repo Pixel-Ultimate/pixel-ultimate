@@ -20,7 +20,7 @@ static func is_us(sv: StatoCarriera) -> bool:
 ## PWA: isLN().
 static func is_ln(sv: StatoCarriera) -> bool:
 	var lk: String = str(sv.d.get("lk", ""))
-	return lk != "" and (Dati.leghe()["def"] as Dictionary).has(lk)
+	return lk != "" and FormatiLeghe.esiste(lk)
 
 
 ## PWA: lnWomen(lk).
@@ -32,6 +32,23 @@ static func lega_donne(lk: String) -> bool:
 static func donne_ora(sv: StatoCarriera) -> bool:
 	var lk: String = str(sv.d.get("lk", ""))
 	return lk != "" and lega_donne(lk)
+
+
+## Solo app: la lega e' Mixed.
+static func lega_mixed(lk: String) -> bool:
+	return FormatiLeghe.esiste(lk) and FormatiLeghe.mixed(lk)
+
+
+## Solo app: la carriera e' in una lega Mixed.
+static func mixed_ora(sv: StatoCarriera) -> bool:
+	var lk: String = str(sv.d.get("lk", ""))
+	return lk != "" and lega_mixed(lk)
+
+
+## Solo app: il club gioca nel Mixed.
+static func club_mixed(n: String) -> bool:
+	var b: Variant = FormatiLeghe.by().get(n)
+	return b != null and lega_mixed(b["lk"])
 
 
 ## PWA: isWomenClub(n).
@@ -62,8 +79,7 @@ static func lg_now(sv: StatoCarriera) -> String:
 static func lg_name(lk: String) -> String:
 	if us_league(lk):
 		return "USA Women’s Club" if lk == "UW" else "USA Men’s Club"
-	var def: Dictionary = Dati.leghe()["def"]
-	return "campionato " + str(def[lk]["de"]) if def.has(lk) else "campionato italiano"
+	return "campionato " + str(FormatiLeghe.def(lk)["de"]) if FormatiLeghe.esiste(lk) else "campionato italiano"
 
 
 ## PWA: lnPlayable(n). Il club sta in uno dei livelli giocabili della sua lega.
@@ -78,7 +94,7 @@ static func ln_playable(n: String) -> bool:
 ## PWA: lnClubs(lk). I club giocabili di una lega europea, nell'ordine dei dati.
 static func ln_clubs(lk: String) -> Array:
 	var out: Array = []
-	for r in Dati.leghe()["cl"][lk]:
+	for r in FormatiLeghe.cl(lk):
 		var t: String = FormatiLeghe.initial_tier(lk, str(r[1]))
 		for tr in FormatiLeghe.def(lk)["tiers"]:
 			if tr["id"] == t:
@@ -91,7 +107,7 @@ static func ln_clubs(lk: String) -> Array:
 static func ln_lvl(n: String) -> float:
 	if _ln_lvl.is_empty():
 		var by: Dictionary = FormatiLeghe.by()
-		for lk in FormatiLeghe.ids():
+		for lk in FormatiLeghe.ids() + FormatiLeghe.ids_mixed():
 			var all: Array = Js.ordina_stabile(ln_clubs(lk), func(a: String, b: String) -> float: return float(by[b]["p"]) - float(by[a]["p"]))
 			for i in all.size():
 				_ln_lvl[all[i]] = 1.0 - float(i) / float(maxi(1, all.size() - 1))
@@ -124,6 +140,10 @@ static func club_lv(n: String) -> float:
 ## PWA: allClubs(). Ogni club da cui si puo' partire e da cui si puo' comprare: le squadre femminili stanno in un mondo a parte.
 static func all_clubs(sv: StatoCarriera) -> Array:
 	var out: Array = []
+	if mixed_ora(sv):   # solo app: il Mixed e' un mondo a parte, come le squadre femminili
+		for lk in FormatiLeghe.ids_mixed():
+			out.append_array(ln_clubs(lk))
+		return out
 	if donne_ora(sv):
 		out.append_array(ClubUsa.w_names())
 		for n in FormatiLeghe.names():
