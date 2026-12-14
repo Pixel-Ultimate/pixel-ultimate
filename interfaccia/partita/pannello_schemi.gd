@@ -34,13 +34,16 @@ static func costruisci(p: PannelliPartita, da_timeout: bool, carriera: bool, pri
 	col.add_child(testa)
 	var stile: String = _stile_avversari(g)
 	var nota: String = Traduttore.tr_testo("Timeout: il nuovo schema d'attacco vale da subito." if da_timeout else ("In questa meta difendi: scegli lo schema difensivo." if ruolo == "def" else ("In questa meta attacchi: scegli lo schema d'attacco." if ruolo == "att" else "Restano quelli scelti finché non li cambi.")))
-	col.add_child(_nota(nota if stile == "" else "%s %s" % [nota, Traduttore.tr_testo(stile)]))
+	col.add_child(TemaPixel.fascia_riepilogo(_nota(nota if stile == "" else "%s %s" % [nota, Traduttore.tr_testo(stile)])))
 	var tab: Dictionary = Dati.tabella("grafica")
 	var livello: int = CarrieraApp.sv.staff_lv("ana") if carriera and CarrieraApp.attiva() else 0
 	for lato in ["att", "def"]:
 		if ruolo != "both" and ruolo != lato:
 			continue
-		col.add_child(TemaPixel.etichetta("Attacco" if lato == "att" else "Difesa", 19, Color.WHITE))
+		var scelta := TemaPixel.intestazione("Attacco" if lato == "att" else "Difesa")
+		col.add_child(scelta)
+		var dettaglio := _nota("")
+		dettaglio.add_theme_color_override("font_color", TemaPixel.ACCENT)
 		var lista: Array = tab["schemi_att" if lato == "att" else "schemi_def"]
 		if lato == "def" and g.opt.get("difesa_torneo", false):
 			lista = lista.filter(func(o: Dictionary) -> bool: return o["id"] != "zone")
@@ -49,6 +52,7 @@ static func costruisci(p: PannelliPartita, da_timeout: bool, carriera: bool, pri
 		griglia.add_theme_constant_override("h_separation", int(SPAZIO))
 		griglia.add_theme_constant_override("v_separation", int(SPAZIO))
 		col.add_child(griglia)
+		col.add_child(dettaglio)
 		var carte: Dictionary = {}
 		for o in lista:
 			var lv: int = int(Tattica.SCHEME_LV[o["id"]])
@@ -61,7 +65,11 @@ static func costruisci(p: PannelliPartita, da_timeout: bool, carriera: bool, pri
 			carte[o["id"]] = b
 			var id: String = o["id"]
 			var quale: String = lato
+			var testo: String = Traduttore.tr_testo(str(o["name"])) + "  ·  " + Traduttore.tr_testo(str(o["desc"]))
+			if g.sch[lato] == id:
+				dettaglio.text = testo
 			b.pressed.connect(func() -> void:
+				dettaglio.text = testo
 				p.ses.comando("schema", [quale, id])
 				if carriera and CarrieraApp.attiva():
 					CarrieraApp.sv.d["scheme"] = g.sch.duplicate()
@@ -97,7 +105,7 @@ static func _stile_avversari(g: StatoPartita) -> String:
 static func _carta(o: Dictionary, colore: Color, desc: String, alto_vista: float) -> Button:
 	var b: Button = Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.tooltip_text = str(o["name"])
+	b.tooltip_text = Traduttore.tr_testo(desc)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.size_flags_vertical = Control.SIZE_FILL
 	var v: VBoxContainer = VBoxContainer.new()
@@ -109,11 +117,12 @@ static func _carta(o: Dictionary, colore: Color, desc: String, alto_vista: float
 	v.add_theme_constant_override("separation", 2)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(v)
-	v.add_child(IconaSchema.new(o["pos"], colore, clampf(alto_vista * 0.065, 22.0, 34.0)))
+	v.add_child(IconaSchema.new(o["pos"], colore, clampf(alto_vista * 0.105, 34.0, 54.0)))
 	var nome: Label = TemaPixel.etichetta(str(o["name"]), 16, Color.WHITE)
 	nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(nome)
-	if alto_vista > 420.0:   # PWA: sugli schermi bassi la descrizione non c'e' (@media max-height:420px)
+	if desc.begins_with("Richiede analista"):
 		var d: Label = TemaPixel.etichetta(desc, 15, TemaPixel.MUTE)
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(d)
@@ -124,6 +133,6 @@ static func _carta(o: Dictionary, colore: Color, desc: String, alto_vista: float
 
 
 static func _stile(b: Button, scelto: bool) -> void:
-	var s: StyleBoxFlat = TemaPixel.riquadro(TemaPixel.PANEL if scelto else TemaPixel.CHIP, Color.BLACK if scelto else TemaPixel.BORDO, 4 if scelto else 2, Vector2.ZERO)
+	var s: StyleBoxFlat = TemaPixel.riquadro(Color("#554726") if scelto else Color("#22324e"), TemaPixel.ACCENT if scelto else TemaPixel.LINE, 3 if scelto else 1, Vector2.ZERO)
 	for k in ["normal", "hover", "pressed", "disabled", "focus"]:
 		b.add_theme_stylebox_override(k, s)

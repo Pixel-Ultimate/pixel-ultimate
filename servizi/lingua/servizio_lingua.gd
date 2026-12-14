@@ -40,6 +40,10 @@ static func dizionario(codice: String) -> Dictionary:
 			testi[chiave] = _semplice(segni, str(blocchi[k]))
 	var modelli: Array = (d.get("pat", []) as Array).duplicate()
 	_aggiungi_app(codice, testi, modelli)
+	# Nel gioco inglese lo stesso esito compare nella scena laterale e sul campo.
+	if codice == "en":
+		testi["Blocco in tuffo!"] = "LAYOUT D"
+		testi["Intercetto in tuffo!"] = "LAYOUT D"
 	return {"testi": testi, "modelli": modelli}
 
 

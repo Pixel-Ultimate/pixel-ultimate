@@ -5,6 +5,8 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Partita e Carriera**. Carte orizzontali per Rosa e Cambi, tabella con ruolo ed età, Mercato con prezzo e stipendio affiancati. Gli schemi mostrano la descrizione della scelta. Nel Club cambiano Attività di squadra, Record e Stagioni. Real Player mostra anche le carte di chi sta completando le partite di qualificazione. In inglese i tuffi difensivi riusciti mostrano «LAYOUT D».
+
 - **Categoria Mixed**. Nuova divisione accanto a Maschile e Femminile, in Carriera, Partita veloce e Torneo: Italia Mixed con Serie A e Serie B (30 club) e USA Mixed (48 club: girone unico da 8 partite, poi quarti fra le prime 8). Le squadre Mixed giocano solo tra loro. In campo 4 giocatori di un genere e 3 dell'altro, a turni (4 uomini nella prima meta, poi 4 donne per due mete, e così via); nei cambi si sostituisce solo con lo stesso genere. Le rose con meno di 7 giocatori di un genere sono completate con giocatori inventati.
 - **Punteggio e festa del titolo**. I numeri del punteggio non si tagliano più sugli schermi in cui la barra in alto era troppo bassa (tablet e alcuni telefoni). Nella festa del titolo la scritta dei campioni scende un po' e sta in una targa con il filo d'oro, come l'insegna del titolo.
 - **Gioco di squadra**. Prima di partire, i compagni controllano le corsie e i movimenti già avviati. I cutter agili possono fintare contro una marcatura stretta. Dal livello medio il lanciatore valuta anche chi potrà ricevere il passaggio successivo. La zona distribuisce le coperture e i difensori leggono gli incroci e gli scatti in meta. Contano Visione, tratti individuali, stile della squadra e difficoltà.
