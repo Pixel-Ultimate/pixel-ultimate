@@ -12,6 +12,10 @@ const FASCE := {"H": "#225c56", "C": "#805c24", "D": "#553977"}
 const FONDO := Color("#172840")
 
 
+var _contenuto: VBoxContainer
+var _larghezza := MISURA.x
+
+
 static func riepilogo(contenuto: Control) -> PanelContainer:
 	var base := PanelContainer.new()
 	base.add_theme_stylebox_override("panel", TemaPixel.riquadro(FONDO, Color.TRANSPARENT, 0, Vector2(6, 2)))
@@ -92,9 +96,18 @@ static func bollo_ovr(v: int, dimensione: int = 10) -> Label:
 	return l
 
 
+func larghezza_colonna(larghezza: float) -> void:
+	_larghezza = larghezza
+	_misura()
+
+
+func _misura() -> void:
+	custom_minimum_size = Vector2(_larghezza, MISURA.y).max(_contenuto.get_combined_minimum_size() + Vector2(4, 8))
+
+
 func _init(d: Dictionary, volto: Control) -> void:
 	custom_minimum_size = MISURA
-	size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	size_flags_horizontal = Control.SIZE_FILL
 	focus_mode = Control.FOCUS_NONE
 	tooltip_text = "%s · %d%%" % [d["nome"], roundi(d["cond"])]
 	for k in [["normal", FONDO], ["hover", FONDO.lightened(0.08)], ["pressed", FONDO.darkened(0.1)]]:
@@ -129,9 +142,9 @@ func _init(d: Dictionary, volto: Control) -> void:
 		scadenza.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sotto.add_child(scadenza)
 		tooltip_text += "\n" + Traduttore.tr_testo("Contratto in scadenza")
-	var misura := func() -> void: custom_minimum_size = MISURA.max(v.get_combined_minimum_size() + Vector2(4, 8))
-	v.minimum_size_changed.connect(misura)
-	misura.call()
+	_contenuto = v
+	v.minimum_size_changed.connect(_misura)
+	_misura()
 
 
 func _tasto_linea(testo: String, chiave: String, nome_linea: String, scelto: bool) -> Button:

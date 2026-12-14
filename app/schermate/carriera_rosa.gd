@@ -75,9 +75,14 @@ func _mostra() -> void:
 			lista.add_child(_riga(sv, ordine[i]))
 			return true, 8)
 		return
-	var griglia := GridContainer.new()
+	# Il flusso può restringersi fino a una carta senza imporre al pannello
+	# la somma delle larghezze della riga precedente quando cambiano i margini.
+	var griglia := HFlowContainer.new()
 	griglia.resized.connect(func() -> void:
-		griglia.columns = clampi(int((griglia.size.x + 6.0) / (CartaGiocatore.MISURA.x + 6.0)), 1, 4))
+		var larghezza := _larghezza_carta(griglia.size.x)
+		for figlio in griglia.get_children():
+			var carta := figlio as CartaGiocatore
+			carta.larghezza_colonna(larghezza))
 	griglia.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	griglia.add_theme_constant_override("h_separation", 6)
 	griglia.add_theme_constant_override("v_separation", 3)
@@ -86,11 +91,16 @@ func _mostra() -> void:
 		var i: int = ordine[indice]
 		var c: CartaGiocatore = SchedaGiocatore.carta(sv, sv.squad[i])
 		c.name = "carta%d" % i
-		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		c.larghezza_colonna(_larghezza_carta(griglia.size.x))
 		c.pressed.connect(_scheda.bind(sv, i))
 		c.linea_premuta.connect(_linea.bind(sv, sv.squad[i]))
 		griglia.add_child(c)
 		return true, 8)
+
+
+static func _larghezza_carta(spazio: float) -> float:
+	var colonne := clampi(int((spazio + 6.0) / (CartaGiocatore.MISURA.x + 6.0)), 1, 4)
+	return maxf(CartaGiocatore.MISURA.x, floorf((spazio + 6.0) / colonne) - 6.0)
 
 
 func _torna() -> void:
