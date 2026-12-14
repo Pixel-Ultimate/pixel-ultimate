@@ -161,10 +161,33 @@ func _disegna_omini() -> void:
 			p.px(_pie(140) - 3, fp - 23, 7, 2, "#e8c36a")
 			p.px(_pie(140) - 3, fp - 22, 7, 1, "#c0392b")
 		"finta":
-			_omino(180, 100, KIT_BLU, 0, 1, {"view": 2, "ab": 1, "h": [[4, -7], [-4, -7]], "lg": [[-2, 0], [2, 0]]})
-			p.px(170.0 / SCALA, 44.0 / SCALA, 10, 7, "#f4f1e6")   # la foto: un omino al bilanciere
-			p.px(171.0 / SCALA, 45.0 / SCALA, 8, 5, "#8fd0ff")
-			p.px(173.0 / SCALA, 48.0 / SCALA, 4, 1, "#161a2b")
+			_selfie(p)
+
+
+func _selfie(p: Pittore) -> void:
+	# Le mani della posa normale sono i punti di presa dei due oggetti.
+	_omino(180, 104, KIT_BLU, 0, 1, {"view": 2, "ab": 1, "h": [[6, 3], [-7, -2]], "lg": [[-2, 0], [2, 0]]})
+	var pelle: String = str(_look(0)["skin"])
+	var bordo: String = "#14192d"
+	# Telefono all’altezza del viso, con il pollice sul bordo.
+	p.px(35, 5, 5, 7, bordo)
+	p.px(36, 6, 3, 5, "#48cfce")
+	p.px(36, 6, 1, 2, "#223955")
+	p.px(38, 10, 1, 1, pelle)
+	p.px(33, 3, 1, 5, "#fff3a6")
+	p.px(31, 5, 5, 1, "#fff3a6")
+	p.px(33, 5, 1, 1, "#ffffff")
+	# Manubrio sollevato, dita chiuse intorno alla barra.
+	p.px(51, 12, 5, 5, bordo)
+	p.px(51, 15, 3, 2, pelle)
+	p.px(53, 13, 2, 3, pelle)
+	p.px(50, 11, 8, 3, bordo)
+	p.px(51, 12, 6, 1, "#dce6f6")
+	for x in [50, 56]:
+		p.px(x, 10, 2, 5, bordo)
+		p.px(x, 11, 1, 3, "#586983")
+		p.px(x, 11, 1, 1, "#a8bad4")
+	p.px(53, 11, 2, 3, pelle)
 
 
 ## Il pixel logico (la vignetta e' disegnata a 1/SCALA) piu' vicino a una coordinata di vignetta.
@@ -345,11 +368,38 @@ func _ferie() -> void:
 
 
 func _finta() -> void:
-	_r(0, 0, LARGHEZZA, ALTEZZA, Color("#6d5a7a"))
-	_r(0, 92, LARGHEZZA, 20, Color("#3d3047"))
-	_r(220, 52, 90, 44, Color("#8a6f9a"))   # il divano
-	_r(220, 40, 90, 14, Color("#a089b0"))
-	draw_circle(Vector2(100, 40), 16, Color("#ffd23f", 0.9))   # la finestra col sole: fuori e' giorno, lui non e' in palestra
-	for p: Vector2 in [Vector2(80, 24), Vector2(300, 24)]:
-		draw_line(p + Vector2(-5, 0), p + Vector2(5, 0), Color("#ffd23f"), 3.0)
-		draw_line(p + Vector2(0, -5), p + Vector2(0, 5), Color("#ffd23f"), 3.0)
+	_r(0, 0, LARGHEZZA, ALTEZZA, Color("#ae8190"))
+	_r(0, 80, 360, 8, Color("#794c60"))
+	_r(0, 88, 360, 24, Color("#644052"))
+	_r(120, 96, 120, 12, Color("#c26761"))
+	_r(128, 100, 104, 4, Color("#eea969"))
+	# Finestra, cielo notturno, luna e tende.
+	_r(20, 8, 76, 52, Color("#53394d"))
+	_r(24, 12, 68, 44, Color("#273862"))
+	draw_circle(Vector2(70, 28), 10, Color("#fff1bb"))
+	draw_circle(Vector2(74, 25), 9, Color("#273862"))
+	_r(36, 20, 4, 4, Color.WHITE)
+	_r(46, 34, 3, 3, Color.WHITE)
+	_r(52, 12, 4, 44, Color("#e8bf9f"))
+	_r(16, 56, 84, 5, Color("#f2c99e"))
+	for x in [12, 88]:
+		_r(x, 6, 12, 58, Color("#733958"))
+		_r(x + 4, 8, 4, 52, Color("#b84865"))
+	# Comodino e abat-jour.
+	_r(82, 68, 36, 28, Color("#512f3b"))
+	_r(86, 72, 28, 12, Color("#cd805d"))
+	_r(96, 76, 8, 4, Color("#ffde90"))
+	_r(98, 50, 4, 18, Color("#663e42"))
+	_r(90, 42, 20, 12, Color("#ffd079"))
+	_r(86, 50, 28, 6, Color("#fff2ac"))
+	# Letto con testiera, cuscino e coperta a righe.
+	_r(336, 35, 12, 65, Color("#583845"))
+	_r(248, 76, 96, 14, Color("#583845"))
+	_r(248, 88, 10, 12, Color("#583845"))
+	_r(248, 60, 88, 20, Color("#ffedcf"))
+	_r(300, 48, 32, 12, Color("#fffaeb"))
+	_r(304, 44, 24, 4, Color("#fffaeb"))
+	_r(244, 56, 52, 30, Color("#286783"))
+	_r(244, 56, 52, 9, Color("#66c3ca"))
+	for x in [252, 280]:
+		_r(x, 56, 4, 30, Color("#9fe4df"))

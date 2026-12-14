@@ -136,6 +136,7 @@ func test_litigio_gravissimo_cede_un_giocatore() -> void:
 	var rosa: int = sv.squad.size()
 	var cassa: int = sv.cash
 	Litigi.dopo_partita(sv, ctx)
+	var numero: int = sv.d["lit"]["numero"]
 	uguale("gravissimo: alla prima partita nessuna cessione improvvisa", rosa, sv.squad.size())
 	var critico: Array = (sv.d["alerts"] as Array).filter(func(a: Dictionary) -> bool: return str(a["txt"]).begins_with("Situazione critica"))
 	ok("...ma un avviso critico importante che dice chi verrebbe ceduto", critico.size() == 1 and Js.vero(critico[0].get("imp")))
@@ -145,6 +146,9 @@ func test_litigio_gravissimo_cede_un_giocatore() -> void:
 	uguale("senza pace, alla seconda partita il club cede uno dei due", rosa - 1, sv.squad.size())
 	ok("...e la decisione del litigio finito si chiude", not (sv.d["alerts"] as Array).any(func(a: Dictionary) -> bool: return a.get("act") == "lite" and Posta.al_open(sv, a)))
 	ok("...e incassa solo una parte del suo valore", sv.cash > cassa and Litigi.attivo(sv) == null)
+	uguale("stesso numero fino alla chiusura", numero, sv.d["esitoLite"]["numero"])
+	uguale("incasso effettivo", sv.cash - cassa, sv.d["esitoLite"]["incasso"])
+	uguale("cessione automatica gratuita", 0, sv.d["esitoLite"]["spesa"])
 	ok("la cessione genera un avviso importante", (sv.d["alerts"] as Array).any(func(a: Dictionary) -> bool:
 		return Js.vero(a.get("imp")) and str(a["txt"]).contains("il club cede")))
 
@@ -179,6 +183,7 @@ func test_interventi_nel_litigio() -> void:
 	Litigi.intervieni(sv, "mediazione")
 	sv.d["played"] = sv.int0("played") + 1
 	Litigi.intervieni(sv, "mediazione")
+	uguale("spese cumulative", cassa - sv.cash, sv.d["lit"]["spesa"])
 	vicino("gli interventi non azzerano mai il rischio", Litigi.AIUTO_MAX, Litigi.aiuto(sv))
 	for t in [0, 1]:
 		var lieve: StatoCarriera = _carriera()
@@ -261,6 +266,7 @@ func test_serie_negativa_di_lancio() -> void:
 		var ancora: bool = q.cold
 		sim.lanci.register_throw(q, true, "")
 		ok("con affiatamento %d servono %d lanci riusciti per uscirne" % [int(chem[0]), int(chem[1])], ancora and not q.cold)
+	sim.chiudi()
 
 
 func test_morale_alto_in_carriera() -> void:

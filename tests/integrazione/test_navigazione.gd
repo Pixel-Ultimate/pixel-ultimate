@@ -72,6 +72,13 @@ func test_caricamento_e_ritorno() -> void:
 	uguale("la cache ha un tetto", Navigazione.LIMITE_CACHE, Navigazione._cache.size())
 	ok("la risorsa meno recente esce dalla cache", not Navigazione._cache.has("prova0"))
 	ok("anche la scena di partita viene rimossa dalla cache quando è meno recente", not Navigazione._cache.has(Navigazione.PARTITA))
+	Navigazione._richiesta = "prova3"
+	Navigazione._notification(Node.NOTIFICATION_OS_MEMORY_WARNING)
+	uguale("la memoria ridotta protegge la richiesta in corso", ["prova3"], Navigazione._ordine)
+	Navigazione._prevedo("res://app/schermate/main.tscn")
+	ok("la memoria ridotta sospende le previsioni", Navigazione._previsti.is_empty())
+	Navigazione._richiesta = ""
+	Navigazione._memoria_ridotta = false
 	Navigazione._cache.clear()
 	Navigazione._ordine.clear()
 	Navigazione._previsti.clear()

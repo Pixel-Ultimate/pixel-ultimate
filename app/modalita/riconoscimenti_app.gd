@@ -15,6 +15,7 @@ static func carriera(sv: StatoCarriera, comp: String) -> bool:
 	var d: String = difficolta(sv)
 	if not Riconoscimenti.dai(registro, comp, d, sv.team, sv.season, ora()):
 		return false
+	Riconoscimenti.completa_podio_e_difficolta(registro)
 	RegistroRiconoscimenti.salva(registro)
 	Notizie.news(sv, "Nuovo riconoscimento: %s · %s. Lo trovi nel menu iniziale." % [Riconoscimenti.def(comp)["name"], Forza.CAR_DIFF[d]["name"]])
 	return true

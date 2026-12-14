@@ -13,6 +13,7 @@ static var attuale: Dictionary = {}
 static var percorso: String = PERCORSO
 ## Il messaggio dell'ultima partita registrata (lo mostra il tabellone).
 static var messaggio: String = ""
+static var errore_salvataggio: Error = OK
 
 
 static func nome_turno(n: int) -> String:
@@ -81,7 +82,7 @@ static func crea(rng: Rng, team: String, dimensione: int, tipo: String, d: int, 
 	for g in gruppi(team, tipo):
 		pool.append_array(_mescola(rng, g[0]))
 	var primo: Array = [team] + pool.slice(0, dimensione - 1)
-	attuale = {"team": team, "size": dimensione, "d": d, "len": lunghezza if [7, 11, 15].has(lunghezza) else Campo.MATCH_TARGET, "rounds": [_mescola(rng, primo)], "res": [], "st": "play", "champ": ""}
+	attuale = {"team": team, "size": dimensione, "d": d, "len": Durata.len_ok(lunghezza), "rounds": [_mescola(rng, primo)], "res": [], "st": "play", "champ": ""}
 	salva()
 
 
@@ -122,7 +123,7 @@ static func _simula_turno(rng: Rng, t: Array, su: int = -1, so: int = -1) -> Arr
 
 
 ## PWA: tnRecord(win, su, so). Registra la tua partita (giocata o simulata) e fa avanzare il torneo; ritorna il messaggio.
-static func registra(rng: Rng, vinta: bool, su: int, so: int) -> String:
+static func registra(rng: Rng, vinta: bool, su: int, so: int, salva_subito: bool = true) -> String:
 	var t: Array = turno_corrente()
 	var prossimi: Array = _simula_turno(rng, t, su, so)
 	var msg: String
@@ -142,7 +143,8 @@ static func registra(rng: Rng, vinta: bool, su: int, so: int) -> String:
 		attuale["rounds"].append(prossimi)
 		msg = "Si avanza: %s contro %s." % [nome_turno(prossimi.size()).to_lower(), avversario()]
 	messaggio = msg
-	salva()
+	if salva_subito:
+		salva()
 	return msg
 
 
@@ -156,30 +158,35 @@ static func simula_la_tua(rng: Rng) -> Dictionary:
 	return {"vinta": vinta, "su": r["a"], "so": r["b"], "messaggio": registra(rng, vinta, r["a"], r["b"]), "contro": b}
 
 
-static func salva() -> void:
+static func salva() -> Error:
 	if attuale.is_empty():
-		Salvataggi.elimina(percorso)   # «nuovo torneo»: lo decide il giocatore
-		return
-	Salvataggi.scrivi("torneo", percorso, attuale, SALVATAGGIO_V)
+		return nuovo()
+	errore_salvataggio = Salvataggi.scrivi("torneo", percorso, attuale, SALVATAGGIO_V)
+	return errore_salvataggio
 
 
 ## Rilegge il torneo; un file con club che non esistono piu' si scarta (come tnOk).
-static func carica() -> void:
-	attuale = {}
+static func carica() -> Error:
+	if errore_salvataggio != OK:
+		return errore_salvataggio
 	var letto: Dictionary = Salvataggi.leggi("torneo", percorso, SALVATAGGIO_V)
 	if not letto["ok"] or not (letto["contenuto"] is Dictionary):
-		return
+		if Salvataggi.esiste(percorso):
+			return ERR_FILE_CANT_READ
+		attuale = {}
+		return OK
 	var d: Dictionary = Salvataggi.interi(letto["contenuto"])
 	var noti: Array = club()
+	attuale = {}
 	if not (d.get("rounds") is Array) or not noti.has(str(d.get("team", ""))):
-		return
+		return ERR_INVALID_DATA
 	for r in d["rounds"]:
 		for n in r:
 			if not noti.has(str(n)):
-				return
+				return ERR_INVALID_DATA
 	d["size"] = int(d.get("size", 8))
 	d["d"] = int(d.get("d", 0))
-	d["len"] = int(d.get("len", 7))
+	d["len"] = Durata.len_salvata(int(d.get("len", Campo.MATCH_TARGET)))
 	var res: Array = []
 	for r in d.get("res", []):
 		var rr: Array = []
@@ -188,8 +195,14 @@ static func carica() -> void:
 		res.append(rr)
 	d["res"] = res
 	attuale = d
+	if letto["avviso"] != "":
+		messaggio = letto["avviso"]
+	return OK
 
 
-static func nuovo() -> void:
-	attuale = {}
-	salva()
+static func nuovo() -> Error:
+	var e: Error = Salvataggi.elimina(percorso)
+	if e == OK:
+		attuale = {}
+		errore_salvataggio = OK
+	return e

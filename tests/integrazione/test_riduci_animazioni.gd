@@ -52,3 +52,28 @@ func test_partita_e_festa() -> void:
 	p.queue_free()
 	await albero.process_frame
 	Animazioni.forzato = -1
+
+
+func test_campioni_replay() -> void:
+	var sim: MatchSim = MatchSim.new()
+	var replay: ReplayMeta = ReplayMeta.new(sim)
+	sim.g.mode = "banner"
+	sim.g.banner = {"t": 5.0}
+	var fr: Array = []
+	for i in 49:
+		fr.append({"t": 2.0 + i / 30.0})
+	for hz in [30, 60, 90, 120]:
+		replay.on = {"fr": fr, "t": 0.0}
+		var esatto: bool = true
+		for i in range(ceili(ReplayMeta.RP_DUR * hz) + 2):
+			var passo: Dictionary = replay.applica(1.0 / hz)
+			var tt: float = fr[0]["t"] + replay.on["t"]
+			var j: int = 0
+			while j + 1 < fr.size() and fr[j + 1]["t"] <= tt:
+				j += 1
+			var b: Variant = fr[j + 1] if j + 1 < fr.size() else null
+			var f: float = (tt - fr[j]["t"]) / (b["t"] - fr[j]["t"]) if b != null else 0.0
+			esatto = esatto and is_same(passo["a"], fr[j]) and is_same(passo["b"], b) and passo["f"] == f
+		ok("stessi campioni e interpolazione a %d Hz anche al riavvio" % hz, esatto)
+	replay.chiudi()
+	sim.chiudi()

@@ -90,6 +90,7 @@ func test_versione_futura_e_migrazioni() -> void:
 	Salvataggi.scrivi("carriera", P, {"n": 1}, 3)
 	var r: Dictionary = Salvataggi.leggi("carriera", P, 2)
 	ok("versione futura: rifiutata, non sostituita da una copia", not r["ok"] and r["futuro"] and r["errore"] != "")
+	ok("la scrittura non sovrascrive una versione futura", Salvataggi.scrivi("carriera", P, {"n": 2}, 2) != OK and Salvataggi.leggi("carriera", P, 2)["futuro"])
 	_pulisci()
 	Salvataggi.scrivi("carriera", P, {"squadra": "Grem"}, 1)
 	var mig: Dictionary = {
@@ -106,6 +107,21 @@ func test_versione_futura_e_migrazioni() -> void:
 	_pulisci()
 
 
+func test_rotazione_fallita() -> void:
+	_pulisci()
+	uguale("prepara il salvataggio prima del guasto", OK, Salvataggi.scrivi("carriera", P, {"n": 1}, 1))
+	var blocco: String = ProjectSettings.globalize_path(P + ".bak1")
+	uguale("la destinazione della copia è occupata", OK, DirAccess.make_dir_absolute(blocco))
+	var errore: Error = Salvataggi.scrivi("carriera", P, {"n": 2}, 1)
+	var r: Dictionary = Salvataggi.leggi("carriera", P, 1)
+	ok("se la copia fallisce resta il principale precedente", errore != OK and r["ok"] and r["origine"] == "principale" and r["contenuto"]["n"] == 1)
+	DirAccess.remove_absolute(blocco)
+	uguale("tolto il blocco si può ritentare", OK, Salvataggi.scrivi("carriera", P, {"n": 2}, 1))
+	var copia: Dictionary = Salvataggi.leggi_copia("carriera", P, 1)
+	ok("la copia conserva il valore prima del guasto", copia["ok"] and copia["contenuto"]["n"] == 1)
+	_pulisci()
+
+
 ## I file campione della versione 1 (tests/salvataggi/fixture/v1/) si leggono sempre: se un formato cambia senza migrazione, qui si rompe.
 func test_campioni_versione_1() -> void:
 	var r: Dictionary = Salvataggi.leggi("impostazioni", "res://tests/salvataggi/fixture/v1/impostazioni.json", ServizioImpostazioni.SALVATAGGIO_V)
@@ -114,3 +130,15 @@ func test_campioni_versione_1() -> void:
 	Allenamento.carica()
 	ok("campione dei progressi v1 letto da Allenamento", Allenamento.progressi["lv"] == 3 and Allenamento.progressi["best"]["pass"] == 12 and typeof(Allenamento.progressi["lv"]) == TYPE_INT)
 	Allenamento.percorso = Allenamento.PERCORSO
+
+
+func test_compatto_stessa_impronta() -> void:
+	_pulisci()
+	var dati: Dictionary = {"squad": [{"st": 50.0, "campioni": [0.1 + 0.2, 1.0 / 7.0, -8.0, 0, "à\"}"]}], "ok": true}
+	var normale: Dictionary = JSON.parse_string(Salvataggi.prepara("carriera", dati, 1))
+	var compatto: String = Salvataggi.prepara("carriera", dati, 1, "build\"}", true)
+	uguale("la scrittura compatta ha la stessa impronta", normale["sha256"], JSON.parse_string(compatto)["sha256"])
+	uguale("il file compatto passa la verifica prima della rotazione", OK, Salvataggi.scrivi_preparato("carriera", P, compatto, 1))
+	var r: Dictionary = Salvataggi.leggi("carriera", P, 1)
+	ok("il formato compatto conserva i dati esatti", r["ok"] and Js.interi(r["contenuto"]) == Js.interi(dati))
+	_pulisci()

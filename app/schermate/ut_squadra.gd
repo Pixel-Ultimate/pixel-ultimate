@@ -3,6 +3,8 @@ extends GuscioSchermata
 ## Rosa di Ultimate Team a carte o in tabella. Dal dettaglio si gestiscono il posto da titolare, la vendita e i potenziamenti.
 
 static var vista: String = "carte"
+var _righe := CostruzioneProgressiva.new()
+var _scorrimento: ScrollContainer
 var _msg: String = ""
 
 
@@ -17,13 +19,14 @@ func _ready() -> void:
 	migliori.pressed.connect(func() -> void:
 		UtApp.ut["manual"] = false
 		UltimateTeam.auto(UtApp.ut)
-		UtApp.salva()
-		_mostra())
+		salva_e_continua(UtApp.salva, _mostra))
 	_testata.add_child(migliori)
+	add_child(_righe)
 	_mostra()
 
 
 func _mostra() -> void:
+	var posizione: int = _scorrimento.scroll_vertical if is_instance_valid(_scorrimento) else 0
 	svuota()
 	var ut: Dictionary = UtApp.ut
 	var col: Array = ut["col"]
@@ -47,6 +50,7 @@ func _mostra() -> void:
 	if _msg != "":
 		corpo.add_child(TemaPixel.etichetta(_msg, 15, TemaPixel.AVVISO))
 	var scorri: ScrollContainer = ScrollContainer.new()
+	_scorrimento = scorri
 	scorri.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scorri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	corpo.add_child(scorri)
@@ -54,12 +58,18 @@ func _mostra() -> void:
 	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scorri.add_child(lista)
 	var indici: Array = _ordinati(col)
+	# Al ritorno servono subito tutte le righe per ripristinare lo scorrimento.
+	if posizione == 0 and indici.size() > 20:
+		_righe.avvia(indici.size(), func(k: int) -> bool:
+			lista.add_child(_giocatore(ut, indici[k]))
+			return true, 8)
+		return
+	if _righe.in_corso():
+		_righe.avvia(0, Callable())
 	for i in indici:
 		lista.add_child(_giocatore(ut, i))
-	if col.any(func(p: Dictionary) -> bool: return Js.vero(p.get("isNew"))):
-		for p in col:
-			p["isNew"] = false
-		UtApp.salva()
+	if posizione > 0:
+		scorri.set_deferred("scroll_vertical", posizione)
 
 
 func _ordinati(col: Array) -> Array:
@@ -107,7 +117,14 @@ func _giocatore(ut: Dictionary, i: int) -> SchedaScelta:
 		var sfondo: Color = TemaPixel.CHIP if modo == "normal" else TemaPixel.CHIP.lightened(0.08)
 		b.add_theme_stylebox_override(modo, TemaPixel.riquadro(sfondo, bordo, 2))
 	_senza_tocco(interno)
-	b.pressed.connect(_dettaglio.bind(i))
+	b.pressed.connect(func() -> void:
+		if Js.vero(p.get("isNew")):
+			p["isNew"] = false
+			salva_e_continua(UtApp.salva, func() -> void:
+				_mostra()
+				_dettaglio(i))
+		else:
+			_dettaglio(i))
 	return b
 
 
@@ -156,9 +173,9 @@ func _dettaglio(i: int) -> void:
 	titolare.name = "titolare"
 	titolare.pressed.connect(func() -> void:
 		_msg = UltimateTeam.titolare(ut, i)
-		UtApp.salva()
-		_mostra()
-		_dettaglio(i))
+		salva_e_continua(UtApp.salva, func() -> void:
+			_mostra()
+			_dettaglio(i)))
 	var valore: int = int(UltimateTeam.UT_SELL[CarteUt.ut_rar(int(p["ovr"]))[1]])
 	var vendi: Button = _azione(azioni, "Vendi (+%d)" % valore)
 	vendi.name = "vendi_giocatore"
@@ -168,8 +185,7 @@ func _dettaglio(i: int) -> void:
 	vendi.pressed.connect(func() -> void:
 		conferma("Vendere %s?" % p["n"], "Ricevi %d gettoni." % valore, "Vendi", true, func() -> void:
 			_msg = UltimateTeam.scarta(ut, i)
-			UtApp.salva()
-			_mostra()))
+			salva_e_continua(UtApp.salva, _mostra)))
 	var potenzia: Button = _azione(azioni, "Potenzia")
 	potenzia.name = "potenzia_giocatore"
 	potenzia.disabled = UltimateTeam.up_lock(ut)
@@ -204,8 +220,8 @@ func _potenziamenti(i: int) -> void:
 		b.pressed.connect(func() -> void:
 			conferma(str(linea["n"]), "Prezzo %d gettoni." % c, "Potenzia", false, func() -> void:
 				_msg = UltimateTeam.potenzia(ut, i, l)
-				UtApp.salva()
-				_mostra()
-				_dettaglio(i)))
+				salva_e_continua(UtApp.salva, func() -> void:
+					_mostra()
+					_dettaglio(i))))
 	var indietro: Button = _azione(v, "Indietro")
 	indietro.pressed.connect(_dettaglio.bind(i))

@@ -4,6 +4,7 @@ extends RefCounted
 ## Tutto cio' che nella PWA era una variabile globale vive qui: niente stato condiviso tra partite. I sistemi (movimento, IA, lanci...) sono classi
 ## con un riferimento a questa (docs/ARCHITETTURA.md); a fine partita `chiudi()` scioglie i riferimenti.
 
+var dati_iniziali: Dictionary = {}   # contesto della sola partita sospendibile
 var g: StatoPartita = StatoPartita.new()   # G
 var t: Array = [[], []]                    # T: t[0] la tua squadra (stessi oggetti di sq), t[1] l'avversaria
 var sq: Array = []                         # SQ: la rosa della sessione (tutti i giocatori, anche in panchina)

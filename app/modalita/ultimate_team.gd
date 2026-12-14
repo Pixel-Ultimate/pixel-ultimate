@@ -4,6 +4,7 @@ extends RefCounted
 ## e il passaggio tra le tre modalita': torneo contro il computer, Real player e Superpoteri. La logica e' in `dominio/ultimate_team/`, il salvataggio in `ArchivioUt`.
 
 static var ut: Dictionary = {}
+static var errore_salvataggio: Error = OK
 static var _rng: Rng = null
 ## Il servizio online (Real player e Superpoteri) e la sfida scelta (avversario + squadra scaricata) per la partita che sta per cominciare.
 static var online: UtOnline = _online_dell_app()
@@ -22,26 +23,42 @@ static func _online_dell_app() -> UtOnline:
 	return o
 
 
-## Il catalogo dei giocatori veri: nelle build arriva già calcolato (CalcoliPronti) e si legge in un thread; senza file si costruisce
-## a passi come prima (CarteUt.prepara). Vero quando è pronto. Le schermate la chiamano a ogni fotogramma finché serve.
-static func prepara_catalogo(quanti: int) -> bool:
-	if CarteUt.pronto():
-		return true
-	if not _catalogo_cercato:
-		_catalogo_cercato = true
-		var commit: String = CalcoliPronti.commit_build()   # letto qui: il thread non tocca stati condivisi
-		_lettura_catalogo = WorkerThreadPool.add_task(func() -> void: _catalogo_letto = CalcoliPronti.catalogo(commit), false, "catalogo di Ultimate Team")
-		return false
+## Avvia la sola lettura già all'ingresso, in parallelo con il primo disegno.
+static func avvia_catalogo() -> void:
+	if _catalogo_cercato or CarteUt.pronto():
+		return
+	_catalogo_cercato = true
+	var commit: String = CalcoliPronti.commit_build()
+	if commit == CalcoliPronti.SENZA_BUILD:
+		return
+	_lettura_catalogo = WorkerThreadPool.add_task(func() -> void: _catalogo_letto = CalcoliPronti.catalogo(commit), false, "catalogo di Ultimate Team")
+	var albero: SceneTree = Engine.get_main_loop() as SceneTree
+	if albero != null:
+		albero.root.tree_exiting.connect(_raccogli_catalogo, CONNECT_ONE_SHOT)
+
+
+static func _raccogli_catalogo() -> void:
 	if _lettura_catalogo >= 0:
-		if not WorkerThreadPool.is_task_completed(_lettura_catalogo):
-			return false
 		WorkerThreadPool.wait_for_task_completion(_lettura_catalogo)
 		_lettura_catalogo = -1
 		CarteUt.usa_catalogo(_catalogo_letto)
 		_catalogo_letto = []
-		if CarteUt.pronto():
+
+
+## Un'attesa del disco non consuma il budget degli altri lavori della schermata.
+static func attende_catalogo() -> bool:
+	if _lettura_catalogo >= 0:
+		if not WorkerThreadPool.is_task_completed(_lettura_catalogo):
 			return true
-	return CarteUt.prepara(quanti)
+		_raccogli_catalogo()
+	return false
+
+
+static func prepara_catalogo(quanti: int) -> bool:
+	avvia_catalogo()
+	if attende_catalogo():
+		return false
+	return CarteUt.pronto() or CarteUt.prepara(quanti)
 
 
 static func rng() -> Rng:
@@ -55,34 +72,44 @@ static func caricata() -> bool:
 
 
 ## PWA: utUse(rp, hm). Passa a una modalita': salva quella caricata e legge l'altra dal suo salvataggio. rp = Real player, hm = Superpoteri.
-static func usa(rp: bool, hm: bool) -> void:
+static func usa(rp: bool, hm: bool) -> Error:
 	var rp2: bool = rp or hm
 	if caricata() and bool(ut.get("rp", false)) == rp2 and bool(ut.get("hm", false)) == hm:
-		ArchivioUt.aggiorna_cosmetici(ut)
-		return
-	if caricata():
-		salva()
-	ut = ArchivioUt.carica(rp2, hm, rng())
+		if errore_salvataggio != OK:
+			return salva()
+		return ArchivioUt.aggiorna_cosmetici(ut)
+	if caricata() and salva() != OK:
+		return errore_salvataggio
+	var nuova: Dictionary = ArchivioUt.carica(rp2, hm, rng())
+	if nuova.is_empty():
+		return ERR_FILE_CANT_READ
+	ut = nuova
+	return OK
 
 
 ## PWA: utSave().
-static func salva() -> void:
-	if caricata():
-		ArchivioUt.salva(ut)
+static func salva() -> Error:
+	errore_salvataggio = ArchivioUt.salva(ut) if caricata() else ERR_UNCONFIGURED
+	return errore_salvataggio
 
 
 ## PWA: utEnter(). Entrando nel torneo contro il computer la prima volta: il primo pacchetto e il primo torneo.
-static func entra() -> void:
+static func entra() -> Error:
 	UltimateTeam.enter(ut)
-	salva()
+	return salva()
 
 
 ## PWA: uoEnter(hm). Entrando in Real player o Superpoteri: la squadra e il profilo di quella modalita'; la prima volta arriva il pacchetto iniziale.
-static func entra_online(eroi: bool) -> void:
-	usa(true, eroi)
+static func entra_online(eroi: bool) -> Error:
+	var e: Error = usa(true, eroi)
+	if e != OK:
+		return e
 	online.dai_badge = Callable(RiconoscimentiApp, "mese")   # il badge del mese chiuso entra nei Riconoscimenti
-	online.usa_profilo(eroi)
-	online.entra(ut)
+	e = online.usa_profilo(eroi)
+	if e != OK:
+		return e
+	errore_salvataggio = online.entra(ut)
+	return errore_salvataggio
 
 
 ## La schermata «di casa» della modalita' caricata: da li' si va alla squadra, al Negozio, all'equipaggiamento e li' si torna (il torneo contro il computer o Real player/Superpoteri).
@@ -93,3 +120,4 @@ static func casa() -> String:
 ## Dimentica lo stato in memoria (senza toccare i file).
 static func chiudi() -> void:
 	ut = {}
+	errore_salvataggio = OK

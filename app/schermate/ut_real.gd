@@ -6,6 +6,7 @@ extends GuscioSchermata
 
 static var _ultimo_riallineamento: int = 0
 var _versione_ricerca: int = 0
+var _bozza: String = ""
 var _nome: LineEdit
 var _sinistra: VBoxContainer
 
@@ -49,8 +50,11 @@ func _riallinea() -> void:
 
 
 func _mostra() -> void:
-	svuota()
 	var onl: UtOnline = UtApp.online
+	if onl.errore_salvataggio != OK:
+		errore_archivio(salva_e_continua.bind(onl.salva_profilo, _mostra))
+		return
+	svuota()
 	var ut: Dictionary = UtApp.ut
 	var spento: bool = not onl.configurato()
 	var ha: bool = not (ut["col"] as Array).is_empty() and (ut["sel"] as Array).size() == 7
@@ -75,6 +79,8 @@ func _mostra() -> void:
 		riga.add_theme_constant_override("separation", 8)
 		_nome = LineEdit.new()
 		_nome.max_length = 16
+		_nome.text = _bozza
+		_nome.text_changed.connect(func(t: String) -> void: _bozza = t)
 		_nome.placeholder_text = "Il tuo nome (2-16 lettere)"
 		_nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_nome.custom_minimum_size = Vector2(0, 44)
@@ -125,6 +131,12 @@ func _mostra() -> void:
 	var testo: String = "Nessuna connessione: %s ha bisogno di internet. Il resto del gioco funziona anche offline." % onl.modo() if (rete_ko and onl.msg == "") else (onl.msg if onl.msg != "" else ("Risultato in attesa di sincronizzazione." if (not p.is_empty() and p["dirty"]) else ""))
 	if testo != "":
 		_destra_testo(destra, testo, TemaPixel.ACCENT)
+	if not p.is_empty() and p["dirty"] and testo != "Risultato in attesa di sincronizzazione.":
+		_destra_testo(destra, "Risultato in attesa di sincronizzazione.", TemaPixel.AVVISO)
+	if rete_ko and onl.msg != "":
+		_destra_testo(destra, "Nessuna connessione", TemaPixel.AVVISO)
+	if not spento:
+		_destra_testo(destra, "Il gioco controlla la rosa di un altro giocatore. Abbandonare conta come sconfitta.", TemaPixel.MUTE)
 
 
 func _premi_partita(destra: VBoxContainer) -> void:
@@ -170,8 +182,11 @@ func _vai(nome: String, disegno: String, titolo: String, sotto: String, scena: S
 
 ## PWA: renderObj. Gli obiettivi di oggi e della settimana.
 func _obiettivi() -> void:
-	var colonna: VBoxContainer = finestra("Obiettivi", "")
 	var st: Dictionary = UtApp.online.obiettivi_aggiornati()
+	if st.is_empty():
+		errore_archivio(_obiettivi, true, chiudi_finestra)
+		return
+	var colonna: VBoxContainer = finestra("Obiettivi", "")
 	for per in [["d", "Obiettivi di oggi"], ["w", "Della settimana"]]:
 		colonna.add_child(_intestazione_pixel(per[1]))
 		for o in ClassificaUt.UTO_OBJ:
@@ -313,6 +328,7 @@ func _conferma_nome() -> void:
 		_mostra()
 		return
 	var nm: String = ClassificaUt.uto_name(_nome.text if _nome != null else "")
+	_bozza = nm
 	if nm.length() < 2:
 		onl.msg = "Il nome deve avere almeno 2 lettere."
 		_mostra()
@@ -324,7 +340,9 @@ func _conferma_nome() -> void:
 	_mostra()
 	var r: Dictionary = await onl.scegli_nome(nm, UtApp.ut)
 	onl.busy = false
-	if r["ok"]:
+	if onl.errore_salvataggio != OK:
+		onl.msg = ""
+	elif r["ok"]:
 		onl.msg = "Nome salvato: %s." % nm
 	elif onl.p.is_empty():
 		onl.msg = Firebase.messaggio_errore(r, onl.modo())
@@ -363,6 +381,10 @@ func _inizia() -> void:
 				_mostra()
 	var r: Dictionary = await onl.sincronizza(ut)
 	if not corrente.call():
+		return
+	if onl.errore_salvataggio != OK:
+		onl.msg = ""
+		fine.call()
 		return
 	if not r["ok"]:
 		onl.msg = Firebase.messaggio_errore(r["e"], onl.modo())
@@ -407,6 +429,9 @@ func _inizia() -> void:
 ## PWA: uoLaunch(o, ros). La partita comincia.
 func _lancia(o: Dictionary, ros: Array) -> void:
 	UtApp.online.busy = false
+	_mostra()   # dopo un caricamento annullato il comando è di nuovo utilizzabile
+	if UtApp.online.errore_salvataggio != OK:
+		return
 	Navigazione.apri(Navigazione.PARTITA, func() -> void:
 		UtApp.sfida = {"opp": o, "ros": ros}
 		PartitaApp.ut_attivo = true

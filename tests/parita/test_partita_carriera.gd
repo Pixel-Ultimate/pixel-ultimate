@@ -38,6 +38,7 @@ func test_avvio_partita_di_carriera() -> void:
 		var g: StatoPartita = sim.g
 		if not res[2]["pronta"]:
 			male.append(q + "partita non preparata")
+			sim.chiudi()
 			continue
 		var mio: Dictionary = {"wind": g.wind, "wx": g.wx, "target": g.target, "lvl": g.lvl, "oppPlus": g.opp_plus, "xtr": g.xtr, "hint": g.hint, "routes": g.routes, "duo": g.duo, "vn": g.vn, "sch": g.sch,
 				"lines": g.lines, "injK": g.inj_k, "formB": g.form_b, "myName": g.my_name, "oppName": g.opp_name, "matchLabel": g.match_label, "inMatch": g.in_match, "recorded": g.recorded,
@@ -57,6 +58,7 @@ func test_avvio_partita_di_carriera() -> void:
 			altre.push_front(d)
 		if not altre.is_empty():
 			male.append(q + " | ".join(altre))
+		sim.chiudi()
 	ok("avvio di una partita di carriera identico alla PWA (%d carriere)" % r["casi"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))
 
 

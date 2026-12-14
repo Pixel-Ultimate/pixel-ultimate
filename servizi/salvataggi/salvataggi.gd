@@ -25,20 +25,23 @@ static func codifica(v: Variant) -> Variant:
 	return _codifica(v, {})
 
 
-static func _codifica(v: Variant, decimali: Dictionary[float, Variant]) -> Variant:
+static func _codifica(v: Variant, decimali: Dictionary[float, Variant], normalizza: bool = false) -> Variant:
 	if v is Dictionary:
 		var d: Dictionary = {}
 		for k in v:
-			d[k] = _codifica(v[k], decimali)
+			d[k] = _codifica(v[k], decimali, normalizza)
 		return d
 	if v is Array:
 		var a: Array = []
 		for x in v:
-			a.append(_codifica(x, decimali))
+			a.append(_codifica(x, decimali, normalizza))
 		return a
 	if v is float:
 		var f: float = v
 		var finito: bool = is_finite(f)
+		# Stessa rappresentazione di Js.interi per il documento compatto.
+		if normalizza and finito and f == floorf(f) and absf(f) < 9007199254740992.0:
+			return int(f)
 		if finito:
 			var precedente: Variant = decimali.get(f)
 			if precedente != null:
@@ -89,58 +92,91 @@ static func _assoluto(percorso: String) -> String:
 
 ## Scrive un salvataggio in modo atomico. versione = SALVATAGGIO_V del tipo. Ritorna OK o l'errore.
 static func scrivi(tipo: String, percorso: String, contenuto: Variant, versione: int, app: String = "", compatto: bool = false) -> Error:
-	DirAccess.make_dir_recursive_absolute(_assoluto(percorso).get_base_dir())
+	return scrivi_preparato(tipo, percorso, prepara(tipo, contenuto, versione, app, compatto), versione)
+
+
+## La ricevuta e il file finale condividono la stessa serializzazione.
+static func prepara(tipo: String, contenuto: Variant, versione: int, app: String = "", compatto: bool = false) -> String:
+	var involucro: Dictionary = {"formato": FORMATO, "tipo": tipo, "v": versione, "app": app, "salvato": int(Time.get_unix_time_from_system() * 1000.0)}
+	if compatto:
+		# Il contenuto canonico serve sia all'impronta sia al file. Evita una
+		# seconda copia dell'intera carriera e una seconda serializzazione.
+		var corpo: String = JSON.stringify(_codifica(contenuto, {}, true), "", true)
+		involucro["sha256"] = corpo.sha256_text()
+		var intestazione: String = JSON.stringify(involucro, "", true)
+		return intestazione.trim_suffix("}") + ',"contenuto":' + corpo + "}\n"
 	var cod: Variant = codifica(contenuto)
-	var involucro: Dictionary = {"formato": FORMATO, "tipo": tipo, "v": versione, "app": app, "salvato": int(Time.get_unix_time_from_system() * 1000.0), "sha256": impronta(cod), "contenuto": cod}
-	var testo: String = JSON.stringify(involucro, "" if compatto else "\t", true) + "\n"
+	involucro["sha256"] = impronta(cod)
+	involucro["contenuto"] = cod
+	return JSON.stringify(involucro, "\t", true) + "\n"
+
+
+static func scrivi_preparato(tipo: String, percorso: String, testo: String, versione: int, da_ricevuta_verificata: bool = false) -> Error:
+	var esito: Error = DirAccess.make_dir_recursive_absolute(_assoluto(percorso).get_base_dir())
+	if esito != OK:
+		return esito
 	var tmp: String = percorso + ".tmp"
 	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return FileAccess.get_open_error()
-	f.store_string(testo)
+	var scritto: bool = f.store_string(testo)
+	f.flush()
+	esito = f.get_error()
 	f.close()
-	# verifica: il file scritto si rilegge e ha la stessa impronta
-	var letto: Dictionary = _leggi_file(tmp, tipo, false)
-	if not letto["ok"] or letto["sha256"] != involucro["sha256"]:
+	if not scritto or esito != OK:
+		return ERR_FILE_CANT_WRITE
+	# Confronta tutti i byte, involucro compreso. Per i documenti appena generati e
+	# già riletti nella ricevuta basta questo confronto. Al riavvio si verifica anche il JSON.
+	var sha_file: String = testo.sha256_text()
+	var valido: bool = FileAccess.get_sha256(tmp) == sha_file
+	if valido and not da_ricevuta_verificata:
+		var letto: Dictionary = _leggi_file(tmp, tipo, false)
+		valido = letto["ok"] and letto["v"] == versione
+	if not valido:
 		DirAccess.remove_absolute(_assoluto(tmp))
 		return ERR_FILE_CORRUPT
-	if FileAccess.file_exists(percorso) and not _principale_valido(percorso, tipo):
-		# il principale e' rotto: non deve prendere il posto di una copia buona. Si tiene da parte come .rotto (l'ultimo soltanto) per poterlo guardare.
-		if FileAccess.file_exists(percorso + ".rotto"):
-			DirAccess.remove_absolute(_assoluto(percorso + ".rotto"))
-		DirAccess.rename_absolute(_assoluto(percorso), _assoluto(percorso + ".rotto"))
 	if FileAccess.file_exists(percorso):
-		# rotazione: .bak2 -> .bak3, .bak1 -> .bak2, file -> .bak1 (la copia piu' vecchia si perde: se ne tengono COPIE)
-		for n in range(COPIE, 1, -1):
-			var da: String = _percorso_copia(percorso, n - 1)
-			if FileAccess.file_exists(da):
-				if FileAccess.file_exists(_percorso_copia(percorso, n)):
-					DirAccess.remove_absolute(_assoluto(_percorso_copia(percorso, n)))
-				DirAccess.rename_absolute(_assoluto(da), _assoluto(_percorso_copia(percorso, n)))
-		if FileAccess.file_exists(_percorso_copia(percorso, 1)):
-			DirAccess.remove_absolute(_assoluto(_percorso_copia(percorso, 1)))
-		DirAccess.rename_absolute(_assoluto(percorso), _assoluto(_percorso_copia(percorso, 1)))
-	var esito: Error = DirAccess.rename_absolute(_assoluto(tmp), _assoluto(percorso))
+		esito = _conserva_precedente(percorso, tipo, versione)
+		if esito != OK:
+			DirAccess.remove_absolute(_assoluto(tmp))
+			return esito
+	esito = DirAccess.rename_absolute(_assoluto(tmp), _assoluto(percorso))
 	if esito == OK:
-		var sha_file: String = testo.sha256_text()
 		_mutex_file_verificati.lock()
 		_file_verificati.erase(percorso)
 		if _file_verificati.size() >= LIMITE_FILE_VERIFICATI:
 			_file_verificati.erase(_file_verificati.keys()[0])
-		_file_verificati[percorso] = [tipo, sha_file]
+		_file_verificati[percorso] = [tipo, sha_file, versione]
 		_mutex_file_verificati.unlock()
 	return esito
 
 
 ## Un file già verificato si riconosce dai byte effettivi. Se sono cambiati,
 ## si controlla l'involucro prima di ammetterlo tra le copie.
-static func _principale_valido(percorso: String, tipo: String) -> bool:
+static func _conserva_precedente(percorso: String, tipo: String, versione: int) -> Error:
 	_mutex_file_verificati.lock()
 	var noto: Array = _file_verificati.get(percorso, [])
 	_mutex_file_verificati.unlock()
+	var precedente: int
 	if not noto.is_empty() and noto[0] == tipo and FileAccess.get_sha256(percorso) == noto[1]:
-		return true
-	return bool(_leggi_file(percorso, tipo, false)["ok"])
+		precedente = noto[2]
+	else:
+		var r: Dictionary = _leggi_file(percorso, tipo, false)
+		if not r["ok"]:
+			return DirAccess.copy_absolute(_assoluto(percorso), _assoluto(percorso + ".rotto"))
+		precedente = r["v"]
+	if precedente > versione:
+		return ERR_UNAVAILABLE
+	if DirAccess.dir_exists_absolute(_assoluto(_percorso_copia(percorso, 1))):
+		return ERR_FILE_CANT_WRITE
+	for n in range(COPIE, 1, -1):
+		var da: String = _percorso_copia(percorso, n - 1)
+		if FileAccess.file_exists(da):
+			var e: Error = DirAccess.rename_absolute(_assoluto(da), _assoluto(_percorso_copia(percorso, n)))
+			if e != OK:
+				return e
+	# Il principale resta al suo posto fino alla sostituzione atomica con il temporaneo.
+	return DirAccess.copy_absolute(_assoluto(percorso), _assoluto(_percorso_copia(percorso, 1)))
 
 
 ## Legge e controlla un file: {ok, errore, v, sha256, contenuto, futuro}. «futuro» = creato da una versione piu' recente (non si tocca).
@@ -227,10 +263,13 @@ static func esiste(percorso: String) -> bool:
 
 
 ## Cancella il salvataggio e le sue copie (solo su richiesta esplicita del giocatore).
-static func elimina(percorso: String) -> void:
-	for p in [percorso, percorso + ".tmp", percorso + ".rotto"] + range(1, COPIE + 1).map(func(n: int) -> String: return _percorso_copia(percorso, n)):
+static func elimina(percorso: String) -> Error:
+	for p in [percorso + ".tmp", percorso + ".rotto"] + range(COPIE, 0, -1).map(func(n: int) -> String: return _percorso_copia(percorso, n)) + [percorso]:
 		if FileAccess.file_exists(p):
-			DirAccess.remove_absolute(_assoluto(p))
+			var e: Error = DirAccess.remove_absolute(_assoluto(p))
+			if e != OK:
+				return e
+	return OK
 
 
 ## Dopo la lettura JSON i numeri sono tutti decimali: i valori con parte intera esatta tornano `int` (la logica sta in Js.interi, nel nucleo, cosi' la usa anche il dominio).

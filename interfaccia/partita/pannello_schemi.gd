@@ -36,7 +36,7 @@ static func costruisci(p: PannelliPartita, da_timeout: bool, carriera: bool, pri
 	var nota: String = Traduttore.tr_testo("Timeout: il nuovo schema d'attacco vale da subito." if da_timeout else ("In questa meta difendi: scegli lo schema difensivo." if ruolo == "def" else ("In questa meta attacchi: scegli lo schema d'attacco." if ruolo == "att" else "Restano quelli scelti finché non li cambi.")))
 	col.add_child(_nota(nota if stile == "" else "%s %s" % [nota, Traduttore.tr_testo(stile)]))
 	var tab: Dictionary = Dati.tabella("grafica")
-	var livello: int = CarrieraApp.sv.staff_lv("ana") if CarrieraApp.attiva() else 0
+	var livello: int = CarrieraApp.sv.staff_lv("ana") if carriera and CarrieraApp.attiva() else 0
 	for lato in ["att", "def"]:
 		if ruolo != "both" and ruolo != lato:
 			continue
@@ -74,9 +74,7 @@ static func costruisci(p: PannelliPartita, da_timeout: bool, carriera: bool, pri
 	piede.alignment = BoxContainer.ALIGNMENT_END
 	var fatto: Button = TemaPixel.pulsante("Fatto", "go")
 	fatto.custom_minimum_size = Vector2(145, 40)
-	fatto.pressed.connect(func() -> void:
-		p.ses.comando("fine_timeout" if da_timeout else "chiudi_finestra")
-		p._chiudi())
+	fatto.pressed.connect(p.chiudi_scelta.bind(fatto, da_timeout))
 	piede.add_child(fatto)
 	col.add_child(piede)
 

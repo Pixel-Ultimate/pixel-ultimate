@@ -280,7 +280,7 @@ func dive_prog(g: StatoPartita, q: GiocatoreSim) -> float:
 	if dv == null:
 		return 0.0
 	var tk: float = float(g.tick)
-	if dv.get("end") != null:
+	if dv.get("end") != null and tk >= float(dv["end"]):
 		var r: float = (tk - float(dv["end"]) - 0.45) / 0.6
 		if r >= 1.0:
 			return 0.0

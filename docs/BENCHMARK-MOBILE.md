@@ -58,6 +58,49 @@ La tabella TSV ricompone gli intervalli di tutte le finestre della stessa visita
 
 Annotare sulle tracce native i passaggi della matrice. Per il controllo desktop automatizzato di stadi, riempimento e meteo usare anche `misura-menu.gd` con `partita --giri=2 --stadio=5 --meteo=2 --riempimento=100 --fotogrammi=600 --profila-prestazioni` dopo `--`. Per le schermate usare i percorsi e i comandi elencati nell’[audit mobile precedente](PRESTAZIONI-AUDIT-MOBILE.md). Le misure automatiche C3 escludono replay e scene laterali.
 
+### Barra di salti e tuffi
+
+Tenere attiva l’opzione «Salti, tuffi e replay». Confrontare separatamente il salto da fermo, il salto in corsa, il tuffo singolo e quello conteso negli stadi 1 e 5. Con `--per-fase` leggere gli intervalli di `scena_laterale` e annotare sulla traccia quando si muove la barra e quando inizia l’esito. Confrontare p95 e numero di intervalli oltre 16,67 e 33,33 ms. La misura ordinaria C3 disattiva sia le scene sia, nelle versioni precedenti, le catture diagnostiche.
+
+Il 13/12/2026 abbiamo confrontato `16feed3` e la stessa versione senza segnalazioni, con Godot 4.7.2 su Linux x86-64 (AMD EPYC 9V74, senza schermo). Abbiamo ripetuto sei volte le otto combinazioni con sole, stadio pieno e passo di 1/60 s. Durante i 97 fotogrammi di movimento della barra, il registro richiedeva 16 immagini per scena, scese a zero dopo la rimozione. Per simulare la lettura dello schermo abbiamo duplicato in memoria un’immagine RGBA8 di 480 × 216 pixel e usato il ridimensionamento del registro a 420 × 189. La mediana dei tempi mediani delle catture nelle 48 prove era 2,05 ms. La prova esclude l’attesa della GPU. Per misurare la fluidità effettiva occorre confrontare gli APK sullo stesso telefono.
+
+#### Costo delle tribune
+
+Per ripetere la misura degli script di disegno in uno stadio di livello 5 pieno, usare `misura-stacchi.gd` del ramo in prova. Il disegno dei cartelloni era compreso in quello delle tribune fino a #257. Ora lo strumento somma anche il tempo della fascia separata. Dalla radice del progetto eseguire
+
+```sh
+godot --headless --path . --import
+godot --headless --path . --fixed-fps 60 --script res://tools/grafica/misura-stacchi.gd
+```
+
+Le righe `STACCO` separano il primo disegno, la barra e l’esito. `barra_ms` comprende anche i due strati disegnati a parte, prato e sfondo. `di_cui_sfondo_ms` è la quota dello sfondo già inclusa nel totale. Il salto da fermo permette di verificare il caso in cui lo sfondo rimane fermo.
+
+Su Linux con Godot 4.7.2 senza schermo, quattro serie con ordine alternato e altri test in esecuzione hanno dato questi tempi indicativi. Entrambe le versioni includono la modifica #255 e la rimozione delle segnalazioni. Ogni valore è la mediana delle quattro mediane di `barra_ms` su 97 fotogrammi per scena.
+
+| Scena | Meteo | Prima | Con i calcoli per fila |
+| --- | --- | ---: | ---: |
+| Tuffo conteso | Sole | 12,23 ms | 8,45 ms |
+| Salto in corsa | Sole | 10,51 ms | 7,34 ms |
+| Tuffo conteso | Pioggia | 10,68 ms | 7,29 ms |
+| Salto in corsa | Pioggia | 11,07 ms | 8,11 ms |
+
+#### Scorrimento di tribune e cartelloni, riuso delle pose
+
+Confronto con #257 (`8ca9b4f`) su Linux x86-64, Godot 4.7.2 senza schermo, quattro serie alternate per versione con altri test in esecuzione. Per ogni combinazione si riportano la mediana delle quattro mediane di `barra_ms` e la mediana dei quattro p95. Ogni prova copre 97 fotogrammi della barra in uno stadio di livello 5 pieno, con passo fisso di 1/60 s.
+
+| Scena | Meteo | Mediana #257 | Mediana nuova | p95 #257 | p95 nuovo |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Tuffo conteso | Sole | 7,48 ms | 4,50 ms | 9,35 ms | 6,02 ms |
+| Salto in corsa | Sole | 7,37 ms | 4,29 ms | 9,39 ms | 6,04 ms |
+| Salto da fermo | Sole | 2,33 ms | 1,54 ms | 2,89 ms | 2,26 ms |
+| Tuffo singolo | Sole | 6,05 ms | 3,66 ms | 8,62 ms | 5,43 ms |
+| Tuffo conteso | Pioggia | 7,53 ms | 4,13 ms | 11,54 ms | 5,71 ms |
+| Salto in corsa | Pioggia | 7,56 ms | 4,30 ms | 9,25 ms | 5,90 ms |
+| Salto da fermo | Pioggia | 2,29 ms | 1,59 ms | 2,68 ms | 2,49 ms |
+| Tuffo singolo | Pioggia | 5,17 ms | 3,62 ms | 8,27 ms | 5,46 ms |
+
+Il primo disegno precede la barra e resta variabile. Nel primo tuffo conteso la mediana di `primo_ms` passa da 44,15 a 35,02 ms con il sole e da 22,05 a 25,83 ms con la pioggia. La prova misura il lavoro degli script. GPU, presentazione sul display e risposta al tocco richiedono la prova dell'APK sul dispositivo. Verificare anche la scelta a 30 FPS e il ritorno al limite del campo dopo la presa.
+
 ## Attribuire i picchi
 
 - **Rendering e presentazione.** Il diario misura il tempo monotono fra segnali `frame_post_draw` di Godot. Per Android usare Perfetto con scheduling, frequenze, tracce del buffer grafico e FrameTimeline quando il layer dell’app è coperto. FrameTimeline richiede Android 12 o successivo e la documentazione segnala un limite per SurfaceView. Verificare che gli eventi della superficie del gioco siano presenti prima di pubblicare tempi di presentazione. Su iOS usare Instruments sul render loop e sulle tracce disponibili per il backend attivo. [Perfetto FrameTimeline](https://perfetto.dev/docs/data-sources/frametimeline) · [Apple, Understanding hitches in your app](https://developer.apple.com/documentation/xcode/understanding-hitches-in-your-app)
@@ -84,3 +127,11 @@ Una sessione su Godot 4.7.2, Compatibility e llvmpipe è partita da un profilo t
 | 3 | 540,7 | 531,4 | 2,4 | 6,8 |
 
 Celle e posti hanno assorbito tra il 92% e il 98% del tempo misurato in ciascuna ricostruzione. Il carico concorrente sul computer e l’uso di un renderer software limitano l’interpretazione dei valori assoluti. La prima verifica su telefono deve stabilire se la stessa fase pesa sul thread principale e in quale fotogramma cade rispetto alla presentazione.
+
+## Simula meta e Salta difesa
+
+Con Godot 4.7.2, dalla radice dopo l'importazione, eseguire `godot --headless --path . --script res://tools/diagnostica/misura-possessi.gd -- 2000`. La prova usa due rose di livello 60 e alterna le quattro difficoltà. Per la meta alterna anche chi riceve. Per la difesa si parte dal disco in mano agli avversari. I tempi riguardano il comando, esclusi il disegno, il salvataggio e l'attesa del fotogramma successivo.
+
+Il 14/12/2026 su Linux senza schermo, con altri test attivi, 2.000 mete hanno richiesto 2,03 ms di mediana, 5,97 ms al p95 e 22,89 ms al massimo. Per 2.000 difese i rispettivi valori sono 1,45 ms, 3,05 ms e 20,21 ms. Non sono tempi misurati su Android.
+
+Nei primi 200 semi confrontati con il motore di #259 la mediana del comando per una meta passa da 924,6 a 2,25 ms in una prova separata. In media i lanci passano da 7,71 a 7,46, le perdite di possesso da 1,39 a 1,42 e i blocchi da 0,89 a 0,88. Chi riceve il pull segna nel 55% e nel 57% dei casi. Il campione serve a individuare scostamenti macroscopici e non dimostra l'equilibrio su tutte le rose.

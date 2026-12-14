@@ -18,6 +18,8 @@ func test_posto_e_dimensione_dei_pulsanti() -> void:
 	ok("«medi» e' la misura di prima, le altre sono in scala", tb == 54.0 and PulsanteGioco.lato(vista.y, 0) == 46.0 and PulsanteGioco.lato(vista.y, 4) == 62.0, str(tb))
 	var scatto: Vector2 = PulsanteGioco.centro("sprint", vista, tb, {})
 	var blocco: Vector2 = PulsanteGioco.centro("throw", vista, tb, {})
+	var personalizzati: Dictionary = PulsanteGioco.disposizione(Vector2(844, 390), 62, {"hammer": [0.18, 0.88]}, {"bottom": 20}, false)
+	ok("il tuffo lascia libera la marcatura", personalizzati["hammer"].y + 31 < 390 - 20 - 44)
 	var tuffo: Vector2 = PulsanteGioco.centro("hammer", vista, tb, {})
 	ok("scatto nell'angolo, poi handblock e tuffo a sinistra", scatto == Vector2(793, 351) and blocco == Vector2(727, 351) and tuffo == Vector2(663, 351), "%s %s %s" % [scatto, blocco, tuffo])
 	ok("un posto scelto vale in frazioni dello schermo", PulsanteGioco.centro("sprint", vista, tb, {"sprint": [0.5, 0.5]}) == Vector2(422, 195))
@@ -46,6 +48,9 @@ func test_scheda_comandi() -> void:
 	if editor != null:
 		editor.sposta("sprint", editor.size * Vector2(0.25, 0.5))
 		ok("il pulsante spostato si salva in frazioni", (imp.ottieni("posizioni") as Dictionary).get("sprint") == [0.25, 0.5], str(imp.ottieni("posizioni")))
+		var mano: Control = editor.find_child("posto_throw", true, false)
+		editor.sposta("sprint", mano.position + mano.size / 2)
+		ok("trascinare sopra un altro comando conserva il posto precedente", imp.ottieni("posizioni")["sprint"] == [0.25, 0.5])
 		var riletto: ServizioImpostazioni = ServizioImpostazioni.new()
 		riletto.percorso = imp.percorso
 		riletto.carica()
@@ -84,3 +89,65 @@ func test_dimensione_dell_interfaccia() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://prova_comandi.json"))
 	imp.percorso = dove
 	imp.valori = prima
+
+
+func test_frequenza_durante_la_presa() -> void:
+	var menu: int = Engine.max_fps
+	var imp: ServizioImpostazioni = ServizioImpostazioni.new()
+	var meteo: Meteo = Meteo.new(Pittore.new(RegistroDisegno.new()), CameraPartita.new())
+	for scelta: int in [0, 1, 2]:
+		imp.valori["frequenza"] = scelta
+		var adattatore: PrestazioniMobile = PrestazioniMobile.new(meteo, imp)
+		albero.root.add_child(adattatore)
+		var massimo: int = Engine.max_fps
+		var campo: int = mini(massimo, 30)
+		Engine.max_fps = campo
+		adattatore.scena_laterale(true)
+		adattatore.scena_laterale(true)
+		adattatore._adatta()
+		uguale("la barra ritenta fino a 60 rispettando la scelta %d" % scelta, mini(massimo, 60), Engine.max_fps)
+		adattatore.scena_laterale(false)
+		uguale("al rientro si mantiene il limite adattato", campo, Engine.max_fps)
+		Engine.max_fps = massimo
+		adattatore.scena_laterale(true)
+		uguale("la barra mantiene anche le frequenze superiori", massimo, Engine.max_fps)
+		adattatore.free()
+		uguale("uscendo dalla scena si ripristina il menu", menu, Engine.max_fps)
+	imp.free()
+
+
+func test_limiti_dispositivo() -> void:
+	for hz in [30, 60, 90, 120, 144]:
+		uguale("frequenza massima %d" % hz, mini(hz, 120), PrestazioniMobile.limite(2, hz))
+	uguale("display sconosciuto", 60, PrestazioniMobile.limite(2, -1))
+	uguale("risparmio", 30, PrestazioniMobile.limite(0, 120))
+	for vista: Vector2 in [Vector2(640, 320), Vector2(844, 390), Vector2(1024, 768)]:
+		var lato: float = PulsanteGioco.lato(vista.y, 4)
+		var zona: Rect2 = Rect2(60, 54, vista.x - 100, vista.y - 69).grow(-lato / 2)
+		var punti: Dictionary = PulsanteGioco.disposizione(vista, lato, {}, {"left": 60, "right": 40, "bottom": 15})
+		for k in punti:
+			ok("il pulsante evita il notch", zona.has_point(punti[k]))
+			for altro in punti:
+				if altro != k:
+					ok("nessuna sovrapposizione", punti[k].distance_to(punti[altro]) >= lato)
+
+
+func test_lingue_mobile() -> void:
+	var guida: String = JSON.stringify([TestiManuale.schede_guida(), TestiManuale.capitoli()]).to_lower()
+	for termine in ["tastiera", "mouse", "controller", "wasd", "maiusc"]:
+		ok("la guida mobile non richiede " + termine, not guida.contains(termine))
+	var app: Dictionary = ServizioLingua._testi_app()
+	for tipo in ["testi", "ricchi"]:
+		var mancanti: Array = []
+		for k in app[tipo]:
+			var v: Array = app[tipo][k]
+			if v.size() != 3 or v.any(func(t: String) -> bool: return t.strip_edges().is_empty()):
+				mancanti.append(k)
+		ok("traduzioni complete " + tipo, mancanti.is_empty(), str(mancanti))
+	for lingua in ServizioLingua.COLONNE:
+		ServizioLingua.applica(lingua)
+		for frase in ["Vai al campo", "Non inviare", "Riduci movimento"]:
+			ok("testo tradotto " + lingua + " " + frase, Traduttore.tr_testo(frase) != frase)
+		for frase in TestiManuale.PARAGRAFI_NUOVI.values():
+			ok("guida tradotta " + lingua, ServizioLingua.ricco(frase) != "" or (not frase.contains("<") and Traduttore.tr_testo(frase) != frase), frase)
+	ServizioLingua.applica("it")

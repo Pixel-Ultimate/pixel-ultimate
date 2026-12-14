@@ -27,6 +27,7 @@ var ddrag: Variant = null
 ## Una scena può ricevere la mira del gesto normale con il tempo di gioco fermo.
 var lancio_scena: Callable
 var tempo_scena: float = 0.0
+var scatti: Dictionary = {}
 var aim_pid: int = -1
 var ham_t: float = -9.0
 var tk_pid: int = -1   # superpoteri: il dito che guida il disco del telecinetico
@@ -42,7 +43,19 @@ func _g() -> StatoPartita:
 
 
 ## Il gesto in corso si dimentica (ganci.azzera_input, pausa, timeout).
+func avvia_scatto(id: int) -> void:
+	scatti[id] = true
+	ses.comando("tieni", [true])
+
+
+func occupato() -> bool:
+	return drag != null or ddrag != null or tk_pid >= 0 or not scatti.is_empty() or _g().hold
+
+
 func azzera() -> void:
+	if not scatti.is_empty():
+		scatti.clear()
+		ses.comando("tieni", [false])
 	drag = null
 	ddrag = null
 	aim_pid = -1
@@ -84,9 +97,11 @@ func sl_dist(l: float) -> float:
 
 
 ## PWA: pointerdown sul campo.
-func giu(id: int, pos: Vector2) -> void:
+func giu(id: int, pos: Vector2, centro_leva: Variant = null) -> void:
 	var g: StatoPartita = _g()
 	if tk_ok():
+		if tk_pid >= 0 and tk_pid != id:
+			return
 		tk_pid = id
 		_tele(pos)
 		return
@@ -105,13 +120,17 @@ func giu(id: int, pos: Vector2) -> void:
 		return
 	var sprint_now: bool = g.flight != null and Js.vero(g.flight.get("sparo")) and g.sprint != null and g.pull == null
 	if sprint_now:
-		ses.comando("tieni", [true])   # sparo in volo: tieni premuto per far scattare il tuo corridore
+		avvia_scatto(id)   # sparo in volo: tieni premuto per far scattare il tuo corridore
 	var in_dif: bool = ses.comandi.in_defense()
 	if in_dif and not g.auto and not ses.sim.defman():
 		return
 	if in_dif and not g.auto:   # difesa manuale: il dito guida il difensore cerchiato
 		if ddrag == null:
-			ddrag = {"o": pos, "f": pos, "pid": id, "t0": float(g.tick), "mv": false}
+			var origine: Vector2 = centro_leva if centro_leva != null else pos
+			ddrag = {"o": origine, "f": pos, "pid": id, "t0": float(g.tick), "mv": false}
+			if centro_leva != null:
+				ddrag["leva"] = true
+				muovi(id, pos)
 		return
 	if sprint_now:
 		return
@@ -156,7 +175,8 @@ func muovi(id: int, pos: Vector2) -> void:
 		ddrag["f"] = pos
 		var v: Vector2 = pos - ddrag["o"]
 		var l: float = v.length()
-		if l > 12.0:
+		var soglia: float = 6.0 if ddrag.get("leva", false) else 12.0
+		if l > soglia:
 			ddrag["mv"] = true
 			ses.comando("dir_difesa", [v.x / l, v.y / l])
 		elif ddrag["mv"]:
@@ -186,9 +206,10 @@ func su(id: int, pos: Vector2) -> void:
 		return
 	if drag != null and id != aim_pid:
 		drag["pids"].erase(id)
-	ses.comando("tieni", [false])
+	if scatti.erase(id) and scatti.is_empty():
+		ses.comando("tieni", [false])
 	if ddrag != null and id == ddrag["pid"]:
-		if not ddrag["mv"] and float(g.tick) - ddrag["t0"] < 0.35:
+		if not ddrag.get("leva", false) and not ddrag["mv"] and float(g.tick) - ddrag["t0"] < 0.35:
 			var w: Vector2 = _world(pos)
 			ses.comando("prendi", [w.x, w.y])
 		ddrag = null
@@ -221,9 +242,11 @@ func annulla(id: int) -> void:
 		return
 	if drag != null and id != aim_pid:
 		drag["pids"].erase(id)
-	ddrag = null
-	ses.comando("dir_difesa", [null])
-	ses.comando("tieni", [false])
+	if ddrag != null and id == ddrag["pid"]:
+		ddrag = null
+		ses.comando("dir_difesa", [null])
+	if scatti.erase(id) and scatti.is_empty():
+		ses.comando("tieni", [false])
 	if id == aim_pid and drag != null:
 		drag = null
 		aim_pid = -1

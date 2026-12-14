@@ -6,6 +6,7 @@ extends RefCounted
 var cine: Callable = Callable()
 var toast: Callable = Callable()
 var menu: Callable = Callable()
+var meta_decisiva: Callable = Callable()   # il punteggio è definitivo, prima dell'esultanza
 var over: Callable = Callable()
 var vibe: Callable = Callable()
 var injury: Callable = Callable()

@@ -31,6 +31,8 @@ var ultimo_replay: Variant = null      # cio' che la grafica disegna al posto de
 ## A fine partita (recordFinishedMatch, ramo della carriera): la modalita' registra da se' la partita (segna G.recorded, rimette la forma, scrive G.finish).
 ## Predefinito (non collegato): la partita veloce, che non cambia nulla.
 var alla_fine: Callable = Callable()
+## Dopo la registrazione, una sola volta. Il pannello (a_over) aspetta l'esultanza.
+var a_risultato: Callable = Callable()
 ## Chiamato con la PWA HOOKS.newMatch, dopo che il replay si e' svuotato (per la grafica).
 var a_nuova_partita: Callable = Callable()
 ## I messaggi del motore per l'interfaccia (HOOKS.toast e HOOKS.over della PWA), dopo la parte che cambia lo stato: (testo, benefit, ex) e ().
@@ -38,8 +40,6 @@ var a_toast: Callable = Callable()
 var a_over: Callable = Callable()
 ## HOOKS.injury: a fine meta ci sono infortunati in campo (lista dei giocatori): la sessione ferma il campo (G.schemeOpen) e l'interfaccia apre i cambi.
 var a_injury: Callable = Callable()
-## Chiamato a ogni passo del motore, prima di calcolarlo (sgRecord della PWA, per «Segnala un problema»). Solo lettura.
-var a_passo: Callable = Callable()
 ## Verso in cui la grafica disegna il giocatore (p.fc della PWA, scritto dal disegno): serve solo all'animazione del tuffo. Predefinito 1.
 var verso: Callable = Callable()
 
@@ -57,6 +57,7 @@ func _init(partita: MatchSim) -> void:
 	sim.ganci.cine = stacco.inizia
 	sim.ganci.new_match = _nuova_partita
 	sim.ganci.toast = _toast
+	sim.ganci.meta_decisiva = _fine_partita
 	sim.ganci.over = _over
 	sim.ganci.injury = _injury
 	if sim.g.tick == null:
@@ -114,8 +115,6 @@ func fotogramma(dt: float, fonte: Object) -> void:
 		stacco.aggiorna(dt)
 	else:
 		resto = sim.punto.advance_simulation(resto, dt, _passo)
-	if g.mode == "banner" and maxf(g.score[0], g.score[1]) >= g.target:
-		_fine_partita()
 	if not Js.vero(g.primi):
 		replay.controlla()
 	ultimo_replay = replay.applica(dt)
@@ -126,23 +125,29 @@ func _passo(step: float) -> bool:
 	var g: StatoPartita = sim.g
 	if not Js.vero(g.primi):
 		replay.registra(step)
-	if a_passo.is_valid():
-		a_passo.call(step)
 	sim.punto.update(step)
 	return g.paused != true and not g.scheme_open and g.mode != "cine"
 
 
 ## PWA: recordFinishedMatch (08-schemi-fine-partita.js), la parte comune: il risultato si registra una volta sola e la forma torna quella vera.
+func registra_se_decisa() -> void:
+	var g: StatoPartita = sim.g
+	if not g.recorded and maxf(g.score[0], g.score[1]) >= g.target:
+		_fine_partita()
+
+
 func _fine_partita() -> void:
 	var g: StatoPartita = sim.g
 	if not g.in_match or g.recorded == true:
 		return
 	if alla_fine.is_valid():
 		alla_fine.call()   # prima che G.recorded sia vero: la carriera lo controlla e altrimenti non registrerebbe nulla
-		return
-	g.recorded = true
-	sim.prep.restore_form()
-	g.finish = {"msg": MESSAGGIO_PARTITA_VELOCE, "grow": [], "mny": "", "hurt": [], "title": null}
+	else:
+		g.recorded = true
+		sim.prep.restore_form()
+		g.finish = {"msg": MESSAGGIO_PARTITA_VELOCE, "grow": [], "mny": "", "hurt": [], "title": null}
+	if a_risultato.is_valid():
+		a_risultato.call()
 
 
 ## PWA: HOOKS.toast (20-ui/01-base-camera.js), la parte che scrive nello stato: chi prende in tuffo resta a terra (p.dv), chi prende in salto
@@ -205,13 +210,14 @@ func chiudi() -> void:
 	sim.ganci.cine = Callable()
 	sim.ganci.new_match = Callable()
 	sim.ganci.toast = Callable()
+	sim.ganci.meta_decisiva = Callable()
 	sim.ganci.over = Callable()
 	sim.ganci.injury = Callable()
 	a_injury = Callable()
 	a_toast = Callable()
 	a_over = Callable()
+	a_risultato = Callable()
 	verso = Callable()
-	a_passo = Callable()
 	for sistema in [comandi, stacco, replay]:
 		sistema.chiudi()
 	comandi.replay = null

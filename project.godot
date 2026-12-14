@@ -35,6 +35,7 @@ window/size/viewport_height=390
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
+window/ios/allow_high_refresh_rate=true
 
 [rendering]
 

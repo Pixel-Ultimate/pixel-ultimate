@@ -9,7 +9,7 @@ var _prima_preparazione: int
 
 ## Il catalogo delle carte si prepara dopo il primo disegno, mentre si sceglie come giocare.
 func _prepara_catalogo() -> int:
-	if Engine.get_process_frames() < _prima_preparazione or (not Precocita.pronta() and Navigazione.precocita_in_corso()):
+	if Engine.get_process_frames() < _prima_preparazione or UtApp.attende_catalogo() or (not CarteUt.pronto() and not Precocita.pronta() and Navigazione.precocita_in_corso()):
 		return LavoriInterfaccia.Esito.ATTESA
 	return LavoriInterfaccia.Esito.FINITO if UtApp.prepara_catalogo(1) else LavoriInterfaccia.Esito.AVANZATO
 
@@ -18,6 +18,7 @@ func _exit_tree() -> void:
 	Navigazione.lavori.annulla(get_instance_id())
 
 func _ready() -> void:
+	UtApp.avvia_catalogo()
 	_prima_preparazione = Engine.get_process_frames() + 2
 	Navigazione.lavori.accoda(get_instance_id(), _prepara_catalogo)
 	costruisci("Ultimate Team", "res://app/main.tscn")
@@ -25,26 +26,37 @@ func _ready() -> void:
 	var scatola: BoxContainer = HBoxContainer.new() if larga else VBoxContainer.new()   # tre schede affiancate; su uno schermo stretto una sotto l'altra
 	scatola.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scatola.add_theme_constant_override("separation", 10)
-	corpo.add_child(scatola)
+	if larga:
+		corpo.add_child(scatola)
+	else:
+		var scorrimento: ScrollContainer = ScrollContainer.new()
+		scorrimento.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		scorrimento.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		corpo.add_child(scorrimento)
+		scatola.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scorrimento.add_child(scatola)
 	for scheda in [
-		_voce("mod_computer", "coppa", Color("#2c64b4"), "Torneo contro l’IA", "Apri pacchetti e vinci la coppa", "Contro il computer", func() -> void:
-			UtApp.usa(false, false)
-			UtApp.entra()
-			_apri_modalita("res://app/schermate/ut_computer.tscn")),
-		_voce("mod_online", "roster", Color("#22805a"), "Sfide online", "Sfida le squadre degli altri giocatori", "Online · classifica", func() -> void:
-			UtApp.online.msg = ""
-			UtApp.entra_online(false)
-			_apri_modalita("res://app/schermate/ut_real.tscn")),
-		_voce("mod_eroi", "fulmine", Color("#6b3cb0"), "Superpoteri", "Scegli gli eroi durante la partita con il draft", "Online · con gli eroi", func() -> void:
-			UtApp.online.msg = ""
-			UtApp.entra_online(true)
-			_apri_modalita("res://app/schermate/ut_real.tscn")),
+		_voce("mod_computer", "coppa", Color("#2c64b4"), "Torneo contro l’IA", "Apri pacchetti e vinci la coppa", "Contro il computer", _entra.bind(false, false)),
+		_voce("mod_online", "roster", Color("#22805a"), "Sfide online", "Sfida le squadre degli altri giocatori", "Online · classifica", _entra.bind(true, false)),
+		_voce("mod_eroi", "fulmine", Color("#6b3cb0"), "Superpoteri", "Scegli gli eroi durante la partita con il draft", "Online · con gli eroi", _entra.bind(true, true)),
 	]:
 		scheda.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		scatola.add_child(scheda)
 
 
-func _apri_modalita(percorso: String) -> void:
+func _entra(online: bool, eroi: bool) -> void:
+	var e: Error
+	if online:
+		UtApp.online.msg = ""
+		e = UtApp.entra_online(eroi)
+	else:
+		e = UtApp.usa(false, false)
+		if e == OK:
+			e = UtApp.entra()
+	if e != OK:
+		errore_archivio(_entra.bind(online, eroi), e == ERR_FILE_CANT_READ, chiudi_finestra)
+		return
+	var percorso: String = UtApp.casa()
 	if (UtApp.ut["packs"] as Array).is_empty():
 		Navigazione.apri(percorso)
 	else:

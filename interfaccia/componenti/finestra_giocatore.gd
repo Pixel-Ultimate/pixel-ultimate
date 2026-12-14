@@ -16,7 +16,7 @@ var _area: Rect2
 
 
 ## `area`: il riquadro da coprire (il contenuto della schermata, senza barra in alto e fila delle sezioni).
-func _init(area: Rect2, colore: Color) -> void:
+func _init(area: Rect2, colore: Color, con_frecce: bool = true) -> void:
 	_area = area
 	position = area.position
 	size = area.size
@@ -61,7 +61,7 @@ func _init(area: Rect2, colore: Color) -> void:
 	comandi.add_theme_constant_override("separation", 6)
 	comandi.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	riga.add_child(comandi)
-	for freccia in [["‹", -1, "precedente"], ["›", 1, "successivo"]]:
+	for freccia in [["‹", -1, "precedente"], ["›", 1, "successivo"]] if con_frecce else []:
 		var b: Button = _quadrato(freccia[0], Color(0, 0, 0, 0.35), Color.BLACK)
 		b.name = freccia[2]
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER

@@ -149,6 +149,13 @@ func ai_pick(th: GiocatoreSim, refine: bool = false) -> Dictionary:
 			sc += clampf(fwd, -6.0, 18.0) * 0.18 + clampf(3.0 - absf(q.y - MID) * 0.2, -2.0, 3.0) + (0.8 if q.role == "H" else 0.0)   # passaggio d'apertura dopo il pull
 		if g.stall_t > 6.5 and fwd < 0.0:
 			sc += 3.0
+		# Una linea chiusa manualmente pesa anche se il marcatore è già vicino al lanciatore.
+		var difensore: GiocatoreSim = g.ctrl
+		if pp == 1 and s.ia_def.copre_linea(difensore):
+			var lungo: float = ((difensore.x - th.x) * dx + (difensore.y - th.y) * dy) / dist
+			if lungo > Intercetti.LANE_END and lungo < dist:
+				var laterale: float = absf((difensore.x - th.x) * dy - (difensore.y - th.y) * dx) / dist
+				sc -= 5.0 * clampf(1.0 - laterale / 1.5, 0.0, 1.0)
 		if sc > bs:
 			bs = sc
 			best = q

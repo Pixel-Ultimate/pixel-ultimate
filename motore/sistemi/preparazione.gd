@@ -340,7 +340,7 @@ func avvia_veloce(nome_a: String, nome_b: String, rosa_a: Array, rosa_b: Array, 
 	g.opp_name = nome_b
 	g.my_name = nome_a
 	new_game()
-	g.target = float(lunghezza if [7, 11, 15].has(lunghezza) else Campo.MATCH_TARGET)
+	g.target = float(Durata.len_salvata(lunghezza))
 	s.vento.roll_wind()
 	g.lvl = [0.0, float(dd)]
 	g.opp_plus = float(Punto.DIFF_PLUS[dd])
@@ -360,6 +360,9 @@ func avvia_veloce(nome_a: String, nome_b: String, rosa_a: Array, rosa_b: Array, 
 ## `nome_mio`: il nome della tua squadra (Real player: il nome scelto; il torneo contro il computer: «Ultimate Team»). `eroi` (solo Superpoteri): {hc: livelli delle tue carte eroe, hk: eroe dato a ogni carta
 ## (per posizione nella rosa)}; i tuoi eroi sono le carte assegnate ai titolari, quelli avversari arrivano con la squadra scaricata (`hero`, `hlv`).
 func avvia_ut(rosa_mia: Array, titolari: Array, rosa_opp: Array, nome_opp: String, etichetta: String, d: int, nome_mio: String = "Ultimate Team", eroi: Variant = null) -> void:
+	if not RegolePwa.solo_pwa:
+		g.opt["ultimate_team"] = true
+		g.opt["def"] = 1
 	var dd: int = clampi(d, 0, 3)
 	init_avversari()
 	set_squad(rosa_mia)

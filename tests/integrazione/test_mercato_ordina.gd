@@ -54,11 +54,12 @@ func test_filtro_e_ordine() -> void:
 	(s.find_child("solo_possibili", true, false) as Button).pressed.emit()
 	await albero.process_frame
 	ok("e si spegne", not SchermataCarrieraMercato.solo_possibili)
-	var nomi: int = SchermataCarrieraMercato.aperti.size()
 	(s.find_child("dettagli", true, false) as Button).pressed.emit()
 	await albero.process_frame
-	ok("«Dettagli» si apre dentro la carta, con il confronto e l'osservazione", SchermataCarrieraMercato.aperti.size() == nomi + 1 and s.find_child("aperti", true, false) != null and s.find_child("osserva", true, false) != null)
-	SchermataCarrieraMercato.aperti.clear()
+	var scheda: FinestraGiocatore = s.find_child("scheda_mercato", true, false) as FinestraGiocatore
+	ok("«Dettagli» apre una scheda con il rapporto e l’osservazione", scheda != null and scheda.find_child("rapporto_mercato", true, false) != null and scheda.find_child("osserva", true, false) != null)
+	(scheda.find_child("chiudi_scheda", true, false) as Button).pressed.emit()
+	ok("chiudendo la scheda resta visibile la carta in mercato", not s.finestra_aperta() and s.find_child("dettagli", true, false) != null)
 	s.queue_free()
 	await albero.process_frame
 	CarrieraApp.chiudi()

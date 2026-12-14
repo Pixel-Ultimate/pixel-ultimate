@@ -1,6 +1,6 @@
 class_name SchermataUtComputer
 extends GuscioSchermata
-## Ultimate Team contro il computer (PWA: schermata «ut», renderUT): la rosa e la forza, gli obiettivi, i sei turni del torneo, «Gioca» e «Simula», la squadra, l'equipaggiamento, il Negozio e la difficolta'.
+## Ultimate Team contro il computer (PWA: schermata «ut», renderUT): la rosa e la forza, gli obiettivi, i sei turni del torneo, «Gioca», la squadra, l'equipaggiamento, il Negozio e la difficolta'.
 ## Un pacchetto in attesa si apre subito (come nella PWA, dove non c'e' il pulsante «Apri»). Pulita come un menu di gioco: in alto forza, gettoni, gemme e la difficolta',
 ## i sei turni, «Gioca» in grande e quattro tasti (squadra, equipaggiamento, Negozio, obiettivi). Obiettivi e difficolta' si aprono in una finestra.
 
@@ -78,7 +78,7 @@ func _striscia(ut: Dictionary, ha: bool) -> Control:
 	return riga
 
 
-## PWA: #uMenu: «Gioca» e «Simula» (a torneo finito «Nuovo torneo») in grande, poi squadra, equipaggiamento, Negozio e obiettivi.
+## PWA: #uMenu: «Gioca» (a torneo finito «Nuovo torneo») in grande, poi squadra, equipaggiamento, Negozio e obiettivi.
 func _menu_ut(dove: VBoxContainer, ut: Dictionary, ha: bool) -> void:
 	var gioca_ok: bool = ut["st"] == "play" and ha and (ut["sel"] as Array).size() == 7
 	if ut["st"] == "play" and ha:
@@ -93,16 +93,11 @@ func _menu_ut(dove: VBoxContainer, ut: Dictionary, ha: bool) -> void:
 		g.size_flags_stretch_ratio = 1.8
 		g.pressed.connect(_gioca)
 		riga.add_child(g)
-		var s: SchedaScelta = RiquadriCasa.tasto("simula", "avanti", "Simula", "partita", false, false, 72.0)
-		s.disabled = not gioca_ok
-		s.pressed.connect(_simula)
-		riga.add_child(s)
 	if ut["st"] != "play":
 		var nuovo: SchedaScelta = RiquadriCasa.tasto("nuovo_torneo", "coppa", "Nuovo torneo", "Tieni i tuoi giocatori e apri un nuovo pacchetto", true, false, 72.0)
 		nuovo.pressed.connect(func() -> void:
 			UltimateTeam.nuovo_torneo(ut)
-			UtApp.salva()
-			Navigazione.apri("res://app/schermate/ut_computer.tscn"))
+			salva_e_continua(UtApp.salva, _mostra))
 		dove.add_child(nuovo)
 	if ha:
 		var accessori: int = (ut["eq"]["on"] as Dictionary).size()
@@ -152,8 +147,10 @@ func _apri_difficolta() -> void:
 	spiega.call(int(ut["d"]))
 	s.scelta.connect(func(v: Variant) -> void:
 		ut["d"] = int(v)
-		UtApp.salva()
-		spiega.call(int(v)))
+		if UtApp.salva() == OK:
+			spiega.call(int(v))
+		else:
+			errore_archivio(salva_e_continua.bind(UtApp.salva, _mostra)))
 	col.add_child(_chiudi_e_aggiorna())
 
 
@@ -207,9 +204,9 @@ func _obiettivi(dove: VBoxContainer, ut: Dictionary) -> void:
 		b.disabled = not ok
 		b.pressed.connect(func() -> void:
 			UltimateTeam.riscuoti(ut, o["id"])
-			UtApp.salva()
-			_mostra()
-			_apri_obiettivi())
+			salva_e_continua(UtApp.salva, func() -> void:
+				_mostra()
+				_apri_obiettivi()))
 		riga.add_child(b)
 	if n == 0:
 		dove.add_child(TemaPixel.etichetta("Hai riscosso tutti gli obiettivi.", 17, TemaPixel.GOOD))
@@ -261,17 +258,3 @@ func _turni(dove: VBoxContainer, ut: Dictionary) -> void:
 
 
 ## PWA: simUTMatch + showSim. La partita si gioca da sola con la forza di oggi; poi il risultato.
-func _simula() -> void:
-	if Navigazione.sta_aprendo(Navigazione.PARTITA):
-		return
-	StatisticheAnonime.istanza.conta("utteam", true)
-	var r: Dictionary = UltimateTeam.sim_match(UtApp.ut, UtApp.rng())
-	if r.is_empty():
-		return
-	UtApp.salva()
-	var col: VBoxContainer = finestra("Vittoria!" if r["win"] else "Sconfitta", "Ultimate Team %d – %d %s\n%s" % [r["a"], r["b"], r["opp"]["name"], r["msg"]], 560.0)
-	var ok: Button = TemaPixel.pulsante("Ok", "go")
-	ok.pressed.connect(func() -> void:
-		chiudi_finestra()
-		Navigazione.apri("res://app/schermate/ut_computer.tscn"))
-	col.add_child(ok)

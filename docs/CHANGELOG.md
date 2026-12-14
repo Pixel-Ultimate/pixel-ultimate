@@ -5,6 +5,16 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Cambi e difesa**. Titolari in verde, panchina in blu, energia in percentuale e riepiloghi coordinati in Rosa e Mercato. Anticipo indica la direzione dello scatto. Quando compare il cerchio dell’handblock il lanciatore non rimanda più il tiro. I tuffi automatici iniziano in piedi e anche su intercetto in meta la scivolata precede il punto.
+
+- **Difesa, simulazioni e badge**. In Partita veloce e Carriera scegli fra difesa manuale e saltata. In Torneo e Ultimate Team difendi sempre tu. In Ultimate Team giochi ogni punto. La simulazione di una meta o di un possesso procede per passaggi e recuperi. I badge di carriera sbloccano anche le difficoltà inferiori e quelli EUCF i gradini inferiori del podio, anche per i risultati già salvati.
+
+- **Salti e tuffi su telefono**. Il gioco riusa le immagini delle tribune e dei giocatori per alleggerire le animazioni. Se ha ridotto la frequenza in campo, durante la presa riprova a raggiungere 60 fotogrammi al secondo. Se hai scelto 30, mantiene 30.
+- **Salti e tuffi**. Mentre si muove la barra, il gioco calcola i dati comuni dei tifosi una volta per fila. Le pose e il tempo a disposizione per la presa restano uguali.
+- **Partite**. Abbiamo tolto il tasto di segnalazione e la registrazione in sottofondo che raccoglieva immagini e posizioni dei giocatori per lo sviluppo. I replay delle mete restano disponibili.
+- **Partite e salvataggi su telefono**. Puoi tornare dagli schemi all’intervallo, riprendere la partita con la rosa e la difficoltà iniziali e importare un backup anche dal menu principale. Una Sfida online abbandonata conta come sconfitta. Le statistiche anonime richiedono il tuo consenso.
+- **Allenamento e comandi**. In Altro trovi il campo di allenamento. Puoi regolare il movimento, le vibrazioni, gli effetti meteo e la frequenza dei fotogrammi. La guida spiega i tocchi per il lancio alto e l’Anticipo nel Torneo.
+
 - **Schermata di avvio**. All'apertura del gioco, al posto del logo di Godot, compare lo stadio del titolo con l'insegna «PIXEL ULTIMATE». Su iPhone la stessa immagine appare anche appena si tocca l'icona.
 - **TestFlight per iOS**. Il workflow iOS manuale ha l'opzione `testflight`: firma con il profilo App Store e carica la build su App Store Connect, solo da `main`. Servono profilo App Store e chiave API nei Secret (guida in `docs/BUILD-IOS.md`).
 - **Premi di carriera**. Lega raccoglie premi e squadra ideale dell’anno e delle stagioni passate. I premi hanno schede leggibili e il Dream Team è schierato per ruolo. Tradotte le conseguenze di scuse e litigi. L’analista mostra il vantaggio tattico senza elencare gli schemi.

@@ -66,7 +66,7 @@ func test_giro_di_ultimate_team() -> void:
 	await albero.process_frame
 	var gioca: Button = com.find_child("gioca", true, false) as Button
 	var simula: Button = com.find_child("simula", true, false) as Button
-	ok("il torneo ha «Gioca» e «Simula» attivi", gioca != null and not gioca.disabled and simula != null and not simula.disabled)
+	ok("il torneo permette solo Gioca", gioca != null and not gioca.disabled and simula == null)
 	(com.find_child("obiettivi", true, false) as Button).pressed.emit()
 	var scritte: Array = com.find_children("*", "Label", true, false).map(func(l: Node) -> String: return (l as Label).text)
 	(com as GuscioSchermata).chiudi_finestra()
@@ -81,6 +81,9 @@ func test_giro_di_ultimate_team() -> void:
 	com.queue_free()
 	await albero.process_frame
 	# la squadra, il Negozio
+	ok("il backup accetta una squadra reale", SalvataggioFile._forma_altra("ut", UltimateTeam.a_dizionario(UtApp.ut)))
+	for i in 2:
+		UtApp.ut["col"][i]["isNew"] = true
 	for p in ["res://app/schermate/ut_squadra.tscn", "res://app/schermate/ut_negozio.tscn"]:
 		var s: Control = _scena(p)
 		await albero.process_frame
@@ -88,11 +91,27 @@ func test_giro_di_ultimate_team() -> void:
 		if p.ends_with("ut_squadra.tscn"):
 			ok("la rosa offre carte e tabella", s.find_child("vista_carte", true, false) != null and s.find_child("vista_tabella", true, false) != null)
 			(s.find_child("vista_tabella", true, false) as Button).pressed.emit()
+			ok("la lista conserva le carte nuove", UtApp.ut["col"][0]["isNew"])
 			(s.find_child("carta_0", true, false) as Button).pressed.emit()
+			ok("solo la carta aperta risulta vista", not UtApp.ut["col"][0]["isNew"] and UtApp.ut["col"][1]["isNew"])
 			ok("la scheda del giocatore contiene titolari, vendita e potenziamento", ["titolare", "vendi_giocatore", "potenzia_giocatore"].all(func(id: String) -> bool:
 				return s.find_child(id, true, false) is Button))
 			(s as GuscioSchermata).chiudi_finestra()
+			var col: Array = UtApp.ut["col"]
+			var iniziali: int = col.size()
+			for i in 48:
+				col.append(col[0].duplicate(true))
 			(s.find_child("vista_carte", true, false) as Button).pressed.emit()
+			var squadra := s as SchermataUtSquadra
+			ok("una rosa grande si costruisce in più fotogrammi", squadra._righe.in_corso())
+			for vista in ["tabella", "carte"]:
+				(s.find_child("vista_" + vista, true, false) as Button).pressed.emit()
+			for i in 300:
+				if not squadra._righe.in_corso():
+					break
+				await albero.process_frame
+			uguale("i cambi rapidi conservano una sola copia di ogni carta", col.size(), s.find_children("carta_*", "Button", true, false).size())
+			col.resize(iniziali)
 		if p.ends_with("ut_negozio.tscn"):
 			ok("Skin si apre dal Negozio", _premi(s, "Skin"))
 			await albero.process_frame
@@ -135,6 +154,8 @@ func test_giro_di_ultimate_team() -> void:
 	var turno0: int = int(UtApp.ut["round"])
 	PartitaApp.ut_attivo = true
 	var partita: PartitaApp = _scena("res://app/partita/partita.tscn") as PartitaApp
+	ok("UT CPU richiede difesa manuale e ogni meta giocata", partita.sim.defman() and not partita.sessione.comando("simula_meta"))
+	ok("gli schemi UT sono indipendenti dalla carriera", not partita.pannelli.schemi_carriera)
 	await albero.process_frame
 	await albero.process_frame
 	ok("la partita e' quella di Ultimate Team", partita.ut and str(partita.sim.g.match_label).begins_with("Ultimate Team"), str(partita.sim.g.match_label))
@@ -190,3 +211,33 @@ func test_portafoglio_skin_condiviso() -> void:
 	for tipo in [ArchivioUt.TIPO_COMPUTER, ArchivioUt.TIPO_REAL, ArchivioUt.TIPO_EROI, ArchivioUt.TIPO_COSMETICI]:
 		ArchivioUt.elimina(tipo)
 	ArchivioUt.cartella = precedente
+
+
+func test_cambio_modalita_con_errori() -> void:
+	UtApp.chiudi()
+	ArchivioUt.cartella = "user://prova_ut_guasto/"
+	for tipo in [ArchivioUt.TIPO_COMPUTER, ArchivioUt.TIPO_REAL, ArchivioUt.TIPO_COSMETICI]:
+		ArchivioUt.elimina(tipo)
+	UtApp.usa(false, false)
+	UtApp.entra()
+	UtApp.ut["coins"] = 137
+	var precedente: Dictionary = UtApp.ut
+	var blocco: String = ProjectSettings.globalize_path(ArchivioUt.percorso(ArchivioUt.TIPO_COMPUTER) + ".tmp")
+	uguale("blocco della scrittura prima del cambio", OK, DirAccess.make_dir_absolute(blocco))
+	UtApp.usa(true, false)
+	ok("se il salvataggio fallisce si resta sulla squadra in memoria", is_same(precedente, UtApp.ut) and UtApp.ut["coins"] == 137)
+	DirAccess.remove_absolute(blocco)
+	var file: String = ArchivioUt.percorso(ArchivioUt.TIPO_REAL)
+	var f: FileAccess = FileAccess.open(file, FileAccess.WRITE)
+	f.store_string("incompleto")
+	f.close()
+	UtApp.usa(true, false)
+	ok("se la lettura fallisce non si sostituisce la squadra con una vuota", is_same(precedente, UtApp.ut) and FileAccess.get_file_as_string(file) == "incompleto")
+	ArchivioUt.elimina(ArchivioUt.TIPO_REAL)
+	UtApp.usa(true, false)
+	var r: Dictionary = ArchivioUt.carica(false, false, Rng.new(1))
+	ok("il cambio riuscito conserva i gettoni della squadra precedente", UtApp.ut.get("rp") == true and int(r["coins"]) == 137)
+	UtApp.chiudi()
+	for tipo in [ArchivioUt.TIPO_COMPUTER, ArchivioUt.TIPO_REAL, ArchivioUt.TIPO_COSMETICI]:
+		ArchivioUt.elimina(tipo)
+	ArchivioUt.cartella = Salvataggi.CARTELLA

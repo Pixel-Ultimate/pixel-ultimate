@@ -8,9 +8,9 @@ static func scheda(titolo: String) -> VBoxContainer:
 	var p: PanelContainer = PanelContainer.new()
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	p.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	p.add_theme_stylebox_override("panel", TemaPixel.riquadro(RiquadriCasa.FONDO, Color("#3f5a7f"), 2, Vector2(11, 8)))
+	p.add_theme_stylebox_override("panel", TemaPixel.riquadro(RiquadriCasa.FONDO, Color("#3f5a7f"), 2, Vector2(10, 4)))
 	var v: VBoxContainer = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 5)
+	v.add_theme_constant_override("separation", 3)
 	p.add_child(v)
 	if titolo != "":
 		v.add_child(titolo_pixel(titolo))

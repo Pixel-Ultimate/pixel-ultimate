@@ -30,6 +30,12 @@ const HELP_GS: float = 1.0   # metri dalla parte della meta che tiene chi aiuta
 const ANTICIPO_PASSO: float = 0.20
 const ANTICIPO_RECUPERO: float = 0.30
 
+const TENUTA_POSIZIONE: float = 0.8
+const MEMORIA_DIREZIONE: float = 0.35
+var _ultima_direzione: Vector2 = Vector2.ZERO
+var _piazzato: GiocatoreSim
+var _portatore: GiocatoreSim
+var _tenuta: float = 0.0
 var _anticipo: GiocatoreSim
 var _direzione_anticipo: Vector2
 var _tempo_anticipo: float = 0.0
@@ -60,19 +66,65 @@ func zone_assign() -> void:
 		e[1].zs = float(e[2])
 
 
+## Il difensore piazzato resta sulla linea scelta anche se al lancio cambia il controllo.
+func copre_linea(q: GiocatoreSim) -> bool:
+	return q != null and q == _piazzato and _tenuta > 0.0 and g.poss == 1 and not g.auto and g.skip != true and s.defman() and g.opt.get("difesa_torneo", false)
+
+
+func _aggiorna_posizione(dt: float) -> void:
+	if _piazzato == null:
+		return
+	_tenuta -= dt
+	if not copre_linea(_piazzato) or g.pull != null or g.walk != null or (g.flight == null and g.holder != _portatore):
+		_piazzato = null
+		_portatore = null
+		_tenuta = 0.0
+
+
 func _anticipo_disponibile() -> bool:
-	return g.opt.get("difesa_torneo", false) and s.defman() and not g.auto and g.skip != true and g.mode == "play" and g.poss == 1 and g.pull == null and g.walk == null and not g.scheme_open and g.paused != true and g.freeze <= 0.0 and g.ctrl != null and g.ctrl.dv == null
+	return g.opt.get("difesa_torneo", false) and s.defman() and not g.auto and g.skip != true and g.mode == "play" and g.poss == 1 and g.pull == null and g.walk == null and not g.scheme_open and g.paused != true and g.freeze <= 0.0 and g.ctrl != null and _in_piedi(g.ctrl)
+
+
+func _in_piedi(q: GiocatoreSim) -> bool:
+	if q.dv == null:
+		return true
+	# La posa finisce dopo 0,45 s a terra e 0,6 s di risalita. Il dizionario può restare sul giocatore.
+	return q.dv.get("end") != null and g.tick != null and float(g.tick) - float(q.dv["end"]) >= 1.05
+
+
+func direzione_anticipo() -> Vector2:
+	if g.cdir != null:
+		return Vector2(g.cdir["x"], g.cdir["y"])
+	if copre_linea(g.ctrl) and _tenuta >= TENUTA_POSIZIONE - MEMORIA_DIREZIONE and (g.flight != null or g.holder == _portatore):
+		return _ultima_direzione
+	return Vector2.ZERO
 
 
 func anticipo_pronto() -> bool:
-	return _anticipo_disponibile() and _tempo_anticipo <= 0.0 and g.cdir != null and Vector2(g.cdir["x"], g.cdir["y"]).length_squared() > 0.01
+	return _anticipo_disponibile() and _tempo_anticipo <= 0.0 and direzione_anticipo().length_squared() > 0.01
 
 
 func avvia_anticipo() -> void:
 	if not anticipo_pronto():
 		return
 	_anticipo = g.ctrl
-	_direzione_anticipo = Vector2(g.cdir["x"], g.cdir["y"]).normalized()
+	_direzione_anticipo = direzione_anticipo().normalized()
+	_piazzato = null
+	_portatore = null
+	_tenuta = 0.0
+	if g.flight != null:
+		# Correzione massima di 8 gradi, solo se il disco passa davanti e a portata del passo.
+		var f: Dictionary = g.flight
+		var u: float = minf(1.0, (f["t"] + ANTICIPO_PASSO * 0.5) / f["T"])
+		var sv: float = s.lanci.flight_s(f, u)
+		var punto: Dictionary = s.lanci.flight_at(f, sv)
+		var verso: Vector2 = Vector2(punto["x"] - _anticipo.x, punto["y"] - _anticipo.y)
+		var direzione: Vector2 = _direzione_anticipo
+		var angolo: float = MathJs.atan2(direzione.cross(verso), direzione.dot(verso))
+		if verso.length() <= s.mov.vmax_of(_anticipo) * ANTICIPO_PASSO + s.intercetti.lane_r(_anticipo, false) and absf(angolo) <= deg_to_rad(24.0) and s.intercetti.disc_z(f, sv) <= 1.8:
+			var seno: float = MathJs.sin(angolo / 3.0)
+			var coseno: float = MathJs.cos(angolo / 3.0)
+			_direzione_anticipo = Vector2(direzione.x * coseno - direzione.y * seno, direzione.x * seno + direzione.y * coseno)
 	_tempo_anticipo = ANTICIPO_PASSO + ANTICIPO_RECUPERO
 	g.ctrl_by = true
 	s.ganci.emetti("vibe", [12])
@@ -80,6 +132,10 @@ func avvia_anticipo() -> void:
 
 func recupero_anticipo() -> bool:
 	return _tempo_anticipo > 0.0
+
+
+func impegnato(q: GiocatoreSim) -> bool:
+	return _anticipo == q and recupero_anticipo()
 
 
 func in_anticipo(q: GiocatoreSim) -> bool:
@@ -208,6 +264,7 @@ func mark_tgt(q: GiocatoreSim, x: float, y: float, dt: float, fast: bool) -> Dic
 ## PWA: updateDefenders(dt). Muove i difensori: marcatore sul portatore, uomo (con anticipo, aiuti, lettura dello schema) o zona.
 func update_defenders(dt: float) -> void:
 	var pp: int = g.poss
+	_aggiorna_posizione(dt)
 	if _anticipo != null and (pp != 1 or g.skip == true or g.auto or not s.defman() or not t[0].has(_anticipo)):
 		_anticipo = null
 		_tempo_anticipo = 0.0
@@ -296,7 +353,7 @@ func update_defenders(dt: float) -> void:
 					a.mark = b.mark
 					b.mark = tm
 	for q in d_t:
-		if q == _anticipo and recupero_anticipo():
+		if impegnato(q):
 			var velocita: float = s.mov.vmax_of(q)
 			var quota: float = clampf((_tempo_anticipo - dt - ANTICIPO_RECUPERO) / ANTICIPO_PASSO, 0.0, 1.0)
 			var passo: Vector2 = _direzione_anticipo * velocita * (0.25 + 1.30 * quota)
@@ -322,12 +379,21 @@ func update_defenders(dt: float) -> void:
 			q.n_t = s.rng.intervallo(0.6, 1.4)
 		if q == g.ctrl and g.cdir != null:   # lo guidi tu
 			var sp: bool = s.mov.sprinting(q)
+			if g.opt.get("difesa_torneo", false) and pp == 1 and g.pull == null and g.walk == null and g.skip != true:
+				_ultima_direzione = Vector2(g.cdir["x"], g.cdir["y"])
+				_piazzato = q
+				_portatore = hh
+				_tenuta = TENUTA_POSIZIONE
 			var x0: float = q.x
 			var y0: float = q.y
 			s.mov.move_to(q, clampf(x0 + g.cdir["x"] * 8.0, 0.5, FIELD_L - 0.5), clampf(y0 + g.cdir["y"] * 8.0, 0.5, FIELD_W - 0.5), dt, Movimento.SPRINT_AM if sp else 1.12, Movimento.SPRINT_VM if sp else 1.0)
 			if g.primi == "def":
 				g.primi_moved += MathJs.hypot(q.x - x0, q.y - y0)
 			q.fl_d = 0.0
+			continue
+		if copre_linea(q) and (g.flight == null or q != g.ctrl or s.lanci.path_dist(q, g.flight) <= s.intercetti.lane_r(q, false)):
+			q.vx = 0.0
+			q.vy = 0.0
 			continue
 		if q.fl != null:
 			if q.fl_d > 0.0:

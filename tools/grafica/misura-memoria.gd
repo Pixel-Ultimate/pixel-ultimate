@@ -24,7 +24,7 @@ func _misura() -> void:
 	PartitaCarriera.simula(CarrieraApp.sv, CarrieraApp.ctx)
 	var impostazioni: Node = root.get_node("Impostazioni")
 	impostazioni.call("imposta", "lingua_chiedi", false)
-	impostazioni.call("imposta", "stat_avviso", true)
+	impostazioni.call("imposta", "stat_scelta", true)
 	impostazioni.call("imposta", "statistiche", false)
 	var nav: Node = root.get_node("Navigazione")
 	for giro in range(1, GIRI + 1):

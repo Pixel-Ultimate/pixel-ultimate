@@ -18,6 +18,7 @@ var _scorri: ScrollContainer
 var _lista: VBoxContainer
 var _righe: CostruzioneProgressiva
 var _versione: int = 0
+var _stile_voce: StyleBoxFlat
 static var _tag: RegEx = RegEx.create_from_string("<[^>]*>")
 
 
@@ -69,7 +70,19 @@ func mostra(i: int) -> void:
 	if scheda == 4:
 		voci.append({"x": "<b>Cambi</b>. Tocca un giocatore in campo e uno in panchina per scambiarli. Puoi anche schierare i migliori 7 in attacco o in difesa. In Carriera la scelta vale per la linea in campo."})
 	if scheda == 5:
-		voci.append({"x": "<b>Programma automatico</b>. Attivalo in Allena. Quando torni in Partita, esegue le sedute disponibili e trovi il riepilogo in «Questa settimana»."})
+		for k in voci.size():
+			if str(voci[k].get("x", "")).begins_with("<b>Allenamenti</b>"):
+				var sotto: Array = voci[k].get("s", [])
+				var dettagli := [
+					{"x": "<b>Punti attributo</b>. +9,5 è una stima totale per tutti i partecipanti. Un punto porta, per esempio, il Lancio da 45 a 46. L’Overall può restare uguale."},
+					{"x": "<b>Energia</b>. La barra dal rosso al verde mostra la media della rosa. −7 indica la perdita media prevista per chi si allena. Controlla i singoli in Individuali."},
+					{"x": "<b>Priorità ★</b>. Tocca la stella per dare la precedenza a un massimo di tre giocatori nelle sedute automatiche individuali. Ritoccala per rimuoverla. Se sono infortunati o sotto il 48% di energia fanno Recupero."},
+					{"x": "<b>Programma automatico</b>. Aprire la scheda non avvia nulla. Attivandolo, le sedute disponibili partono subito. Sotto il 62% di energia media la squadra recupera anche se hai scelto un altro esercizio. Risultati nella Posta."},
+				]
+				# Mantieni le descrizioni degli esercizi e delle intensità del manuale.
+				dettagli.append_array(sotto.slice(0, 3))
+				voci[k] = {"x": "<b>Allenamenti</b>. Ogni sessione offre una seduta di squadra e fino a tre individuali. Il lavoro individuale aumenta del 50% la crescita di base.", "s": dettagli}
+				break
 		voci.append({"x": "<b>Morale e affiatamento</b>. Le sconfitte abbassano entrambi. In Società, nella scheda Generale, puoi pagare una cena o una vacanza di squadra per recuperare affiatamento."})
 		voci.append({"x": "<b>Invasione di campo</b>. Nelle partite in casa, con Tribune dal livello 3 e più del 60% di tifosi, può entrare un tifoso. Quando grida «Passa!», miragli e lancia come fai in partita. La skin Tifoso si trova in Negozio, nella scheda Skin."})
 	if scheda == 6:
@@ -131,6 +144,11 @@ func _riquadro() -> void:
 	if not sovrapposta:
 		var passo: Button = TemaPixel.pulsante("Guida passo passo", "sec")
 		passo.add_theme_font_size_override("font_size", 18)
+		# La traduzione tedesca occupa quasi tutta la testata sugli schermi stretti.
+		if get_viewport_rect().size.x - Layout.margine("left") - Layout.margine("right") < 580:
+			passo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			passo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			t.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		passo.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/tutorial.tscn"))
 		testata.add_child(passo)
 	var chiudi: Button = TemaPixel.pulsante("Chiudi", "go")
@@ -152,17 +170,20 @@ func _vai_a(parola: String) -> void:
 	var nodo: Control = voce_di(parola)
 	if nodo == null:
 		return
-	nodo.modulate = TemaPixel.ACCENT
+	if parola != "Allenamenti":
+		nodo.modulate = TemaPixel.ACCENT
 	for i in 3:   # le voci hanno la loro altezza dopo l'impaginazione
 		await get_tree().process_frame
 	if versione == _versione and is_instance_valid(nodo):
-		_scorri.ensure_control_visible(nodo)
+		if nodo.size.y > _scorri.size.y:
+			_scorri.scroll_vertical += roundi(nodo.global_position.y - _scorri.global_position.y)
+		else:
+			_scorri.ensure_control_visible(nodo)
 
 
 ## Ogni voce e' un riquadro a se' (sfondo piu' chiaro, titolo in oro, testo piu' grande e con piu' aria tra le righe); le sotto-voci stanno dentro il suo riquadro.
 func _voce(voce: Dictionary, livello: int, dove: Container = null) -> void:
-	var testo: RichTextLabel = TestiManuale.testo_ricco(str(voce["x"]), 20 - livello * 2, TemaPixel.INK, "" if livello == 0 else "◦ ")
-	testo.text = testo.text.replace("[b]", "[color=#ffd23f]").replace("[/b]", "[/color]")   # il titolo della voce in oro: il grassetto finto si leggeva male
+	var testo: RichTextLabel = TestiManuale.testo_ricco(str(voce["x"]), 20 - livello * 2, TemaPixel.INK, "" if livello == 0 else "◦ ", true)
 	testo.add_theme_constant_override("line_separation", 5)
 	if livello > 0:
 		var rientro: MarginContainer = MarginContainer.new()
@@ -174,7 +195,9 @@ func _voce(voce: Dictionary, livello: int, dove: Container = null) -> void:
 			_voce(sotto, livello + 1, dove)
 		return
 	var scheda_voce: PanelContainer = PanelContainer.new()
-	scheda_voce.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#2b405e"), Color("#192a41"), 2, Vector2(14, 10)))
+	if _stile_voce == null:
+		_stile_voce = TemaPixel.riquadro(Color("#2b405e"), Color("#192a41"), 2, Vector2(14, 10))
+	scheda_voce.add_theme_stylebox_override("panel", _stile_voce)
 	scheda_voce.mouse_filter = Control.MOUSE_FILTER_PASS
 	scheda_voce.set_meta("testo", str(voce["x"]))
 	var colonna: VBoxContainer = VBoxContainer.new()

@@ -26,9 +26,14 @@ func _ready() -> void:
 func _mostra() -> void:
 	var sv: StatoCarriera = CarrieraApp.sv
 	var m: Variant = GiroStagione.next_match(sv)
+	if CarrieraApp.errore_salvataggio != OK:
+		errore_archivio(salva_e_continua.bind(CarrieraApp.salva, _mostra))
+		return
 	# Come nella PWA, all’arrivo controlla la nuova sessione prima di mostrare le attività.
 	if m != null and not Sospensione.valida(sv) and AllenamentiCarriera.auto_train(sv, CarrieraApp.ctx) != "":
-		CarrieraApp.salva()
+		if CarrieraApp.salva() != OK:
+			errore_archivio(salva_e_continua.bind(CarrieraApp.salva, _mostra))
+			return
 	svuota()
 	if CarrieraApp.messaggio != "":
 		var avviso: Label = TemaPixel.etichetta(CarrieraApp.messaggio, 17, TemaPixel.ACCENT)
@@ -84,7 +89,11 @@ func _pulsanti(col: VBoxContainer, sv: StatoCarriera, m: Variant) -> void:
 	alto.add_child(gioca)
 	if m != null and not sospesa:   # una partita sospesa si riprende, non si simula
 		var simula: SchedaScelta = RiquadriCasa.tasto("simula", "avanti", "Simula", "partita", false, true, 94.0)
-		simula.pressed.connect(_simula.bind(sv))
+		simula.pressed.connect(func() -> void:
+			if sv.event == "eu" or sv.round >= Stagione.regular_games(sv) - 1:
+				conferma("Simulare la partita?", "Il risultato sarà definitivo.", "Simula", true, _simula.bind(sv))
+			else:
+				_simula(sv))
 		alto.add_child(simula)
 	var basso: HBoxContainer = HBoxContainer.new()
 	basso.add_theme_constant_override("separation", 10)
@@ -127,12 +136,10 @@ func _avanti(sv: StatoCarriera, sospesa: bool) -> void:
 			PartitaApp.livello_stadio = -1
 			CarrieraApp.messaggio = "")
 	elif Eucf.open_season_europe(sv, CarrieraApp.ctx):
-		CarrieraApp.salva()
-		_mostra()
+		salva_e_continua(CarrieraApp.salva, _mostra)
 	elif sv.event == "eu" and not Js.vero(sv.d.get("done")):
 		sv.d["event"] = "camp"
-		CarrieraApp.salva()
-		_mostra()
+		salva_e_continua(CarrieraApp.salva, _mostra)
 	else:
 		Navigazione.apri("res://app/schermate/carriera_campionato.tscn", func() -> void:
 			sv.d["event"] = "camp")
@@ -181,7 +188,9 @@ func _decisioni() -> void:
 		return
 	var sp: Variant = sv.d.get("sp")
 	var esonerato: bool = sv.d.get("fired") is Dictionary
-	if not esonerato and sp is Dictionary and sp.get("off") is Array:
+	if not esonerato and sv.d.get("esitoLite") is Dictionary:
+		_esito_lite(sv)
+	elif not esonerato and sp is Dictionary and sp.get("off") is Array:
 		_sponsor(sv, sp)
 	elif not esonerato and sv.d.get("evt") is Dictionary:
 		_imprevisto(sv)
@@ -232,8 +241,7 @@ func _sponsor(sv: StatoCarriera, sp: Dictionary) -> void:
 			var res: String = Sponsor.sp_choose(sv, i)
 			if res == "":
 				return
-			CarrieraApp.salva()
-			_esito_imprevisto(titolo, TESTO_SPONSOR, res))
+			salva_e_continua(CarrieraApp.salva, _esito_imprevisto.bind(titolo, TESTO_SPONSOR, res)))
 		col.add_child(b)
 
 
@@ -256,8 +264,7 @@ func _imprevisto(sv: StatoCarriera) -> void:
 			var res: String = Dinamica.evt_answer(sv, CarrieraApp.ctx, i)
 			if res == "":
 				return
-			CarrieraApp.salva()
-			_esito_imprevisto(str(t[0]), str(t[1]), res))
+			salva_e_continua(CarrieraApp.salva, _esito_imprevisto.bind(str(t[0]), str(t[1]), res)))
 		col.add_child(b)
 
 
@@ -269,29 +276,45 @@ func _aspetti(nomi: Array) -> Array:
 	return out
 
 
+func _esito_lite(sv: StatoCarriera) -> void:
+	var d: Dictionary = sv.d["esitoLite"]
+	var col: VBoxContainer = FinestreEventi.apri(self, "Spogliatoio", FinestreEventi.fase_lite(d["faseLite"], int(d["numero"])), d["coppia"])
+	col.add_child(FinestreEventi.riepilogo_lite(d))
+	var ok: Button = FinestreEventi.scelta("Continua", true)
+	ok.pressed.connect(func() -> void:
+		sv.d.erase("esitoLite")
+		CarrieraApp.salva()
+		chiudi_finestra()
+		_mostra())
+	col.add_child(ok)
+
+
 ## La vignetta di un litigio (o dell'avvertimento prima dell'intervento del club): si apre da sola all'arrivo, una volta.
 func _vignetta(sv: StatoCarriera) -> void:
 	var v: Dictionary = sv.d["vig"]
-	var col: VBoxContainer = FinestreEventi.apri(self, "Spogliatoio", str(v["t"]), str(v["s"]))
 	var litigio: bool = str(v["k"]).begins_with("litigio")
+	var titolo: String = str(v["t"])
+	if litigio and Litigi.attivo(sv) != null:
+		var lite: Dictionary = Litigi.attivo(sv)
+		titolo = FinestreEventi.fase_lite(Litigi.TITOLI_LITE[int(lite["t"])], int(lite.get("numero", 0)))
+	var col: VBoxContainer = FinestreEventi.apri(self, "Spogliatoio", titolo, str(v["s"]))
 	var effetti: Array = v.get("e", [])
 	# Per i litigi la vignetta ha solo «Continua»: le conseguenze stanno nella finestra che segue (come si risolve e' nella pagina «?»).
 	col.add_child(Vignetta.pannello(str(v["k"]), v["r"], [] if litigio else effetti, _aspetti(v.get("f", []))))
 	var ok: Button = FinestreEventi.scelta("Continua", true)
 	ok.pressed.connect(func() -> void:
 		sv.d.erase("vig")
-		CarrieraApp.salva()
 		if litigio and not effetti.is_empty():
-			_cosa_succede(effetti)
+			salva_e_continua(CarrieraApp.salva, _cosa_succede.bind(effetti, titolo))
 			return
 		chiudi_finestra()
-		_mostra())
+		salva_e_continua(CarrieraApp.salva, _mostra))
 	col.add_child(ok)
 
 
 ## La finestra «Cosa succede» dopo la vignetta di un litigio.
-func _cosa_succede(righe: Array) -> void:
-	var col: VBoxContainer = FinestreEventi.apri(self, "Spogliatoio", "Cosa succede", "")
+func _cosa_succede(righe: Array, titolo: String = "Spogliatoio") -> void:
+	var col: VBoxContainer = FinestreEventi.apri(self, titolo, "Cosa succede", "")
 	for r: Variant in righe:
 		col.add_child(Vignetta.riga_effetto(str(r), 19))
 	var ok: Button = FinestreEventi.scelta("Continua", true)
@@ -320,7 +343,13 @@ func _simula(sv: StatoCarriera) -> void:
 	var r: Dictionary = PartitaCarriera.simula(sv, CarrieraApp.ctx)
 	if r.is_empty():
 		return
-	CarrieraApp.salva()
+	if CarrieraApp.errore_salvataggio != OK:
+		errore_archivio(salva_e_continua.bind(CarrieraApp.salva, _fine_simulazione.bind(sv, r)))
+		return
+	_fine_simulazione(sv, r)
+
+
+func _fine_simulazione(sv: StatoCarriera, r: Dictionary) -> void:
 	var col: VBoxContainer = finestra("", "", minf(452.0, get_viewport_rect().size.x - 60.0))
 	var titolo: Label = TemaPixel.titolo(str(r["title"]["text"]) if r["title"] is Dictionary else ("Vittoria!" if r["win"] else "Sconfitta"), 17)
 	titolo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

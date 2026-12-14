@@ -183,18 +183,75 @@ static func _le_tue(sv: StatoCarriera, col: VBoxContainer, storie: bool = true) 
 		col.add_child(VisteTorneo.riga_esito("Giornata %d contro %s" % [res.size() - ultime.size() + i + 1, r["opp"]], "%d – %d" % [int(r["su"]), int(r["so"])], VisteTorneo.VINTA if int(r["su"]) > int(r["so"]) else VisteTorneo.PERSA))
 	var m: Variant = null if Js.vero(sv.d.get("done")) else GiroStagione.next_match(sv)
 	if m != null:
-		col.add_child(VisteTorneo.riga_esito("%s contro %s" % [m["label"], m["name"]], "Prossima", RiquadriCasa.PICCOLA, true))
+		col.add_child(VisteTorneo.riga_esito("%s %s %s" % [Traduttore.tr_testo(m["label"]), Traduttore.tr_testo("contro"), m["name"]], "Prossima", RiquadriCasa.PICCOLA, true))
 	if storie:
 		_dal_campionato(sv, col)
 
 
-## PWA: «Dal campionato», le ultime sei notizie.
+## Le notizie sono salvate come testo italiano, anche nelle carriere in altre lingue.
 static func _dal_campionato(sv: StatoCarriera, col: VBoxContainer) -> void:
 	var dal: Array = sv.d.get("story", [])
-	if not dal.is_empty():
-		VisteTorneo.titolo(col, "Dal campionato")
-		for x in dal.slice(0, 6):
-			col.add_child(VisteTorneo.riga_esito(str(x["txt"]), "S%d·G%d" % [int(x["s"]), int(x["r"])]))
+	if dal.is_empty():
+		return
+	VisteTorneo.titolo(col, "Dal campionato")
+	var griglia: GridContainer = GridContainer.new()
+	griglia.add_theme_constant_override("h_separation", 8)
+	griglia.add_theme_constant_override("v_separation", 7)
+	col.add_child(griglia)
+	griglia.resized.connect(func() -> void: griglia.columns = 2 if griglia.size.x >= 620 else 1)
+	for x in dal.slice(0, 6):
+		griglia.add_child(_notizia(x))
+
+
+static func _notizia(x: Dictionary) -> Control:
+	var testo: String = x["txt"]
+	var titolo: String = "Notizie"
+	var colore: Color = Color("#84ceff")
+	var club: String = ""
+	if testo.contains(" è campione d’Italia:"):
+		titolo = "Campioni d’Italia"
+		club = testo.get_slice(" è campione", 0)
+		colore = TemaPixel.ACCENT
+	elif testo.contains(" vince la "):
+		titolo = "Verdetti"
+		club = testo.get_slice(" vince la ", 0)
+	elif testo.contains(" è a cinque vittorie"):
+		titolo = "5 vittorie di fila"
+		club = testo.get_slice(" è a cinque", 0)
+		colore = Color("#ffb064")
+	elif testo.begins_with("Spareggio promozione") or testo.ends_with("diretta ai Nationals."):
+		titolo = "Promozione" if testo.begins_with("Spareggio") else "Nationals"
+		club = testo.get_slice(": sale ", 1).trim_suffix(".") if testo.begins_with("Spareggio") else testo.get_slice(" chiude ", 0)
+		colore = TemaPixel.GOOD
+	elif testo.begins_with("Sorpresa "):
+		titolo = "Risultato a sorpresa"
+		club = testo.get_slice(": ", 1).get_slice(" batte ", 0)
+		colore = Color("#ffb064")
+	elif testo.begins_with("Derby "):
+		titolo = "Derby"
+		club = testo.get_slice(" contro ", 1).get_slice(":", 0)
+	elif testo.begins_with("Giro di boa") or testo.begins_with("Ranking:"):
+		titolo = "Classifica"
+	var pannello: PanelContainer = PanelContainer.new()
+	pannello.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var stile: StyleBoxFlat = TemaPixel.riquadro(Color("#283c59"), colore, 0, Vector2(10, 6))
+	stile.border_width_left = 4
+	pannello.add_theme_stylebox_override("panel", stile)
+	var corpo: VBoxContainer = VBoxContainer.new()
+	pannello.add_child(corpo)
+	var testa: HBoxContainer = HBoxContainer.new()
+	corpo.add_child(testa)
+	if club != "":
+		testa.add_child(StemmaClub.new(club, 24))
+	var categoria: Label = RapportoGiocatore.riga(titolo, colore, 18)
+	categoria.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	categoria.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	testa.add_child(categoria)
+	testa.add_child(TemaPixel.etichetta("S%d · %s %d" % [int(x["s"]), Traduttore.sigla("G"), int(x["r"])], 14, TemaPixel.MUTE))
+	var nota: Label = RapportoGiocatore.riga(testo, TemaPixel.INK, 17)
+	nota.add_theme_constant_override("line_spacing", -3)
+	corpo.add_child(nota)
+	return pannello
 
 
 ## Le partite delle altre: il colore guarda la prima delle due (PWA: elist, w se vince la squadra di sinistra).

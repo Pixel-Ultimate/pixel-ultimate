@@ -165,7 +165,7 @@ class BottoneEroe:
 		_parte = parte
 		_pronto = pronto
 		_icona.hide()
-		custom_minimum_size = Vector2(102, 38)
+		custom_minimum_size = Vector2(128, 38)
 		queue_redraw()
 
 
@@ -186,8 +186,9 @@ class BottoneEroe:
 			draw_rect(Rect2(Vector2(2, 2), size - Vector2(4, 5)), colore)
 			var f: Font = TemaPixel.font(TemaPixel.FONT_TESTO)
 			var nome: String = Traduttore.tr_testo(str(Superpoteri.HERO[eroe]["n"]))
-			var dim: int = 13
-			while dim > 8 and f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, dim).x > size.x - 10.0:
+			nome = ("+ " if _combo else ("! " if _pronto else "")) + nome
+			var dim: int = 15
+			while dim > 12 and f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, dim).x > size.x - 10.0:
 				dim -= 1
 			draw_string(f, Vector2(5, 21), nome, HORIZONTAL_ALIGNMENT_LEFT, -1, dim, TemaPixel.INK)
 			draw_rect(Rect2(5, 26, size.x - 10.0, 6), TemaPixel.BORDO)

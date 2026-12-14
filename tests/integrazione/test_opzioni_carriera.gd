@@ -67,20 +67,20 @@ func test_opzioni() -> void:
 	CarrieraApp.sv.d["diff"] = "easy"
 	CarrieraApp.sv.d.erase("diffMin")
 	uguale("si parte da 7 mete", 7, Forza.car_len(CarrieraApp.sv))
-	(s.find_child("durata_15", true, false) as Button).pressed.emit()
+	(s.find_child("durata_9", true, false) as Button).pressed.emit()
 	await albero.process_frame
-	uguale("scelta la partita lunga", 15, Forza.car_len(CarrieraApp.sv))
+	uguale("scelta la partita lunga", 9, Forza.car_len(CarrieraApp.sv))
 	CarrieraApp.chiudi()
 	CarrieraApp.apri(1)
-	uguale("la durata e' nel salvataggio", 15, Forza.car_len(CarrieraApp.sv))
-	CarrieraApp.sv.d["len"] = 11
+	uguale("la durata e' nel salvataggio", 9, Forza.car_len(CarrieraApp.sv))
+	CarrieraApp.sv.d["len"] = 5
 	CarrieraApp.salva()
 	(s.find_child("ripristina", true, false) as Button).pressed.emit()
 	await albero.process_frame
-	ok("tornare indietro chiede conferma", s.finestra_aperta() and Forza.car_len(CarrieraApp.sv) == 11)
+	ok("tornare indietro chiede conferma", s.finestra_aperta() and Forza.car_len(CarrieraApp.sv) == 5)
 	s.chiudi_finestra()
 	uguale("la copia precedente si ripristina", "", CarrieraApp.ripristina_copia())
-	uguale("e riporta la carriera com'era", 15, Forza.car_len(CarrieraApp.sv))
+	uguale("e riporta la carriera com'era", 9, Forza.car_len(CarrieraApp.sv))
 	(s.find_child("nuova_carriera", true, false) as Button).pressed.emit()
 	await albero.process_frame
 	ok("ricominciare chiede conferma e la carriera resta", s.finestra_aperta() and ArchivioCarriera.esiste(1))

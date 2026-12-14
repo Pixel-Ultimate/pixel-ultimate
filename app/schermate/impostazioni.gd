@@ -12,9 +12,9 @@ const CARRIERA: Array = ["car", "Carriera"]
 const OPZIONI_CARRIERA: String = "res://app/schermate/opzioni_carriera.gd"
 ## Quante volte toccare la versione per aprire la Diagnostica.
 const TOCCHI_DIAGNOSTICA: int = 7
-const DIFESA: Array = ["Automatica", "Manuale", "Saltata"]
+const DIFESA: Array = ["Manuale", "Saltata"]
 ## PWA: DEF_TXT.
-const DIFESA_TXT: Array = ["i tuoi difendono da soli, restano pochi tuffi e salti a tempo", "guidi un difensore: handblock e tuffi a ogni occasione", "il possesso avversario si risolve in un istante"]
+const DIFESA_TXT: Array = ["guidi un difensore: handblock e tuffi a ogni occasione", "il possesso avversario si risolve in un istante"]
 
 ## Dove porta «Indietro»: chi apre le impostazioni da un'altra schermata lo scrive qui.
 static var ritorno: String = "res://app/main.tscn"
@@ -111,9 +111,13 @@ func _mostra() -> void:
 			var schermo: VBoxContainer = blocco(blocchi, "Schermo", 1.25)
 			_grandezza(schermo)
 			_colonna(schermo)
+			_prestazioni(schermo)
 			var audio: VBoxContainer = blocco(blocchi, "Audio", 1.0)
 			_interruttore(audio, "musica", "Musica", "Musica di sottofondo", "Spento")
 			_interruttore(audio, "effetti", "Effetti sonori", "Suoni di gioco e pubblico", "Spento")
+			_interruttore(audio, "movimento_ridotto", "Riduci movimento", "Animazioni ridotte", "Come sul dispositivo")
+			_interruttore(audio, "scosse", "Scosse dello schermo", "Disattivate con movimento ridotto", "Spento")
+			_interruttore(audio, "vibrazione", "Vibrazione", "Se disponibile", "Spento")
 		"gen":
 			_generale(blocchi)
 
@@ -148,9 +152,9 @@ func nota(dove: Container, testo: String) -> void:
 ## Solo cio' che cambia come si gioca una partita: la difesa e l'esperienza in campo. Lingua e suggerimenti valgono per tutto il gioco e stanno in «Generali».
 func _partita(dove: Container) -> void:
 	var difesa: VBoxContainer = blocco(dove, "Difesa", 1.0)
-	var quale: int = int(_imp.ottieni("difesa"))
+	var quale: int = int(_imp.ottieni("difesa")) - 1
 	nota(difesa, "%s: %s" % [Traduttore.tr_testo(DIFESA[quale]), Traduttore.tr_testo(DIFESA_TXT[quale])])
-	_scelte(difesa, "difesa", DIFESA, 1)
+	_scelte(difesa, "difesa", DIFESA, 1, Callable(), 1)
 	var esperienza: VBoxContainer = blocco(dove, "Esperienza di gioco", 1.25)
 	_interruttore(esperienza, "meteo", "Meteo", "Vento, pioggia e neve a ogni partita", "Sempre sereno e calmo")
 	_interruttore(esperienza, "stacchi", "Salti, tuffi e replay", "Primo piano con tocco a tempo sui salti e sui tuffi, replay delle mete spettacolari", "Spento: salti e tuffi si risolvono da soli")
@@ -171,6 +175,10 @@ func _generale(blocchi: HBoxContainer) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 			_tocca_versione())
 	privacy.add_child(versione)
+	if not _con_carriera():
+		if _opzioni == null:
+			_opzioni = (load(OPZIONI_CARRIERA) as GDScript).new(self)
+		_opzioni.call("accesso", privacy)
 
 
 ## Le misure sul telefono servono a chi sviluppa, non a chi gioca: la Diagnostica resta raggiungibile, ma nascosta.
@@ -219,23 +227,7 @@ func _comandi(blocchi: HBoxContainer) -> void:
 		add_child(editor))
 	sposta.add_child(vai)
 	nota(sposta, "Posizione predefinita" if (_imp.ottieni("posizioni") as Dictionary).is_empty() else "Posizione personalizzata")
-	_tastiera(blocco(blocchi, "Tastiera e controller", 1.0))
 
-
-func _tastiera(dove: VBoxContainer) -> void:
-	dove.add_child(TemaPixel.etichetta("Velocità di carica", 18, TemaPixel.INTESTAZIONE))
-	nota(dove, "Regola la velocità all’inizio della carica.")
-	_scelte(dove, "carica_velocita", ["Molto lento", "Lento", "Veloce", "Molto veloce"], 2)
-	dove.add_child(TemaPixel.etichetta("Rallentamento", 18, TemaPixel.INTESTAZIONE))
-	nota(dove, "Regola quanto rallenta sulle distanze lunghe.")
-	_scelte(dove, "carica_rallentamento", ["Minimo", "Basso", "Alto", "Massimo"], 2)
-	var prova: ProvaCarica = ProvaCarica.new(_imp)
-	prova.name = "prova_carica"
-	dove.add_child(prova)
-	var premi: Label = TemaPixel.etichetta("Tieni premuto", 16, TemaPixel.MUTE)
-	premi.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	dove.add_child(premi)
-	nota(dove, anteprima_carica(int(_imp.ottieni("carica_velocita")), int(_imp.ottieni("carica_rallentamento"))))
 
 
 ## PWA: sPrev. In quanto tempo si caricano 20, 30, 40 e 55 metri.
@@ -247,18 +239,19 @@ static func anteprima_carica(ci: int, cs: int) -> String:
 
 
 ## Pulsanti affiancati per un'impostazione a numeri (0, 1, 2).
-func _scelte(dove: Container, chiave: String, voci: Array, per_riga: int = 4, dopo: Callable = Callable()) -> void:
+func _scelte(dove: Container, chiave: String, voci: Array, per_riga: int = 4, dopo: Callable = Callable(), base: int = 0) -> void:
 	var r: GridContainer = GridContainer.new()
 	r.columns = mini(per_riga, voci.size())
 	r.add_theme_constant_override("h_separation", 4)
 	r.add_theme_constant_override("v_separation", 4)
 	for i in voci.size():
-		var b: Button = TemaPixel.pulsante(voci[i], "acceso" if int(_imp.ottieni(chiave)) == i else "sec")
-		b.name = "%s_%d" % [chiave, i]
+		var valore: int = i + base
+		var b: Button = TemaPixel.pulsante(voci[i], "acceso" if int(_imp.ottieni(chiave)) == valore else "sec")
+		b.name = "%s_%d" % [chiave, valore]
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", 17)
 		b.pressed.connect(func() -> void:
-			_imp.imposta(chiave, i)
+			_imp.imposta(chiave, valore)
 			_mostra()
 			if dopo.is_valid():
 				dopo.call_deferred())
@@ -267,9 +260,26 @@ func _scelte(dove: Container, chiave: String, voci: Array, per_riga: int = 4, do
 
 
 ## PWA: sUz. Cambiando, la schermata si rifa' alla nuova misura.
+func _prestazioni(dove: VBoxContainer) -> void:
+	dove.add_child(TemaPixel.etichetta("Fluidità in partita", 18, TemaPixel.INTESTAZIONE))
+	var hz: float = DisplayServer.screen_get_refresh_rate()
+	var voci: Array = ["30 FPS", "60 FPS"]
+	if hz > 60.5:
+		voci.append("%d FPS" % mini(120, roundi(hz)))
+	_scelte(dove, "frequenza", voci, 3)
+	nota(dove, "Sono limiti massimi. Se il gioco rallenta, riduce gli effetti e poi la frequenza.")
+	dove.add_child(TemaPixel.etichetta("Dettaglio di pioggia e neve", 18, TemaPixel.INTESTAZIONE))
+	_scelte(dove, "dettaglio_meteo", ["Basso", "Normale", "Alto"], 3)
+	if int(_imp.ottieni("frequenza")) == 0:
+		nota(dove, "A 30 FPS il dettaglio resta basso.")
+
+
 func _grandezza(dove: VBoxContainer) -> void:
 	dove.add_child(TemaPixel.etichetta("Dimensione dell’interfaccia", 18, TemaPixel.INTESTAZIONE))
-	nota(dove, "Ingrandisci o riduci menu, pannelli e testi.")
+	var spazio: Vector2 = get_viewport_rect().size * get_tree().root.content_scale_factor
+	var indice: int = clampi(int(_imp.ottieni("interfaccia")), 0, 3)
+	var effettivo: float = ServizioImpostazioni.ingrandimento(indice, spazio)
+	nota(dove, "Limite di ingrandimento raggiunto per questo schermo." if effettivo < ServizioImpostazioni.INGRANDIMENTI[indice] else "Ingrandisci o riduci menu, pannelli e testi.")
 	_scelte(dove, "interfaccia", ["Più piccola", "Automatica", "Più grande", "Molto più grande"], 2, func() -> void:
 		if get_tree().current_scene == self:
 			get_tree().reload_current_scene())

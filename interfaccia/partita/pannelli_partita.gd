@@ -6,23 +6,20 @@ extends Control
 ## ogni scelta e' un comando della sessione (SessioneMotore.comando), cosi' finisce anche nella registrazione degli input.
 
 signal esci_dalla_partita
+signal abbandono_confermato
 signal guida_chiesta      # la Guida sopra il campo
-signal segnala_chiesto    # «Segnala un problema» dalla pausa
+signal scelta_conclusa
 signal sospendi_chiesto   # carriera: «Sospendi e continua piu' tardi»
-
-const ARMA_ABBANDONO: String = "Conferma: il risultato non viene registrato"
 
 var ses: SessioneMotore
 var _aperto: Control = null
-var _da_timeout: bool = false
+var _colonna: VBoxContainer
 var _forzato: bool = false
-var _arma: bool = false
-## L'esito di «Segnala un problema»: vale per una sola pausa.
-var _esito_segnala: Label = null
-var _testo_segnala: String = ""
+## Punti che si perderebbero abbandonando, già limitati al saldo disponibile. -1 fuori dalle sfide online.
+var perdita_online: int = -1
 ## Solo in carriera: il pulsante «Sospendi» (la partita si salva e si riprende piu' tardi).
 var puo_sospendere: bool = false
-## Carriera, torneo e Ultimate Team: gli schemi si sbloccano con l'analista e la scelta resta nel salvataggio.
+## Solo in Carriera gli schemi si sbloccano con l'analista e la scelta resta nel salvataggio.
 var schemi_carriera: bool = false
 
 
@@ -78,6 +75,7 @@ func _apri(titolo: String, sottotitolo: String = "", largo: float = 520.0) -> VB
 		col.add_child(TemaPixel.etichetta(sottotitolo, 18, TemaPixel.MUTE))
 	add_child(radice)
 	_aperto = radice
+	_colonna = col
 	return col
 
 
@@ -120,10 +118,11 @@ func _limita_altezza(scorri: ScrollContainer, col: Control) -> void:
 
 func _chiudi() -> void:
 	if _aperto != null:
+		_aperto.hide()
 		_aperto.queue_free()
 		_aperto = null
+		_colonna = null
 	_pausa = false
-	_arma = false
 
 
 func _riga(col: Container, bottoni: Array) -> HBoxContainer:
@@ -146,13 +145,13 @@ func _punteggio() -> String:
 func apri_pausa() -> void:
 	if not ses.comando("pausa"):
 		return
-	_testo_segnala = ""
 	_ricostruisci_pausa()
 
 
 func _ricostruisci_pausa() -> void:
 	var g: StatoPartita = _g()
 	var col: VBoxContainer = _apri("Pausa", "%s · meta %d" % [_punteggio(), int(g.point_no)], minf(660.0, get_viewport_rect().size.x - 28.0))
+	col.add_theme_constant_override("separation", 3)
 	_pausa = true
 	var testa: Label = col.get_child(0)
 	testa.add_theme_font_override("font", TemaPixel.font(TemaPixel.FONT_NUMERI))
@@ -170,76 +169,57 @@ func riprendi_da_pausa() -> void:
 
 
 func sospendi_da_pausa() -> void:
-	_chiudi()
-	sospendi_chiesto.emit()
+	if in_pausa():
+		sospendi_chiesto.emit()
+
+
+## Il pannello resta disponibile fino al cambio effettivo di scena. Un vecchio pulsante
+## in attesa di queue_free non può confermare o ripetere l'operazione.
+func avviso(titolo: String, testo: String, azione: String, esegui: Callable, alternativa: String = "", indietro: Callable = Callable(), stile: String = "go") -> void:
+	var col: VBoxContainer = _apri(titolo)
+	var l: Label = TemaPixel.etichetta(testo, 18)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(l)
+	_azione(col, azione, stile, esegui)
+	if indietro.is_valid():
+		_azione(col, alternativa, "sec", indietro)
+
+
+func _azione(col: VBoxContainer, testo: String, stile: String, esegui: Callable) -> Button:
+	var b: Button = TemaPixel.pulsante(testo, stile)
+	b.pressed.connect(func() -> void:
+		if _aperto != null and _aperto.is_ancestor_of(b):
+			esegui.call())
+	col.add_child(b)
+	return b
+
+
+func offri_menu(apri: Callable) -> void:
+	if _colonna != null and not _colonna.has_node("menu"):
+		_azione(_colonna, "Menu principale", "sec", apri).name = "menu"
+
+
+func errore_salvataggio(riprova: Callable, indietro: Callable = Callable()) -> void:
+	avviso("Salvataggio non riuscito", "I dati sono ancora in memoria. Controlla lo spazio libero e riprova prima di chiudere il gioco.", "Riprova salvataggio", riprova, "Indietro", indietro)
 
 
 func ridisegna_pausa() -> void:
 	_ricostruisci_pausa()
 
 
-func abbandono_armato() -> bool:
-	return _arma
-
-
-## Abbandonare chiede un secondo tocco.
-func abbandona(b: Button) -> void:
-	if not _arma:
-		_arma = true
-		b.text = ARMA_ABBANDONO
+func abbandona() -> void:
+	if not in_pausa():
 		return
-	ses.comando("riprendi")
-	_chiudi()
-	esci_dalla_partita.emit()
-
-
-## PWA: paSegT. La riga con l'esito di «Segnala un problema».
-func riga_segnalazione(dove: Container) -> void:
-	_esito_segnala = TemaPixel.etichetta(_testo_segnala, 16, TemaPixel.MUTE)
-	_esito_segnala.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_esito_segnala.visible = _testo_segnala != ""
-	dove.add_child(_esito_segnala)
-
-
-## Una voce dei conti della giornata: etichetta a sinistra, importo con segno (verde se entra, rosso se esce).
-## PWA: sgSay. Il messaggio sotto il pulsante, se la pausa e' aperta; falso altrimenti.
-func di_segnalazione(testo: String) -> bool:
-	if _aperto == null or not is_instance_valid(_esito_segnala) or not _aperto.is_ancestor_of(_esito_segnala):
-		return false
-	_testo_segnala = testo
-	_esito_segnala.text = testo
-	_esito_segnala.visible = true
-	return true
-
-
-# ---------------------------------------------------------------- segnalazione
-
-## Il tasto «!»: solo la segnalazione (niente punteggio, statistiche o «Abbandona»: quelli stanno nella pausa). La partita si ferma come in pausa;
-## il file si prepara da solo (SegnalazionePartita) e l'esito compare qui. `contatto`: l'indirizzo a cui scrivere.
-func apri_segnalazione(contatto: String) -> bool:
-	if not ses.comando("pausa"):
-		return false
-	_testo_segnala = ""
-	var col: VBoxContainer = _apri("Segnala un problema", "", minf(560.0, get_viewport_rect().size.x - 28.0))
-	var spiega: Label = TemaPixel.etichetta("Prepariamo un file con gli ultimi secondi della partita. Mandacelo con due righe su cosa è successo: ci aiuta a correggere il problema.", 17, TemaPixel.INK)
-	spiega.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	col.add_child(spiega)
-	var riga: HBoxContainer = HBoxContainer.new()
-	riga.add_theme_constant_override("separation", 8)
-	riga.add_child(TemaPixel.etichetta("Email:", 17, TemaPixel.MUTE))
-	var indirizzo: Label = TemaPixel.etichetta(contatto, 17, TemaPixel.ACCENT)
-	indirizzo.name = "contatto"
-	riga.add_child(indirizzo)
-	col.add_child(riga)
-	riga_segnalazione(col)
-	var email: Button = TemaPixel.pulsante("Scrivi un’email", "sec")
-	email.name = "scrivi_email"
-	email.pressed.connect(func() -> void: OS.shell_open("mailto:%s?subject=%s" % [contatto, "Segnalazione Pixel Ultimate".uri_encode()]))
-	var riprendi: Button = TemaPixel.pulsante("Riprendi", "go")
-	riprendi.name = "riprendi"
-	riprendi.pressed.connect(riprendi_da_pausa)
-	_riga(col, [riprendi, email])
-	return true
+	var testo: String = "Se abbandoni, il risultato non viene registrato."
+	if perdita_online == 0:
+		testo = "L’abbandono conta come sconfitta. Non perderai punti in classifica."
+	elif perdita_online == 1:
+		testo = "L’abbandono conta come sconfitta. Perderai 1 punto in classifica."
+	elif perdita_online > 1:
+		testo = "L’abbandono conta come sconfitta. Perderai %d punti in classifica." % perdita_online
+	elif puo_sospendere:
+		testo = "Il risultato non viene registrato. Non potrai riprendere questa partita."
+	avviso("Abbandonare la partita?", testo, "Abbandona", abbandono_confermato.emit, "Annulla", _ricostruisci_pausa, "pericolo")
 
 
 # ---------------------------------------------------------------- intervallo
@@ -259,7 +239,7 @@ func apri_draft() -> void:
 		dentro.alignment = BoxContainer.ALIGNMENT_CENTER
 		var b: SchedaScelta = SchedaScelta.new(dentro, "", Vector2(6, 6), 88.0)
 		b.name = "draft_" + ("aggiorna_" if aumenta else "") + k
-		b.custom_minimum_size.x = 112
+		b.custom_minimum_size.x = minf(175, (get_viewport_rect().size.x - 100) / 2)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		var titolo: Label = b.riga(("↑ " if aumenta else "") + Traduttore.tr_testo(Superpoteri.HERO[k]["n"]), 16)
 		titolo.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -270,6 +250,11 @@ func apri_draft() -> void:
 		immagine.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		dentro.add_child(immagine)
 		dentro.add_child(_livello_draft(livello))
+		b.riga(Traduttore.tr_testo("Livello %d su %d") % [livello, DraftEroi.LV_MAX], 15, TemaPixel.ACCENT)
+		b.riga(str(DraftEroi.ABILITA[k]), 16)
+		for altro in g.draft_eroi["squadre"][0]:
+			if k != altro and Superpoteri.HERO_COMBO.has(ses.sim.eroi.combo_key(k, altro)):
+				b.riga("Combo + " + Traduttore.tr_testo(Superpoteri.HERO[altro]["n"]), 15, TemaPixel.GOOD)
 		b.tooltip_text = "%s · %s" % [Traduttore.tr_testo("Livello %d su %d") % [livello, DraftEroi.LV_MAX], Traduttore.tr_testo(DraftEroi.ABILITA[k])]
 		b.pressed.connect(func() -> void:
 			if ses.comando("eroe", [id, false]):
@@ -299,9 +284,8 @@ func apri_intervallo() -> void:
 	camb.pressed.connect(func() -> void: apri_cambi(false))
 	var cont: Button = TemaPixel.pulsante("Continua partita", "go")
 	cont.pressed.connect(func() -> void:
-		if _g().mode == "half" and not _forzato:
-			_chiudi()
-			ses.comando("secondo_tempo"))
+		if not _forzato and not _g().scheme_open and ses.comando("secondo_tempo"):
+			_chiudi())
 	_riga(col, [sch, camb, cont]).alignment = BoxContainer.ALIGNMENT_CENTER
 
 
@@ -327,10 +311,22 @@ func apri_timeout() -> void:
 
 ## PWA: openSchemes(first, fromHome). A inizio meta si sceglie solo lo schema che serve: se difendi (tiri tu il pull) quello difensivo, se attacchi quello d'attacco.
 func apri_schemi(da_timeout: bool, prima_partita: bool = false) -> void:
-	_da_timeout = da_timeout
 	if not da_timeout:
 		ses.comando("apri_finestra")
 	PannelloSchemi.costruisci(self, da_timeout, schemi_carriera and _g().in_match and _g().drill == null, prima_partita)
+
+
+## «Fatto» in Schemi e Cambi torna all'intervallo senza ripetere il recupero di energia.
+func chiudi_scelta(fatto: Button, da_timeout: bool = false) -> void:
+	if fatto.disabled or _aperto == null or not _aperto.is_ancestor_of(fatto):
+		return
+	_forzato = false
+	ses.comando("fine_timeout" if da_timeout else "chiudi_finestra")
+	scelta_conclusa.emit()
+	if _g().mode == "half":
+		apri_intervallo()
+	else:
+		_chiudi()
 
 
 # ---------------------------------------------------------------- presentazione

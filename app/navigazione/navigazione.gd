@@ -9,7 +9,14 @@ const LIMITE_CACHE: int = 5
 const ATTESA_VISIBILE_US: int = 100000
 const ATTESA_PRECARICA_US: int = 350000
 const PREVISIONI: Dictionary = {
-	"main": ["carriera_slot", "partita_veloce", "torneo"],
+	"main": ["partita_veloce", "carriera_slot", "torneo", "ut_modalita"],
+	"carriera_allenatore": ["carriera_squadra", "carriera_home"],
+	"carriera_squadra": ["carriera_home"],
+	"carriera_campionato": ["carriera_home", "carriera_rosa"],
+	"carriera_allenamento": ["carriera_home", "carriera_rosa"],
+	"carriera_club": ["carriera_home", "carriera_mercato"],
+	"ut_squadra": ["ut_equipaggiamento", "ut_negozio"],
+	"ut_negozio": ["ut_pacchetto", "ut_squadra"],
 	"carriera_slot": ["carriera_home", "carriera_squadra"],
 	"carriera_home": ["carriera_rosa", "carriera_mercato", "carriera_campionato"],
 	"carriera_rosa": ["carriera_home", "carriera_mercato"],
@@ -47,6 +54,8 @@ var _origine: Node
 var _prima: Callable
 var _inizio: int
 var _inizio_risorse: int
+var _in_pausa: bool = false
+var _memoria_ridotta: bool = false
 var _precarica_da: int
 var _generazione: int = 0
 var _livello: CanvasLayer
@@ -82,14 +91,40 @@ func _exit_tree() -> void:
 	if _registrazione != null:
 		RenderingServer.frame_post_draw.disconnect(_registra_fotogramma)
 		_registrazione.sospendi()
+	# Al termine raccogli anche le richieste che non avranno un altro _process.
+	if not _compilazione.is_empty():
+		ResourceLoader.load_threaded_get(_compilazione)
+		_compilazione = ""
+	for percorso in _in_corso:
+		ResourceLoader.load_threaded_get(percorso)
+	_in_corso.clear()
+	_cache.clear()
+	_ordine.clear()
 	if _precocita != null:
 		_precocita.wait_to_finish()
 		_precocita = null
 
 
 func _notification(cosa: int) -> void:
-	if cosa == NOTIFICATION_APPLICATION_PAUSED and _registrazione != null:
-		_registrazione.sospendi()
+	if cosa == NOTIFICATION_APPLICATION_PAUSED:
+		_in_pausa = true
+		if _registrazione != null:
+			_registrazione.sospendi()
+	elif cosa == NOTIFICATION_APPLICATION_RESUMED:
+		_in_pausa = false
+		_precarica_da = Time.get_ticks_usec() + ATTESA_PRECARICA_US
+		set_process(true)
+	elif cosa == NOTIFICATION_OS_MEMORY_WARNING:
+		# Scarta solo risorse ricreabili. La scena viva e la richiesta
+		# esplicita restano valide, anche durante il cambio di schermata.
+		_memoria_ridotta = true
+		_previsti.clear()
+		_da_compilare.clear()
+		_da_compilare_base.clear()
+		for percorso in _ordine.duplicate():
+			if percorso != _richiesta:
+				_ordine.erase(percorso)
+				_cache.erase(percorso)
 
 
 func registra_sessione() -> bool:
@@ -179,11 +214,12 @@ func _process(_delta: float) -> void:
 		Precocita.pubblica(mappa, _revisione_precocita)
 	if not _richiesta.is_empty() and not is_same(_origine, get_tree().current_scene):
 		annulla()
-	for percorso in _in_corso.duplicate():
+	for indice in range(_in_corso.size() - 1, -1, -1):
+		var percorso: String = _in_corso[indice]
 		var stato: int = ResourceLoader.load_threaded_get_status(percorso)
 		if stato == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			continue
-		_in_corso.erase(percorso)
+		_in_corso.remove_at(indice)
 		if stato == ResourceLoader.THREAD_LOAD_LOADED:
 			var scena: PackedScene = ResourceLoader.load_threaded_get(percorso) as PackedScene
 			if scena != null:
@@ -198,7 +234,7 @@ func _process(_delta: float) -> void:
 		if not _richiesta.is_empty() and Time.get_ticks_usec() - _inizio >= ATTESA_VISIBILE_US:
 			if _livello == null or not _livello.visible:
 				_messaggio("Caricamento…", "Annulla")
-	elif _cambio.is_empty() and _in_corso.is_empty() and Time.get_ticks_usec() >= _precarica_da and _compilazione.is_empty():
+	elif not _in_pausa and _cambio.is_empty() and _in_corso.is_empty() and Time.get_ticks_usec() >= _precarica_da and _compilazione.is_empty():
 		# Si aspetta solo lo script in compilazione: un precaricamento lo chiederebbe di nuovo e resterebbe fermo sul blocco.
 		while not _previsti.is_empty():
 			var percorso: String = _previsti.pop_front()
@@ -219,14 +255,15 @@ func _compila_in_anticipo() -> void:
 		if stato == ResourceLoader.THREAD_LOAD_LOADED:
 			ResourceLoader.load_threaded_get(_compilazione)   # chiude la richiesta: lo script resta nella cache di GDScript
 		_compilazione = ""
-	if not _compila_ancora() or not _richiesta.is_empty() or not _cambio.is_empty() \
-			or not _in_corso.is_empty() or Time.get_ticks_usec() < _precarica_da:
+	if _in_pausa or _memoria_ridotta or not _compila_ancora() or not _richiesta.is_empty() or not _cambio.is_empty() \
+			or not _in_corso.is_empty() or not _previsti.is_empty() or Time.get_ticks_usec() < _precarica_da:
 		return
 	var scena: Node = get_tree().current_scene
 	if scena == null or scena.scene_file_path == PARTITA:
 		return
-	if not _previsti.is_empty():
-		return   # tocca ai precaricamenti delle schermate previste
+	if not _compilazione_preparata:
+		_prepara_compilazione()
+		return
 	var elenco: Array[String] = _da_compilare_base if not _da_compilare_base.is_empty() else _da_compilare
 	while not elenco.is_empty():
 		var percorso: String = elenco.pop_front()
@@ -242,7 +279,11 @@ func _in_attesa_in_partita() -> bool:
 
 
 func _compila_ancora() -> bool:
-	return not _compilazione.is_empty() or (_compilazione_preparata and not (_da_compilare_base.is_empty() and _da_compilare.is_empty()))
+	if not _compilazione.is_empty():
+		return true
+	if not _compilazione_preparata:
+		return compila_in_anticipo and not _memoria_ridotta
+	return not _da_compilare_base.is_empty() or not _da_compilare.is_empty()
 
 
 ## Gli script con un nome di classe, in ordine di livello e poi di percorso. La Diagnostica resta fuori: si apre di rado.
@@ -288,7 +329,7 @@ func _memorizza(percorso: String, scena: PackedScene) -> void:
 	_cache[percorso] = scena
 	_ordine.erase(percorso)
 	_ordine.append(percorso)
-	if _ordine.size() > LIMITE_CACHE:
+	if _ordine.size() > (2 if _memoria_ridotta else LIMITE_CACHE):
 		_cache.erase(_ordine.pop_front())
 
 
@@ -361,7 +402,7 @@ func _registra_passo_lento(id: int, nome: String, durata_us: int) -> void:
 
 func _prevedo(percorso: String) -> void:
 	_previsti.clear()
-	if percorso == PARTITA:
+	if percorso == PARTITA or _memoria_ridotta:
 		# La risorsa resta nella cache condivisa. La prossima partita crea
 		# comunque una scena nuova, senza tenere in vita quella in campo.
 		return
@@ -370,11 +411,23 @@ func _prevedo(percorso: String) -> void:
 		_previsti.append(SCHERMATE + nome + ".tscn")
 	var partita_carriera_disponibile: bool = nome_scena == "carriera_home" and bool(get_tree().current_scene.get("partita_disponibile"))
 	if partita_carriera_disponibile or nome_scena in ["partita_veloce", "torneo", "ut_computer", "ut_real", "allenamento"]:
-		_previsti.push_front(PARTITA)
-	var attesa: int = 0 if nome_scena == "partita_veloce" else ATTESA_PRECARICA_US
+		if _cache.has(PARTITA):
+			_memorizza(PARTITA, _cache[PARTITA])
+		else:
+			_previsti.push_front(PARTITA)
+		var audio: Node = get_node_or_null("/root/Audio")
+		if audio != null:
+			audio.prepara_partita()
+	# Lascia tempo al primo disegno e anticipa le scelte
+	# più frequenti senza aumentare il numero di risorse contemporanee.
+	var attesa: int = ATTESA_PRECARICA_US
+	if nome_scena in ["partita_veloce", "torneo"] or partita_carriera_disponibile:
+		attesa = 0
+	elif nome_scena in ["main", "carriera_home", "carriera_slot", "ut_modalita"]:
+		attesa = 100000
 	_precarica_da = Time.get_ticks_usec() + attesa
-	if compila_in_anticipo and not _compilazione_preparata:
-		_prepara_compilazione()
+	# L'indice degli script è lavoro facoltativo. Lascia disegnare il titolo
+	# e caricare le scene più probabili prima di ordinarlo.
 	if not _previsti.is_empty() or _compila_ancora():
 		set_process(true)
 

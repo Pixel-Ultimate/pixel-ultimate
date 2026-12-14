@@ -88,6 +88,7 @@ func _mostra() -> void:
 	_corpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_corpo.add_theme_constant_override("separation", 0)
 	_scorri.add_child(_corpo)
+	_corpo.minimum_size_changed.connect(_limita, CONNECT_DEFERRED)
 	if _scheda == "settimana":
 		_settimana(sv, lista)
 	elif _scheda == "notizie":
@@ -290,6 +291,20 @@ func _notizie(sv: StatoCarriera, notizie: Array, formato_esteso: bool = false) -
 			_corpo.add_child(_riga(sv, g, formato_esteso))
 
 
+## Gli avvisi salvano la frase italiana. Ogni obiettivo va tradotto prima di ricomporre l’elenco.
+static func _testo_obiettivi(testo: String) -> String:
+	const INIZIO: String = "Obiettivi personali di questa stagione: "
+	const FINE: String = ". Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+	if Traduttore.lingua == "it" or not testo.begins_with(INIZIO) or not testo.ends_with(FINE):
+		return testo
+	var obiettivi: PackedStringArray = testo.trim_prefix(INIZIO).trim_suffix(FINE).split("; ")
+	for i in obiettivi.size():
+		var parti: PackedStringArray = obiettivi[i].rsplit(" vuole ", true, 1)
+		if parti.size() == 2:
+			obiettivi[i] = Traduttore.tr_testo("%s vuole %s") % [parti[0], Traduttore.tr_testo(parti[1])]
+	return Traduttore.tr_testo(INIZIO + "%s" + FINE) % "; ".join(obiettivi)
+
+
 func _nota(testo: String) -> Label:
 	var l: Label = TemaPixel.etichetta(testo, 16, TemaPixel.MUTE)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -356,19 +371,33 @@ func _riga(sv: StatoCarriera, g: Array, formato_esteso: bool = false) -> Control
 	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	col.add_theme_constant_override("separation", 4)
 	riga.add_child(col)
+	var dati_lite: Variant = a.get("data")
+	if dati_lite is Dictionary and dati_lite.has("faseLite"):
+		var fase: String = FinestreEventi.fase_lite(dati_lite["faseLite"], int(dati_lite["numero"]))
+		col.add_child(RapportoGiocatore.riga(fase, TemaPixel.ACCENT, 18))
+		if dati_lite.has("motivo"):
+			col.add_child(RapportoGiocatore.riga(dati_lite["coppia"]))
+			col.add_child(FinestreEventi.riepilogo_lite(dati_lite))
+			return fondo
 	var titolo: String = str(a["txt"]) if formato_esteso and g.size() == 1 else Posta.al_group_title(sv, g)
 	var colpi: Array = _colpi(a)
 	var altro: bool = g.size() > 1 or titolo != str(a.get("txt", "")).strip_edges() or not colpi.is_empty()
 	if formato_esteso and not altro:
-		var testo: Label = TemaPixel.etichetta(titolo, 19, TemaPixel.INK)
+		var testo: Label = TemaPixel.etichetta(_testo_obiettivi(titolo), 19, TemaPixel.INK)
 		testo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(testo)
 	else:
-		col.add_child(_titolo_riga(g, titolo, nuovo, altro, aperto))
+		if altro:
+			riga.remove_child(targa)
+			if titolo.ends_with(" comincia a pensare al ritiro"):
+				titolo = titolo.trim_suffix(" comincia a pensare al ritiro") + " · " + Traduttore.tr_testo("Possibile ritiro")
+			if a.get("act") == "trade" and titolo.ends_with(" propone uno scambio"):
+				titolo = titolo.trim_suffix(" propone uno scambio") + " · " + Traduttore.tr_testo("Proposta di scambio")
+		col.add_child(_titolo_riga(g, _testo_obiettivi(titolo), nuovo, targa if altro else null, aperto))
 	if aperto:
 		for x in g:
 			if not formato_esteso or g.size() > 1:
-				var t: Label = TemaPixel.etichetta(str(x["txt"]), 18, TemaPixel.INK)
+				var t: Label = TemaPixel.etichetta(_testo_obiettivi(str(x["txt"])), 18, TemaPixel.INK)
 				t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				col.add_child(t)
 			for c in _colpi(x):
@@ -386,7 +415,7 @@ func _riga(sv: StatoCarriera, g: Array, formato_esteso: bool = false) -> Control
 		vai.pressed.connect(_vai.bind(g, dove))
 		azioni = [vai]
 	if not azioni.is_empty():
-		var sotto: bool = _stretto or azioni.size() >= 3
+		var sotto: bool = altro or _stretto or azioni.size() >= 3
 		var pulsanti: Container = HFlowContainer.new() if sotto else HBoxContainer.new()
 		pulsanti.add_theme_constant_override("h_separation" if sotto else "separation", 8)
 		for b in azioni:
@@ -396,33 +425,38 @@ func _riga(sv: StatoCarriera, g: Array, formato_esteso: bool = false) -> Control
 	return fondo
 
 
-func _titolo_riga(g: Array, titolo: String, nuovo: bool, altro: bool, aperto: bool) -> Control:
+func _titolo_riga(g: Array, titolo: String, nuovo: bool, targa: PanelContainer, aperto: bool) -> Control:
 	var r: HBoxContainer = HBoxContainer.new()
-	r.add_theme_constant_override("separation", 6)
-	if nuovo:   # il quadratino oro dei messaggi nuovi
-		var punto: Panel = Panel.new()
-		punto.add_theme_stylebox_override("panel", TemaPixel.riquadro(TemaPixel.ACCENT, Color.BLACK, 2))
-		punto.custom_minimum_size = Vector2(9, 9)
-		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		r.add_child(punto)
-	var b: Button = Button.new()
+	r.add_theme_constant_override("separation", 9)
+	var b: SchedaScelta = SchedaScelta.new(r, "", Vector2(9, 4), 42 if targa != null else 28)
 	b.name = "titolo"
-	b.text = titolo
-	b.flat = true
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_override("font", TemaPixel.font(TemaPixel.FONT_TESTO))
-	b.add_theme_font_size_override("font_size", 19)
-	var vuoto: StyleBoxEmpty = StyleBoxEmpty.new()
-	for k in ["normal", "hover", "pressed", "focus"]:
-		b.add_theme_stylebox_override(k, vuoto)
 	b.pressed.connect(_apri.bind(g))
-	r.add_child(b)
-	if altro:
-		r.add_child(TemaPixel.etichetta("▴" if aperto else "▾", 13, TemaPixel.ACCENT))
-	return r
+	if targa != null:
+		targa.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		targa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		r.add_child(targa)
+	else:
+		b.flat = true
+	if nuovo:
+		var punto: ColorRect = ColorRect.new()
+		punto.color = TemaPixel.ACCENT
+		punto.custom_minimum_size = Vector2(8, 8)
+		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		punto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		r.add_child(punto)
+	var testo: Label = b.riga(titolo, 19)
+	testo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if targa != null:
+		var freccia: Label = TemaPixel.etichetta("▲" if aperto else "▼", 19, TemaPixel.ACCENT)
+		freccia.name = "freccia"
+		freccia.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		freccia.custom_minimum_size = Vector2(32, 29)
+		freccia.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		freccia.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		freccia.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		freccia.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#20334d"), TemaPixel.BORDO, 2))
+		r.add_child(freccia)
+	return b
 
 
 func _colpi(a: Dictionary) -> Array:

@@ -81,4 +81,5 @@ func test_chiusura_partita_di_carriera() -> void:
 			d = Riferimenti.prima_differenza(sim.rng.prossimo(), c["next"], [], "/caso")
 		if d != "":
 			male.append(q + d)
+		sim.chiudi()
 	ok("chiusura di una partita di carriera identica alla PWA (%d carriere)" % r["casi"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))

@@ -14,6 +14,10 @@ var sc: Scena
 var pub: Pubblico
 var trib: Tribune
 var cart: Cartelloni
+var cartelloni_a_parte: Callable
+var _file: Dictionary = {}
+var _figure_per_fila: Dictionary = {}
+var _aspetto: Array = []
 
 
 func _init(scena: Scena, pubblico: Pubblico, tribune: Tribune, cartelloni: Cartelloni) -> void:
@@ -90,10 +94,40 @@ func tifosi(a: float, b: float, y: float, row: int, offset: float, o: Dictionary
 	var stagger: float = gap / 2.0 if row % 2 != 0 else 0.0
 	var seat: String = "#4a2f95" if Js.vero(V.get("vip")) else Pittore.c_shade(sc.uni[sc.side()]["shirt"], -0.44)
 	var fill: float = float(V.get("fill", 0.45))
+	# Il confine resta fermo sullo schermo mentre i posti scorrono. Solo la posizione
+	# e il salto dipendono dal fotogramma, le opzioni sono comuni all'intera fila.
+	var casa: int = sc.side()
+	var confine: float = pub.confine_tifoserie()
+	var larghezza: float = sc.vw()
+	var buio: float = -0.39 if row > 5 else -0.26
+	var riposo: Dictionary = {"dark": buio, "far": row >= 3, "arms": false}
+	var esulta: Dictionary = {"dark": buio, "far": row >= 3, "arms": true}
+	var tela: CanvasItem = sc.p.tela as CanvasItem
+	var fila: Fila
+	if tela != null and not pub.diretto:
+		var origine: int = _ri(stagger - offset)
+		var primo: int = ceili((a - origine) / gap)
+		var ultimo: int = floori((b - origine) / gap)
+		var cambio: int = floori((confine * larghezza / Campo.FIELD_L - origine) / gap)
+		if ((origine + cambio * gap) / larghezza) * Campo.FIELD_L < confine:
+			cambio += 1
+		# Larghezza dei corridoi e distanze tra i posti sono intere. Al bordo
+		# del corridoio conta da quale lato del pixel cade lo scorrimento.
+		var bordo: int = int(signf(origine + offset - stagger)) if aisle > 0 else 0
+		# I bordi sinistro, destro e allineato al pixel condividono le figure.
+		var indice: int = -1 if standing else row * 3 + 1 + bordo
+		fila = _file.get(indice)
+		if fila == null:
+			var id_fila: int = -1 if standing else row
+			if not _figure_per_fila.has(id_fila):
+				_figure_per_fila[id_fila] = {}
+			fila = Fila.new(_figure_per_fila[id_fila])
+			_file[indice] = fila
+		if fila.trasla(tela, origine, int(y), [primo, ultimo, cambio], cheer, sc.tick):
+			return
 	var i: int = int(floor((a + offset - stagger) / gap))
 	while true:
 		var x: int = _ri(i * gap - offset + stagger)
-		var seed_: int = sc.ihash(i, row + 801)
 		if x > b:
 			break
 		if x < a:
@@ -102,18 +136,141 @@ func tifosi(a: float, b: float, y: float, row: int, offset: float, o: Dictionary
 		if aisle != 0.0 and absf(x + offset - _ri((x + offset) / aisle) * aisle) < 8.0:
 			i += 1
 			continue
+		var seed_: int = Pittore.ihash(i, row + 801)
 		if seed_ % 1000 >= 1000.0 * fill * (0.72 if standing else 0.88):
 			if seated:
 				var paint: String = ("#e5b53a" if Js.vero(V.get("vip")) else "#8997ad") if (mosaic and ((i >> 2) + row) % 3 == 0) else seat
-				sc.px(x - 3, y - 4, 7, 4, EDGE)
-				sc.px(x - 2, y - 4, 5, 2, paint)
-				sc.px(x - 2, y - 1, 5, 1, paint)
+				if fila != null:
+					fila.seggiolino(x, paint)
+				else:
+					_seggiolino(sc.p, x, y, paint)
 			i += 1
 			continue
 		var salto: int = 2 if (cheer and seed_ % 3 == 0 and sin(t * 26.0 + seed_) > 0.0) else 0
-		var squadra: int = pub.fan_team(clampf((float(x) / sc.vw()) * Campo.FIELD_L, 0.0, Campo.FIELD_L + 10.0), seed_)
-		pub.fan_figure(x, int(y - salto), seed_, squadra, standing, {"dark": -0.39 if row > 5 else -0.26, "far": row >= 3, "arms": salto != 0})
+		var wxm: float = clampf((float(x) / larghezza) * Campo.FIELD_L, 0.0, Campo.FIELD_L + 10.0)
+		var squadra: int = Pubblico.squadra_posto(wxm, seed_, casa, confine)
+		var opzioni: Dictionary = esulta if salto != 0 else riposo
+		if fila != null:
+			fila.tifoso(pub, i, x, seed_, squadra, standing, salto, opzioni)
+		else:
+			pub.fan_figure(x, int(y - salto), seed_, squadra, standing, opzioni)
 		i += 1
+	if fila != null:
+		fila.disegna(tela, int(y), int(larghezza))
+
+
+static func _seggiolino(p: Pittore, x: int, y: float, colore: String) -> void:
+	p.px(x - 3, y - 4, 7, 4, EDGE)
+	p.px(x - 2, y - 4, 5, 2, colore)
+	p.px(x - 2, y - 1, 5, 1, colore)
+
+
+## Durante la corsa i posti traslano insieme. Una sola immagine per fila,
+## ricomposta solo se cambiano posti visibili, maglie, bandiere o salti.
+class Fila:
+	# La bandiera del tifoso in piedi arriva 18 pixel sopra i piedi, 20 se salta.
+	const PIEDI: int = 20
+	const CELLA: Rect2i = Rect2i(0, 0, 11, PIEDI + 1)
+	var _figure: Dictionary
+	var _posti: Array[Image] = []
+	var _ascisse: PackedInt32Array = []
+	var _n: int
+	var _x: int
+	var _cambiata: bool
+	var _immagine: Image
+	var _texture: ImageTexture
+
+	var _origine: int
+	var _assetto: Array = []
+	var _bandiere: PackedInt64Array = []
+	var _tick: float
+
+	func _init(figure: Dictionary) -> void:
+		_figure = figure
+
+	func trasla(tela: CanvasItem, origine: int, y: int, assetto: Array, esulta: bool, tick: float) -> bool:
+		if not esulta and assetto == _assetto and not _mosse(tick):
+			if _n > 0:
+				tela.draw_texture(_texture, Vector2(_x - _origine + origine - 3, y - PIEDI))
+			return true
+		_assetto = [] if esulta else assetto
+		_tick = tick
+		_bandiere.clear()
+		_origine = origine
+		_n = 0
+		_cambiata = false
+		return false
+
+	func _mosse(tick: float) -> bool:
+		for seme in _bandiere:
+			if (sin(tick * 5.0 + seme) > 0.0) != (sin(_tick * 5.0 + seme) > 0.0):
+				return true
+		return false
+
+	func _posto(x: int, figura: Image) -> void:
+		if _n == 0:
+			_x = x
+		if _n == _posti.size():
+			_posti.append(figura)
+			_ascisse.append(x - _x)
+			_cambiata = true
+		elif _posti[_n] != figura or _ascisse[_n] != x - _x:
+			_posti[_n] = figura
+			_ascisse[_n] = x - _x
+			_cambiata = true
+		_n += 1
+
+	func seggiolino(x: int, colore: String) -> void:
+		var figura: Image = _figure.get(colore)
+		if figura == null:
+			var reg: RegistroDisegno = RegistroDisegno.new()
+			TribuneStacco._seggiolino(Pittore.new(reg), 0, 0, colore)
+			figura = _scrivi(reg, 0)
+			_figure[colore] = figura
+		_posto(x, figura)
+
+	func tifoso(pub: Pubblico, i: int, x: int, seme: int, squadra: int, in_piedi: bool, salto: int, opzioni: Dictionary) -> void:
+		var bandiera: bool = pub.ha_bandiera(seme, squadra)
+		if bandiera and not PubblicoGpu.fermi:
+			_bandiere.append(seme)
+		var mossa: bool = bandiera and not PubblicoGpu.fermi and sin(pub.sc.tick * 5.0 + seme) > 0.0
+		var chiave: int = (i << 4) | ((squadra + 1) << 2) | salto | int(mossa)
+		var figura: Image = _figure.get(chiave)
+		if figura == null:
+			var reg: RegistroDisegno = pub.disegna_registro(seme, squadra, in_piedi, opzioni, bandiera)
+			figura = _scrivi(reg, salto)
+			_figure[chiave] = figura
+		_posto(x, figura)
+
+	func _scrivi(reg: RegistroDisegno, salto: int) -> Image:
+		var img: Image = Image.create_empty(CELLA.size.x, CELLA.size.y, false, Image.FORMAT_RGBA8)
+		for j in reg.rett.size():
+			var r: Rect2i = Rect2i(reg.rett[j])
+			r.position += Vector2i(3, PIEDI - salto)
+			img.fill_rect(r, reg.colori[j])
+		return img
+
+	func disegna(tela: CanvasItem, y: int, larghezza: int) -> void:
+		if _n < _posti.size():
+			_posti.resize(_n)
+			_ascisse.resize(_n)
+			_cambiata = true
+		if _n == 0:
+			return
+		if _cambiata:
+			# Margine di 5 per lato, più una cella. Le bandiere si sovrappongono
+			# al posto successivo nello stesso ordine del disegno diretto.
+			if _immagine == null:
+				_immagine = Image.create_empty(larghezza + 10 + CELLA.size.x, CELLA.size.y, false, Image.FORMAT_RGBA8)
+			else:
+				_immagine.fill(Color(0, 0, 0, 0))
+			for j in _n:
+				_immagine.blit_rect_mask(_posti[j], _posti[j], CELLA, Vector2i(_ascisse[j], 0))
+			if _texture == null:
+				_texture = ImageTexture.create_from_image(_immagine)
+			else:
+				_texture.update(_immagine)
+		tela.draw_texture(_texture, Vector2(_x - 3, y - PIEDI))
 
 
 ## PWA: cineOutdoor(w,h,shift,V,lv,land,wx,cheer,t). Campetti: rete, tifosi in piedi e una piccola tribuna.
@@ -272,15 +429,30 @@ func disegna(w: float, y: float, board_h: float, u: float, travel: float, cheer:
 	var lv: int = sc.lv
 	var land: String = sc.land
 	var wx: int = sc.wx
+	var aspetto: Array = [w, y, board_h, lv, wx, land, sc.v.get("v"), sc.v.get("my"), sc.v.get("big"), sc.v.get("fill"), sc.v.get("vip"), PubblicoGpu.fermi, sc.uni[0]["shirt"], sc.uni[1]["shirt"],
+		sc.uni[0].get("shorts"), sc.uni[1].get("shorts")]
+	if aspetto != _aspetto:
+		_aspetto = aspetto
+		_file.clear()
+		_figure_per_fila.clear()
 	var shift: float = travel * u
-	var bw: int = _ri(u * (3.2 if lv <= 1 else 4.6))
-	var seq: Array = cart.sequenza()
 	if lv <= 1:
 		_aperto(w, y + board_h, shift, lv, land, wx, cheer, t)
 	else:
 		_tribuna(w, y, shift, lv, land, wx, cheer, t)
+	var bw: int = _ri(u * (3.2 if lv <= 1 else 4.6))
+	var altezza: int = _ri(board_h * (0.48 if lv == 0 else 0.64)) if lv <= 1 else int(board_h)
+	var quota: float = y + board_h - altezza
+	var seq: Array = cart.sequenza()
+	if cartelloni_a_parte.is_valid():
+		cartelloni_a_parte.call(w, quota, bw, altezza, shift * 1.6, seq)
+	else:
+		disegna_cartelloni(w, quota, bw, altezza, shift * 1.6, seq)
+
+
+func disegna_cartelloni(w: float, y: float, bw: int, altezza: int, offset: float, seq: Array) -> void:
+	var lv: int = sc.lv
 	var spacing: float = bw * 3.0 if lv == 0 else (_ri(bw * 1.65) if lv == 1 else float(bw))
-	_ripeti(w, spacing, shift * 1.6, func(x: int, i: int) -> void:
-		var altezza: int = _ri(board_h * (0.48 if lv == 0 else 0.64)) if lv <= 1 else int(board_h)
+	_ripeti(w, spacing, offset, func(x: int, i: int) -> void:
 		var index: int = posmod(i % seq.size(), seq.size())
-		cart.cartellone_primo_piano(x, y + board_h - altezza, bw - 1 if lv >= 2 else bw, altezza, seq[index]))
+		cart.cartellone_primo_piano(x, y, bw - 1 if lv >= 2 else bw, altezza, seq[index]))

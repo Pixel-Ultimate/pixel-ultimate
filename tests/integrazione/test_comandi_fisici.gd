@@ -88,6 +88,23 @@ func test_tasti_in_partita() -> void:
 	await albero.process_frame
 
 
+func test_lancio_alto_multitouch() -> void:
+	var p: PartitaApp = await _partita()
+	var g: StatoPartita = p.sim.g
+	p.gesti.giu(1, Vector2(400, 180))
+	p.gesti.muovi(1, Vector2(343, 186))
+	p.gesti.giu(2, Vector2(450, 160))
+	p.gesti.annulla(2)
+	ok("il secondo dito annullato lascia la mira alta", p.gesti.aim_pid == 1 and p.gesti.drag != null and p.gesti.drag["dir_ok"] and Js.vero(g.high) and p.gesti.occupato())
+	p.gesti.giu(3, Vector2(450, 160))
+	p.gesti.su(3, Vector2(450, 160))
+	ok("il rilascio del secondo dito non lancia", p.gesti.drag != null and Js.vero(g.high) and g.flight == null)
+	p.gesti.su(1, Vector2(343, 186))
+	ok("il dito iniziale conclude il lancio", g.flight != null and p.gesti.drag == null)
+	p.queue_free()
+	await albero.process_frame
+
+
 func test_lancio_fuori_campo() -> void:
 	var p: PartitaApp = await _partita()
 	var g: StatoPartita = p.sim.g
@@ -141,12 +158,12 @@ func test_scheda_tastiera() -> void:
 	var s: Control = (load("res://app/schermate/impostazioni.tscn") as PackedScene).instantiate()
 	albero.root.add_child(s)
 	await albero.process_frame
-	(s.find_child("carica_velocita_3", true, false) as Button).pressed.emit()
-	await albero.process_frame
-	(s.find_child("carica_rallentamento_0", true, false) as Button).pressed.emit()
-	await albero.process_frame
+	ok("la scheda mobile non propone comandi fisici", s.find_child("carica_velocita_3", true, false) == null and s.find_child("prova_carica", true, false) == null)
+	imp.imposta("carica_velocita", 3)
+	imp.imposta("carica_rallentamento", 0)
 	ok("le scelte restano salvate", int(imp.ottieni("carica_velocita")) == 3 and int(imp.ottieni("carica_rallentamento")) == 0)
-	var prova: ProvaCarica = s.find_child("prova_carica", true, false) as ProvaCarica
+	var prova: ProvaCarica = ProvaCarica.new(imp)
+	s.add_child(prova)
 	prova.avvia()
 	await albero.create_timer(0.2).timeout
 	ok("tenendo premuto il cerchio la distanza cresce", prova.premuta() and prova._d > 1.0 and prova._metri.text.ends_with(" m"), prova._metri.text)

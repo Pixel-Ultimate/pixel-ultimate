@@ -27,7 +27,7 @@ func _misura() -> void:
 	ReteApp.collegata = true
 	imp.set("primo_avvio", false)
 	imp.call("imposta", "lingua_chiedi", false)
-	imp.call("imposta", "stat_avviso", true)
+	imp.call("imposta", "stat_scelta", true)
 	imp.call("imposta", "statistiche", false)
 	imp.call("imposta", "suggerimenti", false)
 	var carriera: bool = OS.get_cmdline_user_args().has("--carriera")

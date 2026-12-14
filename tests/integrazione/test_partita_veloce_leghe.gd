@@ -49,9 +49,9 @@ func test_schermata_e_rose() -> void:
 	var scelte: Dictionary = SchermataPartitaVeloce.scelte
 	ok("le rose pronte corrispondono alla generazione richiesta dalla partita", veloce._rosa_a == SchermataPartitaVeloce.rosa(scelte["a"], 9) and veloce._rosa_b == SchermataPartitaVeloce.rosa(scelte["b"], 7))
 	_premi(sc, "d_1")
-	_premi(sc, "len_11")
+	_premi(sc, "len_9")
 	_premi(sc, "s_0")
-	uguale("le opzioni aggiornano la configurazione", [1, 11, 0], [SchermataPartitaVeloce.scelte["d"], SchermataPartitaVeloce.scelte["len"], SchermataPartitaVeloce.scelte["s"]])
+	uguale("le opzioni aggiornano la configurazione", [1, 9, 0], [SchermataPartitaVeloce.scelte["d"], SchermataPartitaVeloce.scelte["len"], SchermataPartitaVeloce.scelte["s"]])
 	ok("cambiare un'opzione mantiene le squadre già visibili e Gioca disponibile", is_same(squadra, sc.find_child("scegli_a", true, false)) and not gioca.disabled)
 	var prima: String = SchermataPartitaVeloce.scelte["b"]
 	_premi(sc, "scambia")

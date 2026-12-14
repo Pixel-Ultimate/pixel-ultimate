@@ -6,7 +6,6 @@ extends Control
 ## Ogni pulsante da' un comando alla sessione (SessioneMotore.comando): niente stato della partita si scrive da qui.
 
 signal pausa_chiesta
-signal segnala_chiesta   # «!»: salva gli ultimi secondi (PWA: bSeg)
 signal schemi_chiesti
 signal cambi_chiesti
 signal timeout_chiesto
@@ -14,14 +13,17 @@ signal combo_mancata   # superpoteri: il tocco non era a tempo
 
 var ses: SessioneMotore
 var _pausa: Button
-var _segnala: Button
 var _ctrl: HBoxContainer
 var _schemi: Button
 var _cambi: Button
 var _sim_meta: Button
+var simulando: bool = false
+var _attesa_meta: Label
 var _timeout: Button
 var _marcatura: Button
 var _salta_dif: Button
+const FRECCE_ANTICIPO: String = "<path d='M4 23L13 14 4 5M16 23L25 14 16 5' transform='translate(2 2)'/>"
+var _leva: LevaDifesa
 var _tuffo: PulsanteGioco
 var _blocca: PulsanteGioco
 var _scatto: PulsanteGioco
@@ -36,26 +38,20 @@ var _stili: Dictionary = {}   # l'ultimo stile dato a ogni pulsante: lo stile si
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	# «!» e pausa: piu' grandi e lontani dai bordi (Layout.DISTANZA_TASTI e i margini sicuri), dentro la barra nera alta 28
+	# La pausa rimane dentro la barra nera alta 28, rispettando i margini sicuri.
 	var sicuri: Dictionary = Layout.sicuri()
 	_pausa = TemaPixel.pulsante("II")
 	ancora(_pausa, 1.0, 0.0, -(Layout.dal_bordo("right", Layout.DISTANZA_TASTI) + 52), 1, 52, 26)
 	_barra_alta(_pausa, Color.WHITE)
 	_pausa.pressed.connect(func() -> void: pausa_chiesta.emit())
 	add_child(_pausa)
-	_segnala = TemaPixel.pulsante("!")
-	_segnala.name = "segnala"
-	ancora(_segnala, 0.0, 0.0, Layout.dal_bordo("left", Layout.DISTANZA_TASTI), 1, 40, 26)
-	_barra_alta(_segnala, Color("#ffcc33"))
-	_segnala.pressed.connect(func() -> void: segnala_chiesta.emit())
-	add_child(_segnala)
 	_ctrl = HBoxContainer.new()
 	_ctrl.add_theme_constant_override("separation", 8)
 	ancora(_ctrl, 0.0, 1.0, Layout.dal_bordo("left", Layout.DISTANZA_TASTI), -44 - int(sicuri["bottom"]), 10, 34)
 	add_child(_ctrl)
 	_schemi = _bottone("Schemi", func() -> void: schemi_chiesti.emit(), "M4 2h8v2h2v11H2V4h2zM5 7h6M5 10h6M5 13h4")
 	_cambi = _bottone("Cambi", func() -> void: cambi_chiesti.emit(), "M2 5h10M9 2l3 3-3 3M14 11H4M7 8l-3 3 3 3")
-	_sim_meta = _bottone("Simula meta", func() -> void: ses.comando("simula_meta"), "M2 3l6 5-6 5zM8 3l6 5-6 5z", true)
+	_sim_meta = _bottone("Simula meta", _inizia_simulazione, "M2 3l6 5-6 5zM8 3l6 5-6 5z", true)
 	_timeout = _bottone("Timeout", func() -> void: timeout_chiesto.emit(), "M3 3h10M8 3v11")
 	_marcatura = _bottone("", func() -> void: ses.comando("marcatura"))
 	_salta_dif = _bottone("Salta ▸▸", func() -> void: ses.comando("salta_difesa"))
@@ -66,10 +62,22 @@ func _ready() -> void:
 	var tb: float = PulsanteGioco.lato(get_viewport_rect().size.y, int(imp.ottieni("pulsanti")) if imp != null else 2)
 	var posti: Dictionary = imp.ottieni("posizioni") if imp != null else {}
 	var torneo: bool = ses.sim.g.opt.get("difesa_torneo", false)
-	_tuffo = _gioco("Anticipo" if torneo else "Tuffo", "" if torneo else PulsanteGioco.TUFFO, PulsanteGioco.ROSSO, tb, "hammer", posti, func() -> void: ses.comando("pulsante_difesa", [true]))
+	_tuffo = _gioco("Anticipo" if torneo else "Tuffo", FRECCE_ANTICIPO if torneo else PulsanteGioco.TUFFO, PulsanteGioco.ROSSO, tb, "hammer", posti, func() -> void: ses.comando("pulsante_difesa", [true]))
 	if torneo:
-		_tuffo.text = "Anticipo"
-		_tuffo.add_theme_font_size_override("font_size", 11)
+		var nome: Label = TemaPixel.etichetta("Anticipo", 13)
+		nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		nome.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#101d35"), Color.WHITE, 1, Vector2(3, 1)))
+		_tuffo.add_child(nome)
+		var centro: float = clampf(_tuffo.get_global_rect().get_center().x, 40.0, get_viewport_rect().size.x - 40.0)
+		var sopra: bool = _tuffo.get_global_rect().position.y >= 57.0
+		ancora(nome, 0.0, 0.0, centro - _tuffo.get_global_rect().position.x - 38.0, -24.0 if sopra else tb + 4.0, 76, 19)
+		_leva = LevaDifesa.new()
+		_leva.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_leva.visible = false
+		ancora(_leva, 0.0, 1.0, Layout.dal_bordo("left", Layout.DISTANZA_TASTI), -144 - int(sicuri["bottom"]), 84, 84)
+		add_child(_leva)
 	_blocca = _gioco("Handblock", PulsanteGioco.MANO, PulsanteGioco.ROSSO, tb, "throw", posti, func() -> void: ses.comando("pulsante_difesa", [false]))
 	_scatto = _gioco("Scatto", PulsanteGioco.FULMINE, PulsanteGioco.SCURO, tb, "sprint", posti, Callable())
 	_scatto.button_down.connect(func() -> void:
@@ -93,18 +101,13 @@ func _ready() -> void:
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color.BLACK, Color.WHITE, 2, Vector2(10, 2)))
 	add_child(_hint)
-	_stall = TemaPixel.etichetta("", 11, Color.WHITE, true)   # PWA: #stall, il conto del marcatore
+	_stall = TemaPixel.etichetta("", 17, Color.WHITE, true)   # PWA: #stall, il conto del marcatore
 	_stall.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_stall.uppercase = true
 	_stall.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_stall.position = Vector2(8 + int(sicuri["left"]), 34)
 	_stall.visible = false
 	add_child(_stall)
-
-
-## Dove puo' cominciare la scritta della meta nella barra nera, in pixel logici: dopo il tasto «!» (PWA: #pt sta 10 pixel dopo #bSeg).
-func inizio_meta() -> float:
-	return _segnala.offset_right + 10.0
 
 
 ## Ancora un controllo a un punto dello schermo (ax, ay in 0..1) con una distanza (ox, oy) e una misura (w, h) in pixel logici.
@@ -119,7 +122,7 @@ static func ancora(c: Control, ax: float, ay: float, ox: float, oy: float, w: fl
 	c.offset_bottom = oy + h
 
 
-## «!» e pausa nella barra nera: carattere dei numeri, bordo del loro colore.
+## Il pulsante di pausa usa il carattere dei numeri della barra nera.
 func _barra_alta(b: Button, colore: Color) -> void:
 	b.add_theme_font_override("font", TemaPixel.font(TemaPixel.FONT_NUMERI))
 	b.add_theme_font_size_override("font_size", 11)
@@ -165,7 +168,7 @@ func _bottone(testo: String, azione: Callable, percorso: String = "", piena: boo
 func _gioco(nome: String, disegno: String, fondo: Color, tb: float, posto: String, posizioni: Dictionary, azione: Callable) -> PulsanteGioco:
 	var b: PulsanteGioco = PulsanteGioco.new(nome, disegno, fondo)
 	var vista: Vector2 = get_viewport_rect().size
-	var c: Vector2 = PulsanteGioco.centro(posto, vista, tb, posizioni)
+	var c: Vector2 = PulsanteGioco.disposizione(vista, tb, posizioni, Layout.sicuri())[posto]
 	var angolo: Vector2 = c - Vector2(tb, tb) / 2.0
 	if posizioni.get(posto) is Array:
 		ancora(b, c.x / vista.x, c.y / vista.y, -tb / 2.0, -tb / 2.0, tb, tb)
@@ -208,22 +211,67 @@ func _salta_scena() -> void:
 
 ## True se la posizione (in pixel logici della finestra) cade su un pulsante visibile: i gesti sul campo la ignorano.
 func copre(pos: Vector2) -> bool:
-	for c in [_pausa, _segnala, _schemi, _cambi, _sim_meta, _timeout, _marcatura, _salta_dif, _tuffo, _blocca, _scatto, _salta]:
+	for c in [_pausa, _schemi, _cambi, _sim_meta, _timeout, _marcatura, _salta_dif, _tuffo, _blocca, _scatto, _salta]:
 		var b: Control = c
 		if b.is_visible_in_tree() and b.get_global_rect().has_point(pos):
 			return true
 	return _eroi.copre(pos)
 
 
+func centro_leva(pos: Vector2) -> Variant:
+	if _leva == null or not _leva.is_visible_in_tree():
+		return null
+	var centro: Vector2 = _leva.get_global_rect().get_center()
+	return centro if pos.distance_to(centro) <= _leva.size.x * 0.5 else null
+
+
 ## Riceve anche il secondo dito mentre il primo guida il difensore.
+func su_scatto(pos: Vector2) -> bool:
+	return _scatto.is_visible_in_tree() and _scatto.get_global_rect().has_point(pos)
+
+
 func tocco_anticipo(pos: Vector2) -> bool:
 	if not ses.sim.g.opt.get("difesa_torneo", false) or not _tuffo.is_visible_in_tree() or not _tuffo.get_global_rect().has_point(pos):
 		return false
+	if not ses.sim.ia_def.anticipo_pronto() and not ses.sim.ia_def.recupero_anticipo() and ses.sim.g.cdir == null:
+		ses.sim.ganci.emetti("toast", ["Indica la direzione con il joystick", 0])
+		return true
 	ses.comando("pulsante_difesa", [true])
 	return true
 
 
 ## PWA: updateHUD(dt), la parte dei pulsanti e dei messaggi.
+func _inizia_simulazione() -> void:
+	if simulando or ses.sim.g.opt.get("ultimate_team", false) or ses.sim.g.mode != "ready" or ses.sim.g.paused == true:
+		return
+	if ses.registrazione != null:
+		ses.comando("simula_meta")
+		return
+	simulando = true
+	_ctrl.hide()
+	_pausa.hide()
+	_attesa_meta = TemaPixel.etichetta("Simulazione in corso…", 20, Color.WHITE)
+	_attesa_meta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_attesa_meta.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_attesa_meta.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_attesa_meta.position.y = Layout.dal_bordo("top", 48)
+	_attesa_meta.add_theme_constant_override("outline_size", 6)
+	add_child(_attesa_meta)
+
+
+func avanza_simulazione() -> void:
+	var fino: int = Time.get_ticks_usec() + (4000 if Engine.max_fps > 60 else 8000)
+	while true:
+		if not ses.comando("simula_meta", [4]) or ses.comandi.passi_simulazione == 0:
+			simulando = false
+			_attesa_meta.queue_free()
+			aggiorna()
+			return
+		if Time.get_ticks_usec() >= fino:
+			_attesa_meta.text = Traduttore.tr_testo("Simulazione in corso…") + " " + str(int((24000 - ses.comandi.passi_simulazione) / 60.0)) + " s"
+			return
+
+
 func aggiorna() -> void:
 	var s: MatchSim = ses.sim
 	var g: StatoPartita = s.g
@@ -231,8 +279,7 @@ func aggiorna() -> void:
 	var gioco: bool = g.mode == "play" or g.mode == "banner" or g.mode == "ready"
 	var chiuso: bool = g.scheme_open or g.paused == true
 	var visibile: bool = gioco and not g.scheme_open
-	_pausa.visible = visibile and g.in_match and not Js.vero(g.primi)
-	_segnala.visible = g.in_match and visibile
+	_pausa.visible = visibile and not chiuso and g.mode in ["ready", "play"] and ses.replay.on == null and g.in_match and not Js.vero(g.primi)
 	var in_scena: bool = g.mode == "cine" or ses.replay.on != null
 	_salta.visible = in_scena and g.primi != "catchDive"
 	if in_scena:
@@ -241,7 +288,7 @@ func aggiorna() -> void:
 	_ctrl.visible = visibile
 	_schemi.visible = g.mode == "ready" and g.drill == null and (not Js.vero(g.primi) or g.primi == "schemi")
 	_cambi.visible = ready_ok
-	_sim_meta.visible = ready_ok
+	_sim_meta.visible = ready_ok and not g.opt.get("ultimate_team", false)
 	var difesa: bool = cmd.in_defense()
 	var man: bool = s.defman()
 	var hb_pronto: bool = difesa and s.lanci.hb_window() != null and g.hb_att == null
@@ -254,6 +301,10 @@ func aggiorna() -> void:
 	if g.opt.get("difesa_torneo", false):
 		_tuffo.visible = visibile and not in_scena and difesa and man and not g.auto and g.skip != true
 		tuffo_pronto = s.ia_def.anticipo_pronto()
+		_tuffo.modulate = Color("#898989") if s.ia_def.recupero_anticipo() else Color.WHITE
+		if _leva != null:
+			_leva.visible = _tuffo.visible and not chiuso and g.walk == null and g.freeze <= 0.0
+			_leva.aggiorna(s.ia_def.direzione_anticipo())
 	else:
 		_tuffo.visible = visibile and difesa and (man or tuffo_pronto)
 	_blocca.visible = visibile and difesa and man
@@ -282,8 +333,34 @@ func aggiorna() -> void:
 		conto = mini(10, floori(g.stall_t) + 1)
 	_stall.visible = visibile and conto > 0
 	if _stall.visible:
-		_stall.text = "Stall %d" % conto
 		var caldo: bool = conto >= 7
+		if _stili.get("conto") != conto:
+			_stili["conto"] = conto
+			_stall.text = ("! " if caldo else "") + "STALL %d/10" % conto
 		if _stili.get(_stall) != caldo:
 			_stili[_stall] = caldo
-			_stall.add_theme_stylebox_override("normal", TemaPixel.riquadro(TemaPixel.BAD if caldo else Color.BLACK, Color.BLACK if caldo else Color.WHITE, 2, Vector2(9, 5)))
+			_stall.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#861c27") if caldo else Color.BLACK, Color.WHITE, 2, Vector2(9, 5)))
+
+
+class LevaDifesa:
+	extends Control
+
+	var _direzione: Vector2 = Vector2.ZERO
+
+	func aggiorna(direzione: Vector2) -> void:
+		if _direzione != direzione:
+			_direzione = direzione
+			queue_redraw()
+
+	func _draw() -> void:
+		var centro: Vector2 = size * 0.5
+		draw_circle(centro, 40.0, Color("#0d294bad"))
+		draw_arc(centro, 39.0, 0, TAU, 48, Color("#85e5ff"), 2.0)
+		for verso in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			var punta: Vector2 = centro + verso * 34.0
+			var lato: Vector2 = verso.orthogonal() * 5.0
+			var piede: Vector2 = punta - verso * 6.0
+			draw_colored_polygon(PackedVector2Array([punta, piede + lato, piede - lato]), Color.WHITE)
+		var pomello: Vector2 = centro + _direzione.limit_length() * 21.0
+		draw_circle(pomello, 16.0, Color.WHITE)
+		draw_circle(pomello, 13.0, Color("#18b7ec"))

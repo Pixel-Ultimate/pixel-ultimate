@@ -73,6 +73,28 @@ static func dai(registro: Dictionary, comp: String, diff: Variant, squadra: Stri
 	return true
 
 
+## Espande anche i risultati storici. Ogni voce conserva il primo sblocco
+## e il proprio stato di lettura. I badge online e speciali restano separati.
+static func completa_podio_e_difficolta(registro: Dictionary) -> void:
+	var ids: Array = registro.keys()
+	var valide: Dictionary = {}
+	for c in competizioni():
+		valide[c["k"]] = true
+	for id in ids:
+		var parti: PackedStringArray = str(id).split(":")
+		if parti.size() != 2 or not valide.has(parti[0]) or not registro[id] is Dictionary:
+			continue
+		var livello: int = DIFFICOLTA.find(parti[1])
+		var podio: Array = ["E1", "E2", "E3"]
+		var premi: Array = podio.slice(podio.find(parti[0])) if podio.has(parti[0]) else [parti[0]]
+		for premio in premi:
+			for i in range(livello + 1):
+				var chiave: String = premio + ":" + DIFFICOLTA[i]
+				if not registro.has(chiave):
+					registro[chiave] = registro[id].duplicate(true)
+					registro[chiave]["nw"] = 1
+
+
 ## PWA: ricUtGive(pos,season,name). Posizione di fine mese (1, 2, 3 o 10), mese e nome online: un mese conta una volta sola, lo stesso badge si somma.
 static func dai_mese(registro: Dictionary, pos: int, stagione: String, nome: String, ora: int) -> bool:
 	var c: Dictionary = def("UT" + str(pos))

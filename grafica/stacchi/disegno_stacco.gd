@@ -21,6 +21,8 @@ var _comandi_atleti: Array = []  # pose e linee di velocità, nell'ordine in cui
 var _richieste_atleti: Array = []
 ## Se valido, lo sfondo lo disegna un altro strato: riceve i dati dello sfondo e la scossa al posto del disegno diretto.
 var sfondo_a_parte: Callable
+## Ridisegna il prato solo quando cambia la sua posizione in pixel o la palette.
+var prato_a_parte: Callable
 
 
 func _init(pittore: Pittore, scena: Scena, trib: TribuneStacco, camera: CameraPartita, effetti: Effetti) -> void:
@@ -167,6 +169,23 @@ func _scia(P0: Vector2, P1: Vector2, E: Vector2, pd: float) -> void:
 		i += 2
 
 
+func disegna_prato(pit: Pittore, w: float, h: float, u: float, gt: int, sw: int, off: int, scorrimento: int, strisce: bool, colori: Dictionary) -> void:
+	pit.px(-4, gt, w + 8, h - gt + 4, colori["grass"])
+	if strisce:
+		var xs: int = -sw * 2 - off
+		while xs < w + sw:
+			pit.px(xs, gt, sw, h - gt, colori["grass2"])
+			xs += sw * 2
+	var bordo: int = gt + _ri(1.65 * u)
+	pit.px(-4, bordo, w + 8, h, colori["apron"])
+	pit.px(-4, bordo, w + 8, 1, colori["line"])
+	for hh in _semi_prato:
+		var dx: float = fposmod((hh % 997) / 997.0 * w + scorrimento, w)
+		var dy: float = gt + 3 + ((hh >> 10) % 97) / 97.0 * (h - gt - 4)
+		pit.px(_ri(dx), _ri(dy), 1, 1, colori["dot"])
+	pit.px(-4, gt, w + 8, 1, Pittore.OUT)
+
+
 ## PWA: drawCine(). c = la scena (Stacco.cine). Disegna tutto sullo schermo del gioco (VW x VH).
 func disegna(c: Dictionary) -> void:
 	var sp: Dictionary = c["spec"]
@@ -210,23 +229,14 @@ func disegna(c: Dictionary) -> void:
 		sfondo_a_parte.call([w, b_y, b_h, u, SD, not aim and vfx >= ct and benefit_ora, vfx], Vector2(shx, shy))
 	else:
 		tribune.disegna(w, b_y, b_h, u, SD, not aim and vfx >= ct and benefit_ora, vfx)
-	# prato: erba del campo, strisce di taglio che scorrono, puntini
-	p.px(-4, gt, w + 8, h - gt + 4, pal["grass"])
 	var sw: int = _ri(2.6 * u)
 	var off: int = _ri(fposmod(SD * u * 1.4, sw * 2.0))
-	if Stadio.field_kind(g, Stadio.venue_now(g)) > 0:
-		var xs: int = -sw * 2 - off
-		while xs < w + sw:
-			p.px(xs, gt, sw, h - gt, pal["grass2"])
-			xs += sw * 2
-	p.px(-4, gt + _ri(1.65 * u), w + 8, h, pal["apron"])
-	p.px(-4, gt + _ri(1.65 * u), w + 8, 1, pal["line"])
 	var scorrimento: int = _ri(SD * u * 1.4)
-	for hh in _semi_prato:
-		var dx: float = fposmod((hh % 997) / 997.0 * w + scorrimento, w)
-		var dy: float = gt + 3 + ((hh >> 10) % 97) / 97.0 * (h - gt - 4)
-		p.px(_ri(dx), _ri(dy), 1, 1, pal["dot"])
-	p.px(-4, gt, w + 8, 1, Pittore.OUT)
+	var strisce: bool = Stadio.field_kind(g, Stadio.venue_now(g)) > 0
+	if prato_a_parte.is_valid():
+		prato_a_parte.call([w, h, u, gt, sw, off, scorrimento, strisce, pal], Vector2(shx, shy))
+	else:
+		disegna_prato(p, w, h, u, gt, sw, off, scorrimento, strisce, pal)
 	if greatest:
 		DisegnoGreatest.fuori_campo(self, u, gt, cx, w, h, jump, SD)
 	var benefit: bool = false
@@ -428,9 +438,7 @@ func disegna(c: Dictionary) -> void:
 				_comandi_atleti.append(Vector3i(xx2 - l, yy2, l))
 		disegna_atleta(dpz["dx"], gy, dpz["hip"], 1, dpz["pose"], dpz["rot"], (SD * 11.0) if (dpz["pose"] is String and dpz["pose"] == "run") else c["t"], u, null, false, dv)
 		var rs: float = 1.0 if aim else clampf(1.0 - vt / 0.7, 0.0, 1.0)
-		if sp.has("ricevitore"):
-			disegna_atleta(Tt2.x + 0.6 * u, gy, 0.9, -1, "ready", 0.0, c["t"], u, null, false, sp["ricevitore"])
-		elif Js.vero(sp.get("chase")):   # l'avversario che insegue c'e' solo se era vicino in campo
+		if Js.vero(sp.get("chase")):   # l'avversario che insegue c'e' solo se era vicino in campo
 			var chi: ChiStacco = ChiStacco.new()
 			chi.t = 1 - dv.t
 			chi.look = Aspetto.make_look("comp" + str(dv.t) + dv.name, false)

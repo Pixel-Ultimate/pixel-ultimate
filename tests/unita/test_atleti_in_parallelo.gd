@@ -45,6 +45,18 @@ func test_corpo_e_scia_del_fotogramma_corrente() -> void:
 	ok("corpo e scia coincidono con il disegno diretto per ogni fotogramma del tuffo", ottenuto.chiamate == atteso.chiamate)
 
 
+func test_texture_distinte_riusate_al_fotogramma_successivo() -> void:
+	var par: AtletiInParallelo = AtletiInParallelo.new()
+	var a: Image = Image.create_empty(10, 10, false, Image.FORMAT_RGBA8)
+	var b: Image = Image.create_empty(10, 10, false, Image.FORMAT_RGBA8)
+	var corpo: ImageTexture = par._carica(a)
+	var scia: ImageTexture = par._carica(b)
+	ok("corpo e scia hanno texture distinte", corpo != scia)
+	par.prepara([], Stadio.UNI_BASE)
+	ok("il fotogramma successivo riusa le due texture", par._carica(b) == corpo and par._carica(a) == scia)
+	ok("le due immagini seguono il fotogramma corrente", par._immagini == [b, a])
+
+
 func test_memoria_piena_conserva_le_pose_recenti() -> void:
 	var par: AtletiInParallelo = AtletiInParallelo.new()
 	var kits: Array = Stadio.UNI_BASE
