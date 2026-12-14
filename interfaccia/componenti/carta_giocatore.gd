@@ -8,8 +8,8 @@ signal linea_premuta(chiave: String)
 const MISURA: Vector2 = Vector2(94, 146)
 const COL_RUOLO: Dictionary = {"H": "#1f9e8f", "C": "#e8a020", "D": "#8a52d6"}
 const ABB_RUOLO: Dictionary = {"H": "HAN", "C": "CUT", "D": "DEF"}
-const FONDO: Color = Color("#374f70")
-const FONDO_IN_LINEA: Color = Color("#3e587b")
+const FONDO: Color = Color("#253651")
+const FONDO_IN_LINEA: Color = Color("#385579")
 
 
 ## PWA: ovrCls(v). Il colore del riquadro dell'Overall.
@@ -46,7 +46,7 @@ func _init(d: Dictionary, volto: Control) -> void:
 	v.add_theme_constant_override("separation", 1)
 	add_child(v)
 	var testa: PanelContainer = PanelContainer.new()
-	testa.add_theme_stylebox_override("panel", TemaPixel.riquadro(ruolo.lerp(Color("#141a28"), 0.42), Color.TRANSPARENT, 0, Vector2(3, 0)))
+	testa.add_theme_stylebox_override("panel", TemaPixel.riquadro(ruolo.lerp(Color("#141a28"), 0.34), Color.TRANSPARENT, 0, Vector2(3, 0)))
 	v.add_child(testa)
 	var r: HBoxContainer = HBoxContainer.new()
 	testa.add_child(r)
@@ -82,9 +82,16 @@ func _init(d: Dictionary, volto: Control) -> void:
 	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(nome)
-	var cond: SegniGiocatore = SegniGiocatore.barra(float(d["cond"]), 80.0, 7.0)
+	var cond: SegniGiocatore = SegniGiocatore.barra(float(d["cond"]), 48.0, 7.0)
 	cond.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(cond)
+	var riga_cond := HBoxContainer.new()
+	riga_cond.alignment = BoxContainer.ALIGNMENT_CENTER
+	riga_cond.add_theme_constant_override("separation", 3)
+	cond.custom_minimum_size.x = 48
+	cond.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	riga_cond.add_child(cond)
+	riga_cond.add_child(TemaPixel.etichetta("%d%%" % roundi(d["cond"]), 13, TemaPixel.MUTE))
+	v.add_child(riga_cond)
 	var sotto: HBoxContainer = HBoxContainer.new()
 	sotto.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sotto.alignment = BoxContainer.ALIGNMENT_CENTER

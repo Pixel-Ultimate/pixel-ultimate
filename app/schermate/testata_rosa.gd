@@ -59,7 +59,7 @@ static func linea(sv: StatoCarriera, chiave: String, nome: String) -> PanelConta
 	var colore: Color = TemaPixel.BAD if n != 7 or fermi > 0 else (RiquadriCasa.ARANCIO if not avvisi.is_empty() or doppi > 0 else TemaPixel.GOOD)
 	var p_linea: PanelContainer = PanelContainer.new()
 	p_linea.name = "riassunto_%s" % chiave
-	p_linea.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#1d293c"), Color.BLACK, 2, Vector2(8, 2)))
+	p_linea.add_theme_stylebox_override("panel", TemaPixel.riquadro(TemaPixel.PANEL, colore, 1, Vector2(8, 2)))
 	var r: HBoxContainer = HBoxContainer.new()
 	r.add_theme_constant_override("separation", 6)
 	p_linea.add_child(r)
@@ -73,7 +73,7 @@ static func linea(sv: StatoCarriera, chiave: String, nome: String) -> PanelConta
 	if n > 0:
 		pezzi.append_array(["· forza", str(int(Js.arrotonda(somma / n)))])
 	for pezzo in pezzi:
-		r.add_child(_scritta(pezzo, 16, TemaPixel.INK))
+		r.add_child(_scritta(pezzo, 16, TemaPixel.INTESTAZIONE if pezzo == nome else TemaPixel.INK))
 	if not avvisi.is_empty():
 		r.add_child(_scritta(" · ".join(avvisi), 14, Color("#ff9a8a") if colore == TemaPixel.BAD else RiquadriCasa.ARANCIO))
 	return p_linea

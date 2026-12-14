@@ -438,9 +438,7 @@ func disegna(c: Dictionary) -> void:
 				_comandi_atleti.append(Vector3i(xx2 - l, yy2, l))
 		disegna_atleta(dpz["dx"], gy, dpz["hip"], 1, dpz["pose"], dpz["rot"], (SD * 11.0) if (dpz["pose"] is String and dpz["pose"] == "run") else c["t"], u, null, false, dv)
 		var rs: float = 1.0 if aim else clampf(1.0 - vt / 0.7, 0.0, 1.0)
-		if sp.has("ricevitore"):
-			disegna_atleta(Tt2.x + 0.6 * u, gy, 0.9, -1, "ready", 0.0, c["t"], u, null, false, sp["ricevitore"])
-		elif Js.vero(sp.get("chase")):   # l'avversario che insegue c'e' solo se era vicino in campo
+		if Js.vero(sp.get("chase")):   # l'avversario che insegue c'e' solo se era vicino in campo
 			var chi: ChiStacco = ChiStacco.new()
 			chi.t = 1 - dv.t
 			chi.look = Aspetto.make_look("comp" + str(dv.t) + dv.name, false)

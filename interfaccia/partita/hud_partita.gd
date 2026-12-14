@@ -233,6 +233,9 @@ func su_scatto(pos: Vector2) -> bool:
 func tocco_anticipo(pos: Vector2) -> bool:
 	if not ses.sim.g.opt.get("difesa_torneo", false) or not _tuffo.is_visible_in_tree() or not _tuffo.get_global_rect().has_point(pos):
 		return false
+	if not ses.sim.ia_def.anticipo_pronto() and not ses.sim.ia_def.recupero_anticipo() and ses.sim.g.cdir == null:
+		ses.sim.ganci.emetti("toast", ["Indica la direzione con il joystick", 0])
+		return true
 	ses.comando("pulsante_difesa", [true])
 	return true
 
@@ -301,7 +304,7 @@ func aggiorna() -> void:
 		_tuffo.modulate = Color("#898989") if s.ia_def.recupero_anticipo() else Color.WHITE
 		if _leva != null:
 			_leva.visible = _tuffo.visible and not chiuso and g.walk == null and g.freeze <= 0.0
-			_leva.aggiorna(Vector2(g.cdir["x"], g.cdir["y"]) if g.cdir != null else Vector2.ZERO)
+			_leva.aggiorna(s.ia_def.direzione_anticipo())
 	else:
 		_tuffo.visible = visibile and difesa and (man or tuffo_pronto)
 	_blocca.visible = visibile and difesa and man

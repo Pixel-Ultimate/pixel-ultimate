@@ -28,6 +28,7 @@ static func carta(c: Dictionary) -> PanelContainer:
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not _bordi.has(pos):
 		var stile: StyleBoxFlat = TemaPixel.riquadro(FONDO, Color(CartaGiocatore.COL_RUOLO.get(pos, "#2f7bff")), 2, Vector2(7, 4))
+		stile.border_width_top = 4
 		stile.shadow_color = Color.BLACK
 		stile.shadow_size = 1
 		stile.shadow_offset = Vector2(0, 3)
@@ -37,8 +38,12 @@ static func carta(c: Dictionary) -> PanelContainer:
 	v.add_theme_constant_override("separation", 2)
 	p.add_child(v)
 	var testa: HBoxContainer = HBoxContainer.new()
-	testa.add_theme_constant_override("separation", 8)
-	v.add_child(testa)
+	testa.add_theme_constant_override("separation", 5)
+	var identita := PanelContainer.new()
+	var tinta: Color = Color(CartaGiocatore.COL_RUOLO.get(pos, "#2f7bff"))
+	identita.add_theme_stylebox_override("panel", TemaPixel.riquadro(TemaPixel.BORDO.lerp(tinta, 0.18), tinta, 0, Vector2(3, 2)))
+	v.add_child(identita)
+	identita.add_child(testa)
 	var cornice: PanelContainer = PanelContainer.new()
 	if _cornice == null:
 		_cornice = TemaPixel.riquadro(Color(0, 0, 0, 0.25), Color.BLACK, 2, Vector2.ZERO)
@@ -51,7 +56,7 @@ static func carta(c: Dictionary) -> PanelContainer:
 	t.add_theme_constant_override("separation", -3)
 	testa.add_child(t)
 	t.add_child(_due_righe("%s%s" % [str(o.get("label", o.get("n"))), "  ★" if m.get("star") else ""], 19, TemaPixel.INK))
-	t.add_child(_testo("%s · %d" % [Traduttore.tr_testo(Overall.POS_NAME[pos]), int(o["age"])], 16, RiquadriCasa.SCRITTA))
+	t.add_child(_testo("%s · %d" % [Traduttore.tr_testo(Overall.POS_NAME[pos]), int(o["age"])], 16, TemaPixel.INTESTAZIONE))
 	testa.add_child(CartaGiocatore.bollo_ovr(c["ovr"], 22))
 	# la griglia dà a tutte le carte di una riga l'altezza della più alta (nome o motivazione su più righe):
 	# lo spazio elastico porta potenziale, prezzo e pulsanti in fondo, allineati da una carta all'altra

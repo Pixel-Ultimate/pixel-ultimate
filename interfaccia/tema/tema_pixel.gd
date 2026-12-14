@@ -174,6 +174,16 @@ static func stringi_se_tradotto(b: Button, dimensione: int = 18) -> void:
 		b.add_theme_font_size_override("font_size", dimensione)
 
 
+static func fascia_riepilogo(contenuto: Control) -> PanelContainer:
+	var fascia := PanelContainer.new()
+	var stile := riquadro(Color("#22324e"), LINE, 1, Vector2(6, 3))
+	stile.border_width_left = 4
+	stile.border_color = INTESTAZIONE
+	fascia.add_theme_stylebox_override("panel", stile)
+	fascia.add_child(contenuto)
+	return fascia
+
+
 ## Il titolo di una schermata (.shead h2): carattere largo, oro, con l'ombra.
 static func titolo(testo: String, dimensione: int = 18) -> Label:
 	var l: Label = etichetta(testo, dimensione, ACCENT, true)
