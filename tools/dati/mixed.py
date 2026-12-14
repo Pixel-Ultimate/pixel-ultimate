@@ -7,7 +7,7 @@ Due passi, come per gli altri dati: le liste CSV sono quelle che si leggono e si
   python3 tools/dati/mixed.py genera                                 # docs/dati/mixed-*.csv -> dati/json/mixed.json
 
 Dei giocatori reali entrano solo nome, ruolo, Overall, genere (serve alla regola 4-3 del Mixed) ed eta' quando il gioco
-la conosce gia' da un'altra rosa. Le statistiche del foglio non entrano: le ricava il gioco da ruolo e Overall, come per
+la conosce dal foglio o da un'altra rosa. Le statistiche del foglio non entrano: le ricava il gioco da ruolo e Overall, come per
 tutte le altre rose.
 
 Il genere viene dalla colonna «Categoria M/F» del foglio e dalla lista docs/dati/mixed-genere-2026.csv. Nella lista, una
@@ -274,7 +274,7 @@ def _usa(rose, posti, club_foglio, generi, noti):
         liberi = liberi + _panchina(ultimo, max(0, k - base), forza)
         for (g, r), (ruolo, ovr) in zip(scelti, liberi):
             sur, nm, eta = _dividi(r["atleta"], noti)
-            righe.append([sur, nm, eta, r["ruolo"] or ruolo, ovr, 1 if g == "F" else 0])
+            righe.append([sur, nm, int(r.get("eta") or eta), r["ruolo"] or ruolo, ovr, 1 if g == "F" else 0])
         pl[nome] = righe
         if len(scelti) < base:   # i posti senza un nome vero restano posti: li riempie il gioco (RoseMixed)
             po[nome] = liberi[len(scelti):base]
