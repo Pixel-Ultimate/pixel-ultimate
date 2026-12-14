@@ -127,3 +127,11 @@ Una sessione su Godot 4.7.2, Compatibility e llvmpipe è partita da un profilo t
 | 3 | 540,7 | 531,4 | 2,4 | 6,8 |
 
 Celle e posti hanno assorbito tra il 92% e il 98% del tempo misurato in ciascuna ricostruzione. Il carico concorrente sul computer e l’uso di un renderer software limitano l’interpretazione dei valori assoluti. La prima verifica su telefono deve stabilire se la stessa fase pesa sul thread principale e in quale fotogramma cade rispetto alla presentazione.
+
+## Simula meta e Salta difesa
+
+Con Godot 4.7.2, dalla radice dopo l'importazione, eseguire `godot --headless --path . --script res://tools/diagnostica/misura-possessi.gd -- 2000`. La prova usa due rose di livello 60 e alterna le quattro difficoltà. Per la meta alterna anche chi riceve. Per la difesa si parte dal disco in mano agli avversari. I tempi riguardano il comando, esclusi il disegno, il salvataggio e l'attesa del fotogramma successivo.
+
+Il 14/12/2026 su Linux senza schermo, con altri test attivi, 2.000 mete hanno richiesto 2,03 ms di mediana, 5,97 ms al p95 e 22,89 ms al massimo. Per 2.000 difese i rispettivi valori sono 1,45 ms, 3,05 ms e 20,21 ms. Non sono tempi misurati su Android.
+
+Nei primi 200 semi confrontati con il motore di #259 la mediana del comando per una meta passa da 924,6 a 2,25 ms in una prova separata. In media i lanci passano da 7,71 a 7,46, le perdite di possesso da 1,39 a 1,42 e i blocchi da 0,89 a 0,88. Chi riceve il pull segna nel 55% e nel 57% dei casi. Il campione serve a individuare scostamenti macroscopici e non dimostra l'equilibrio su tutte le rose.

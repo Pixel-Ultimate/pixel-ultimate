@@ -221,3 +221,40 @@ func test_simulazione_a_blocchi() -> void:
 		partita.queue_free()
 		await albero.process_frame
 	uguale("stesso punteggio, statistiche e stato casuale", risultati[0], risultati[1])
+
+
+func test_possessi_rapidi() -> void:
+	var recuperi: int = 0
+	var mete: int = 0
+	for i in 24:
+		var sim := MatchSim.new()
+		sim.rng = Rng.new(305 + i)
+		sim.prep.prepara_test(GenerazioneRose.make_roster(60, "eventi-A"), GenerazioneRose.make_roster(60, "eventi-B"), {"rec": 1, "lvl": i % 4})
+		var ses := SessioneMotore.new(sim)
+		var g := sim.g
+		g.auto = false
+		g.mode = "play"
+		g.holder = sim.t[1][0]
+		g.opt["def"] = 1
+		g.opt["difesa_torneo"] = true
+		ok("nel torneo non si salta il possesso", not ses.comandi.salta_difesa())
+		g.opt["difesa_torneo"] = false
+		g.opt["ultimate_team"] = true
+		ok("in UT non si salta il possesso", not ses.comandi.salta_difesa())
+		g.opt.erase("ultimate_team")
+		if i % 2:
+			ses.comandi.difesa_modo(2)
+			g.hold_t = 0.6
+			ses.comandi.def_tick()
+		else:
+			ses.comandi.salta_difesa()
+		if g.mode == "banner":
+			mete += 1
+			ok("meta avversaria", g.score == [0, 1])
+		else:
+			recuperi += 1
+			ok("recupero giocabile", g.poss == 0 and g.holder.t == 0 and g.flight == null and g.st["to"][1] == 1)
+			sim.punto.update(1.0 / 60.0)
+		ok("ogni passaggio ha un esito", g.st["thr"][1] == g.st["cmp"][1] + g.st["to"][1])
+		ses.chiudi()
+	ok("provati entrambi gli esiti", recuperi > 0 and mete > 0)

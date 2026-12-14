@@ -5,6 +5,8 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Difesa, simulazioni e badge**. In Partita veloce e Carriera scegli fra difesa manuale e saltata. In Torneo e Ultimate Team difendi sempre tu. In Ultimate Team giochi ogni punto. La simulazione di una meta o di un possesso procede per passaggi e recuperi. I badge di carriera sbloccano anche le difficoltà inferiori e quelli EUCF i gradini inferiori del podio, anche per i risultati già salvati.
+
 - **Salti e tuffi su telefono**. Il gioco riusa le immagini delle tribune e dei giocatori per alleggerire le animazioni. Se ha ridotto la frequenza in campo, durante la presa riprova a raggiungere 60 fotogrammi al secondo. Se hai scelto 30, mantiene 30.
 - **Salti e tuffi**. Mentre si muove la barra, il gioco calcola i dati comuni dei tifosi una volta per fila. Le pose e il tempo a disposizione per la presa restano uguali.
 - **Partite**. Abbiamo tolto il tasto di segnalazione e la registrazione in sottofondo che raccoglieva immagini e posizioni dei giocatori per lo sviluppo. I replay delle mete restano disponibili.

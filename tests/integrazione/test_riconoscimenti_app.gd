@@ -66,3 +66,25 @@ func test_dal_titolo_vinto_alla_schermata() -> void:
 	ArchivioCarriera.cartella = ArchivioCarriera.CARTELLA
 	Salvataggi.elimina(RegistroRiconoscimenti.percorso)
 	RegistroRiconoscimenti.percorso = prima
+
+
+func test_cumulativi_anche_sui_vecchi_registri() -> void:
+	var vecchio: String = RegistroRiconoscimenti.percorso
+	RegistroRiconoscimenti.percorso = "user://prova_podio/registro.json"
+	var r: Dictionary = {}
+	Riconoscimenti.dai(r, "E3", "easy", "Prima", 1, 100)
+	r["E3:easy"]["nw"] = 0
+	Riconoscimenti.dai(r, "E2", "med", "Seconda", 2, 200)
+	Riconoscimenti.dai(r, "A", "hard", "Campioni", 3, 300)
+	RegistroRiconoscimenti.salva(r)
+	r = RegistroRiconoscimenti.carica()
+	uguale("argento medio e titolo difficile valgono quattro più tre badge", 7, r.size())
+	ok("nessun oro, nessuna difficoltà superiore", not r.has("E1:easy") and not r.has("A:xtr") and r.has("E3:med") and r.has("A:med"))
+	Riconoscimenti.dai(r, "E1", "xtr", "Terza", 3, 400)
+	Riconoscimenti.completa_podio_e_difficolta(r)
+	uguale("oro estremo completa i dodici badge del podio", 15, r.size())
+	ok("il primo bronzo rimane letto e della squadra originale", r["E3:easy"]["t"] == "Prima" and r["E3:easy"]["nw"] == 0)
+	RegistroRiconoscimenti.salva(r)
+	uguale("la rilettura non duplica i badge", r, RegistroRiconoscimenti.carica())
+	Salvataggi.elimina(RegistroRiconoscimenti.percorso)
+	RegistroRiconoscimenti.percorso = vecchio

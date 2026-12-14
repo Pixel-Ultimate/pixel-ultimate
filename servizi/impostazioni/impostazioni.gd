@@ -16,7 +16,7 @@ const PREDEFINITE: Dictionary = {
 	"effetti": true,      # effetti e pubblico
 	"stacchi": true,      # «Salti, tuffi e replay»: le scene laterali
 	"meteo": true,        # vento, pioggia e neve
-	"difesa": 0,          # 0 automatica, 1 manuale, 2 saltata
+	"difesa": 1,          # 0 obsoleta, 1 manuale, 2 saltata
 	"sensibilita": 2,     # lancio a trascinamento: 0 molto bassa ... 3 alta (PWA: SETT.ds)
 	"carica_velocita": 2, # tastiera e controller, carica del lancio: 0 molto lenta ... 3 molto veloce (PWA: SETT.ci)
 	"carica_rallentamento": 1, # quanto rallenta oltre i 20 m: 0 minimo ... 3 massimo (PWA: SETT.cs)
@@ -73,6 +73,8 @@ func carica() -> void:
 	for k in PREDEFINITE:
 		if dati.has(k) and typeof(dati[k]) == typeof(PREDEFINITE[k]):
 			valori[k] = dati[k]
+	if valori["difesa"] != 2:
+		valori["difesa"] = 1
 	# Nelle vecchie versioni la semplice apertura equivaleva a una scelta.
 	if not valori["stat_scelta"]:
 		valori["stat_scelta"] = dati.get("stat_avviso", false) and dati.get("statistiche") == false
@@ -106,6 +108,8 @@ func ottieni(nome: String) -> Variant:
 
 
 func imposta(nome: String, v: Variant) -> void:
+	if nome == "difesa" and v != 2:
+		v = 1
 	if not PREDEFINITE.has(nome) or valori[nome] == v:
 		return
 	valori[nome] = v
