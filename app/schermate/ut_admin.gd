@@ -56,6 +56,7 @@ func _mostra() -> void:
 			alto.add_child(bt)
 		alto.add_child(_piccolo("Esci da amministratore", "sec", func() -> void:
 			_adm.imposta_codice("")
+			UtApp.online.sessione_admin("")
 			_msg = ""
 			_mostra()))
 		corpo.add_child(alto)

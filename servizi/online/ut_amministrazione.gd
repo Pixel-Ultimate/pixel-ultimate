@@ -1,7 +1,7 @@
 class_name UtAmministrazione
 extends RefCounted
 ## L'amministratore di Real player (PWA: 04-ut-online.js, uoa* e adm*): chi conosce il codice (`ut/adminKey`, scritto a mano dalla console di Firebase, mai nel codice o nel repository) lo inserisce una volta per
-## dispositivo e vede le statistiche d'uso e «nuova stagione». Il codice viaggia insieme a un'ora del server (`ut/ctl`): le regole controllano entrambi, cosi' una vecchia scrittura non basta.
+## dispositivo e vede le statistiche d'uso e «nuova stagione». Il codice viaggia insieme a un'ora del server (`ut/sessions/$uid`): le regole controllano entrambi, cosi' una vecchia scrittura non basta.
 ## Chiudere la stagione scrive `ut/meta` = {s: stagione nuova «AAAA-MM.NN», p: quella chiusa, at}: tutti la leggono e, al primo accesso, ripartono con 200 punti in meno come a inizio mese.
 ## Assegna anche i premi (PWA: 35-premi.js): l'elenco di chi ha un profilo online, con Sostenitore e Prima settimana da accendere e spegnere (`ut/gifts`).
 
@@ -35,18 +35,13 @@ func imposta_codice(c: String) -> void:
 		Salvataggi.scrivi(CHIAVE, _percorso(), {"c": c}, VERSIONE)
 
 
-## PWA: uoaCtl(c).
-static func ctl(c: String) -> Dictionary:
-	return {"k": c, "at": {".sv": "timestamp"}}
-
-
 ## PWA: «admIn». Controlla il codice: le regole accettano la scrittura solo con quello giusto. {ok, e?, rifiutato}
 func entra(c: String) -> Dictionary:
 	# l'amministratore non ha bisogno di una squadra online: senza accesso se ne crea uno anonimo di servizio (una volta per dispositivo)
 	var a: Dictionary = await online.assicura_accesso()
 	if not a["ok"]:
 		return {"ok": false, "e": a, "rifiutato": false}
-	var e: Dictionary = await online.scrivi_db("PATCH", "ut", {"ctl": ctl(c)})
+	var e: Dictionary = await online.sessione_admin(c)
 	if e["ok"]:
 		imposta_codice(c)
 		return {"ok": true}
@@ -61,15 +56,18 @@ func verifica_negozio() -> bool:
 	# Nel torneo locale il profilo online potrebbe non essere stato ancora aperto.
 	if online.p.is_empty():
 		online.usa_profilo(false)
-	var e: Dictionary = await online.scrivi_db("PATCH", "ut", {"ctl": ctl(c)})
+	var e: Dictionary = await online.sessione_admin(c)
 	return e["ok"] and codice() == c
 
 
 ## PWA: «admReset». Chiude la stagione in corso per tutti e ne apre una nuova. {ok, nuova, chiusa}
 func chiudi_stagione() -> Dictionary:
+	var accesso := await online.sessione_admin(codice())
+	if not accesso["ok"]:
+		return {"ok": false, "e": accesso, "rifiutato": Firebase.negato(accesso)}
 	var cur: String = online.stagione_corrente()
 	var ns: String = ClassificaUt.uto_season_next(cur)
-	var e: Dictionary = await online.scrivi_db("PATCH", "ut", {"meta": {"s": ns, "p": cur, "at": online.ora()}, "ctl": ctl(codice())})
+	var e: Dictionary = await online.scrivi_db("PATCH", "ut", {"meta": {"s": ns, "p": cur, "at": online.ora()}})
 	if not e["ok"]:
 		return {"ok": false, "e": e, "rifiutato": Firebase.negato(e)}
 	await online.stagione_meta(true)
@@ -81,6 +79,9 @@ func chiudi_stagione() -> Dictionary:
 ## PWA: admStats(). I numeri d'uso: giocatori con un profilo, attivi nelle ultime 24 ore e negli ultimi 15 minuti, e i contatori anonimi degli ultimi 7 giorni.
 ## {ok, totale, giorno, ora, per_modalita: {chiave: [giocate, simulate]}, dispositivi: {giorno: [hanno giocato, aperture]}, difesa: [auto, manuale, saltata], oggi}
 func statistiche() -> Dictionary:
+	var accesso := await online.sessione_admin(codice())
+	if not accesso["ok"]:
+		return {"ok": false, "e": accesso}
 	var ora: int = online.ora()
 	var d0: String = ClassificaUt.uto_day(ora - 6 * 86400000)
 	var tot: Dictionary = await online.leggi_db("ut/players", "shallow=true")
@@ -109,12 +110,11 @@ func statistiche() -> Dictionary:
 
 # ---------------------------------------------------------------- premi
 
-## PWA: admGifts(). L'elenco dei premi gia' dati lo legge solo l'amministratore: il suo profilo si registra (`ut/admins`) con il codice. {ok, premi, msg}
+## Rinnova l’autorizzazione prima di leggere i premi.
 func premi_dati() -> Dictionary:
-	var id: String = str(online.p.get("id", ""))
-	var e: Dictionary = await online.scrivi_db("PATCH", "ut", {"admins/" + id: true, "ctl": ctl(codice())})
+	var e := await online.sessione_admin(codice())
 	if e["ok"]:
-		e = await online.fb.chiama("GET", "ut/gifts", null, "auth=" + str((await online.fb.token(str(online.p.get("rt", ""))))["token"]).uri_encode())
+		e = await online.leggi_db("ut/gifts")
 	if not e["ok"]:
 		return {"ok": false, "msg": "Premi non ancora attivi: vanno pubblicate le regole nuove del database." if Firebase.negato(e) else Firebase.messaggio_errore(e, "Sfide online")}
 	return {"ok": true, "premi": e["dati"] if e["dati"] is Dictionary else {}}
@@ -153,8 +153,9 @@ func salva_premi(elenco: Array, premi: Dictionary, cambia: Callable) -> Dictiona
 		var v: Variant = {"k": d, "d": d, "w": w, "at": {".sv": "timestamp"}} if (d or w) else null   # l'ora la mette il server
 		valori[p["id"]] = v
 		su["gifts/" + str(p["id"])] = v
-	su["ctl"] = ctl(codice())
-	var e: Dictionary = await online.scrivi_db("PATCH", "ut", su)
+	var e := await online.sessione_admin(codice())
+	if e["ok"]:
+		e = await online.scrivi_db("PATCH", "ut", su)
 	if not e["ok"]:
 		return {"ok": false, "msg": "Non autorizzato: controlla il codice e le regole del database." if Firebase.negato(e) else Firebase.messaggio_errore(e, "Sfide online")}
 	var out: Dictionary = {"ok": true}

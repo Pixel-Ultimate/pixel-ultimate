@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "8b7c3596f326a91dbd3feb0cdbe0dd394ce2a5ef",
+  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -47146,12 +47146,12 @@
         {
          "k": "gi",
          "tag": "Giocatore",
-         "t": "Alessandro Guagnano ha dato tutto, non ha colpe.",
+         "t": "Neri Montesi ha dato tutto, non ha colpe.",
          "fx": {
           "mor": 1,
           "fans": 0
          },
-         "pid": "Guagnano Alessandro"
+         "pid": "Montesi Neri"
         }
        ]
       },
@@ -49590,12 +49590,12 @@
         {
          "k": "gi",
          "tag": "Giocatore",
-         "t": "Alessandro Guagnano è stato decisivo.",
+         "t": "Neri Montesi è stato decisivo.",
          "fx": {
           "mor": 1,
           "fans": 0
          },
-         "pid": "Guagnano Alessandro"
+         "pid": "Montesi Neri"
         }
        ]
       },
@@ -51555,7 +51555,7 @@
         3
        ],
        [
-        "Alessandro Guagnano è infortunato: 2 partite di stop.",
+        "Neri Montesi è infortunato: 2 partite di stop.",
         3
        ],
        [
@@ -63906,12 +63906,12 @@
         {
          "k": "gi",
          "tag": "Giocatore",
-         "t": "Alessandro Guagnano è stato decisivo.",
+         "t": "Neri Montesi è stato decisivo.",
          "fx": {
           "mor": 1,
           "fans": 0
          },
-         "pid": "Guagnano Alessandro"
+         "pid": "Montesi Neri"
         }
        ]
       },
@@ -65534,12 +65534,12 @@
         {
          "k": "gi",
          "tag": "Giocatore",
-         "t": "Alessandro Guagnano ha dato tutto, non ha colpe.",
+         "t": "Neri Montesi ha dato tutto, non ha colpe.",
          "fx": {
           "mor": 1,
           "fans": 0
          },
-         "pid": "Guagnano Alessandro"
+         "pid": "Montesi Neri"
         }
        ]
       },
@@ -65942,12 +65942,12 @@
         {
          "k": "gi",
          "tag": "Giocatore",
-         "t": "Alessandro Guagnano ha dato tutto, non ha colpe.",
+         "t": "Neri Montesi ha dato tutto, non ha colpe.",
          "fx": {
           "mor": 1,
           "fans": 0
          },
-         "pid": "Guagnano Alessandro"
+         "pid": "Montesi Neri"
         }
        ]
       },

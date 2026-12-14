@@ -78,8 +78,8 @@ const LN_BE_ADD={
     ["Peeters","Jeroen"],
     ["Bos","Thomas"],
     // https://ultie.org/buic-2627-adults/teams/5845/roster
-    ["Van Cleempoel","Natan"],
-    ["Maes","Kai"],
+    ["Hermans","Simon"],
+    ["Hermans","Ian"],
   ],
   "Les Hiboux Glorieux":[
     // https://ultie.org/buic-2627-adults/teams/5983/roster
@@ -368,15 +368,15 @@ const LN_BE_AGE={
   // https://results.wfdf.sport/wjuc-2026/?view=teamcard&team=3
   "andrien vadim":[0,19],
   "claes matt":[0,19],
-  "cleempoel natan van":[0,19],
+  "hermans simon":[0,19],
   "clercq de stan":[0,19],
-  "coeckelberghs loris":[0,19],
-  "de emile staercke":[0,19],
+  "janssens jonas":[0,19],
+  "noah verdon":[0,19],
   "deforce pierjan":[0,19],
-  "diego wilkin":[0,19],
+  "hermans robin":[0,19],
   "dumon william":[0,19],
   "joppe schevenels":[0,19],
-  "kai maes":[0,19],
+  "hermans ian":[0,19],
   // https://www.guido.be/fr/News/ArticleDetail/tabid/225/ArticleId/8437/modid/904/page/469/Default.aspx
   "arthur vande weghe":[29,30],
 };

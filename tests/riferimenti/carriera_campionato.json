@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "8b7c3596f326a91dbd3feb0cdbe0dd394ce2a5ef",
+  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -2266,69 +2266,69 @@
      {
       "r": "C",
       "s": {
-       "lan": 64,
+       "lan": 66,
        "buc": 66,
        "spa": 65,
-       "dif": 77,
+       "dif": 76,
        "sal": 70,
-       "sca": 71,
-       "tuf": 73,
-       "vel": 71,
-       "vis": 65,
-       "res": 77,
+       "sca": 73,
+       "tuf": 70,
+       "vel": 74,
+       "vis": 64,
+       "res": 70,
        "pre": 76,
-       "agi": 71
+       "agi": 72
       }
      },
      {
       "r": "C",
       "s": {
-       "lan": 60,
-       "buc": 64,
-       "spa": 59,
-       "dif": 71,
-       "sal": 78,
-       "sca": 77,
-       "tuf": 73,
-       "vel": 75,
-       "vis": 71,
-       "res": 72,
+       "lan": 65,
+       "buc": 68,
+       "spa": 63,
+       "dif": 75,
+       "sal": 77,
+       "sca": 78,
+       "tuf": 72,
+       "vel": 72,
+       "vis": 69,
+       "res": 73,
        "pre": 70,
-       "agi": 78
+       "agi": 73
       }
      },
      {
       "r": "H",
       "s": {
        "lan": 79,
-       "buc": 75,
-       "spa": 75,
-       "dif": 65,
-       "sal": 64,
+       "buc": 79,
+       "spa": 74,
+       "dif": 67,
+       "sal": 66,
        "sca": 63,
-       "tuf": 69,
-       "vel": 66,
-       "vis": 73,
-       "res": 70,
-       "pre": 70,
-       "agi": 70
+       "tuf": 66,
+       "vel": 62,
+       "vis": 78,
+       "res": 66,
+       "pre": 66,
+       "agi": 65
       }
      },
      {
       "r": "C",
       "s": {
-       "lan": 70,
-       "buc": 67,
-       "spa": 64,
+       "lan": 69,
+       "buc": 68,
+       "spa": 70,
        "dif": 80,
-       "sal": 77,
-       "sca": 79,
-       "tuf": 77,
-       "vel": 77,
-       "vis": 70,
-       "res": 74,
-       "pre": 79,
-       "agi": 78
+       "sal": 78,
+       "sca": 75,
+       "tuf": 80,
+       "vel": 76,
+       "vis": 77,
+       "res": 79,
+       "pre": 76,
+       "agi": 76
       }
      },
      {
@@ -2385,18 +2385,18 @@
      {
       "r": "C",
       "s": {
-       "lan": 55,
-       "buc": 55,
-       "spa": 56,
+       "lan": 59,
+       "buc": 60,
+       "spa": 58,
        "dif": 71,
-       "sal": 73,
-       "sca": 66,
+       "sal": 68,
+       "sca": 73,
        "tuf": 69,
-       "vel": 74,
-       "vis": 64,
-       "res": 67,
-       "pre": 67,
-       "agi": 70
+       "vel": 71,
+       "vis": 60,
+       "res": 70,
+       "pre": 68,
+       "agi": 72
       }
      },
      {
@@ -2436,17 +2436,17 @@
      {
       "r": "C",
       "s": {
-       "lan": 67,
-       "buc": 61,
-       "spa": 62,
-       "dif": 74,
-       "sal": 78,
-       "sca": 77,
-       "tuf": 79,
-       "vel": 74,
-       "vis": 67,
-       "res": 74,
-       "pre": 76,
+       "lan": 66,
+       "buc": 67,
+       "spa": 61,
+       "dif": 77,
+       "sal": 71,
+       "sca": 78,
+       "tuf": 72,
+       "vel": 76,
+       "vis": 71,
+       "res": 73,
+       "pre": 71,
        "agi": 76
       }
      },
@@ -3139,18 +3139,18 @@
      {
       "r": "H",
       "s": {
-       "lan": 83,
-       "buc": 80,
+       "lan": 82,
+       "buc": 83,
        "spa": 83,
-       "dif": 71,
-       "sal": 75,
-       "sca": 72,
-       "tuf": 77,
-       "vel": 74,
-       "vis": 78,
-       "res": 74,
-       "pre": 77,
-       "agi": 76
+       "dif": 69,
+       "sal": 72,
+       "sca": 73,
+       "tuf": 75,
+       "vel": 73,
+       "vis": 80,
+       "res": 76,
+       "pre": 78,
+       "agi": 73
       }
      },
      {
@@ -3174,17 +3174,17 @@
       "r": "C",
       "s": {
        "lan": 71,
-       "buc": 69,
-       "spa": 73,
-       "dif": 83,
-       "sal": 83,
-       "sca": 77,
+       "buc": 74,
+       "spa": 77,
+       "dif": 84,
+       "sal": 81,
+       "sca": 82,
        "tuf": 83,
        "vel": 83,
-       "vis": 79,
-       "res": 82,
-       "pre": 81,
-       "agi": 83
+       "vis": 77,
+       "res": 86,
+       "pre": 79,
+       "agi": 79
       }
      },
      {
@@ -3207,52 +3207,52 @@
      {
       "r": "C",
       "s": {
-       "lan": 73,
-       "buc": 69,
-       "spa": 70,
-       "dif": 78,
-       "sal": 77,
-       "sca": 77,
-       "tuf": 80,
-       "vel": 78,
-       "vis": 75,
-       "res": 80,
-       "pre": 83,
-       "agi": 77
+       "lan": 71,
+       "buc": 67,
+       "spa": 68,
+       "dif": 79,
+       "sal": 79,
+       "sca": 76,
+       "tuf": 76,
+       "vel": 77,
+       "vis": 73,
+       "res": 78,
+       "pre": 80,
+       "agi": 80
       }
      },
      {
       "r": "H",
       "s": {
-       "lan": 75,
-       "buc": 76,
-       "spa": 80,
-       "dif": 71,
-       "sal": 66,
-       "sca": 70,
-       "tuf": 67,
-       "vel": 66,
-       "vis": 78,
-       "res": 65,
-       "pre": 73,
-       "agi": 65
+       "lan": 78,
+       "buc": 78,
+       "spa": 82,
+       "dif": 63,
+       "sal": 64,
+       "sca": 71,
+       "tuf": 70,
+       "vel": 70,
+       "vis": 74,
+       "res": 66,
+       "pre": 69,
+       "agi": 68
       }
      },
      {
       "r": "C",
       "s": {
-       "lan": 69,
-       "buc": 69,
-       "spa": 69,
-       "dif": 77,
-       "sal": 83,
-       "sca": 85,
-       "tuf": 79,
-       "vel": 77,
-       "vis": 72,
+       "lan": 70,
+       "buc": 71,
+       "spa": 68,
+       "dif": 79,
+       "sal": 77,
+       "sca": 82,
+       "tuf": 81,
+       "vel": 78,
+       "vis": 78,
        "res": 82,
        "pre": 78,
-       "agi": 78
+       "agi": 77
       }
      },
      {
@@ -3275,18 +3275,18 @@
      {
       "r": "C",
       "s": {
-       "lan": 66,
-       "buc": 65,
-       "spa": 69,
-       "dif": 78,
-       "sal": 80,
-       "sca": 80,
+       "lan": 73,
+       "buc": 74,
+       "spa": 70,
+       "dif": 76,
+       "sal": 79,
+       "sca": 76,
        "tuf": 77,
-       "vel": 79,
-       "vis": 68,
-       "res": 76,
-       "pre": 78,
-       "agi": 77
+       "vel": 82,
+       "vis": 70,
+       "res": 82,
+       "pre": 77,
+       "agi": 83
       }
      },
      {
@@ -3309,103 +3309,103 @@
      {
       "r": "C",
       "s": {
-       "lan": 76,
-       "buc": 78,
-       "spa": 77,
-       "dif": 83,
-       "sal": 81,
-       "sca": 81,
-       "tuf": 84,
-       "vel": 82,
-       "vis": 75,
-       "res": 82,
-       "pre": 79,
-       "agi": 83
+       "lan": 70,
+       "buc": 71,
+       "spa": 71,
+       "dif": 81,
+       "sal": 80,
+       "sca": 84,
+       "tuf": 80,
+       "vel": 85,
+       "vis": 76,
+       "res": 83,
+       "pre": 81,
+       "agi": 85
       }
      },
      {
       "r": "C",
       "s": {
-       "lan": 59,
-       "buc": 62,
-       "spa": 65,
-       "dif": 75,
-       "sal": 73,
+       "lan": 67,
+       "buc": 60,
+       "spa": 59,
+       "dif": 71,
+       "sal": 71,
        "sca": 77,
-       "tuf": 70,
-       "vel": 73,
-       "vis": 69,
-       "res": 72,
-       "pre": 71,
-       "agi": 71
+       "tuf": 76,
+       "vel": 77,
+       "vis": 64,
+       "res": 74,
+       "pre": 76,
+       "agi": 73
       }
      },
      {
       "r": "H",
       "s": {
-       "lan": 75,
-       "buc": 74,
-       "spa": 72,
-       "dif": 60,
-       "sal": 58,
-       "sca": 63,
-       "tuf": 58,
-       "vel": 62,
-       "vis": 73,
+       "lan": 72,
+       "buc": 71,
+       "spa": 74,
+       "dif": 66,
+       "sal": 61,
+       "sca": 61,
+       "tuf": 63,
+       "vel": 61,
+       "vis": 70,
        "res": 59,
-       "pre": 64,
-       "agi": 63
+       "pre": 66,
+       "agi": 66
       }
      },
      {
       "r": "C",
       "s": {
-       "lan": 59,
+       "lan": 53,
        "buc": 55,
-       "spa": 61,
-       "dif": 73,
-       "sal": 67,
-       "sca": 70,
-       "tuf": 69,
-       "vel": 71,
-       "vis": 62,
-       "res": 68,
-       "pre": 68,
+       "spa": 57,
+       "dif": 67,
+       "sal": 68,
+       "sca": 74,
+       "tuf": 74,
+       "vel": 73,
+       "vis": 66,
+       "res": 72,
+       "pre": 72,
        "agi": 70
       }
      },
      {
       "r": "H",
       "s": {
-       "lan": 71,
-       "buc": 76,
-       "spa": 72,
-       "dif": 66,
-       "sal": 65,
-       "sca": 61,
-       "tuf": 61,
+       "lan": 73,
+       "buc": 75,
+       "spa": 73,
+       "dif": 64,
+       "sal": 61,
+       "sca": 60,
+       "tuf": 65,
        "vel": 65,
-       "vis": 74,
+       "vis": 76,
        "res": 60,
-       "pre": 69,
+       "pre": 66,
        "agi": 63
       }
      },
      {
       "r": "C",
       "s": {
-       "lan": 72,
-       "buc": 71,
-       "spa": 69,
-       "dif": 83,
-       "sal": 78,
-       "sca": 81,
-       "tuf": 82,
-       "vel": 77,
-       "vis": 77,
-       "res": 78,
-       "pre": 77,
-       "agi": 80
+       "lan": 71,
+       "buc": 75,
+       "spa": 72,
+       "dif": 81,
+       "sal": 79,
+       "sca": 79,
+       "tuf": 78,
+       "vel": 79,
+       "vis": 79,
+       "res": 80,
+       "pre": 82,
+       "agi": 82
       }
      }
     ],
@@ -3721,18 +3721,18 @@
      {
       "r": "C",
       "s": {
-       "lan": 60,
-       "buc": 64,
-       "spa": 61,
-       "dif": 76,
+       "lan": 63,
+       "buc": 61,
+       "spa": 65,
+       "dif": 75,
        "sal": 76,
-       "sca": 74,
-       "tuf": 72,
-       "vel": 75,
-       "vis": 69,
-       "res": 71,
-       "pre": 71,
-       "agi": 71
+       "sca": 76,
+       "tuf": 74,
+       "vel": 72,
+       "vis": 68,
+       "res": 73,
+       "pre": 70,
+       "agi": 74
       }
      },
      {
@@ -3789,17 +3789,17 @@
      {
       "r": "H",
       "s": {
-       "lan": 78,
-       "buc": 70,
+       "lan": 74,
+       "buc": 77,
        "spa": 72,
-       "dif": 57,
-       "sal": 62,
-       "sca": 59,
-       "tuf": 65,
-       "vel": 58,
+       "dif": 58,
+       "sal": 57,
+       "sca": 58,
+       "tuf": 59,
+       "vel": 62,
        "vis": 73,
-       "res": 59,
-       "pre": 65,
+       "res": 63,
+       "pre": 67,
        "agi": 64
       }
      },
@@ -3909,17 +3909,17 @@
       "r": "H",
       "s": {
        "lan": 72,
-       "buc": 75,
-       "spa": 69,
+       "buc": 74,
+       "spa": 71,
        "dif": 60,
-       "sal": 56,
-       "sca": 63,
-       "tuf": 62,
-       "vel": 56,
-       "vis": 71,
-       "res": 59,
-       "pre": 67,
-       "agi": 63
+       "sal": 61,
+       "sca": 62,
+       "tuf": 61,
+       "vel": 59,
+       "vis": 74,
+       "res": 57,
+       "pre": 63,
+       "agi": 59
       }
      },
      {
@@ -4216,18 +4216,18 @@
      {
       "r": "H",
       "s": {
-       "lan": 72,
-       "buc": 74,
-       "spa": 70,
-       "dif": 58,
-       "sal": 57,
-       "sca": 59,
+       "lan": 74,
+       "buc": 69,
+       "spa": 71,
+       "dif": 57,
+       "sal": 60,
+       "sca": 58,
        "tuf": 60,
-       "vel": 57,
-       "vis": 71,
-       "res": 55,
-       "pre": 61,
-       "agi": 63
+       "vel": 56,
+       "vis": 69,
+       "res": 63,
+       "pre": 66,
+       "agi": 59
       }
      },
      {
@@ -5072,18 +5072,18 @@
      {
       "r": "C",
       "s": {
-       "lan": 52,
+       "lan": 51,
        "buc": 54,
-       "spa": 55,
-       "dif": 71,
-       "sal": 74,
-       "sca": 69,
-       "tuf": 67,
-       "vel": 70,
-       "vis": 58,
+       "spa": 54,
+       "dif": 68,
+       "sal": 71,
+       "sca": 67,
+       "tuf": 72,
+       "vel": 72,
+       "vis": 60,
        "res": 69,
        "pre": 74,
-       "agi": 72
+       "agi": 68
       }
      },
      {
@@ -5157,18 +5157,18 @@
      {
       "r": "H",
       "s": {
-       "lan": 62,
-       "buc": 67,
+       "lan": 64,
+       "buc": 61,
        "spa": 65,
-       "dif": 59,
-       "sal": 57,
-       "sca": 60,
-       "tuf": 56,
+       "dif": 61,
+       "sal": 56,
+       "sca": 57,
+       "tuf": 57,
        "vel": 62,
-       "vis": 64,
-       "res": 59,
-       "pre": 55,
-       "agi": 55
+       "vis": 62,
+       "res": 61,
+       "pre": 58,
+       "agi": 56
       }
      },
      {
@@ -24480,14 +24480,14 @@
         "w": 10,
         "l": 5,
         "pf": 87,
-        "pa": 49
+        "pa": 50
        },
        "CUS Padova Barbastreji": {
         "pts": 27,
         "w": 9,
         "l": 6,
         "pf": 93,
-        "pa": 57
+        "pa": 56
        },
        "360 Milano": {
         "pts": 24,
@@ -24514,21 +24514,21 @@
         "pts": 15,
         "w": 5,
         "l": 10,
-        "pf": 62,
+        "pf": 61,
         "pa": 86
        },
        "RAMS BLUE": {
         "pts": 12,
         "w": 4,
         "l": 11,
-        "pf": 48,
+        "pf": 47,
         "pa": 87
        },
        "Donkey Divers (A)": {
         "pts": 9,
         "w": 3,
         "l": 12,
-        "pf": 55,
+        "pf": 57,
         "pa": 90
        },
        "METACARPI": {
@@ -24582,19 +24582,19 @@
         "Cotarica Grandes",
         "Donkey Divers (A)",
         7,
-        2
+        3
        ],
        [
         "CUS Padova Barbastreji",
         "RAMS BLUE",
         7,
-        2
+        1
        ],
        [
         "360 Milano",
         "One Tribe Next Gen",
         7,
-        2
+        1
        ],
        [
         "BFD Redbulls",
@@ -33837,101 +33837,101 @@
       "round": 13,
       "tab": {
        "Canieporci": {
+        "pts": 36,
+        "w": 12,
+        "l": 1,
+        "pf": 90,
+        "pa": 42
+       },
+       "Frisbaobab": {
         "pts": 39,
         "w": 13,
         "l": 0,
         "pf": 91,
-        "pa": 32
-       },
-       "Frisbaobab": {
-        "pts": 36,
-        "w": 12,
-        "l": 1,
-        "pf": 86,
         "pa": 36
        },
        "KISS - Ultimate Cremona": {
         "pts": 27,
         "w": 9,
         "l": 4,
-        "pf": 75,
-        "pa": 51
+        "pf": 80,
+        "pa": 48
        },
        "Frasba dal Lac": {
         "pts": 24,
         "w": 8,
         "l": 5,
-        "pf": 77,
-        "pa": 45
+        "pf": 78,
+        "pa": 48
        },
        "DISCOVER-CUS VERONA (B)": {
         "pts": 21,
         "w": 7,
         "l": 6,
         "pf": 68,
-        "pa": 70
+        "pa": 72
        },
        "VOLADORA": {
         "pts": 30,
         "w": 10,
         "l": 3,
         "pf": 81,
-        "pa": 55
+        "pa": 56
        },
        "Cotarica J": {
         "pts": 18,
         "w": 6,
         "l": 7,
         "pf": 66,
-        "pa": 73
+        "pa": 69
        },
        "DiscoBolo Rookies": {
         "pts": 21,
         "w": 7,
         "l": 6,
         "pf": 63,
-        "pa": 69
+        "pa": 68
        },
        "CUS BERGAMO": {
         "pts": 21,
         "w": 7,
         "l": 6,
-        "pf": 64,
-        "pa": 67
+        "pf": 66,
+        "pa": 66
        },
        "Disc&Disc": {
         "pts": 12,
         "w": 4,
         "l": 9,
-        "pf": 62,
+        "pf": 57,
         "pa": 70
        },
        "BFD NextGen": {
         "pts": 6,
         "w": 2,
         "l": 11,
-        "pf": 49,
+        "pf": 46,
         "pa": 84
        },
        "One Tribe U20": {
         "pts": 12,
         "w": 4,
         "l": 9,
-        "pf": 55,
+        "pf": 57,
         "pa": 77
        },
        "CUS Padova Barbados": {
         "pts": 6,
         "w": 2,
         "l": 11,
-        "pf": 44,
+        "pf": 48,
         "pa": 87
        },
        "BID ROMA": {
         "pts": 0,
         "w": 0,
         "l": 13,
-        "pf": 26,
+        "pf": 23,
         "pa": 91
        }
       },
@@ -33939,26 +33939,26 @@
        [
         "Canieporci",
         "Frisbaobab",
-        7,
-        2
+        6,
+        7
        ],
        [
         "KISS - Ultimate Cremona",
         "BID ROMA",
         7,
-        3
+        0
        ],
        [
         "Frasba dal Lac",
         "CUS Padova Barbados",
         7,
-        0
+        3
        ],
        [
         "DISCOVER-CUS VERONA (B)",
         "One Tribe U20",
         7,
-        3
+        5
        ],
        [
         "VOLADORA",
@@ -33970,19 +33970,19 @@
         "Cotarica J",
         "Disc&Disc",
         7,
-        6
+        2
        ],
        [
         "DiscoBolo Rookies",
         "CUS BERGAMO",
         7,
-        3
+        5
        ]
       ],
       "streak": {
-       "Canieporci": 13,
+       "Canieporci": 0,
        "BID ROMA": 0,
-       "Frisbaobab": 0,
+       "Frisbaobab": 13,
        "CUS Padova Barbados": 0,
        "KISS - Ultimate Cremona": 1,
        "One Tribe U20": 0,
@@ -34028,7 +34028,7 @@
      {
       "s": 1,
       "r": 9,
-      "txt": "Giro di boa in Serie B: capolista Canieporci (39 punti), ultima BID ROMA."
+      "txt": "Giro di boa in Serie B: capolista Frisbaobab (39 punti), ultima BID ROMA."
      },
      {
       "s": 1,

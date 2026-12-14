@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "8b7c3596f326a91dbd3feb0cdbe0dd394ce2a5ef",
+  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -1685,7 +1685,7 @@
      },
      {
       "w": true,
-      "x": "f:8000000000000000",
+      "x": 0,
       "f": "f:40519973b18c94dd"
      }
     ],

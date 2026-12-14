@@ -11,6 +11,7 @@ func richiedi(metodo: String, url: String, intestazioni: PackedStringArray, corp
 		return {"rete": false, "status": 0, "testo": ""}
 	var req: HTTPRequest = HTTPRequest.new()
 	req.timeout = TEMPO_MASSIMO
+	req.max_redirects = 0
 	albero.root.add_child(req)
 	var m: int = {"GET": HTTPClient.METHOD_GET, "PUT": HTTPClient.METHOD_PUT, "PATCH": HTTPClient.METHOD_PATCH, "POST": HTTPClient.METHOD_POST}.get(metodo, HTTPClient.METHOD_GET)
 	var err: Error = req.request(url, intestazioni, m, corpo)

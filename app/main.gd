@@ -69,7 +69,7 @@ func _misura_avvio(esci: bool) -> void:
 		get_tree().quit()
 
 
-## PWA: lgFirstStart(then). Chi apre il gioco per la prima volta sceglie la lingua; poi, gia' nella lingua scelta, l'avviso delle statistiche.
+## Primo avvio: lingua, avviso sulla simulazione, scelta sulle statistiche e proposta del campo.
 ## «Prima volta»: non c'era ancora il file delle impostazioni e nessuna carriera salvata; chi gioca gia' non vede la finestra.
 func _primo_avvio() -> void:
 	var imp: Node = get_node_or_null("/root/Impostazioni")
@@ -78,6 +78,8 @@ func _primo_avvio() -> void:
 		imp.call("imposta", "lingua_chiedi", true)
 	if imp != null and bool(imp.call("ottieni", "lingua_chiedi")):
 		_scegli_lingua(imp)
+	elif imp != null and bool(imp.call("ottieni", "avviso_simulazione")):
+		_avviso_simulazione(imp)
 	elif StatisticheAnonime.istanza.avviso_da_mostrare():
 		_avviso_statistiche()
 
@@ -107,12 +109,39 @@ func _scegli_lingua(imp: Node) -> void:
 		var codice: String = Traduttore.LINGUE[i][0]
 		b.pressed.connect(func() -> void:
 			imp.call("imposta", "lingua", codice)
+			imp.call("imposta", "avviso_simulazione", true)
 			imp.call("imposta", "lingua_chiedi", false)
 			ServizioLingua.applica(codice)
 			velo.queue_free()
-			if StatisticheAnonime.istanza.avviso_da_mostrare():
-				_avviso_statistiche())
+			_avviso_simulazione(imp))
 		v.add_child(b)
+
+
+func _avviso_simulazione(imp: Node) -> void:
+	var velo: ColorRect = TemaPixel.velo()
+	velo.name = "avviso_simulazione"
+	add_child(velo)
+	var centro := CenterContainer.new()
+	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	velo.add_child(centro)
+	var pannello := TemaPixel.pannello()
+	pannello.custom_minimum_size.x = minf(640, get_viewport_rect().size.x - 32)
+	centro.add_child(pannello)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 10)
+	pannello.add_child(col)
+	col.add_child(TemaPixel.titolo("Una simulazione sportiva", 18))
+	col.add_child(TemaPixel.etichetta("Pixel Ultimate è un gioco indipendente creato da appassionati di ultimate.", 19, TemaPixel.INTESTAZIONE))
+	col.add_child(TemaPixel.etichetta("Gli avatar sono illustrazioni in pixel art. Alcuni sono disegnati a mano, altri sono generati dal gioco.", 18))
+	col.add_child(TemaPixel.etichetta("Valutazioni, abilità, personalità, trasferimenti, infortuni ed eventi sono simulati. Non descrivono le prestazioni, la salute o il comportamento reale degli atleti.", 18))
+	var avanti := TemaPixel.pulsante("Continua", "go")
+	avanti.name = "continua_simulazione"
+	avanti.pressed.connect(func() -> void:
+		imp.call("imposta", "avviso_simulazione", false)
+		velo.queue_free()
+		if StatisticheAnonime.istanza.avviso_da_mostrare():
+			_avviso_statistiche(), CONNECT_ONE_SHOT)
+	col.add_child(avanti)
 
 
 ## L'avviso della prima volta sulle statistiche anonime (PWA: uosStart): «Va bene» o «Non inviare». Si spengono anche da Impostazioni.
@@ -130,8 +159,8 @@ func _avviso_statistiche() -> void:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	pan.add_child(v)
-	v.add_child(TemaPixel.etichetta("Statistiche anonime", 26, TemaPixel.ACCENT))
-	var t: Label = TemaPixel.etichetta("Per migliorare il gioco, invia in forma anonima quante partite si giocano e con quali impostazioni (per esempio la difesa). Non contiene nome, account o altri dati personali. Puoi spegnerlo quando vuoi da Impostazioni.", 17, TemaPixel.INK)
+	v.add_child(TemaPixel.etichetta("Statistiche facoltative", 26, TemaPixel.ACCENT))
+	var t: Label = TemaPixel.etichetta("Con il tuo consenso inviamo conteggi giornalieri e impostazioni di gioco. Un ID tecnico separato limita gli invii. Puoi cambiare scelta in Impostazioni.", 17, TemaPixel.INK)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(t)
 	var r: HBoxContainer = HBoxContainer.new()

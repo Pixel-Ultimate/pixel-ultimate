@@ -136,13 +136,11 @@ func profilo_per_premi() -> Dictionary:
 
 ## PWA: premiSync(), la lettura di `ut/gifts/<id>` (la legge solo il giocatore a cui sono dati: serve il suo accesso). {ok, dati}
 func leggi_premi(profilo: Dictionary) -> Dictionary:
-	var t: Dictionary = await fb.token(str(profilo.get("rt", "")))
-	if not t["ok"]:
-		return t
-	if str(t["rt_nuovo"]) != "" and not p.is_empty():
-		p["rt"] = t["rt_nuovo"]
+	var e: Dictionary = await fb.chiama("GET", "ut/gifts/" + str(profilo["id"]).uri_encode(), null, "", str(profilo.get("rt", "")))
+	if e.get("rt_nuovo", "") != "" and p.get("id") == profilo["id"]:
+		p["rt"] = e["rt_nuovo"]
 		salva_profilo()
-	return await fb.chiama("GET", "ut/gifts/" + str(profilo["id"]).uri_encode(), null, "auth=" + str(t["token"]).uri_encode())
+	return e
 
 
 ## Le stagioni sono solo di Sfide online.
@@ -189,19 +187,47 @@ static func righe(j: Variant) -> Array:
 	return out
 
 
+func _credenziale() -> String:
+	for profilo: Dictionary in [p, _leggi(hm), _leggi(not hm)]:
+		if profilo.get("rt", "") != "":
+			return profilo["rt"]
+	return _rt_servizio()
+
+
 func _db(metodo: String, percorso: String, corpo: Variant = null, q: String = "") -> Dictionary:
-	var rt: String = str(p.get("rt", "")) if not p.is_empty() else str(_leggi(not hm).get("rt", ""))
-	var di_servizio: bool = rt == ""   # nessun profilo con accesso: si usa quello di servizio dell'amministratore (se c'e')
-	if di_servizio:
-		rt = _rt_servizio()
+	var rt: String = str(p.get("rt", ""))
+	if rt == "":
+		rt = _credenziale()
+	var versione := _versione_profilo
 	var e: Dictionary = await fb.chiama(metodo, percorso, corpo, q, rt)
-	if str(e.get("rt_nuovo", "")) != "":
-		if di_servizio:
-			_salva_rt_servizio(str(e["rt_nuovo"]))
-		elif not p.is_empty():
-			p["rt"] = e["rt_nuovo"]
-			salva_profilo()
+	if e.get("rt_nuovo", "") != "" and versione == _versione_profilo:
+		_aggiorna_token(rt, e["rt_nuovo"])
 	return e
+
+
+func _aggiorna_token(rt: String, nuovo: String) -> void:
+	if rt == _rt_servizio():
+		_salva_rt_servizio(nuovo)
+	for eroi: bool in [false, true]:
+		var attivo := eroi == hm and not p.is_empty()
+		var profilo := p if attivo else _leggi(eroi)
+		if profilo.get("rt") == rt:
+			profilo["rt"] = nuovo
+			if attivo:
+				salva_profilo()
+			else:
+				Salvataggi.scrivi(_chiave(eroi), _percorso(_chiave(eroi)), profilo, VERSIONE)
+
+
+func sessione_admin(codice: String) -> Dictionary:
+	var rt := _credenziale()
+	var t := await fb.token(rt)
+	if not t["ok"]:
+		return t
+	if t["rt_nuovo"] != "":
+		_aggiorna_token(rt, t["rt_nuovo"])
+	var valore: Variant = {"k": codice, "at": {".sv": "timestamp"}} if codice != "" else null
+	return await scrivi_db("PATCH", "ut", {"sessions/" + fb.uid: valore})
 
 
 ## Il token di rinnovo dell'accesso di servizio di questo dispositivo ("" = non c'e'). Serve solo all'amministratore quando non ha scelto un nome in Sfide online.
@@ -692,7 +718,7 @@ func scrivi_db(metodo: String, percorso: String, corpo: Variant) -> Dictionary:
 	return await _scrivi(func() -> Dictionary: return await _db(metodo, percorso, corpo))
 
 
-## Una lettura (pubblica).
+## Una lettura autenticata.
 func leggi_db(percorso: String, q: String = "") -> Dictionary:
 	return await _db("GET", percorso, null, q)
 
@@ -735,3 +761,43 @@ func classifica(quale: String) -> Dictionary:
 		var d: float = float(b["p"] - a["p"])
 		return d if d != 0.0 else float(b["w"] - a["w"]))
 	return {"ok": true, "tipo": "punti", "id": "", "fatti": rows, "attesa": []}
+
+
+## Il server registra solo l'UID autenticato e l'ora. Il gestore completa la
+## cancellazione, incluse le vecchie stagioni, con firebase/processa.mjs.
+func richiedi_cancellazione(id_confermato: String) -> String:
+	if on or busy or flush or _in_corso or id_confermato == "":
+		return "errore"
+	return await _scrivi(func() -> String:
+		if ArchivioUt.recupera_risultato(cartella) != OK:
+			return "errore"
+		var profilo := profilo_per_premi()
+		if profilo.get("id") != id_confermato:
+			return "errore"
+		var rt: String = profilo.get("rt", "")
+		var versione := _versione_profilo
+		var richiesta := await fb.chiama("PUT", "deletionRequests/" + id_confermato.uri_encode(), {".sv": "timestamp"}, "", rt)
+		if richiesta.get("rt_nuovo", "") != "":
+			_aggiorna_token(rt, richiesta["rt_nuovo"])
+			rt = richiesta["rt_nuovo"]
+		if not richiesta["ok"]:
+			# Una risposta può andare persa dopo il salvataggio sul server.
+			var stato := await fb.chiama("GET", "deletionRequests/" + id_confermato.uri_encode(), null, "", rt)
+			if not stato["ok"] or not (stato["dati"] is float or stato["dati"] is int):
+				return "errore"
+		if versione != _versione_profilo:
+			return "locale"
+		_versione_profilo += 1
+		fb.dimentica_accesso()
+		if p.get("id") == id_confermato:
+			p = {}
+			opp = null
+			s_key = ""
+			msg = ""
+			errore_salvataggio = OK
+		var esito := "richiesta"
+		for eroi: bool in [true, false]:
+			if _leggi(eroi).get("id") == id_confermato:
+				if Salvataggi.elimina(_percorso(_chiave(eroi))) != OK:
+					esito = "locale"
+		return esito)
