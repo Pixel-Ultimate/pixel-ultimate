@@ -63,6 +63,13 @@
     ]
   },
  "testi": {
+  "Fino a OVR": ["Max OVR", "OVR max", "Max. OVR"],
+  "Solo disponibili (%d)": ["Available only (%d)", "Disponibles (%d)", "Nur verfügbare (%d)"],
+  "%d in doppia linea · −%d e fatica x2": ["%d on both lines · −%d and 2x fatigue", "%d sur les deux lignes · −%d et fatigue x2", "%d in beiden Reihen · −%d und 2x Ermüdung"],
+  "PREZZO": ["PRICE", "PRIX", "PREIS"],
+  "STIPENDIO": ["WAGE", "SALAIRE", "GEHALT"],
+  "%s / partita": ["%s / match", "%s / match", "%s / Spiel"],
+  "In panchina · %s · stagione %d con %s · vittorie %d · titoli %d": ["Coach · %s · Season %d with %s · Wins %d · Titles %d", "Coach · %s · Saison %d avec %s · Victoires %d · Titres %d", "Trainer · %s · Saison %d mit %s · Siege %d · Titel %d"],
   "Contratti in scadenza a fine stagione": ["Contracts expiring at the end of the season", "Contrats arrivant à échéance en fin de saison", "Zum Saisonende auslaufende Verträge"],
   "ha già deciso di ritirarsi a fine stagione": ["retirement already planned for the end of the season", "départ à la retraite déjà prévu en fin de saison", "Karriereende zum Saisonende bereits beschlossen"],
   "è scontento: prima fallo tornare sereno (in campo o con un colloquio)": ["unhappy with the situation. Give him playing time or talk to him first", "il est mécontent. Fais-le jouer ou parle-lui d’abord", "unzufrieden. Lass ihn zuerst spielen oder sprich mit ihm"],

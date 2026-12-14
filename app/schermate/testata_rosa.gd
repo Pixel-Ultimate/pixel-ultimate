@@ -48,7 +48,6 @@ static func linea(sv: StatoCarriera, chiave: String, nome: String) -> PanelConta
 		somma += Overall.ovr(p)
 	var fermi: int = dentro.filter(func(p: Dictionary) -> bool: return int(p.get("inj", 0)) != 0).size()
 	var stanchi: int = dentro.filter(func(p: Dictionary) -> bool: return int(p.get("inj", 0)) == 0 and float(p.get("cond", 100)) < 50.0).size()
-	var doppi: int = dentro.filter(func(p: Dictionary) -> bool: return (sv.d["lineO"] as Array).has(p["full"]) and (sv.d["lineD"] as Array).has(p["full"])).size()
 	var avvisi: Array[String] = []
 	if n < 7:
 		avvisi.append("mancano %d" % (7 - n))
@@ -56,24 +55,21 @@ static func linea(sv: StatoCarriera, chiave: String, nome: String) -> PanelConta
 		avvisi.append("%d indisponibil%s" % [fermi, "i" if fermi > 1 else "e"])
 	if stanchi > 0:
 		avvisi.append("%d stanc%s" % [stanchi, "hi" if stanchi > 1 else "o"])
-	var colore: Color = TemaPixel.BAD if n != 7 or fermi > 0 else (RiquadriCasa.ARANCIO if not avvisi.is_empty() or doppi > 0 else TemaPixel.GOOD)
+	var colore: Color = TemaPixel.BAD if n != 7 or fermi > 0 else (RiquadriCasa.ARANCIO if not avvisi.is_empty() else TemaPixel.GOOD)
 	var p_linea: PanelContainer = PanelContainer.new()
 	p_linea.name = "riassunto_%s" % chiave
-	p_linea.add_theme_stylebox_override("panel", TemaPixel.riquadro(TemaPixel.PANEL, colore, 1, Vector2(8, 2)))
+	p_linea.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	var r: HBoxContainer = HBoxContainer.new()
 	r.add_theme_constant_override("separation", 6)
 	p_linea.add_child(r)
-	var spia: ColorRect = ColorRect.new()
-	spia.color = colore
-	spia.custom_minimum_size = Vector2(8, 8)
-	spia.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	r.add_child(spia)
+	if avvisi.is_empty():
+		colore = TemaPixel.ACCENT if chiave == "lineO" else Color("#51e4c4")
 	# scritte separate, come i nodi di testo del web: cosi' si traducono una per una
 	var pezzi: Array[String] = [nome, "%d/7" % n]
 	if n > 0:
 		pezzi.append_array(["· forza", str(int(Js.arrotonda(somma / n)))])
 	for pezzo in pezzi:
-		r.add_child(_scritta(pezzo, 16, TemaPixel.INTESTAZIONE if pezzo == nome else TemaPixel.INK))
+		r.add_child(_scritta(pezzo, 16, colore))
 	if not avvisi.is_empty():
 		r.add_child(_scritta(" · ".join(avvisi), 14, Color("#ff9a8a") if colore == TemaPixel.BAD else RiquadriCasa.ARANCIO))
 	return p_linea
@@ -86,7 +82,7 @@ static func avviso_eccesso(sv: StatoCarriera) -> String:
 
 
 ## L'avviso sotto la testata (vuoto se le linee vanno bene). PWA: warn in renderRoster.
-static func avviso(sv: StatoCarriera) -> String:
+static func avviso(sv: StatoCarriera, mostra_doppi: bool = true) -> String:
 	var attacco: Array = sv.d["lineO"]
 	var difesa: Array = sv.d["lineD"]
 	if attacco.size() < 7 or difesa.size() < 7:
@@ -94,7 +90,7 @@ static func avviso(sv: StatoCarriera) -> String:
 	if sv.squad.any(func(p: Dictionary) -> bool: return int(p.get("inj", 0)) != 0 and (attacco.has(p["full"]) or difesa.has(p["full"]))):
 		return "Un giocatore in linea è indisponibile: al suo posto gioca il migliore disponibile dello stesso ruolo."
 	var doppi: int = attacco.filter(func(n: Variant) -> bool: return difesa.has(n)).size()
-	if doppi == 0:
+	if not mostra_doppi or doppi == 0:
 		return ""
 	return "%s in entrambe le linee: −%d in partita e fatica doppia." % ["1 giocatore" if doppi == 1 else "%d giocatori" % doppi, int(RoseSim.DBL_PEN)]
 

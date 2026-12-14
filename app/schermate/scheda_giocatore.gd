@@ -22,9 +22,9 @@ static func carta(sv: StatoCarriera, p: Dictionary) -> CartaGiocatore:
 		avviso = "ULT"
 		grave = false
 	var overall: int = Overall.ovr(p)
-	return CartaGiocatore.new({"ruolo": Overall.pos_of(p), "ovr": overall, "nome": str(p.get("nick")) if Js.vero(p.get("nick")) else str(p["name"]), "scadenza": Contratti.in_scadenza(p),
+	return CartaGiocatore.new({"eta": int(p.get("age", 0)), "ruolo": Overall.pos_of(p), "ovr": overall, "nome": str(p.get("nick")) if Js.vero(p.get("nick")) else str(p["name"]), "scadenza": Contratti.in_scadenza(p),
 		"cond": float(p.get("cond", 100)), "umore": Tifosi.mood_key(sv, p), "attacco": (sv.d["lineO"] as Array).has(p["full"]), "difesa": (sv.d["lineD"] as Array).has(p["full"]), "avviso": avviso, "grave": grave},
-		Ritratti.controllo(p, 46, sv.team))
+		Ritratti.controllo(p, 55, sv.team))
 
 
 ## PWA: .pcph: volto, nome col tratto, «ruolo · eta' · umore», stelle, Overall e potenziale (la testata e' nel colore del ruolo).

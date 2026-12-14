@@ -15,7 +15,11 @@ static func roman(n: int) -> String:
 
 
 static func _titolo(t: String) -> Label:
-	return TemaPixel.intestazione(t)
+	var titolo := TemaPixel.intestazione(t, 18)
+	var stile := TemaPixel.riquadro(TemaPixel.BORDO, TemaPixel.INTESTAZIONE, 0, Vector2(8, 3))
+	stile.border_width_left = 3
+	titolo.add_theme_stylebox_override("normal", stile)
+	return titolo
 
 
 static func _nota(t: String, colore: Color = TemaPixel.MUTE, dim: int = 15) -> Label:
@@ -51,7 +55,6 @@ static func trofei_elenco(sv: StatoCarriera) -> Array:
 	return titoli + [["aw", "Premi individuali"], ["b7", "Presenze in squadra ideale"]]
 
 
-## «I tuoi trofei»: i trofei si accendono quando li vinci.
 static func _griglia(numero: int, minimo: int) -> GridContainer:
 	var g := GridContainer.new()
 	g.add_theme_constant_override("h_separation", 7)
@@ -60,6 +63,7 @@ static func _griglia(numero: int, minimo: int) -> GridContainer:
 	return g
 
 
+## «I tuoi trofei»: i trofei si accendono quando li vinci.
 static func trofei(sv: StatoCarriera) -> Control:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_child(_titolo("I tuoi trofei"))
@@ -137,6 +141,8 @@ static func stagioni(sv: StatoCarriera) -> Control:
 	if hist.is_empty():
 		v.add_child(_nota("Qui vedrai i piazzamenti e i campioni di ogni stagione."))
 		return v
+	var griglia := _griglia(2, 300)
+	v.add_child(griglia)
 	for x in hist:
 		var c := PezziClub.scheda("")
 		var p := c.get_parent()
@@ -144,7 +150,12 @@ static func stagioni(sv: StatoCarriera) -> Control:
 		var posizione := "#%d" % int(x["rank"])
 		if Js.vero(x.get("n")):
 			posizione += " / %d" % int(x["n"])
-		c.add_child(_nota("%s · %s · %s" % [Traduttore.tr_testo("Stagione %d" % int(x["season"])), nm["league"], posizione], TemaPixel.ACCENT, 19))
+		var testa := HBoxContainer.new()
+		var anno := _nota("%s · %s" % [Traduttore.tr_testo("Stagione %d" % int(x["season"])), nm["league"]], TemaPixel.INK, 18)
+		anno.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		testa.add_child(anno)
+		testa.add_child(TemaPixel.etichetta(posizione, 18, TemaPixel.ACCENT))
+		c.add_child(TemaPixel.fascia_riepilogo(testa))
 		var res: String = "%d %s · %d %s" % [int(x.get("w", 0)), Traduttore.sigla("V"), int(x.get("l", 0)), Traduttore.sigla("S")]
 		if Js.vero(x.get("obj")):
 			res += " · " + Traduttore.tr_testo("Bonus dello sponsor")
@@ -157,7 +168,7 @@ static func stagioni(sv: StatoCarriera) -> Control:
 			c.add_child(_nota("Campioni", TemaPixel.ACCENT, 14))
 			for l in nm["list"]:
 				c.add_child(_nota("%s: %s" % [l[0], l[1]], TemaPixel.INK, 14))
-		v.add_child(p)
+		griglia.add_child(p)
 	return v
 
 
@@ -203,6 +214,15 @@ static func _barra(pct: float) -> Control:
 	return b
 
 
+static func _categoria(titolo: String) -> VBoxContainer:
+	var col := PezziClub.scheda("")
+	var pannello := col.get_parent() as PanelContainer
+	pannello.size_flags_vertical = Control.SIZE_FILL
+	pannello.custom_minimum_size.y = 52
+	col.add_child(_titolo(titolo))
+	return col
+
+
 ## Le classifiche di sempre del club: i giocatori in rosa piu' chi e' stato ceduto o si e' ritirato, i record di una stagione, la Hall of Fame.
 static func record(sv: StatoCarriera) -> Control:
 	var v: VBoxContainer = VBoxContainer.new()
@@ -220,7 +240,7 @@ static func record(sv: StatoCarriera) -> Control:
 	v.add_child(griglia)
 	for k in [["g", "Mete di sempre"], ["a", "Assist di sempre"], ["b", "Difese di sempre"], ["mp", "Presenze"], ["aw", "Premi vinti"]]:
 		var r: Array = Js.ordina_stabile(tutti.filter(func(q: Dictionary) -> bool: return int(q.get(k[0], 0)) > 0), func(a: Dictionary, b: Dictionary) -> float: return float(int(b.get(k[0], 0)) - int(a.get(k[0], 0)))).slice(0, 6)
-		var scheda: VBoxContainer = PezziClub.scheda(k[1])
+		var scheda: VBoxContainer = _categoria(k[1])
 		griglia.add_child(scheda.get_parent())
 		if r.is_empty():
 			scheda.add_child(_nota("Ancora nessun dato."))
@@ -230,7 +250,7 @@ static func record(sv: StatoCarriera) -> Control:
 			if i == 0 or int(q[k[0]]) != int(r[i - 1][k[0]]):
 				posto = i + 1
 			scheda.add_child(_riga_record(posto, q, int(q[k[0]])))
-	var stagione: VBoxContainer = PezziClub.scheda("Record di una stagione")
+	var stagione: VBoxContainer = _categoria("Record di una stagione")
 	griglia.add_child(stagione.get_parent())
 	var rec: Variant = sv.d.get("rec")
 	var righe: int = 0
@@ -242,8 +262,9 @@ static func record(sv: StatoCarriera) -> Control:
 				stagione.add_child(_riga_record(1, {"name": x["name"], "cur": true}, int(x["v"])))
 				righe += 1
 	if righe == 0:
-		stagione.add_child(_nota("I record di una stagione compariranno qui. In grigio, nelle classifiche, chi non è più in rosa."))
-	var famosi: VBoxContainer = PezziClub.scheda("Hall of Fame")
+		stagione.add_child(_nota("Ancora nessun dato."))
+		v.add_child(_nota("I record di una stagione compariranno qui. In grigio, nelle classifiche, chi non è più in rosa."))
+	var famosi: VBoxContainer = _categoria("Hall of Fame")
 	famosi.add_child(hall(sv))
 	v.add_child(famosi.get_parent())
 	return v
@@ -278,7 +299,7 @@ static func hall(sv: StatoCarriera) -> Control:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	if Js.vero(sv.d.get("coach")):
-		v.add_child(_nota("In panchina · %s · stagione %d con %s · vittorie %d · titoli %d" % [Allenatore.nome(sv), sv.season, sv.team, Traguardi.wins_tot(sv), Traguardi.italian_titles(sv) + Traguardi.trophy(sv, "U") + Traguardi.trophy(sv, "UW") + Traguardi.trophy(sv, "UM")], TemaPixel.INK))
+		v.add_child(_nota(Traduttore.tr_testo("In panchina · %s · stagione %d con %s · vittorie %d · titoli %d") % [Allenatore.nome(sv), sv.season, sv.team, Traguardi.wins_tot(sv), Traguardi.italian_titles(sv) + Traguardi.trophy(sv, "U") + Traguardi.trophy(sv, "UW") + Traguardi.trophy(sv, "UM")], TemaPixel.INK))
 	var hof: Array = sv.d.get("hof", [])
 	if hof.is_empty():
 		v.add_child(_nota("I grandi giocatori che si ritirano dopo una carriera speciale (molte partite e mete, due premi o tre titoli) entrano qui."))

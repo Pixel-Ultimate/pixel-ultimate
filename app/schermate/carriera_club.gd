@@ -56,6 +56,8 @@ func _mostra() -> void:
 			sub.add_theme_constant_override("separation", 6)
 			for t in [["hon", "Stagioni"], ["ach", "Traguardi"], ["rec", "Record"]]:
 				var b2: Button = TemaPixel.pulsante(t[1], "acceso" if sotto == t[0] else "sec")
+				b2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				b2.add_theme_font_size_override("font_size", 17)
 				b2.pressed.connect(func() -> void:
 					sotto = t[0]
 					_mostra())
@@ -63,9 +65,9 @@ func _mostra() -> void:
 			col.add_child(sub)
 			match sotto:
 				"hon":
+					col.add_child(BachecaCarriera.stagioni(sv))
 					col.add_child(BachecaCarriera.trofei(sv))
 					col.add_child(BachecaCarriera.albo(sv))
-					col.add_child(BachecaCarriera.stagioni(sv))
 				"ach":
 					col.add_child(BachecaCarriera.traguardi(sv))
 				_:
@@ -416,6 +418,7 @@ func _griglia(pagina: VBoxContainer) -> GridContainer:
 
 func _societa(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 	var griglia: GridContainer = _griglia(pagina)
+	griglia.resized.connect(func() -> void: griglia.columns = 2 if griglia.size.x >= 570.0 else 1)
 	var sinistra: VBoxContainer = VBoxContainer.new()
 	var destra: VBoxContainer = VBoxContainer.new()
 	for lato in [sinistra, destra]:
@@ -436,13 +439,19 @@ func _societa(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 		rosa.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/carriera_rosa.tscn"))
 		col.add_child(rosa)
 	var obiettivi: VBoxContainer = PezziClub.scheda("Obiettivi dei giocatori")
-	sinistra.add_child(obiettivi.get_parent())
+	var pannello_obiettivi := obiettivi.get_parent() as PanelContainer
+	pannello_obiettivi.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sinistra.add_child(pannello_obiettivi)
 	_obiettivi_giocatori(obiettivi, sv)
 	var sponsor: VBoxContainer = PezziClub.scheda("Sponsor e obiettivo")
 	destra.add_child(sponsor.get_parent())
 	_sponsor(sponsor, sv)
 	var attivita: VBoxContainer = PezziClub.scheda("Attività di squadra")
-	destra.add_child(attivita.get_parent())
+	var pannello_attivita := attivita.get_parent() as PanelContainer
+	pannello_attivita.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	pannello_attivita.add_theme_stylebox_override("panel", TemaPixel.riquadro(RiquadriCasa.FONDO, TemaPixel.LINE, 2, Vector2(10, 8)))
+	attivita.add_theme_constant_override("separation", 6)
+	destra.add_child(pannello_attivita)
 	_attivita_squadra(attivita, sv)
 
 
@@ -515,7 +524,12 @@ func _attivita_squadra(col: VBoxContainer, sv: StatoCarriera) -> void:
 		var prezzo: String = Traduttore.tr_testo("Costo: %d crediti") % costo
 		var moneta: String = "%d %s" % [costo, TraduzioneGioco.MONETA]
 		var riga: HBoxContainer = HBoxContainer.new()
+		riga.add_theme_constant_override("separation", 9)
+		riga.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		var bottone: Button = TemaPixel.pulsante(nome, "sec")
+		bottone.add_theme_font_size_override("font_size", 18)
+		bottone.custom_minimum_size.y = 34
+		bottone.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		bottone.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bottone.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bottone.disabled = attesa > 0 or sv.cash < costo or recupero <= 0.0
@@ -532,7 +546,8 @@ func _attivita_squadra(col: VBoxContainer, sv: StatoCarriera) -> void:
 		dettagli.add_theme_constant_override("separation", 0)
 		dettagli.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		dettagli.add_child(importo)
-		_testo(dettagli, effetto, TemaPixel.GOOD, 13).autowrap_mode = TextServer.AUTOWRAP_OFF
+		dettagli.custom_minimum_size.x = 104
+		_testo(dettagli, effetto, TemaPixel.GOOD, 14)
 		riga.add_child(dettagli)
 		col.add_child(riga)
 

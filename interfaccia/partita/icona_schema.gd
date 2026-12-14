@@ -15,9 +15,14 @@ func _init(posizioni: Array, colore: Color, alta: float) -> void:
 
 func _draw() -> void:
 	var k: Vector2 = Vector2(size.x / 100.0, size.y / 50.0)
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#8ab66b"))
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#47865d"))
+	for x in [0.0, 0.84]:
+		draw_rect(Rect2(size.x * x, 0, size.x * 0.16, size.y), Color("#315e51"))
+	for x in [0.16, 0.5, 0.84]:
+		draw_line(Vector2(x * size.x, 0), Vector2(x * size.x, size.y), Color(1, 1, 1, 0.5))
 	draw_rect(Rect2(Vector2(1, 1) * k, Vector2(98, 48) * k), Color(1, 1, 1, 0.55), false, 1.0)
 	for p in _posizioni:
 		var r: Rect2 = Rect2(Vector2(float(p[0]) * 100.0 - 2.6, float(p[1]) * 50.0 - 4.2) * k, Vector2(5.2, 8.4) * k)
+		draw_rect(r.grow(1.0), Color.WHITE)
 		draw_rect(r, _colore)
 		draw_rect(r, Color("#10131f"), false, 1.2)

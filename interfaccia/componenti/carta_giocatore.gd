@@ -5,11 +5,81 @@ extends Button
 
 signal linea_premuta(chiave: String)
 
-const MISURA: Vector2 = Vector2(94, 146)
-const COL_RUOLO: Dictionary = {"H": "#1f9e8f", "C": "#e8a020", "D": "#8a52d6"}
-const ABB_RUOLO: Dictionary = {"H": "HAN", "C": "CUT", "D": "DEF"}
-const FONDO: Color = Color("#253651")
-const FONDO_IN_LINEA: Color = Color("#385579")
+const MISURA := Vector2(165, 100)
+const COL_RUOLO := {"H": "#42aa9f", "C": "#efb13e", "D": "#9a6bdc"}
+const ABB_RUOLO := {"H": "HAN", "C": "CUT", "D": "DEF"}
+const FASCE := {"H": "#225c56", "C": "#805c24", "D": "#553977"}
+const FONDO := Color("#172840")
+
+
+var _contenuto: VBoxContainer
+var _larghezza := MISURA.x
+
+
+static func riepilogo(contenuto: Control) -> PanelContainer:
+	var base := PanelContainer.new()
+	base.add_theme_stylebox_override("panel", TemaPixel.riquadro(FONDO, Color.TRANSPARENT, 0, Vector2(6, 2)))
+	base.add_child(contenuto)
+	return base
+
+
+static func tinta(pos: String) -> Color:
+	return Color(COL_RUOLO.get(pos, "#76acff"))
+
+
+static func energia(valore: float) -> ColorRect:
+	var base := ColorRect.new()
+	base.color = Color("#0d192d")
+	base.custom_minimum_size.y = 4
+	var piena := ColorRect.new()
+	piena.color = Color("#51e4c4") if valore >= 50.0 else SegniGiocatore.colore_barra(valore)
+	piena.anchor_right = clampf(valore / 100.0, 0.0, 1.0)
+	piena.anchor_bottom = 1.0
+	base.add_child(piena)
+	return base
+
+
+## Stessa composizione orizzontale per rosa e cambi. La fascia passa dietro al ritratto.
+static func identita(d: Dictionary, volto: Control) -> PanelContainer:
+	var pos: String = d["ruolo"]
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	var fascia := ColorRect.new()
+	fascia.color = Color(FASCE.get(pos, "#314b73"))
+	fascia.custom_minimum_size.y = 22
+	fascia.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	box.add_child(fascia)
+	var riga := HBoxContainer.new()
+	riga.add_theme_constant_override("separation", 3)
+	box.add_child(riga)
+	var foto := PanelContainer.new()
+	foto.size_flags_vertical = Control.SIZE_SHRINK_END
+	foto.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#192236"), Color.TRANSPARENT, 0, Vector2.ZERO))
+	volto.custom_minimum_size = Vector2(55, 55)
+	foto.add_child(volto)
+	riga.add_child(foto)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 0)
+	riga.add_child(col)
+	var nome := TemaPixel.etichetta(str(d["nome"]), 17, Color.WHITE)
+	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	nome.custom_minimum_size.y = 22
+	nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	nome.clip_text = true
+	nome.autowrap_mode = TextServer.AUTOWRAP_OFF
+	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	col.add_child(nome)
+	var ruolo: String = Traduttore.tr_testo(str(Overall.POS_NAME.get(pos, pos)))
+	if int(d.get("eta", 0)) > 0:
+		ruolo += " · %d" % int(d["eta"])
+	col.add_child(TemaPixel.etichetta(ruolo, 14, tinta(pos).lightened(0.28)))
+	var voto := HBoxContainer.new()
+	voto.add_theme_constant_override("separation", 7)
+	col.add_child(voto)
+	voto.add_child(TemaPixel.etichetta(str(d["ovr"]), 14, colore_ovr(int(d["ovr"])), true))
+	voto.add_child(TemaPixel.etichetta("OVR", 13, TemaPixel.INTESTAZIONE))
+	return box
 
 
 ## PWA: ovrCls(v). Il colore del riquadro dell'Overall.
@@ -26,100 +96,67 @@ static func bollo_ovr(v: int, dimensione: int = 10) -> Label:
 	return l
 
 
-## `d`: {ruolo, ovr, nome, scadenza, cond, umore, attacco, difesa, avviso, grave}. `volto`: il ritratto gia' pronto.
+func larghezza_colonna(larghezza: float) -> void:
+	_larghezza = larghezza
+	_misura()
+
+
+func _misura() -> void:
+	custom_minimum_size = Vector2(_larghezza, MISURA.y).max(_contenuto.get_combined_minimum_size() + Vector2(4, 8))
+
+
 func _init(d: Dictionary, volto: Control) -> void:
 	custom_minimum_size = MISURA
-	clip_contents = true   # niente deve uscire dalla carta e coprire quella accanto
-	size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	size_flags_horizontal = Control.SIZE_FILL
 	focus_mode = Control.FOCUS_NONE
-	tooltip_text = str(d["nome"])
-	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED   # il suggerimento contiene il nome
-	var ruolo: Color = Color(COL_RUOLO.get(d["ruolo"], "#2f7bff"))
-	var fondo: Color = FONDO_IN_LINEA if d["attacco"] or d["difesa"] else FONDO
-	for k in [["normal", fondo], ["hover", fondo.lightened(0.08)], ["pressed", fondo.darkened(0.1)]]:
-		add_theme_stylebox_override(k[0], TemaPixel.blocco(k[1], ruolo, Vector2.ZERO, 3))
-	var v: VBoxContainer = VBoxContainer.new()
-	v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS   # i testi della carta restano traducibili
-	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	v.offset_left = 3
-	v.offset_right = -3
-	v.offset_top = 3
-	v.offset_bottom = -4
-	v.add_theme_constant_override("separation", 1)
+	tooltip_text = "%s · %d%%" % [d["nome"], roundi(d["cond"])]
+	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	for k in [["normal", FONDO], ["hover", FONDO.lightened(0.08)], ["pressed", FONDO.darkened(0.1)]]:
+		add_theme_stylebox_override(k[0], TemaPixel.riquadro(k[1], tinta(d["ruolo"]), 2, Vector2.ZERO))
+	var v := VBoxContainer.new()
+	v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
 	add_child(v)
-	var testa: PanelContainer = PanelContainer.new()
-	testa.add_theme_stylebox_override("panel", TemaPixel.riquadro(ruolo.lerp(Color("#141a28"), 0.34), Color.TRANSPARENT, 0, Vector2(3, 0)))
-	v.add_child(testa)
-	var r: HBoxContainer = HBoxContainer.new()
-	testa.add_child(r)
-	var sigla: Label = TemaPixel.etichetta(ABB_RUOLO.get(d["ruolo"], ""), 8, Color.WHITE, true)
-	sigla.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	r.add_child(sigla)
-	r.add_child(bollo_ovr(int(d["ovr"])))
-	var cornice: PanelContainer = PanelContainer.new()   # .pcav: il ritratto in un riquadro scuro col bordo nero
-	cornice.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#1a2234"), Color.BLACK, 3, Vector2(3, 3)))
-	cornice.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	volto.custom_minimum_size = Vector2(42, 42)
-	cornice.add_child(volto)
-	if str(d["avviso"]) == "":
-		v.add_child(cornice)
-	else:   # l'avviso (INF, IND, ULT, −%) e' un bollino sul bordo alto del ritratto: nella riga di A e D non ci sta e la allargherebbe oltre la carta
-		var foto: Control = Control.new()
-		foto.custom_minimum_size = Vector2(0, cornice.get_combined_minimum_size().y)
-		cornice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE)
-		foto.add_child(cornice)
-		var bollino: Label = TemaPixel.etichetta(str(d["avviso"]), 8, Color.WHITE, true)
-		bollino.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		bollino.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		bollino.add_theme_stylebox_override("normal", TemaPixel.riquadro(TemaPixel.BAD if d["grave"] else Color("#7f9cc4"), Color.BLACK, 2, Vector2(3, 2)))
-		bollino.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE)
-		bollino.position.y -= 2.0   # sul bordo alto della cornice: il volto resta scoperto
-		bollino.name = "avviso"
-		foto.add_child(bollino)
-		v.add_child(foto)
-	var nome: Label = TemaPixel.etichetta(str(d["nome"]), 16, Color.WHITE)
-	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED   # un cognome non si traduce
-	nome.autowrap_mode = TextServer.AUTOWRAP_OFF
-	nome.clip_text = true
-	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(nome)
-	var cond: SegniGiocatore = SegniGiocatore.barra(float(d["cond"]), 48.0, 7.0)
-	cond.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var riga_cond := HBoxContainer.new()
-	riga_cond.alignment = BoxContainer.ALIGNMENT_CENTER
-	riga_cond.add_theme_constant_override("separation", 3)
-	cond.custom_minimum_size.x = 48
-	cond.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	riga_cond.add_child(cond)
-	riga_cond.add_child(TemaPixel.etichetta("%d%%" % roundi(d["cond"]), 13, TemaPixel.MUTE))
-	v.add_child(riga_cond)
-	var sotto: HBoxContainer = HBoxContainer.new()
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	v.offset_left = 2
+	v.offset_right = -2
+	v.offset_top = 2
+	v.offset_bottom = -2
+	v.add_theme_constant_override("separation", 0)
+	v.add_child(identita(d, volto))
+	v.add_child(energia(float(d["cond"])))
+	var sotto := HBoxContainer.new()
 	sotto.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sotto.alignment = BoxContainer.ALIGNMENT_CENTER
-	sotto.add_theme_constant_override("separation", 4)
+	sotto.add_theme_constant_override("separation", 5)
 	v.add_child(sotto)
 	sotto.add_child(SegniGiocatore.umore(str(d["umore"])))
 	_ignora_tocco(v)
-	sotto.add_child(_tasto_linea("A", "lineO", "Attacco", d["attacco"]))
-	sotto.add_child(_tasto_linea("D", "lineD", "Difesa", d["difesa"]))
-
+	sotto.add_child(_tasto_linea("ATT", "lineO", "Attacco", d["attacco"]))
+	sotto.add_child(_tasto_linea("DIF", "lineD", "Difesa", d["difesa"]))
+	if str(d["avviso"]) != "":
+		var nota := TemaPixel.etichetta(str(d["avviso"]), 13, TemaPixel.BAD if d["grave"] else TemaPixel.INTESTAZIONE)
+		nota.name = "avviso"
+		nota.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sotto.add_child(nota)
 	if d["scadenza"]:
-		var scadenza: Label = TemaPixel.etichetta("!", 16, TemaPixel.BAD, true)
+		var scadenza := TemaPixel.etichetta("!", 14, TemaPixel.BAD, true)
 		scadenza.name = "scadenza_contratto"
-		scadenza.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		scadenza.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sotto.add_child(scadenza)
 		tooltip_text += "\n" + Traduttore.tr_testo("Contratto in scadenza")
+	_contenuto = v
+	v.minimum_size_changed.connect(_misura)
+	_misura()
 
 
 func _tasto_linea(testo: String, chiave: String, nome_linea: String, scelto: bool) -> Button:
 	var b: Button = TemaPixel.pulsante(testo, "acceso" if scelto else "sec")
 	b.name = chiave
 	b.tooltip_text = Traduttore.tr_testo(nome_linea)
-	b.add_theme_font_size_override("font_size", 12)
+	b.add_theme_font_size_override("font_size", 14)
+	b.custom_minimum_size = Vector2(41, 24)
 	for stato in ["normal", "hover", "pressed"]:
-		var riquadro: StyleBox = TemaPixel.riquadro(TemaPixel.ACCENT if scelto else TemaPixel.CHIP, Color.BLACK, 2, Vector2(5, 3))
+		var riquadro: StyleBox = TemaPixel.riquadro(TemaPixel.ACCENT if scelto else TemaPixel.CHIP, FONDO, 1, Vector2(3, 1))
 		b.add_theme_stylebox_override(stato, riquadro)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.pressed.connect(func() -> void: linea_premuta.emit(chiave))
