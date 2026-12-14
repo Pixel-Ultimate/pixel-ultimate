@@ -175,7 +175,8 @@ func muovi(id: int, pos: Vector2) -> void:
 		ddrag["f"] = pos
 		var v: Vector2 = pos - ddrag["o"]
 		var l: float = v.length()
-		if l > 12.0:
+		var soglia: float = 6.0 if ddrag.get("leva", false) else 12.0
+		if l > soglia:
 			ddrag["mv"] = true
 			ses.comando("dir_difesa", [v.x / l, v.y / l])
 		elif ddrag["mv"]:

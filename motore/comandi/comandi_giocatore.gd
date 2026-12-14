@@ -282,12 +282,16 @@ func pull_tocco() -> bool:
 
 # ---------------------------------------------------------------- difesa automatica, saltata, tuffo a tempo (09-difesa-pull.js)
 
+func difesa_obbligatoria() -> bool:
+	return g.opt.get("difesa_torneo", false) or g.opt.get("ultimate_team", false)
+
+
 ## PWA: canSkipDef. Si puo' saltare il possesso avversario.
 func can_skip_def() -> bool:
-	return g.in_match and g.drill == null and not Js.vero(g.primi) and g.paused != true and g.mode == "play" and int(g.poss) == 1 and g.pull == null and g.dive_win == null and (g.holder != null or g.flight != null)
+	return not difesa_obbligatoria() and g.goal_wait == null and g.in_match and g.drill == null and not Js.vero(g.primi) and g.paused != true and g.mode == "play" and int(g.poss) == 1 and g.pull == null and g.dive_win == null and (g.holder != null or g.flight != null)
 
 
-## PWA: skipDefense. Il possesso avversario si gioca in un istante con il motore vero (stesse statistiche e fatica), senza scene ne' momenti a tempo.
+## Il possesso avversario si risolve per eventi. Il passo a 60 Hz resta per il confronto con la PWA.
 func salta_difesa() -> bool:
 	if not can_skip_def():
 		return false
@@ -308,9 +312,12 @@ func salta_difesa() -> bool:
 	g.skip = true
 	if replay != null:
 		replay.svuota()
-	while n < 14400 and g.mode == "play" and int(g.poss) == 1:
-		n += 1
-		s.punto.update(1.0 / 60.0)
+	if not RegolePwa.solo_pwa:
+		PossessoRapido.new(s).simula(true)
+	else:
+		while n < 14400 and g.mode == "play" and int(g.poss) == 1:
+			n += 1
+			s.punto.update(1.0 / 60.0)
 	for k in salvati:
 		gc.set(k, salvati[k])
 	g.opt["cine"] = c0
@@ -419,11 +426,11 @@ func schema(lato: String, id: String) -> void:
 		g.sch[lato] = id
 
 
-## PWA: setDefMode(v) (09-difesa-pull.js). Difesa automatica (0), manuale (1) o saltata (2): vale per tutte le modalita'.
+## Manuale (1) o saltata (2). Il valore 0 resta solo per le tracce della PWA.
 func difesa_modo(v: int) -> void:
-	if g.opt.get("difesa_torneo", false):
+	if difesa_obbligatoria():
 		return
-	g.opt["def"] = v
+	g.opt["def"] = v if RegolePwa.solo_pwa or v == 2 else 1
 	g.cdir = null
 	g.ctrl = null
 	s.ganci.emetti("azzera_input")
@@ -459,8 +466,10 @@ func secondo_tempo() -> bool:
 	return true
 
 
-## PWA: simPoint (50-schermate/05-...-pausa.js). La meta in corso si gioca in un istante, con l'IA anche per la tua squadra.
+## Simula la meta prima del pull. In Ultimate Team il comando è sempre disattivato.
 func simula_meta(limite: int = 24000) -> bool:
+	if g.opt.get("ultimate_team", false) or (not RegolePwa.solo_pwa and g.mode != "ready"):
+		return false
 	if not g.in_match or g.drill != null or Js.vero(g.primi) or g.paused == true or not (g.mode == "ready" or g.mode == "play"):
 		return false
 	var gc: GanciPartita = s.ganci
@@ -483,9 +492,12 @@ func simula_meta(limite: int = 24000) -> bool:
 	# Lo stesso passo fisso anche quando il pulsante suddivide la meta tra più fotogrammi.
 	var quanti: int = clampi(limite, 1, passi_simulazione)
 	var n: int = 0
-	while n < quanti and (g.mode == "ready" or g.mode == "play") and g.score[0] + g.score[1] == tot:
-		n += 1
-		s.punto.update(1.0 / 60.0)
+	if not RegolePwa.solo_pwa:
+		PossessoRapido.new(s).simula(false)
+	else:
+		while n < quanti and (g.mode == "ready" or g.mode == "play") and g.score[0] + g.score[1] == tot:
+			n += 1
+			s.punto.update(1.0 / 60.0)
 	for k in salvati:
 		gc.set(k, salvati[k])
 	g.opt["cine"] = c0

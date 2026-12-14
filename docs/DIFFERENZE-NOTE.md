@@ -280,3 +280,9 @@ Prove: `tests/unita/test_morale_litigi.gd`, `tests/unita/test_mercato_giovani.gd
 - **Scheda del giocatore**: prima le azioni (riposo, colloquio, rinnova, cedi...), poi le linguette; il confronto parte da «Nessuno» e si apre solo scegliendo un compagno (nella PWA confronta subito con il primo).
 - **Posta**: il titolo «Avvisi» e quelli dopo il primo hanno 14 px sopra invece di 6, il titolo della giornata resta attaccato e prende il colore delle intestazioni.
 - **Festa del titolo**: «Campioni di...» e il nome della squadra sono più grandi (6% e 3,6% dell'altezza dello schermo, fino a 34 e 20 px, invece di 3,6% e 2,1%).
+
+## Difesa, simulazione per eventi e riconoscimenti (14/12/2026)
+
+- In Carriera e Partita veloce si sceglie fra manuale (1) e saltata (2). Il vecchio valore 0 diventa 1 al caricamento. In Torneo e Ultimate Team si difende sempre a mano. In Ultimate Team sono disabilitati anche i comandi per simulare la meta e la partita intera. Il salto dei replay rimane indipendente.
+- Prima del pull, «Simula meta» genera una sequenza di passaggi e cambi di possesso. «Salta» si ferma al primo recupero o alla meta avversaria. Le posizioni e la fatica sono stimate per evento. Il motore registra prese, intercetti e mete. Il modello non riproduce esattamente ogni traiettoria o i risultati a parità di seme. Dopo 96 eventi si completano i passaggi successivi fino alla meta per limitare la durata. Le tracce di parità usano ancora la simulazione originale. La simulazione di una partita intera in Carriera è invariata.
+- I badge di carriera si estendono alle difficoltà inferiori e, in EUCF, ai piazzamenti inferiori del podio. Resta valida la difficoltà minima della stagione. La lettura completa i vecchi registri senza sostituire i risultati esistenti. I dati passano su disco al normale salvataggio del registro.

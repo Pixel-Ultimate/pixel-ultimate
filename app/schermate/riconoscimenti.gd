@@ -189,7 +189,7 @@ func _mostra_campionato() -> void:
 	_blocco("EUCF", Riconoscimenti.eu()["comps"])
 	var c: Dictionary = Riconoscimenti.di_id(scelto) if scelto != "" else {}
 	if c.is_empty():
-		_info.text = "Tocca un badge per vedere come si ottiene. La difficoltà è quella scelta all’inizio della carriera; l’EUCF vale con qualsiasi squadra."
+		_info.text = "Conta la difficoltà minima della stagione. Sblocchi anche i livelli inferiori e, in EUCF, i gradini inferiori del podio."
 		return
 	var d: String = scelto.get_slice(":", 1)
 	var nome_d: String = Forza.CAR_DIFF[d]["name"]

@@ -16,7 +16,6 @@ var aim_kind: String = "backhand"
 var aim_f: float = 0.0
 var aim_tgt: GiocatoreSim = null
 var pxs: float = 2.0   # pixel logici per pixel di gioco (PXS/DPR della PWA): le misure dei pulsanti in basso sono in pixel logici
-var _hb_fx: Variant = null
 
 
 func _init(pittore: Pittore, camera: CameraPartita) -> void:
@@ -259,7 +258,6 @@ func draw_dive_win(g: StatoPartita) -> void:
 ## PWA: drawHb(). Handblock a tempo (difesa manuale): il cerchio sul tuo marcatore.
 func draw_hb(s: MatchSim) -> void:
 	var g: StatoPartita = s.g
-	var tk: float = float(g.tick)
 	var w: Variant = s.lanci.hb_window()
 	var r0: int = 11
 	if w != null:
@@ -269,16 +267,14 @@ func draw_hb(s: MatchSim) -> void:
 		var qu: float = w["qual"]
 		var col: String = (_c("green") if qu >= 0.6 else (_c("gold") if qu >= 0.25 else _c("red"))) if w["done"] else "#ffffff"
 		timing_ring(cam.sxw(q.x), cam.syw(q.y) - 10, r, r0, col, w["done"])
-		if w["done"]:
-			_hb_fx = {"q": q, "col": col, "r": r, "until": tk + 0.55}
-		return
-	if _hb_fx != null and tk < _hb_fx["until"]:
-		var a: float = (_hb_fx["until"] - tk) / 0.55
-		if a > 0.5 or (int(tk * 20.0) & 1):
-			var rr: float = maxf(r0, _hb_fx["r"])
-			p.pring(cam.sxw(_hb_fx["q"].x), cam.syw(_hb_fx["q"].y) - 10, rr, rr, _hb_fx["col"], 2)
-	else:
-		_hb_fx = null
+	elif s.ia_def.anticipo_pronto():
+		var d: Vector2 = s.ia_def.direzione_anticipo().normalized()
+		var base: Vector2 = Vector2(cam.sxw(g.ctrl.x), cam.syw(g.ctrl.y) - 9)
+		var punta: Vector2 = base + d * 23.0
+		for spessore in [4, 2]:
+			var colore: String = Pittore.OUT if spessore == 4 else "#63e6ff"
+			for da in [base + d * 13.0, punta - d.rotated(0.65) * 6.0, punta - d.rotated(-0.65) * 6.0]:
+				p.pline(da.x, da.y, punta.x, punta.y, colore, spessore)
 
 
 ## PWA: pullLand(p,c,a). Dove cadrebbe il pull con questa potenza e questo angolo (vento compreso, senza l'errore casuale).

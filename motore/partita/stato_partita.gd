@@ -111,6 +111,7 @@ var dive_scene: bool = false  ## PWA: diveScene (boolean)
 var slow_k: float = 1.0  ## PWA: slowK (number)
 var gt: Variant = null  ## PWA: gt (number)
 var sw_t: Variant = null  ## PWA: swT (number)
+var hb_confermato: GiocatoreSim = null  # portatore che ha iniziato il lancio
 var hb_ok: Variant = null  ## PWA: hbOk (null)
 var ez_used: Variant = null  ## PWA: ezUsed (array)
 var no_cine: Variant = null  ## PWA: noCine (boolean)

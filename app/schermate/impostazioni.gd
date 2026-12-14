@@ -12,9 +12,9 @@ const CARRIERA: Array = ["car", "Carriera"]
 const OPZIONI_CARRIERA: String = "res://app/schermate/opzioni_carriera.gd"
 ## Quante volte toccare la versione per aprire la Diagnostica.
 const TOCCHI_DIAGNOSTICA: int = 7
-const DIFESA: Array = ["Automatica", "Manuale", "Saltata"]
+const DIFESA: Array = ["Manuale", "Saltata"]
 ## PWA: DEF_TXT.
-const DIFESA_TXT: Array = ["i tuoi difendono da soli, restano pochi tuffi e salti a tempo", "guidi un difensore: handblock e tuffi a ogni occasione", "il possesso avversario si risolve in un istante"]
+const DIFESA_TXT: Array = ["guidi un difensore: handblock e tuffi a ogni occasione", "il possesso avversario si risolve in un istante"]
 
 ## Dove porta «Indietro»: chi apre le impostazioni da un'altra schermata lo scrive qui.
 static var ritorno: String = "res://app/main.tscn"
@@ -152,9 +152,9 @@ func nota(dove: Container, testo: String) -> void:
 ## Solo cio' che cambia come si gioca una partita: la difesa e l'esperienza in campo. Lingua e suggerimenti valgono per tutto il gioco e stanno in «Generali».
 func _partita(dove: Container) -> void:
 	var difesa: VBoxContainer = blocco(dove, "Difesa", 1.0)
-	var quale: int = int(_imp.ottieni("difesa"))
+	var quale: int = int(_imp.ottieni("difesa")) - 1
 	nota(difesa, "%s: %s" % [Traduttore.tr_testo(DIFESA[quale]), Traduttore.tr_testo(DIFESA_TXT[quale])])
-	_scelte(difesa, "difesa", DIFESA, 1)
+	_scelte(difesa, "difesa", DIFESA, 1, Callable(), 1)
 	var esperienza: VBoxContainer = blocco(dove, "Esperienza di gioco", 1.25)
 	_interruttore(esperienza, "meteo", "Meteo", "Vento, pioggia e neve a ogni partita", "Sempre sereno e calmo")
 	_interruttore(esperienza, "stacchi", "Salti, tuffi e replay", "Primo piano con tocco a tempo sui salti e sui tuffi, replay delle mete spettacolari", "Spento: salti e tuffi si risolvono da soli")
@@ -239,18 +239,19 @@ static func anteprima_carica(ci: int, cs: int) -> String:
 
 
 ## Pulsanti affiancati per un'impostazione a numeri (0, 1, 2).
-func _scelte(dove: Container, chiave: String, voci: Array, per_riga: int = 4, dopo: Callable = Callable()) -> void:
+func _scelte(dove: Container, chiave: String, voci: Array, per_riga: int = 4, dopo: Callable = Callable(), base: int = 0) -> void:
 	var r: GridContainer = GridContainer.new()
 	r.columns = mini(per_riga, voci.size())
 	r.add_theme_constant_override("h_separation", 4)
 	r.add_theme_constant_override("v_separation", 4)
 	for i in voci.size():
-		var b: Button = TemaPixel.pulsante(voci[i], "acceso" if int(_imp.ottieni(chiave)) == i else "sec")
-		b.name = "%s_%d" % [chiave, i]
+		var valore: int = i + base
+		var b: Button = TemaPixel.pulsante(voci[i], "acceso" if int(_imp.ottieni(chiave)) == valore else "sec")
+		b.name = "%s_%d" % [chiave, valore]
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", 17)
 		b.pressed.connect(func() -> void:
-			_imp.imposta(chiave, i)
+			_imp.imposta(chiave, valore)
 			_mostra()
 			if dopo.is_valid():
 				dopo.call_deferred())

@@ -253,6 +253,9 @@ func update(dt: float) -> void:
 			return
 	if g.freeze > 0.0:
 		g.freeze -= dt
+		# Anche durante la pausa della presa il tempo di gioco avanza.
+		if not RegolePwa.solo_pwa:
+			s.prese.scivola_tuffi()
 		return
 	if g.primi != "defDive" and g.primi != "handblock" and g.primi != "score":
 		s.playbook.update_play(dt)
@@ -279,7 +282,7 @@ func update(dt: float) -> void:
 		g.think = maxf(g.think, 1.0)
 		if w["t"] <= 0.0:
 			g.goal_wait = null
-			score_goal(w["team"], w["p"])
+			score_goal(w["team"], w["p"], w.get("kind"))
 		return   # presa in tuffo in meta: il tuffo si vede, poi la meta
 	dive_offer(dtr)
 	var h: GiocatoreSim = g.holder
@@ -305,6 +308,10 @@ func update(dt: float) -> void:
 			s.ganci.emetti("toast", ["Stall! Disco perso", 1 - h.t])
 			s.prese.turnover(1 - h.t, h.x, h.y, g.marker, "", 1 - h.t)
 			return
+		if g.hb_ok != h or waiting:
+			g.hb_confermato = null
+		if not RegolePwa.solo_pwa and g.hb_att != null and g.hb_att["q"] != g.marker:
+			g.hb_att = null
 		if h.t == 1 and not g.auto and s.defman() and g.skip != true:   # il cerchio dell'handblock deve sempre partire intero: se il tuo marcatore arriva quando manca poco al lancio, l'avversario aspetta
 			var mk: GiocatoreSim = g.marker
 			if mk != null and mk.t == 0 and g.hb_ok != h and MathJs.hypot(mk.x - h.x, mk.y - h.y) < 3.8:
@@ -320,19 +327,27 @@ func update(dt: float) -> void:
 			return
 		if (h.t == 1 or g.auto) and not waiting:
 			var lv: Dictionary = aik(h.t)
-			if not g.open and s.playbook.pb_wait(h):
+			# La ricerca di un compagno libero finisce appena compare il cerchio.
+			var manuale: bool = h.t == 1 and not g.auto and not RegolePwa.solo_pwa and s.defman() and g.skip != true
+			if manuale and (g.hb_att != null or s.lanci.hb_window() != null):
+				g.hb_confermato = h
+			var confermato: bool = manuale and g.hb_confermato == h
+			if not confermato and not g.open and s.playbook.pb_wait(h):
 				var mk2: GiocatoreSim = g.marker
 				var hold: float = ((s.lanci.hb_dur(h, mk2) if (mk2 != null and mk2.t == 0) else 0.85) + 0.12) * (g.k if g.k != 0.0 else K_DEF)
 				if g.think < hold:
 					g.think = hold   # schema a sequenza: non lancia finche' non e' pronto
 			var pat_t: float = lv["pat"] + maxf(0.0, id_of(h.t)["pat"]) * 0.9
-			if pat_t > 0.0 and g.stall_t < 7.0 and g.hold_t < 7.0 and not g.open:   # il passaggio d'apertura dopo il pull non aspetta nessuno: la difesa e' ancora lontana
+			if not confermato and pat_t > 0.0 and g.stall_t < 7.0 and g.hold_t < 7.0 and not g.open:   # il passaggio d'apertura dopo il pull non aspetta nessuno: la difesa e' ancora lontana
 				var mk3: GiocatoreSim = g.marker
 				var hold2: float = ((s.lanci.hb_dur(h, mk3) if (mk3 != null and mk3.t == 0) else 0.85) + 0.12) * (g.k if g.k != 0.0 else K_DEF)
 				if g.think < hold2 and s.ia_lanc.ai_pick(h)["open"] < pat_t:
 					g.think = hold2   # difficolta': aspetta un ricevitore libero
 			g.think -= dt
+			if manuale and not confermato and s.lanci.hb_window() != null:
+				g.hb_confermato = h
 			if g.think <= 0.0 or g.stall_t > 8.6:
+				g.hb_confermato = null
 				s.ia_lanc.ai_throw(h)
 
 

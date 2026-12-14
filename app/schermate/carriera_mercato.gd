@@ -83,7 +83,7 @@ func _mostra() -> void:
 	var scorri: ScrollContainer = ScrollContainer.new()
 	scorri.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scorri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	corpo.add_child(_testata_mercato(sv))
+	corpo.add_child(TemaPixel.fascia_riepilogo(_testata_mercato(sv)))
 	corpo.add_child(_linguette(mercato))
 	corpo.add_child(scorri)
 	_scorri = scorri
@@ -168,7 +168,7 @@ func _testata_mercato(sv: StatoCarriera) -> Control:
 	var attaccate: HBoxContainer = HBoxContainer.new()   # il numero e i due punti stanno attaccati
 	attaccate.add_theme_constant_override("separation", 0)
 	for k in pezzi.size():
-		var l: Label = TemaPixel.etichetta(pezzi[k][0], 17, pezzi[k][1])
+		var l: Label = TemaPixel.etichetta(pezzi[k][0], 17, TemaPixel.ACCENT if k == 5 else pezzi[k][1])
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		if k == 3:

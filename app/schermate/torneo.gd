@@ -364,7 +364,7 @@ func _tabellone(col: VBoxContainer) -> void:
 			conferma("Simulare la partita?", "Se perdi, il torneo finisce qui.", "Simula", true, esegui))
 		r.add_child(sim)
 		col.add_child(r)
-		_nota_in(col, "Chiudi la linea con il joystick azzurro. Per allungarti, tieni la direzione e premi Anticipo. Il giallo indica che il comando è pronto.")
+		_nota_in(col, "Punta il joystick verso la traiettoria. Giallo = Anticipo pronto. Premi poco prima che il disco basso ti passi accanto.")
 	else:
 		col.add_child(_finale(T))
 	if Torneo.messaggio != "":
