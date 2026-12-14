@@ -90,7 +90,7 @@ function admRender(){
   const bulk=q&&l.length>1;$('admBulk').classList.toggle('hidden',!bulk);
   $('admBulk').innerHTML=bulk?`<small>A tutti i ${l.length} mostrati:</small><span class="seg">${ADM_PR.map(([k,t])=>`<button type="button" class="sg" data-bulk="${k}">+ ${t}</button>`).join('')}</span>`:'';
   $('admRes').innerHTML=l.length?l.slice(0,ADM.max).map((p,i)=>{const g=ADM.gifts[p.id]||{};
-      return `<div class="admp"><span class="un">${esc(p.n)}</span><span class="prcode">${esc(premiCode(p.id))}</span><small>${p.p?p.p+' pt':''}</small><span class="seg">${ADM_PR.map(([k,t])=>`<button type="button" class="sg${g[k]?' on':''}" data-p="${i}" data-g="${k}" aria-pressed="${!!g[k]}">${t}</button>`).join('')}</span></div>`;}).join('')
+      return `<div class="admp"><span class="un" translate="no">${esc(p.n)}</span><span class="prcode">${esc(premiCode(p.id))}</span><small>${p.p?p.p+' pt':''}</small><span class="seg">${ADM_PR.map(([k,t])=>`<button type="button" class="sg${g[k]?' on':''}" data-p="${i}" data-g="${k}" aria-pressed="${!!g[k]}">${t}</button>`).join('')}</span></div>`;}).join('')
       +(l.length>ADM.max?`<button type="button" class="sec" id="admMore">Mostra altri (${l.length-ADM.max})</button>`:'')
     :'<p class="qp">Nessun giocatore trovato. Compare solo chi ha completato la squadra di Sfide online.</p>';
 }

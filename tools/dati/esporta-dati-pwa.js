@@ -28,7 +28,7 @@ const TABELLE={
   lingua_de:`({txt:LANG_TXT.de,pat:LANG_PAT.de,blk:LANG_BLK.de})`,   // dizionario de: testi interi, modelli con {0} e paragrafi con grassetti (20-ui/31-lingua-*.js, 32-lingua-*-blocchi.js)
   grafica:`({club_font:CLUB_FONT,venues:VENUES,syn:SYN,kits:KITS,kit_away:KIT_AWAY,dig35:DIG35,schemi_att:ATTS,schemi_def:DEFS,nomi_att:ATT_NAME,nomi_def:DEF_NAME})`   // tabelle del disegno della partita (20-ui/): lettere a blocchi, prati, divise, cifre
 };
-const DATI_V=15;
+const DATI_V=16;
 (async()=>{
   const verifica=process.argv.includes('--verifica');
   const ver=versionePwa(),pwa=await apri();let diversi=0;const manifesto={DATI_V,pwa_src:ver,tabelle:{}};

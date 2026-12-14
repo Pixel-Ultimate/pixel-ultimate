@@ -138,7 +138,7 @@ function detailHTML(p){
   }
   if(tab==='svi')body+=pNewsHTML(p);   // le ultime notizie su di lui (prima solo nella Posta)
   if(tab==='svi')body+=`<div class="dst"><b style="color:#7fd8ff;font-weight:400">Allenamento</b>: <button type="button" class="sec${p.pri?' onb':''}" data-pri="${p.id}">${p.pri?'★ Priorità del programma':'Segna come priorità'}</button> <span>${p.pri?'il programma automatico gli riserva un lavoro individuale':'fino a 3 giocatori: il programma automatico allena prima loro'}</span></div>`;
-  return `${tabs}${body}${nickEdit===p.id?`<div class="dst nkrow"><label>Soprannome <input type="text" id="nkIn" maxlength="${NICK_MAX}" value="${esc(p.nick||'')}" placeholder="${esc(p.sur||p.name)}"></label><button type="button" class="go sm" data-nkok="${p.id}">OK</button><button type="button" class="sec" data-nkx="1">Annulla</button></div>`:''}<div class="dact"><button type="button" class="sec" data-rest="${p.id}"${p.inj||p.cond>=95?' disabled':''} title="Salta la prossima partita e recupera ${RIPOSO_COND} di condizione">Riposo</button><button type="button" class="sec" data-talk="${p.id}"${(!p.mood&&(p.idle|0)<2&&SV.mor>=40)||SV.cash<TALK_COST?' disabled':''} title="Costo ${TALK_COST}: solleva l’umore, ma funziona meno se lo ripeti">Colloquio · ${TALK_COST}</button><button type="button" class="sec" data-nick="${p.id}">Soprannome</button>${sure?'':`<button type="button" class="sec" data-scout="${p.id}"${SV.cash<scoutCost(p)?' disabled':''}>Osserva (${scoutCost(p)} crediti)</button>`}<button type="button" class="sec" data-sell="${p.id}"${SQ.length>SQ_MIN?'':' disabled'}>${sellArm===p.id?'Conferma la cessione':'Cedi'} (+${sellValue(p)})</button></div>`;
+  return `${tabs}${body}${nickEdit===p.id?`<div class="dst nkrow"><label>Soprannome <input type="text" id="nkIn" translate="no" maxlength="${NICK_MAX}" value="${esc(p.nick||'')}" placeholder="${esc(p.sur||p.name)}"></label><button type="button" class="go sm" data-nkok="${p.id}">OK</button><button type="button" class="sec" data-nkx="1">Annulla</button></div>`:''}<div class="dact"><button type="button" class="sec" data-rest="${p.id}"${p.inj||p.cond>=95?' disabled':''} title="Salta la prossima partita e recupera ${RIPOSO_COND} di condizione">Riposo</button><button type="button" class="sec" data-talk="${p.id}"${(!p.mood&&(p.idle|0)<2&&SV.mor>=40)||SV.cash<TALK_COST?' disabled':''} title="Costo ${TALK_COST}: solleva l’umore, ma funziona meno se lo ripeti">Colloquio · ${TALK_COST}</button><button type="button" class="sec" data-nick="${p.id}">Soprannome</button>${sure?'':`<button type="button" class="sec" data-scout="${p.id}"${SV.cash<scoutCost(p)?' disabled':''}>Osserva (${scoutCost(p)} crediti)</button>`}<button type="button" class="sec" data-sell="${p.id}"${SQ.length>SQ_MIN?'':' disabled'}>${sellArm===p.id?'Conferma la cessione':'Cedi'} (+${sellValue(p)})</button></div>`;
 }
 $('rBox').addEventListener('change',e=>{const so=e.target.closest('[data-rsort]');if(so){rSort=so.value;renderRoster();return;}const s=e.target.closest('[data-cmp]');if(!s)return;const p=SQ[+s.dataset.cmp];if(p){cmpWith[p.full]=s.value;renderRoster();}});
 // ROSA A CARTE: ritratto, ruolo colorato, cognome (o soprannome), stelle, condizione e umore; le linee si vedono dai bollini A (attacco) e D (difesa)
@@ -149,7 +149,7 @@ function cardHTML(p){
   return `<button type="button" class="pcard${p.inj?' inj':''}${(inO||inD)?' on':''}" data-card="${p.id}" style="--rc:${ROLE_COL[pos]||'#2f7bff'}" aria-label="${esc(pname(p))}, ${POS_NAME[pos]}, ${starsOf(v)} stelle">
     <span class="pch"><b>${ROLE_ABB[pos]||''}</b><b class="ov pov ${ovrCls(v)}">${v}</b></span>
     <span class="pca">${avatar(p,46)}${p.star?'<i class="stb">★</i>':''}</span>
-    <span class="pcn">${esc(p.nick||p.name)}</span>
+    <span class="pcn" translate="no">${esc(p.nick||p.name)}</span>
     ${starsHTML(starsOf(v))}
     ${condBar(p.cond)}
     <span class="pcl">${moodFace(moodKey(p))}<i class="${inO?'a':''}">A</i><i class="${inD?'d':''}">D</i>${p.inj?`<em>${p.abs?'IND':'INF'} ${p.inj}</em>`:(p.hang?`<em>−${Math.round(p.hang*100)}%</em>`:(p.ret===1?'<em class="r">ULT</em>':''))}</span>
@@ -185,7 +185,7 @@ let forcedSubs=false;
 function selBanner(){
   if(swapSel===null)return '';
   const p=SQ[swapSel],inL=T[0].some(q=>q.id===swapSel);
-  return `<div class="selbar"><b>${esc(p.name)}</b> · scegli chi inserire al suo posto</div>`;
+  return `<div class="selbar"><b translate="no">${esc(p.name)}</b> · scegli chi inserire al suo posto</div>`;
 }
 const swapRole=id=>{   // 'sel' selezionato, 'tgt' puo' essere scambiato con lui, 'dim' non c'entra
   if(swapSel===null)return '';
@@ -198,7 +198,7 @@ function renderLineupBox(){
   const on=new Set(T[0].map(p=>p.id));
   // «D»: i 7 migliori in difesa della rosa (valutazione di ruolo D, senza la forma del giorno), per scegliere a colpo d'occhio chi far entrare nella linea di difesa
   const dTop=new Set(SQ.filter(p=>!p.inj).sort((a,b)=>rate(b.b||b.s,'D')-rate(a.b||a.s,'D')).slice(0,7).map(p=>p.id));
-  const chip=p=>`<button type="button" class="${on.has(p.id)?'on':''} ${swapRole(p.id)}${p.inj?' inj':''}" data-id="${p.id}"><span class="rn"><span class="lu-face">${avatar(p,26)}${dTop.has(p.id)?'<span class="dbd" title="Tra i 7 più forti in difesa">D</span>':''}</span><span>${p.name}<small>${p.inj?`${p.abs?'indisponibile':'infortunat'+oa(p)}, ${p.inj} ${p.inj>1?'partite':'partita'}`:(p.role==='H'?'handler':'cutter')}</small></span><b class="ov luov ${ovrCls(ovrB(p))}">${ovrB(p)}</b></span><span class="eb"><i style="width:${Math.round(p.st)}%;background:${barColor(p.st)}"></i></span></button>`;
+  const chip=p=>`<button type="button" class="${on.has(p.id)?'on':''} ${swapRole(p.id)}${p.inj?' inj':''}" data-id="${p.id}"><span class="rn"><span class="lu-face">${avatar(p,26)}${dTop.has(p.id)?'<span class="dbd" title="Tra i 7 più forti in difesa">D</span>':''}</span><span translate="no">${esc(p.name)}<small>${p.inj?`${p.abs?'indisponibile':'infortunat'+oa(p)}, ${p.inj} ${p.inj>1?'partite':'partita'}`:(p.role==='H'?'handler':'cutter')}</small></span><b class="ov luov ${ovrCls(ovrB(p))}">${ovrB(p)}</b></span><span class="eb"><i style="width:${Math.round(p.st)}%;background:${barColor(p.st)}"></i></span></button>`;
   $('subBox').innerHTML=`${selBanner()}<p class="lu-h lu-hr">In campo${blockIds(blockDef())?`<button type="button" class="sec lu-all" data-all="1" title="Fa entrare i 7 migliori della panchina al posto di tutti quelli in campo">Cambia tutti e 7</button>`:''}</p><div class="lu">${T[0].map(chip).join('')}</div><p class="lu-h">Panchina</p><div class="lu">${SQ.filter(p=>!on.has(p.id)).map(chip).join('')}</div>`;
   $('bSubGo').disabled=mustSub();$('bSubAuto').classList.toggle('hidden',!T[0].some(p=>p.inj));
 }

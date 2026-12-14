@@ -515,7 +515,7 @@ func disegna(c: Dictionary) -> void:
 		_testo("Salto" if jump else "Tuffo", cx, h * 0.27, _ri(h * 0.085), "#fff", ta)
 	for pl in plates:
 		var nome: String = pl["p"].name
-		var tw: int = Pittore.ptw(nome, "p")
+		var tw: int = Pittore.ptw(nome, "p", true)
 		var pw2: int = tw + 22
 		var ph: int = 14
 		var x0: int = _ri(pl["x"] - pw2 / 2.0)
@@ -526,7 +526,7 @@ func disegna(c: Dictionary) -> void:
 		p.pbox(x0 + 1, y0 + 1, pw2 - 2, ph - 2, "#232b4a")
 		p.px(x0 + 4, y0 + 4, 6, 6, Pittore.OUT)
 		p.px(x0 + 5, y0 + 5, 4, 4, pl["col"])
-		p.ptext(nome, x0 + 13, y0 + 3, {"f": "p", "a": "l", "c": "#fff", "o": false})
+		p.ptext(nome, x0 + 13, y0 + 3, {"letterale": true, "f": "p", "a": "l", "c": "#fff", "o": false})
 	if not aim_r and vfx >= ct and (not greatest or ((int(c["stage"]) == 2 or vtn >= ct) and not benefit)):   # nel Greatest riuscito niente scritta verde
 		var age: float = vfx - ct
 		var dy: float = h * 0.13 if greatest else 0.0   # nel Greatest la scritta in alto resta e l'esito scende

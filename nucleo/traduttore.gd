@@ -34,7 +34,7 @@ static func _prepara_regex() -> void:
 		return
 	_spazi = RegEx.create_from_string("[\\s\\x{00A0}]+")
 	_lettere = RegEx.create_from_string("[A-Za-z\\x{00C0}-\\x{00FF}]{2,}")
-	_segnaposto = RegEx.create_from_string("\\{([#^]?)(\\d+)\\}")
+	_segnaposto = RegEx.create_from_string("\\{([#^=]?)(\\d+)\\}")
 	_numeri = RegEx.create_from_string("[A-Z]{2,}")
 
 
@@ -46,6 +46,7 @@ static func _letterale(s: String) -> String:
 
 
 ## PWA: lgPats(l). Ogni modello diventa un'espressione regolare: {0} testo qualsiasi, {#0} solo un numero, {^0} pezzo scritto in minuscolo nella frase ma con la maiuscola nel dizionario.
+## {=0} conserva il testo originale (nome o soprannome), anche se coincide con una voce del dizionario.
 ## `lit` e' il pezzo fisso piu' lungo: se la scritta non lo contiene il modello non si prova nemmeno.
 static func _modelli_pronti() -> Array:
 	if not _preparati.is_empty() or _modelli.is_empty():
@@ -54,7 +55,7 @@ static func _modelli_pronti() -> Array:
 		var modello: String = coppia[0]
 		var sorgente: String = "^"
 		var numeri: Array = []
-		var maiuscole: Array = []
+		var tipi: Array = []
 		var lit: String = ""
 		var da: int = 0
 		for m in _segnaposto.search_all(modello):
@@ -63,13 +64,13 @@ static func _modelli_pronti() -> Array:
 				lit = fisso
 			sorgente += _letterale(fisso) + ("(\\d+)" if m.get_string(1) == "#" else "(.+?)")
 			numeri.append(int(m.get_string(2)))
-			maiuscole.append(m.get_string(1) == "^")
+			tipi.append(m.get_string(1))
 			da = m.get_end()
 		var coda: String = modello.substr(da)
 		if coda.length() > lit.length():
 			lit = coda
 		sorgente += _letterale(coda) + "$"
-		_preparati.append({"sorgente": sorgente, "rx": null, "n": numeri, "up": maiuscole, "to": str(coppia[1]), "lit": lit})
+		_preparati.append({"sorgente": sorgente, "rx": null, "n": numeri, "tipi": tipi, "to": str(coppia[1]), "lit": lit})
 	return _preparati
 
 
@@ -119,9 +120,9 @@ static func _traduci(s: String) -> String:
 		var valori: Dictionary = {}
 		for i in (p["n"] as Array).size():
 			var pezzo: String = m.get_string(i + 1)
-			if p["up"][i]:
+			if p["tipi"][i] == "^":
 				pezzo = pezzo.left(1).to_upper() + pezzo.substr(1)
-			valori[p["n"][i]] = tr_testo(pezzo)
+			valori[p["n"][i]] = pezzo if p["tipi"][i] == "=" else tr_testo(pezzo)
 		var out: String = ""
 		var da: int = 0
 		var to: String = p["to"]

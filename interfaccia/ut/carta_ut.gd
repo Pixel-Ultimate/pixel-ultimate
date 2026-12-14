@@ -24,6 +24,7 @@ static func giocatore(p: Dictionary) -> CartaUt:
 	col.add_child(TemaPixel.etichetta(str(p["ovr"]), 20, COLORI_RARITA[c.rarita], true))
 	(col.get_child(0) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var nome: Label = TemaPixel.etichetta(str(p["n"]), 13, TemaPixel.INK)
+	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nome.clip_text = true
 	col.add_child(nome)
@@ -33,6 +34,7 @@ static func giocatore(p: Dictionary) -> CartaUt:
 	col.add_child(r)
 	if Js.vero(p.get("cl")):
 		var cl: Label = TemaPixel.etichetta(str(p["cl"]), 11, TemaPixel.MUTE)
+		cl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cl.clip_text = true
 		col.add_child(cl)

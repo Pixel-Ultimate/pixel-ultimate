@@ -1,6 +1,6 @@
 {
- "DATI_V": 15,
- "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
+ "DATI_V": 16,
+ "pwa_src": "b14a817b52b934fbfa9650b7edeb5d79c97f557f",
  "tabelle": {
   "generazione": {
    "voci": {
@@ -171,22 +171,22 @@
   },
   "lingua_en": {
    "voci": {
-    "txt": 2187,
-    "pat": 863,
-    "blk": 327
+    "txt": 2224,
+    "pat": 867,
+    "blk": 328
    }
   },
   "lingua_fr": {
    "voci": {
-    "txt": 2190,
-    "pat": 863,
+    "txt": 2224,
+    "pat": 867,
     "blk": 328
    }
   },
   "lingua_de": {
    "voci": {
-    "txt": 2190,
-    "pat": 863,
+    "txt": 2224,
+    "pat": 867,
     "blk": 328
    }
   },

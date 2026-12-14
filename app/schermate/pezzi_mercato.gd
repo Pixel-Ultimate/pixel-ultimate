@@ -55,7 +55,9 @@ static func carta(c: Dictionary) -> PanelContainer:
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.add_theme_constant_override("separation", -3)
 	testa.add_child(t)
-	t.add_child(_due_righe("%s%s" % [str(o.get("label", o.get("n"))), "  ★" if m.get("star") else ""], 19, TemaPixel.INK))
+	var nome_giocatore: Label = _due_righe("%s%s" % [str(o.get("label", o.get("n"))), "  ★" if m.get("star") else ""], 19, TemaPixel.INK)
+	nome_giocatore.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	t.add_child(nome_giocatore)
 	t.add_child(_testo("%s · %d" % [Traduttore.tr_testo(Overall.POS_NAME[pos]), int(o["age"])], 16, TemaPixel.INTESTAZIONE))
 	testa.add_child(CartaGiocatore.bollo_ovr(c["ovr"], 22))
 	# la griglia dà a tutte le carte di una riga l'altezza della più alta (nome o motivazione su più righe):
