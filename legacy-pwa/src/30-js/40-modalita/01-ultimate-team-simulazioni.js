@@ -129,7 +129,7 @@ $('uObj').addEventListener('click',e=>{const b=e.target.closest('[data-obj]');if
 $('uNew').addEventListener('click',()=>{UT.tid++;UT.round=0;UT.st='play';UT.res='';UT.packs.push(0);utOpps();utSave();showScreen('ut');});
 // ---- apertura del pacchetto ----
 const utPos=p=>POS_NAME[posOf(p)];
-const utCard=(p,i)=>{const [rn,rc]=utRar(p.ovr);return `<div class="ucard ${rc}" style="animation-delay:${(Math.min(i,8)*0.08).toFixed(2)}s"><b>${p.ovr}</b><span>${p.n}</span><i>${utPos(p)} · ${rn}</i>${p.cl?`<i>${p.cl}</i>`:''}${p.trait&&TRAITS[p.trait]?`<i style="color:#e0b3ff">${TRAITS[p.trait][0]}</i>`:''}</div>`;};
+const utCard=(p,i)=>{const [rn,rc]=utRar(p.ovr);return `<div class="ucard ${rc}" style="animation-delay:${(Math.min(i,8)*0.08).toFixed(2)}s"><b>${p.ovr}</b><span translate="no">${esc(p.n)}</span><i>${utPos(p)} · ${rn}</i>${p.cl?`<i>${p.cl}</i>`:''}${p.trait&&TRAITS[p.trait]?`<i style="color:#e0b3ff">${TRAITS[p.trait][0]}</i>`:''}</div>`;};
 // ---- apertura dei pacchetti ----
 // Non c'e' un pulsante «Apri»: un pacchetto arrivato (comprato, premio del torneo o di un traguardo, il primo) si apre subito (utPackGo e il controllo
 // in showScreen). Tre tempi: il disco chiuso (si tocca o «Apri»), la carica (il disco trema, i raggi hanno gia' il colore della carta migliore:
@@ -215,7 +215,7 @@ function renderTeamUT(){
   $('tmInfo').innerHTML=`Titolari: <b>${UT.sel.length}/7</b> · Forza: <b>${utPower()}</b> · Gettoni: <b>${UT.coins}</b> — ${tmMsg||tip}`;
   const hdr=`<div class="urow hd"><span></span><span>Giocatore</span><span></span>${SHOW.map(k=>`<span class="sv">${k.toUpperCase()}</span>`).join('')}</div>`;
   $('tmList').innerHTML=hdr+idx.map(i=>{const p=UT.col[i],rc=utRar(p.ovr)[1],ex=UT.mode==='up'?((p.up|0)>=UT_UP_MAX?'max':utUpCost(p)+'g'):(UT.mode==='del'&&!UT.sel.includes(i)?'+'+UT_SELL[rc]+'g':'');
-    return `<button type="button" class="urow ${rc}${UT.sel.includes(i)?' sel':''}${UT.mode==='up'&&UT.upSel===i?' sel2':''}" data-i="${i}"${UT.mode==='sel'?' aria-pressed="'+UT.sel.includes(i)+'"':''}><b class="uo">${p.ovr}</b><span class="un"${p.cl?` title="${p.label||p.n} · ${p.cl}"`:''}>${p.n}${p.isNew?'<span class="nw">NEW</span>':''}${p.up?`<span class="upb">${p.ul?Object.keys(UT_LINES).filter(l=>p.ul[l]).map(l=>UT_LINES[l].n[0]+(p.ul[l]>1?p.ul[l]:'')).join(' '):'+'+p.up}</span>`:''}${ex?`<span class="upb" style="color:var(--gold)">${ex}</span>`:''}</span><em title="${p.trait&&TRAITS[p.trait]?TRAITS[p.trait][0]:''}">${posOf(p)}${p.trait?'*':''}</em>${SHOW.map(k=>`<span class="sv">${p.s[k]}</span>`).join('')}</button>`;}).join('');
+    return `<button type="button" class="urow ${rc}${UT.sel.includes(i)?' sel':''}${UT.mode==='up'&&UT.upSel===i?' sel2':''}" data-i="${i}"${UT.mode==='sel'?' aria-pressed="'+UT.sel.includes(i)+'"':''}><b class="uo">${p.ovr}</b><span class="un" translate="no"${p.cl?` title="${p.label||p.n} · ${p.cl}"`:''}>${esc(p.n)}${p.isNew?'<span class="nw">NEW</span>':''}${p.up?`<span class="upb">${p.ul?Object.keys(UT_LINES).filter(l=>p.ul[l]).map(l=>UT_LINES[l].n[0]+(p.ul[l]>1?p.ul[l]:'')).join(' '):'+'+p.up}</span>`:''}${ex?`<span class="upb" style="color:var(--gold)">${ex}</span>`:''}</span><em title="${p.trait&&TRAITS[p.trait]?TRAITS[p.trait][0]:''}">${posOf(p)}${p.trait?'*':''}</em>${SHOW.map(k=>`<span class="sv">${p.s[k]}</span>`).join('')}</button>`;}).join('');
   if(focused!==undefined) $('tmList').querySelector(`[data-i="${focused}"]`)?.focus({preventScroll:true});
   renderUp();
   UT.col.forEach(p=>{p.isNew=false;});utSave();
@@ -228,7 +228,7 @@ function renderUp(){
   const p=UT.mode==='up'&&UT.upSel!==undefined?UT.col[UT.upSel]:null,box=$('tmUp');
   box.classList.toggle('hidden',!p);if(!p)return;
   const c=utUpCost(p);
-  box.innerHTML=`<b>${p.n}</b> · ${p.ovr} · potenziamenti ${p.up|0}/${UT_UP_MAX} · prezzo ${c} gettoni<div class="schrow">${Object.keys(UT_LINES).map(l=>{const L=UT_LINES[l],why=utUpWhy(p,l),n=(p.ul&&p.ul[l])|0;return `<button type="button" class="sec" data-ul="${l}"${why||UT.coins<c?' disabled':''} title="${esc(L.keys.map(k=>LBL[k]).join(', '))}"><strong>${L.n}</strong> +${L.g}<small>${L.keys.map(k=>k.toUpperCase()).join(' ')}${n?' · '+n+'/'+UT_UP_LINE:''}${why?' · '+why:''}</small></button>`;}).join('')}</div>`;
+  box.innerHTML=`<b translate="no">${esc(p.n)}</b> · ${p.ovr} · potenziamenti ${p.up|0}/${UT_UP_MAX} · prezzo ${c} gettoni<div class="schrow">${Object.keys(UT_LINES).map(l=>{const L=UT_LINES[l],why=utUpWhy(p,l),n=(p.ul&&p.ul[l])|0;return `<button type="button" class="sec" data-ul="${l}"${why||UT.coins<c?' disabled':''} title="${esc(L.keys.map(k=>LBL[k]).join(', '))}"><strong>${L.n}</strong> +${L.g}<small>${L.keys.map(k=>k.toUpperCase()).join(' ')}${n?' · '+n+'/'+UT_UP_LINE:''}${why?' · '+why:''}</small></button>`;}).join('')}</div>`;
 }
 $('tmUp').addEventListener('click',e=>{
   const b=e.target.closest('[data-ul]');if(!b||b.disabled)return;

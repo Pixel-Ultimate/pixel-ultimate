@@ -13,6 +13,7 @@ var _tratteggio: bool = false
 func _init(d: Dictionary, volto: Control) -> void:
 	focus_mode = Control.FOCUS_NONE
 	tooltip_text = str(d["nome"]) + " · " + str(d["sotto"])
+	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED   # il suggerimento contiene il nome
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	custom_minimum_size = Vector2(MISURA, ALTEZZA)
 	var scelto: bool = d["stato"] == "sel"
@@ -24,6 +25,7 @@ func _init(d: Dictionary, volto: Control) -> void:
 	for k in ["normal", "hover", "pressed", "disabled", "focus"]:
 		add_theme_stylebox_override(k, s)
 	var v: VBoxContainer = VBoxContainer.new()
+	v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS   # i testi della carta restano traducibili
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.offset_left = 4
 	v.offset_right = -4

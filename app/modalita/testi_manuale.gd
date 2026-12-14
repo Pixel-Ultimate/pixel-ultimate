@@ -203,10 +203,15 @@ static func _salva() -> void:
 	Salvataggi.scrivi("tutorial", percorso, {"lette": lette.keys()}, SALVATAGGIO_V)
 
 
+const MONETA_HTML: String = '<span class="cr"><i class="coin" role="img" aria-label="Moneta"></i></span>'
+
+
 ## Il poco HTML dei testi (<b>, <i>, <span>, la moneta) in BBCode. Il font a pixel non ha grassetto ne' corsivo: si distinguono col colore.
 static func bbcode(html: String) -> String:
 	var t: String = html.replace("[", "[lb]")
-	t = t.replace("<span class=\"cr\"><i class=\"coin\" role=\"img\" aria-label=\"Moneta\"></i></span>", TraduzioneGioco.MONETA)
+	if t.contains('class="coin"'):
+		for nome in ["Moneta", "Coin", "Pièce", "Münze"]:
+			t = t.replace(MONETA_HTML.replace("Moneta", nome), TraduzioneGioco.MONETA)
 	t = t.replace("<b>", "[b]").replace("</b>", "[/b]")
 	t = t.replace("<i>", "[i]").replace("</i>", "[/i]")
 	return t
@@ -240,6 +245,14 @@ static func testo_ricco(html: String, dimensione: int = 18, colore: Color = Tema
 		r.add_theme_font_size_override(tipo, dimensione)
 	r.add_theme_color_override("default_color", colore)
 	var tradotto: String = ServizioLingua.ricco(html)
+	# Nel tutorial il sorgente usa «crediti», il corrispondente blocco della PWA ha già la moneta.
+	if tradotto == "" and (html.contains("crediti") or html.contains("credito")):
+		tradotto = ServizioLingua.ricco(TraduzioneGioco.moneta(html).replace(TraduzioneGioco.MONETA, MONETA_HTML))
+	# Le intestazioni in grassetto hanno una voce semplice, senza marcatori né due punti.
+	if tradotto == "" and html.begins_with("<b>") and (html.ends_with("</b>") or html.ends_with("</b>:")):
+		var chiave: String = html.trim_prefix("<b>").trim_suffix(":").trim_suffix("</b>")
+		if Traduttore.esatto(chiave):
+			tradotto = "<b>" + Traduttore.tr_testo(chiave) + "</b>" + (":" if html.ends_with(":") else "")
 	if tradotto == "" and prefisso != "":   # col pallino davanti la scritta non sarebbe piu' quella del dizionario: si traduce prima
 		tradotto = Traduttore.tr_testo(html)
 	var testo: String

@@ -6,7 +6,7 @@ const {versionePwa,codifica,ROOT}=require('./pwa');
 const {apri}=require('./pwa-browser');
 const CODICE=`(function(){
   const prima=LANG,out={};
-  const riempi=m=>m.replace(/\\{([#^]?)(\\d+)\\}/g,(x,t,k)=>t==='#'?String(3+ +k):(t==='^'?'meta':['Marco','Lancio','12'][k%3]));
+  const riempi=m=>m.replace(/\\{([#^=]?)(\\d+)\\}/g,(x,t,k)=>t==='#'?String(3+ +k):(t==='^'?'meta':['Marco','Lancio','12'][k%3]));
   for(const l of ['en','fr','de']){
     LANG=l;lgCache.clear();
     const ing=[];

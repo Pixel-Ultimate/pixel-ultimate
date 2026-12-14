@@ -110,9 +110,11 @@ func _init(d: Dictionary, volto: Control) -> void:
 	size_flags_horizontal = Control.SIZE_FILL
 	focus_mode = Control.FOCUS_NONE
 	tooltip_text = "%s · %d%%" % [d["nome"], roundi(d["cond"])]
+	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	for k in [["normal", FONDO], ["hover", FONDO.lightened(0.08)], ["pressed", FONDO.darkened(0.1)]]:
 		add_theme_stylebox_override(k[0], TemaPixel.riquadro(k[1], tinta(d["ruolo"]), 2, Vector2.ZERO))
 	var v := VBoxContainer.new()
+	v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
 	add_child(v)
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.offset_left = 2

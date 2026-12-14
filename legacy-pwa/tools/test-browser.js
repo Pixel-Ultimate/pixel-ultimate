@@ -763,6 +763,32 @@ catch(e){
     await menu('#hBack');await vis('#title');
     if(!(await page.locator('link[rel="icon"]').getAttribute('href')||'').startsWith('data:image/png'))throw new Error('manca l\'icona del gioco');
   });
+  await step('lingue: i nomi restano originali su carte, campo e messaggi',async()=>{
+    const file=path.join(folder,'lingue.html');
+    fs.writeFileSync(file,build().replace('const hasSave=loadSave();','window.testCareer=s=>eval(s);const hasSave=loadSave();'));
+    const p=await browser.newPage();
+    try{
+      await p.goto('file://'+file);
+      await p.evaluate(()=>window.testCareer('('+function(){
+        const box=document.createElement('div');
+        document.body.appendChild(box);
+        const nomi=['Basso','Negozio','Conti','Ottavi','Grandi','Rossi','Massimo'];
+        box.innerHTML=nomi.map(n=>utCard({ovr:75,n,role:'H',s:{}},0)).join('')+'<button>Basso</button>';
+        for(const [l,livello] of [['en','Low'],['fr','Bas'],['de','Niedrig'],['it','Basso']]){
+          setLang(l);
+          if(box.querySelector('button').textContent!==livello)throw Error(l+' livello Basso');
+          const carte=[...box.querySelectorAll('.ucard > span')].map(n=>n.textContent);
+          if(carte.join('|')!==nomi.join('|'))throw Error(l+' nomi sulle carte: '+carte);
+          for(const n of nomi){
+            if(!lgTr(n+' (2 partite di stop)').startsWith(n+' (')||!lgTr('Da adesso Mario è «'+n+'» in campo.').includes(n))throw Error(l+' nome nel messaggio: '+n);
+            if(ptw(n,'p',true)!==ptext(n,-200,-200,{f:'p',literal:true}))throw Error(l+' misura del nome: '+n);
+          }
+          if(l!=='it'&&lgTr('Punti')==='Punti')throw Error(l+' classifica');
+        }
+        box.remove();
+      }.toString()+')()'));
+    }finally{await p.close();}
+  });
   await step('titoli di campionato ed EUCF, blocco della nuova stagione e ripresa dal salvataggio',async()=>{
     const testFile=path.join(folder,'fine-campionato.html');
     fs.writeFileSync(testFile,build().replace('const hasSave=loadSave();','window.testCareer=s=>eval(s);const hasSave=loadSave();'));

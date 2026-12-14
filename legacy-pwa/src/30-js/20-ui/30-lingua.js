@@ -13,8 +13,8 @@ const LANG_ATTR=['title','aria-label','placeholder','alt'];
 const lgOrig=new WeakMap(),lgOut=new WeakMap(),lgRx=new Map();
 function lgPats(l){   // i modelli diventano espressioni regolari una volta sola
   if(lgRx.has(l))return lgRx.get(l);
-  // {0} testo qualsiasi · {#0} solo un numero (così «{#0} mete» non cattura le frasi) · {^0} pezzo scritto in minuscolo nella frase ma con la maiuscola nel dizionario
-  const r=(LANG_PAT[l]||[]).map(([a,b])=>{const n=[],up=[];const src=a.split(/(\{[#^]?\d+\})/).map(p=>{const m=/^\{([#^]?)(\d+)\}$/.exec(p);if(m){n.push(+m[2]);up.push(m[1]==='^');return m[1]==='#'?'(\\d+)':'(.+?)';}return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('');return {rx:new RegExp('^'+src+'$'),n,up,to:b};});
+  // {0} testo qualsiasi · {=0} nome o soprannome da lasciare com’è · {#0} solo un numero (così «{#0} mete» non cattura le frasi) · {^0} pezzo scritto in minuscolo nella frase ma con la maiuscola nel dizionario
+  const r=(LANG_PAT[l]||[]).map(([a,b])=>{const n=[],tipo=[];const src=a.split(/(\{[#^=]?\d+\})/).map(p=>{const m=/^\{([#^=]?)(\d+)\}$/.exec(p);if(m){n.push(+m[2]);tipo.push(m[1]);return m[1]==='#'?'(\\d+)':'(.+?)';}return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('');return {rx:new RegExp('^'+src+'$'),n,tipo,to:b};});
   lgRx.set(l,r);return r;
 }
 function lgTr(s){   // un testo italiano -> la lingua scelta (invariato se non c'e')
@@ -22,7 +22,7 @@ function lgTr(s){   // un testo italiano -> la lingua scelta (invariato se non c
   const t=s.replace(/\s+/g,' ').trim();if(!t||!/[A-Za-zÀ-ÿ]{2,}/.test(t))return s;   // a capo e rientri dell'HTML non contano: la chiave ha gli spazi compattati
   const d=LANG_TXT[LANG],lead=/^\s*/.exec(s)[0],tail=/\s*$/.exec(s)[0];
   if(d&&Object.prototype.hasOwnProperty.call(d,t))return lead+d[t]+tail;
-  for(const p of lgPats(LANG)){const m=p.rx.exec(t);if(m){const v=[];p.n.forEach((k,i)=>{v[k]=lgTr(p.up[i]?m[i+1].charAt(0).toUpperCase()+m[i+1].slice(1):m[i+1]);});return lead+p.to.replace(/\{(\d+)\}/g,(x,k)=>v[+k]===undefined?x:v[+k])+tail;}}
+  for(const p of lgPats(LANG)){const m=p.rx.exec(t);if(m){const v=[];p.n.forEach((k,i)=>{v[k]=p.tipo[i]==='='?m[i+1]:lgTr(p.tipo[i]==='^'?m[i+1].charAt(0).toUpperCase()+m[i+1].slice(1):m[i+1]);});return lead+p.to.replace(/\{(\d+)\}/g,(x,k)=>v[+k]===undefined?x:v[+k])+tail;}}
   return s;
 }
 // date scritte nella lingua scelta (nomi dei mesi compresi)
@@ -41,7 +41,7 @@ function lgC(s){
   }
   return v;
 }
-const lgSkip=n=>{const p=n.parentNode;return !p||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName);};
+const lgSkip=n=>{const p=n.parentNode;return !p||p.getAttribute?.("translate")==="no"||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName);};
 // sigle di una lettera (G, V, S nelle classifiche): lgTr le lascia stare, quindi chi le scrive mette data-lgk e il dizionario ha la voce '@chiave'
 const lgNode=(n,o)=>{const p=n.parentNode,k=p&&p.getAttribute&&p.getAttribute('data-lgk');return (k&&LANG_TXT[LANG]&&LANG_TXT[LANG]['@'+k])||lgTr(o);};
 function lgText(n){   // n: nodo di testo
@@ -122,6 +122,7 @@ function lgMissing(root,lang){
   return {blk:[...blk],txt:[...txt]};
 }
 function lgAttrs(el){
+  if(el.getAttribute?.("translate")==="no")return;
   for(const a of LANG_ATTR){
     if(!el.hasAttribute||!el.hasAttribute(a))continue;
     let m=lgOrig.get(el);if(!m){m={};lgOrig.set(el,m);}let o=lgOut.get(el);if(!o){o={};lgOut.set(el,o);}

@@ -340,6 +340,7 @@ func _soprannome(sv: StatoCarriera, i: int) -> void:
 	var col: VBoxContainer = finestra("Soprannome", str(p.get("label", p["name"])), 420.0)
 	var campo: LineEdit = LineEdit.new()
 	campo.name = "campo_soprannome"
+	campo.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	campo.max_length = AzioniGiocatore.NICK_MAX
 	campo.text = str(p.get("nick", ""))
 	campo.placeholder_text = str(p.get("sur")) if Js.vero(p.get("sur")) else str(p["name"])

@@ -55,12 +55,12 @@ static func _aggiungi_app(codice: String, testi: Dictionary, modelli: Array) -> 
 	for k in app.get("testi", {}):
 		if not testi.has(k):
 			testi[k] = app["testi"][k][colonna]
-	# quelli che cominciano con un testo fisso o un numero vanno davanti: i modelli generici della PWA («{0} · {1}») si prenderebbero la frase dell'app lasciandola in italiano.
+	# quelli che cominciano con un testo fisso, un nome o un numero vanno davanti: i modelli generici della PWA («{0} · {1}») si prenderebbero la frase dell'app lasciandola in italiano.
 	# Quelli che cominciano con un testo libero vanno in fondo, per non scavalcare una frase che la PWA sa gia' tradurre
 	var davanti: int = 0
 	for m in app.get("modelli", []):
 		var coppia: Array = [m[0], m[colonna + 1]]
-		if str(m[0]).begins_with("{") and not str(m[0]).begins_with("{#"):
+		if str(m[0]).begins_with("{") and not str(m[0]).begins_with("{#") and not str(m[0]).begins_with("{="):
 			modelli.append(coppia)
 		else:
 			modelli.insert(davanti, coppia)

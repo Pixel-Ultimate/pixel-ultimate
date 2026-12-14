@@ -42,7 +42,7 @@ func test_aggancio_a_godot() -> void:
 
 func test_scritte_dell_app() -> void:
 	var app: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ServizioLingua.FILE_APP))
-	var segni: RegEx = RegEx.create_from_string("\\{[#^]?(\\d+)\\}")
+	var segni: RegEx = RegEx.create_from_string("\\{[#^=]?(\\d+)\\}")
 	var male: Array[String] = []
 	for k in app["testi"]:
 		if (app["testi"][k] as Array).size() != 3 or (app["testi"][k] as Array).has(""):
@@ -70,3 +70,22 @@ func test_scritte_dell_app() -> void:
 	ok("un pulsante su due righe resta su due righe, entrambe tradotte", due.split("\n").size() == 2 and not due.contains("crediti"), due)
 	ServizioLingua.applica("it")
 	l.free()
+
+
+func test_nomi_e_messaggi() -> void:
+	var prima: String = Traduttore.lingua
+	for codice in ["en", "fr", "de"]:
+		ServizioLingua.applica(codice)
+		var livello: String = {"en": "Low", "fr": "Bas", "de": "Niedrig"}[codice]
+		ok("%s: Basso nelle impostazioni è un livello" % codice, Traduttore.tr_testo("Basso") == livello)
+		var errori: Array[String] = []
+		for nome in ["Basso", "Conti", "Negozio", "Ottavi", "Grandi", "Rossi", "Massimo", "Rosa", "Basso · Conti"]:
+			for frase in ["%s · scegli chi inserire al suo posto", "Da adesso Beniamino Basso è «%s» in campo.", "%s (2 partite di stop)", "%s potenziato (Difesa): ora vale 85.", "Vendere %s?"]:
+				var it: String = frase % nome
+				var tradotta: String = Traduttore.tr_testo(it)
+				if tradotta == it or not tradotta.contains(nome) or tradotta.contains("Difesa"):
+					errori.append(tradotta)
+		ok("%s: si traducono le istruzioni ma non i nomi" % codice, errori.is_empty(), str(errori.slice(0, 3)))
+		var testo: String = Traduttore.campo("assist Basso")
+		ok("%s: il nome di chi ha fatto l’assist resta invariato" % codice, testo.ends_with("Basso") and testo != "assist Basso", testo)
+	ServizioLingua.applica(prima)

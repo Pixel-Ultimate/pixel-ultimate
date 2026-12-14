@@ -62,7 +62,7 @@ function overMoreHTML(){
   const sch=(R,N,lab)=>{const ks=Object.keys(R||{}).filter(k=>R[k][0]);return ks.length?`<div><b>${lab}</b>: ${ks.map(k=>`${lgTr(N[k]||k)} ${R[k][1]}/${R[k][0]}`).join(' · ')}</div>`:'';};
   h+=sch(G.schR,ATT_NAME,'Schemi d’attacco (mete su possessi)')+sch(G.defR,DEF_NAME,'Difese (mete subite su possessi avversari)');
   const pl=overBest();
-  if(pl.length)h+=`<div class="otop"><span class="hd">Migliori</span><span class="hd">Mete</span><span class="hd">Assist</span><span class="hd">Difese</span><span class="hd">Lanci</span>${pl.map((x,i)=>`<span>${i===0?'★ ':''}${esc(x.p.label||x.p.name)}</span><span>${x.g}</span><span>${x.a}</span><span>${x.b}</span><span>${x.c}</span>`).join('')}</div>`;
+  if(pl.length)h+=`<div class="otop"><span class="hd">Migliori</span><span class="hd">Mete</span><span class="hd">Assist</span><span class="hd">Difese</span><span class="hd">Lanci</span>${pl.map((x,i)=>`<span translate="no">${i===0?'★ ':''}${esc(x.p.label||x.p.name)}</span><span>${x.g}</span><span>${x.a}</span><span>${x.b}</span><span>${x.c}</span>`).join('')}</div>`;
   return h+'</div>';
 }
 // partite che contano: carriera, torneo, Ultimate Team (non la partita veloce ne' gli allenamenti)
@@ -114,7 +114,7 @@ function showOver(){
   // TABELLONE: stemmi, nomi e punteggio grande (i numeri contano da zero); sotto il migliore in campo
   const my=G.myName||'Blu',best=overBest()[0];
   $('oScore').innerHTML=`<span class="osb"><span class="ot">${crest(my,34)}<b>${esc(my)}</b></span><em class="${w?'w':''}">0</em><i>–</i><em class="${w?'':'w'}">0</em><span class="ot r"><b>${esc(on)}</b>${crest(on,34)}</span></span>`+
-    (best?`<span class="omvp">★ Migliore in campo: <b>${esc(best.p.label||best.p.name)}</b>${best.g||best.a||best.b?' · '+[best.g?best.g+(best.g>1?' mete':' meta'):'',best.a?best.a+' assist':'',best.b?best.b+(best.b>1?' difese':' difesa'):''].filter(Boolean).map(t=>lgTr(t)).join(', '):''}</span>`:'');
+    (best?`<span class="omvp">★ Migliore in campo: <b translate="no">${esc(best.p.label||best.p.name)}</b>${best.g||best.a||best.b?' · '+[best.g?best.g+(best.g>1?' mete':' meta'):'',best.a?best.a+' assist':'',best.b?best.b+(best.b>1?' difese':' difesa'):''].filter(Boolean).map(t=>lgTr(t)).join(', '):''}</span>`:'');
   const ems=$('oScore').querySelectorAll('em');countUp(ems[0],G.score[0]);countUp(ems[1],G.score[1]);
   $('oEvent').textContent=msg;$('oMoney').innerHTML=mny;   // i conti della giornata: biglietti, sponsor, premio, trasferta, stipendi
   $('oInj').textContent=hurt.length?'Infortuni: '+hurt.map(p=>lgTr(`${p.name} (${p.inj} ${p.inj>1?'partite':'partita'} di stop)`)).join(', ')+'.':'';
