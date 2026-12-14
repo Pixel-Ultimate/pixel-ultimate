@@ -95,6 +95,8 @@ const PARAGRAFI_NUOVI: Dictionary = {
 		"<b>Statistiche facoltative</b>. Solo se accetti, il gioco invia conteggi di aperture, partite e impostazioni. Puoi disattivarle in Impostazioni › Generali.",
 	"<b>Diagnostica</b> (Impostazioni › Avanzate): fa giocare al gioco partite computer contro computer e controlla che tutto resti nei valori attesi. Serve a chi sviluppa il gioco: la tua carriera non viene toccata.":
 		"<b>Diagnostica</b>: fa giocare al gioco partite computer contro computer e controlla che tutto resti nei valori attesi. Serve a chi sviluppa il gioco, per questo è nascosta: si apre toccando 7 volte la versione in Impostazioni › Generali. La tua carriera non viene toccata.",
+	"In Carriera, prima del campionato, scegli la divisione: maschile o femminile. Nella partita veloce la scelta Maschile / Femminile in alto mostra solo le squadre di quella divisione.":
+		"In Carriera, prima del campionato, scegli la divisione: maschile, femminile o <b>Mixed</b>. In Partita veloce e Torneo la stessa scelta mostra solo le squadre di quella divisione. Nel Mixed in campo vanno 4 giocatori di un genere e 3 dell’altro, a turni, e si cambia solo con lo stesso genere.",
 }
 const SOLO_PWA: Array = [
 	"Il tasto «!» in alto a sinistra (o «Segnala un problema» nella pausa) salva in un file gli ultimi 15 secondi: posizioni, disco, schemi e un filmato dello schermo, salti e tuffi compresi. Mandalo a chi sviluppa il gioco con due righe su cosa è successo.",

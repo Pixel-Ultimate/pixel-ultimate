@@ -38,6 +38,8 @@ static func base_power(club: String) -> float:
 	var by: Variant = FormatiLeghe.by().get(club)
 	var lk: Variant = by["lk"] if by != null else null
 	var pl: Dictionary = Dati.leghe()["pl"]
+	if lk != null and FormatiLeghe.mixed(lk):   # solo app: [cognome, nome, eta', ruolo, Overall, donna]
+		return Potenza.power_of_vals(((Dati.mixed()["pl"][lk] as Dictionary).get(club, []) as Array).map(func(r: Array) -> float: return float(r[4])))
 	if lk == "IW":
 		return Potenza.power_of_vals((pl["IW"][club] as Array).map(func(r: Array) -> float: return float(r[5])))
 	if lk != null and FormatiLeghe.donne(lk):

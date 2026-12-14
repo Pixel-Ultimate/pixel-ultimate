@@ -42,6 +42,7 @@ Indice: [Repository e CI](#repository-e-ci) · [Motore e stato](#motore-e-stato)
 - I dati generati o raccolti (`dati/json/`: roster, Overall, età, stemmi, ritratti, traduzioni) non si ritoccano a mano riga per riga: si rigenerano o si correggono nelle liste fatte apposta. Ogni rigenerazione aumenta `DATI_V` in `dati/json/manifest.json`.
 - Dei giocatori reali entrano solo nome, ruolo, età e Overall; mai date di nascita o altri dati personali.
 - Le rose generate da Godot con lo stesso seme devono essere identiche a quelle della PWA (parità P0).
+- **Mixed** (solo app, `dati/json/mixed.json`, generato da `tools/dati/mixed.py` partendo dai CSV di `docs/dati/mixed-*.csv`): stessa forma di `leghe.json` (`def`, `cl`, `pl`) con il genere in fondo a ogni giocatore (1 = donna). Le leghe Mixed stanno solo in `FormatiLeghe.ids_mixed()`: `ids()`, `names()` e l'ordine dei campionati della PWA (`SchermataPartitaVeloce.LEGHE_ORDINE`) non le contengono, così le estrazioni di Open e Women non cambiano; gli elenchi completi usano `SchermataPartitaVeloce.tutte_leghe()`. Un club Mixed con il nome di un club Open o Women prende « Mixed» in fondo. Il genere viene dal foglio; dove il foglio dice «Da verificare» lo dà `docs/dati/mixed-genere-stime-2026.csv` (stime dal nome chieste dal proprietario) e la colonna `verifica` della lista delle rose lo ricorda: serve solo a chi corregge i dati e non entra nel gioco.
 
 ## Calcoli pronti (dati precalcolati nella build)
 

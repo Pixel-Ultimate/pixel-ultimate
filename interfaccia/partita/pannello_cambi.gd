@@ -18,6 +18,9 @@ static func costruisci(p: PannelliPartita, infortunati: Array) -> void:
 	col.add_child(_testata(p, infortunati, ha_inf, deve))
 	if p._forzato:
 		col.add_child(_nota("Infortunio: scegli chi entra in campo."))
+	if g.mixed:   # solo app: la regola 4-3 delle partite Mixed
+		var uomini: int = s.rose.maschi_ora()
+		col.add_child(_nota("Mixed: in questa meta %d uomini e %d donne. Si cambia solo tra lo stesso genere." % [uomini, 7 - uomini]))
 	var scelto: Variant = p.ses.comandi.swap_sel
 	if scelto != null:
 		for q in s.sq:

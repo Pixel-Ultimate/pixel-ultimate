@@ -62,8 +62,10 @@ func load_opp(p: GiocatoreSim, o: Dictionary, sub: bool) -> void:
 		p.cold = false
 
 
-## PWA: setLineup(ids). Formazione: 7 giocatori in campo (prima gli handler), gli altri in panchina.
+## PWA: setLineup(ids). Formazione: 7 giocatori in campo (prima gli handler), gli altri in panchina. Nel Mixed (solo app) i 7 rispettano il rapporto della meta.
 func set_lineup(ids: Array) -> void:
+	if g.mixed:
+		ids = con_rapporto(ids)
 	var l: Array = []
 	for id in ids:
 		l.append(s.sq[int(id)])
@@ -224,3 +226,59 @@ func pick_seven(lista: Array, valore: Callable) -> Array:
 				resto.append(p)
 		pick = pick + Js.ordina_stabile(resto, by_m).slice(0, 7 - pick.size())
 	return pick
+
+
+## Solo app (Mixed). Quanti uomini in campo nella meta in corso, con il rapporto a turni (ABBA): 4 uomini nella prima meta,
+## poi 3 (cioe' 4 donne) nella seconda e nella terza, 4 nella quarta e nella quinta, e cosi' via.
+func maschi_ora() -> int:
+	return 4 if (int(g.point_no) / 2) % 2 == 0 else 3
+
+
+## Solo app (Mixed). I 7 id portati al rapporto della meta: chi e' di troppo di un genere (il piu' debole) lascia il posto al migliore
+## disponibile dell'altro (sano, poi riposato, poi dello stesso ruolo, poi piu' forte). Se in panchina manca l'altro genere, quel posto resta com'e'.
+func con_rapporto(ids: Array) -> Array:
+	var out: Array = ids.duplicate()
+	if out.size() != 7:
+		return out
+	var uomini: int = out.filter(func(id: Variant) -> bool: return not s.sq[int(id)].f).size()
+	var di_troppo: int = uomini - maschi_ora()
+	if di_troppo == 0:
+		return out
+	var esce_donna: bool = di_troppo < 0   # troppe donne: esce una donna ed entra un uomo
+	var uscenti: Array = out.filter(func(id: Variant) -> bool: return s.sq[int(id)].f == esce_donna)
+	uscenti = Js.ordina_stabile(uscenti, func(a: Variant, b: Variant) -> float: return ovr_x(s.sq[int(a)]) - ovr_x(s.sq[int(b)]))
+	for k in absi(di_troppo):
+		var via: GiocatoreSim = s.sq[int(uscenti[k])]
+		var cand: Array = s.sq.filter(func(q: GiocatoreSim) -> bool: return q.f != esce_donna and not (q.inj > 0.0) and not out.has(q.id))
+		if cand.is_empty():
+			break
+		cand = Js.ordina_stabile(cand, func(a: GiocatoreSim, b: GiocatoreSim) -> float:
+			var d: float = float(b.st >= 46.0) - float(a.st >= 46.0)
+			if d == 0.0:
+				d = float(b.role == via.role) - float(a.role == via.role)
+			return d if d != 0.0 else ovr_x(b) - ovr_x(a))
+		out[out.find(via.id)] = (cand[0] as GiocatoreSim).id
+	return out
+
+
+## Solo app (Mixed). L'avversario si adegua allo stesso rapporto: chi e' di troppo (il piu' debole) esce per il migliore riposato dell'altro genere.
+func opp_rapporto() -> void:
+	var lista: Array = s.opp.get("list", [])
+	var dentro: Array = t[1].filter(func(q: GiocatoreSim) -> bool: return q.ro != null)
+	if dentro.size() != 7:
+		return
+	var uomini: int = dentro.filter(func(q: GiocatoreSim) -> bool: return not Js.vero(q.ro.get("f"))).size()
+	var di_troppo: int = uomini - maschi_ora()
+	if di_troppo == 0:
+		return
+	var esce_donna: bool = di_troppo < 0
+	var uscenti: Array = Js.ordina_stabile(dentro.filter(func(q: GiocatoreSim) -> bool: return Js.vero(q.ro.get("f")) == esce_donna), func(a: GiocatoreSim, b: GiocatoreSim) -> float: return mean9(a.ro) - mean9(b.ro))
+	for k in absi(di_troppo):
+		var in_campo: Array = t[1].map(func(q: GiocatoreSim) -> Variant: return q.ro)
+		var cand: Array = lista.filter(func(o: Dictionary) -> bool: return Js.vero(o.get("f")) != esce_donna and not _in(in_campo, o))
+		if cand.is_empty():
+			break
+		cand = Js.ordina_stabile(cand, func(a: Dictionary, b: Dictionary) -> float:
+			var d: float = float(float(b.get("st", 100.0)) >= 52.0) - float(float(a.get("st", 100.0)) >= 52.0)
+			return d if d != 0.0 else mean9(b) - mean9(a))
+		load_opp(uscenti[k], cand[0], true)

@@ -1,0 +1,79 @@
+lega,serie,pos,squadra,foglio,potenza,copertura
+UM,USA,1,Hybrid,Hybrid,88.02,Rosa estesa
+UM,USA,2,XIST,XIST,89.92,Rosa estesa
+UM,USA,3,Slow,Slow,86.29,Rosa estesa
+UM,USA,4,Drag'n Thrust,Drag'n Thrust,85.58,Rosa estesa
+UM,USA,5,Austin Disco Club,Austin Disco Club,87.09,Rosa estesa
+UM,USA,6,BFG,BFG,85.02,Rosa estesa
+UM,USA,7,shame.,shame.,85.39,Rosa estesa
+UM,USA,8,AMP,AMP,85.61,Rosa estesa
+UM,USA,9,Sprocket,Sprocket,83,Rosa estesa
+UM,USA,10,Toro,Toro,84.28,Rosa estesa
+UM,USA,11,Tower,Tower,82.59,Rosa estesa
+UM,USA,12,Rally,Rally,82.22,Rosa estesa
+UM,USA,13,Polar Bears,Polar Bears,82.87,Rosa estesa
+UM,USA,14,Seattle Mixtape,Seattle Mixtape,81.85,Rosa estesa
+UM,USA,15,California Burrito,California Burrito,78.79,Rosa estesa
+UM,USA,16,Oregon Scorch,Oregon Scorch,81.11,Rosa estesa
+UM,USA,17,Mischief,Mischief,80.67,Rosa estesa
+UM,USA,18,Lotus,Lotus,79.58,Rosa estesa
+UM,USA,19,Pittsburgh Port Authority,Pittsburgh Port Authority,80.9,Rosa estesa
+UM,USA,20,Space Force,Space Force,80.09,Rosa estesa
+UM,USA,21,Mile High Trash,Mile High Trash,78.17,Rosa estesa
+UM,USA,22,Good Company,Good Company,78.03,Parziale
+UM,USA,23,Sego,Sego,77.68,Parziale
+UM,USA,24,'Shine,'Shine,78.05,Rosa estesa
+UM,USA,25,Lawless,Lawless,77.67,Rosa estesa
+UM,USA,26,Roma Ultima,Roma Ultima,76.44,Parziale
+UM,USA,27,Big Rig,Big Rig,77.11,Parziale
+UM,USA,28,Spice Mixed,Spice,75.43,Da reperire
+UM,USA,29,Spoke,Spoke,75.08,Da reperire
+UM,USA,30,Grand Army,Grand Army,74.56,Da reperire
+UM,USA,31,Wild Card,Wild Card,73.87,Da reperire
+UM,USA,32,Asheville Parliament,Asheville Parliament,73.74,Parziale
+UM,USA,33,Brunch Club,Brunch Club,73.33,Da reperire
+UM,USA,34,Darkwing,Darkwing,73.01,Da reperire
+UM,USA,35,MOONDOG,MOONDOG,72.37,Rosa estesa
+UM,USA,36,Zero Strategy,Zero Strategy,71.95,Da reperire
+UM,USA,37,Murmur,Murmur,71.62,Parziale
+UM,USA,38,FlyTrap,FlyTrap,71.09,Parziale
+UM,USA,39,Revival,Revival,70.85,Da reperire
+UM,USA,40,Landsharks,Landsharks,70.24,Da reperire
+UM,USA,41,Bar None,Bar None,70.08,Da reperire
+UM,USA,42,Spectre,Spectre,72.87,Parziale
+UM,USA,43,Lights Out,Lights Out,69.2,Da reperire
+UM,USA,44,LIT Ultimate,LIT Ultimate,68.77,Da reperire
+UM,USA,45,Classy,Classy,68.61,Da reperire
+UM,USA,46,Anthem,Anthem,68.45,Da reperire
+UM,USA,47,Donuts,Donuts,68.22,Da reperire
+UM,USA,48,Minnesota Star Power,Minnesota Star Power,67.57,Da reperire
+IM,A,1,BFD Mix White,A · BFD Mix White,84.69,CIU
+IM,A,2,360 Mixed A,A · 360 Mixed A,78.85,CIU
+IM,A,3,EFEXTO,A · EFEXTO,75.75,CIU
+IM,A,4,Bronx in love,A · Bronx in love,86.67,CIU
+IM,A,5,One Tribe Mixed,A · One Tribe,79.62,CIU
+IM,A,5,BFD Redshot,A · BFD Redshot,78.38,CIU
+IM,A,7,CUS Padova Rangers,A · CUS Padova Rangers,84.17,CIU
+IM,A,7,Donkey Divers,A · Donkey Divers,76.47,CIU
+IM,A,9,UFO,A · UFO,73.66,CIU
+IM,A,9,Discobolo Mixed,A · Discobolo,78.24,CIU
+IM,A,11,VOLADORA Mixed,A · VOLADORA,69.47,CIU
+IM,A,12,360 Milano Mixed,A · 360 Milano,68.85,CIU
+IM,B,1,METACARPI Mixed,B · METACARPI,74.92,CIU
+IM,B,2,Discobolo Mixed B,B · Discobolo,79.24,CIU
+IM,B,3,Frisbaobab Mixed,B · Frisbaobab,70.7,CIU
+IM,B,4,Genghila,B · Genghila,75.5,CIU
+IM,B,4,Frasba dal Lac Mixed,B · Frasba dal Lac,69.2,CIU
+IM,B,4,Beefire,B · Beefire,72.32,CIU
+IM,B,7,MIXBAOBAB,B · MIXBAOBAB,63.9,CIU
+IM,B,7,Furie Romagnole,B · Furie Romagnole,62.73,CIU
+IM,B,7,RAMS,B · RAMS,71.73,CIU
+IM,B,10,Gremila,B · Gremila,58.47,CIU
+IM,B,10,UFO B,B · UFO,55.12,CIU
+IM,B,10,BETACARPI,B · BETACARPI,68.08,CIU
+IM,B,13,NoMad Goose Mixed,B · NoMad Goose,49.83,CIU
+IM,B,13,BID ROMA Mixed,B · BID ROMA,60.39,CIU
+IM,B,13,CHAPERONS,B · CHAPERONS,64.8,CIU
+IM,B,16,CUS Padova Pekapeka,B · CUS Padova Pekapeka,53.98,CIU
+IM,B,16,Cotequila J,B · Cotequila J,59.31,CIU
+IM,B,16,UFAQ,B · UFAQ,56.99,CIU

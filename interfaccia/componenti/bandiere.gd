@@ -1,7 +1,7 @@
 class_name Bandiere
 extends RefCounted
 ## Le bandiere disegnate dietro le schede dei campionati, con il velo scuro che tiene leggibili le scritte bianche (PWA: 10-css/23-bandiere-campionati.css).
-## Gli id sono quelli dei campionati: le divisioni femminili hanno la bandiera del loro paese.
+## Gli id sono quelli dei campionati: le divisioni femminili e Mixed hanno la bandiera del loro paese.
 
 const VELO: Color = Color(20 / 255.0, 30 / 255.0, 46 / 255.0, 0.6)
 const BIANCO: Color = Color("#f4f5f0")
@@ -12,7 +12,7 @@ const _VERTICALI: Dictionary = {
 }
 ## L'altezza delle schede dei campionati della PWA, a cui si riferiscono le larghezze delle croci del Regno Unito.
 const ALTEZZA_UK: float = 132.0
-const _PAESE: Dictionary = {"IW": "IT", "FRW": "FR", "BEW": "BE", "DEW": "DE", "UKW": "UK", "UW": "US"}
+const _PAESE: Dictionary = {"IW": "IT", "FRW": "FR", "BEW": "BE", "DEW": "DE", "UKW": "UK", "UW": "US", "IM": "IT", "UM": "US"}
 
 
 static func paese(lega: String) -> String:

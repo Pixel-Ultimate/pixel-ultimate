@@ -23,7 +23,7 @@ static func nome_turno(n: int) -> String:
 ## Tutti i club di tutti i campionati (PWA: LEAGUES[].clubs()).
 static func club() -> Array:
 	var out: Array = []
-	for lk in SchermataPartitaVeloce.LEGHE_ORDINE:
+	for lk in SchermataPartitaVeloce.tutte_leghe():
 		out.append_array(SchermataPartitaVeloce.club(lk))
 	return out
 
@@ -42,8 +42,8 @@ static func forza(nome: String) -> float:
 static func catalogo(divisione: String = "", lega: String = "", gruppo: String = "", cerca: String = "") -> Array:
 	var cercato: String = IdentitaClub.chiave(cerca)
 	var out: Array = []
-	for lk in SchermataPartitaVeloce.LEGHE_ORDINE:
-		if (lega != "" and lk != lega) or (divisione != "" and Mondo.lega_donne(lk) != (divisione == "w")):
+	for lk in SchermataPartitaVeloce.tutte_leghe():
+		if (lega != "" and lk != lega) or (divisione != "" and SchermataPartitaVeloce.divisione(lk) != divisione):
 			continue
 		for n in SchermataPartitaVeloce.club(lk, gruppo):
 			if cercato == "" or IdentitaClub.chiave(n).contains(cercato):
@@ -52,11 +52,11 @@ static func catalogo(divisione: String = "", lega: String = "", gruppo: String =
 
 
 ## PWA: tnPools(team, kind). Da dove arrivano le avversarie, in ordine: [[club, etichetta], ...]. kind: «lg» il campionato, «grp» la serie, «all» tutta la divisione.
-## Le squadre femminili giocano solo tra loro.
+## Le squadre femminili giocano solo tra loro, e cosi' quelle Mixed.
 static func gruppi(team: String, tipo: String) -> Array:
 	var lk: String = SchermataPartitaVeloce.lega_di(team)
 	var campionato: Array = SchermataPartitaVeloce.club(lk).filter(func(n: String) -> bool: return n != team)
-	var divisione: Array = catalogo("w" if Mondo.lega_donne(lk) else "m").filter(func(n: String) -> bool: return n != team)
+	var divisione: Array = catalogo(SchermataPartitaVeloce.divisione(lk)).filter(func(n: String) -> bool: return n != team)
 	if tipo == "all":
 		return [[divisione, "della divisione"]]
 	var altri: Array = [divisione.filter(func(n: String) -> bool: return not campionato.has(n)), "di altri campionati"]

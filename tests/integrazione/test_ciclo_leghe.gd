@@ -1,5 +1,5 @@
 extends Collaudo
-## Il ciclo completo di una stagione in ogni tipo di campionato con tutti i ganci accesi (mercato, EUCF, offerte tra le leghe): USA, USA Women, Belgio, Francia, Germania, Regno Unito e i Women europei,
+## Il ciclo completo di una stagione in ogni tipo di campionato con tutti i ganci accesi (mercato, EUCF, offerte tra le leghe): USA, USA Women, Belgio, Francia, Germania, Regno Unito, i Women europei, l'Italia Mixed e USA Mixed,
 ## giocata tutta con «Simula», poi la stagione nuova, poi il salvataggio e la riapertura. Non confronta con la PWA (lo fanno i test di parita'): controlla che le parti si incastrino e che il gioco non si fermi.
 
 
@@ -54,9 +54,17 @@ func _ciclo(nome: String, seme: int) -> String:
 	return ""
 
 
+## Un club Mixed italiano della serie data (il primo dei dati): la sua carriera gioca solo contro i Mixed.
+func _club_mixed(serie: String, lega: String = "IM") -> String:
+	for r in FormatiLeghe.cl(lega):
+		if str(r[1]) == serie:
+			return str(r[0])
+	return ""
+
+
 func test_cicli_di_tutte_le_leghe() -> void:
 	var male: Array[String] = []
-	var prove: Array = [["New York PoNY", 301], [ClubUsa.w_names()[3], 302], ["Mooncatchers", 303], ["Tchac", 304], ["M.U.C.", 305], ["Ka-Pow!", 306], ["BFD Shout", 307], ["Iceni", 308], ["Mooncup Astra", 309], ["Freezgo Women", 310], ["Heidees Women", 311]]
+	var prove: Array = [["New York PoNY", 301], [ClubUsa.w_names()[3], 302], ["Mooncatchers", 303], ["Tchac", 304], ["M.U.C.", 305], ["Ka-Pow!", 306], ["BFD Shout", 307], ["Iceni", 308], ["Mooncup Astra", 309], ["Freezgo Women", 310], ["Heidees Women", 311], [_club_mixed("A"), 312], [_club_mixed("B"), 313], [_club_mixed("N1", "UM"), 314]]
 	for p in prove:
 		var d: String = _ciclo(str(p[0]), int(p[1]))
 		if d != "":
