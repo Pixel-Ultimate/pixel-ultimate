@@ -35,7 +35,7 @@ Numeri, soglie e leve sono nostri e si tarano provando.
 | Risultato (partita giocata o simulata) | Effetto su `dynP` |
 |---|---|
 | Vittoria | +1 |
-| Vittoria con scarto ampio: almeno **metà delle mete** della durata, arrotondata per eccesso (3 su 5, 4 su 7, 5 su 9) | +2 |
+| Vittoria con scarto ampio: almeno **metà dei punti della durata**, arrotondata per eccesso (`ceil(durata / 2)`: 4 su 7, 6 su 11, 8 su 15; con le durate 5/7/9 oggi in `main`, 3, 4 e 5) | +2 |
 | Pareggio | 0 |
 | Sconfitta | −1 |
 | Sconfitta con scarto ampio (stessa soglia) | −2 |
@@ -45,6 +45,7 @@ Numeri, soglie e leve sono nostri e si tarano provando.
   - da Media a Estrema servono 6 vittorie nette (di meno con vittorie larghe);
   - da Media al tetto ne servono 21, cioè un paio di stagioni dominate;
   - da Media a Facile bastano 3 sconfitte nette.
+- **Durata delle partite**: la soglia dello scarto si calcola dalla durata della carriera (`Forza.car_len(sv)`), non da numeri scritti a mano, così vale con qualunque durata. Nota: la PWA usa 7/11/15, mentre in Godot la pull request #256 (13/12/2026) ha portato le durate a 5/7/9 (`motore/sistemi/durata.gd`); se si torna a 7/11/15 la regola non cambia.
 - **Quando si aggiorna**: alla fine di ogni partita della carriera, giocata o simulata, playoff compresi.
 - **Durante la partita il livello non cambia.** Resta fisso dal fischio d'inizio, anche se la partita viene sospesa e poi ripresa.
 - **Inizio**:
@@ -146,7 +147,7 @@ Con `RegolePwa.solo_pwa` (test di parità) la Dinamica non esiste e non cambia n
 ## 8. Test
 
 **Unità**
-- regole del contatore (le 5 righe della tabella, soglia dello scarto con 5, 7 e 9 mete, limiti 0 e 24, pareggio);
+- regole del contatore (le 5 righe della tabella, soglia dello scarto calcolata da `Forza.car_len(sv)` per ogni durata ammessa, limiti 0 e 24, pareggio);
 - con un livello intero da 0 a 3 ogni leva è identica alla difficoltà fissa;
 - interpolazione monotona fra i livelli;
 - oltre Estrema nessuna leva supera il suo tetto e nessuna statistica supera 99.
