@@ -3,8 +3,6 @@ extends GuscioSchermata
 ## La scelta della squadra con cui iniziare la carriera (PWA: «Scegli la divisione», «Scegli il campionato» sulle bandiere, «Scegli la tua squadra» a griglia con
 ## l'anteprima della rosa, la squadra del cuore e il subentro; 50-schermate/16-scelta-campionato.js, 12-allenatore-scelta.js, 15-usa-schermate.js, 19-leghe-schermate.js).
 
-## Ordine dei campionati come nella PWA (LEAGUES).
-const LEGHE_ORDINE: Array = ["IT", "US", "BE", "FR", "DE", "UK", "IW", "UKW", "BEW", "FRW", "DEW", "UW"]
 ## PWA: IT_FMT. Il formato di ogni serie italiana.
 const FORMATO_IT: Dictionary = {
 	"A": "Serie A: girone unico, sola andata (15 partite); playoff fra le prime 4. Retrocedono le ultime 2. Prime 3 all’EUCF.",
@@ -18,7 +16,7 @@ const NOTA_SUBENTRO: String = "Scegli la serie: una squadra in crisi ti chiama a
 static var ripresa: Dictionary = {}
 static var _forze: Dictionary = {}   # forza con cui si parte davvero (la rosa dell'anteprima)
 
-var _div: String = ""   # "" = da scegliere, "m" maschile, "w" femminile
+var _div: String = ""   # "" = da scegliere, "m" maschile, "w" femminile, "x" Mixed (solo app)
 var _lega: String = ""   # id del campionato scelto
 var _gruppo: String = ""   # serie, Conference o livello mostrato
 var _modo: String = "cuore"
@@ -60,6 +58,11 @@ func _donne(lk: String) -> bool:
 	return Mondo.lega_donne(lk)
 
 
+## I campionati di una divisione: quelli della PWA nel loro ordine, poi i Mixed (solo app).
+func _leghe_di(div: String) -> Array:
+	return SchermataPartitaVeloce.leghe(div)
+
+
 ## PWA: LEAGUES[].name.
 func _nome_lega(lk: String, divisione_visibile: bool = false) -> String:
 	if lk == "IT":
@@ -69,7 +72,7 @@ func _nome_lega(lk: String, divisione_visibile: bool = false) -> String:
 	if lk == "US" or lk == "UW":
 		return str(Campionato.SERIES_NAME["U" if lk == "US" else "UW"])
 	var nome: String = str(FormatiLeghe.def(lk)["name"])
-	return nome.trim_suffix(" · Women") if divisione_visibile and _donne(lk) else nome
+	return nome.trim_suffix(" · Women").trim_suffix(" · Mixed") if divisione_visibile and (_donne(lk) or Mondo.lega_mixed(lk)) else nome
 
 
 ## PWA: LEAGUES[].ser().
@@ -208,13 +211,17 @@ func _colonne(minima: float, massimo: int) -> int:
 
 
 func _mostra_divisione(col: Container) -> void:
-	_nota(col, "Vuoi allenare una squadra maschile o femminile? Le due divisioni sono separate: le squadre femminili giocano solo tra loro.")
+	var divisioni: Array = [["m", "Maschile"], ["w", "Femminile"]]
+	if not _leghe_di("x").is_empty():
+		divisioni.append(["x", "Mixed"])
+	_nota(col, "Vuoi allenare una squadra maschile, femminile o Mixed? Le divisioni sono separate: le squadre femminili e quelle Mixed giocano solo tra loro." if divisioni.size() > 2
+		else "Vuoi allenare una squadra maschile o femminile? Le due divisioni sono separate: le squadre femminili giocano solo tra loro.")
 	col.size_flags_vertical = Control.SIZE_EXPAND_FILL   # le due schede riempiono lo spazio sotto la nota
-	var g: GridContainer = _griglia(col, _colonne(400.0, 2))
+	var g: GridContainer = _griglia(col, _colonne(400.0 if divisioni.size() == 2 else 260.0, divisioni.size()))
 	g.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	g.add_theme_constant_override("h_separation", 12)
-	for d in [["m", "Maschile"], ["w", "Femminile"]]:
-		var leghe: Array = LEGHE_ORDINE.filter(func(lk: String) -> bool: return _donne(lk) == (d[0] == "w"))
+	for d in divisioni:
+		var leghe: Array = _leghe_di(d[0])
 		var s: SchedaScelta = SchedaScelta.new(null, "", Vector2(16, 12), 150.0)
 		s.name = "divisione_" + str(d[0])
 		s.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -226,7 +233,7 @@ func _mostra_divisione(col: Container) -> void:
 		titolo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		titolo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		testata.add_child(titolo)
-		var conti: Label = TemaPixel.etichetta("%d campionati" % leghe.size(), 18, TemaPixel.MUTE)
+		var conti: Label = TemaPixel.etichetta("1 campionato" if leghe.size() == 1 else "%d campionati" % leghe.size(), 18, TemaPixel.MUTE)
 		conti.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		conti.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		testata.add_child(conti)
@@ -241,7 +248,7 @@ func _mostra_divisione(col: Container) -> void:
 		elenco.add_theme_constant_override("separation", 6)
 		elenco.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		for lk in leghe:
-			elenco.add_child(_riga_lega(lk))
+			elenco.add_child(_riga_lega(lk, divisioni.size() > 2))
 		s.contenuto.add_child(elenco)
 		var scegli: Label = TemaPixel.etichetta("Scegli ›", 20, TemaPixel.ACCENT)   # dice che la scheda intera si tocca
 		scegli.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -254,7 +261,8 @@ func _mostra_divisione(col: Container) -> void:
 
 
 ## Una riga dell'elenco di una divisione: la bandierina a colori pieni, il nome del campionato e, a destra, quante squadre ha.
-func _riga_lega(lk: String) -> Control:
+## `breve`: con tre divisioni affiancate i campionati maschili si chiamano solo con il paese (il nome intero non ci starebbe).
+func _riga_lega(lk: String, breve: bool = false) -> Control:
 	var riga: HBoxContainer = HBoxContainer.new()
 	riga.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	riga.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -268,7 +276,7 @@ func _riga_lega(lk: String) -> Control:
 		Bandiere.disegna(bandierina, r.grow(-1.0), lk, false)
 		bandierina.draw_rect(r, Color("#14202e"), false, 1.0))   # un filo scuro: i bianchi delle bandiere non si confondono con la scheda
 	riga.add_child(bandierina)
-	var nome: Label = TemaPixel.etichetta(_nome_lega(lk, true), 22)
+	var nome: Label = TemaPixel.etichetta(SchermataPartitaVeloce.linguetta(lk) if breve and SchermataPartitaVeloce.divisione(lk) == "m" else _nome_lega(lk, true), 22)
 	nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	nome.clip_text = true
 	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -285,7 +293,7 @@ func _mostra_leghe(col: Container) -> void:
 	col.size_flags_vertical = Control.SIZE_EXPAND_FILL   # le schede dei campionati si distribuiscono su tutta l'altezza
 	var g: GridContainer = _griglia(col, _colonne(260.0, 3))
 	g.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	for lk in LEGHE_ORDINE.filter(func(x: String) -> bool: return _donne(x) == (_div == "w")):
+	for lk in _leghe_di(_div):
 		var s: SchedaScelta = SchedaScelta.new(null, lk, Vector2(16, 14), 132.0)
 		s.name = "lega_" + str(lk)
 		s.size_flags_vertical = Control.SIZE_EXPAND_FILL

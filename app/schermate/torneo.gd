@@ -200,9 +200,9 @@ func _scegli_squadra() -> void:
 	col.add_child(g)
 	_tendine = {}
 	var leghe: Array = [["", "Tutti"]]
-	for lk in SchermataPartitaVeloce.LEGHE_ORDINE:
+	for lk in SchermataPartitaVeloce.tutte_leghe():
 		leghe.append([lk, _nome_lega(lk)])
-	for v in [["div", "Divisione", [["", "Tutte"], ["m", "Open e Men"], ["w", "Women"]], _filtri["div"]], ["lg", "Campionato", leghe, _filtri["lg"]], ["grp", "Serie o livello", [["", "Tutte"]], ""]]:
+	for v in [["div", "Divisione", [["", "Tutte"], ["m", "Open e Men"], ["w", "Women"], ["x", "Mixed"]], _filtri["div"]], ["lg", "Campionato", leghe, _filtri["lg"]], ["grp", "Serie o livello", [["", "Tutte"]], ""]]:
 		var t: Tendina = Tendina.new()
 		t.name = "tendina_" + str(v[0])
 		t.riempi(v[2], v[3])

@@ -297,6 +297,7 @@ func new_game() -> void:
 		p.hot = false
 		p.cold = false
 		p.m = new_counters()
+	g.mixed = false   # solo app: lo riaccende chi avvia una partita Mixed
 	g.score = [0, 0]
 	g.ath = [{}, {}]
 	g.mom_pt = 0.0
@@ -323,7 +324,7 @@ func new_game() -> void:
 
 ## PWA: startQuick() (30-carriera/10-partita-avvio.js), la parte che cambia lo stato di gioco: due rose, difficolta' d (0 Facile ... 3 Estrema), durata in mete e chi inizia in attacco
 ## (0 la tua squadra, 1 l'avversaria). Le rose le prepara chi chiama (qRoster); il nome della squadra di casa (la tua) decide lo stadio.
-func avvia_veloce(nome_a: String, nome_b: String, rosa_a: Array, rosa_b: Array, d: int, lunghezza: int, inizia: int) -> void:
+func avvia_veloce(nome_a: String, nome_b: String, rosa_a: Array, rosa_b: Array, d: int, lunghezza: int, inizia: int, mixed: bool = false) -> void:
 	var dd: int = clampi(d, 0, 3)
 	init_avversari()
 	set_squad(rosa_a)
@@ -340,6 +341,7 @@ func avvia_veloce(nome_a: String, nome_b: String, rosa_a: Array, rosa_b: Array, 
 	g.opp_name = nome_b
 	g.my_name = nome_a
 	new_game()
+	g.mixed = mixed   # solo app: la regola 4-3 delle partite Mixed
 	g.target = float(Durata.len_salvata(lunghezza))
 	s.vento.roll_wind()
 	g.lvl = [0.0, float(dd)]

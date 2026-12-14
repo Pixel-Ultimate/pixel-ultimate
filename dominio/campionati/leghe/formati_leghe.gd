@@ -2,6 +2,8 @@ class_name FormatiLeghe
 extends RefCounted
 ## I campionati europei: quali sono, i club di ognuno e il loro livello. PWA: LN_DEF, LN_OLD, LN_CL, LN_BY, LN_NAMES, lnInitialTier, lnClubRows (37-leghe/01-formati.js).
 ## Qui solo i dati derivati che servono alle rose; le fasi della stagione (gironi, playoff, promozioni) sono in `StagioneLega`.
+## Solo app: le leghe Mixed (Dati.mixed(), «IM» e poi «UM») usano gli stessi formati ma stanno in un mondo a parte. `ids()` e `names()` restano
+## Open e Women, nell'ordine della PWA: chi estrae club o giocatori da quegli elenchi non vede mai il Mixed e le estrazioni non cambiano.
 
 static var _by: Dictionary = {}
 static var _ids: Array = []
@@ -14,9 +16,31 @@ static func ids() -> Array:
 	return _ids
 
 
+## Le leghe Mixed (solo app), nell'ordine dei dati.
+static func ids_mixed() -> Array:
+	return (Dati.mixed().get("def", {}) as Dictionary).keys()
+
+
+## La lega esiste (Open, Women o Mixed).
+static func esiste(lk: String) -> bool:
+	return (Dati.leghe()["def"] as Dictionary).has(lk) or (Dati.mixed().get("def", {}) as Dictionary).has(lk)
+
+
 ## PWA: LN_DEF[lk].
 static func def(lk: String) -> Dictionary:
-	return Dati.leghe()["def"][lk]
+	var d: Dictionary = Dati.leghe()["def"]
+	return d[lk] if d.has(lk) else Dati.mixed()["def"][lk]
+
+
+## PWA: LN_CL[lk]. I club della lega: [nome, livello, girone dei dati, forza].
+static func cl(lk: String) -> Array:
+	var c: Dictionary = Dati.leghe()["cl"]
+	return c[lk] if c.has(lk) else Dati.mixed()["cl"][lk]
+
+
+## La lega e' Mixed (solo app).
+static func mixed(lk: String) -> bool:
+	return Js.vero(def(lk).get("x"))
 
 
 ## PWA: lnInitialTier(lk,t). Il livello di partenza di un club dei dati (il Regno Unito riunisce N2 in N1; il Belgio ha la mappa dei vecchi livelli).
@@ -44,6 +68,9 @@ static func by() -> Dictionary:
 				if not Js.vero(p):
 					p = r[3]
 				_by[n] = {"lk": lk, "t": initial_tier(lk, str(r[1])), "g": r[2], "p": p}
+		for lk in ids_mixed():   # dopo quelli della PWA: l'ordine delle voci di Open e Women resta lo stesso
+			for r in cl(lk):
+				_by[r[0]] = {"lk": lk, "t": str(r[1]), "g": r[2], "p": r[3]}
 	return _by
 
 
@@ -75,7 +102,7 @@ static func old(lk: String) -> Variant:
 ## PWA: lnRegTier (parte). Tutti i livelli, vecchi e nuovi, con chiave «lk.livello»: nome, coefficiente economico e posizione. Servono a SERIES_NAME e SR_K.
 static func livelli_registrati() -> Dictionary:
 	var out: Dictionary = {}
-	for lk in ids():
+	for lk in ids() + ids_mixed():
 		var o: Variant = old(lk)
 		if o != null:
 			var lista: Array = (o["tiers"] as Array).duplicate()
@@ -140,7 +167,7 @@ static func pool_name(tr: Dictionary, i: int) -> String:
 static func club_rows(lk: String) -> Array:
 	var out: Array = []
 	var tiers: Array = def(lk)["tiers"]
-	for r in Dati.leghe()["cl"][lk]:
+	for r in cl(lk):
 		var t: String = initial_tier(lk, str(r[1]))
 		if tiers.any(func(tr: Dictionary) -> bool: return tr["id"] == t):
 			out.append([r[0], t, r[2], r[3]])

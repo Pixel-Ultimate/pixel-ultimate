@@ -97,6 +97,8 @@ static func ln_roster(club: String, seed_str: String, opt: Dictionary, stagione:
 	var B: Dictionary = FormatiLeghe.by()[club]
 	if FormatiLeghe.donne(B["lk"]):
 		return RoseDonne.women_roster(club, seed_str, stagione)
+	if FormatiLeghe.mixed(B["lk"]):   # solo app
+		return RoseMixed.rosa(club, seed_str, stagione)
 	var leghe: Dictionary = Dati.leghe()
 	var P: float = float(opt["p"]) if opt.has("p") else float(B["p"])
 	var rg: Rng = Rng.new(Js.hash_str(seed_str + "|lnr|" + club))

@@ -331,6 +331,9 @@ func start_point(rec: int) -> void:
 	s.eroi.hero_reset()   # prima dei cambi: un lupo mannaro torna com'era prima che un altro giocatore prenda il suo posto (loadOpp scrive in p.s)
 	rest_players()
 	use_lines(rec)
+	if g.mixed:   # Mixed (solo app): a ogni meta tutte e due le squadre con il rapporto giusto
+		s.rose.set_lineup(s.rose.lineup_ids())
+		s.rose.opp_rapporto()
 	for p in t[0]:
 		p.m["pts"] += 1
 	for q in t[1]:

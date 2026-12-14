@@ -45,6 +45,12 @@ static func ovr() -> Dictionary:
 	return tabella("ovr")
 
 
+## Il Mixed (solo app, non c'e' nella PWA): formati (def, come LN_DEF), club (cl), giocatori (pl: [cognome, nome, eta', ruolo, Overall, 1 se donna])
+## e i posti delle rose incomplete (posti: [ruolo, Overall]). Lo genera tools/dati/mixed.py dalle liste in docs/dati/.
+static func mixed() -> Dictionary:
+	return tabella("mixed")
+
+
 ## EUCF: i club di fuori campionato, i posti per paese, i premi.
 static func europa() -> Dictionary:
 	return tabella("europa")

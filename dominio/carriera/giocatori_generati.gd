@@ -1,7 +1,7 @@
 class_name GiocatoriGenerati
 extends RefCounted
 ## I giocatori inventati (vivaio, provini, rincalzi) e i giovani che entrano in rosa. PWA: genPlayer (30-carriera/04-rosa-linee.js), boostYoung, youthFromAcademy (30-carriera/11-carriera-dinamica.js).
-## Solo i campionati maschili italiani (lnWomenNow() e' falso): i nomi sono quelli di Dati.generazione().
+## Solo i campionati maschili italiani (lnWomenNow() e' falso): i nomi sono quelli di Dati.generazione(). Nel Mixed (solo app) meta' sono ragazze.
 
 
 ## PWA: genPlayer(level,age,seedStr,potB). potB < 0 = non dato (potenziale = livello + 5..24).
@@ -17,6 +17,12 @@ static func gen_player(level: float, age: int, seed_str: String, pot_b: float = 
 	elif lk != "" and (Dati.leghe()["pool"] as Dictionary).has(lk):
 		nomi = Dati.leghe()["pool"][lk]["f"]
 		cogn = Dati.leghe()["pool"][lk]["l"]
+	var donna: bool = lk != "" and Mondo.lega_donne(lk)
+	if Mondo.lega_mixed(lk):   # Mixed (solo app): ragazzi e ragazze a meta', decisi dal seme senza aggiungere estrazioni
+		donna = Js.hash_str(seed_str + "|f") % 2 == 0
+		if donna:
+			nomi = Dati.leghe()["pool"]["IW"]["f"]
+			cogn = Dati.leghe()["pool"]["IW"]["l"]
 	var nm: String = nomi[int(floorf(rng.prossimo() * nomi.size()))]
 	var sur: String = cogn[int(floorf(rng.prossimo() * cogn.size()))]
 	var full: String = "%s %s %s%d" % [sur, nm, char(65 + Js.hash_str(seed_str) % 26), Js.hash_str(seed_str + "x") % 90 + 10]
@@ -39,7 +45,7 @@ static func gen_player(level: float, age: int, seed_str: String, pot_b: float = 
 		var gr: String = "L" if (k == "lan" or k == "buc" or k == "spa") else ("V" if k == "vis" else "F")
 		var tal: int = tl if gr == "L" else (tv if gr == "V" else tf)
 		st[k] = int(clampf(Js.arrotonda(base + scarti[k] + R.call(-5.0, 5.0)), 25.0, Progressione.cap_val(full, k, float(tal))))
-	return {"n": nm, "label": nm + " " + sur, "full": full, "sur": sur, "r": role, "age": age, "tl": tl, "tf": tf, "tv": tv, "s": st, "gen": true, "f": lk != "" and Mondo.lega_donne(lk), "trait": Tratti.trait_for(full, st, role), "dev": Tratti.dev_of(full), "sk": 0, "cond": 100, "car": null}
+	return {"n": nm, "label": nm + " " + sur, "full": full, "sur": sur, "r": role, "age": age, "tl": tl, "tf": tf, "tv": tv, "s": st, "gen": true, "f": donna, "trait": Tratti.trait_for(full, st, role), "dev": Tratti.dev_of(full), "sk": 0, "cond": 100, "car": null}
 
 
 ## Il generatore storico stabilisce gli attributi, il bacino stabilisce i nuovi tetti.
