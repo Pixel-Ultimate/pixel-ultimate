@@ -92,6 +92,8 @@ static func ach_list(sv: StatoCarriera) -> Array:
 		out.append(["usa:UW", "Campionesse d’America", "Vinci i Nationals USA Women", 1, 100])
 	elif lk == "US":
 		out.append(["usa", "Campioni d’America", "Vinci i Nationals USA", 1, 100])
+	elif lk == "UM":   # solo app
+		out.append(["usa:UM", "Campioni d’America Mixed", "Vinci i Nationals USA Mixed", 1, 100])
 	elif lk == "UK":
 		out.append(["ln:UK", "Campioni del Regno Unito", "Vinci i Nationals britannici", 1, 100])
 	elif lk == "IW":
@@ -142,6 +144,8 @@ static func valore(sv: StatoCarriera, id: String) -> int:
 			return trophy(sv, "U")
 		"usa:UW":
 			return trophy(sv, "UW")
+		"usa:UM":
+			return trophy(sv, "UM")
 	if id.begins_with("ln:"):
 		return trophy(sv, national_key(id.substr(3)))
 	return 0

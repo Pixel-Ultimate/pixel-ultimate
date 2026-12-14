@@ -20,7 +20,9 @@ static func gen_player(level: float, age: int, seed_str: String, pot_b: float = 
 	var donna: bool = lk != "" and Mondo.lega_donne(lk)
 	if Mondo.lega_mixed(lk):   # Mixed (solo app): ragazzi e ragazze a meta', decisi dal seme senza aggiungere estrazioni
 		donna = Js.hash_str(seed_str + "|f") % 2 == 0
-		if donna:
+		if donna and lk == "UM":   # USA Mixed: nomi femminili americani
+			nomi = Dati.usa()["w_fn"]
+		elif donna:
 			nomi = Dati.leghe()["pool"]["IW"]["f"]
 			cogn = Dati.leghe()["pool"]["IW"]["l"]
 	var nm: String = nomi[int(floorf(rng.prossimo() * nomi.size()))]

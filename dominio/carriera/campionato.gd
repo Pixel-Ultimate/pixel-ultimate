@@ -8,7 +8,7 @@ extends RefCounted
 static var SERIES_NAME: Dictionary = _nomi_serie()
 
 static func _nomi_serie() -> Dictionary:
-	var out: Dictionary = {"A": "Serie A", "B": "Serie B", "C": "Serie C", "U": "USA Men’s Club", "UW": "USA Women’s Club"}
+	var out: Dictionary = {"A": "Serie A", "B": "Serie B", "C": "Serie C", "U": "USA Men’s Club", "UW": "USA Women’s Club", "UM": "USA Mixed Club"}   # UM: solo app
 	var liv: Dictionary = FormatiLeghe.livelli_registrati()
 	for k in liv:
 		out[k] = str(FormatiLeghe.def(liv[k]["lk"])["cc"]) + " · " + str(liv[k]["t"]["name"])

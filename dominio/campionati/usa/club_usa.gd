@@ -1,10 +1,12 @@
 class_name ClubUsa
 extends RefCounted
-## I club del campionato USA (maschile e Women): conference, rating e forza di partenza. PWA: US_RAW, US_TEAM, US_NAMES, US_BYCONF, UW_NAMES, UW_BYCONF, usClubs, usGroups, usConfOf (35-usa/01-club-usa.js).
+## I club del campionato USA (maschile, Women e, solo app, Mixed): conference, rating e forza di partenza. PWA: US_RAW, US_TEAM, US_NAMES, US_BYCONF, UW_NAMES, UW_BYCONF, usClubs, usGroups, usConfOf (35-usa/01-club-usa.js).
+## I club Mixed (serie «UM») vengono da Dati.mixed()["us"]: [club, conference, rating USA Ultimate, forza, citta'], gia' in ordine di ranking.
 
 static var _team: Dictionary = {}
 static var _names: Array = []
 static var _w_names: Array = []
+static var _m_names: Array = []
 
 
 static func _costruisci() -> void:
@@ -32,6 +34,11 @@ static func _costruisci() -> void:
 		var c: Array = w[i]
 		_team[c[0]] = {"series": "UW", "conf": c[1], "rank": i + 1, "rating": c[2], "power": c[3]}
 		_w_names.append(c[0])
+	var m: Array = Dati.mixed().get("us", [])   # solo app
+	for i in m.size():
+		var c2: Array = m[i]
+		_team[c2[0]] = {"series": "UM", "conf": c2[1], "city": c2[4], "rank": i + 1, "rating": c2[2], "power": c2[3]}
+		_m_names.append(c2[0])
 
 
 ## PWA: US_TEAM. club -> {series («U» o «UW»), conf, city?, rank, rating, power}.
@@ -52,9 +59,20 @@ static func w_names() -> Array:
 	return _w_names
 
 
-## PWA: usClubs(lk). I club della lega («US» maschile, «UW» Women).
+## Solo app: i club USA Mixed, in ordine di ranking.
+static func m_names() -> Array:
+	_costruisci()
+	return _m_names
+
+
+## PWA: usClubs(lk). I club della lega («US» maschile, «UW» Women, «UM» Mixed solo app).
 static func clubs(lk: String) -> Array:
-	return w_names() if lk == "UW" else names()
+	return w_names() if lk == "UW" else (m_names() if lk == "UM" else names())
+
+
+## La serie (chiave di premi, trofei e nomi) di una lega USA: «U» per gli uomini, la sigla della lega per Women e Mixed.
+static func serie(lk: String) -> String:
+	return "U" if lk == "US" else lk
 
 
 ## PWA: usGroups(lk). I club per conference, nell'ordine dell'elenco.

@@ -13,8 +13,8 @@ const POOL_DONNE: String = "IW"             # nomi italiani femminili delle rose
 
 ## La rosa di un club Mixed. `seed_str`: il seme del chiamante (carriera o «qm|club»).
 static func rosa(club: String, seed_str: String, _stagione: int) -> Array:
-	var b: Dictionary = FormatiLeghe.by()[club]
-	var righe: Array = (Dati.mixed()["pl"][b["lk"]] as Dictionary).get(club, [])
+	var lk: String = Mondo.club_lega(club)   # «UM» (formato USA) o una lega Mixed del formato europeo
+	var righe: Array = (Dati.mixed()["pl"][lk] as Dictionary).get(club, [])
 	var out: Array = []
 	var donne: int = 0
 	for r in righe.slice(0, RosaLinee.SQ_MAX):
@@ -36,9 +36,9 @@ static func rosa(club: String, seed_str: String, _stagione: int) -> Array:
 		usati[str(o["label"])] = true
 	for i in mini(posti.size(), RosaLinee.SQ_MAX - out.size()):
 		var f2: bool = donne <= out.size() - donne   # il posto va al genere che ne ha meno
-		out.append(_inventato(b["lk"], club, f2, str(posti[i][0]), float(posti[i][1]), rg, usati, seed_str))
+		out.append(_inventato(lk, club, f2, str(posti[i][0]), float(posti[i][1]), rg, usati, seed_str))
 		donne += 1 if f2 else 0
-	_completa(out, donne, club, float(b["p"]), seed_str, rg, usati)
+	_completa(out, donne, lk, club, Mondo.club_lv(club), seed_str, rg, usati)
 	return RoseLega.ln_roster_names(out)
 
 
@@ -58,9 +58,8 @@ static func mancanti(uomini: int, donne: int) -> Array[bool]:
 	return out
 
 
-static func _completa(out: Array, donne: int, club: String, forza: float, seed_str: String, rg: Rng, usati: Dictionary) -> void:
+static func _completa(out: Array, donne: int, lk: String, club: String, forza: float, seed_str: String, rg: Rng, usati: Dictionary) -> void:
 	var serve: Array[bool] = mancanti(out.size() - donne, donne)
-	var lk: String = FormatiLeghe.by()[club]["lk"]
 	var handler: int = out.filter(func(o: Dictionary) -> bool: return o["r"] == "H").size()
 	for i in serve.size():
 		var ruolo: String = "H" if handler < 6 else ("D" if rg.prossimo() < 0.2 else "C")
