@@ -152,11 +152,17 @@ func test_festa_su_ogni_schermo() -> void:
 			for c in coppa.find_children("*", "Button", true, false) + coppa.find_children("*", "Label", true, false):
 				if not utile.grow(1.0).encloses((c as Control).get_global_rect()):
 					male.append("%dx%d%s: %s fuori %s" % [ris.x, ris.y, " col notch" if notch else "", (c as Control).get_class(), str((c as Control).get_global_rect())])
+			if not utile.grow(1.0).encloses(coppa._targa.get_global_rect()):
+				male.append("%dx%d%s: targa fuori %s" % [ris.x, ris.y, " col notch" if notch else "", str(coppa._targa.get_global_rect())])
+			if coppa._titolo.get_line_count() != 1:
+				male.append("%dx%d%s: titolo su %d righe" % [ris.x, ris.y, " col notch" if notch else "", coppa._titolo.get_line_count()])
+			if coppa._targa.get_global_rect().position.y < utile.position.y + 4.0:
+				male.append("%dx%d%s: targa attaccata al bordo in alto" % [ris.x, ris.y, " col notch" if notch else ""])
 			if coppa.larghezza < ScenaCoppa.LARGO_MIN or coppa.larghezza > ScenaCoppa.LARGO_MAX:
 				male.append("larghezza del disegno %d" % coppa.larghezza)
 			provate += 1
 			vp.queue_free()
 			await albero.process_frame
 	Layout.forzati = {}
-	ok("%d impaginazioni della festa: titolo, squadra e «Continua» restano nello spazio utile" % provate, male.is_empty(), "; ".join(male.slice(0, 5)))
+	ok("%d impaginazioni della festa: targa con il titolo su una riga, staccata dal bordo; titolo, squadra e «Continua» nello spazio utile" % provate, male.is_empty(), "; ".join(male.slice(0, 5)))
 	_pulisci()

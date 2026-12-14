@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Punteggio e festa del titolo**. I numeri del punteggio non si tagliano più sugli schermi in cui la barra in alto era troppo bassa (tablet e alcuni telefoni). Nella festa del titolo la scritta dei campioni scende un po' e sta in una targa con il filo d'oro, come l'insegna del titolo.
 - **Gioco di squadra**. Prima di partire, i compagni controllano le corsie e i movimenti già avviati. I cutter agili possono fintare contro una marcatura stretta. Dal livello medio il lanciatore valuta anche chi potrà ricevere il passaggio successivo. La zona distribuisce le coperture e i difensori leggono gli incroci e gli scatti in meta. Contano Visione, tratti individuali, stile della squadra e difficoltà.
 - **IA in partita**. I compagni valutano anche il lato opposto prima di un taglio corto. La scelta dipende da Visione, difficoltà e tempo di corsa. ISO e CLEAR interrompono la sequenza in corso. Lo scarico può tornare dopo un dai e vai. Il lanciatore cerca alternative entro gittata, la zona copre il cambio del marcatore e in Torneo il cambio automatico riprende dopo l’Anticipo.
 - **Cambi e difesa**. Titolari in verde, panchina in blu, energia in percentuale e riepiloghi coordinati in Rosa e Mercato. Anticipo indica la direzione dello scatto. Quando compare il cerchio dell’handblock il lanciatore non rimanda più il tiro. I tuffi automatici iniziano in piedi e anche su intercetto in meta la scivolata precede il punto.

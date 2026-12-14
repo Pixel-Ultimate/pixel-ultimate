@@ -4,6 +4,10 @@ extends RefCounted
 ## PWA: resize() in 20-ui/01-base-camera.js (PXS, VW, VH). Il buffer si disegna in una SubViewport VW x VH e si ingrandisce di PXS con filtro «nearest».
 
 const ALTEZZA_RIFERIMENTO: float = 224.0
+const BARRA_CSS: float = 28.0   # altezza della barra nera in alto in pixel logici (BAR della PWA)
+## Solo app: la barra non scende sotto i 17 pixel di gioco, cosi' i numeri grandi del punteggio (16 px, Pittore.FONT_PX["P"]) ci stanno interi.
+## Sugli schermi in cui un pixel di gioco e' grande (tablet, telefoni meno allungati) la PWA la faceva di 12 e i numeri si tagliavano sopra e sotto.
+const BARRA_MIN: int = 17
 
 
 ## Dato lo schermo in pixel fisici, restituisce {pxs, vw, vh}.
@@ -19,3 +23,9 @@ static func per_riquadro(dimensione: Vector2, scala: float) -> Dictionary:
 	var dim: Dictionary = calcola(int(Js.arrotonda(dimensione.x * s)), int(Js.arrotonda(dimensione.y * s)))
 	dim["k"] = float(dim["pxs"]) / s
 	return dim
+
+
+## PWA: BAR=Math.ceil(28*UIZ*DPR/PXS) in resize(), in pixel di gioco. `k`: unita' dell'interfaccia per pixel di gioco. Nell'app mai sotto BARRA_MIN.
+static func altezza_barra(k: float) -> int:
+	var barra: int = ceili(BARRA_CSS / k)
+	return barra if RegolePwa.solo_pwa else maxi(barra, BARRA_MIN)
