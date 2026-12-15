@@ -194,8 +194,9 @@ func _disegna() -> void:
 		note.add_theme_constant_override("separation", 0)
 		note.custom_minimum_size = Vector2(260, 0)
 		note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		for testo in [str(Forza.CAR_DIFF[bozza["diff"]]["txt"]), "Potrai cambiarla quando vuoi da Impostazioni › Carriera."]:
-			var nota: Label = TemaPixel.etichetta(testo, 17, TemaPixel.MUTE)
+		var piccola: String = "Potrai cambiarla quando vuoi da Impostazioni › Carriera."
+		for testo in [str(Forza.CAR_DIFF[bozza["diff"]]["txt"]), piccola]:
+			var nota: Label = TemaPixel.etichetta(testo, 14 if testo == piccola else 17, TemaPixel.MUTE)   # la descrizione si legge per prima, il promemoria e' piu' piccolo
 			nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			note.add_child(nota)
 		riga.add_child(note)

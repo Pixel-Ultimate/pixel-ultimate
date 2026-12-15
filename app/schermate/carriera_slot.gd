@@ -66,6 +66,9 @@ func _scheda(n: int, info: Dictionary, in_uso: bool) -> Control:
 	tasti.add_theme_constant_override("v_separation", 8)
 	if info.is_empty():
 		col.add_child(TemaPixel.etichetta("Vuoto", 20, TemaPixel.MUTE))
+		var libero: Label = TemaPixel.etichetta("Qui puoi allenare un'altra squadra, senza toccare le altre carriere.", 16, TemaPixel.MUTE)   # solo app: lo slot vuoto spiega a che serve
+		libero.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col.add_child(libero)
 		var nuova: Button = _tasto("Nuova carriera", "sec")
 		nuova.name = "nuova_%d" % n
 		nuova.pressed.connect(func() -> void: _nuova(n))

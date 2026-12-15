@@ -145,6 +145,13 @@ func _testata_rosa(sv: StatoCarriera) -> Control:
 		var avviso := TemaPixel.etichetta(Traduttore.tr_testo("%d in doppia linea · −%d e fatica x2") % [doppi, int(RoseSim.DBL_PEN)], 14, RiquadriCasa.ARANCIO)
 		avviso.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		riga.add_child(avviso)
+	if sv.squad.any(func(g: Dictionary) -> bool: return Contratti.in_scadenza(g)):   # solo app: il «!» rosso sulle carte senza spiegazione (era solo nel suggerimento al tocco)
+		var segno: Label = TemaPixel.etichetta("!", 17, TemaPixel.BAD, true)
+		segno.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		riga.add_child(segno)
+		var perche: Label = TemaPixel.etichetta("Contratto in scadenza", 14, TemaPixel.MUTE)
+		perche.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		riga.add_child(perche)
 	var consigliate: Button = TemaPixel.pulsante("Linee consigliate", "sec")
 	consigliate.add_theme_font_size_override("font_size", 16)
 	consigliate.pressed.connect(func() -> void:
