@@ -12,6 +12,10 @@ static func cap_val(nome: String, k: String, t: float) -> float:
 # Le funzioni valgono per un giocatore in campo (GiocatoreSim) e per la scheda di una rosa (Dictionary): si leggono i campi con get().
 
 const POT_W: Array = [9, 5, 3, 0]
+## Solo app (revisione di dicembre 2026, docs/DIFFERENZE-NOTE.md): `pot_x` e' l'Overall con TUTTE le statistiche al massimo, ma la crescita rallenta salendo di livello (lvl_f) e finisce verso i 28-30 anni:
+## in 7 stagioni, simulando 600 giovani, chi gioca sempre realizza in mediana il 42% del margine e gli altri club il 33%. La forbice mostrata parte quindi da una quota del margine
+## (secondo l'eta': ai piu' giovani resta piu' tempo) e non da tutto: cosi' contiene circa due casi su tre e i talenti tardivi la superano.
+const POT_FRENATA: Array = [[20, 0.5], [23, 0.4], [99, 0.35]]   # [eta' massima, quota del margine che si mostra]
 const XP_STAT: Dictionary = {"lan": ["lan"], "spa": ["spa"], "buc": ["buc"], "dif": ["dif"], "sal": ["sal"], "tuf": ["tuf"], "sca": ["sca", "agi"], "vel": ["vel"], "vis": ["vis"], "pre": ["pre"],
 	"mk": ["dif", "agi"], "cut": ["sca", "vel", "agi"], "rst": ["vis", "lan"], "res": ["res"]}
 const XP_RATE: float = 0.0228   # punti statistica per punto esperienza (a 24-27 anni, crescita normale): circa 0,65 punti a partita
@@ -77,13 +81,24 @@ static func pot_x(x: Variant) -> float:
 	return now + (top - now) * grow_left(x.get("age"))
 
 
+## Solo app: la quota del margine di crescita che si mostra nella forbice (POT_FRENATA).
+static func _frenata(eta: float) -> float:
+	for f: Array in POT_FRENATA:
+		if eta <= float(f[0]):
+			return float(f[1])
+	return float(POT_FRENATA[POT_FRENATA.size() - 1][1])
+
+
 ## PWA: potRange(x). L'intervallo del potenziale che si conosce (si stringe con l'osservazione: sk).
 static func pot_range(x: Variant) -> Array:
 	var sk: Variant = x.get("sk")
 	var w: float = Js.arrotonda(POT_W[int(clampf(1.0 if sk == null else float(sk), 0.0, 3.0))] * clampf(grow_left(x.get("age")) * 1.4, 0.25, 1.0))
 	var v: float = pot_x(x)
-	if not RegolePwa.solo_pwa and x.get("cap_sviluppo") is Dictionary and v > Overall.ovr_x(_vista(x)) + 1.0:
-		w = maxf(3.0, w)
+	if not RegolePwa.solo_pwa:
+		var ora: float = Overall.ovr_x(_vista(x))
+		if x.get("cap_sviluppo") is Dictionary and v > ora + 1.0:
+			w = maxf(3.0, w)
+		v = ora + (v - ora) * _frenata(float(x.get("age", 25)))
 	var h: int = Js.hash_str("pot|" + _nome(x))
 	if w == 0.0:
 		return [Js.arrotonda(v), Js.arrotonda(v)]

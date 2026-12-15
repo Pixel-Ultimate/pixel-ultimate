@@ -115,9 +115,21 @@ static func fac_total_cost(lv: int) -> int:
 	return t
 
 
+## Solo app (revisione di dicembre 2026): in Serie A, dopo 2-3 stagioni, tutte le strutture erano gia' al massimo e la cassa cresceva senza uno scopo (simulazione: da 188 a 3530 crediti in 8 anni).
+## Prezzo e manutenzione delle strutture seguono il peso della serie (SR_K: C 1, B 1,3, A 1,65): FAC_SERIE ne amplifica lo scarto da 1, cosi' in A costano 2,5 volte, in B 1,7, in C come prima.
+const FAC_SERIE: float = 2.3
+
+
+## Il moltiplicatore di prezzo e manutenzione delle strutture per la serie (1 nelle regole della PWA).
+static func fac_k(sv: StatoCarriera) -> float:
+	if RegolePwa.solo_pwa:
+		return 1.0
+	return maxf(1.0, 1.0 + (float(SR_K.get(sv.sr, 1.0)) - 1.0) * FAC_SERIE)   # mai meno che in Serie C
+
+
 ## PWA: facUpkeep(next) (30-carriera/11-carriera-dinamica.js). La manutenzione a partita di centro sportivo e vivaio (`next`: la struttura che si sta per migliorare).
 static func fac_upkeep(sv: StatoCarriera, next: String = "") -> int:
-	return int(Js.arrotonda(float(sv.fac_lv("camp") + sv.fac_lv("viv") + (1 if next == "camp" or next == "viv" else 0)) * 0.2))
+	return int(Js.arrotonda(float(sv.fac_lv("camp") + sv.fac_lv("viv") + (1 if next == "camp" or next == "viv" else 0)) * 0.2 * fac_k(sv)))
 
 
 ## PWA: facCost(k). Prezzo del prossimo livello della struttura (0 se non esiste o e' al massimo).
@@ -125,7 +137,7 @@ static func fac_cost(sv: StatoCarriera, k: String) -> int:
 	if not FAC.has(k):
 		return 0
 	var lv: int = sv.fac_lv(k)
-	return FAC_PRICES[lv] if lv < FAC_PRICES.size() else 0
+	return int(Js.arrotonda(float(FAC_PRICES[lv]) * fac_k(sv))) if lv < FAC_PRICES.size() else 0
 
 
 ## PWA: facRecovery(). Condizione recuperata in piu' a settimana grazie al centro sportivo.

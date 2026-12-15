@@ -5,8 +5,8 @@ extends RefCounted
 const ETA_MINIMA: int = 19
 const ETA_MASSIMA: int = 25
 const PUNTI_MINIMI: float = 40.0
-const SOGLIA: float = 0.45
-const PROBABILITA_BASE: float = 0.40
+const SOGLIA: float = 0.32
+const PROBABILITA_BASE: float = 0.70
 const BONUS_VIVAIO: float = 0.05
 const LIMITE_APERTURE: int = 2
 const MARGINE_OVR: float = 4.0

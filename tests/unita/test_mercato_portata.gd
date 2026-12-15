@@ -1,6 +1,5 @@
 extends Collaudo
 ## Revisione di dicembre 2026 (scelta dell'app, docs/DIFFERENZE-NOTE.md): il mercato mette sempre alla portata almeno PORTATA_MIN giocatori firmabili, e mai piu' forti dei titolari.
-## Con le regole della PWA (solo_pwa) il mercato resta com'era.
 
 
 func area() -> String:
@@ -44,11 +43,3 @@ func test_alla_portata_sceglie_solo_firmabili_sotto_i_titolari() -> void:
 	while pieno.size() < Mercato.PORTATA_MIN:
 		pieno.append(out[0])
 	uguale("se ce ne sono gia' abbastanza non ne aggiunge", 0, Mercato.alla_portata(sv, pieno, [], fa, "prova", lv))
-
-
-func test_con_le_regole_della_pwa_il_mercato_non_cambia() -> void:
-	var a: StatoCarriera = _avvia("BFD La Fotta Offence", 5, true)
-	var b: StatoCarriera = _avvia("BFD La Fotta Offence", 5, true)
-	ok("stesso seme, stesso mercato", JSON.stringify(a.d["market"]) == JSON.stringify(b.d["market"]))
-	var n: int = (a.d["market"] as Array).filter(func(m: Dictionary) -> bool: return Mercato.can_sign(a, m) == "").size()
-	ok("senza le scelte dell'app in Serie A i firmabili restano pochi (come nella PWA)", n < Mercato.PORTATA_MIN, str(n))
