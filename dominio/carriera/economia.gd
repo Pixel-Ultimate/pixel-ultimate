@@ -33,7 +33,7 @@ const FAC_RECOVERY: Array[int] = [0, 0, 1, 1, 2, 3]
 ## PWA: priceOf(o). Il prezzo di un giocatore: Overall, margine di crescita, eta'.
 static func price_of(o: Dictionary) -> int:
 	var v: float = Overall.ovr_x(o)
-	var pr: Array = Progressione.pot_range(o)
+	var pr: Array = Progressione.pot_range(o, false)   # il valore non dipende dalla forbice frenata che si mostra
 	var pm: float = (float(pr[0]) + float(pr[1])) / 2.0
 	var base: float = maxf(0.0, v - 34.0)
 	var eta: float = 1.25 if o["age"] <= 21 else (0.55 if o["age"] >= 31 else 1.0)

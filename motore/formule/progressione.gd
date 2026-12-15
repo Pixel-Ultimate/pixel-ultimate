@@ -90,7 +90,8 @@ static func _frenata(eta: float) -> float:
 
 
 ## PWA: potRange(x). L'intervallo del potenziale che si conosce (si stringe con l'osservazione: sk).
-static func pot_range(x: Variant) -> Array:
+## `frenata` (solo app): la forbice mostrata parte dalla quota del margine che di solito si realizza; il prezzo (Economia.price_of) la chiede senza, cosi' i valori di mercato non cambiano.
+static func pot_range(x: Variant, frenata: bool = true) -> Array:
 	var sk: Variant = x.get("sk")
 	var w: float = Js.arrotonda(POT_W[int(clampf(1.0 if sk == null else float(sk), 0.0, 3.0))] * clampf(grow_left(x.get("age")) * 1.4, 0.25, 1.0))
 	var v: float = pot_x(x)
@@ -98,7 +99,8 @@ static func pot_range(x: Variant) -> Array:
 		var ora: float = Overall.ovr_x(_vista(x))
 		if x.get("cap_sviluppo") is Dictionary and v > ora + 1.0:
 			w = maxf(3.0, w)
-		v = ora + (v - ora) * _frenata(float(x.get("age", 25)))
+		if frenata:
+			v = ora + (v - ora) * _frenata(float(x.get("age", 25)))
 	var h: int = Js.hash_str("pot|" + _nome(x))
 	if w == 0.0:
 		return [Js.arrotonda(v), Js.arrotonda(v)]

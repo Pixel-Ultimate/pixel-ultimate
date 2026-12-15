@@ -49,7 +49,7 @@ func test_bonus_condizionato_e_persistente() -> void:
 	for i: int in 500:
 		var candidato: String = "prospetto-%d" % i
 		var tiro: float = Rng.da_testo("apertura|%s|1" % candidato).prossimo()
-		if tiro >= 0.40 and tiro < 0.45:
+		if tiro >= ProvePotenziale.PROBABILITA_BASE and tiro < ProvePotenziale.PROBABILITA_BASE + ProvePotenziale.BONUS_VIVAIO:
 			nome = candidato
 			break
 	var base: Dictionary = _giocatore(nome)

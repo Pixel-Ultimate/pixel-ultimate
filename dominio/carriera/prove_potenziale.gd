@@ -5,6 +5,8 @@ extends RefCounted
 const ETA_MINIMA: int = 19
 const ETA_MASSIMA: int = 25
 const PUNTI_MINIMI: float = 40.0
+# Revisione di dicembre 2026: soglia 0,45 -> 0,32 e probabilita' 0,40 -> 0,70. In 7 stagioni simulate (Serie A e B) i giovani con un'apertura salgono dall'1,8-2,8% al 5,3-5,9%:
+# i talenti tardivi restano rari, ma si vedono.
 const SOGLIA: float = 0.32
 const PROBABILITA_BASE: float = 0.70
 const BONUS_VIVAIO: float = 0.05
