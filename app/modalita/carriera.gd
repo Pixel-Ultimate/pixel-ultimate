@@ -46,6 +46,27 @@ static func nuova(nome: String, slot_n: int, coach: Variant = null, diff: String
 	salva()
 
 
+## Comincia la nuova stagione senza fermare lo schermo: il calcolo (rinnovi, ritiri, crescita, mercato del computer: logica pura) gira in un thread mentre un velo mostra
+## «Prepariamo la nuova stagione…». Il salvataggio resta sul thread principale: durante il calcolo il gancio `salva` e' spento e chi chiama salva a lavoro finito.
+## Ritorna true se la stagione e' cominciata. Prima del thread, con le schermate bloccate dal velo, nessuno legge lo stato mentre cambia.
+static func nuova_stagione(albero: SceneTree) -> bool:
+	if not attiva():
+		return false
+	var velo: VeloAttesa = VeloAttesa.apri(albero, "Prepariamo la nuova stagione")
+	var gancio_salva: Callable = ctx.salva
+	ctx.salva = Callable()
+	var esito: Array = [false]
+	var stato: StatoCarriera = sv
+	var contesto: ContestoCarriera = ctx
+	var compito: int = WorkerThreadPool.add_task(func() -> void: esito[0] = GiroStagione.new_season(stato, contesto), false, "nuova stagione")
+	while not WorkerThreadPool.is_task_completed(compito):
+		await albero.process_frame
+	WorkerThreadPool.wait_for_task_completion(compito)
+	contesto.salva = gancio_salva
+	velo.chiudi()
+	return esito[0]
+
+
 ## Cambia la difficolta' a carriera in corso (scelta dell'app, docs/DIFFERENZE-NOTE.md): vale dalla prossima partita, perche' il motore la legge a ogni partita.
 ## Per i Riconoscimenti si ricorda la piu' bassa giocata nella stagione (`diffMin`): chi gioca in Facile e alza a Estremo prima della finale
 ## prende il riconoscimento del Facile. Prima della prima giornata la stagione non e' ancora cominciata e conta solo la nuova.

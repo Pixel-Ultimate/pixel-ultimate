@@ -13,9 +13,10 @@ static func pulsante_avanti(sv: StatoCarriera, ridisegna: Callable) -> Button:
 	avanti.custom_minimum_size.y = 54.0
 	avanti.add_theme_font_size_override("font_size", 23)
 	avanti.pressed.connect(func() -> void:
+		avanti.disabled = true   # un solo tocco: la nuova stagione richiede qualche istante
 		if europa:
 			Eucf.open_season_europe(sv, CarrieraApp.ctx)
-		elif GiroStagione.new_season(sv, CarrieraApp.ctx):
+		elif await CarrieraApp.nuova_stagione(avanti.get_tree()):
 			CarrieraApp.messaggio = "Comincia la stagione %d." % sv.season
 		CarrieraApp.salva()
 		ridisegna.call())

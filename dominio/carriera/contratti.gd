@@ -9,7 +9,8 @@ extends RefCounted
 ##   - chi arriva a fine contratto senza rinnovo se ne va a parametro zero e finisce tra gli svincolati del mercato.
 ## L'aumento sta in `p.rinn` (quota in piu' sullo stipendio dell'Overall, Economia.wage_of): a ogni rinnovo si rinegozia da capo, non si somma
 ## a quello di prima (lo stipendio segue gia' l'Overall), cosi' un veterano puo' anche guadagnare meno e il monte stipendi non cresce senza limite. Nei salvataggi vecchi i due campi mancano:
-## `anni()` assegna una durata riproducibile dal nome, cosi' i contratti non scadono tutti insieme.
+## `anni()` assegna una durata riproducibile dal nome, cosi' i contratti non scadono tutti insieme (alla prima stagione ne scade circa uno su quattro, mai piu' del 30%).
+## Se la rosa resta sotto il minimo dopo ritiri e scadenze, entrano ragazzi dal vivaio (`completa_rosa`) invece di tenere per forza i veterani; dai 40 anni il ritiro annunciato non si rimanda piu'.
 
 const ANNI_MAX: int = 4
 const AUMENTO_BASE: float = 0.05   # quanto chiede chiunque per rinnovare
@@ -35,6 +36,10 @@ const PESO_RISERVA: float = 0.4   # in meno, dai 26 anni, se non e' tra i 7 migl
 const PESO_PANCHINA: float = 0.3   # e ancora, dai 26 anni, se gioca quasi mai (impiego sotto IMPIEGO_SPAZIO)
 const ETA_DUE_ANNI_MAX: int = 35   # da qui un contratto e' di 2 stagioni al massimo
 const ETA_UN_ANNO_MAX: int = 38   # da qui di una sola
+const SCADENZE_PRIMO_ANNO: float = 0.27   # contratti iniziali: la quota che scade alla fine della prima stagione (gli altri durano da 2 stagioni alla durata dell'eta')
+const SCADENZE_MAX: float = 0.30   # e il massimo assoluto per squadra: oltre, i migliori in eccesso passano a 2 stagioni
+const ETA_RITIRO_FORZATO: int = 40   # da questa eta' chi ha annunciato il ritiro lascia anche se la rosa e' corta (poi la completa il vivaio)
+const ETA_TRATTENUTO_MAX: int = 33   # a rosa corta si trattengono per forza solo i giocatori in scadenza fino a questa eta'
 
 
 ## La durata di partenza per l'eta', in stagioni e con la virgola (CURVA_ETA): i giovani si legano di piu', i veterani sempre meno, ma gradualmente.
@@ -97,8 +102,37 @@ static func durata_per(sv: StatoCarriera, p: Dictionary) -> int:
 ## tra 1 e la durata dell'eta' (almeno 2: altrimenti tutti i veterani scadrebbero insieme alla prima stagione).
 static func anni(p: Dictionary) -> int:
 	if p.get("ctr") == null:
-		p["ctr"] = 1 + int(Js.hash_str("%s|contratto" % str(p.get("full", ""))) % maxi(2, durata(int(p.get("age", 25)))))
+		p["ctr"] = _anni_iniziali(p)
 	return int(p["ctr"])
+
+
+## Il contratto di chi non ne ha ancora uno: dal nome, senza estrazioni. SCADENZE_PRIMO_ANNO dei giocatori scade subito, gli altri da 2 stagioni al massimo dell'eta'
+## (almeno 2, altrimenti tutti i veterani scadrebbero insieme).
+static func _anni_iniziali(p: Dictionary) -> int:
+	var tetto: int = maxi(2, durata(int(p.get("age", 25))))
+	var h: float = float(Js.hash_str("%s|contratto" % str(p.get("full", ""))) % 1000) / 1000.0
+	if h < SCADENZE_PRIMO_ANNO:
+		return 1
+	return 2 + mini(tetto - 2, int(floorf((h - SCADENZE_PRIMO_ANNO) / (1.0 - SCADENZE_PRIMO_ANNO) * float(tetto - 1))))
+
+
+## All'inizio di una carriera: assegna i contratti a chi non li ha e, se troppi scadono alla prima stagione (oltre SCADENZE_MAX della rosa), porta i migliori in eccesso
+## a 2 stagioni. Senza questo, una rosa «sfortunata» perdeva meta' squadra alla prima estate. Idempotente: tocca solo chi non ha ancora `ctr`.
+static func assegna_iniziali(sv: StatoCarriera) -> void:
+	if RegolePwa.solo_pwa:
+		return
+	var nuovi: Array = sv.squad.filter(func(p: Dictionary) -> bool: return p.get("ctr") == null)
+	if nuovi.is_empty():
+		return
+	for p in nuovi:
+		anni(p)
+	var scadono: Array = nuovi.filter(func(p: Dictionary) -> bool: return int(p["ctr"]) <= 1)
+	var eccesso: int = scadono.size() - int(ceilf(SCADENZE_MAX * float(sv.squad.size())))
+	if eccesso <= 0:
+		return
+	scadono = Js.ordina_stabile(scadono, func(a: Dictionary, b: Dictionary) -> float: return Overall.ovr_x(b) - Overall.ovr_x(a))
+	for i in eccesso:
+		scadono[i]["ctr"] = 2
 
 
 static func in_scadenza(p: Dictionary) -> bool:
@@ -230,7 +264,8 @@ static func dopo_partita(sv: StatoCarriera) -> void:
 
 
 ## A fine stagione (GiroStagione.new_season, dopo i ritiri): chi era in scadenza se ne va tra gli svincolati, gli altri hanno un anno in meno.
-## Se la rosa scenderebbe sotto il minimo, i migliori restano un'altra stagione alle condizioni che chiedono (con un avviso).
+## Se la rosa scenderebbe sotto il minimo, i migliori fino a ETA_TRATTENUTO_MAX anni restano un'altra stagione alle condizioni che chiedono (con un avviso);
+## gli altri se ne vanno e i posti li riempie `completa_rosa`.
 static func fine_stagione(sv: StatoCarriera) -> void:
 	if RegolePwa.solo_pwa:
 		return
@@ -238,7 +273,7 @@ static func fine_stagione(sv: StatoCarriera) -> void:
 	var restano: int = sv.squad.size() - scaduti.size()
 	var via: Array = []
 	for p in scaduti:
-		if restano < RosaLinee.SQ_MIN:
+		if restano < RosaLinee.SQ_MIN and int(p.get("age", 0)) <= ETA_TRATTENUTO_MAX:
 			restano += 1
 			p["rinn"] = AUMENTO_BASE
 			p["ctr"] = 2
@@ -262,3 +297,74 @@ static func fine_stagione(sv: StatoCarriera) -> void:
 	VitaGiocatori.leave_squad(sv, via.map(func(p: Dictionary) -> String: return p["full"]))
 	sv.mor = clampf(sv.mor - 2.0 * titolari, 0.0, 100.0)
 	Notizie.alert_add(sv, "bye", "Contratti scaduti: %s %s la squadra a parametro zero." % [_nomi(via), "lasciano" if via.size() > 1 else "lascia"], {"imp": titolari > 0})
+
+
+## Dopo ritiri e scadenze: se la rosa e' sotto il minimo, entrano ragazzi dal vivaio (come i provini) finche' non si torna a SQ_MIN. Ritorna quanti. Le estrazioni usano il caso
+## del contesto ma solo quando serve, quindi le carriere con la rosa a posto non cambiano.
+static func completa_rosa(sv: StatoCarriera, ctx: ContestoCarriera) -> int:
+	if RegolePwa.solo_pwa:
+		return 0
+	var n: int = 0
+	while sv.squad.size() < RosaLinee.SQ_MIN and n < RosaLinee.SQ_MIN:
+		if GiocatoriGenerati.youth_from_academy(sv, ctx, "prov") == null:
+			break
+		n += 1
+	if n > 0:
+		Notizie.alert_add(sv, "ok", "La rosa era sotto il minimo: %d %s dal vivaio %s in squadra." % [n, "ragazzi" if n > 1 else "ragazzo", "entrano" if n > 1 else "entra"], {"imp": true})
+	return n
+
+
+## I giocatori da rinnovare adesso: in scadenza (ultima stagione) o con la richiesta spontanea ancora aperta; non chi ha deciso di ritirarsi.
+static func da_rinnovare(sv: StatoCarriera) -> Array:
+	if RegolePwa.solo_pwa:
+		return []
+	var lista: Array = sv.squad.filter(func(p: Dictionary) -> bool: return (in_scadenza(p) or richiesta_aperta(sv, p)) and int(p.get("ret", 0)) != 1)
+	return Js.ordina_stabile(lista, func(a: Dictionary, b: Dictionary) -> float: return Overall.ovr_x(b) - Overall.ovr_x(a))
+
+
+## Conviene rinnovarlo? Accetta di rinnovare e: e' tra i 14 migliori (quelli pagati per intero) senza essere in calo se non e' tra i 7 titolari, oppure e' un giovane (fino a 23 anni)
+## con almeno 5 punti di margine da crescere.
+static func consigliato(sv: StatoCarriera, p: Dictionary) -> bool:
+	if not bool(richiesta(sv, p)["ok"]):
+		return false
+	var posto: int = _posto(sv, p)
+	if Tendenza.verso(p) < 0 and posto >= 7:
+		return false
+	if posto < Economia.WAGE_FULL:
+		return true
+	return int(p.get("age", 99)) <= 23 and Progressione.pot_x(p) - Overall.ovr_x(p) >= 5.0
+
+
+## Quanto cambierebbe il monte stipendi a partita rinnovando tutti i consigliati, senza toccare nulla: {n, prima, dopo, fino_fine, nomi}. `partite`: quelle che restano (Bilancio.budget_forecast).
+static func anteprima_consigliati(sv: StatoCarriera, partite: int) -> Dictionary:
+	var prima: float = Economia.wage_season(sv.squad) / 15.0
+	var scelti: Array = da_rinnovare(sv).filter(func(q: Dictionary) -> bool: return consigliato(sv, q))
+	var vecchi: Array = []
+	var nomi: Array = []
+	for p in scelti:
+		var r: Dictionary = richiesta(sv, p)
+		vecchi.append(p.get("rinn"))
+		p["rinn"] = float(r["aumento"])
+		nomi.append(Notizie.pname(p))
+	var dopo: float = Economia.wage_season(sv.squad) / 15.0
+	for i in scelti.size():
+		if vecchi[i] == null:
+			scelti[i].erase("rinn")
+		else:
+			scelti[i]["rinn"] = vecchi[i]
+	return {"n": scelti.size(), "prima": prima, "dopo": dopo, "fino_fine": (dopo - prima) * float(partite), "nomi": nomi}
+
+
+## Rinnova in un colpo tutti i consigliati. Ritorna {n: quanti, prima, dopo: monte stipendi a partita, nomi}.
+static func rinnova_consigliati(sv: StatoCarriera) -> Dictionary:
+	var prima: float = Economia.wage_season(sv.squad) / 15.0
+	var nomi: Array = []
+	for p in da_rinnovare(sv).filter(func(q: Dictionary) -> bool: return consigliato(sv, q)):
+		var r: Dictionary = richiesta(sv, p)
+		if not bool(r["ok"]):
+			continue
+		p["ctr"] = anni(p) + int(r["anni"])
+		p["rinn"] = float(r["aumento"])
+		sv.mor = clampf(sv.mor + (1.0 if importante(sv, p) else 0.0), 0.0, 100.0)
+		nomi.append(Notizie.pname(p))
+	return {"n": nomi.size(), "prima": prima, "dopo": Economia.wage_season(sv.squad) / 15.0, "nomi": nomi}
