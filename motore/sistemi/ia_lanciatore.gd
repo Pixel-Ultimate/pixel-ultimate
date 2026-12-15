@@ -161,7 +161,7 @@ func ai_pick(th: GiocatoreSim, refine: bool = false) -> Dictionary:
 			sc += 3.0
 		# Una linea chiusa manualmente pesa anche se il marcatore è già vicino al lanciatore.
 		var difensore: GiocatoreSim = g.ctrl
-		if pp == 1 and s.ia_def.copre_linea(difensore):
+		if pp == 1 and difensore != null and (s.ia_def.copre_linea(difensore) or s.ia_def.in_anticipo(difensore)):
 			var lungo: float = ((difensore.x - th.x) * dx + (difensore.y - th.y) * dy) / dist
 			if lungo > Intercetti.LANE_END and lungo < dist:
 				var laterale: float = absf((difensore.x - th.x) * dy - (difensore.y - th.y) * dx) / dist
