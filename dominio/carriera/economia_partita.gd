@@ -3,8 +3,7 @@ extends RefCounted
 ## L'economia di una partita: dove si gioca, spettatori, biglietti, premio vittoria, trasferta, conto della giornata, registro e conti in rosso.
 ## PWA: ECO_REF, ecoPeers, w16, ecoK, wOv, ecoCurve, ECO, venueAlt, venueOf, phaseImp, oppPowOf, STAD_SEATS, stadCap, stadRentYear, stadiumRent, tixPrice, interestOf, attendance, demandExp, winBonus,
 ## travelCost, matchMoney, ledgerAdd, perfScore, bonusRoll, redLimit, redPen, redUpdate, redFire, econAfterMatch (30-carriera/26-economia-partita.js).
-## Solo il campionato italiano. oppPowOf non conosce ancora le squadre dell'EUCF (euPowOf, tappa M9). redFire: le offerte di lavoro (firedOffers) usano i club di tutte le leghe e arrivano con la tappa M9
-## (qui l'elenco resta vuoto: l'avviso e lo stato «esonerato» sono quelli della PWA). Il giocatore premiato da bonusRoll si prepara come imprevisto (SV.evt): testo, scelta ed effetto sono in `Dinamica`.
+## Vale per tutte le leghe: `opp_pow_of` conosce le squadre dell'EUCF (`Eucf.eu_pow_of`) e le offerte di lavoro dopo l'esonero (`fired_offers`) usano i club di tutte le leghe (`Mondo.all_clubs`). Il giocatore premiato da bonusRoll si prepara come imprevisto (SV.evt): testo, scelta ed effetto sono in `Dinamica`.
 
 const ECO_REF: Array = [[84.0, 1.0], [253.0, 1.3], [511.0, 1.65]]
 const ECO_RS: int = 16
