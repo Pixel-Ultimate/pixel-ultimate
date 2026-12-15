@@ -23,6 +23,19 @@ static func sp_base(sv: StatoCarriera, ctx: ContestoCarriera) -> float:
 	return EconomiaPartita.eco_k(sv, ctx) * (4.0 + 0.06 * float(int(sv.rep)))
 
 
+## Quota fissa comune ai tre sponsor nelle serie con ingaggi elevati.
+## Si usa il costo delle altre rose già calcolato da eco_k. Più pubblico
+## ha il club, meno integrazione serve. Il contratto resta fisso per l'anno.
+static func quota_lega(sv: StatoCarriera, ctx: ContestoCarriera) -> int:
+	if RegolePwa.solo_pwa or sv.d.get("sr") == null:
+		return 0
+	EconomiaPartita.eco_k(sv, ctx)
+	var costo: float = float(ctx.eco_kc.get("stipendi_rivali", 0.0))
+	var quota: float = clampf((costo - 10.0) * 0.56, 0.0, 17.0)
+	var fattore: float = clampf((120.0 - Tifosi.fans_of(sv)) / 70.0, 0.35, 1.0)
+	return int(Js.arrotonda(quota * fattore))
+
+
 ## PWA: lc1(s). Minuscola solo la prima lettera.
 static func lc1(s: String) -> String:
 	return s.left(1).to_lower() + s.substr(1)
@@ -78,6 +91,7 @@ static func sp_offer(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 	if not (b is Dictionary) or (sp is Dictionary and sp.get("y") == sv.season and sp.get("off")):
 		return
 	var base: float = sp_base(sv, ctx)
+	var quota: int = quota_lega(sv, ctx)
 	var R: Rng = Rng.new(Js.hash_str("%s|spn|%d" % [Js.stringa(sv.d.get("seed")), sv.season]))
 	var pool: Array = SP_NAMES.duplicate()
 	var off: Array = []
@@ -94,7 +108,7 @@ static func sp_offer(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 				obj["reward"] -= obj["titleReward"]
 			if not us and int(obj["tgt"]) == 1:
 				obj["title"] = 1
-		off.append({"k": k, "name": name, "fix": maxi(2, int(Js.arrotonda(base * float(S["fix"])))), "obj": obj})
+		off.append({"k": k, "name": name, "fix": quota + maxi(2, int(Js.arrotonda(base * float(S["fix"])))), "obj": obj})
 	sv.d["sp"] = {"y": sv.season, "off": off, "k": null, "name": "", "fix": off[1]["fix"]}
 
 
@@ -116,7 +130,7 @@ static func sp_default(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 	if not (sv.d.get("obj") is Dictionary):
 		return
 	var R: Rng = Rng.new(Js.hash_str("%s|spn|%d" % [Js.stringa(sv.d.get("seed")), sv.season]))
-	sv.d["sp"] = {"y": sv.season, "off": null, "k": "bal", "name": SP_NAMES[int(floorf(R.prossimo() * SP_NAMES.size()))], "fix": maxi(2, int(Js.arrotonda(sp_base(sv, ctx))))}
+	sv.d["sp"] = {"y": sv.season, "off": null, "k": "bal", "name": SP_NAMES[int(floorf(R.prossimo() * SP_NAMES.size()))], "fix": quota_lega(sv, ctx) + maxi(2, int(Js.arrotonda(sp_base(sv, ctx))))}
 
 
 ## PWA: spTxt().

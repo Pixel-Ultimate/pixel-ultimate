@@ -23,15 +23,14 @@ func test_dal_titolo_vinto_alla_schermata() -> void:
 	CarrieraApp.chiudi()
 	CarrieraApp.nuova("BFD La Fotta Offence", 1, null, "hard")
 	var sv: StatoCarriera = CarrieraApp.sv
-	CarrieraApp.ctx.rng = Rng.new(2026)   # il seme dell'app viene dall'orologio: a «Difficile» anche la rosa imbattibile ogni tanto perdeva il titolo
+	# Si prova la registrazione di un titolo vinto, anche a Difficile.
+	CarrieraApp.ctx.vantaggio = 250.0
 	Sponsor.sp_choose(sv, 1)
-	for p in sv.squad:   # una rosa imbattibile: il titolo arriva in fondo alla stagione
-		for k in p["s"]:
-			p["s"][k] = 99.0
 	for i in 60:
 		if sv.d.get("done", false):
 			break
 		PartitaCarriera.simula(sv, CarrieraApp.ctx)
+	CarrieraApp.ctx.vantaggio = 0.0
 	var registro: Dictionary = RegistroRiconoscimenti.carica()
 	ok("vinto lo scudetto arriva il badge della Serie A alla difficolta' della carriera", registro.has("A:hard") and registro["A:hard"]["t"] == sv.team, str(registro.keys()))
 	ok("con la notizia", (sv.d.get("news", []) as Array).any(func(x: Variant) -> bool: return str(x).contains("Nuovo riconoscimento: Serie A · Difficile")))

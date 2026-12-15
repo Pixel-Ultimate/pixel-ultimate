@@ -92,7 +92,7 @@ static func eco_k(sv: StatoCarriera, ctx: ContestoCarriera) -> float:
 		lp += Forza.team_level(sv, n)
 	lp /= ns.size()
 	var me: float = Forza.squad_level(sv) if not sv.squad.is_empty() else lp
-	ctx.eco_kc = {"key": key, "v": eco_curve(W * MathJs.pow(maxf(1.0, w_ov(me) / w_ov(lp)), ECO_OWN))}
+	ctx.eco_kc = {"key": key, "stipendi_rivali": W / 15.0, "v": eco_curve(W * MathJs.pow(maxf(1.0, w_ov(me) / w_ov(lp)), ECO_OWN))}
 	return ctx.eco_kc["v"]
 
 

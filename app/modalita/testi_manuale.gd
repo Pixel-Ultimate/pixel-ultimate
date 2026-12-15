@@ -14,6 +14,26 @@ static var lette: Dictionary = {}
 
 ## Paragrafi dell'app che non sono piu' quelli della PWA (docs/DIFFERENZE-NOTE.md): il testo vecchio e quello nuovo. Le traduzioni dei nuovi stanno in dati/lingue/app.json («ricchi»).
 const PARAGRAFI_NUOVI: Dictionary = {
+	"<b>Schermata Partita</b>: il punto di partenza di ogni giornata.":
+		"<b>Schermata Partita</b>. Qui scegli se giocare o simulare. A Difficile simulare è più impegnativo nella massima serie. Prova a giocare gli incontri decisivi.",
+	"<b>Mercato</b>: 15 giocatori veri di livello vicino al tuo, rinnovati ogni 5 giornate. Vengono dalle rose che esistono: chi compri lascia la sua squadra.":
+		"<b>Mercato</b>. Le offerte cambiano ogni 5 giornate. La serie e la reputazione contano per chi accetta di venire. Nelle serie inferiori migliorare il Centro sportivo e il Vivaio aiuta ad attirare rinforzi.",
+	"<b>Allenamenti</b>: a ogni giornata una seduta di squadra e fino a 3 lavori individuali (rendono il 50% in più).":
+		"<b>Allenamenti</b>. A Facile e Medio ti alleni a ogni partita, a Difficile ogni due, a Estrema ogni tre. Puoi fare una seduta di squadra e fino a 3 lavori individuali.",
+	"<b>Strutture</b>: investi in base a ciò che serve alla squadra.":
+		"<b>Strutture</b>. I prezzi salgono con la serie. Prima di investire controlla quanto ti resta per gli stipendi.",
+	"<i>Vivaio e osservatori</i>: trova più giovani e spendi meno per osservarli.":
+		"<i>Vivaio e osservatori</i>. Trovi più giovani e spendi meno per osservarli. Fino a 21 anni chi gioca poco migliora di più in allenamento se potenzi il Vivaio.",
+	"<b>Sponsor e conti in rosso</b>":
+		"<b>Sponsor e conti in rosso</b>. Nelle serie con stipendi alti, tutte e tre le offerte includono una quota extra. Chi ha meno tifosi riceve più aiuto.",
+	"Prima di ogni partita: guarda il meteo e svuota «Questa settimana». Per cominciare con calma, parti in Facile.":
+		"Controlla «Questa settimana». A Difficile prova a giocare gli incontri decisivi.",
+	"Fai Recupero il giorno prima di una partita importante. Punta su 2-3 giovani con potenziale alto.":
+		"Alterna lavoro e Recupero. Il Vivaio aiuta chi ha meno di 22 anni e gioca poco.",
+	"Se fai spesso il tutto esaurito, valuta di ampliare le Tribune.":
+		"Prima di ampliare le strutture, controlla il saldo previsto a fine stagione.",
+	"Un giovane con potenziale alto che oggi è scarso diventa il titolare di domani: osservalo prima di decidere.":
+		"Controlla anche lo stipendio. La serie e la tua reputazione contano per chi accetta di venire.",
 	"<b>Simula meta</b>: a inizio meta, accanto a «Schemi» e «Cambi». La meta la gioca il computer anche per la tua squadra, con le stesse statistiche, la stessa fatica e gli stessi schemi, e i giocatori fanno la stessa esperienza. Non c’è nel menu di pausa.":
 		"<b>Simula meta</b>. Prima del pull il computer può simulare passaggi, recuperi e meta. In Ultimate Team giochi sempre tu.",
 	"<b>Tuffo difensivo</b>: al rallentatore si illumina il pulsante rosso del tuffo. Premilo quando il cerchio raggiunge l’anello interno. In difesa automatica puoi toccare il campo.":
