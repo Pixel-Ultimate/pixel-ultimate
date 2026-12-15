@@ -72,6 +72,30 @@ func test_bonus_condizionato_e_persistente() -> void:
 	ok("Salvataggio e trasferimento conservano tetti e valutazione già conclusa", trasferito["cap_sviluppo"] == vivaio["cap_sviluppo"] and not ProvePotenziale.valuta(trasferito, 1))
 
 
+func test_valutazione_butta_i_conteggi_ma_non_il_risultato() -> void:
+	var a: Dictionary = _giocatore("compattazione")
+	ProfiliPotenziale.prepara_riserva(a)
+	a["riserva_sviluppo"]["lan"] = mini(99, int(a["cap_sviluppo"]["lan"]) + 4)
+	_prove(a, 3, true)
+	ok("In corso di stagione i conteggi ci sono", (a["prove_sviluppo"] as Dictionary).has("blocchi") and (a["prove_sviluppo"] as Dictionary).has("allenate"))
+	var b: Dictionary = a.duplicate(true)
+	var con: bool = ProvePotenziale._valuta(b, 1)   # la valutazione senza buttare i conteggi
+	var senza: bool = ProvePotenziale.valuta(a, 1)
+	ok("Buttare i conteggi non cambia l'esito della valutazione", con == senza and a["cap_sviluppo"] == b["cap_sviluppo"] and a["aperture_sviluppo"] == b["aperture_sviluppo"])
+	var prove: Dictionary = a["prove_sviluppo"]
+	ok("Dopo la valutazione restano solo stagione e segno «chiuse»", prove == {"stagione": 1, "chiuse": true})
+	var prima: Dictionary = a.duplicate(true)
+	ProvePotenziale.partita(a, 1, 0, 50.0, 70.0, Vector3(15, 0, 0), 3)
+	ProvePotenziale.allenamento(a, 1, [{"k": "lan"}])
+	ok("Una stagione chiusa non accumula altro e non si rivaluta", a == prima and not ProvePotenziale.valuta(a, 1))
+	ProvePotenziale.partita(a, 2, 0, 50.0, 70.0, Vector3(15, 0, 0), 3)
+	ok("La stagione dopo ricomincia da una scheda nuova", (a["prove_sviluppo"] as Dictionary).has("blocchi") and int(a["prove_sviluppo"]["stagione"]) == 2)
+	var vecchio: Dictionary = _giocatore("vecchia-scheda")
+	_prove(vecchio, 0, false)
+	ProvePotenziale.valuta(vecchio, 2)
+	ok("Anche la scheda di una stagione passata mai valutata viene buttata", (vecchio["prove_sviluppo"] as Dictionary) == {"stagione": 1, "chiuse": true})
+
+
 func test_ingresso_reale_nei_campionati() -> void:
 	var club: Array = [Dati.italia()["serie"]["C"][0], Mondo.ln_clubs("BE")[0], Mondo.ln_clubs("UKW")[0], ClubUsa.names()[0], ClubUsa.w_names()[0]]
 	for nome: String in club:
