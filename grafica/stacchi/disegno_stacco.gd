@@ -23,6 +23,8 @@ var _richieste_atleti: Array = []
 var sfondo_a_parte: Callable
 ## Ridisegna il prato solo quando cambia la sua posizione in pixel o la palette.
 var prato_a_parte: Callable
+var mobile: bool = false
+var barra_separata: bool = false
 
 
 func _init(pittore: Pittore, scena: Scena, trib: TribuneStacco, camera: CameraPartita, effetti: Effetti) -> void:
@@ -62,9 +64,9 @@ func disegna_atleta(x: float, gy: float, hip: float, face: int, pose: Variant, r
 	_comandi_atleti.append([richiesta, x, gy, hip, alpha])
 
 
-func _disegna_atleti() -> void:
+func _disegna_atleti(aim: bool, tempo: float) -> void:
 	if fornitore != null:
-		fornitore.prepara(_richieste_atleti, kits)
+		fornitore.prepara(_richieste_atleti, kits, mobile and aim, tempo < 0.8)
 	for comando in _comandi_atleti:
 		if comando is Vector3i:
 			p.px(comando.x, comando.y, comando.z, 1, "rgba(255,255,255,.55)")
@@ -100,64 +102,6 @@ func _polvere(vt: float, pts: Array, u: float) -> void:
 			var y: int = _ri(q.y - 0.1 * u - (k % 3) * 0.14 * u)
 			if a > 0.4 or k % 2 != 0:
 				p.px(x, y, s, s, "#e8dfb4" if a > 0.6 else "#d4c89a")
-
-
-## PWA: drawMeter(c,w,h). La barra del tempismo: traccia scura, zone piatte, cursore bianco con contorno; sopra, istruzione o esito in una linguetta.
-func _barra(c: Dictionary, w: float, h: float) -> void:
-	var bw: int = _ri(w * 0.46)
-	var bh: int = maxi(10, _ri(h * 0.05))
-	var bx: int = _ri(w / 2.0 - bw / 2.0)
-	var by: int = _ri(h * 0.865)
-	var al: float = clampf(1.0 - (c["rt"] - 0.5) / 0.3, 0.0, 1.0) if c["phase"] == "res" else 1.0
-	if al <= 0.0:
-		return
-	p.alfa_globale = al
-	p.pbox(bx - 5, by - bh / 2.0 - 5, bw + 10, bh + 10, Pittore.OUT)
-	p.px(bx, by - bh / 2.0, bw, bh, "#2b3157")
-	var yh: float = c["hw"] + c["yw"]
-	var yx: int = _ri(bx + bw * (0.5 - yh))
-	var yw: int = _ri(bw * yh * 2.0)
-	p.px(yx, by - bh / 2.0, yw, bh, "#ffd23f")
-	var in_g: bool = absf(c["pos"] - 0.5) <= c["hw"]
-	var gx: int = _ri(bx + bw * (0.5 - c["hw"]))
-	var gw: int = _ri(bw * c["hw"] * 2.0)
-	p.px(gx, by - bh / 2.0, gw, bh, "#a8ffd0" if (in_g and not c["locked"]) else "#4fe58f")
-	p.px(bx, by - bh / 2.0, bw, 1, "rgba(255,255,255,.25)")
-	var nx: int = _ri(bx + bw * c["pos"])
-	p.px(nx - 2, by - bh / 2.0 - 5, 5, bh + 10, Pittore.OUT)
-	p.px(nx - 1, by - bh / 2.0 - 4, 3, bh + 8, "#ffd23f" if c["locked"] else "#ffffff")
-	p.alfa_globale = 1.0
-	# istruzione ed esito in una linguetta attaccata alla cornice della barra; l'esito entra come un timbro
-	var top: float = by - bh / 2.0 - 5
-	p.alfa_globale = al
-	if c["locked"] and c["spec"]["kind"] == "greatest":
-		pass   # nel Greatest niente linguetta dell'esito (Perfetto, Buono...): la scena si vede meglio
-	elif c["locked"]:
-		var age: float = c["t"] - (c["lock_t"] if c.has("lock_t") else c["t"])
-		var bonus: float = c["bonus"]
-		var qc: String = "#6dff9e" if bonus >= 1.0 else ("#ffe27a" if bonus >= 0.5 else "#ff8a8a")
-		var big: bool = age < 0.09
-		var f: String = "P" if (big or bonus >= 1.0) else "p"
-		var fh: int = 16 if f == "P" else 8
-		var q: String = String(c["quality"]).to_upper()
-		var tw: int = Pittore.ptw(q, f) + (18 if big else 12)
-		var th: int = fh + (10 if big else 7)
-		var tx: int = _ri(w / 2.0 - tw / 2.0)
-		var ty: float = top - th + (-2.0 if big else 1.0)
-		p.pbox(tx - 1, ty - 1, tw + 2, th + 2, Pittore.OUT)
-		p.pbox(tx, ty, tw, th, "#0c1330", "#ffffff" if big else qc)
-		p.ptext(q, w / 2.0, ty + _ri((th - fh) / 2.0) + (1 if f == "P" else 0), {"f": f, "c": qc, "o": false})
-	else:
-		var txt: String = "TOCCA NEL VERDE"
-		if c["spec"]["kind"] == "greatest":
-			txt = "PRENDI IL DISCO!" if c["stage"] == 1 else "LANCIA AL COMPAGNO!"
-		var tw2: int = Pittore.ptw(txt, "p") + 12
-		var tx2: int = _ri(w / 2.0 - tw2 / 2.0)
-		var ty2: float = top - 14.0
-		p.pbox(tx2 - 1, ty2 - 1, tw2 + 2, 16, Pittore.OUT)
-		p.pbox(tx2, ty2, tw2, 15, "#0c1330", "#4fe58f")
-		p.ptext(txt, w / 2.0, ty2 + 4, {"f": "p", "c": "#ffffff", "o": false})
-	p.alfa_globale = 1.0
 
 
 func _scia(P0: Vector2, P1: Vector2, E: Vector2, pd: float) -> void:
@@ -299,7 +243,7 @@ func disegna(c: Dictionary) -> void:
 		for par2 in ([["a", za, A]] if solo else [["a", za, A], ["d", zd, Dd]]):
 			var z2: Dictionary = par2[1]
 			disegna_atleta(z2["x"], gyk[par2[0]], z2["hip"], z2["fc"], z2["pose"], z2["rot"], z2["tt"], huk[par2[0]], null, false, par2[2])
-		_disegna_atleti()
+		_disegna_atleti(aim, c["t"])
 		var wz: Dictionary = jst.call(wk, ct)
 		var C: Dictionary = Atleta.held_at(wz["x"], gyk[wk], wz["hip"], wz["fc"], wz["rot"], huk[wk], "up")   # il disco arriva nella mano di chi lo tocca, nell'istante del contatto
 		var wcur: Dictionary = za if win_a else zd
@@ -374,7 +318,7 @@ func disegna(c: Dictionary) -> void:
 		for who2 in [Aa, Dd2]:
 			var dz2: Dictionary = dps["a"] if who2 == Aa else dps["d"]
 			disegna_atleta(dz2["dx"], gy_of.call(who2), dz2["hip"], 1, dz2["pose"], dz2["rot"], (SD * 11.0 + (0.0 if who2 == Aa else 1.3)) if dz2["pose"] is String and dz2["pose"] == "run" else c["t"], hu_of.call(who2), null, false, who2)
-		_disegna_atleti()
+		_disegna_atleti(aim, c["t"])
 		var Ce: Vector2
 		if win != null:
 			var zz: Dictionary = dpose.call(win, Atleta.DV_CT)
@@ -443,7 +387,7 @@ func disegna(c: Dictionary) -> void:
 			chi.t = 1 - dv.t
 			chi.look = Aspetto.make_look("comp" + str(dv.t) + dv.name, false)
 			disegna_atleta(xs2 - 1.2 * u + (0.0 if aim else vt * u * 2.2), gy + _ri(0.55 * u), 0.9, 1, "run" if rs > 0.15 else "ready", 0.0, (SD * 11.0 + 1.3) if rs > 0.15 else c["t"], u * 1.07, null, false, chi)
-		_disegna_atleti()
+		_disegna_atleti(aim, c["t"])
 		if ok:
 			var z3: Dictionary = dpose2.call(Atleta.DV_CT)
 			var ha3: Dictionary = Atleta.held_at(z3["dx"], gy, z3["hip"], 1, z3["rot"], u, z3["pose"])
@@ -532,8 +476,8 @@ func disegna(c: Dictionary) -> void:
 		var dy: float = h * 0.13 if greatest else 0.0   # nel Greatest la scritta in alto resta e l'esito scende
 		p.px(0, _ri(h * 0.17 + dy), w, _ri(h * 0.13), "rgba(22,26,43,%s)" % Js.to_fixed(0.55 * minf(1.0, age * 5.0), 3))
 		_testo(result, cx, h * 0.235 + dy, _ri(h * 0.1), "#6dff9e" if benefit else "#ff8a8a", 1.0)
-	if c["timing"] and (aim_r or c["locked"]):
-		_barra(c, w, h)
+	if not barra_separata and c["timing"] and (aim_r or c["locked"]):
+		BarraStacco.disegna(p, c, w, h)
 
 
 ## Un giocatore che non e' in campo (l'avversario che insegue nel tuffo): solo squadra e aspetto.

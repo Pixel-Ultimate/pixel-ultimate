@@ -60,9 +60,34 @@ Annotare sulle tracce native i passaggi della matrice. Per il controllo desktop 
 
 ### Barra di salti e tuffi
 
-Tenere attiva l’opzione «Salti, tuffi e replay». Confrontare separatamente il salto da fermo, il salto in corsa, il tuffo singolo e quello conteso negli stadi 1 e 5. Con `--per-fase` leggere gli intervalli di `scena_laterale` e annotare sulla traccia quando si muove la barra e quando inizia l’esito. Confrontare p95 e numero di intervalli oltre 16,67 e 33,33 ms. La misura ordinaria C3 disattiva sia le scene sia, nelle versioni precedenti, le catture diagnostiche.
+Tenere attiva l’opzione «Salti, tuffi e replay». Confrontare separatamente il salto da fermo, il salto in corsa, il tuffo singolo e quello conteso negli stadi 1 e 5. Con `--per-fase` leggere gli intervalli di `barra_presa` dal momento in cui il motore accetta il tocco fino al blocco o alla scadenza, anche per la seconda barra del Greatest. L’ingresso e l’esito rimangono in `scena_laterale`. Nelle versioni precedenti la misura era unica, quindi isolare sulla traccia la parte con la barra in movimento. Confrontare p95 e numero di intervalli oltre 16,67 e 33,33 ms. La misura ordinaria C3 disattiva sia le scene sia, nelle versioni precedenti, le catture diagnostiche.
 
 Il 13/12/2026 abbiamo confrontato `16feed3` e la stessa versione senza segnalazioni, con Godot 4.7.2 su Linux x86-64 (AMD EPYC 9V74, senza schermo). Abbiamo ripetuto sei volte le otto combinazioni con sole, stadio pieno e passo di 1/60 s. Durante i 97 fotogrammi di movimento della barra, il registro richiedeva 16 immagini per scena, scese a zero dopo la rimozione. Per simulare la lettura dello schermo abbiamo duplicato in memoria un’immagine RGBA8 di 480 × 216 pixel e usato il ridimensionamento del registro a 420 × 189. La mediana dei tempi mediani delle catture nelle 48 prove era 2,05 ms. La prova esclude l’attesa della GPU. Per misurare la fluidità effettiva occorre confrontare gli APK sullo stesso telefono.
+
+#### Disegno mobile durante il tocco
+
+Per provare il percorso di Android e iOS sul computer, dopo l’importazione aggiungere `-- --mobile` alla misura degli stacchi. Senza questo argomento il disegno segue la piattaforma.
+
+```sh
+godot --headless --path . --fixed-fps 60 --script res://tools/grafica/misura-stacchi.gd -- --mobile
+```
+
+`barra_ms` somma l’aggiornamento della vista, il disegno della scena e i ridisegni di prato, tribune, cartelloni, traccia, cursore e istruzione. `pose_nuove_barra` conta le pose inviate alla rasterizzazione durante il movimento della barra. Nei primi 0,8 s il gioco prepara al massimo una posa per atleta a ogni fotogramma. Una divisa con riflesso animato o un cambio di dimensioni può richiedere nuove pose anche dopo l’ingresso.
+
+Il 15/12/2026 abbiamo confrontato `53858cf` con il percorso mobile su Linux x86-64, AMD EPYC 9V74, Godot 4.7.2 senza schermo. Quattro serie alternate per versione, 480 × 216, stadio 5 pieno, 97 fotogrammi della barra per scena. Ogni colonna riporta la mediana delle quattro misure corrispondenti in millisecondi. Una prova della versione di partenza si è interrotta prima del primo campione ed è stata ripetuta.
+
+| Scena | Meteo | Mediana prima | Mediana mobile | p95 prima | p95 mobile |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Tuffo conteso | Sole | 3,64 | 0,36 | 5,11 | 0,53 |
+| Salto in corsa | Sole | 3,60 | 0,38 | 4,61 | 0,50 |
+| Tuffo singolo | Sole | 3,15 | 0,31 | 3,85 | 0,38 |
+| Salto da fermo | Sole | 1,40 | 0,24 | 2,24 | 0,31 |
+| Tuffo conteso | Pioggia | 3,57 | 0,36 | 4,97 | 0,48 |
+| Salto in corsa | Pioggia | 3,62 | 0,39 | 4,85 | 0,54 |
+| Tuffo singolo | Pioggia | 3,12 | 0,31 | 3,94 | 0,39 |
+| Salto da fermo | Pioggia | 1,35 | 0,24 | 1,82 | 0,31 |
+
+Nelle 32 scene mobili il contatore di pose nuove durante la barra è rimasto a zero. Il primo fotogramma del tuffo conteso con sole resta costoso (29,19 → 29,50 ms). Dopo la presa, il p95 del disegno dell’esito passa da 6,31 a 6,83 ms nello stesso caso. Questi tempi misurano il lavoro degli script. Per valutare la fluidità e la risposta al tocco servono le misure sul telefono.
 
 #### Costo delle tribune
 
