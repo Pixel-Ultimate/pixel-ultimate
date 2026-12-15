@@ -42,7 +42,7 @@ static func prossima(sv: StatoCarriera, ctx: ContestoCarriera, m: Variant, meteo
 	stemma.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	riga.add_child(stemma)
 	var loro: float = (Potenza.roster_power(m["roster"]) if m.get("roster") != null else float(m["power"]) - Potenza.PW_LV) + float(Forza.car_diff(sv)["plus"])
-	for pezzo in [["tu", 16, PICCOLA], [str(int(Js.arrotonda(Forza.squad_power(sv)))), 22, TemaPixel.ACCENT], ["·", 22, TemaPixel.ACCENT], [str(int(Js.arrotonda(loro))), 22, TemaPixel.ACCENT], ["loro", 16, PICCOLA]]:
+	for pezzo in [["Forza", 14, PICCOLA], ["tu", 16, PICCOLA], [str(int(Js.arrotonda(Forza.squad_power(sv)))), 22, TemaPixel.ACCENT], ["·", 22, TemaPixel.ACCENT], [str(int(Js.arrotonda(loro))), 22, TemaPixel.ACCENT], ["loro", 16, PICCOLA]]:
 		var l: Label = TemaPixel.etichetta(pezzo[0], pezzo[1], pezzo[2])
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		riga.add_child(l)

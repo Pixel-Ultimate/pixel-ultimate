@@ -23,7 +23,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"Difendere: automatica o manuale":
 		"Difesa manuale e saltata",
 	"I Primi passi si aprono nella tua prima partita. Puoi fare le prove al tuo ritmo.":
-		"Apri <b>Altro › Allenamento</b> per provare le azioni senza modificare la Carriera.",
+		"Apri <b>Allenamento</b> (in alto nel menu iniziale) per provare le azioni senza modificare la Carriera.",
 	"<b>Touch e mouse</b>: per lanciare trascina il dito all’indietro e rilascia; per chiamare un compagno toccalo; in difesa usa i pulsanti rossi in basso.":
 		"<b>Comandi touch</b>. Trascina indietro e rilascia per lanciare. Tocca un compagno per chiamarlo.",
 	"Nella prima partita trovi 16 Primi passi. Leggi a gioco fermo, poi segui la barra sotto il campo.":
@@ -45,7 +45,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"<b>Marcatura</b> (pulsante in basso a sinistra, tasto F): <i>contenimento</i> = dietro all’uomo, protegge il profondo; <i>anticipo</i> = davanti all’uomo, toglie i passaggi corti ma rischia sui lanci lunghi (anello arancione).":
 		"<b>Marcatura</b>. Il contenimento protegge il profondo. L’anticipo copre i passaggi corti e rischia sui lanci lunghi.",
 	"Se sbagli, riprovi senza subire mete. Per le prove difensive guidi tu un difensore. Alla fine riparte la partita con le tue impostazioni.":
-		"Apri <b>Altro › Allenamento</b> per provare le azioni senza modificare la Carriera.",
+		"Apri <b>Allenamento</b> (in alto nel menu iniziale) per provare le azioni senza modificare la Carriera.",
 	"<b>Difesa manuale</b>: guidi un difensore con l’anello azzurro (trascina il dito, o frecce e stick); se non tocchi nulla marca da solo. Tocca un altro difensore per passare a lui (Tab o Q). Quando l’avversario lancia il controllo passa al difensore che arriva prima al punto d’arrivo. Handblock e tuffo stanno sui due pulsanti rossi.":
 		"<b>Difesa manuale</b>. Trascina il difensore cerchiato. Tocca un altro difensore per selezionarlo. Se lo lasci, marca da solo.",
 	"Le conferme (acquisti, miglioramenti, assunzioni) si annullano con «Annulla», Esc o un tocco fuori.":
@@ -64,7 +64,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"Servono internet e la partita va finita: abbandonare o chiudere il gioco conta come sconfitta.":
 		"Per giocare online serve una connessione a internet. Se abbandoni o chiudi il gioco prima della meta decisiva, la sfida conta come <b>sconfitta</b> e puoi perdere punti in classifica.",
 	"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b>, <b>Torneo</b> e <b>Ultimate Team</b> (carte). Guida, Guida passo passo, Audio e Impostazioni stanno in «Altro», in alto a destra.":
-		"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b>, <b>Torneo</b> e <b>Ultimate Team</b> (carte). Guida e Impostazioni stanno in «Altro», in alto a destra: la Guida passo passo si apre dalla Guida, la musica si regola nelle Impostazioni.",
+		"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b>, <b>Torneo</b> e <b>Ultimate Team</b> (carte). Guida e Allenamento sono in alto; le Impostazioni stanno in «Altro», in alto a destra: la Guida passo passo si apre dalla Guida, la musica si regola nelle Impostazioni.",
 	"Il pulsante «Questa settimana» apre l’elenco di ciò che serve adesso (il numero dice quante cose ci sono): ogni riga porta alla schermata giusta. «Consiglio» apre un suggerimento; «Un altro» passa al seguente.":
 		"In «Questa settimana» leggi notizie e avvisi e rispondi alle decisioni. Tocca un’attività per aprire la relativa schermata. «Consiglio» apre un suggerimento.",
 	"<b>Posta</b>: solo ciò che chiede un’azione. «Da decidere» (offerte, ritiri, cessioni, panchine e scambi) e «Avvisi» (infortuni, addii, conti, stanchezza): una riga ciascuno con il suo pulsante, il testo intero al tocco; gli avvisi letti passano nell’Archivio dopo la partita. Crescite, rientri, traguardi e mercato sono nella scheda <b>Notizie</b>, riassunti in «Questa settimana»; non accendono la campanella.":
@@ -97,6 +97,10 @@ const PARAGRAFI_NUOVI: Dictionary = {
 		"<b>Statistiche facoltative</b>. Solo se accetti, il gioco invia conteggi di aperture, partite e impostazioni. Puoi disattivarle in Impostazioni › Generali.",
 	"<b>Diagnostica</b> (Impostazioni › Avanzate): fa giocare al gioco partite computer contro computer e controlla che tutto resti nei valori attesi. Serve a chi sviluppa il gioco: la tua carriera non viene toccata.":
 		"<b>Diagnostica</b>: fa giocare al gioco partite computer contro computer e controlla che tutto resti nei valori attesi. Serve a chi sviluppa il gioco, per questo è nascosta: si apre toccando 7 volte la versione in Impostazioni › Generali. La tua carriera non viene toccata.",
+	"Ogni meta comincia con il pull. Lo tiri con due tocchi (o Spazio):":
+		"Ogni meta comincia con il pull. Lo tiri con due tocchi:",
+	"<b>Pull</b>: si tira con due tocchi (o Spazio).":
+		"<b>Pull</b>: si tira con due tocchi.",
 	"In Carriera, prima del campionato, scegli la divisione: maschile o femminile. Nella partita veloce la scelta Maschile / Femminile in alto mostra solo le squadre di quella divisione.":
 		"In Carriera, prima del campionato, scegli la divisione: maschile, femminile o <b>Mixed</b>. In Partita veloce e Torneo la stessa scelta mostra solo le squadre di quella divisione. Nel Mixed in campo vanno 4 giocatori di un genere e 3 dell’altro, a turni, e si cambia solo con lo stesso genere.",
 }
@@ -107,6 +111,33 @@ const SOLO_PWA: Array = [
 	"Da tastiera: E = taglio, Q = isolamento, C = clear, verso il compagno indicato dalle frecce.",
 	"<b>Tastiera e controller</b>:",
 ]
+## Solo app (docs/DIFFERENZE-NOTE.md): una pagina che spiega i numeri e i simboli della Carriera, e il Mixed, che la PWA non ha. Le traduzioni stanno in dati/lingue/app.json («ricchi»).
+const LEGENDA_CARRIERA: Dictionary = {
+	"x": "<b>Legenda: numeri e simboli</b>",
+	"s": [
+		{"x": "<b>Forza</b>: il numero che confronta le squadre (Partita «Forza tu 88 · 78 loro», Classifica, Mercato). Pesa tutta la rosa, di più i migliori. Il <i>livello</i> dei 7 titolari nella Squadra è un'altra misura, più alta: la media dei soli sette in campo."},
+		{"x": "<b>! rosso</b> accanto a Squadra: le linee non sono complete o c'è un infortunato in campo. <b>! verde</b> accanto ad Allena: c'è un allenamento da fare. <b>NEW</b> accanto a Mercato: sono arrivati giocatori nuovi."},
+		{"x": "<b>Morale</b>: l'umore della squadra, da 0 a 100. Sale con le vittorie e scende con le sconfitte. A fine stagione torna a metà strada verso 60. <b>Affiatamento</b>: quanto gioca bene insieme il gruppo. <b>Energia</b>: quanto è fresco ogni giocatore."},
+		{"x": "<b>Overall e POT</b>: l'Overall è il valore di oggi. POT è il potenziale: un intervallo che si restringe osservando il giocatore, e che mostra quanto cresce di solito, non il massimo possibile. Qualcuno lo supera."},
+		{"x": "<b>★ nei Rinnovi</b>: conviene rinnovare. <b>▲ e ▼</b> nel Mercato: quanto il giocatore è meglio o peggio del più debole della tua rosa nello stesso ruolo."},
+	],
+}
+const GUIDA_MIXED: Dictionary = {
+	"x": "<b>Mixed</b>: la terza divisione, accanto a maschile e femminile. Italia Mixed ha Serie A e B (30 club); USA Mixed gioca nel formato USA (48 club, Conference e Nationals). I club Mixed giocano solo tra loro. In campo vanno 4 giocatori di un genere e 3 dell'altro, a turni, e si cambia solo con lo stesso genere. Le rose hanno almeno 7 giocatori e 7 giocatrici.",
+}
+const LEZIONE_MIXED: Dictionary = {
+	"id": "lega-mixed", "t": "Mixed: Italia e USA",
+	"b": [
+		"La divisione <b>Mixed</b> si sceglie all'inizio della Carriera, nella Partita veloce e nel Torneo. I club Mixed giocano solo tra loro.",
+		[
+			"<b>Italia Mixed</b>: Serie A e Serie B, 30 club.",
+			"<b>USA Mixed</b>: 48 club nel formato USA (8 Conference, interregionali, Play-in e Nationals).",
+			"<b>In campo</b>: 4 giocatori di un genere e 3 dell'altro, a turni (4 uomini nella prima meta, poi 4 donne per due mete, e così via). Si cambia solo con lo stesso genere.",
+		],
+		"Le rose hanno almeno 7 giocatori e 7 giocatrici: chi manca è inventato al livello della panchina.",
+	],
+	"tip": "Nei cambi scegli un giocatore dello stesso genere di quello che esce.",
+}
 static var _corretta: bool = false
 
 
@@ -119,7 +150,10 @@ static func _tabella() -> Dictionary:
 		_sostituisci(t["guida"])
 		_sostituisci(t["passi"])
 		t["guida"][2]["v"].append({"x": "<b>Anticipo nel Torneo</b>. Trascina il difensore e, con un altro dito, tocca Anticipo. Senza direzione o durante il recupero il comando non è disponibile. Marcatura cambia la tattica."})
-		t["guida"][0]["v"][7]["s"].append({"x": "Apri <b>Altro › Allenamento</b> per provare le azioni senza modificare la Carriera."})
+		t["guida"][0]["v"][7]["s"].append({"x": "Apri <b>Allenamento</b> (in alto nel menu iniziale) per provare le azioni senza modificare la Carriera."})
+		t["guida"][5]["v"].append(LEGENDA_CARRIERA)
+		t["guida"][5]["v"].append(GUIDA_MIXED)
+		t["tutorial"][4]["les"].append(LEZIONE_MIXED)
 		for passo in t["passi"]:
 			match str(passo["id"]):
 				"iso", "def":

@@ -313,3 +313,19 @@ Solo app, spenti con `RegolePwa.solo_pwa`. Nessun campo nuovo nei salvataggi. Pr
 - **Talenti tardivi** (`ProvePotenziale.SOGLIA` 0,45 → 0,32, `PROBABILITA_BASE` 0,40 → 0,70): in 7 stagioni simulate (Serie A e B) i giovani che sbloccano un margine nuovo salgono dall'1,8-2,8% al 5,3-5,9%.
 - **Strutture secondo la serie** (`Economia.fac_k`, `FAC_SERIE` 2,3): prezzo e manutenzione di centro sportivo e vivaio seguono il peso della serie (`SR_K`): in Serie A 2,5 volte, in Serie B 1,7, in Serie C come prima (mai meno). Il primo livello costa 112 crediti in A e 76 in B (45 in C). Prima in Serie A tutte le strutture erano al massimo dopo 2-3 stagioni e la cassa cresceva senza uno scopo. Non ci sono spese nuove: cene, vacanze e osservatori seguivano già la serie.
 - **Morale tra le stagioni**: invariato. Il ritorno verso la media c'era già (`GiroStagione.new_season`: a metà strada verso 60).
+
+## Revisione dell'interfaccia: testi, nomi e menu (15/12/2026)
+
+Solo app, spenti con `RegolePwa.solo_pwa` dove toccano formule o dati. Prove: `tests/unita/test_chiarezza_app.gd`, `tests/integrazione/test_avvio.gd`.
+
+- **Giornata leggibile** (`Cruscotto._giornata_di`, `_giornata_poi`): nella linea della Home «G7 di 15» diventa «Partita 7 di 15» e «G8» diventa «Partita 8». Col carattere a pixel una «G» piccola si legge come un 6 («67 di 15»). Le prove di parità conservano la forma della PWA.
+- **Forza con il suo nome**: nella Home il confronto è «Forza tu 88 · 73 loro». La classifica, il Torneo e il Mercato usano la stessa scala; il «livello» dei 7 titolari (Squadra) è un'altra misura, spiegata nella legenda della Guida. Non c'era nessuna differenza di scala da correggere: nel carattere piccolo un «88» sembra un «66».
+- **Omonimi in Rosa** (`RosaLinee.apply_surnames`): con lo stesso cognome e la stessa iniziale («Laffi A.» due volte) si usano più lettere del nome («Laffi Al.», «Laffi Ar.»), fino al nome intero. Con iniziali diverse resta «Rossi L.».
+- **Menu iniziale**: **Guida** e **Allenamento** sono pulsanti in alto, accanto ad **Altro**, che tiene Impostazioni e Amministrazione.
+- **Mercato**: sulla carta «▼ -4 su Solmi» diventa «▼ -4 rispetto a Solmi» (il confronto è con il più debole della rosa nello stesso ruolo).
+- **Sponsor**: la finestra della scelta dello sponsor ha l'etichetta «Sponsor» al posto di «Imprevisto».
+- **Scheda EUCF**: quando ti sei qualificata e il campionato è chiuso, la scheda «Campionato europeo (EUCF)» in Lega si apre (come il grande tasto «Gioca l'EUCF») invece di restare bloccata.
+- **Equipaggiamento (Ultimate Team)**: «Preparatore atletico» non si spezza più a metà parola: il titolo della casella si rimpicciolisce.
+- **Cognomi USA** (`RoseUsa.ff_split`): il numero d'ordine fa parte del cognome («Alan Walker II»: cognome «Walker II», non «II»). **Non corretto:** «C Simon» (VOS Open, Belgio): nei dati di partenza il cognome è davvero «C»; serve il cognome vero, che non invento.
+- **Obiettivo personale di crescita** (`ProgressioneClub.goal_for`): +3 Overall sotto 75, +2 fino a 85, +1 oltre (prima sempre +3, anche dove la crescita rallenta).
+- **Guida e Tutorial**: il Pull non cita più la barra spaziatrice; nuova legenda («numeri e simboli»: Forza e livello, ! rosso e verde, NEW, morale, affiatamento, energia, Overall e POT, ★ e ▲▼), una voce sul **Mixed** nella Guida e una lezione «Mixed: Italia e USA» nel capitolo dei campionati. I punti d'ingresso (Guida e Allenamento in alto) sono aggiornati.

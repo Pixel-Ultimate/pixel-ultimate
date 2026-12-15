@@ -127,7 +127,10 @@ static func goal_for(sv: StatoCarriera, p: Dictionary) -> Dictionary:
 		if is_same(q, p):
 			top = true
 	if p["age"] <= 24 and Overall.ovr_x(p) < cap_ovr(p) - 3.0:
-		return {"id": "grow", "tgt": int(Js.arrotonda(Overall.ovr_x(p))) + 3}
+		var salto: int = 3   # solo app: sopra 75 la crescita rallenta (lvl_f), quindi l'obiettivo e' piu' piccolo: +2 fino a 85, +1 oltre
+		if not RegolePwa.solo_pwa:
+			salto = 3 if Overall.ovr_x(p) < 75.0 else (2 if Overall.ovr_x(p) < 85.0 else 1)
+		return {"id": "grow", "tgt": int(Js.arrotonda(Overall.ovr_x(p))) + salto}
 	if not top:
 		return {"id": "play", "tgt": int(ceilf(R * 0.6))}
 	if pos == "H":

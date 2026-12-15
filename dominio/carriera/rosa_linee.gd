@@ -148,16 +148,42 @@ static func apply_surnames(sv: StatoCarriera) -> void:
 		if p.get("sur"):
 			var ss: String = RoseVere.short_sur(p["sur"])
 			cnt[ss] = int(cnt.get(ss, 0)) + 1
+	var nomi: Dictionary = {}   # solo app: i nomi di battesimo di chi ha lo stesso cognome, per distinguere anche due «Laffi A.»
+	for p in sv.squad:
+		if cnt.get(RoseVere.short_sur(p["sur"]) if p.get("sur") else "", 0) > 1 and not p.get("nick"):
+			var s0: String = RoseVere.short_sur(p["sur"])
+			if not nomi.has(s0):
+				nomi[s0] = []
+			(nomi[s0] as Array).append(_nome_di_battesimo(p))
 	for p in sv.squad:
 		if p.get("nick"):
 			p["name"] = p["nick"]
 			continue
 		if not p.get("sur"):
 			continue
-		var lb: String = str(p.get("label", ""))
-		var fn: String = (lb.left(lb.length() - p["sur"].length()) if lb.ends_with(p["sur"]) else lb).strip_edges().split(" ")[0]
+		var fn: String = _nome_di_battesimo(p)
 		var s2: String = RoseVere.short_sur(p["sur"])
-		p["name"] = (s2 + " " + fn[0] + ".") if (cnt[s2] > 1 and fn != "") else s2
+		if cnt[s2] > 1 and fn != "":
+			p["name"] = s2 + " " + (_iniziale(fn, nomi[s2]) if not RegolePwa.solo_pwa else fn[0] + ".")
+		else:
+			p["name"] = s2
+
+
+static func _nome_di_battesimo(p: Dictionary) -> String:
+	var lb: String = str(p.get("label", ""))
+	return (lb.left(lb.length() - p["sur"].length()) if lb.ends_with(p["sur"]) else lb).strip_edges().split(" ")[0]
+
+
+## L'iniziale che distingue dai compagni con lo stesso cognome: «A.»; se anche l'iniziale e' uguale, piu' lettere («Al.» e «Ar.»), e se serve il nome intero.
+static func _iniziale(fn: String, altri: Array) -> String:
+	for n in range(1, fn.length() + 1):
+		var uguali: int = 0
+		for a in altri:
+			if str(a).left(n) == fn.left(n):
+				uguali += 1
+		if uguali <= 1:
+			return fn.left(n) + ("." if n < fn.length() else "")
+	return fn
 
 
 ## L'effetto di squadData() seguito da setSquad() (04-rosa-linee.js, 12-allenamenti-rose.js) sui giocatori che restano: la condizione si arrotonda, i campi numerici mancanti diventano 0,

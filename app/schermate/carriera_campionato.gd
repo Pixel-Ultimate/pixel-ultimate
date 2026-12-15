@@ -123,7 +123,7 @@ func _schede_competizioni(sv: StatoCarriera) -> Control:
 	var def: Dictionary = FormatiLeghe.def(str(sv.d["lk"])) if Mondo.is_ln(sv) else {}
 	var europa: String = "Campionato europeo" + (" Women" if Js.vero(def.get("w")) else "")
 	var voci: Array = [["camp", str(def["name"]) if not def.is_empty() else "Campionato", true]]
-	if _europa_aperta(sv):
+	if _europa_aperta(sv) or Eucf.eu_before_new_season(sv):   # qualificata e campionato chiuso: la scheda si apre (prima restava bloccata accanto a «Gioca l'EUCF»)
 		voci.append(["eu", europa + " (EUCF)", true])
 	elif def.is_empty() or Js.vero(def.get("eu")):
 		voci.append(["eu", europa, false])
@@ -140,6 +140,8 @@ func _schede_competizioni(sv: StatoCarriera) -> Control:
 		b.custom_minimum_size = Vector2(0, 36)
 		b.disabled = not v[2]
 		b.pressed.connect(func() -> void:
+			if chiave == "eu" and not _europa_aperta(sv):
+				Eucf.open_season_europe(sv, CarrieraApp.ctx)   # come il grande tasto «Gioca l'EUCF»
 			sv.d["event"] = chiave
 			_scheda = ""
 			CarrieraApp.salva()

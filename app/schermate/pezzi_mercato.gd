@@ -13,6 +13,7 @@ const INFO: Array[String] = [
 
 
 ## `c`: {m, sv, volto, perche (vuoto = si puo' comprare), pot, scarto, al_posto_di}.
+## `scarto` e' la differenza di Overall con il piu' debole della rosa nello stesso ruolo (`al_posto_di`): «▼ -4 rispetto a Solmi».
 static func carta(c: Dictionary) -> PanelContainer:
 	var m: Dictionary = c["m"]
 	var o: Dictionary = m["o"]
@@ -63,7 +64,7 @@ static func carta(c: Dictionary) -> PanelContainer:
 	v.add_child(confronto_ruolo)
 	if c.has("scarto"):
 		var d: int = c["scarto"]
-		var cambio := _testo("%s %s%d su %s" % ["▲" if d > 0 else ("▼" if d < 0 else "="), "+" if d > 0 else "", d, c["al_posto_di"]], 16, Color("#51e4c4") if d > 0 else (Color("#ff8a8d") if d < 0 else TemaPixel.INK))
+		var cambio := _testo("%s %s%d %s %s" % ["▲" if d > 0 else ("▼" if d < 0 else "="), "+" if d > 0 else "", d, Traduttore.tr_testo("rispetto a"), c["al_posto_di"]], 16, Color("#51e4c4") if d > 0 else (Color("#ff8a8d") if d < 0 else TemaPixel.INK))
 		cambio.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color.TRANSPARENT, Color.TRANSPARENT, 0, Vector2(6, 1)))
 		confronto_ruolo.add_child(cambio)
 	var conto := PanelContainer.new()
