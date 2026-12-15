@@ -249,17 +249,26 @@ static func alla_portata(sv: StatoCarriera, out: Array, pool: Array, fa: Array, 
 		var m: Dictionary = {"o": x["o"], "kind": "In vendita" if da_club else "Svincolato", "from": x["n"]}
 		if not da_club:
 			m["fa"] = true
-		if not m["o"].has("sk"):
-			m["o"]["sk"] = 0
+		var senza_sk: bool = not m["o"].has("sk")
+		if senza_sk:
+			m["o"]["sk"] = 0   # serve al prezzo; se poi non lo si sceglie si toglie, cosi' le rose delle altre squadre non cambiano
 		m["base"] = int(Js.arrotonda(float(Economia.price_of(m["o"])) * float(MK_PRICE["club"] if da_club else MK_PRICE["fa"])))
 		Tifosi.mot_assign(m, Rf)
 		m["price"] = int(Js.arrotonda(float(m["base"]) * Tifosi.mot_mul(sv, m)))
 		if can_sign(sv, m) == "":
+			m["senza_sk"] = senza_sk
 			firmabili.append(m)
+		elif senza_sk:
+			m["o"].erase("sk")
 	var aggiunti: int = 0
 	while aggiunti < servono and not firmabili.is_empty():
-		out.append(firmabili.pop_at(int(floorf(R.prossimo() * float(firmabili.size())))))
+		var scelto: Dictionary = firmabili.pop_at(int(floorf(R.prossimo() * float(firmabili.size()))))
+		scelto.erase("senza_sk")
+		out.append(scelto)
 		aggiunti += 1
+	for m in firmabili:   # i firmabili non scelti tornano com'erano
+		if bool(m["senza_sk"]):
+			m["o"].erase("sk")
 	return aggiunti
 
 

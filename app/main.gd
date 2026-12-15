@@ -232,6 +232,10 @@ func _costruisci() -> void:
 		IconaSezione.su_pulsante(rapido, voce[1])
 		rapido.custom_minimum_size = Vector2(0, 36)
 		rapido.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		rapido.tooltip_text = voce[0]
+		if utile.x < 760.0:   # sugli schermi stretti (anche in tedesco e francese) restano le sole icone: la barra deve starci tutta
+			rapido.text = ""
+			rapido.custom_minimum_size = Vector2(46, 36)
 		var scena_rapida: String = "res://app/schermate/%s.tscn" % voce[2]
 		rapido.pressed.connect(func() -> void: Navigazione.apri(scena_rapida))
 		cima.add_child(rapido)

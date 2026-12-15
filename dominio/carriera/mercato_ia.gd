@@ -87,13 +87,14 @@ static func _scheda(ro: Array) -> Dictionary:
 		p.append(-1)
 		if o["r"] == "H":
 			h += 1
-	var s: Array = m.duplicate()
-	s.sort()
-	s.reverse()
-	var ws: Array = w.duplicate()
-	ws.sort()
-	ws.reverse()
+	var s: Array = _decrescente(m)
+	var ws: Array = _decrescente(w)
 	return {"ro": ro, "m": m, "w": w, "p": p, "h": h, "s": s, "ws": ws, "weak": (s[13] if s.size() >= 14 else (s[s.size() - 1] if not s.is_empty() else 0.0))}
+
+
+## I numeri in ordine decrescente (ordinamento di Js: lo stesso su ogni piattaforma).
+static func _decrescente(valori: Array) -> Array:
+	return Js.ordina_stabile(valori.duplicate(), func(a: float, b: float) -> float: return b - a)
 
 
 ## La lista in ordine decrescente senza il giocatore `rem` (SENZA = nessuno) e con `add` al posto giusto.

@@ -173,6 +173,9 @@ func test_rose_esistenti() -> void:
 			for i: int in controllata.size():
 				var scheda: Dictionary = controllata[i]
 				var origine: Dictionary = riferimento[i]
+				if ["II", "III", "IV", "Jr", "Jr.", "Sr", "Sr."].has(str(origine.get("sur", ""))):   # «Alan Walker II»: l'app tiene il numero d'ordine nel cognome (RoseUsa.ff_split), quindi nome, cognome e tratto cambiano di proposito
+					for campo: String in ["n", "full", "sur", "trait"]:
+						scheda[campo] = origine[campo]
 				var base: int = Overall.ovr(origine)
 				var atteso: int = RevisioneOvr.target_torneo(nome, origine["full"], base, origine.get("gen", false))
 				if atteso != base and Overall.ovr(scheda) == atteso:
