@@ -472,17 +472,21 @@ func update_defenders(dt: float) -> void:
 			q.n_t = s.rng.intervallo(0.6, 1.4)
 		if q == g.ctrl and g.cdir != null:   # lo guidi tu
 			var sp: bool = s.mov.sprinting(q)
-			var guida: Vector2 = Vector2(g.cdir["x"], g.cdir["y"])
+			# Conserva la precisione del comando originale fuori dai duelli assistiti.
+			var guida_x: float = g.cdir["x"]
+			var guida_y: float = g.cdir["y"]
 			if g.opt.get("difesa_torneo", false) and pp == 1 and g.pull == null and g.walk == null and g.skip != true:
-				_ultima_direzione = guida
+				_ultima_direzione = Vector2(guida_x, guida_y)
 				_piazzato = q
 				_portatore = hh
 				_tenuta = TENUTA_POSIZIONE
 			if duello != null and not sp:
-				guida = _guida_duello(q, duello, guida)
+				var guida: Vector2 = _guida_duello(q, duello, _ultima_direzione)
+				guida_x = guida.x
+				guida_y = guida.y
 			var x0: float = q.x
 			var y0: float = q.y
-			s.mov.move_to(q, clampf(x0 + guida.x * 8.0, 0.5, FIELD_L - 0.5), clampf(y0 + guida.y * 8.0, 0.5, FIELD_W - 0.5), dt, Movimento.SPRINT_AM if sp else 1.12, Movimento.SPRINT_VM if sp else 1.0)
+			s.mov.move_to(q, clampf(x0 + guida_x * 8.0, 0.5, FIELD_L - 0.5), clampf(y0 + guida_y * 8.0, 0.5, FIELD_W - 0.5), dt, Movimento.SPRINT_AM if sp else 1.12, Movimento.SPRINT_VM if sp else 1.0)
 			if g.primi == "def":
 				g.primi_moved += MathJs.hypot(q.x - x0, q.y - y0)
 			q.fl_d = 0.0
