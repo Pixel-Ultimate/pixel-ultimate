@@ -258,6 +258,13 @@ func draw_dive_win(g: StatoPartita) -> void:
 ## PWA: drawHb(). Handblock a tempo (difesa manuale): il cerchio sul tuo marcatore.
 func draw_hb(s: MatchSim) -> void:
 	var g: StatoPartita = s.g
+	var uomo: GiocatoreSim = s.ia_def.avversario_duello()
+	if uomo != null:
+		var ux: float = cam.sxw(uomo.x)
+		var uy: float = cam.syw(uomo.y) - 22.0
+		for lato in [-1, 1]:
+			p.pline(ux + lato * 4, uy - 3, ux, uy, Pittore.OUT, 4)
+			p.pline(ux + lato * 4, uy - 3, ux, uy, "#63e6ff", 2)
 	var w: Variant = s.lanci.hb_window()
 	var r0: int = 11
 	if w != null:

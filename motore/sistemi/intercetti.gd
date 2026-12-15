@@ -89,9 +89,13 @@ func aim_threat(th: GiocatoreSim, pl: Dictionary) -> Variant:
 	return best
 
 
+func tratto_utile(f: Dictionary, pt: Dictionary, tempo: float) -> bool:
+	return tempo >= 0.12 and MathJs.hypot(pt["x"] - f["sx"], pt["y"] - f["sy"]) >= LANE_END and MathJs.hypot(pt["x"] - f["tx"], pt["y"] - f["ty"]) >= LANE_END
+
+
 ## PWA: laneCheck(f,P,z). Durante il volo: ogni difensore ha una sola occasione, nel punto in cui il disco gli passa piu' vicino.
 func lane_check(f: Dictionary, pt: Dictionary, z: float) -> bool:
-	if f["t"] < 0.12 or MathJs.hypot(pt["x"] - f["sx"], pt["y"] - f["sy"]) < LANE_END or MathJs.hypot(pt["x"] - f["tx"], pt["y"] - f["ty"]) < LANE_END:
+	if not tratto_utile(f, pt, f["t"]):
 		return false
 	var zone: bool = zone_def(f)
 	if f.get("lnm") == null:
