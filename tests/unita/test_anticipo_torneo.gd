@@ -38,10 +38,13 @@ func test_anticipo_torneo_blocca_la_direzione_e_poi_restituisce_il_controllo() -
 	for i in 6:
 		sim.ia_def.update_defenders(1.0 / 60.0)
 	ok("invertire il comando durante il passo non inverte il movimento", p.x > 50.0 and p.vx > 0.0)
-	for i in 8:
+	for i in 10:
 		sim.ia_def.update_defenders(1.0 / 60.0)
 	ok("durante il recupero il passo non può più intercettare né ripartire", not sim.ia_def.in_anticipo(p) and not sim.ia_def.anticipo_pronto())
-	for i in 20:
+	for i in 24:
+		sim.ia_def.update_defenders(1.0 / 60.0)
+	ok("a 0,67 s il difensore è ancora sbilanciato", not sim.ia_def.anticipo_pronto())
+	for i in 4:
 		sim.ia_def.update_defenders(1.0 / 60.0)
 	ok("dopo il recupero si può anticipare di nuovo", sim.ia_def.anticipo_pronto())
 	ses.comando("dir_difesa", [1.0, 0.0])
@@ -80,6 +83,84 @@ func test_anticipo_torneo_blocca_la_direzione_e_poi_restituisce_il_controllo() -
 	ok("il passo conserva la direzione indicata", p.vy > 0.0 and is_zero_approx(p.vx))
 	g.opt["difesa_torneo"] = false
 	vicino("fuori torneo il verde ha la dimensione originale", 1.0, sim.prese._verde(volo, p))
+	ses.chiudi()
+
+
+func test_duello_manualita_e_rilascio() -> void:
+	var sim: MatchSim = MatchSim.new()
+	sim.rng = Rng.new(7)
+	sim.prep.prepara_test(GenerazioneRose.make_roster(60, "duello-A"), GenerazioneRose.make_roster(60, "duello-B"), {"rec": 1, "lvl": 1})
+	var ses: SessioneMotore = SessioneMotore.new(sim)
+	var g: StatoPartita = sim.g
+	var q: GiocatoreSim = sim.t[0][1]
+	var uomo: GiocatoreSim = sim.t[1][1]
+	g.mode = "play"
+	g.poss = 1
+	g.auto = false
+	g.opt["def"] = 1
+	g.opt["difesa_torneo"] = true
+	g.pull = null
+	g.walk = null
+	g.flight = null
+	g.freeze = 0.0
+	g.scheme_open = false
+	g.sch["def"] = "man_in"
+	g.holder = sim.t[1][0]
+	g.ctrl_h = g.holder
+	g.marker = sim.t[0][0]
+	g.marker.mark = g.holder
+	g.ctrl = q
+	q.mark = uomo
+	q.x = 50.0
+	q.y = 18.0
+	uomo.x = 51.0
+	uomo.y = 18.0
+	uomo.vx = 0.0
+	uomo.vy = 6.0
+	g.ctrl_by = false
+	ok("nessun aggancio automatico", sim.ia_def.avversario_duello() == null)
+	g.ctrl_by = true
+	sim.ia_def.auto_ctrl()
+	ok("la selezione manuale conserva l'uomo", sim.ia_def.avversario_duello() == uomo)
+	g.holder.x = 35.0
+	g.holder.y = 18.0
+	ses.comando("dir_difesa", [0.0, 1.0])
+	ok("il taglio attraversa lo spazio raggiungibile", sim.ia_def.occasione_anticipo())
+	ses.comando("dir_difesa", [0.0, -1.0])
+	ok("direzione opposta disponibile senza suggerimento", sim.ia_def.anticipo_pronto() and not sim.ia_def.occasione_anticipo())
+	uomo.vy = 0.0
+	ok("nessun suggerimento sul ricevitore fermo", not sim.ia_def.occasione_anticipo())
+	uomo.vy = 6.0
+	g.flight = {"team": 1, "sx": 40.0, "sy": 18.0, "tx": 60.0, "ty": 18.0, "cx": 0.0, "cy": 0.0, "t": 0.4, "T": 1.0, "e": 1.0, "H": 0.1}
+	ses.comando("dir_difesa", [1.0, 0.0])
+	ok("disco basso intercettabile durante il passo", sim.ia_def.occasione_anticipo())
+	g.flight["H"] = 4.0
+	ok("nessun segnale se il disco è alto", not sim.ia_def.occasione_anticipo())
+	g.flight = null
+	var guida: Vector2 = sim.ia_def._guida_duello(q, uomo, Vector2.RIGHT)
+	ok("aiuto laterale limitato", guida.x == 1.0 and guida.y > 0.0 and guida.y <= 0.301)
+	uomo.x = 55.0
+	ok("libero oltre quattro metri", sim.ia_def._guida_duello(q, uomo, Vector2.RIGHT) == Vector2.RIGHT)
+	uomo.x = 51.0
+	ses.comando("dir_difesa", [1.0, 0.0])
+	sim.ia_def.update_defenders(1.0 / 60.0)
+	ses.comando("dir_difesa", [null])
+	ok("il passo ricorda lo stick senza correzione", sim.ia_def.direzione_anticipo() == Vector2.RIGHT)
+	var y0: float = q.y
+	for i in 12:
+		sim.ia_def.update_defenders(1.0 / 60.0)
+	vicino("arresto breve", y0, q.y)
+	for i in 15:
+		sim.ia_def.update_defenders(1.0 / 60.0)
+	ok("accompagna senza intercetto di linea garantito", q.y > y0 and not sim.ia_def.copre_linea(q))
+	g.sch["def"] = "zone"
+	ok("nessun duello in zona", sim.ia_def.avversario_duello() == null)
+	g.sch["def"] = "man_in"
+	q.mark = g.holder
+	ok("nessun duello sul lanciatore", sim.ia_def.avversario_duello() == null)
+	q.mark = uomo
+	g.opt["difesa_torneo"] = false
+	ok("nessun duello fuori torneo", sim.ia_def.avversario_duello() == null)
 	ses.chiudi()
 
 
@@ -144,3 +225,32 @@ func test_handblock_un_tocco_per_lancio() -> void:
 	sim.punto.update(1.0 / 60.0)
 	ok("il lancio confermato non viene rinviato", g.think < residuo and g.hb_confermato == g.holder)
 	ses.chiudi()
+
+
+func test_indizio_anticipo_temporaneo() -> void:
+	var guida := HudPartita.GuidaAnticipo.new([])
+	ok("prima occasione", guida.mostra(true, 0))
+	ok("stessa occasione", guida.mostra(true, 100) and guida.visti == 1)
+	ok("rilascio", not guida.mostra(false, 120))
+	ok("breve interruzione", guida.mostra(true, 180) and guida.visti == 1)
+	guida.mostra(false, 300)
+	ok("seconda occasione", guida.mostra(true, 1500) and guida.visti == 2)
+	var altra := HudPartita.GuidaAnticipo.new(["def", "anticipo_1", "anticipo_2"])
+	ok("riprende alla terza", altra.mostra(true, 0) and altra.visti == 3)
+	ok("terza visibile fino alla fine", altra.mostra(true, 150))
+	altra.mostra(false, 200)
+	ok("quarta senza aiuto", altra.finita() and not altra.mostra(true, 3000))
+	var finita := HudPartita.GuidaAnticipo.new(HudPartita.GuidaAnticipo.ID)
+	ok("nessun indizio nelle partite successive", finita.finita() and not finita.mostra(true, 0))
+
+
+func test_salta_solo_tutorial_anticipo() -> void:
+	for n in range(3):
+		var consigli: Array = ["def"]
+		consigli.append_array(HudPartita.GuidaAnticipo.ID.slice(0, n))
+		ok("salto disponibile prima della fine", not HudPartita.GuidaAnticipo.completata(consigli))
+		HudPartita.GuidaAnticipo.salta(consigli)
+		HudPartita.GuidaAnticipo.salta(consigli)
+		ok("conserva gli altri consigli senza duplicati", consigli.size() == 4 and consigli.has("def"))
+		var guida := HudPartita.GuidaAnticipo.new(consigli)
+		ok("nessun indizio dopo il salto", HudPartita.GuidaAnticipo.completata(consigli) and not guida.mostra(true, 0))

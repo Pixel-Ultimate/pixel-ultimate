@@ -12,6 +12,7 @@ const ROSSO: Color = Color("#b02632")
 const GRADINI: Array = [0, 14, 7, 14, 7, 7, 14, 7, 14, 0, 86, 0, 86, 7, 93, 7, 93, 14, 100, 14, 100, 86, 93, 86, 93, 93, 86, 93, 86, 100, 14, 100, 14, 93, 7, 93, 7, 86, 0, 86]
 
 var _disegno: Texture2D
+var colore_attivo: Color = TemaPixel.ACCENT
 var _fondo: Color
 var _acceso: bool = false
 var _anello: float = -1.0   ## la parte di anello piena (0-1); meno di 0 = niente anello
@@ -101,7 +102,7 @@ func _draw() -> void:
 	var giu: Vector2 = Vector2(0, 2) if button_pressed or is_pressed() else Vector2.ZERO
 	var r: Rect2 = Rect2(giu, size)
 	draw_colored_polygon(_forma(r), Color.BLACK if _acceso else Color.WHITE)
-	draw_colored_polygon(_forma(r.grow(-3.0)), TemaPixel.ACCENT if _acceso else _fondo)
+	draw_colored_polygon(_forma(r.grow(-3.0)), colore_attivo if _acceso else _fondo)
 	if _disegno != null:
 		var d: Vector2 = size * 0.58
 		draw_texture_rect(_disegno, Rect2(giu + (size - d) / 2.0, d), false, TemaPixel.PANEL if _acceso else Color.WHITE)

@@ -180,7 +180,7 @@ func test_forza_rosa() -> void:
 
 
 func test_controllo_torneo() -> void:
-	_lancio_torneo(40)
+	_lancio_torneo(roundi((IaDifesa.ANTICIPO_PASSO + IaDifesa.ANTICIPO_RECUPERO) / DT) + 1)
 	_lancio_torneo(6)
 
 
@@ -200,8 +200,11 @@ func _lancio_torneo(attesa: int) -> void:
 	s.lanci.do_throw(g.holder, rc.x, rc.y, rc)
 	if attesa == 6:
 		ok("il lancio durante il passo non interrompe l'anticipo", g.ctrl == iniziale and s.ia_def.in_anticipo(iniziale))
-		for i in 34:
+		var fine: int = roundi((IaDifesa.ANTICIPO_PASSO + IaDifesa.ANTICIPO_RECUPERO) / DT)
+		for i in range(attesa, fine - 1):
 			s.ia_def.update_defenders(DT)
+		ok("nessun cambio fino all'ultimo passo di recupero", g.ctrl == iniziale and s.ia_def.recupero_anticipo())
+		s.ia_def.update_defenders(DT)
 	ok("marcatore del ricevitore dopo il recupero (lancio al passo %d)" % attesa, g.ctrl != iniziale and g.ctrl.mark == rc)
 	g.ctrl = iniziale
 	g.ctrl_by = true

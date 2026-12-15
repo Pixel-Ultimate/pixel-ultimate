@@ -66,6 +66,13 @@ func pick_cut(p: GiocatoreSim, h: Variant, d: float, sch: String, w: float) -> D
 	var deep_p: float = 0.05 if hand else clampf(clampf(base + (speedy - 55.0) / 100.0 * 0.8, 0.05, 0.8) * s.gittata.deep_appetite(p, th), 0.03, 0.85)   # chi lancia non spara: pochi tagli lunghi
 	if not RegolePwa.solo_pwa and th != null and not hand:
 		deep_p = LetturaGioco.profondita(s, p, th, deep_p)
+	# Legge la posizione al momento della scelta, mai il comando del giocatore.
+	if th != null and not hand and p == s.ia_def.avversario_duello():
+		var dif: GiocatoreSim = g.ctrl
+		var distanza: float = MathJs.hypot(p.x - dif.x, p.y - dif.y)
+		var lato: float = clampf((p.x - dif.x) * d, -1.0, 1.0)
+		var vicinanza: float = clampf((4.0 - distanza) / 2.0, 0.0, 1.0)
+		deep_p = clampf(deep_p + 0.22 * lato * vicinanza, 0.03, 0.85)
 	var tx: float
 	var ty: float
 	var deep: bool = false

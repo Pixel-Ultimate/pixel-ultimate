@@ -23,6 +23,8 @@ var _timeout: Button
 var _marcatura: Button
 var _salta_dif: Button
 const FRECCE_ANTICIPO: String = "<path d='M4 23L13 14 4 5M16 23L25 14 16 5' transform='translate(2 2)'/>"
+var _guida_anticipo: GuidaAnticipo
+var _nome_anticipo: Label
 var _leva: LevaDifesa
 var _tuffo: PulsanteGioco
 var _blocca: PulsanteGioco
@@ -62,9 +64,15 @@ func _ready() -> void:
 	var tb: float = PulsanteGioco.lato(get_viewport_rect().size.y, int(imp.ottieni("pulsanti")) if imp != null else 2)
 	var posti: Dictionary = imp.ottieni("posizioni") if imp != null else {}
 	var torneo: bool = ses.sim.g.opt.get("difesa_torneo", false)
-	_tuffo = _gioco("Anticipo" if torneo else "Tuffo", FRECCE_ANTICIPO if torneo else PulsanteGioco.TUFFO, PulsanteGioco.ROSSO, tb, "hammer", posti, func() -> void: ses.comando("pulsante_difesa", [true]))
+	_tuffo = _gioco("Anticipo" if torneo else "Tuffo", FRECCE_ANTICIPO if torneo else PulsanteGioco.TUFFO, Color("#18569f") if torneo else PulsanteGioco.ROSSO, tb, "hammer", posti, func() -> void: ses.comando("pulsante_difesa", [true]))
 	if torneo:
-		var nome: Label = TemaPixel.etichetta("Anticipo", 13)
+		if imp != null and bool(imp.ottieni("suggerimenti")) and not PrimiPassi.spento:
+			_guida_anticipo = GuidaAnticipo.new(PrimiPassi.consigli)
+			if _guida_anticipo.finita():
+				_guida_anticipo = null
+		_tuffo.colore_attivo = Color("#63e6ff")
+		var nome: Label = TemaPixel.etichetta("Anticipa", 13)
+		_nome_anticipo = nome
 		nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -300,8 +308,23 @@ func aggiorna() -> void:
 	_stile(_marcatura, "acceso" if int(g.dmode[0]) == 1 else "hud")
 	if g.opt.get("difesa_torneo", false):
 		_tuffo.visible = visibile and not in_scena and difesa and man and not g.auto and g.skip != true
-		tuffo_pronto = s.ia_def.anticipo_pronto()
-		_tuffo.modulate = Color("#898989") if s.ia_def.recupero_anticipo() else Color.WHITE
+		var disponibile: bool = _tuffo.visible and not chiuso and s.ia_def.anticipo_pronto()
+		tuffo_pronto = false
+		if _guida_anticipo != null and _guida_anticipo.visti < GuidaAnticipo.ID.size() and GuidaAnticipo.completata(PrimiPassi.consigli):
+			_guida_anticipo = null
+		if _guida_anticipo != null and not PrimiPassi.spento:
+			var prima: int = _guida_anticipo.visti
+			tuffo_pronto = _guida_anticipo.mostra(disponibile and s.ia_def.occasione_anticipo(), Time.get_ticks_msec())
+			if _guida_anticipo.visti > prima:
+				PrimiPassi.consigli.append(GuidaAnticipo.ID[prima])
+				PrimiPassi.salva()
+			if _guida_anticipo.finita():
+				_guida_anticipo = null
+		_tuffo.modulate = Color.WHITE if disponibile else Color("#999999")
+		if _nome_anticipo != null:
+			var testo: String = "ORA" if tuffo_pronto else "Anticipa"
+			if _nome_anticipo.text != testo:
+				_nome_anticipo.text = testo
 		if _leva != null:
 			_leva.visible = _tuffo.visible and not chiuso and g.walk == null and g.freeze <= 0.0
 			_leva.aggiorna(s.ia_def.direzione_anticipo())
@@ -340,6 +363,42 @@ func aggiorna() -> void:
 		if _stili.get(_stall) != caldo:
 			_stili[_stall] = caldo
 			_stall.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#861c27") if caldo else Color.BLACK, Color.WHITE, 2, Vector2(9, 5)))
+
+
+## Una finestra continua conta una volta. Brevi interruzioni dello stick
+## non consumano un altro consiglio. L'ultimo resta fino a fine occasione.
+class GuidaAnticipo:
+	extends RefCounted
+
+	const ID: Array = ["anticipo_1", "anticipo_2", "anticipo_3"]
+	var visti: int = 0
+	var _visibile: bool = false
+	var _ultima_ms: int = -1000
+
+	static func completata(consigli: Array) -> bool:
+		return consigli.has(ID.back())
+
+	static func salta(consigli: Array) -> void:
+		for id in ID:
+			if not consigli.has(id):
+				consigli.append(id)
+
+	func _init(consigli: Array) -> void:
+		while visti < ID.size() and consigli.has(ID[visti]):
+			visti += 1
+
+	func finita() -> bool:
+		return visti >= ID.size() and not _visibile
+
+	func mostra(occasione: bool, ora_ms: int) -> bool:
+		if not occasione or finita():
+			_visibile = false
+			return false
+		if not _visibile and ora_ms - _ultima_ms >= 1000:
+			visti += 1
+		_ultima_ms = ora_ms
+		_visibile = true
+		return true
 
 
 class LevaDifesa:
