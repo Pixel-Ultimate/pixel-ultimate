@@ -381,8 +381,12 @@ static func simula(sv: StatoCarriera, ctx: ContestoCarriera) -> Dictionary:
 	var cd: Dictionary = Forza.car_diff(sv)
 	var base: float = Potenza.roster_power(m["roster"]) if m.get("roster") != null else float(m["power"]) - Potenza.PW_LV   # la rosa avversaria, senza il bonus della difficolta'
 	var mia: float = Forza.my_pow(sv, true) + Forza.team_form_b(sv) * 0.8 - Litigi.malus_simulata(sv) + float(Tattica.tactic_plan(sv, m)["edge"])
-	var r: Dictionary = PartiteSimulate.sim_match(ctx.rng, Difficolta.sim_scarto(mia + ctx.vantaggio - base, float(cd["liv"])), 0.0, -1, Forza.car_len(sv)) if cd.get("dyn", false) \
-			else PartiteSimulate.sim_match(ctx.rng, mia + ctx.vantaggio, base + float(cd["plus"]), int(cd["ai"]), Forza.car_len(sv))   # la difficolta' vale anche qui (Dinamica: col livello decimale)
+	var r: Dictionary
+	if RegolePwa.solo_pwa:
+		r = PartiteSimulate.sim_match(ctx.rng, mia + ctx.vantaggio, base + float(cd["plus"]), int(cd["ai"]), Forza.car_len(sv))
+	else:
+		var scarto: float = Forza.scarto_rapido(mia - base, cd, sv) + ctx.vantaggio
+		r = PartiteSimulate.sim_match(ctx.rng, scarto, 0.0, -1, Forza.car_len(sv))
 	var win: bool = r["a"] > r["b"]
 	var on: Array = lo.duplicate()
 	for id in ld:

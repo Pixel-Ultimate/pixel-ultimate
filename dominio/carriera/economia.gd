@@ -26,7 +26,8 @@ const FAC: Dictionary = {
 	"stad": ["Tribune", "Migliora il campo, ospita più tifosi e incassa dagli affitti"],
 }
 const FAC_BASE_VALUES: Array[int] = [40, 55, 75, 100, 125]   # il valore storico delle strutture: serve agli affitti dello stadio
-const FAC_PRICES: Array[int] = [45, 60, 80, 105, 140]
+const FAC_PRICES_PWA: Array[int] = [45, 60, 80, 105, 140]
+const FAC_PRICES: Array[int] = [45, 60, 80, 120, 170]
 const FAC_RECOVERY: Array[int] = [0, 0, 1, 1, 2, 3]
 
 
@@ -57,7 +58,26 @@ static func sell_value(sv: StatoCarriera, o: Dictionary) -> int:
 
 ## PWA: repCap(). Overall massimo dei giocatori disposti a venire, in base alla reputazione.
 static func rep_cap(sv: StatoCarriera) -> float:
-	return 48.0 + sv.rep * 0.5
+	var limite: float = 48.0 + sv.rep * 0.5
+	if RegolePwa.solo_pwa or sv.team.is_empty():
+		return limite
+	# Anche una debuttante deve poter ingaggiare le riserve della categoria.
+	# Il riferimento iniziale dei rivali evita di alzare il limite con i propri acquisti.
+	var livelli: Dictionary = sv.d.get("bacini_potenziale", {})
+	var valori: Array = []
+	for n in EconomiaPartita.eco_peers(sv):
+		if n != sv.team and livelli.has(n):
+			valori.append(float(livelli[n]))
+	if valori.is_empty():
+		return limite
+	valori = Js.ordina_stabile(valori, func(a: float, b: float) -> float: return a - b)
+	if Stagione.serie_inferiore(sv):
+		# La mediana inferiore è un riferimento stabile. Un punto per livello di Centro e Vivaio.
+		var mediana_bassa: float = valori[floori(0.5 * float(valori.size() - 1))]
+		var strutture: int = sv.fac_lv("camp") + sv.fac_lv("viv")
+		return maxf(limite, floorf(mediana_bassa) + float(strutture) - 1.0)
+	var quartile: float = valori[floori(0.25 * float(valori.size() - 1))]
+	return maxf(limite, floorf(quartile) - 1.0)
 
 
 ## PWA: wageOf(o). Lo stipendio per partita di un giocatore, secondo l'Overall (e l'eventuale aumento p.raise).
@@ -137,7 +157,8 @@ static func fac_cost(sv: StatoCarriera, k: String) -> int:
 	if not FAC.has(k):
 		return 0
 	var lv: int = sv.fac_lv(k)
-	return int(Js.arrotonda(float(FAC_PRICES[lv]) * fac_k(sv))) if lv < FAC_PRICES.size() else 0
+	var prezzi: Array[int] = FAC_PRICES_PWA if RegolePwa.solo_pwa else FAC_PRICES
+	return int(Js.arrotonda(float(prezzi[lv]) * fac_k(sv))) if lv < prezzi.size() else 0
 
 
 ## PWA: facRecovery(). Condizione recuperata in piu' a settimana grazie al centro sportivo.

@@ -34,9 +34,6 @@ func _prepara() -> StatoCarriera:
 	var sv: StatoCarriera = CarrieraApp.sv
 	fumetti_gia_visti(sv)
 	Sponsor.sp_choose(sv, 1)
-	for p in sv.squad:   # una rosa imbattibile: il titolo arriva in fondo alla stagione
-		for k in p["s"]:
-			p["s"][k] = 99.0
 	return sv
 
 
@@ -53,6 +50,8 @@ func test_festa_dopo_la_simulazione() -> void:
 	await albero.process_frame
 	var coppa: SchermataCoppa = null
 	var giocate: int = 0
+	# Il test verifica la festa dopo il titolo, anche se una rosa da 99 può perdere.
+	CarrieraApp.ctx.vantaggio = 250.0
 	while coppa == null and giocate < 60:
 		if sv.d.get("done", false):
 			break
@@ -65,6 +64,7 @@ func test_festa_dopo_la_simulazione() -> void:
 		avanti.pressed.emit()
 		await albero.process_frame
 		coppa = _festa(casa)
+	CarrieraApp.ctx.vantaggio = 0.0
 	ok("simulata l'ultima partita vinta compare la festa del titolo", coppa != null, "%d partite" % giocate)
 	if coppa != null:
 		var scritte: Array = coppa.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)

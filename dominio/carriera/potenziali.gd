@@ -187,9 +187,12 @@ static func livello_serie(sv: StatoCarriera, ctx: ContestoCarriera) -> float:
 
 
 ## Solo nell'app: prende il posto di car_grow_k negli allenamenti. Chi gioca poco rende meno (impiego); chi e' molto piu' forte della sua serie rende
-## meno, chi e' poco sotto un po' di piu' (la stessa sfida delle partite, ProvePotenziale.sfida). Nessuna eccezione per eta' o club.
+## meno, chi e' poco sotto un po' di piu' (la stessa sfida delle partite, ProvePotenziale.sfida). Il vivaio aiuta gli Under 22 che trovano meno spazio.
 static func resa_allenamento(sv: StatoCarriera, ctx: ContestoCarriera, p: Dictionary) -> float:
 	if sv.team == "":
 		return 1.0
 	var divario: float = livello_serie(sv, ctx) - Overall.rate(p["s"], Overall.pos_of(p))
-	return (IMPIEGO_BASE + (1.0 - IMPIEGO_BASE) * impiego(sv, p)) * ProvePotenziale.sfida(divario)
+	var minimo: float = IMPIEGO_BASE
+	if not RegolePwa.solo_pwa and int(p.get("age", 22)) < 22:
+		minimo += 0.03 * clampi(sv.fac_lv("viv"), 0, Economia.FAC_MAX)
+	return lerpf(minimo, 1.0, impiego(sv, p)) * ProvePotenziale.sfida(divario)

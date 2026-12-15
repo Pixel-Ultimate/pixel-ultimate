@@ -4,6 +4,13 @@ extends RefCounted
 ## i rami USA ed Europa arrivano con la tappa M9.
 
 
+## Solo le divisioni nazionali con una serie superiore.
+static func serie_inferiore(sv: StatoCarriera) -> bool:
+	if Mondo.is_ln(sv) and sv.d.get("ln") is Dictionary:
+		return StagioneLega.tiers(sv)[0]["id"] != sv.d["ln"]["tier"]
+	return sv.sr in ["C", "B"]
+
+
 ## PWA: regularGames(). Quante giornate gioca la tua squadra (con un numero dispari di squadre una riposa a turno).
 static func regular_games(sv: StatoCarriera) -> int:
 	if Mondo.is_us(sv):

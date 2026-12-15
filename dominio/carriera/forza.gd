@@ -23,6 +23,30 @@ const DYN_MAX: int = 24
 const DYN_INIZIO: int = 3
 
 
+# Partita rapida dell'utente in Carriera. Il motore in campo conserva i
+# propri bonus. Qui l'effetto congiunto di statistiche e IA entra una sola
+# volta, come scarto al centro della curva. Stesso calcolo per il bilancio.
+const SIM_PESO: float = 0.30
+const SIM_CENTRO: Array[float] = [0.85, -0.35, -1.60, -2.80]
+const SIM_TETTO: float = -4.20
+
+
+## A Difficile si attenua lo svantaggio di chi simula in una serie con promozioni.
+## In Dinamica il correttivo sfuma tra i gradini adiacenti.
+static func sostegno(sv: StatoCarriera, livello: float) -> float:
+	if sv == null or livello <= 1.0 or livello >= 3.0 or not Stagione.serie_inferiore(sv):
+		return 0.0
+	return 0.9 * maxf(0.0, 1.0 - absf(livello - 2.0))
+
+
+static func scarto_rapido(divario: float, cd: Dictionary, sv: StatoCarriera = null) -> float:
+	var livello: float = float(cd.get("liv", cd["ai"]))
+	# Oltre sei punti la rosa continua a contare, ma con rendimenti decrescenti.
+	var vicino: float = clampf(divario, -6.0, 6.0)
+	var vantaggio: float = SIM_PESO * vicino + 0.12 * (divario - vicino)
+	return clampf(vantaggio, -4.2, 4.2) + Difficolta.scala(SIM_CENTRO, livello, SIM_TETTO) + sostegno(sv, livello)
+
+
 static func _inj(p: Dictionary) -> bool:
 	return int(p.get("inj", 0)) != 0
 

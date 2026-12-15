@@ -16,6 +16,8 @@ func test_stagione_ed_europa() -> void:
 	Mercato.collega(ctx)
 	Eucf.collega(ctx)
 	var sv: StatoCarriera = AvvioCarriera.avvia("BFD La Fotta Offence", ctx, {"coach": null})
+	# Qui serve la qualificazione. La probabilità di vincere si prova a parte.
+	ctx.vantaggio = 250.0
 	var guardia: int = 0
 	while GiroStagione.next_match(sv) != null and guardia < 80:
 		var r: Dictionary = PartitaCarriera.simula(sv, ctx)
@@ -23,6 +25,7 @@ func test_stagione_ed_europa() -> void:
 		if r.is_empty():
 			break
 	ok("la stagione italiana si chiude da sola giocando le partite", bool(sv.d.get("done", false)) and guardia < 80, "partite: %d" % guardia)
+	ctx.vantaggio = 0.0
 	var qualificati: bool = Eucf.eu_before_new_season(sv)
 	ok("la prima della Serie A e' qualificata all'EUCF e la stagione nuova e' bloccata finche' non si gioca", qualificati and not GiroStagione.new_season(sv, ctx), "qualificati: %s" % str(qualificati))
 	if not qualificati:

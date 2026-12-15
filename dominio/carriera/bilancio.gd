@@ -55,8 +55,8 @@ static func budget_forecast(sv: StatoCarriera, ctx: ContestoCarriera) -> Diction
 		var on: String = x[0]
 		var v: String = x[1]
 		var edge: float = Tattica.tactic_plan(sv, {"name": on, "roster": rost.get(on)})["edge"]
-		var diff: float = Difficolta.sim_scarto(me + edge - Forza.match_pow(sv, on), float(diff_c["liv"])) if diff_c.get("dyn", false) \
-				else me + edge - Forza.match_pow(sv, on) - float(diff_c["plus"]) + (PartiteSimulate.SIM_DIFF[int(diff_c["ai"])] if int(diff_c["ai"]) < PartiteSimulate.SIM_DIFF.size() else 0.0)
+		var divario: float = me + edge - Forza.match_pow(sv, on)
+		var diff: float = divario - float(diff_c["plus"]) + PartiteSimulate.SIM_DIFF[int(diff_c["ai"])] if RegolePwa.solo_pwa else Forza.scarto_rapido(divario, diff_c, sv)
 		var p: float = PartiteSimulate.match_win_p(PartiteSimulate.sim_point_p(diff), Forza.car_len(sv))
 		out["rent"] += EconomiaPartita.stadium_rent(sv, sv.int0("sgp") + out["left"], n_reg)
 		out["left"] += 1

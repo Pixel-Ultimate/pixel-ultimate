@@ -133,12 +133,12 @@ static func career_init(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 	for k in ["fin", "fa", "abroad"]:
 		if sv.d.get(k) == null:
 			sv.d[k] = []
+	ProfiliPotenziale.inizializza_bacini(sv)
 	if sv.d.get("market") == null or sv.d.get("mkStars") != 3:
 		if ctx.mercato.is_valid():
 			ctx.mercato.call(sv, ctx)
 		sv.d["mkStars"] = 3
 	CampionatoIA.league_anchors(sv)
-	ProfiliPotenziale.inizializza_bacini(sv)
 	for p in sv.squad:
 		VitaGiocatori.ret_anchor(p)
 	Allenatore.init(sv)
