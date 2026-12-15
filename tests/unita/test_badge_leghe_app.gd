@@ -52,3 +52,13 @@ func test_con_le_regole_della_pwa_non_ci_sono() -> void:
 	ok("i badge nuovi non compaiono con le regole della PWA", not nuovo_in_pwa)
 	uguale("nell'app sono 7 in piu', e lo stesso elenco torna dopo la PWA", pwa + 7, base)
 	ok("i campionati restano ordinati: il Mixed e le Women accanto ai cugini", Riconoscimenti.campionati().map(func(l: Dictionary) -> String: return str(l["k"])) == ["IT", "IW", "IM", "BE", "BEW", "FR", "FRW", "DE", "DEW", "UK", "UKW", "US", "UW", "UM"])
+
+
+func test_i_gruppi_della_schermata() -> void:
+	var gruppi: Dictionary = {}
+	for l: Dictionary in Riconoscimenti.campionati():
+		var g: String = Riconoscimenti.gruppo(str(l["k"]))
+		gruppi[g] = (gruppi.get(g, []) as Array) + [str(l["k"])]
+	uguale("Open", ["IT", "BE", "FR", "DE", "UK", "US"], gruppi["open"])
+	uguale("Women", ["IW", "BEW", "FRW", "DEW", "UKW", "UW"], gruppi["women"])
+	uguale("Mixed", ["IM", "UM"], gruppi["mixed"])

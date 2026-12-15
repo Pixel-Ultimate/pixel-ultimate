@@ -15,6 +15,19 @@ static func _t() -> Dictionary:
 	return Dati.tabella("riconoscimenti")
 
 
+## Solo app: i gruppi in cui la schermata divide i campionati. Women e Mixed sono elencati, tutto il resto e' Open.
+const GRUPPI: Array[String] = ["open", "women", "mixed"]
+const GRUPPO_WOMEN: Array[String] = ["IW", "BEW", "FRW", "DEW", "UKW", "UW"]
+const GRUPPO_MIXED: Array[String] = ["IM", "UM"]
+
+
+## Il gruppo di un campionato dalla sua chiave (IT, BEW, UM...): «open», «women» o «mixed».
+static func gruppo(lk: String) -> String:
+	if GRUPPO_WOMEN.has(lk):
+		return "women"
+	return "mixed" if GRUPPO_MIXED.has(lk) else "open"
+
+
 ## RIC_LG: i campionati, ognuno {k, name, rb, hang, comps}.
 static func campionati() -> Array:
 	return _t()["lg"] if RegolePwa.solo_pwa else BadgeLegheApp.con_nuovi(_t()["lg"])
