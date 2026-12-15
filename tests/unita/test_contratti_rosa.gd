@@ -12,20 +12,20 @@ func _carriera(squadra: String, seme: int) -> StatoCarriera:
 
 
 func test_scadenze_iniziali_distribuite() -> void:
-	var tutte: Array[float] = []
+	var somma: float = 0.0
+	var prove: int = 0
 	var massimo: float = 0.0
-	for squadra in ["BFD La Fotta Offence", "KISS Cremona", "Grem", "Canieporci", "Cotarica Runners"]:
+	for squadra in ["BFD La Fotta Offence", "SBILF CUS Udine", "Grem", "Canieporci", "Cotarica Runners"]:
 		for seme in [3, 77, 910]:
 			var sv: StatoCarriera = _carriera(squadra, seme)
+			ok("%s (seme %d): la rosa esiste" % [squadra, seme], sv.squad.size() >= RosaLinee.SQ_MIN)
 			var in_sc: int = sv.squad.filter(func(p: Dictionary) -> bool: return Contratti.anni(p) <= 1).size()
 			var quota: float = float(in_sc) / float(sv.squad.size())
-			tutte.append(quota)
+			somma += quota
+			prove += 1
 			massimo = maxf(massimo, quota)
 			ok("%s (seme %d): tutti i contratti sono tra 1 e 4 stagioni" % [squadra, seme], sv.squad.all(func(p: Dictionary) -> bool: return Contratti.anni(p) >= 1 and Contratti.anni(p) <= Contratti.ANNI_MAX))
-	var media: float = 0.0
-	for q in tutte:
-		media += q
-	media /= float(tutte.size())
+	var media: float = somma / float(maxi(1, prove))
 	ok("alla prima stagione non scade mai piu' del 30%% della rosa (arrotondando per eccesso): massimo %.2f" % massimo, massimo <= Contratti.SCADENZE_MAX + 0.05, "%.2f" % massimo)
 	ok("la quota media che scade subito e' bassa (sotto il 30%%): %.2f" % media, media < 0.30 and media > 0.10, "%.2f" % media)
 
