@@ -211,6 +211,8 @@ func _staff(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 	var col: VBoxContainer = PezziClub.scheda("")
 	pagina.add_child(col.get_parent())
 	_titolo_con_info(col, "Staff tecnico", "stf", ["Il contratto resta attivo finché lo rescindi o cambi persona. Paghi gli stipendi durante il campionato."])
+	if Staff.STAFF_ORDINE.all(func(k: String) -> bool: return sv.staff_lv(k) == 0):   # solo app: a staff vuoto un consiglio su chi assumere per primo
+		_testo(col, "Da dove cominciare: il Preparatore atletico fa rendere di più ogni allenamento; il Fisioterapista conviene quando gli infortuni pesano.", TemaPixel.ACCENT, 15)
 	var griglia: HBoxContainer = HBoxContainer.new()
 	griglia.add_theme_constant_override("separation", 8)
 	col.add_child(griglia)

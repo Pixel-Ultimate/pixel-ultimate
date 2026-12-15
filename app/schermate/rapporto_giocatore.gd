@@ -95,8 +95,15 @@ static func confronto(a: Dictionary, b: Dictionary, nome_a: String, nome_b: Stri
 		if destra:
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		g.add_child(l)
-	var lungo: int = 8 if stretto else 14
-	var taglia: Callable = func(s: String) -> String: return s.left(lungo - 1) + "…" if s.length() > lungo else s
+	var lungo: int = 12 if stretto else 14
+	# Il nome nell'intestazione non si taglia a meta' parola: se non ci sta va su due righe all'ultimo spazio («Baraldi» / «F.»); solo se non basta si accorcia.
+	var taglia: Callable = func(s: String) -> String:
+		if s.length() <= lungo:
+			return s
+		var i: int = s.rfind(" ")
+		if i > 0 and i <= lungo and s.length() - i - 1 <= lungo:
+			return s.left(i) + "\n" + s.substr(i + 1)
+		return s.left(lungo - 1) + "…"
 	var numero: Callable = func(nome: String, x: int, y: int) -> void:
 		var d: int = x - y
 		cella.call(nome, TemaPixel.MUTE, false)
