@@ -77,7 +77,7 @@ Fra due livelli i valori si interpolano. Oltre Estrema crescono solo le leve ele
 | Leva | Oggi (indice `ai`) | In Dinamica |
 |---|---|---|
 | Ritmo degli allenamenti (`n`), affiatamento (`CHEM_GUADAGNO`/`CHEM_PERDITA`), salita dei litigi | gradino 0–3 | gradino intero `min(3, floor(L))`; oltre Estrema resta come Estrema |
-| Partite simulate (`SIM_DIFF`: 0 / −1.5 / −2.7 / −3.9) e previsione del bilancio | gradino 0–3 | interpolato; oltre Estrema −1.2 per livello (−9.9 a +5) |
+| Partite simulate (`SIM_DIFF`: 0 / −1.5 / −2.7 / −3.9, bonus statistiche) e previsione del bilancio | gradino 0–3 | interpolato fino a Estrema; **come le fisse fino a Estrema; oltre, lo svantaggio scende da 9.9 a 7.4 e i punti di forza contano meno (pendenza 0.72)**: a Estrema +5 con +8 di forza si vince il 56%, con +10 il 74%, con +15 il 97% |
 | Potenza avversaria mostrata | `plus` | stesso `plus` della partita |
 
 Oltre Estrema cresce la forza degli avversari, non la severità della gestione: allenamenti, affiatamento e litigi restano quelli di Estrema.
@@ -176,7 +176,7 @@ Con `RegolePwa.solo_pwa` (test di parità) la Dinamica non esiste e non cambia n
 1. **Effetto elastico.** Più vinci, più è dura: chi domina può sentirsi «punito».
    - Le mitigazioni sono già nella proposta: passi piccoli, livello visibile, tetto a +5, scelta libera di tornare a una difficoltà fissa.
 2. **Perdere apposta** per abbassare il livello. Costa classifica, soldi e morale: rischio basso, nessuna contromisura per ora.
-3. **Partite simulate troppo dure oltre Estrema.** Che contino è deciso; il valore di `SIM_DIFF` oltre Estrema (−9.9 a +5) va tarato con le simulazioni prima di fissarlo.
+3. **Partite simulate troppo dure oltre Estrema.** Risolto (14/12/2026): contano, a Estrema sono identiche a Estrema fissa e oltre diventano un po' più morbide (`Difficolta.SIM_SVANTAGGIO_TETTO` e `SIM_PENDENZA_TETTO`). Se servono più o meno morbide si cambiano quei due numeri.
 4. **Velocità del contatore.** +1/+2/−1/−2, 3 tacche per livello e la soglia di metà delle mete sono decisi; si ritoccano solo se le prove di gioco lo chiedono.
 5. **Parità.** È una funzione nuova, solo Godot: va in una pull request a parte. Non cambia nulla delle difficoltà fisse, e i test di parità lo verificano.
 
