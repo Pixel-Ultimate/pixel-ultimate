@@ -15,6 +15,9 @@ var pub: Pubblico
 var trib: Tribune
 var cart: Cartelloni
 var cartelloni_a_parte: Callable
+## Al primo disegno del fondale largo si colorano solo i posti visibili.
+## Il fotogramma successivo completa le stesse texture sul lato destro.
+var completa_file: bool = false
 var _file: Dictionary = {}
 var _figure_per_fila: Dictionary = {}
 var _aspetto: Array = []
@@ -44,7 +47,7 @@ func paesaggio(w: float, h: float, y: float, shift: float, land: String, wx: int
 	var p: Scena = sc
 	p.px(-5, -5, w + 10, h + 10, SKY[wx])
 	var nuvola: String = "#798594" if wx == 1 else "#a6b8c8"
-	_ripeti(w, maxf(110.0, w * 0.34), shift * 0.17, func(x: int, i: int) -> void:
+	_ripeti(w, maxf(110.0, sc.vw() * 0.34), shift * 0.17, func(x: int, i: int) -> void:
 		var cy: int = _ri(h * (0.13 + (sc.ihash(i, 2) % 4) * 0.065))
 		p.px(x, cy + 4, 36, 5, nuvola)
 		p.px(x + 7, cy + 1, 22, 3, nuvola)
@@ -104,7 +107,10 @@ func tifosi(a: float, b: float, y: float, row: int, offset: float, o: Dictionary
 	var esulta: Dictionary = {"dark": buio, "far": row >= 3, "arms": true}
 	var tela: CanvasItem = sc.p.tela as CanvasItem
 	var fila: Fila
+	var larghezza_fila: int = maxi(int(larghezza), ceili(b - 5.0))
 	if tela != null and not pub.diretto:
+		if completa_file:
+			b = minf(b, larghezza + 5.0 - (tela as Node2D).position.x)
 		var origine: int = _ri(stagger - offset)
 		var primo: int = ceili((a - origine) / gap)
 		var ultimo: int = floori((b - origine) / gap)
@@ -156,7 +162,9 @@ func tifosi(a: float, b: float, y: float, row: int, offset: float, o: Dictionary
 			pub.fan_figure(x, int(y - salto), seed_, squadra, standing, opzioni)
 		i += 1
 	if fila != null:
-		fila.disegna(tela, int(y), int(larghezza))
+		# Il confine delle tifoserie è nel campo visibile. Per la texture
+		# occorre anche il tratto che entrerà da destra durante la corsa.
+		fila.disegna(tela, int(y), larghezza_fila)
 
 
 static func _seggiolino(p: Pittore, x: int, y: float, colore: String) -> void:
@@ -282,7 +290,7 @@ func _aperto(w: float, h: float, shift: float, lv: int, land: String, wx: int, c
 	var hc: Array = Tribune.HOUSE.get(land, Tribune.HOUSE["IT"])
 	var wall: String = hc[0]
 	var roof: String = hc[1]
-	var ax: int = _ri(w * (0.68 if lv == 0 else 0.12) - shift * 0.24)
+	var ax: int = _ri(sc.vw() * (0.68 if lv == 0 else 0.12) - shift * 0.24)
 	var wide: int = _ri(maxf(52.0, h * 0.66))
 	var roof_y: int = back - _ri(h * 0.21)
 	p.px(ax, roof_y, wide, back - roof_y, EDGE)
@@ -315,8 +323,8 @@ func _aperto(w: float, h: float, shift: float, lv: int, land: String, wx: int, c
 		p.px(px_, fence_top - 2, 1, floor_ - fence_top + 4, "#86999d"))
 	if lv == 0:
 		return
-	var span: int = _ri(w * 0.53)
-	var a: int = _ri((w - span) / 2.0 - shift * 0.69)
+	var span: int = _ri(sc.vw() * 0.53)
+	var a: int = _ri((sc.vw() - span) / 2.0 - shift * 0.69)
 	var b: int = a + span
 	var steps: int = ROWS[1][0]
 	var rise: int = maxi(11, _ri(h * 0.1))
@@ -431,6 +439,7 @@ func disegna(w: float, y: float, board_h: float, u: float, travel: float, cheer:
 	var wx: int = sc.wx
 	var aspetto: Array = [w, y, board_h, lv, wx, land, sc.v.get("v"), sc.v.get("my"), sc.v.get("big"), sc.v.get("fill"), sc.v.get("vip"), PubblicoGpu.fermi, sc.uni[0]["shirt"], sc.uni[1]["shirt"],
 		sc.uni[0].get("shorts"), sc.uni[1].get("shorts")]
+	completa_file = w > sc.vw() and aspetto != _aspetto and sc.p.tela is Node2D
 	if aspetto != _aspetto:
 		_aspetto = aspetto
 		_file.clear()

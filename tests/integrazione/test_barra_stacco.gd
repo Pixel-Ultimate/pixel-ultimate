@@ -1,0 +1,82 @@
+extends Collaudo
+## Stessa posizione per il disegno su telefono e per il comando del giocatore.
+
+
+func area() -> String:
+	return "app"
+
+
+func livello() -> String:
+	return "pr"
+
+
+func test_tocco_nel_tuffo_conteso() -> void:
+	PartitaApp.misura = true
+	var partita: PartitaApp = (load(Navigazione.PARTITA) as PackedScene).instantiate()
+	albero.root.add_child(partita)
+	partita.set_process(false)
+	PartitaApp.misura = false
+	await albero.process_frame
+	var vista: VistaPartita = partita.vista
+	vista.stacchi_mobili = true
+	vista.cam.dimensioni(480, 216, 14)
+	var a: GiocatoreSim = vista.sim.t[0][0]
+	var d: GiocatoreSim = vista.sim.t[1][0]
+	var stacco: Stacco = partita.sessione.stacco
+	stacco.inizia({"kind": "dive2", "a": a, "d": d, "diver": a, "att": true,
+		"timing": true, "fixed": "att", "apply": func(_esito: Variant) -> void: pass})
+	vista.cine = stacco.cine
+	vista.cine.hw = 0.02499
+	vista.cine.sp = 2.0
+	var barra: BarraStacco = vista.barra_stacco
+	var fondo: StratoStaccoFondo = vista.strato_stacco_fondo
+	var disegni: Array = [0, 0]
+	fondo.draw.connect(func() -> void: disegni[0] += 1)
+	barra.cursore.draw.connect(func() -> void: disegni[1] += 1)
+	var allineato: bool = true
+	var pose: int = 0
+	for i in range(1, 64):
+		stacco.aggiorna(1.0 / 60.0)
+		vista.aggiorna()
+		await albero.process_frame
+		if i == 47:
+			partita.sessione.comando("stacco_tocco")
+			ok("prima del via il tocco è ignorato", not vista.cine.locked and partita.fase_profilazione() == "scena_laterale")
+		if i >= 48:
+			pose += vista._paralleli._lavoro.size()
+			allineato = allineato and barra.cursore.position.x == Js.arrotonda(130.0 + 221.0 * vista.cine.pos)
+			allineato = allineato and barra._verde == (absf(vista.cine.pos - 0.5) <= vista.cine.hw)
+	ok("il cursore segue il motore a ogni fotogramma", barra.is_visible_in_tree() and allineato)
+	uguale("la barra attiva ha una misura distinta", "barra_presa", partita.fase_profilazione())
+	uguale("nessuna posa nuova nella finestra di tocco", 0, pose)
+	uguale("la tribuna si compone in due passaggi e il cursore si disegna una volta sola", [2, 1], disegni)
+	ok("tribuna e fascia avanzano con passi diversi", fondo.position.x < 0 and fondo._fascia.position.x < 0)
+	vicino("al centro del verde", 0.5, vista.cine.pos)
+	partita.sessione.comando("stacco_tocco")
+	stacco.aggiorna(1.0 / 30.0)
+	vista.aggiorna()
+	await albero.process_frame
+	ok("il tocco blocca la posizione e lascia il disegno all'esito", vista.cine.locked and not barra.visible)
+	vicino("il cursore resta al centro", 0.5, vista.cine.pos)
+	uguale("bonus pieno", 1.0, vista.cine.bonus)
+	stacco.salta()
+	vista.cine = null
+	vista.aggiorna()
+	ok("alla ripresa sparisce la scena", not vista.strato_stacco.visible)
+	partita.queue_free()
+	await albero.process_frame
+
+
+func test_seconda_barra_e_ridimensionamento() -> void:
+	var barra: BarraStacco = BarraStacco.new()
+	albero.root.add_child(barra)
+	var c: Dictionary = {"spec": {"kind": "greatest"}, "pos": 0.5, "hw": 0.03, "yw": 0.09, "stage": 1}
+	barra.aggiorna(c, 480, 216)
+	uguale("prima istruzione", "PRENDI IL DISCO!", barra._testo)
+	c.stage = 2
+	c.pos = 0.0
+	c.hw = 0.06
+	barra.aggiorna(c, 400, 200)
+	uguale("seconda istruzione", "LANCIA AL COMPAGNO!", barra._testo)
+	ok("riparte da sinistra con la nuova zona verde", barra.cursore.position.x == 108 and not barra._verde and barra._hw == c.hw)
+	barra.free()

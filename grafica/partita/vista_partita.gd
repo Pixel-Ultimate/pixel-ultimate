@@ -54,6 +54,8 @@ var stato: StatoPartita
 var cine: Variant = null
 ## Dall'allenamento: i testi della barra in alto ([sinistra, centro]); vuoto = il punteggio e il numero della meta.
 var testi_barra: Array = []
+var stacchi_mobili: bool = OS.has_feature("mobile")
+var barra_stacco: BarraStacco
 var strato_stacco: StratoStacco
 var strato_stacco_fondo: StratoStaccoFondo
 var _prato_stacco: PratoStacco
@@ -110,6 +112,9 @@ func prepara(partita: MatchSim, camera: CameraPartita, cmd: ComandiGiocatore) ->
 	strato_stacco.vista = self
 	strato_stacco.visible = false
 	add_child(strato_stacco)
+	barra_stacco = BarraStacco.new()
+	barra_stacco.visible = false
+	strato_stacco.add_child(barra_stacco)
 	messaggi = MessaggiPartita.new(p, cam, effetti)
 	meteo = Meteo.new(p, cam)
 	mira = MiraDisegno.new(p, cam)
@@ -270,6 +275,11 @@ func _aggiorna_cine() -> bool:
 	if not attiva:
 		return false
 	_prepara_stacco()
+	_stacco.mobile = stacchi_mobili
+	_stacco.barra_separata = stacchi_mobili and cine["timing"] and cine["phase"] == "aim" and not cine["locked"]
+	barra_stacco.visible = _stacco.barra_separata
+	if barra_stacco.visible:
+		barra_stacco.aggiorna(cine, cam.vw, cam.vh)
 	strato_stacco.queue_redraw()
 	return true
 

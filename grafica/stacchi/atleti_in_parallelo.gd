@@ -3,6 +3,9 @@ extends RefCounted
 ## Rasterizza gli omini del fotogramma sui worker. Il disegno usa la posa di questo fotogramma: mani, disco e scie avanzano insieme come nella PWA.
 
 const MAX_MEMORIA: int = 400
+## La corsa avanza di 11 radianti/s. Sedici fasi danno circa 28 pose al
+## secondo, mentre anca, disco e cursore continuano a seguire ogni frame.
+const FASI: int = 16
 
 var _memoria: Dictionary = {}   # chiave -> geometria e immagine
 var _texture: Array[ImageTexture] = []
@@ -21,12 +24,36 @@ static func chiave(kits: Array, face: int, pose: Variant, rot: float, tt: float,
 	return hash([kits[who.t], face, pose, rot, fase, hu, ghost, who.t, who.look])
 
 
+## Solo le pose cicliche durante la rincorsa. Le altre, in particolare la
+## mano a contatto col disco, restano quelle dell'istante esatto.
+static func _fase(r: Array, i: int) -> float:
+	return i * TAU / (FASI * (6.0 if r[1] == "ready" else 1.0))
+
+
+## Quando la posa corrente è già pronta, sfrutta l'attesa iniziale per
+## completare il ciclo. Al massimo una nuova immagine a testa per frame.
+func _anticipa(r: Array, kits: Array, indice: int) -> void:
+	for passo in range(1, FASI):
+		var tt: float = _fase(r, (indice + passo) % FASI)
+		var k: int = chiave(kits, r[0], r[1], r[2], tt, r[4], r[5], r[6])
+		if not _memoria.has(k):
+			var prossima: Array = r.duplicate()
+			prossima[3] = tt
+			_lavoro.append([k, prossima, true])
+			return
+
+
 ## richieste: [[face, pose, rot, tt, hu, ghost, who]], raccolte durante il disegno.
-func prepara(richieste: Array, kits: Array) -> void:
+func prepara(richieste: Array, kits: Array, cicli: bool = false, anticipa: bool = false) -> void:
 	_prossima = 0
 	_lavoro.clear()
 	var visti: Dictionary = {}
 	for r in richieste:
+		var indice: int = -1
+		# Il lampo della divisa Oro Nero ha una fase propria, non fa parte del ciclo.
+		if cicli and r[1] is String and r[1] in ["run", "ready"] and float(kits[r[6].t].get("lp", -1.0)) < 0.0:
+			indice = posmod(roundi(r[3] / _fase(r, 1)), FASI)
+			r[3] = _fase(r, indice)
 		var k: int = chiave(kits, r[0], r[1], r[2], r[3], r[4], r[5], r[6])
 		if visti.has(k):
 			continue
@@ -36,8 +63,10 @@ func prepara(richieste: Array, kits: Array) -> void:
 			var posa: Dictionary = _memoria[k]
 			_memoria.erase(k)
 			_memoria[k] = posa
+			if anticipa and indice >= 0:
+				_anticipa(r, kits, indice)
 		else:
-			_lavoro.append([k, r])
+			_lavoro.append([k, r, indice >= 0])
 	_libera_spazio(_lavoro.size())
 	if _lavoro.is_empty():
 		return
@@ -52,7 +81,14 @@ func prepara(richieste: Array, kits: Array) -> void:
 		for i in _lavoro.size():
 			_calcola(i)
 	for i in _lavoro.size():
-		_memoria[_lavoro[i][0]] = _risultati[i]
+		var e: Dictionary = _risultati[i]
+		# La texture del ciclo si invia una volta sola. Per le pose non
+		# ripetute restano le texture aggiornabili di corpo e scie.
+		if _lavoro[i][2]:
+			e["tex"] = ImageTexture.create_from_image(e["img"])
+			e.erase("img")
+			e.erase("data")
+		_memoria[_lavoro[i][0]] = e
 
 
 func _libera_spazio(nuove: int) -> void:
@@ -99,7 +135,9 @@ func disegna(atleta: Atleta, p: Pittore, kits: Array, x: float, gy: float, hip_h
 		_memoria[k] = e
 	# Il registro fuori schermo legge una copia dei pixel con get_image().
 	# Senza renderer quella lettura non riflette ImageTexture.update().
-	var tex: ImageTexture = _carica(e["img"]) if p.tela is CanvasItem else ImageTexture.create_from_image(e["img"])
+	var tex: ImageTexture = e.get("tex")
+	if tex == null:
+		tex = _carica(e["img"]) if p.tela is CanvasItem else ImageTexture.create_from_image(e["img"])
 	e.erase("data")
 	Atleta.ombra(p, x, gy, hip_h, hu, ghost)
 	Atleta.disegna_immagine(p, tex, e["n"], e["c0"], x, gy, hip_h, hu, alpha, ghost)

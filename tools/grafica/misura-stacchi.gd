@@ -1,6 +1,7 @@
 extends SceneTree
 ## Costo degli script di disegno di salti e tuffi, esclusi GPU, attesa dello schermo e input.
 ## godot --headless --path . --fixed-fps 60 --script res://tools/grafica/misura-stacchi.gd
+## Aggiungere -- --mobile per usare il disegno dei telefoni anche su PC.
 ## La misura C3 ordinaria esclude queste scene. Qui si usa la stessa partita con un passo fisso
 ## per ripetere anche le pose e l'intero tragitto della barra in ogni prova.
 
@@ -32,7 +33,29 @@ class Prato extends VistaPartita.PratoStacco:
 		tempo_us = Time.get_ticks_usec() - inizio
 
 
+## Sul telefono anche la barra ha i suoi nodi. Il movimento del cursore è
+## già compreso in aggiorna, qui si contano i ridisegni di ciascun elemento.
+class Indicatore extends BarraStacco:
+	var tempo_us: int = 0
+
+	func _draw() -> void:
+		var inizio: int = Time.get_ticks_usec()
+		super._draw()
+		tempo_us += Time.get_ticks_usec() - inizio
+
+	func _disegna_cursore() -> void:
+		var inizio: int = Time.get_ticks_usec()
+		super._disegna_cursore()
+		tempo_us += Time.get_ticks_usec() - inizio
+
+	func _disegna_etichetta() -> void:
+		var inizio: int = Time.get_ticks_usec()
+		super._disegna_etichetta()
+		tempo_us += Time.get_ticks_usec() - inizio
+
+
 var prato: Prato
+var indicatore: Indicatore
 
 
 func _initialize() -> void:
@@ -50,6 +73,7 @@ func _misura() -> void:
 		partita.set_process(false)
 		await process_frame
 		var vista: VistaPartita = partita.vista
+		vista.stacchi_mobili = OS.has_feature("mobile") or OS.get_cmdline_user_args().has("--mobile")
 		vista.sim.g.vn["fill"] = 1.0
 		vista.sim.g.wx = meteo
 		vista.cam.dimensioni(480, 216, 14)
@@ -61,6 +85,11 @@ func _misura() -> void:
 		vista.move_child(prato, nodo.get_index())
 		vista._prato_stacco = prato
 		nodo.free()
+		vista.barra_stacco.free()
+		indicatore = Indicatore.new()
+		indicatore.visible = false
+		vista.strato_stacco.add_child(indicatore)
+		vista.barra_stacco = indicatore
 		vista._prepara_stacco()
 		var trib: TribuneStacco = vista._stacco.tribune
 		var fondo: Fondo = Fondo.new(trib.sc, trib.pub, trib.trib, trib.cart)
@@ -85,6 +114,7 @@ func _scena(vista: VistaPartita, fondo: Fondo, stacco: Stacco, tipo: String) -> 
 	var sfondo: PackedFloat64Array = []
 	var esito: PackedFloat64Array = []
 	var primo_ms: float = 0.0
+	var pose_barra: int = 0
 	while stacco.cine != null:
 		stacco.aggiorna(PASSO)
 		vista.sim.g.tick += PASSO
@@ -93,19 +123,21 @@ func _scena(vista: VistaPartita, fondo: Fondo, stacco: Stacco, tipo: String) -> 
 			break
 		fondo.tempo_us = 0
 		prato.tempo_us = 0
+		indicatore.tempo_us = 0
 		vista.aggiorna()
 		await process_frame
-		var totale: float = (vista.ultimo_disegno_us + fondo.tempo_us + prato.tempo_us) / 1000.0
+		var totale: float = (vista.ultimo_disegno_us + fondo.tempo_us + prato.tempo_us + indicatore.tempo_us) / 1000.0
 		if vista.cine.t == PASSO:
 			primo_ms = totale
 		if vista.cine.phase == "res":
 			esito.append(totale)
 		elif not vista.cine.locked and vista.cine.t >= 0.8:
 			barra.append(totale)
+			pose_barra += vista._paralleli._lavoro.size()
 			sfondo.append(fondo.tempo_us / 1000.0)
-	var dati: Dictionary = {"meteo": fondo.sc.wx, "stadio": fondo.sc.lv, "tipo": tipo, "primo_ms": primo_ms,
+	var dati: Dictionary = {"mobile": vista.stacchi_mobili, "meteo": fondo.sc.wx, "stadio": fondo.sc.lv, "tipo": tipo, "primo_ms": primo_ms,
 		"barra_ms": CampioniPrestazioni.statistiche(barra), "di_cui_sfondo_ms": CampioniPrestazioni.statistiche(sfondo),
-		"esito_ms": CampioniPrestazioni.statistiche(esito)}
+		"pose_nuove_barra": pose_barra, "esito_ms": CampioniPrestazioni.statistiche(esito)}
 	print("STACCO ", JSON.stringify(dati))
 	vista._aggiorna_cine()
 	await process_frame

@@ -71,3 +71,32 @@ func test_memoria_piena_conserva_le_pose_recenti() -> void:
 	uguale("la cache resta entro il limite", AtletiInParallelo.MAX_MEMORIA, par._memoria.size())
 	ok("la posa appena richiesta conserva la stessa immagine", par._memoria.get(k, {}).get("img") == immagine)
 	ok("si elimina solo la posa meno recente", not par._memoria.has(-1) and par._memoria.has(-2))
+
+
+func test_cicli_sul_telefono() -> void:
+	var par: AtletiInParallelo = AtletiInParallelo.new()
+	var kits: Array = Stadio.UNI_BASE.duplicate(true)
+	var chi: Chi = Chi.new()
+	var picco: int = 0
+	var nuove: int = 0
+	for i in 80:
+		var t: float = i * 0.05
+		var richieste: Array = [[1, "run", 0.0, t * 11.0, 38.6, false, chi], [-1, "ready", 0.0, t, 38.6, false, chi]]
+		par.prepara(richieste, kits, true, t < 0.8)
+		if t < 0.8:
+			picco = maxi(picco, par._lavoro.size())
+		else:
+			nuove += par._lavoro.size()
+	uguale("al massimo una posa per atleta a ogni fotogramma iniziale", 2, picco)
+	uguale("due cicli completi", AtletiInParallelo.FASI * 2, par._memoria.size())
+	uguale("anche con passi di 50 ms la mira riusa i due cicli", 0, nuove)
+	var pronte: bool = true
+	for voce: Dictionary in par._memoria.values():
+		pronte = pronte and voce.get("tex") is ImageTexture
+	ok("le texture sono già caricate", pronte)
+	kits[0]["oro"] = true
+	kits[0]["lp"] = 0.25
+	var lampo: Array = [1, "run", 0.0, 0.03, 38.6, false, chi]
+	par.prepara([lampo], kits, true, true)
+	uguale("la divisa con riflesso conserva la fase esatta", 0.03, lampo[3])
+	uguale("il cambio di maglia ricalcola l'immagine", 1, par._lavoro.size())

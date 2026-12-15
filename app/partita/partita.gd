@@ -762,6 +762,9 @@ func fase_profilazione() -> String:
 	if vista.replay_frame != null:
 		return "replay"
 	if vista.cine != null:
+		var c: Dictionary = vista.cine
+		if c.timing and c.phase == "aim" and not c.locked and c.t >= c.bar0 + 0.8:
+			return "barra_presa"
 		return "scena_laterale"
 	if cam.z_p < 1.0:
 		return "zoom"
