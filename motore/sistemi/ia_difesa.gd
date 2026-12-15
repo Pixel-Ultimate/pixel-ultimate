@@ -172,7 +172,7 @@ func occasione_anticipo() -> bool:
 			return false
 		var spazio: Vector2 = futuro + verso_disco.normalized() - origine
 		var arrivo: Vector2 = asse * vmax * ANTICIPO_PASSO * 0.9
-		return spazio.dot(asse) > 0.9 and spazio.distance_to(arrivo) <= 0.85
+		return spazio.dot(asse) > 0.9 and MathJs.hypot(spazio.x - arrivo.x, spazio.y - arrivo.y) <= 0.85
 
 	# Stessa mira, frenata e zona utile dell'intercetto effettivo.
 	var f: Dictionary = g.flight
