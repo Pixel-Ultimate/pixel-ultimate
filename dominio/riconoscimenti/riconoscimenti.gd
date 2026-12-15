@@ -8,6 +8,7 @@ extends RefCounted
 const DIFFICOLTA: Array[String] = ["easy", "med", "hard", "xtr"]   # RIC_DIFF
 
 static var _per_chiave: Dictionary = {}
+static var _per_chiave_pwa: bool = false   # con quale valore di `RegolePwa.solo_pwa` e' stata costruita la tabella
 
 
 static func _t() -> Dictionary:
@@ -16,7 +17,7 @@ static func _t() -> Dictionary:
 
 ## RIC_LG: i campionati, ognuno {k, name, rb, hang, comps}.
 static func campionati() -> Array:
-	return _t()["lg"]
+	return _t()["lg"] if RegolePwa.solo_pwa else BadgeLegheApp.con_nuovi(_t()["lg"])
 
 
 ## RIC_EU, RIC_UT, RIC_AL.
@@ -34,7 +35,7 @@ static func altro() -> Dictionary:
 
 ## RIC_COMP: i badge delle carriere (campionati ed EUCF), quelli che contano nel totale.
 static func competizioni() -> Array:
-	return _t()["comp"]
+	return _t()["comp"] if RegolePwa.solo_pwa else _t()["comp"] + BadgeLegheApp.competizioni()
 
 
 static func materiali() -> Dictionary:
@@ -43,7 +44,9 @@ static func materiali() -> Dictionary:
 
 ## RIC_BY: la definizione di un badge dalla sua chiave ({} se non c'e').
 static func def(chiave: String) -> Dictionary:
-	if _per_chiave.is_empty():
+	if _per_chiave.is_empty() or _per_chiave_pwa != RegolePwa.solo_pwa:
+		_per_chiave_pwa = RegolePwa.solo_pwa
+		_per_chiave.clear()
 		for c in competizioni() + ut()["comps"] + altro()["comps"]:
 			_per_chiave[c["k"]] = c
 	return _per_chiave.get(chiave, {})
