@@ -57,6 +57,20 @@ func test_dal_titolo_vinto_alla_schermata() -> void:
 		s.apri_scheda(l["k"])
 		await albero.process_frame
 		ok("la linguetta %s mostra i suoi badge" % l["name"], s.find_children("badge_*", "Button", true, false).size() >= (l["comps"] as Array).size())
+	# I campionati sono divisi in Open, Women e Mixed; Ultimate Team e Altro non hanno campionati sotto.
+	var attesi: Dictionary = {"open": ["IT", "BE", "FR", "DE", "UK", "US"], "women": ["IW", "BEW", "FRW", "DEW", "UKW", "UW"], "mixed": ["IM", "UM"]}
+	for g: String in attesi:
+		s.apri_scheda(attesi[g][0])
+		await albero.process_frame
+		ok("il gruppo %s ha il suo pulsante" % g, s.find_child("gruppo_" + g, true, false) != null)
+		uguale("sotto il gruppo %s ci sono solo i suoi campionati" % g, attesi[g].size(), s._linguette.get_child_count())
+		ok("e le linguette si vedono", s._linguette.visible)
+	s.apri_scheda("AL")
+	await albero.process_frame
+	ok("in Altro non ci sono linguette di campionato", not s._linguette.visible)
+	(s.find_child("gruppo_women", true, false) as Button).pressed.emit()
+	await albero.process_frame
+	uguale("il pulsante del gruppo apre il suo primo campionato", "IW", s.scheda)
 	s.queue_free()
 	await albero.process_frame
 	ok("chiusa la schermata i badge non sono piu' nuovi", not Riconoscimenti.ha_novita(RegistroRiconoscimenti.carica()))

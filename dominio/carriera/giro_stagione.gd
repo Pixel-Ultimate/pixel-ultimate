@@ -81,6 +81,7 @@ static func begin_season(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 	sv.d["sgp"] = 0
 	sv.d["seu"] = 0
 	sv.d["sellN"] = 0
+	Contratti.assegna_iniziali(sv)
 	Contratti.avvisa(sv, false)
 	Campionato.league_begin(sv, ctx)
 	if sv.d.get("rost") != null:
@@ -301,6 +302,7 @@ static func new_season(sv: StatoCarriera, ctx: ContestoCarriera) -> bool:
 	sv.d["season"] = sv.season + 1
 	VitaGiocatori.retire_own(sv)
 	Contratti.fine_stagione(sv)
+	Contratti.completa_rosa(sv, ctx)
 	FuoriStagione.season_ready(sv)
 	var before_summer: Dictionary = {}
 	for p in sv.squad:

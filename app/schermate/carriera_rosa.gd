@@ -178,6 +178,13 @@ func _testata_rosa(sv: StatoCarriera) -> Control:
 		CarrieraApp.salva()
 		_mostra())
 	pulsanti.add_child(cambi)
+	var da_rinnovare: int = Contratti.da_rinnovare(sv).size()
+	if da_rinnovare > 0:   # solo app: i contratti in scadenza, tutti in una finestra
+		var rinnovi: Button = TemaPixel.pulsante("Rinnovi · %d" % da_rinnovare, "acceso")
+		rinnovi.name = "rinnovi"
+		rinnovi.add_theme_font_size_override("font_size", 16)
+		rinnovi.pressed.connect(_rinnovi.bind(sv))
+		pulsanti.add_child(rinnovi)
 	return blocco
 
 
@@ -305,6 +312,57 @@ func _azioni_scheda(sv: StatoCarriera, i: int) -> Control:
 		chiudi_finestra()
 		_azione(sv, i, 2), sv.squad.size() <= RosaLinee.SQ_MIN)
 	return azioni
+
+
+## Solo app: tutti i contratti da rinnovare in una finestra: per ognuno cosa chiede (o perche' non rinnova), il tasto per rinnovarlo e, in fondo, «Rinnova i consigliati» in un colpo solo.
+func _rinnovi(sv: StatoCarriera) -> void:
+	var lista: Array = Contratti.da_rinnovare(sv)
+	var col: VBoxContainer = finestra("Rinnovi", "Chi è all’ultima stagione di contratto o ha chiesto di rinnovare. Rinnovare alza lo stipendio; chi non rinnova se ne va a fine stagione senza indennizzo.", 560.0)
+	if lista.is_empty():
+		col.add_child(TemaPixel.etichetta("Nessun contratto da rinnovare.", 18, TemaPixel.MUTE))
+	var consigliati: int = 0
+	for p in lista:
+		var r: Dictionary = Contratti.richiesta(sv, p)
+		var cons: bool = Contratti.consigliato(sv, p)
+		consigliati += 1 if cons else 0
+		var riga: HBoxContainer = HBoxContainer.new()
+		riga.add_theme_constant_override("separation", 8)
+		var testi: VBoxContainer = VBoxContainer.new()
+		testi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		testi.add_child(TemaPixel.etichetta("%s · %s %d · %d anni" % [str(p.get("label", p["name"])), Overall.POS_NAME[Overall.pos_of(p)], Overall.ovr(p), int(p["age"])] + (" ★" if cons else ""), 17, TemaPixel.ACCENT if cons else TemaPixel.INK))
+		var dettaglio: String
+		if bool(r["ok"]):
+			dettaglio = "%d %s · stipendio %d → %d a stagione" % [int(r["anni"]), "stagioni" if int(r["anni"]) > 1 else "stagione", int(Js.arrotonda(r["stip_ora"])), int(Js.arrotonda(r["stip_dopo"]))]
+		else:
+			dettaglio = "Non rinnova: %s" % r["motivo"]
+		testi.add_child(TemaPixel.etichetta(dettaglio, 14, TemaPixel.MUTE if bool(r["ok"]) else TemaPixel.BAD))
+		riga.add_child(testi)
+		var b: Button = TemaPixel.pulsante("Rinnova", "go" if cons else "sec")
+		b.name = "rinnova_%d" % sv.squad.find(p)
+		b.disabled = not bool(r["ok"])
+		b.add_theme_font_size_override("font_size", 16)
+		b.pressed.connect(func() -> void:
+			CarrieraApp.messaggio = Contratti.rinnova(sv, p)
+			CarrieraApp.salva()
+			_mostra()
+			_rinnovi(sv))
+		riga.add_child(b)
+		col.add_child(riga)
+	if consigliati > 0:
+		col.add_child(TemaPixel.etichetta("★ = conviene: tra i migliori della rosa, o giovane con margine di crescita.", 14, TemaPixel.MUTE))
+		var tutti: Button = TemaPixel.pulsante("Rinnova i consigliati · %d" % consigliati, "go")
+		tutti.name = "rinnova_consigliati"
+		tutti.pressed.connect(func() -> void:
+			var a: Dictionary = Contratti.anteprima_consigliati(sv, int(Bilancio.budget_forecast(sv, CarrieraApp.ctx)["left"]))
+			conferma("Rinnovare i consigliati?", "Rinnovi %d giocatori: %s.\nMonte stipendi a partita: %s → %s; fino a fine campionato circa %+d crediti." % [int(a["n"]), ", ".join(a["nomi"]), Js.stringa(Js.arrotonda(float(a["prima"]) * 10.0) / 10.0).replace(".", ","), Js.stringa(Js.arrotonda(float(a["dopo"]) * 10.0) / 10.0).replace(".", ","), int(Js.arrotonda(a["fino_fine"]))], "Rinnova", false, func() -> void:
+				var esito: Dictionary = Contratti.rinnova_consigliati(sv)
+				CarrieraApp.messaggio = "Rinnovati %d contratti." % int(esito["n"])
+				CarrieraApp.salva()
+				_mostra()))
+		col.add_child(tutti)
+	var chiudi: Button = TemaPixel.pulsante("Chiudi", "sec")
+	chiudi.pressed.connect(chiudi_finestra)
+	col.add_child(chiudi)
 
 
 ## Solo app: il rinnovo del contratto. Mostra cosa chiede il giocatore e quanto cambia lo stipendio; se rifiuta, dice perche'.

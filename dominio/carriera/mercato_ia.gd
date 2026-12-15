@@ -59,11 +59,86 @@ static func aim_wage(ro: Array, add: Variant, rem: Variant) -> float:
 			v.append(Economia.wage_of(o))
 	if add != null:
 		v.append(Economia.wage_of(add))
-	v = Js.ordina_stabile(v, func(a: float, b: float) -> float: return b - a)
+	return _somma_stipendi(Js.ordina_stabile(v, func(a: float, b: float) -> float: return b - a))
+
+
+## Gli stipendi gia' in ordine decrescente: i primi WAGE_FULL per intero, gli altri a meta' (il quarto oltre il ventesimo vale solo per la tua rosa).
+static func _somma_stipendi(ordinati: Array) -> float:
 	var s: float = 0.0
-	for i in v.size():
-		s += v[i] if i < Economia.WAGE_FULL else v[i] * 0.5
+	for i in ordinati.size():
+		s += ordinati[i] if i < Economia.WAGE_FULL else ordinati[i] * 0.5
 	return s
+
+
+## Solo velocita', nessun effetto sui risultati: per ogni rosa i valori che `best` rilegge migliaia di volte nello stesso mercato (forza e stipendio di ogni giocatore,
+## le due liste in ordine decrescente, quanti Handler, il 14º), calcolati una volta e rifatti solo per le due rose toccate da un'operazione. `p` e' il prezzo, calcolato
+## alla prima richiesta (-1 = non ancora). Prima li ricalcolava da zero a ogni confronto e il cambio di stagione bloccava l'app per secondi (revisione dicembre 2026).
+const SENZA: float = -1.0   # nessun giocatore da aggiungere o togliere
+
+
+static func _scheda(ro: Array) -> Dictionary:
+	var m: Array = []
+	var w: Array = []
+	var p: Array = []
+	var h: int = 0
+	for o in ro:
+		m.append(Potenza.mean9(o))
+		w.append(Economia.wage_of(o))
+		p.append(-1)
+		if o["r"] == "H":
+			h += 1
+	var s: Array = _decrescente(m)
+	var ws: Array = _decrescente(w)
+	return {"ro": ro, "m": m, "w": w, "p": p, "h": h, "s": s, "ws": ws, "weak": (s[13] if s.size() >= 14 else (s[s.size() - 1] if not s.is_empty() else 0.0))}
+
+
+## I numeri in ordine decrescente (ordinamento di Js: lo stesso su ogni piattaforma).
+static func _decrescente(valori: Array) -> Array:
+	return Js.ordina_stabile(valori.duplicate(), func(a: float, b: float) -> float: return b - a)
+
+
+## La lista in ordine decrescente senza il giocatore `rem` (SENZA = nessuno) e con `add` al posto giusto.
+static func _con(ordinati: Array, rem: float, add: float) -> Array:
+	var a: Array = ordinati.duplicate()
+	if rem != SENZA:
+		a.remove_at(a.find(rem))
+	if add != SENZA:
+		var i: int = 0
+		while i < a.size() and a[i] >= add:
+			i += 1
+		a.insert(i, add)
+	return a
+
+
+## aimPow su una scheda: `add` e' la forza di chi arriva, `rem` l'indice di chi parte (-1 = nessuno).
+static func _pow(sc: Dictionary, add: float, rem: int) -> float:
+	return Potenza.power_of_sorted(_con(sc["s"], sc["m"][rem] if rem >= 0 else SENZA, add))
+
+
+## aimWage su una scheda (stessi argomenti di _pow, ma con lo stipendio di chi arriva).
+static func _stip(sc: Dictionary, add: float, rem: int) -> float:
+	return _somma_stipendi(_con(sc["ws"], sc["w"][rem] if rem >= 0 else SENZA, add))
+
+
+## aimRoleOk su una scheda: `add_r` e' il ruolo di chi arriva ("" = nessuno), `rem` l'indice di chi parte (-1 = nessuno).
+static func _ruoli_ok(sc: Dictionary, add_r: String, rem: int) -> bool:
+	var n: int = sc["ro"].size()
+	var h: int = sc["h"]
+	if rem >= 0:
+		n -= 1
+		if sc["ro"][rem]["r"] == "H":
+			h -= 1
+	if add_r != "":
+		n += 1
+		if add_r == "H":
+			h += 1
+	return n >= AIM["minRo"] and h >= AIM["minRole"] and n - h >= AIM["minRole"]
+
+
+static func _prezzo(sc: Dictionary, i: int) -> int:
+	if sc["p"][i] < 0:
+		sc["p"][i] = Economia.price_of(sc["ro"][i])
+	return sc["p"][i]
 
 
 ## PWA: aimRoleOk(ro,add,rem). La rosa resta valida: abbastanza giocatori, almeno 4 Handler e 4 Cutter.
@@ -133,12 +208,14 @@ static func ai_market(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 		return []
 	var st: Dictionary = {}
 	var pw: Dictionary = {}
+	var sch: Dictionary = {}
 	for n in names:
-		pw[n] = aim_pow(rost[n], null, null)
+		sch[n] = _scheda(rost[n])
+		pw[n] = _pow(sch[n], SENZA, -1)
 	var ch: Dictionary = aim_chase(sv, names, pw)
 	var ch_k: float = minf(AIM["chBudMax"], 1.0 + AIM["chBud"] * maxf(0.0, ch["lead"] - AIM["chGap"]))
 	for n in names:
-		var w: float = aim_wage(rost[n], null, null)
+		var w: float = _stip(sch[n], SENZA, -1)
 		var lv: float = CampionatoIA.club_lvl(n)
 		var c: bool = ch["set"].has(n)
 		var rinf: bool = not RegolePwa.solo_pwa and CampionatoIA.sotto_blasone(sv, n) >= RINFORZO_SOTTO
@@ -160,6 +237,7 @@ static func ai_market(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 	var libero: Callable = func(o: Dictionary) -> bool: return int(o.get("ret", 0)) != 1 and int(o.get("inj", 0)) == 0 and not _has(moved, o)
 	var best: Callable = func(b: String) -> Variant:
 		var rb: Array = rost[b]
+		var scb: Dictionary = sch[b]
 		var p0: float = pw[b]
 		var sb: Dictionary = st[b]
 		var pick: Array = [null]   # una lista, perche' le funzioni anonime copiano le variabili semplici invece di condividerle
@@ -168,53 +246,59 @@ static func ai_market(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 				m["g"] = g
 				pick[0] = m
 		# PWA: aimWeak(rb,'H',M): il ruolo non conta, e' il 14º di tutta la rosa
-		var wk: Dictionary = {"H": aim_weak(rb), "C": aim_weak(rb)}
+		var wk: Dictionary = {"H": scb["weak"], "C": scb["weak"]}
 		for a in names:
 			if a == b or st[a]["mv"] >= AIM["max"] or (not sb["ch"] and absf(pw[a] - p0) > AIM["dPow"]) or st[a]["ch"]:
 				continue
 			var ra: Array = rost[a]
+			var sca: Dictionary = sch[a]
 			var pa: float = pw[a]
 			var reb: bool = aim_reb(sv, a) or CampionatoIA.club_pol(a)[0] == "giovani"
-			var wa: Dictionary = {"H": aim_weak(ra), "C": aim_weak(ra)}
-			for o in ra:
-				if not libero.call(o) or Potenza.mean9(o) <= wk.get(o["r"], 0.0):
+			var wa: Dictionary = {"H": sca["weak"], "C": sca["weak"]}
+			for io in ra.size():
+				var o: Dictionary = ra[io]
+				var mo: float = sca["m"][io]
+				if not libero.call(o) or mo <= wk.get(o["r"], 0.0):
 					continue
-				var fee: int = Economia.price_of(o)
+				var fee: int = _prezzo(sca, io)
 				if fee > sb["bud"]:
 					continue
-				var g: float = aim_pow(rb, o, null) - p0
-				if g < AIM["gain"] or aim_wage(rb, o, null) > sb["wcap"] or not aim_role_ok(ra, null, o) or not aim_role_ok(rb, o, null):
+				var g: float = _pow(scb, mo, -1) - p0
+				if g < AIM["gain"] or _stip(scb, sca["w"][io], -1) > sb["wcap"] or not _ruoli_ok(sca, "", io) or not _ruoli_ok(scb, o["r"], -1):
 					continue
-				var loss: float = pa - aim_pow(ra, null, o)
+				var loss: float = pa - _pow(sca, SENZA, io)
 				if loss > AIM["loss"] and not (reb and o["age"] >= AIM["vetAge"] and loss <= AIM["vetLoss"]):
 					continue
 				take.call({"k": "buy", "o": o, "a": a, "b": b, "fee": fee}, g)
-			for x in rb:
-				if not libero.call(x) or Potenza.mean9(x) <= wa.get(x["r"], 0.0):
+			for ix in rb.size():
+				var x: Dictionary = rb[ix]
+				if not libero.call(x) or scb["m"][ix] <= wa.get(x["r"], 0.0):
 					continue
-				for y in ra:
-					if not libero.call(y) or y["r"] == x["r"] or Potenza.mean9(y) <= wk.get(y["r"], 0.0):
+				for iy in ra.size():
+					var y: Dictionary = ra[iy]
+					if not libero.call(y) or y["r"] == x["r"] or sca["m"][iy] <= wk.get(y["r"], 0.0):
 						continue
-					if not aim_role_ok(rb, y, x) or not aim_role_ok(ra, x, y):
+					if not _ruoli_ok(scb, y["r"], ix) or not _ruoli_ok(sca, x["r"], iy):
 						continue
-					var g2: float = aim_pow(rb, y, x) - p0
+					var g2: float = _pow(scb, sca["m"][iy], ix) - p0
 					if g2 < AIM["tradeG"]:
 						continue
-					var ga: float = aim_pow(ra, x, y) - pa
+					var ga: float = _pow(sca, scb["m"][ix], iy) - pa
 					if ga < AIM["tradeG"]:
 						continue
-					var d: int = Economia.price_of(y) - Economia.price_of(x)
+					var d: int = _prezzo(sca, iy) - _prezzo(scb, ix)
 					if d > sb["bud"] or -d > st[a]["bud"]:
 						continue
-					if aim_wage(rb, y, x) > sb["wcap"] or aim_wage(ra, x, y) > st[a]["wcap"]:
+					if _stip(scb, sca["w"][iy], ix) > sb["wcap"] or _stip(sca, scb["w"][ix], iy) > st[a]["wcap"]:
 						continue
 					take.call({"k": "swap", "o": y, "x": x, "a": a, "b": b, "fee": d}, minf(g2, ga))
 		if not sb["ch"]:
 			for o in fa:
-				if not libero.call(o) or Potenza.mean9(o) <= wk.get(o["r"], 0.0) or Potenza.mean9(o) > p0 - AIM["faLv"] + 5.0:
+				var mf: float = Potenza.mean9(o)
+				if not libero.call(o) or mf <= wk.get(o["r"], 0.0) or mf > p0 - AIM["faLv"] + 5.0:
 					continue
-				var g3: float = aim_pow(rb, o, null) - p0
-				if g3 >= AIM["gain"] and aim_wage(rb, o, null) <= sb["wcap"] and aim_role_ok(rb, o, null):
+				var g3: float = _pow(scb, mf, -1) - p0
+				if g3 >= AIM["gain"] and _stip(scb, Economia.wage_of(o), -1) <= sb["wcap"] and _ruoli_ok(scb, o["r"], -1):
 					take.call({"k": "fa", "o": o, "b": b, "fee": 0}, g3)
 		else:
 			for k in int(AIM["fa"]):
@@ -224,9 +308,9 @@ static func ai_market(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 					continue
 				est_seen.append(x2["o"]["full"])
 				var o3: Dictionary = x2["o"]
-				var g4: float = aim_pow(rb, o3, null) - p0
+				var g4: float = _pow(scb, Potenza.mean9(o3), -1) - p0
 				var fee3: int = int(Js.arrotonda(Economia.price_of(o3) * 0.5))
-				if g4 >= AIM["gain"] and fee3 <= sb["bud"] and aim_wage(rb, o3, null) <= sb["wcap"] and aim_role_ok(rb, o3, null):
+				if g4 >= AIM["gain"] and fee3 <= sb["bud"] and _stip(scb, Economia.wage_of(o3), -1) <= sb["wcap"] and _ruoli_ok(scb, o3["r"], -1):
 					take.call({"k": "est", "o": o3, "b": b, "fee": fee3, "fc": x2["club"]}, g4)
 		return pick[0]
 	var trim: Callable = func(n: String, n0: int) -> void:
@@ -278,11 +362,13 @@ static func ai_market(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 					ra2.append(m["x"])
 				st[m["a"]]["bud"] += m["fee"]
 				st[m["a"]]["mv"] += 1
-				pw[m["a"]] = aim_pow(ra2, null, null)
+				sch[m["a"]] = _scheda(ra2)
+				pw[m["a"]] = _pow(sch[m["a"]], SENZA, -1)
 			st[b]["bud"] -= m["fee"]
 			st[b]["mv"] += 1
 			trim.call(b, n0)
-			pw[b] = aim_pow(rb2, null, null)
+			sch[b] = _scheda(rb2)
+			pw[b] = _pow(sch[b], SENZA, -1)
 			moved.append(m["o"])
 			if m.get("x") != null:
 				moved.append(m["x"])

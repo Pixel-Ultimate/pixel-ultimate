@@ -234,7 +234,7 @@ func _esonero(sv: StatoCarriera) -> void:
 ## PWA: spOffer/spChoose con il riquadro degli imprevisti (EVT.spons). Tre contratti: finche' non scegli vale quello equilibrato.
 func _sponsor(sv: StatoCarriera, sp: Dictionary) -> void:
 	var titolo: String = "Gli sponsor della stagione"
-	var col: VBoxContainer = FinestreEventi.apri(self, "Imprevisto", titolo, TESTO_SPONSOR)
+	var col: VBoxContainer = FinestreEventi.apri(self, "Sponsor", titolo, TESTO_SPONSOR)
 	for i in (sp["off"] as Array).size():
 		var b: SchedaScelta = FinestreEventi.scelta_sponsor(sp["off"][i], i == 0)
 		b.pressed.connect(func() -> void:

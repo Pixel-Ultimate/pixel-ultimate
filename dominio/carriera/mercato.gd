@@ -9,6 +9,9 @@ const MARKET_N: int = 15   # giocatori sul mercato
 const MK_PRICE: Dictionary = {"club": 1.2, "est": 1.15, "fa": 1.0}   # prezzo rispetto al valore: cartellino di un club, trasferimento dall'estero, svincolato
 const SCOUT_COST: int = 4   # parte fissa del costo di un'osservazione
 # Solo app (docs/DIFFERENZE-NOTE.md): ogni tanto tra i giovani compare un ragazzo inventato, un po' piu' pronto e con piu' margine dei giovani veri.
+const PORTATA_MIN: int = 3   # solo app: almeno tanti giocatori che il mercato mette alla tua portata (che puoi davvero firmare adesso)
+const PORTATA_SOTTO: float = 2.0   # ...e mai troppo forti: almeno tanti punti sotto il livello dei tuoi titolari, cosi' servono a completare la rosa, non a rubare la scena
+const PORTATA_SCELTA: int = 8   # si sorteggia tra i firmabili piu' forti entro quel limite (non sempre gli stessi)
 const GEN_GIOVANE_P: float = 0.3   # probabilita' a ogni mercato (il mercato si rifa' qualche volta a stagione)
 const GEN_GIOVANE_SOPRA: float = 3.0   # punti sopra il giovane vero piu' pronto
 const GEN_GIOVANE_POT: Array[float] = [4.0, 14.0]   # scarto del potenziale dal riferimento: da «buono» a «talento»
@@ -216,6 +219,57 @@ static func build_market(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		Tifosi.mot_assign(m, Rf)
 	sv.d["market"] = out
 	Tifosi.mk_reprice(sv)   # motivazioni e prezzi che ne dipendono
+	if not RegolePwa.solo_pwa:
+		alla_portata(sv, out, pool, fa, sd, lv)
+
+
+## Solo app: se il mercato ha meno di PORTATA_MIN giocatori firmabili adesso (all'inizio, in Serie A, in Serie B o nei club ricchi di reputazione ma poveri di cassa, era sempre cosi'),
+## aggiunge svincolati e giocatori dei club che puoi davvero firmare (prezzo, reputazione, motivazioni) e che stanno almeno PORTATA_SOTTO punti sotto il livello dei titolari: tra i piu' forti
+## di questi (PORTATA_SCELTA) ne sorteggia quanti ne servono. Estrae con un generatore suo (dal seme del mercato): le estrazioni del resto del mercato non cambiano. Ritorna quanti ne ha aggiunti.
+static func alla_portata(sv: StatoCarriera, out: Array, pool: Array, fa: Array, sd: String, lv: float) -> int:
+	var servono: int = PORTATA_MIN - out.filter(func(m: Dictionary) -> bool: return can_sign(sv, m) == "").size()
+	if servono <= 0:
+		return 0
+	var R: Rng = Rng.new(Js.hash_str(sd + "|portata"))
+	var Rf: Callable = func() -> float: return R.prossimo()
+	var visti: Dictionary = {}
+	for m in out:
+		visti[m["o"]["full"]] = true
+	var cap: float = Economia.rep_cap(sv)
+	var cand: Array = []
+	for x in fa + pool:
+		if x["v"] <= lv - PORTATA_SOTTO and float(Overall.ovr(x["o"])) <= cap and not visti.has(x["o"]["full"]):
+			cand.append(x)
+	cand = Js.ordina_stabile(cand, func(a: Dictionary, b: Dictionary) -> float: return float(b["v"]) - float(a["v"]))   # i piu' forti per primi
+	var firmabili: Array = []
+	for x in cand:
+		if firmabili.size() >= PORTATA_SCELTA:
+			break
+		var da_club: bool = x["n"] != null
+		var m: Dictionary = {"o": x["o"], "kind": "In vendita" if da_club else "Svincolato", "from": x["n"]}
+		if not da_club:
+			m["fa"] = true
+		var senza_sk: bool = not m["o"].has("sk")
+		if senza_sk:
+			m["o"]["sk"] = 0   # serve al prezzo; se poi non lo si sceglie si toglie, cosi' le rose delle altre squadre non cambiano
+		m["base"] = int(Js.arrotonda(float(Economia.price_of(m["o"])) * float(MK_PRICE["club"] if da_club else MK_PRICE["fa"])))
+		Tifosi.mot_assign(m, Rf)
+		m["price"] = int(Js.arrotonda(float(m["base"]) * Tifosi.mot_mul(sv, m)))
+		if can_sign(sv, m) == "":
+			m["senza_sk"] = senza_sk
+			firmabili.append(m)
+		elif senza_sk:
+			m["o"].erase("sk")
+	var aggiunti: int = 0
+	while aggiunti < servono and not firmabili.is_empty():
+		var scelto: Dictionary = firmabili.pop_at(int(floorf(R.prossimo() * float(firmabili.size()))))
+		scelto.erase("senza_sk")
+		out.append(scelto)
+		aggiunti += 1
+	for m in firmabili:   # i firmabili non scelti tornano com'erano
+		if bool(m["senza_sk"]):
+			m["o"].erase("sk")
+	return aggiunti
 
 
 ## Solo app: il giovane inventato del mercato, o null. Usa un generatore suo (dal seme del mercato), cosi' le estrazioni del resto del mercato non cambiano.

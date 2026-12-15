@@ -135,7 +135,11 @@ func _scheda(nome: String, icona: IconaAccessorio, titolo: String, sotto: String
 	testi.add_theme_constant_override("separation", -2)
 	testi.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	interno.add_child(testi)
-	for pezzo in [[titolo, 15, TemaPixel.INK], [sotto, 12, RiquadriCasa.PICCOLA]]:
+	var piu_lunga: int = 0
+	for parola in Traduttore.tr_testo(titolo).split(" "):
+		piu_lunga = maxi(piu_lunga, parola.length())
+	var corpo: int = 15 if piu_lunga <= 8 else 12   # «Preparatore» non ci sta a 15: si rimpicciolisce invece di spezzarsi a meta' parola
+	for pezzo in [[titolo, corpo, TemaPixel.INK], [sotto, 12, RiquadriCasa.PICCOLA]]:
 		var l: Label = TemaPixel.etichetta(pezzo[0], pezzo[1], pezzo[2])
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.add_theme_constant_override("line_spacing", -4)

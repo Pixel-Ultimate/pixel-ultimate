@@ -12,6 +12,16 @@ static func _nodo(tipo: String, sopra: String, sotto: String) -> Array:
 	return [tipo, sopra, sotto]
 
 
+## La giornata che si gioca adesso, «G7 di 15» nella PWA. Nell'app «Partita 7 di 15»: col carattere a pixel una «G» piccola si legge come un 6 e «G7» diventa «67».
+static func _giornata_di(n: int, tot: int) -> String:
+	return "G%d di %d" % [n, tot] if RegolePwa.solo_pwa else "Partita %d di %d" % [n, tot]
+
+
+## La giornata dopo («G8» nella PWA, «Partita 8» nell'app).
+static func _giornata_poi(n: int) -> String:
+	return "%s%d" % [Traduttore.sigla("G"), n] if RegolePwa.solo_pwa else "Partita %d" % n
+
+
 ## PWA: shortN(n). Il nome senza la lettera di serie, accorciato oltre i 14 caratteri.
 static func short_n(n: Variant) -> String:
 	var s: String = RegEx.create_from_string(" \\([ABC]\\)$").sub(str(n), "")
@@ -93,8 +103,8 @@ static func _linea_italia(sv: StatoCarriera) -> Array:
 	if Js.vero(sv.d.get("done")):
 		return [_ultima(sv), _fine(sv), _nodo("f", "Nuova", "stagione")]
 	var o: String = opp_at(sv, sv.round)
-	var adesso: Array = _nodo("n", "G%d di %d" % [sv.round + 1, giornate], short_n(o) + _derby(sv, o))
-	var poi: Array = _nodo("f", "%s%d" % [Traduttore.sigla("G"), sv.round + 2], short_n(opp_at(sv, sv.round + 1))) if sv.round + 1 < giornate else _nodo("f", "Ultima", "giornata")
+	var adesso: Array = _nodo("n", _giornata_di(sv.round + 1, giornate), short_n(o) + _derby(sv, o))
+	var poi: Array = _nodo("f", _giornata_poi(sv.round + 2), short_n(opp_at(sv, sv.round + 1))) if sv.round + 1 < giornate else _nodo("f", "Ultima", "giornata")
 	return [_ultima(sv), adesso, poi]
 
 
@@ -123,7 +133,7 @@ static func _evento_usa(sv: StatoCarriera, i: int) -> Array:
 			nx += 1
 	if StagioneUsa.US_CAL[i] == "c":
 		var o: String = opp_at(sv, nc)
-		return ["G%d di %d" % [nc + 1, (sv.d["sched"] as Array).size()], short_n(o) + _derby(sv, o)]
+		return [_giornata_di(nc + 1, (sv.d["sched"] as Array).size()), short_n(o) + _derby(sv, o)]
 	return ["Interreg. %d/7" % (nx + 1), short_n(StagioneUsa.cross_opp(sv, nx))]
 
 
@@ -182,11 +192,11 @@ static func _linea_lega(sv: StatoCarriera) -> Array:
 		return [prima, _nodo("n", StagioneLega.label(sv), short_n(sv.d["po"]["opp"])), _nodo("f", "Turno dopo" if ancora else "Fine", "stagione")]
 	var giornate: int = (sv.d["sched"] as Array).size()
 	var o: String = opp_at(sv, sv.round)
-	var adesso: Array = _nodo("n", "G%d di %d" % [sv.round + 1, giornate], short_n(o) + _derby(sv, o))
+	var adesso: Array = _nodo("n", _giornata_di(sv.round + 1, giornate), short_n(o) + _derby(sv, o))
 	var poi: Array
 	if sv.round + 1 < giornate:
 		var s: String = short_n(opp_at(sv, sv.round + 1))
-		poi = _nodo("f", "%s%d" % [Traduttore.sigla("G"), sv.round + 2], s if s != "" else "riposo")
+		poi = _nodo("f", _giornata_poi(sv.round + 2), s if s != "" else "riposo")
 	else:
 		poi = _nodo("f", "Fase finale" if not (StagioneLega.tier_def(sv)["fin"] as Array).is_empty() else "Fine", "stagione")
 	return [prima, adesso, poi]

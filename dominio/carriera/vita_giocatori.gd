@@ -299,7 +299,7 @@ static func retire_own(sv: StatoCarriera) -> void:
 	for p in ord:
 		if int(p.get("ret", 0)) != 1:
 			continue
-		if sv.squad.size() - gone.size() <= RosaLinee.SQ_MIN:
+		if sv.squad.size() - gone.size() <= RosaLinee.SQ_MIN and (RegolePwa.solo_pwa or int(p["age"]) < Contratti.ETA_RITIRO_FORZATO):   # solo app: dai 40 anni si lascia comunque, i posti li riempie il vivaio
 			p["ret"] = 0
 			p["retHold"] = sv.season
 			Notizie.alert_add(sv, "ret", "%s rimanda il ritiro di un anno: la rosa è troppo corta per lasciarla adesso." % Notizie.pname(p), {"full": p["full"]})

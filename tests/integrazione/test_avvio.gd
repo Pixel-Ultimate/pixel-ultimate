@@ -35,10 +35,13 @@ func test_la_scena_di_avvio_parte() -> void:
 	var menu: Control = radice.find_child("menu_altro", true, false) as Control
 	var altro: Button = radice.find_child("altro", true, false) as Button
 	ok("il menu «Altro» parte chiuso", menu != null and altro != null and not menu.visible)
+	var in_vista: Array = radice.find_children("rapido_*", "Button", true, false)
+	ok("Guida e Allenamento sono pulsanti in vista accanto a «Altro»", in_vista.size() == 2 and in_vista.all(func(b: Button) -> bool: return b.is_visible_in_tree()), str(in_vista.map(func(b: Button) -> String: return b.text)))
 	if menu != null and altro != null:
 		altro.pressed.emit()
 		var dentro: Array = menu.find_children("*", "Button", true, false).map(func(b: Node) -> String: return (b as Button).text)
-		ok("«Altro» si apre con tutte le voci", menu.visible and ["Guida", "Allenamento", "Amministrazione", "Impostazioni"].all(func(v: String) -> bool: return dentro.has(v)) and not dentro.has("Guida passo passo") and menu.find_child("musica", true, false) == null, str(dentro))   # la musica sta nelle Impostazioni
+		ok("«Altro» si apre con le voci rimaste: Amministrazione e Impostazioni", menu.visible and ["Amministrazione", "Impostazioni"].all(func(v: String) -> bool: return dentro.has(v)) and not dentro.has("Guida passo passo") and menu.find_child("musica", true, false) == null, str(dentro))   # la musica sta nelle Impostazioni
+		ok("Guida e Allenamento non stanno piu' nel menu: sono in vista in alto", not dentro.has("Guida") and not dentro.has("Allenamento"), str(dentro))
 		altro.pressed.emit()
 		ok("«Altro» si richiude", not menu.visible)
 	radice.queue_free()

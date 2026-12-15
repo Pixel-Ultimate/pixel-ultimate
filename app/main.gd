@@ -225,6 +225,20 @@ func _costruisci() -> void:
 	var spazio: Control = Control.new()
 	spazio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cima.add_child(spazio)
+	# Guida e Allenamento in vista (prima stavano dentro «Altro»): sono le due cose che servono a chi comincia
+	for voce in [["Guida", "aiuto", "guida"], ["Allenamento", "disco", "allenamento"]]:
+		var rapido: Button = TemaPixel.pulsante(voce[0], "sec")
+		rapido.name = "rapido_%s" % voce[2]
+		IconaSezione.su_pulsante(rapido, voce[1])
+		rapido.custom_minimum_size = Vector2(0, 36)
+		rapido.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		rapido.tooltip_text = voce[0]
+		if utile.x < 760.0:   # sugli schermi stretti (anche in tedesco e francese) restano le sole icone: la barra deve starci tutta
+			rapido.text = ""
+			rapido.custom_minimum_size = Vector2(46, 36)
+		var scena_rapida: String = "res://app/schermate/%s.tscn" % voce[2]
+		rapido.pressed.connect(func() -> void: Navigazione.apri(scena_rapida))
+		cima.add_child(rapido)
 	_altro = TemaPixel.pulsante("Altro", "sec")
 	_altro.name = "altro"
 	_icona_altro = IconaSezione.su_pulsante(_altro, "menu")
@@ -316,7 +330,7 @@ func _costruisci_menu() -> void:
 	pan.add_child(v)
 	# una voce per riga con la sua icona; l'Amministrazione chiede il codice una volta per dispositivo (prima stava nella classifica online)
 	# la musica non c'e': sta gia' nelle Impostazioni (richiesta del proprietario)
-	for voce in [["Allenamento", "disco", "allenamento"], ["Guida", "aiuto", "guida"], ["Impostazioni", "ingranaggio", "impostazioni"], ["Amministrazione", "lucchetto", "ut_admin"]]:
+	for voce in [["Impostazioni", "ingranaggio", "impostazioni"], ["Amministrazione", "lucchetto", "ut_admin"]]:
 		var b: Button = TemaPixel.pulsante(voce[0], "sec")
 		b.custom_minimum_size = Vector2(0, 40)
 		IconaSezione.su_pulsante(b, voce[1])

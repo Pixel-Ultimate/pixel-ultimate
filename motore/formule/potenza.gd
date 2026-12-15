@@ -17,7 +17,12 @@ static func mean9(o: Dictionary) -> float:
 
 ## PWA: powerOfVals
 static func power_of_vals(vals: Array) -> float:
-	var a: Array = Js.ordina_stabile(vals, func(x: float, y: float) -> float: return y - x).slice(0, 21)
+	return power_of_sorted(Js.ordina_stabile(vals, func(x: float, y: float) -> float: return y - x))
+
+
+## Come power_of_vals, ma con i valori gia' in ordine decrescente: chi li tiene ordinati (il mercato del computer) evita di riordinarli a ogni confronto.
+static func power_of_sorted(ordinati: Array) -> float:
+	var a: Array = ordinati.slice(0, 21)
 	if a.is_empty():
 		return 0.0
 	var fill: float = maxf(25, a[a.size() - 1] - PW_GAP)

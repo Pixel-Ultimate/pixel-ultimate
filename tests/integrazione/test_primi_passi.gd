@@ -187,7 +187,7 @@ func test_primi_passi_in_partita() -> void:
 func test_tutorial_e_guida() -> void:
 	TestiManuale.percorso = "user://prova_tutorial.json"
 	Salvataggi.elimina(TestiManuale.percorso)
-	ok("sei capitoli, 26 lezioni, 16 passi, sette schede di Guida", TestiManuale.capitoli().size() == 6 and TestiManuale.lezioni().size() == 26 and TestiManuale.passi().size() == 16 and TestiManuale.schede_guida().size() == 7)
+	ok("sei capitoli, 27 lezioni, 16 passi, sette schede di Guida", TestiManuale.capitoli().size() == 6 and TestiManuale.lezioni().size() == 27 and TestiManuale.passi().size() == 16 and TestiManuale.schede_guida().size() == 7)
 	var prove: Array = TestiManuale.passi().filter(func(s: Dictionary) -> bool: return s.has("a"))
 	var testi_guida: String = JSON.stringify(TestiManuale.schede_guida())
 	ok("la Guida spiega i replay senza suggerire la segnalazione rimossa", testi_guida.contains("Salti, tuffi e replay") and not testi_guida.contains("Segnala un problema"))
@@ -202,7 +202,7 @@ func test_tutorial_e_guida() -> void:
 			male.append(x["l"]["id"])
 	ok("ogni lezione si apre", male.is_empty(), str(male))
 	TestiManuale.carica()
-	uguale("le lezioni aperte risultano lette", 26, TestiManuale.lette.size())
+	uguale("le lezioni aperte risultano lette", 27, TestiManuale.lette.size())
 	t.mostra("inesistente", "x")
 	ok("un capitolo che non c'e' porta all'indice", t.capitolo == "" and t.lezione == "")
 	TestiManuale.azzera()

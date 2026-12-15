@@ -49,7 +49,7 @@ func test_bonus_condizionato_e_persistente() -> void:
 	for i: int in 500:
 		var candidato: String = "prospetto-%d" % i
 		var tiro: float = Rng.da_testo("apertura|%s|1" % candidato).prossimo()
-		if tiro >= 0.40 and tiro < 0.45:
+		if tiro >= ProvePotenziale.PROBABILITA_BASE and tiro < ProvePotenziale.PROBABILITA_BASE + ProvePotenziale.BONUS_VIVAIO:
 			nome = candidato
 			break
 	var base: Dictionary = _giocatore(nome)
@@ -70,6 +70,30 @@ func test_bonus_condizionato_e_persistente() -> void:
 	var ricaricato: StatoCarriera = StatoCarriera.da_dizionario(JSON.parse_string(JSON.stringify(sv.a_dizionario())))
 	var trasferito: Dictionary = AvvioCarriera.da_voce_roster(PartitaCarriera.voce_di_rosa(ricaricato.squad[0]))
 	ok("Salvataggio e trasferimento conservano tetti e valutazione già conclusa", trasferito["cap_sviluppo"] == vivaio["cap_sviluppo"] and not ProvePotenziale.valuta(trasferito, 1))
+
+
+func test_valutazione_butta_i_conteggi_ma_non_il_risultato() -> void:
+	var a: Dictionary = _giocatore("compattazione")
+	ProfiliPotenziale.prepara_riserva(a)
+	a["riserva_sviluppo"]["lan"] = mini(99, int(a["cap_sviluppo"]["lan"]) + 4)
+	_prove(a, 3, true)
+	ok("In corso di stagione i conteggi ci sono", (a["prove_sviluppo"] as Dictionary).has("blocchi") and (a["prove_sviluppo"] as Dictionary).has("allenate"))
+	var b: Dictionary = a.duplicate(true)
+	var con: bool = ProvePotenziale._valuta(b, 1)   # la valutazione senza buttare i conteggi
+	var senza: bool = ProvePotenziale.valuta(a, 1)
+	ok("Buttare i conteggi non cambia l'esito della valutazione", con == senza and a["cap_sviluppo"] == b["cap_sviluppo"] and a["aperture_sviluppo"] == b["aperture_sviluppo"])
+	var prove: Dictionary = a["prove_sviluppo"]
+	ok("Dopo la valutazione restano solo stagione e segno «chiuse»", prove == {"stagione": 1, "chiuse": true})
+	var prima: Dictionary = a.duplicate(true)
+	ProvePotenziale.partita(a, 1, 0, 50.0, 70.0, Vector3(15, 0, 0), 3)
+	ProvePotenziale.allenamento(a, 1, [{"k": "lan"}])
+	ok("Una stagione chiusa non accumula altro e non si rivaluta", a == prima and not ProvePotenziale.valuta(a, 1))
+	ProvePotenziale.partita(a, 2, 0, 50.0, 70.0, Vector3(15, 0, 0), 3)
+	ok("La stagione dopo ricomincia da una scheda nuova", (a["prove_sviluppo"] as Dictionary).has("blocchi") and int(a["prove_sviluppo"]["stagione"]) == 2)
+	var vecchio: Dictionary = _giocatore("vecchia-scheda")
+	_prove(vecchio, 0, false)
+	ProvePotenziale.valuta(vecchio, 2)
+	ok("Anche la scheda di una stagione passata mai valutata viene buttata", (vecchio["prove_sviluppo"] as Dictionary) == {"stagione": 1, "chiuse": true})
 
 
 func test_ingresso_reale_nei_campionati() -> void:

@@ -76,6 +76,9 @@ static func ff_split(full: String) -> Array:
 			i = k
 			break
 	var k2: int = i if i > 0 else w.size() - 1
+	# solo app: «Alan Walker II» ha cognome «Walker II», non «II» (il numero d'ordine fa parte del cognome)
+	if i <= 0 and k2 > 1 and not RegolePwa.solo_pwa and RegEx.create_from_string("^(II|III|IV|Jr\\.?|Sr\\.?)$").search(w[k2]) != null:
+		k2 -= 1
 	return [" ".join(w.slice(k2)), " ".join(w.slice(0, k2))]
 
 

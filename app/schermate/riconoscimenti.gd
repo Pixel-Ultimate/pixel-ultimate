@@ -10,6 +10,7 @@ var scelto: String = ""
 var registro: Dictionary = {}
 var premi: Dictionary = {}
 var _sotto: Label
+var _gruppi: HFlowContainer
 var _linguette: HFlowContainer
 var _griglia: HFlowContainer
 var _info: Label
@@ -29,7 +30,11 @@ func _ready() -> void:
 	_sotto = TemaPixel.etichetta("", 17, TemaPixel.MUTE)
 	_sotto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	testi.add_child(_sotto)
-	_linguette = HFlowContainer.new()
+	_gruppi = HFlowContainer.new()   # Open, Women, Mixed, Ultimate Team, Altro
+	_gruppi.add_theme_constant_override("h_separation", 3)
+	_gruppi.add_theme_constant_override("v_separation", 3)
+	corpo.add_child(_gruppi)
+	_linguette = HFlowContainer.new()   # i campionati del gruppo scelto
 	_linguette.add_theme_constant_override("h_separation", 3)
 	_linguette.add_theme_constant_override("v_separation", 3)
 	corpo.add_child(_linguette)
@@ -91,8 +96,37 @@ func _exit_tree() -> void:
 	PremiApp.visti()
 
 
-func _voci_linguette() -> Array:
-	return Riconoscimenti.campionati() + [Riconoscimenti.ut(), Riconoscimenti.altro()]
+## Il gruppo della scheda aperta: «open», «women», «mixed», oppure «UT» e «AL» (che non hanno campionati sotto).
+func _gruppo_aperto() -> String:
+	return scheda if scheda == "UT" or scheda == "AL" else Riconoscimenti.gruppo(scheda)
+
+
+## I campionati di un gruppo, nell'ordine di Riconoscimenti.campionati().
+func _campionati_del(gruppo: String) -> Array:
+	return Riconoscimenti.campionati().filter(func(l: Dictionary) -> bool: return Riconoscimenti.gruppo(str(l["k"])) == gruppo)
+
+
+## Quanti badge ha vinto un gruppo.
+func _contati_gruppo(gruppo: String) -> int:
+	var n: int = 0
+	for l: Dictionary in _campionati_del(gruppo):
+		n += _contati(l)
+	return n
+
+
+## Il pulsante di un gruppo: apre il primo campionato del gruppo (o la scheda di Ultimate Team o di Altro).
+func _pulsante_gruppo(gruppo: String, nome: String) -> void:
+	var n: int = _contati(Riconoscimenti.ut()) if gruppo == "UT" else (_contati(Riconoscimenti.altro()) if gruppo == "AL" else _contati_gruppo(gruppo))
+	var b: Button = TemaPixel.pulsante(nome + (" %d" % n if n > 0 else ""), "acceso" if gruppo == _gruppo_aperto() else "sec")
+	b.name = "gruppo_" + gruppo
+	b.add_theme_font_size_override("font_size", 16)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.custom_minimum_size.y = 40
+	var prima: String = gruppo if gruppo == "UT" or gruppo == "AL" else str(_campionati_del(gruppo)[0]["k"])
+	b.pressed.connect(func() -> void:
+		if gruppo != _gruppo_aperto():
+			apri_scheda(prima))
+	_gruppi.add_child(b)
 
 
 ## Quanti badge ci sono in una linguetta.
@@ -123,7 +157,7 @@ func scegli(id: String) -> void:
 func mostra() -> void:
 	_codice_premi.hide()
 	_info.custom_minimum_size.y = 40
-	for n in _linguette.get_children() + _griglia.get_children():
+	for n in _gruppi.get_children() + _linguette.get_children() + _griglia.get_children():
 		n.get_parent().remove_child(n)
 		n.queue_free()
 	var vinti: int = registro.keys().filter(func(k: String) -> bool: return not Riconoscimenti.di_id(k).is_empty()).size()
@@ -133,7 +167,10 @@ func mostra() -> void:
 		_sotto.text = "Sfide online: i primi 10 della classifica di ogni mese (almeno %d partite giocate)" % ClassificaUt.UTO_SEASON_G
 	else:
 		_sotto.text = "%d su %d · per ogni campionato vinto un badge per difficoltà della carriera" % [vinti, Riconoscimenti.competizioni().size() * Riconoscimenti.DIFFICOLTA.size()]
-	for l in _voci_linguette():
+	for g: Array in [["open", "Open"], ["women", "Women"], ["mixed", "Mixed"], ["UT", "Ultimate Team"], ["AL", "Altro"]]:
+		_pulsante_gruppo(g[0], g[1])
+	_linguette.visible = scheda != "UT" and scheda != "AL"
+	for l in _campionati_del(_gruppo_aperto()):
 		var n: int = _contati(l)
 		var b: Button = TemaPixel.pulsante(str(l["name"]) + (" %d" % n if n > 0 else ""), "acceso" if l["k"] == scheda else "sec")
 		b.add_theme_font_size_override("font_size", 16)

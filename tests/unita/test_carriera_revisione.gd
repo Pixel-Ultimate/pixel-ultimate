@@ -261,7 +261,9 @@ func test_scadenza_a_fine_stagione() -> void:
 	for p in corta.squad:
 		p["ctr"] = 1
 	Contratti.fine_stagione(corta)
-	uguale("la rosa non scende mai sotto il minimo: chi serve resta un'altra stagione", RosaLinee.SQ_MIN, corta.squad.size())
+	ok("a rosa corta restano per forza solo i giovani e i veterani fino a ETA_TRATTENUTO_MAX: gli altri se ne vanno", corta.squad.all(func(p: Dictionary) -> bool: return int(p["age"]) <= Contratti.ETA_TRATTENUTO_MAX or int(p["ctr"]) > 1) and corta.squad.size() <= RosaLinee.SQ_MIN)
+	Contratti.completa_rosa(corta, ContestoCarriera.new(5))
+	uguale("la rosa non scende mai sotto il minimo: chi serve resta un'altra stagione e il vivaio completa il resto", RosaLinee.SQ_MIN, corta.squad.size())
 
 
 func test_avvisi_di_scadenza() -> void:

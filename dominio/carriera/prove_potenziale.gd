@@ -5,8 +5,10 @@ extends RefCounted
 const ETA_MINIMA: int = 19
 const ETA_MASSIMA: int = 25
 const PUNTI_MINIMI: float = 40.0
-const SOGLIA: float = 0.45
-const PROBABILITA_BASE: float = 0.40
+# Revisione di dicembre 2026: soglia 0,45 -> 0,32 e probabilita' 0,40 -> 0,70. In 7 stagioni simulate (Serie A e B) i giovani con un'apertura salgono dall'1,8-2,8% al 5,3-5,9%:
+# i talenti tardivi restano rari, ma si vedono.
+const SOGLIA: float = 0.32
+const PROBABILITA_BASE: float = 0.70
 const BONUS_VIVAIO: float = 0.05
 const LIMITE_APERTURE: int = 2
 const MARGINE_OVR: float = 4.0
@@ -140,7 +142,22 @@ static func _segnale(dati: Dictionary, indice: int) -> float:
 	return scarti[indice] / sqrt(atteso[indice] + 4.0)
 
 
+## Valuta la stagione e poi butta i conteggi: servono solo finche' la stagione e' in corso (a salvarli, in sei stagioni, erano circa 240 KB di carriera).
 static func valuta(p: Dictionary, stagione: int) -> bool:
+	var esito: bool = _valuta(p, stagione)
+	_compatta(p, stagione)
+	return esito
+
+
+## Dopo la valutazione restano solo la stagione e il segno «chiuse»: `partita`, `allenamento` e `valuta` si fermano li' prima di leggere i blocchi,
+## e una stagione nuova ricomincia da una scheda vuota (`_prove`). La chiave resta, perche' age_players la usa per riconoscere chi ha una scheda.
+static func _compatta(p: Dictionary, stagione: int) -> void:
+	var prove: Variant = p.get("prove_sviluppo")
+	if prove is Dictionary and prove.has("blocchi") and int(prove.get("stagione", -1)) <= stagione:
+		p["prove_sviluppo"] = {"stagione": int(prove.get("stagione", -1)), "chiuse": true}
+
+
+static func _valuta(p: Dictionary, stagione: int) -> bool:
 	if RegolePwa.solo_pwa or not _eta_valida(p) or int(p.get("aperture_sviluppo", p.get("ext", 0))) >= LIMITE_APERTURE:
 		return false
 	var prove: Dictionary = p.get("prove_sviluppo", {})

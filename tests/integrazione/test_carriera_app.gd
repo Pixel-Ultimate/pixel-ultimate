@@ -113,7 +113,7 @@ func test_giro_della_carriera() -> void:
 	ok("ci sono la classifica con la tua riga e le tre barre", casa.find_child("classifica", true, false) != null and t.has("Classifica provvisoria") and t.has("Tifosi") and t.has("Morale") and t.has("Affiatamento"), "; ".join(t))
 	ok("ci sono «Simula», «Questa settimana» e «Consiglio»", ["gioca", "simula", "settimana", "consiglio"].all(func(n: String) -> bool: return casa.find_child(n, true, false) != null))
 	var linea: Node = casa.find_child("linea", true, false)
-	ok("la linea delle giornate ha l'ultima partita, quella di adesso e la prossima", linea != null and linea.get_child_count() == 3 and _testi(linea)[2].begins_with("G1 di "), str(_testi(linea) if linea != null else []))
+	ok("la linea delle giornate ha l'ultima partita, quella di adesso e la prossima", linea != null and linea.get_child_count() == 3 and _testi(linea)[2].begins_with("Partita 1 di "), str(_testi(linea) if linea != null else []))
 	Notizie.alert_add(CarrieraApp.sv, "up", "Una notizia da leggere direttamente nel riepilogo.")
 	(casa.find_child("settimana", true, false) as Button).pressed.emit()
 	await albero.process_frame
