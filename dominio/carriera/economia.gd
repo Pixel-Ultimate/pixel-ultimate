@@ -27,8 +27,16 @@ const FAC: Dictionary = {
 }
 const FAC_BASE_VALUES: Array[int] = [40, 55, 75, 100, 125]   # il valore storico delle strutture: serve agli affitti dello stadio
 const FAC_PRICES_PWA: Array[int] = [45, 60, 80, 105, 140]
-const FAC_PRICES: Array[int] = [45, 60, 80, 120, 170]
+const FAC_PRICES: Array[int] = [45, 60, 80, 135, 220]
 const FAC_RECOVERY: Array[int] = [0, 0, 1, 1, 2, 3]
+
+
+## Il listino è comune a tutti i club. I migliori restano più costosi
+## anche quando si acquista da un campionato con poche divisioni.
+static func fattore_cartellino(v: float) -> float:
+	if RegolePwa.solo_pwa:
+		return 1.0
+	return 0.36 + 0.44 * clampf((v - 82.0) / 11.0, 0.0, 1.0)
 
 
 ## PWA: priceOf(o). Il prezzo di un giocatore: Overall, margine di crescita, eta'.
@@ -40,7 +48,7 @@ static func price_of(o: Dictionary) -> int:
 	var eta: float = 1.25 if o["age"] <= 21 else (0.55 if o["age"] >= 31 else 1.0)
 	if not RegolePwa.solo_pwa and (int(o["age"]) == 30 or int(o["age"]) == 31):   # solo app: il valore cala per gradi, come il fisico (docs/DIFFERENZE-NOTE.md)
 		eta = PREZZO_30 if int(o["age"]) == 30 else PREZZO_31
-	return int(maxf(3.0, Js.arrotonda(base * base / 11.0 * eta * (1.0 + maxf(0.0, pm - v) / 60.0))))
+	return int(maxf(3.0, Js.arrotonda(base * base / 11.0 * fattore_cartellino(v) * eta * (1.0 + maxf(0.0, pm - v) / 60.0))))
 
 
 ## PWA: sellPct(). La prima cessione immediata della stagione rende il 40%, ogni altra 4 punti in meno fino al 16%.
@@ -63,6 +71,7 @@ static func rep_cap(sv: StatoCarriera) -> float:
 		return limite
 	# Anche una debuttante deve poter ingaggiare le riserve della categoria.
 	# Il riferimento iniziale dei rivali evita di alzare il limite con i propri acquisti.
+	limite = maxf(limite, limite_progetto(sv))
 	var livelli: Dictionary = sv.d.get("bacini_potenziale", {})
 	var valori: Array = []
 	for n in EconomiaPartita.eco_peers(sv):
@@ -152,13 +161,23 @@ static func fac_upkeep(sv: StatoCarriera, next: String = "") -> int:
 	return int(Js.arrotonda(float(sv.fac_lv("camp") + sv.fac_lv("viv") + (1 if next == "camp" or next == "viv" else 0)) * 0.2 * fac_k(sv)))
 
 
+## Adeguamenti ai margini osservati nei diversi campionati.
+## Solo dal terzo livello. Acquisto e preventivo usano lo stesso listino.
+const COSTI_LOCALI: Dictionary = {
+	"FR.N2": 0.82, "FR.N1": 0.90,
+	"U": 0.88, "UW": 0.88, "UM": 0.88,
+	"DE.D3": 1.10, "DE.D2": 1.10, "BEW.N1": 1.08,
+}
+
+
 ## PWA: facCost(k). Prezzo del prossimo livello della struttura (0 se non esiste o e' al massimo).
 static func fac_cost(sv: StatoCarriera, k: String) -> int:
 	if not FAC.has(k):
 		return 0
 	var lv: int = sv.fac_lv(k)
 	var prezzi: Array[int] = FAC_PRICES_PWA if RegolePwa.solo_pwa else FAC_PRICES
-	return int(Js.arrotonda(float(prezzi[lv]) * fac_k(sv))) if lv < prezzi.size() else 0
+	var locale: float = 1.0 if RegolePwa.solo_pwa or lv < 2 else float(COSTI_LOCALI.get(sv.sr, 1.0))
+	return int(Js.arrotonda(float(prezzi[lv]) * fac_k(sv) * locale)) if lv < prezzi.size() else 0
 
 
 ## PWA: facRecovery(). Condizione recuperata in piu' a settimana grazie al centro sportivo.
@@ -181,6 +200,36 @@ static func buy_fac(sv: StatoCarriera, k: String) -> bool:
 	fac[k] = int(fac.get(k, 0)) + 1
 	sv.d["fac"] = fac
 	Notizie.news(sv, "Struttura migliorata: %s al livello %d." % [FAC[k][0], fac[k]])
+	return true
+
+
+## A strutture complete il club può finanziare un programma facoltativo per
+## la sola stagione corrente. Nessun rinnovo o addebito automatico.
+static func strutture_complete(sv: StatoCarriera) -> bool:
+	for k in FAC:
+		if sv.fac_lv(k) < FAC_MAX:
+			return false
+	return true
+
+
+static func costo_preparazione(sv: StatoCarriera) -> int:
+	return int(Js.arrotonda(100.0 * float(SR_K.get(sv.sr, 1.0))))
+
+
+static func preparazione_attiva(sv: StatoCarriera) -> bool:
+	return not RegolePwa.solo_pwa and sv.int0("preparazioneClub") == sv.season and sv.season > 0
+
+
+static func puo_preparare(sv: StatoCarriera) -> bool:
+	return not RegolePwa.solo_pwa and not preparazione_attiva(sv) and strutture_complete(sv) and Stagione.regular_phase(sv) and sv.cash >= costo_preparazione(sv) and not sv.d.get("fired") is Dictionary
+
+
+static func finanzia_preparazione(sv: StatoCarriera) -> bool:
+	if not puo_preparare(sv):
+		return false
+	sv.cash -= costo_preparazione(sv)
+	sv.d["preparazioneClub"] = sv.season
+	Notizie.news(sv, "Preparazione personalizzata finanziata fino a fine stagione.")
 	return true
 
 
@@ -209,3 +258,25 @@ static func organizza_attivita(sv: StatoCarriera, id: String) -> bool:
 	sv.chem = minf(100.0, sv.chem + float(ATTIVITA_SQUADRA[id]["intesa"]))
 	sv.d["prossimaAttivitaSquadra"] = sv.int0("played") + PAUSA_ATTIVITA_SQUADRA
 	return true
+
+
+## Riferimento nazionale dei sette titolari, fissato nei bacini a inizio carriera.
+## Se una squadra è molto avanti, lascia spazio per avvicinarsi anche alla prima.
+static func riferimento_nazionale(sv: StatoCarriera) -> float:
+	if RegolePwa.solo_pwa or sv.team.is_empty() or sv.squad.is_empty():
+		return 0.0
+	var livelli: Dictionary = sv.d.get("bacini_potenziale", {})
+	if livelli.size() < 4:
+		return 0.0
+	var v: Array = Js.ordina_stabile(livelli.values(), func(a: float, b: float) -> float: return a - b)
+	return maxf(float(v[-3]), float(v[-1]) - 3.0)
+
+
+## Il vivaio estende il raggio di ricerca. L'interesse dei giocatori resta
+## limitato dal livello della squadra e dalla presenza di un progetto credibile.
+static func limite_progetto(sv: StatoCarriera) -> float:
+	var obiettivo: float = riferimento_nazionale(sv)
+	if obiettivo <= 0.0:
+		return 0.0
+	var livello: float = Forza.squad_level(sv)
+	return minf(obiettivo, livello + 6.0 + sv.fac_lv("viv"))

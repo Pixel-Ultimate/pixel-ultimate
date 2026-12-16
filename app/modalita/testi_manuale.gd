@@ -14,6 +14,8 @@ static var lette: Dictionary = {}
 
 ## Paragrafi dell'app che non sono piu' quelli della PWA (docs/DIFFERENZE-NOTE.md): il testo vecchio e quello nuovo. Le traduzioni dei nuovi stanno in dati/lingue/app.json («ricchi»).
 const PARAGRAFI_NUOVI: Dictionary = {
+	"<b>Campionato europeo (EUCF)</b>: dopo la qualificazione, devi concluderlo prima di avviare un nuovo campionato. Puoi giocare o simulare le partite.":
+		"<b>Campionato europeo (EUCF)</b>. Gioca o simula le partite prima di iniziare la nuova stagione. Le fasce dipendono dalla forza delle rose al sorteggio. Se acquisti un giocatore da una rivale europea, non lo affronterai in coppa.",
 	"La crescita è più rapida in Serie C e più lenta in A, e rallenta se la tua squadra domina già la serie.":
 		"La crescita non dipende dalla serie ma da età, potenziale, minuti giocati e forza degli avversari: giocare contro rivali forti (di solito nelle serie alte) fa crescere di più, una riserva che gioca poco cresce poco, e rallenta se la tua squadra domina già la serie.",
 	"<b>Maturità</b>: d’estate chi ha raggiunto il proprio limite può superarlo di un punto (al massimo due volte).":
@@ -27,15 +29,15 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"<b>Schermata Partita</b>: il punto di partenza di ogni giornata.":
 		"<b>Schermata Partita</b>. Qui scegli se giocare o simulare. A Difficile simulare è più impegnativo nella massima serie. Prova a giocare gli incontri decisivi.",
 	"<b>Mercato</b>: 15 giocatori veri di livello vicino al tuo, rinnovati ogni 5 giornate. Vengono dalle rose che esistono: chi compri lascia la sua squadra.":
-		"<b>Mercato</b>. Le offerte cambiano ogni 5 giornate. La serie e la reputazione contano per chi accetta di venire. Nelle serie inferiori migliorare il Centro sportivo e il Vivaio aiuta ad attirare rinforzi.",
+		"<b>Mercato</b>. Le offerte cambiano ogni 5 giornate. Contano serie, reputazione e livello dei titolari. Il Vivaio aiuta a trovare rinforzi. Nelle serie inferiori conta anche il Centro sportivo.",
 	"<b>Allenamenti</b>: a ogni giornata una seduta di squadra e fino a 3 lavori individuali (rendono il 50% in più).":
-		"<b>Allenamenti</b>. A Facile e Medio ti alleni a ogni partita, a Difficile ogni due, a Estrema ogni tre. Puoi fare una seduta di squadra e fino a 3 lavori individuali.",
+		"<b>Allenamenti</b>. A Facile e Medio ti alleni a ogni partita, a Difficile ogni due, a Estrema ogni tre. Puoi fare una seduta di squadra e fino a 3 lavori individuali. Le sedute rendono il 30% in più a Difficile e il 45% in più a Estrema.",
 	"<b>Strutture</b>: investi in base a ciò che serve alla squadra.":
-		"<b>Strutture</b>. I prezzi salgono con la serie. Prima di investire controlla quanto ti resta per gli stipendi.",
+		"<b>Strutture</b>. Il prezzo dipende dalla serie e dal campionato. Al massimo livello di tutte le strutture puoi finanziare la preparazione personalizzata fino a fine stagione.",
 	"<i>Vivaio e osservatori</i>: trova più giovani e spendi meno per osservarli.":
 		"<i>Vivaio e osservatori</i>. Trovi più giovani e spendi meno per osservarli. Fino a 21 anni chi gioca poco migliora di più in allenamento se potenzi il Vivaio.",
 	"<b>Sponsor e conti in rosso</b>":
-		"<b>Sponsor e conti in rosso</b>. Nelle serie con stipendi alti, tutte e tre le offerte includono una quota extra. Chi ha meno tifosi riceve più aiuto.",
+		"<b>Sponsor e conti in rosso</b>. Le offerte dipendono da campionato e reputazione. Nelle serie con stipendi alti c’è una quota legata agli ingaggi delle rivali. Puoi spendere liberamente i ricavi.",
 	"Prima di ogni partita: guarda il meteo e svuota «Questa settimana». Per cominciare con calma, parti in Facile.":
 		"Controlla «Questa settimana». A Difficile prova a giocare gli incontri decisivi.",
 	"Fai Recupero il giorno prima di una partita importante. Punta su 2-3 giovani con potenziale alto.":
@@ -110,7 +112,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"<b>Colonna a sinistra</b>: Partita, Squadra, Allena, Mercato, Lega, Società. <b>Menu</b>: Guida, Tutorial, Opzioni (difficoltà, durata, salvataggi) e Menu principale.":
 		"<b>Colonna a sinistra</b>: Partita, Squadra, Allena, Mercato, Lega, Società. <b>Menu</b>: Guida, Impostazioni (con la scheda Carriera: difficoltà, durata, salvataggi) e Menu principale.",
 	"<b>Difficoltà</b>: a ogni livello l’avversario è più attento (sceglie meglio il compagno, scatta più spesso, si stanca meno) e i suoi 7 in campo hanno +0, +2, +4 o +6 a tutte le statistiche (Facile, Medio, Difficile, Estrema). In Estrema la traiettoria del lancio non si vede. In Sfide online è fissa: Difficile, con +3.":
-		"<b>Difficoltà</b>: a ogni livello l’avversario è più attento (sceglie meglio il compagno, scatta più spesso, si stanca meno) e i suoi 7 in campo hanno +0, +2, +4 o +6 a tutte le statistiche (Facile, Medio, Difficile, Estrema). In Estrema la traiettoria del lancio non si vede. In Carriera c’è anche la <b>Dinamica</b>: parte da Medio e dopo ogni partita, anche simulata, sale di una tacca se vinci e scende di una se perdi, di due con uno scarto di almeno metà dei punti; tre tacche fanno un livello. Può superare Estrema fino a <b>Estrema +5</b>, con avversarie fino a +12. In Dinamica non si vincono riconoscimenti. In Sfide online è fissa: Difficile, con +3.",
+		"<b>Difficoltà</b>: a ogni livello l’avversario è più attento (sceglie meglio il compagno, scatta più spesso, si stanca meno) e i suoi 7 in campo hanno +0, +2, +4 o +6 a tutte le statistiche (Facile, Medio, Difficile, Estrema). In Estrema la traiettoria del lancio non si vede. In Carriera c’è anche la <b>Dinamica</b>: parte da Medio. Ogni tre gare, anche simulate, sali con tre vittorie. Scendi con tre sconfitte o con due se il saldo degli scarti è pesante. Un risultato largo pesa il doppio. Tre tacche fanno un livello. Può superare Estrema fino a <b>Estrema +5</b>, con avversarie fino a +12. In Dinamica non si vincono riconoscimenti. In Sfide online è fissa: Difficile, con +3.",
 	"<b>Impostazioni</b>: quattro schede. In carriera le Opzioni (dal Menu) riguardano solo la carriera: durata, salvataggi, nuova carriera. La difficoltà della carriera si sceglie all’inizio, dopo la squadra, e poi non si cambia più.":
 		"<b>Impostazioni</b>: quattro schede. Aperte dal Menu della carriera ce n’è una in più, <i>Carriera</i>: difficoltà, durata delle partite, salvataggi e nuova carriera. La difficoltà si sceglie all’inizio, dopo la squadra, e si può cambiare quando vuoi: vale dalla prossima partita. I riconoscimenti di una stagione valgono per la difficoltà più bassa giocata in quella stagione.",
 	"<i>Partita</i>: lingua (Italiano, English, Français o Deutsch), difesa, meteo, salti e tuffi, suggerimenti.":

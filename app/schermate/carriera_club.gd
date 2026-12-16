@@ -145,6 +145,8 @@ func _strutture(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 	var man: int = Economia.fac_upkeep(sv)
 	if man > 0:
 		_testo(col, "Manutenzione %d %s a partita." % [man, "credito" if man == 1 else "crediti"], TemaPixel.MUTE, 14)
+	if not RegolePwa.solo_pwa and Economia.strutture_complete(sv):
+		_preparazione(col, sv)
 	var conti: Button = TemaPixel.pulsante("Conti delle partite", "sec")
 	conti.name = "mostra_conti"
 	conti.add_theme_font_size_override("font_size", 17)
@@ -158,6 +160,33 @@ func _strutture(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 	var bil: VBoxContainer = PezziClub.scheda("Bilancio previsionale")
 	griglia.add_child(bil.get_parent())
 	_bilancio(bil, sv)
+
+
+## Opzione facoltativa disponibile dopo il quindicesimo miglioramento.
+func _preparazione(col: VBoxContainer, sv: StatoCarriera) -> void:
+	var resa: String = "Fino a fine stagione le sedute rendono il 25% in più per gli Under 22 e il 15% in più per gli altri."
+	if Economia.preparazione_attiva(sv):
+		_testo(col, "Preparazione personalizzata attiva", TemaPixel.INK, 16)
+		_testo(col, resa, TemaPixel.MUTE, 14)
+		return
+	if not Stagione.regular_phase(sv):
+		_testo(col, "Puoi finanziare la preparazione durante la stagione regolare.", TemaPixel.MUTE, 14)
+		return
+	var costo: int = Economia.costo_preparazione(sv)
+	var b: Button = TemaPixel.pulsante("Preparazione · %d" % costo, "sec")
+	b.name = "preparazione_club"
+	b.disabled = not Economia.puo_preparare(sv)
+	b.add_theme_font_size_override("font_size", 16)
+	b.pressed.connect(func() -> void:
+		var saldo: int = sv.cash - costo
+		var righe: Array = [_riga("Costo", "%d crediti" % costo), _riga("Saldo dopo", str(saldo), TemaPixel.BAD if saldo < 30 else TemaPixel.INK)]
+		conferma("Preparazione personalizzata", resa, "Finanzia", false, func() -> void:
+			if Economia.finanzia_preparazione(sv):
+				_nota = "Preparazione personalizzata attiva"
+				CarrieraApp.salva()
+			_mostra(), righe))
+	col.add_child(b)
+	_testo(col, resa, TemaPixel.MUTE, 14)
 
 
 ## PWA: .fbar. Nome, tacche del livello e «Migliora», sotto la descrizione.

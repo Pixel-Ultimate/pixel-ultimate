@@ -313,6 +313,23 @@ func test_rosa_e_decisioni() -> void:
 	_premi(club, "Migliora per %d" % costo)
 	await albero.process_frame
 	ok("confermando, la struttura costa crediti e sale di livello", costo > 0 and sv.cash == cassa1 - costo and sv.fac_lv("camp") == 1)
+	ok("il programma non si propone prima del massimo", club.find_child("preparazione_club", true, false) == null)
+	var impianti: Dictionary = sv.d["fac"]
+	sv.d["fac"] = {"camp": 5, "viv": 5, "stad": 5}
+	club.call("_mostra")
+	await albero.process_frame
+	var programma: Button = club.find_child("preparazione_club", true, false)
+	ok("il programma e' disponibile a impianti completi", programma != null and not programma.disabled)
+	if programma != null and not programma.disabled:
+		var prima_programma: int = sv.cash
+		programma.pressed.emit()
+		await albero.process_frame
+		ok("serve conferma per finanziare", _pulsanti(club).has("Finanzia") and sv.cash == prima_programma)
+		_premi(club, "Finanzia")
+		await albero.process_frame
+		ok("programma attivo senza secondo acquisto", Economia.preparazione_attiva(sv) and sv.cash == prima_programma - Economia.costo_preparazione(sv) and club.find_child("preparazione_club", true, false) == null)
+	sv.d["fac"] = impianti
+	sv.d.erase("preparazioneClub")
 	# lo staff: assunzione con conferma e preventivo, poi la rescissione
 	_premi(club, "Staff")
 	await albero.process_frame

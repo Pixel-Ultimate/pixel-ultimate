@@ -213,6 +213,7 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		var lvl: float = Potenza.roster_level(ro3)
 		var hl: float = maxf(0.0, hist_floor(sv, n) + 4.0 - lvl) if blas.has(n) else 0.0
 		var pol: String = club_pol(n)[0]
+		var ricambio: bool = pianifica_ricambio(ro3)
 		var ny: int = 3 if pol == "giovani" else (1 if pol == "esperienza" else 2)
 		var pk: float = 1.2 if pol == "giovani" else (0.85 if pol == "esperienza" else 1.0)
 		var j: int = 0
@@ -220,6 +221,8 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 			if ro3.size() >= 22:
 				break
 			var livello: float = lvl - 9.0 + R.call() * 5.0
+			if ricambio and j == 0:
+				livello += 3.5
 			var eta: int = 16 + int(floorf(R.call() * 4.0))
 			var dp: Dictionary = Potenziali.pot_draw("mkt", lvl + 2.0 + 0.5 * hl, R, (acad * pk - 1.0) * 4.0)
 			ro3.append(GiocatoriGenerati.prospetto(sv, n, livello, eta, "%s|yo|%s|%d|%d" % [Js.stringa(sv.d.get("seed")), n, sv.season, j], Potenziali.pot_b(dp["p"])))
@@ -302,5 +305,24 @@ static func abroad_add(sv: StatoCarriera, o: Dictionary) -> void:
 	sv.d["abroad"] = ab
 	if not ab.has(o["full"]):
 		ab.append(o["full"])
+		# Un trasferimento cambia la rosa effettiva, mai il sorteggio già fatto.
+		var ed: Variant = sv.d.get("eu")
+		if ed is Dictionary and ed.get("forzeEstere") is Dictionary:
+			ed["forzeEstere"].clear()
 	if ab.size() > 300:
 		ab.pop_front()
+
+
+## Tra i nove più forti, un reparto anziano o senza eredi richiede un
+## prospetto già vicino alla rotazione. Vale solo per il primo nuovo arrivo.
+static func pianifica_ricambio(rosa: Array) -> bool:
+	if RegolePwa.solo_pwa or rosa.size() < 9:
+		return false
+	var ordine: Array = Js.ordina_stabile(rosa, func(a: Dictionary, b: Dictionary) -> float: return Potenza.mean9(b) - Potenza.mean9(a))
+	var veterani: int = 0
+	var giovani: int = 0
+	for i: int in 9:
+		var eta: int = int(ordine[i]["age"])
+		veterani += int(eta >= 30)
+		giovani += int(eta <= 23)
+	return giovani == 0 or (veterani >= 3 and giovani <= 2)

@@ -24,16 +24,15 @@ static func sp_base(sv: StatoCarriera, ctx: ContestoCarriera) -> float:
 
 
 ## Quota fissa comune ai tre sponsor nelle serie con ingaggi elevati.
-## Si usa il costo delle altre rose già calcolato da eco_k. Più pubblico
-## ha il club, meno integrazione serve. Il contratto resta fisso per l'anno.
+## Si usa il costo delle altre rose già calcolato da eco_k. Stessa quota
+## indipendentemente da tifosi, forza e cassa. Il contratto resta fisso per l'anno.
 static func quota_lega(sv: StatoCarriera, ctx: ContestoCarriera) -> int:
 	if RegolePwa.solo_pwa or sv.d.get("sr") == null:
 		return 0
 	EconomiaPartita.eco_k(sv, ctx)
 	var costo: float = float(ctx.eco_kc.get("stipendi_rivali", 0.0))
 	var quota: float = clampf((costo - 10.0) * 0.56, 0.0, 17.0)
-	var fattore: float = clampf((120.0 - Tifosi.fans_of(sv)) / 70.0, 0.35, 1.0)
-	return int(Js.arrotonda(quota * fattore))
+	return int(Js.arrotonda(quota))
 
 
 ## PWA: lc1(s). Minuscola solo la prima lettera.

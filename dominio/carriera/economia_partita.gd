@@ -152,6 +152,8 @@ static func opp_pow_of(sv: StatoCarriera, n: String) -> float:
 	if rost.has(n) and not (rost[n] as Array).is_empty():
 		return Potenza.roster_power(rost[n]) + float(Forza.car_diff(sv)["plus"])
 	var e: float = Eucf.eu_pow_of(sv, n)   # i club delle altre leghe (EUCF): la forza dell'edizione
+	if Eucf.usa_rosa_estera(sv, n):
+		return e + float(Forza.car_diff(sv)["plus"])
 	if e != 0.0:
 		return e
 	var t: Variant = Dati.italia()["team"].get(n)
@@ -198,11 +200,20 @@ static func interest_of(sv: StatoCarriera, ctx: ContestoCarriera, m: Dictionary)
 	return x + clampf(w * 0.05, -0.1, 0.15)
 
 
+## Una parte del pubblico segue il campionato, il resto segue la squadra.
+## I biglietti costano come prima. La domanda massima resta invariata.
+static func fattore_pubblico(sv: StatoCarriera) -> float:
+	var tifo: float = Tifosi.fans_of(sv)
+	if RegolePwa.solo_pwa:
+		return 0.35 + 1.3 * tifo / 100.0
+	return 0.85 + 0.8 * tifo / 100.0
+
+
 ## PWA: attendance(m,v). Gli spettatori: {dem, cap, att, full}.
 static func attendance(sv: StatoCarriera, ctx: ContestoCarriera, m: Dictionary) -> Dictionary:
 	var K: float = eco_k(sv, ctx)
 	var cap: int = stad_cap(sv, ctx)
-	var dem: float = 300.0 * sqrt(K) * (0.35 + 1.3 * Tifosi.fans_of(sv) / 100.0) * interest_of(sv, ctx, m)
+	var dem: float = 300.0 * sqrt(K) * fattore_pubblico(sv) * interest_of(sv, ctx, m)
 	var R: Rng = Rng.new(Js.hash_str("%s|att|%d|%d" % [Js.stringa(sv.d.get("seed")), sv.season, sv.int0("played")]))
 	dem *= 0.95 + R.prossimo() * 0.1
 	var d: int = int(Js.arrotonda(dem))
@@ -213,7 +224,7 @@ static func attendance(sv: StatoCarriera, ctx: ContestoCarriera, m: Dictionary) 
 static func demand_exp(sv: StatoCarriera, ctx: ContestoCarriera, n: String) -> int:
 	var riv: Variant = sv.d.get("riv")
 	var opp: float = opp_pow_of(sv, n) if n != "" else Forza.squad_power(sv)
-	return int(Js.arrotonda(300.0 * sqrt(eco_k(sv, ctx)) * (0.35 + 1.3 * Tifosi.fans_of(sv) / 100.0) * (1.0 + (0.3 if (n != "" and n == riv) else 0.0) + clampf((opp - Forza.squad_power(sv)) * 0.015, -0.05, 0.15))))
+	return int(Js.arrotonda(300.0 * sqrt(eco_k(sv, ctx)) * fattore_pubblico(sv) * (1.0 + (0.3 if (n != "" and n == riv) else 0.0) + clampf((opp - Forza.squad_power(sv)) * 0.015, -0.05, 0.15))))
 
 
 ## PWA: winBonus(m,v). Il premio vittoria della lega: {v, tag}.

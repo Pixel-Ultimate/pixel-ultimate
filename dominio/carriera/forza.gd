@@ -11,11 +11,11 @@ const CAR_DIFF: Dictionary = {
 	"med": {"name": "Medio", "n": 1, "ai": 1, "txt": "Allenamenti a ogni partita. Avversarie che leggono i mismatch e si adattano un po’ al tuo gioco, con +2 a tutte le statistiche."},
 	"hard": {"name": "Difficile", "n": 2, "ai": 2, "txt": "Allenamenti una volta ogni 2 partite. Avversarie che decidono, si posizionano e reagiscono meglio, con +4 a tutte le statistiche."},
 	"xtr": {"name": "Estrema", "n": 3, "ai": 3, "txt": "Avversarie ancora più attente, con +6 a tutte le statistiche; la traiettoria del lancio si vede solo all’inizio."},
-	"dyn": {"name": "Dinamica", "txt": "Parte da Medio e cambia dopo ogni partita, anche simulata: sale quando vinci e scende quando perdi, di più con uno scarto largo. Può superare Estrema, fino a Estrema +5. In Dinamica non si vincono riconoscimenti."},
+	"dyn": {"name": "Dinamica", "txt": "Parte da Medio. Ogni tre gare, anche simulate, sale con tre vittorie, scende con tre sconfitte o con due se il saldo degli scarti è pesante. Negli altri casi resta stabile. Può superare Estrema, fino a Estrema +5. In Dinamica non si vincono riconoscimenti."},
 }
 const CAR_DIFF_ORDINE: Array[String] = ["easy", "med", "hard", "xtr"]   # le difficolta' fisse, dalla piu' facile
 const CAR_DIFF_SCELTE: Array[String] = ["easy", "med", "hard", "xtr", "dyn"]   # i pulsanti delle schermate
-## Difficolta' Dinamica (solo app, docs/PROPOSTA-DIFFICOLTA-DINAMICA.md): il contatore `dynP` della carriera sale quando vinci e scende quando perdi,
+## Difficolta' Dinamica (solo app, docs/PROPOSTA-DIFFICOLTA-DINAMICA.md): il contatore `dynP` si aggiorna ogni tre gare,
 ## 3 tacche per livello, da 0 (Facile) a 24 (Estrema +5). Una carriera nuova parte da Medio. Il motore riceve il livello decimale dynP / 3 (Difficolta).
 const DYN: String = "dyn"
 const DYN_TACCHE: int = 3
@@ -27,7 +27,9 @@ const DYN_INIZIO: int = 3
 # propri bonus. Qui l'effetto congiunto di statistiche e IA entra una sola
 # volta, come scarto al centro della curva. Stesso calcolo per il bilancio.
 const SIM_PESO: float = 0.30
-const SIM_CENTRO: Array[float] = [0.85, -0.35, -1.60, -2.80]
+# A parità effettiva nella gara a 7 mete: 61,4 / 47,0 / 37,3 / 32,3%.
+# A Estrema il centro tiene tutte e tre le durate (5, 7, 9) fra 30 e 35%.
+const SIM_CENTRO: Array[float] = [0.85, -0.22, -0.95, -1.355]
 const SIM_TETTO: float = -4.20
 
 
@@ -36,7 +38,7 @@ const SIM_TETTO: float = -4.20
 static func sostegno(sv: StatoCarriera, livello: float) -> float:
 	if sv == null or livello <= 1.0 or livello >= 3.0 or not Stagione.serie_inferiore(sv):
 		return 0.0
-	return 0.9 * maxf(0.0, 1.0 - absf(livello - 2.0))
+	return 0.25 * maxf(0.0, 1.0 - absf(livello - 2.0))
 
 
 static func scarto_rapido(divario: float, cd: Dictionary, sv: StatoCarriera = null) -> float:
@@ -44,6 +46,15 @@ static func scarto_rapido(divario: float, cd: Dictionary, sv: StatoCarriera = nu
 	# Oltre sei punti la rosa continua a contare, ma con rendimenti decrescenti.
 	var vicino: float = clampf(divario, -6.0, 6.0)
 	var vantaggio: float = SIM_PESO * vicino + 0.12 * (divario - vicino)
+	# Chi ha costruito una rosa superiore può sfruttarla anche in massima serie.
+	# La coda resta a rendimenti decrescenti e il tetto non cambia.
+	var inferiore: bool = sv != null and Stagione.serie_inferiore(sv)
+	var premio: float = 0.06 + (0.0 if inferiore else 0.05 * clampf(livello - 1.0, 0.0, 1.0))
+	# Nelle leghe senza promozioni la favorita può già puntare al titolo
+	# dalla prima stagione. Da Medio a Difficile sfuma il solo premio aggiuntivo.
+	var unica: bool = sv != null and (Mondo.is_us(sv) or (Mondo.is_ln(sv) and StagioneLega.tiers(sv).size() == 1))
+	var quota: float = clampf(2.0 - livello, 0.0, 1.0) if unica else 1.0
+	vantaggio += quota * (premio * maxf(0.0, vicino) + 0.05 * maxf(0.0, divario - vicino))
 	return clampf(vantaggio, -4.2, 4.2) + Difficolta.scala(SIM_CENTRO, livello, SIM_TETTO) + sostegno(sv, livello)
 
 
@@ -91,7 +102,7 @@ static func _dyn_gradino(p: int) -> int:
 	return floori(float(p) / float(DYN_TACCHE))
 
 
-## Di quanto si muove il contatore dopo una partita a `durata` punti finita `su` a `so`: 1 tacca, 2 con uno scarto di almeno meta' della durata (per eccesso).
+## Peso del risultato di una partita a `durata` punti finita `su` a `so`: 1 tacca, 2 con uno scarto di almeno meta' della durata (per eccesso).
 static func dyn_passo(durata: int, su: int, so: int) -> int:
 	if su == so:
 		return 0
@@ -99,10 +110,28 @@ static func dyn_passo(durata: int, su: int, so: int) -> int:
 	return (2 if largo else 1) * (1 if su > so else -1)
 
 
-## Aggiorna il contatore dopo una partita di carriera giocata in Dinamica. Ritorna la frase da mostrare se cambia il livello, altrimenti "".
+## Aggiorna le tacche ogni tre gare giocate in Dinamica, anche tra stagioni diverse. Ritorna la frase da mostrare se cambia il livello, altrimenti "".
 static func dyn_aggiorna(sv: StatoCarriera, durata: int, su: int, so: int) -> String:
 	var da: int = dyn_punti(sv)
-	var a: int = clampi(da + dyn_passo(durata, su, so), 0, DYN_MAX)
+	# Una serie di tre gare permette di consolidare un miglioramento.
+	# Due vittorie mantengono il livello. Per salire occorre un filotto.
+	var partite: int = clampi(sv.int0("dynGare"), 0, 2) + 1
+	var vinte: int = clampi(sv.int0("dynVinte"), 0, partite - 1) + int(su > so)
+	var margine: int = clampi(sv.int0("dynScarto"), -4, 4) + dyn_passo(durata, su, so)
+	if partite < 3:
+		sv.d["dynGare"] = partite
+		sv.d["dynVinte"] = vinte
+		sv.d["dynScarto"] = margine
+		return ""
+	sv.d.erase("dynGare")
+	sv.d.erase("dynVinte")
+	sv.d.erase("dynScarto")
+	var passo: int = 0
+	if vinte == 3:
+		passo = 2 if margine >= 5 else 1
+	elif vinte == 0 or (vinte == 1 and margine <= -2):
+		passo = -2 if margine <= -5 else -1
+	var a: int = clampi(da + passo, 0, DYN_MAX)
 	sv.d["dynP"] = a
 	if _dyn_gradino(a) == _dyn_gradino(da):
 		return ""

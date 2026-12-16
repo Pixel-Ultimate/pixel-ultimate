@@ -162,6 +162,16 @@ static func build_market(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		if gen != null:
 			out.append({"o": gen, "kind": "Giovane promessa", "from": null})
 	# in vendita: club alla tua portata, giocatori fino a 9 punti sopra il tuo livello
+	# Uno degli slot è dedicato a un rinforzo mirato. Il prezzo, i contratti,
+	# le motivazioni e le tutele dei titolari delle rivali restano invariati.
+	var obiettivo: float = Economia.limite_progetto(sv)
+	if obiettivo > lv + 3.0:
+		var adatto: Callable = func(y: Dictionary) -> bool:
+			return y["v"] <= obiettivo and y["v"] > lv + 2.0 and int(y["o"]["age"]) <= 29
+		var rinforzo: Variant = mk_take_r(pool, obiettivo - 0.5, R, adatto, 4.0, 4)
+		if rinforzo != null:
+			aggiungi.call(rinforzo, "In vendita")
+			nSale -= 1
 	for i in nSale:
 		var x2: Variant = mk_take_r(pool, lv - 4.0 + R.prossimo() * 12.0, R, func(y: Dictionary) -> bool: return int(y["o"]["age"]) > CampionatoIA.MK_YOUNG and y["v"] <= lv + 9.0, 8.0)
 		if x2 != null:

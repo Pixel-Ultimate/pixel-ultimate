@@ -25,6 +25,8 @@ func _carriera(punti: int) -> StatoCarriera:
 func test_partita_giocata() -> void:
 	var ctx: ContestoCarriera = ContestoCarriera.new(78)
 	var sv: StatoCarriera = _carriera(5)   # Medio, 2 tacche su 3
+	Forza.dyn_aggiorna(sv, 7, 7, 6)
+	Forza.dyn_aggiorna(sv, 7, 7, 5)
 	var sim: MatchSim = MatchSim.new()
 	sim.rng = Rng.new(5)
 	PartitaCarriera.avvia(sv, ctx, sim)
@@ -54,8 +56,10 @@ func test_partita_giocata() -> void:
 func test_partita_simulata() -> void:
 	var ctx: ContestoCarriera = ContestoCarriera.new(79)
 	var sv: StatoCarriera = _carriera(Forza.DYN_MAX)
+	Forza.dyn_aggiorna(sv, 7, 0, 7)
+	Forza.dyn_aggiorna(sv, 7, 2, 7)
 	var r: Dictionary = PartitaCarriera.simula(sv, ctx)
-	var atteso: int = clampi(Forza.DYN_MAX + Forza.dyn_passo(7, int(r["su"]), int(r["so"])), 0, Forza.DYN_MAX)
+	var atteso: int = Forza.DYN_MAX - (1 if r["win"] else 2)
 	ok("la simulata muove il contatore come una giocata", not r.is_empty() and sv.d["dynP"] == atteso, "%d-%d -> %s" % [r.get("su"), r.get("so"), sv.d["dynP"]])
 	ok("e manda la frase solo se cambia il livello", (str(r["dyn"]) == "") == (atteso == Forza.DYN_MAX), str(r["dyn"]))
 

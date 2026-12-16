@@ -88,16 +88,31 @@ func test_contatore_e_nomi() -> void:
 	var nomi: Array = [0, 3, 6, 9, 12, 24].map(func(p: int) -> String: return Forza.dyn_nome(p))
 	uguale("i nomi dei livelli", ["Facile", "Medio", "Difficile", "Estrema", "Estrema +1", "Estrema +5"], nomi)
 	var sv: StatoCarriera = _carriera({"diff": "dyn", "dynP": 5})
-	uguale("da Medio (2 tacche su 3) una vittoria porta a Difficile e lo dice", "Difficoltà dinamica: sali a Difficile.", Forza.dyn_aggiorna(sv, 7, 7, 5))
+	uguale("prima vittoria senza scatto", "", Forza.dyn_aggiorna(sv, 7, 7, 5))
+	uguale("seconda vittoria senza scatto", "", Forza.dyn_aggiorna(sv, 7, 7, 6))
+	uguale("due gare nel salvataggio", 2, sv.int0("dynGare"))
+	uguale("livello fermo fino alla terza gara", 5, sv.d["dynP"])
+	sv = _carriera(sv.a_dizionario())
+	uguale("un filotto porta a Difficile", "Difficoltà dinamica: sali a Difficile.", Forza.dyn_aggiorna(sv, 7, 7, 5))
 	uguale("il contatore e' nel salvataggio", 6, sv.d["dynP"])
-	uguale("una vittoria che non cambia livello non dice niente", "", Forza.dyn_aggiorna(sv, 7, 7, 6))
-	uguale("una sconfitta larga riporta a Medio", "Difficoltà dinamica: scendi a Medio.", Forza.dyn_aggiorna(sv, 7, 1, 7))
+	ok("riparte da zero", not sv.d.has("dynGare") and not sv.d.has("dynVinte") and not sv.d.has("dynScarto"))
+	Forza.dyn_aggiorna(sv, 7, 7, 6)
+	Forza.dyn_aggiorna(sv, 7, 6, 7)
+	Forza.dyn_aggiorna(sv, 7, 6, 7)
+	uguale("due sconfitte di misura non fanno scendere", 6, sv.d["dynP"])
+	Forza.dyn_aggiorna(sv, 7, 7, 6)
+	Forza.dyn_aggiorna(sv, 7, 6, 7)
+	uguale("saldo pesante, si torna a Medio", "Difficoltà dinamica: scendi a Medio.", Forza.dyn_aggiorna(sv, 7, 1, 7))
 	sv.d["dynP"] = 1
-	Forza.dyn_aggiorna(sv, 7, 0, 7)
+	for i in 3:
+		Forza.dyn_aggiorna(sv, 7, 0, 7)
 	uguale("sotto Facile non si scende", 0, sv.d["dynP"])
-	sv.d["dynP"] = Forza.DYN_MAX - 1
-	uguale("si sale fino a Estrema +5", "Difficoltà dinamica: sali a Estrema +5.", Forza.dyn_aggiorna(sv, 7, 7, 0))
+	sv.d["dynP"] = Forza.DYN_MAX - 2
 	Forza.dyn_aggiorna(sv, 7, 7, 0)
+	Forza.dyn_aggiorna(sv, 7, 7, 6)
+	uguale("si sale fino a Estrema +5", "Difficoltà dinamica: sali a Estrema +5.", Forza.dyn_aggiorna(sv, 7, 7, 0))
+	for i in 3:
+		Forza.dyn_aggiorna(sv, 7, 7, 0)
 	uguale("e non oltre", Forza.DYN_MAX, sv.d["dynP"])
 	uguale("in cima lo stato lo dice", "Livello attuale: Estrema +5, il più alto.", Forza.dyn_stato(sv))
 	sv.d["dynP"] = 7
