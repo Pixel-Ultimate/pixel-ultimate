@@ -46,3 +46,20 @@ test('interruzione dopo Auth, nuovo tentativo completa il database', async () =>
   assert.equal((await processa(db,auth,true,100)).completate,1)
   assert.equal(scritture.length,1)
 })
+test('nessuna richiesta, nessun account cancellato e blocco rinnovato preservato',async()=>{
+  const {db,auth,utenti,scritture}=prova()
+  let controllato=false
+  db.ref=path=>({
+    once:async()=>({val:()=>path==='blockedUntil'?{a:20}:{}}),
+    transaction:async fn=>{
+      assert.equal(path,'blockedUntil/a')
+      assert.equal(fn(null),null)
+      assert.equal(fn(20),null)
+      assert.equal(fn(400),undefined)
+      controllato=true
+    }
+  })
+  await processa(db,auth,true,100)
+  assert.ok(controllato)
+  assert.deepEqual([...utenti,...scritture],[])
+})

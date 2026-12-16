@@ -102,7 +102,7 @@
           ],
           "$uid": {
             ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid && newData.exists()",
-            ".validate": "newData.hasChildren(['n','p','w','l','g','pw','u']) && $sid.matches(/^20[0-9][0-9]-(0[1-9]|1[0-2])([.][0-9][0-9])?$/) && root.child('ut/players/' + $uid + '/s').val() === $sid && newData.child('p').val() === root.child('ut/players/' + $uid + '/p').val() && newData.child('g').val() <= root.child('ut/players/' + $uid + '/g').val() && (!data.exists() || newData.child('g').val() >= data.child('g').val())",
+            ".validate": "newData.hasChildren(['n','p','w','l','g','pw','u']) && $sid.matches(/^20[0-9][0-9]-(0[1-9]|1[0-2])(_[0-9][0-9])?$/) && root.child('ut/players/' + $uid + '/s').val() === $sid.replace('_','.') && newData.child('p').val() === root.child('ut/players/' + $uid + '/p').val() && newData.child('g').val() <= root.child('ut/players/' + $uid + '/g').val() && (!data.exists() || newData.child('g').val() >= data.child('g').val())",
             "n": {
               ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 16"
             },
