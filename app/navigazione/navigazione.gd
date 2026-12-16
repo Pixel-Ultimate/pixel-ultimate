@@ -105,8 +105,22 @@ func _exit_tree() -> void:
 		_precocita = null
 
 
+## Il tasto Indietro di Android (o il gesto dal bordo): senza questo Godot chiuderebbe il gioco da qualsiasi schermata. Ogni schermata dice se ha un passo
+## indietro (`indietro_android`); in partita la pausa la apre la partita stessa (partita.gd); le schermate senza risposta tornano al titolo.
+func _indietro_android() -> void:
+	var scena: Node = get_tree().current_scene
+	if scena == null or scena.scene_file_path == PARTITA or not _richiesta.is_empty():
+		return
+	if scena.has_method("indietro_android") and scena.call("indietro_android"):
+		return
+	if scena.scene_file_path != "res://app/main.tscn":
+		apri("res://app/main.tscn")   # una schermata che non sa dove tornare porta al titolo (anche la Guida, che ha un «Chiudi» suo)
+
+
 func _notification(cosa: int) -> void:
-	if cosa == NOTIFICATION_APPLICATION_PAUSED:
+	if cosa == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_indietro_android()
+	elif cosa == NOTIFICATION_APPLICATION_PAUSED:
 		_in_pausa = true
 		if _registrazione != null:
 			_registrazione.sospendi()
@@ -163,9 +177,24 @@ func _ready() -> void:
 	if profila:
 		get_tree().node_added.connect(_misura_ingresso)
 	add_child(lavori)
+	get_tree().node_added.connect(_nodo_aggiunto)
 	get_tree().scene_changed.connect(_scena_cambiata)
 	set_process(false)
 	_osserva_avvio.call_deferred()
+
+
+## Il clic dei menu: ogni pulsante che entra nell'albero suona «ui» quando si preme (i menu prima erano muti). Un controllo per nodo, nessuna
+## ricerca nell'albero. In partita no: li' il suono lo decidono i gesti e il motore (una volta sola, senza doppioni).
+func _nodo_aggiunto(nodo: Node) -> void:
+	if nodo is BaseButton and not (nodo as BaseButton).pressed.is_connected(_clic):
+		(nodo as BaseButton).pressed.connect(_clic)
+
+
+func _clic() -> void:
+	var scena: Node = get_tree().current_scene
+	if scena != null and scena.scene_file_path == PARTITA:
+		return
+	Audio.sfx("ui")
 
 
 func _osserva_avvio() -> void:

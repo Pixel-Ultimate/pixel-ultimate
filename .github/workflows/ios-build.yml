@@ -62,14 +62,14 @@ jobs:
           test -f "$RUNNER_TEMP/progetto-ios/project.godot"
           node tools/build-info.js --piattaforma iOS --tipo release --uscita "$RUNNER_TEMP/progetto-ios/build_info.json"
           # Forze dei club e catalogo di Ultimate Team già calcolati con lo stesso commit (servizi/calcoli/calcoli_pronti.gd).
-          # Se il passo non riesce il gioco li calcola sul telefono come prima: l'avviso resta nel riepilogo.
+          # La build iOS e' sempre di rilascio: il passo e' OBBLIGATORIO (senza, il primo avvio sarebbe lento e nessuno se ne accorgerebbe).
           cp "$RUNNER_TEMP/progetto-ios/build_info.json" build_info.json
           GODOT=$(node tools/godot-scarica.js)
           if "$GODOT" --headless --path . --import > /dev/null && "$GODOT" --headless --path . --script res://tools/calcoli-pronti.gd; then
             mkdir -p "$RUNNER_TEMP/progetto-ios/dati/calcolati"
             cp dati/calcolati/*.bin "$RUNNER_TEMP/progetto-ios/dati/calcolati/"
           else
-            echo "::warning::calcoli pronti non preparati: il gioco li calcolerà sul telefono"
+            echo "::error::calcoli pronti non preparati: la build di rilascio non si pubblica senza"; exit 1
           fi
 
           NUMERO_BUILD="$(git rev-list --count HEAD)" node - "$RUNNER_TEMP/progetto-ios/export_presets.cfg" <<'JS'

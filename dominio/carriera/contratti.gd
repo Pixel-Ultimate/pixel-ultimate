@@ -299,18 +299,18 @@ static func fine_stagione(sv: StatoCarriera) -> void:
 	Notizie.alert_add(sv, "bye", "Contratti scaduti: %s %s la squadra a parametro zero." % [_nomi(via), "lasciano" if via.size() > 1 else "lascia"], {"imp": titolari > 0})
 
 
-## Dopo ritiri e scadenze: se la rosa e' sotto il minimo, entrano ragazzi dal vivaio (come i provini) finche' non si torna a SQ_MIN. Ritorna quanti. Le estrazioni usano il caso
-## del contesto ma solo quando serve, quindi le carriere con la rosa a posto non cambiano.
+## Dopo ritiri e scadenze: se la rosa e' sotto SQ_COMODA (14: due linee da 7), entrano ragazzi dal vivaio (come i provini) finche' non ci si torna. Ritorna quanti. Le estrazioni usano il caso
+## del contesto ma solo quando serve, quindi le carriere con la rosa a posto non cambiano. (Il minimo di legge resta SQ_MIN: sotto, la rosa non gioca; il vivaio la porta piu' su perche' con 12 serve la doppia linea.)
 static func completa_rosa(sv: StatoCarriera, ctx: ContestoCarriera) -> int:
 	if RegolePwa.solo_pwa:
 		return 0
 	var n: int = 0
-	while sv.squad.size() < RosaLinee.SQ_MIN and n < RosaLinee.SQ_MIN:
+	while sv.squad.size() < RosaLinee.SQ_COMODA and n < RosaLinee.SQ_COMODA:
 		if GiocatoriGenerati.youth_from_academy(sv, ctx, "prov") == null:
 			break
 		n += 1
 	if n > 0:
-		Notizie.alert_add(sv, "ok", "La rosa era sotto il minimo: %d %s dal vivaio %s in squadra." % [n, "ragazzi" if n > 1 else "ragazzo", "entrano" if n > 1 else "entra"], {"imp": true})
+		Notizie.alert_add(sv, "ok", "La rosa era corta: %d %s dal vivaio %s in squadra." % [n, "ragazzi" if n > 1 else "ragazzo", "entrano" if n > 1 else "entra"], {"imp": true})
 	return n
 
 

@@ -144,6 +144,7 @@ static func ordina_v8(lista: Array, confronta: Callable) -> Array:
 	return a
 
 
+## ATTENZIONE: `_bf` e' un buffer di lavoro statico condiviso: queste funzioni non sono sicure se chiamate da due thread insieme (vedi `MathJs._b`).
 static var _bf: PackedByteArray = PackedByteArray()
 
 

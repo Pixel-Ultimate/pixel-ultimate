@@ -1,5 +1,5 @@
 name: Pubblica la PWA
-# La pagina <https://pelandro.github.io/ultimate-frisbee-game/> mostra la PWA che sta in legacy-pwa/, sempre allo stesso indirizzo.
+# La pagina <https://pelandro.github.io/pixel-ultimate/> mostra la PWA che sta in legacy-pwa/ (obsoleta: non si aggiorna piu', la pagina resta solo come riferimento).
 # Regole (le stesse di prima della riorganizzazione):
 #   - parte solo dopo una verifica VERDE su main (workflow «Verifica»), oppure a mano da Actions > Pubblica la PWA > Run workflow (solo da main);
 #   - pubblica sempre l'ULTIMO commit di main: una versione vecchia non puo' coprirne una nuova;

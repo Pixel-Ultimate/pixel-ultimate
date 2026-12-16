@@ -9,6 +9,7 @@ config/name="Pixel Ultimate"
 config/version="0.1.0"
 run/main_scene="res://app/main.tscn"
 config/use_custom_user_dir=true
+config/quit_on_go_back=false
 config/custom_user_dir_name="PixelUltimate"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/immagini/icona.png"

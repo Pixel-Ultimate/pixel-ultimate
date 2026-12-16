@@ -182,7 +182,7 @@ func test_compilazione_anticipata() -> void:
 	albero.root.add_child(scena)
 	albero.current_scene = scena
 	if libero.is_empty():
-		ok("compila in sottofondo uno script non ancora caricato", true, "", "saltato: il collaudo aveva già caricato tutti gli script")
+		salta("compila in sottofondo uno script non ancora caricato", "il collaudo aveva già caricato tutti gli script")
 	else:
 		Navigazione._da_compilare.append(libero)
 		Navigazione._precarica_da = 0
@@ -203,3 +203,40 @@ func test_compilazione_anticipata() -> void:
 	albero.current_scene = null
 	scena.queue_free()
 	await albero.process_frame
+
+
+func test_tasto_indietro_android() -> void:
+	const GUIDA: String = "res://app/schermate/guida.tscn"
+	const TUTORIAL: String = "res://app/schermate/tutorial.tscn"
+	ReteApp.collegata = true
+	Navigazione._precarica_da = 0
+	Navigazione.apri(GUIDA)
+	ok("si apre la Guida", await _attendi(GUIDA))
+	var guida: GuscioSchermata = albero.current_scene as GuscioSchermata
+	guida.conferma("Prova", "Si chiude con Indietro?", "Vai", false, func() -> void: pass)
+	ok("la conferma e' aperta", guida.finestra_aperta())
+	Navigazione._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await albero.process_frame
+	ok("Indietro chiude la finestra e resta nella schermata", not guida.finestra_aperta() and albero.current_scene == guida)
+	Navigazione._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	ok("senza finestre Indietro torna alla schermata prima (il titolo)", await _attendi("res://app/main.tscn"))
+	var titolo: Node = albero.current_scene
+	Navigazione._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await albero.process_frame
+	ok("sul titolo il primo Indietro non esce: avvisa", albero.current_scene == titolo and titolo.get_node_or_null("avviso_uscita") != null)
+	titolo.get_node("avviso_uscita").queue_free()
+	Navigazione.apri(TUTORIAL)
+	ok("si apre il Tutorial", await _attendi(TUTORIAL))
+	Navigazione._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	ok("dal Tutorial Indietro torna al titolo", await _attendi("res://app/main.tscn"))
+
+
+func test_clic_dei_menu() -> void:
+	var b: Button = Button.new()
+	albero.root.add_child(b)
+	ok("un pulsante nuovo e' collegato al clic dei menu", b.pressed.is_connected(Navigazione._clic))
+	var n: int = b.pressed.get_connections().size()
+	albero.root.remove_child(b)
+	albero.root.add_child(b)
+	uguale("rimetterlo nell'albero non lo collega due volte (un solo suono)", n, b.pressed.get_connections().size())
+	b.free()

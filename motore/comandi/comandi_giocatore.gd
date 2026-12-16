@@ -7,7 +7,6 @@ extends SistemaSim
 ## I colori dei messaggi sono i nomi della tavolozza della PWA (PAL: «sky», «gold», «green», «red») o un colore CSS («#ffffff»).
 
 const NEAR_R: float = 3.4         # m: raggio entro cui un tocco prende un compagno (nearMate)
-const HAM_WIN: float = 0.35       # s: finestra del doppio tocco per il lancio alto (05-input-impostazioni.js)
 const PM_SPD: Array = [0.9, 1.0, 1.12, 1.12]   # velocita' degli indicatori del pull per difficolta'
 ## Solo nell'app (docs/DIFFERENZE-NOTE.md): il pull diventa piu' difficile salendo di difficolta', con indicatori piu' veloci e un errore piu' grande.
 const PM_SPD_APP: Array = [0.85, 1.0, 1.18, 1.3]

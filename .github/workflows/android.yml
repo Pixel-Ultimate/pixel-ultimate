@@ -180,8 +180,12 @@ jobs:
           echo "FILE=$FILE" >> "$GITHUB_ENV"
           "$GODOT" --headless --path . --import
           # Forze dei club e catalogo di Ultimate Team già calcolati per questa build (servizi/calcoli/calcoli_pronti.gd).
-          # Se il passo non riesce il gioco li calcola sul telefono come prima: l'avviso resta nel riepilogo.
-          "$GODOT" --headless --path . --script res://tools/calcoli-pronti.gd || echo "::warning::calcoli pronti non preparati: il gioco li calcolerà sul telefono"
+          # In una build di prova, se il passo non riesce il gioco li calcola sul telefono come prima: l'avviso resta nel riepilogo.
+          # In una build di rilascio il passo e' OBBLIGATORIO: senza, il primo avvio dei giocatori sarebbe lento e nessuno se ne accorgerebbe.
+          if ! "$GODOT" --headless --path . --script res://tools/calcoli-pronti.gd; then
+            if [ "$TIPO_GODOT" = "release" ]; then echo "::error::calcoli pronti non preparati: la build di rilascio non si pubblica senza"; exit 1; fi
+            echo "::warning::calcoli pronti non preparati: il gioco li calcolerà sul telefono"
+          fi
           if [ "$TIPO_GODOT" = "release" ]; then
             "$GODOT" --headless --path . --export-release "Android" "build/$FILE"
           else

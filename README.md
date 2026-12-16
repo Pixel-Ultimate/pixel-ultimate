@@ -7,14 +7,14 @@ tutorial e sfide online. È in corso la migrazione da PWA a **applicazione nativ
 
 | Cosa | Stato |
 |---|---|
-| **App Godot** (progetto principale) | In costruzione. Fatte le tappe M1 (riorganizzazione del repository) e M2 (scheletro: il progetto si apre e parte, test, preset Android e iOS, workflow di build e distribuzione); il gioco vero comincia con la tappa M3. Il piano è in [`docs/PIANO-MIGRAZIONE-GODOT.md`](docs/PIANO-MIGRAZIONE-GODOT.md) |
-| **PWA originale** | Conservata intera in [`legacy-pwa/`](legacy-pwa/) e ancora giocabile su <https://pelandro.github.io/ultimate-frisbee-game/> (si aggiorna da `legacy-pwa/`, sviluppo congelato: solo correzioni) |
+| **App Godot** (progetto principale) | Giocabile e in `main` (ultima unione: PR #277). Fatte le tappe M1-M10 (repository, scheletro, nucleo, motore, partita, interfaccia, modalità, Carriera, campionati, Ultimate Team e online); restano la consegna per i negozi (M11, servono firma e telefoni del proprietario) e la consegna finale (M12). Il piano è in [`docs/PIANO-MIGRAZIONE-GODOT.md`](docs/PIANO-MIGRAZIONE-GODOT.md) |
+| **PWA originale** | Conservata intera in [`legacy-pwa/`](legacy-pwa/) obsoleta: non si usa né si aggiorna più, resta solo come riferimento (era la base da cui è nata l'app). La sua pagina pubblica è <https://pelandro.github.io/pixel-ultimate/> |
 
 Lo sviluppo futuro avviene **solo** sul progetto Godot; la PWA resta come riferimento di parità e come archivio.
 
 ## Giocare la PWA
 
-Sempre l'ultima versione, senza installare nulla: <https://pelandro.github.io/ultimate-frisbee-game/> (su telefono: in orizzontale). In locale, dai sorgenti:
+La PWA è obsoleta e non viene più aggiornata (il gioco vero è l'app Godot). Per consultarla: <https://pelandro.github.io/pixel-ultimate/> (su telefono: in orizzontale). In locale, dai sorgenti:
 
 ```bash
 cd legacy-pwa && npm run build

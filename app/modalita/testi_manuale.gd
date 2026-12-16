@@ -14,6 +14,16 @@ static var lette: Dictionary = {}
 
 ## Paragrafi dell'app che non sono piu' quelli della PWA (docs/DIFFERENZE-NOTE.md): il testo vecchio e quello nuovo. Le traduzioni dei nuovi stanno in dati/lingue/app.json («ricchi»).
 const PARAGRAFI_NUOVI: Dictionary = {
+	"La crescita è più rapida in Serie C e più lenta in A, e rallenta se la tua squadra domina già la serie.":
+		"La crescita non dipende dalla serie ma da età, potenziale, minuti giocati e forza degli avversari: giocare contro rivali forti (di solito nelle serie alte) fa crescere di più, una riserva che gioca poco cresce poco, e rallenta se la tua squadra domina già la serie.",
+	"<b>Maturità</b>: d’estate chi ha raggiunto il proprio limite può superarlo di un punto (al massimo due volte).":
+		"<b>Prove di sviluppo</b>: i giocatori tra 19 e 25 anni che giocano abbastanza vengono valutati due volte a stagione. Se mostrano più margine di quanto si pensasse, il loro potenziale si apre (al massimo due volte). Il Vivaio aiuta un poco.",
+	"<b>Serie di lancio</b>. Dopo 8 passaggi riusciti di fila lanci meglio. Dopo 2 errori di fila lanci peggio. Due passaggi riusciti di fila chiudono la serie negativa. Vedi una stella sotto i piedi, anche in corsa. Arancione per la serie positiva, azzurra per quella negativa.":
+		"<b>Serie di lancio</b>. Dopo 8 passaggi riusciti di fila lanci meglio. Dopo 2 errori di fila lanci peggio. Per chiudere la serie negativa bastano 2 passaggi riusciti di fila; in Carriera ne servono 4 (3 con affiatamento almeno 70, 2 con almeno 85). Vedi una stella sotto i piedi, anche in corsa. Arancione per la serie positiva, azzurra per quella negativa.",
+	"<b>Rosa</b> (schermata Squadra): i giocatori sono carte con ruolo (verde acqua Handler, ambra Cutter, viola Defender), Overall, umore, stelle, condizione e bollini A e D.":
+		"<b>Rosa</b> (schermata Squadra): i giocatori sono carte con ruolo (verde acqua Handler, ambra Cutter, viola Defender), Overall, umore, stelle, condizione e bollini A e D. <b>Contratti</b>: ognuno dura da 1 a 4 stagioni. Nell’ultima lo rinnovi dalla scheda del giocatore (chiede anni e un aumento, e rifiuta se è scontento o non trova spazio) o con «Rinnovi» per tutta la rosa. Un anno prima un giocatore contento può chiedere lui il rinnovo, dalla Posta. Chi arriva a fine contratto se ne va a parametro zero.",
+	"A ogni giornata: <b>una seduta di squadra</b> e fino a <b>3 lavori individuali</b>, che rendono di più. Cinque indirizzi: <b>Tecnica</b>, <b>Atletismo</b>, <b>Difesa</b>, <b>Tattica</b> e <b>Recupero</b> (ridà condizione, nessuna crescita).":
+		"A Facile e Medio a ogni partita, a Difficile ogni due, a Estrema ogni tre: <b>una seduta di squadra</b> e fino a <b>3 lavori individuali</b>, che rendono di più. Cinque indirizzi: <b>Tecnica</b>, <b>Atletismo</b>, <b>Difesa</b>, <b>Tattica</b> e <b>Recupero</b> (ridà condizione, nessuna crescita).",
 	"<b>Schermata Partita</b>: il punto di partenza di ogni giornata.":
 		"<b>Schermata Partita</b>. Qui scegli se giocare o simulare. A Difficile simulare è più impegnativo nella massima serie. Prova a giocare gli incontri decisivi.",
 	"<b>Mercato</b>: 15 giocatori veri di livello vicino al tuo, rinnovati ogni 5 giornate. Vengono dalle rose che esistono: chi compri lascia la sua squadra.":

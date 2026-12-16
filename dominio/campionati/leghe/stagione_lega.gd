@@ -6,8 +6,6 @@ extends RefCounted
 ## F = fasi finali {lv:[livelli], rd, rounds, order, done, f0}. sv.d["mem"][sv.sr] = il tuo girone; sched, tab e round sono quelli del tuo girone; sv.d["lg"]["i"] = gli altri gironi della tua competizione.
 ## Una fase finale ha una partita per squadra a ogni turno (classifica completa: nessuno e' eliminato). Il fine stagione (promozioni, premi) sta in `CarrieraLega`.
 
-const PO_NAME_LN: String = "Fase finale"
-
 
 static func ln(sv: StatoCarriera) -> Dictionary:
 	return sv.d["ln"]

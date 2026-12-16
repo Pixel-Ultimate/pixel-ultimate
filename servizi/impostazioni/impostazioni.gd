@@ -82,8 +82,8 @@ func carica() -> void:
 		valori["statistiche"] = false
 
 
-func salva() -> void:
-	Salvataggi.scrivi("impostazioni", percorso, valori, SALVATAGGIO_V)
+func salva() -> Error:
+	return Salvataggi.scrivi("impostazioni", percorso, valori, SALVATAGGIO_V)
 
 
 ## Quanto ingrandire: la scelta del giocatore, senza far uscire le schermate da `vista` (lo spazio a grandezza automatica).

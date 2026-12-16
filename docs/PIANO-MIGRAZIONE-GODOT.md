@@ -1,10 +1,12 @@
 # Pixel Ultimate → Godot 4: piano di migrazione
 
 Piano approvato per la migrazione della PWA a un'app Android e iOS sviluppata con Godot 4. Progettato il 28/11/2026 (FASE A, con Opus) sul repository
-`pelandro/ultimate-frisbee-game`, `main` a `1bcaac7` (PR #199). **Questo file è la fonte di verità**: si aggiorna a ogni tappa (sezione «Stato di avanzamento»);
+`pelandro/pixel-ultimate` (già `ultimate-frisbee-game`), `main` a `1bcaac7` (PR #199). **Questo file è la fonte di verità**: si aggiorna a ogni tappa (sezione «Stato di avanzamento»);
 se il contesto di una sessione si perde, si riparte da qui e dalla matrice di parità, senza inventare decisioni precedenti.
 
 ## Stato di avanzamento
+
+> **Aggiornamento del 16/12/2026.** Le note «nel ramo» e «non ancora in `main`» qui sotto sono quelle del periodo di lavoro sul ramo di migrazione: oggi tutto il lavoro di M1-M10 è in `main` (ultima unione: PR #277), la PWA è obsoleta e non si aggiorna più. Restano da fare M11 (firma, App Distribution, prova su telefoni veri), la revisione M8 (`docs/CONTROLLO-M8.md`, **non ancora fatta**: si pianifica prima della consegna) e M12.
 
 | Tappa | Stato | Note |
 |---|---|---|
@@ -630,7 +632,7 @@ registrata diventa un test di regressione (stesso risultato dopo ogni modifica).
 3. `legacy-pwa/LEGGIMI-ARCHIVIO.md` (nuovo): cos'è, come si prova, che lo sviluppo continua in Godot. `CLAUDE.md` e `README.md` originali
    restano intatti.
 4. **GitHub Pages**: nuovo `pwa-pages.yml` costruisce da `legacy-pwa/` con `UF_PAGES=1` e pubblica allo stesso indirizzo
-   (<https://pelandro.github.io/ultimate-frisbee-game/>), con le stesse garanzie di oggi (solo dopo verifica verde, solo l'ultimo commit
+   (<https://pelandro.github.io/pixel-ultimate/>), con le stesse garanzie di oggi (solo dopo verifica verde, solo l'ultimo commit
    di `main`, una pubblicazione alla volta).
 5. I test PWA partono solo quando cambia `legacy-pwa/**` (o uno strumento che la usa, come il generatore dei riferimenti).
 6. Le decisioni prese finora restano consultabili in `legacy-pwa/docs/` (CHANGELOG, CONTRATTI, ARCHITETTURA, revisioni degli Overall).

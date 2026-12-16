@@ -11,7 +11,6 @@ const WALK_V: float = 0.8   # chi ha raccolto il disco in meta lo porta alla lin
 const RZ_CUT: float = 22.0   # da quanti metri dalla linea di meta i tagli dei cutter vanno dentro la meta
 const CUT_CAP: Array = [2, 3]   # quanti tagli possono essere in corso insieme: visione alta 2, altrimenti 3
 const MIN_ATT: float = 10.0   # distanza minima dal portatore: i compagni e i difensori (tranne il suo marcatore) non si ammassano sul disco
-const MIN_DEF: float = 7.5
 const SPREAD_R: float = 7.0   # distanza di rispetto tra compagni (attaccanti / difensori a zona)
 const SPREAD_K: float = 0.7
 const SPREAD_DR: float = 6.0

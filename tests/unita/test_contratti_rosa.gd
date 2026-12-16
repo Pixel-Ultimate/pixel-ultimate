@@ -77,8 +77,8 @@ func test_rosa_sotto_il_minimo_si_completa_dal_vivaio() -> void:
 		sv.squad.pop_back()
 	var prima: int = sv.squad.size()
 	var n: int = Contratti.completa_rosa(sv, ctx)
-	uguale("entrano tanti ragazzi quanti servono per tornare al minimo", RosaLinee.SQ_MIN - prima, n)
-	uguale("la rosa e' al minimo", RosaLinee.SQ_MIN, sv.squad.size())
+	uguale("entrano tanti ragazzi quanti servono per tornare a 14 (due linee da 7)", RosaLinee.SQ_COMODA - prima, n)
+	uguale("la rosa e' a 14", RosaLinee.SQ_COMODA, sv.squad.size())
 	ok("i nuovi sono ragazzi (16-18 anni) con un contratto valido", sv.squad.slice(prima).all(func(p: Dictionary) -> bool: return int(p["age"]) <= 18 and Contratti.anni(p) >= 1))
 	uguale("con la rosa a posto non entra nessuno e il caso non avanza", 0, Contratti.completa_rosa(sv, ctx))
 

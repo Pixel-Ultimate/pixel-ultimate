@@ -3,8 +3,6 @@ extends RefCounted
 ## L'intesa tra coppie, gli obiettivi personali dei giocatori e il bersaglio dei confronti. PWA: duoBump, duoMap, duoDecay, duoList, GOALS, goalFor, capOvr, goalsAssign, goalOk, goalsEnd,
 ## progAfterMatch, progSeasonStart, cmpTarget (30-carriera/12-progressione-club.js). Lo staff e gli allenamenti sono in Staff e AllenamentiCarriera; i riquadri HTML sono interfaccia.
 
-const GOAL_IDS: Array[String] = ["play", "g", "a", "b", "grow"]
-
 
 # ---- intesa ----
 

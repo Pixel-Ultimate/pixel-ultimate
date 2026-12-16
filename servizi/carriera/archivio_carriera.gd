@@ -183,12 +183,14 @@ static func elenco() -> Array:
 	return out
 
 
-## Elimina lo slot e le sue copie (solo su richiesta esplicita del giocatore).
-static func elimina(slot: int) -> void:
-	Salvataggi.elimina(percorso(slot))
+## Elimina lo slot e le sue copie (solo su richiesta esplicita del giocatore). Ritorna OK o il primo errore (un file che non si riesce a togliere, l'indice che non si riscrive):
+## l'interfaccia non deve dire «Carriera eliminata» se non lo e'.
+static func elimina(slot: int) -> Error:
+	var esito: Error = Salvataggi.elimina(percorso(slot))
 	var ind: Dictionary = _leggi_indice()
 	ind.erase(str(slot))
-	Salvataggi.scrivi(INDICE, percorso_indice(), ind, 1)
+	var e: Error = Salvataggi.scrivi(INDICE, percorso_indice(), ind, 1)
+	return esito if esito != OK else e
 
 
 static func _leggi_indice() -> Dictionary:

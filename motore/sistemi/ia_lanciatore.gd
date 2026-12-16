@@ -21,7 +21,6 @@ const PULL_HUM: Array = [1.5, 2.0, 1.0]
 ## La zona verde di chi gioca e' piu' stretta: PULL_HQ = [metri minimi dentro la meta per un Buon pull, metri minimi dalla linea laterale per un Buon pull, per un Gran pull].
 const PULL_HQ: Array = [4.0, 5.0, 7.0]
 const PULL_G0: float = 0.74
-const PULL_Y0: float = 0.62
 const PULL_SW: float = 0.42
 ## Alla presa, per ciascun livello di qualita' del pull: stall di partenza di chi riceve, quanto aspettano i tagliatori (moltiplicatore), +k alla velocita' dei difensori
 ## (k > 0) o dei ricevitori (k < 0) per PULL_EDGE_T secondi, thr punti in piu' (o in meno) ai lanci di chi riceve.

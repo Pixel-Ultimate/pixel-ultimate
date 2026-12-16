@@ -48,3 +48,23 @@ func test_il_club_storico_si_rinforza() -> void:
 	RegolePwa.solo_pwa = false
 	ok("la Fotta indebolita va sul mercato piu' spesso (app %d, PWA %d)" % [conta[1], conta[0]], conta[1] > conta[0])
 	ok("e nell'app ci va quasi ogni estate", conta[1] >= 12, str(conta[1]))
+
+
+## Solo app: un club che non e' tra gli italiani (di un'altra lega) e che entra dopo la prima stagione ancora il blasone al livello vero della rosa, non al tetto 62 della serie C.
+func test_club_estero_senza_tetto_62() -> void:
+	var sv: StatoCarriera = _carriera()
+	var forte: Array = (sv.d["rost"][FOTTA] as Array).duplicate(true)
+	var livello: float = Potenza.roster_level(forte)
+	ok("la rosa di prova e' sopra 62", livello > 62.0, str(livello))
+	sv.d["rost"]["Club Estero Forte"] = forte
+	sv.d["season"] = 2
+	for pwa in [true, false]:
+		RegolePwa.solo_pwa = pwa
+		(sv.d["anc"] as Dictionary).erase("Club Estero Forte")
+		CampionatoIA.league_anchors(sv)
+		var anc: float = float(sv.d["anc"]["Club Estero Forte"])
+		if pwa:
+			vicino("con le regole della PWA il club estero e' fermo a 62", 62.0, anc, 0.001)
+		else:
+			vicino("con le regole dell'app il club estero ancora il livello vero", Js.arrotonda(livello * 10.0) / 10.0, anc, 0.001)
+	RegolePwa.solo_pwa = false

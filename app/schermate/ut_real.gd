@@ -29,6 +29,8 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	_versione_ricerca += 1   # una ricerca in corso si annulla (PWA: uoCancelSearch)
 	if UtApp.online != null:
+		if UtApp.online.busy and UtApp.online.msg == "Salvo il nome…":
+			UtApp.online.msg = ""   # uscendo a meta' l'attesa non resta scritta per sempre al rientro
 		UtApp.online.busy = false
 
 
@@ -135,6 +137,10 @@ func _mostra() -> void:
 		_destra_testo(destra, "Risultato in attesa di sincronizzazione.", TemaPixel.AVVISO)
 	if rete_ko and onl.msg != "":
 		_destra_testo(destra, "Nessuna connessione", TemaPixel.AVVISO)
+	if onl.msg == Firebase.MSG_ACCESSO_PERSO and not p.is_empty():
+		var scollega: Button = TemaPixel.pulsante("Scollega il profilo da questo dispositivo", "pericolo")
+		scollega.pressed.connect(_scollega)
+		destra.add_child(scollega)
 	if not spento:
 		_destra_testo(destra, "Il gioco controlla la rosa di un altro giocatore. Abbandonare conta come sconfitta.", TemaPixel.MUTE)
 
@@ -319,6 +325,16 @@ func _segno_tu(pt: int) -> HBoxContainer:
 		if i == 0:
 			r.add_child(testo)
 	return r
+
+
+## Solo app: l'accesso online non vale piu'. Dopo la conferma si cancella il profilo online di questo dispositivo e si puo' scegliere un nome nuovo.
+func _scollega() -> void:
+	conferma("Scollegare il profilo?", "Si cancella il profilo online di questo dispositivo (nome e punti qui salvati). Le tue carte e la Carriera non cambiano. Poi puoi scegliere un nome nuovo.", "Scollega", true, func() -> void:
+		var onl: UtOnline = UtApp.online
+		var e: Error = onl.scollega_profilo()
+		if e != OK:
+			onl.msg = "Non sono riuscito a cancellare il profilo: libera spazio e riprova."
+		_mostra())
 
 
 ## PWA: il gestore di «urNameOk».

@@ -9,7 +9,6 @@ const SL_SENS: Array = [1.3, 1.14, 1.0, 0.86]    # sensibilita' (Impostazioni)
 const CH_MAX: float = 55.0                       # metri del lancio massimo
 const CH_D1: float = 20.0
 const HAM_WIN: float = 0.35
-const CH_DEAD: float = 12.0
 const PID_TASTI: int = 9001                      # PWA: VIN.pid, il «dito» della tastiera e del controller
 ## PWA: CH_SPEEDS (velocita' iniziale, m/s, fino a 20 m) e CH_SLOWS (rallentamento oltre i 20 m: [a 20 m, a 55 m] come frazione dell'iniziale).
 const CH_SPEEDS: Array = [14.0, 18.0, 23.0, 28.0]
@@ -149,6 +148,7 @@ func giu(id: int, pos: Vector2, centro_leva: Variant = null) -> void:
 			drag["iso"] = true
 			drag["btn"] = "hammer"
 			ses.comando("alto", [1])
+			_segnala_lancio_alto()
 
 
 ## PWA: fingerAdd(id). Un secondo dito sul campo durante la mira: lancio alto (il tipo non scende mai).
@@ -160,6 +160,14 @@ func _finger_add(id: int) -> void:
 	if st > (int(g.high) if (g.high is int or g.high is float) else (1 if g.high == true else 0)):
 		ses.comando("alto", [st])
 		drag["btn"] = "hammer"
+		_segnala_lancio_alto()
+
+
+## Solo app: quando il lancio alto si arma (doppio tocco o secondo dito) una breve vibrazione e un clic dicono che e' scattato, senza guardare lo schermo.
+## Non cambia il motore: sono solo ganci verso vibrazione e audio, come i «tick» dei tocchi sul campo.
+func _segnala_lancio_alto() -> void:
+	ses.sim.ganci.emetti("vibe", [10])
+	ses.sim.ganci.emetti("sfx", ["ui"])
 
 
 ## PWA: pointermove.

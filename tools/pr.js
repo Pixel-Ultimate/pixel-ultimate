@@ -21,8 +21,11 @@ function api(method,path,body){
 }
 const branch=()=>run('git',['symbolic-ref','--short','HEAD']).trim();
 function checks(sha){   // esito della verifica su quel commit: 'verde', 'rossa', 'in corso' oppure 'assente'
-  const cr=(api('GET',`${R}/commits/${sha}/check-runs`)||{}).check_runs||[];
+  let cr=(api('GET',`${R}/commits/${sha}/check-runs`)||{}).check_runs||[];
   if(!cr.length)return {state:'assente',list:[]};
+  // La regola del repository guarda il controllo «verifica» (riepilogo di tutte le aree): se c'e', decide solo lui, cosi' un altro controllo (pubblicazioni, bot) non blocca ne' sblocca nulla.
+  const verifica=cr.filter(c=>c.name==='verifica');
+  if(verifica.length)cr=verifica;
   const list=cr.map(c=>`${c.name}: ${c.status==='completed'?c.conclusion:'in corso'}`);
   if(cr.some(c=>c.status!=='completed'))return {state:'in corso',list};
   return {state:cr.every(c=>['success','neutral','skipped'].includes(c.conclusion))?'verde':'rossa',list};

@@ -9,6 +9,8 @@ extends RefCounted
 ## Dentro la classe le chiamate tra funzioni omonime di quelle di Godot si scrivono SEMPRE MathJs.nome(): GDScript sceglierebbe la funzione globale.
 ## Limite: sin e cos esatti fino a |x| = 823550 (riduzione «media»); oltre, usano quelle di Godot e lo segnalano (nel gioco non succede).
 
+## ATTENZIONE: `_b` e' un buffer di lavoro condiviso (e statico): le funzioni di questa classe NON sono sicure se chiamate da due thread insieme. Oggi i calcoli lunghi in un thread
+## (cambio stagione, calcoli pronti) non usano mai MathJs in parallelo con la partita sul thread principale; chi cambia questo vincolo deve dare a ogni thread il suo buffer.
 static var _b: PackedByteArray = _nuovo_buffer()
 ## Costanti lunghe di fdlibm come BIT ESATTI: Godot legge male alcune costanti decimali lunghe scritte nel codice (misurato: per esempio
 ## 9.33263618503218878990e-302 e 1.2246467991473531772E-16), mentre i decimali corti li legge giusti. I bit li ha calcolati JavaScript

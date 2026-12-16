@@ -9,7 +9,6 @@ const MOT: Dictionary = {
 	"ric": ["Ingaggio alto", "costa il 20% in più"],
 	"pro": ["Cerca un progetto", "sconto del 15% con Vivaio o Campo di allenamento almeno al livello 2"],
 }
-const MOOD_TXT: Dictionary = {"g": "contento", "o": "così così", "s": "deluso", "a": "arrabbiato"}
 
 
 ## PWA: fansOf(). I tifosi (0-100); nelle carriere senza il campo partono dalla reputazione.
