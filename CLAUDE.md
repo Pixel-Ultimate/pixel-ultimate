@@ -104,6 +104,6 @@ Ogni modifica grafica mantiene lo stile originale di Pixel Ultimate, salvo richi
 
 ## Cosa non fare senza chiedere
 
-- Pubblicare o distribuire il gioco oltre a ciò che è già autorizzato: il repository pubblico e la pagina <https://pelandro.github.io/ultimate-frisbee-game/> della PWA, che GitHub aggiorna da solo quando entra in `main` una modifica di `legacy-pwa/`. Distribuzioni ai tester (Firebase App Distribution), negozi di app, rilasci e annunci vanno chiesti.
+- Pubblicare o distribuire il gioco oltre a ciò che è già autorizzato: il repository pubblico (`pelandro/pixel-ultimate`). La PWA (`legacy-pwa/`) è obsoleta: non si aggiorna e non si pubblica più. Distribuzioni ai tester (Firebase App Distribution), negozi di app, rilasci e annunci vanno chiesti.
 - Cancellare rami o commit altrui, cambiare le regole di protezione di `main`, disattivare i ganci o i test, modificare i permessi di `.claude/settings.json`.
 - Modificare le regole di Firebase senza aver studiato tutti i sistemi che ne dipendono.

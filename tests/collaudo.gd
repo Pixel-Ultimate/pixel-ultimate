@@ -9,6 +9,8 @@ extends RefCounted
 var albero: SceneTree
 ## I controlli registrati da questo file: {nome, ok, valore, nota}.
 var risultati: Array[Dictionary] = []
+## I controlli che non si sono potuti fare, con il motivo: {nome, motivo}. Non contano come superati e non si nascondono (riepilogo e rapporto JUnit).
+var saltati: Array[Dictionary] = []
 
 
 ## Area del test (come in tests/aree.json): serve a eseguire solo ciò che riguarda i file cambiati.
@@ -24,6 +26,11 @@ func livello() -> String:
 ## Un controllo con esito vero o falso. `valore` è ciò che è stato misurato, `nota` la fascia o la spiegazione.
 func ok(nome: String, condizione: bool, valore: String = "", nota: String = "") -> void:
 	risultati.append({"nome": nome, "ok": condizione, "valore": valore, "nota": nota})
+
+
+## Un controllo che in questa corsa non si puo' fare (per esempio manca qualcosa che di solito c'e'). Non e' un successo: si riporta come saltato, con il motivo.
+func salta(nome: String, motivo: String) -> void:
+	saltati.append({"nome": nome, "motivo": motivo})
 
 
 ## Uguaglianza STRETTA: anche il tipo deve coincidere (1 e 1.0 sono diversi). È voluto: nel porting dei dati, un intero che

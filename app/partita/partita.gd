@@ -603,9 +603,7 @@ func _fotogramma_invasione(dt: float) -> bool:
 		var h: GiocatoreSim = sim.g.holder
 		scena = ScenaInvasione.new(Vector2(h.x, h.y), 1.0 if h.y < Campo.MID else -1.0)
 		vista.invasione = scena
-		CarrieraApp.sv.d["invasione"] = _invasione.chiave
-		if CarrieraApp.salva() != OK:
-			_avvisa_automatico()
+		CarrieraApp.sv.d["invasione"] = _invasione.chiave   # si scrive su disco a scena finita (un salvataggio nel primo fotogramma fermerebbe l'animazione); la pausa e la fine partita lo salvano comunque
 		_invasione = null
 		_azzera_gesti()
 		gesti.lancio_scena = _lancio_invasione
@@ -618,6 +616,8 @@ func _fotogramma_invasione(dt: float) -> bool:
 		_premio_invasione = true
 		scena.premio = PremiApp.sblocca_tifoso()
 	if scena.finita():
+		if CarrieraApp.salva() != OK:
+			_avvisa_automatico()
 		vista.invasione = null
 		gesti.lancio_scena = Callable()
 		gesti.tempo_scena = 0.0
@@ -964,15 +964,19 @@ func _rientro_fallito(percorso: String) -> void:
 		pannelli.offri_menu(Navigazione.apri.bind("res://app/main.tscn"))
 
 
+var _tick_sospensione: int = -1   # il passo della partita nell'ultima sospensione scritta da _notification
 func _notification(what: int) -> void:
 	# la partita ti aspetta: cambi app, torni indietro o perdi il fuoco -> pausa (PWA: visibilitychange)
-	var interruzione: bool = what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT
+	var interruzione: bool = what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_GO_BACK_REQUEST
 	if interruzione and sessione != null:
 		_esito.proteggi_uscita()
-	if interruzione and carriera and not sim.g.recorded and not _esito.abbandonata and not _sospesa and _errore_automatico == null and sessione != null and (primi == null or not primi.attivo()):
+	# FOCUS_OUT e poi PAUSED arrivano uno dopo l'altro: se la partita non e' andata avanti la sospensione e' gia' scritta, non si riscrive (un salvataggio pesa)
+	if interruzione and carriera and not sim.g.recorded and not _esito.abbandonata and not _sospesa and _errore_automatico == null and sessione != null and (primi == null or not primi.attivo()) and (int(sim.g.tick) if sim.g.tick != null else -2) != _tick_sospensione:
 		if Sospensione.salva_da_sola(CarrieraApp.sv, sim):   # PWA: autoSusp (visibilitychange, pagehide): se poi continui a giocare non cambia nulla
 			if CarrieraApp.salva() != OK:
 				_avvisa_automatico()
+			else:
+				_tick_sospensione = (int(sim.g.tick) if sim.g.tick != null else -2)
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if sessione != null and fisici != null:
 			fisici.azzera()

@@ -14,8 +14,6 @@ const ZONE_LANE_K: float = 2.0   # la zona chiude le linee di passaggio: i difen
 const ZONE_LANE_W: float = 2.8
 const HB_AI: Array = [0.01, 0.05, 0.12]   # il marcatore avversario non tocca: valori fissi
 const HB_K: float = 0.85   # handblock un po' piu' rari: tutte le probabilita' (tue e avversarie) valgono l'85% delle tabelle
-const HAMMER_HB: float = 0.5
-const HAMMER_SIG: float = 1.6
 
 ## Tipi di lancio. v = velocita' media (m/s), sig = dispersione, hb = handblock del marcatore, lane = intercetto lungo la linea, curve = curvatura laterale,
 ## ease = quanto rallenta in volo, cd = difficolta' della presa, hi = arriva dall'alto (si salta)

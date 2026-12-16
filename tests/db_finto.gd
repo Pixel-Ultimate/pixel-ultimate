@@ -7,6 +7,9 @@ extends Trasporto
 var radice: Dictionary = {}
 var rete: bool = true
 var rifiuta: Array[String] = []
+## Token di rinnovo che il server ha revocato (il rinnovo risponde 400 INVALID_REFRESH_TOKEN) e token d'accesso scaduti prima del previsto (la lettura risponde 401).
+var rt_revocati: Array[String] = []
+var token_scaduti: Array[String] = []
 var richieste: Array[Dictionary] = []
 var _proprietari := {}
 var _utenti: int = 0
@@ -22,6 +25,8 @@ func richiedi(metodo: String, url: String, _intestazioni: PackedStringArray, cor
 		_proprietari["rt%d" % _utenti] = "utente%d" % _utenti
 		return _ok({"idToken": "tok%d" % _utenti, "refreshToken": "rt%d" % _utenti, "expiresIn": "3600", "localId": "utente%d" % _utenti})
 	if url.begins_with("https://securetoken.googleapis.com/"):
+		if rt_revocati.has(corpo.get_slice("refresh_token=", 1).uri_decode()):
+			return {"rete": true, "status": 400, "testo": "{\"error\":{\"code\":400,\"message\":\"INVALID_REFRESH_TOKEN\"}}"}
 		_tempo += 1
 		var proprietario = _proprietari.get(corpo.get_slice("refresh_token=", 1).uri_decode(), "x")
 		_proprietari["rtN%d" % _tempo] = proprietario
@@ -39,6 +44,8 @@ func richiedi(metodo: String, url: String, _intestazioni: PackedStringArray, cor
 	for kv in q.split("&", false):
 		var i: int = kv.find("=")
 		par[kv.substr(0, i)] = kv.substr(i + 1).uri_decode() if i >= 0 else ""
+	if par.has("auth") and token_scaduti.has(str(par["auth"])):
+		return {"rete": true, "status": 401, "testo": "{\"error\":\"Auth token is expired\"}"}
 	if not par.has("auth"):
 		return {"rete": true, "status": 401, "testo": "{\"error\":\"Auth token is required\"}"}
 	var dati: Variant = JSON.parse_string(corpo) if corpo != "" else null

@@ -7,7 +7,6 @@ extends RefCounted
 ## ogni partita e' [a, b, punti a, punti b, vincitrice]. Con br (solo EUCF) ko[3] ha due partite: la finale e la finale per il 3° posto.
 ## Il contesto ctx collega il torneo al campionato: {rate: Callable(t) -> forza, grp: Callable(t) -> gruppo da tenere in gironi diversi, play: Callable(a, b) -> partita simulata, bronze: bool}.
 
-const MAX_GAMES: int = 7
 static var _perms: Array = []
 
 

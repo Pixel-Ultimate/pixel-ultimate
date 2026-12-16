@@ -50,6 +50,10 @@ func test_grafica_a_pixel() -> void:
 	ok("posizioni agganciate al pixel", ProjectSettings.get_setting("rendering/2d/snap/snap_2d_transforms_to_pixel") == true and ProjectSettings.get_setting("rendering/2d/snap/snap_2d_vertices_to_pixel") == true)
 
 
+func test_tasto_indietro_non_chiude_il_gioco() -> void:
+	ok("Indietro di Android non chiude l'app: lo gestisce Navigazione", ProjectSettings.get_setting("application/config/quit_on_go_back") == false, "senza questa riga Godot esce da qualsiasi schermata")
+
+
 func test_salvataggi_in_cartella_stabile() -> void:
 	uguale("cartella dati dell'utente con nome fisso", "PixelUltimate", ProjectSettings.get_setting("application/config/custom_user_dir_name"), "i salvataggi non devono cambiare posto se si rinomina il progetto")
 	ok("nome del progetto", str(ProjectSettings.get_setting("application/config/name")) == "Pixel Ultimate")

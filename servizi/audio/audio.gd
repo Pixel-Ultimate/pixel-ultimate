@@ -107,6 +107,10 @@ func prepara_partita() -> void:
 		_da_preparare.append("musica_partita")
 	if effetti_accesi:
 		_da_preparare.append_array(["sfx_pull", "sfx_presa", "sfx_blocco", "sfx_meta", "sfx_fischio"])
+		# i suoni che altrimenti si leggerebbero dal disco nel mezzo del primo punto: lanci, tuffi, tocchi, tempismo e i battimani del pubblico
+		_da_preparare.append_array(["sfx_lancio_basso_0", "sfx_lancio_basso_1", "sfx_lancio_basso_2", "sfx_lancio_basso_3",
+				"sfx_lancio_alto_0", "sfx_lancio_alto_1", "sfx_lancio_alto_2", "sfx_lancio_alto_3", "sfx_tuffo", "sfx_schiaffo", "sfx_caduta",
+				"sfx_tick_1", "sfx_tick_2", "sfx_tempismo_verde", "sfx_tempismo_giallo", "sfx_tempismo_rosso", "pubblico_battimani_a", "pubblico_battimani_b"])
 
 
 func _raccogli() -> void:
@@ -258,8 +262,7 @@ func sincronizza(nome: String, lv: int = 0, riempimento: float = 1.0) -> void:
 	if presenza_nuova != presenza:
 		presenza = presenza_nuova
 		_livelli()
-	if nome == "match":
-		_da_preparare.clear()
+	# La preparazione dei suoni (prepara_partita) continua anche a partita cominciata: svuotarla qui lasciava gli ultimi suoni da leggere dal disco a meta' punto.
 	if nome == scena:
 		_aggiorna_giro()
 		return
@@ -294,10 +297,15 @@ func _ferma_scena(dissolvenza: float) -> void:
 		if dissolvenza > 0.0:   # uscita dalla partita: la musica sfuma in 0,8 s (AUD: stop); se parte un'altra scena si ferma subito
 			var tw: Tween = create_tween()
 			tw.tween_property(_musica, "volume_db", -60.0, dissolvenza)
-			tw.tween_callback(func() -> void: if scena == "none": _musica.stop())
+			tw.parallel().tween_property(_giro, "volume_db", -60.0, dissolvenza)   # anche il coro sfuma insieme alla musica, invece di tagliarsi di colpo
+			tw.tween_callback(func() -> void:
+				if scena == "none":
+					_musica.stop()
+					_giro.stop())
 			_tween_musica = tw
-		else:
-			_musica.stop()
+			_pubblico_attivo = false
+			return
+		_musica.stop()
 	_giro.stop()
 	_pubblico_attivo = false
 
@@ -305,7 +313,9 @@ func _ferma_scena(dissolvenza: float) -> void:
 ## Il giro del tifo parte con la musica (o cambia con il livello dello stadio); sotto il livello 2 non c'e'.
 func _aggiorna_giro() -> void:
 	if scena != "match" or not effetti_accesi or livello_tifo < 2 or not _pubblico_attivo:
-		_giro.stop()
+		var sfuma: bool = scena == "none" and _giro.playing and _tween_musica != null and _tween_musica.is_running()
+		if not sfuma:   # all'uscita dalla partita il coro sfuma con la musica: lo ferma la dissolvenza
+			_giro.stop()
 		return
 	var nome: String = "tifo_giro_%d" % livello_tifo
 	var st: AudioStream = _stream(nome)
@@ -430,3 +440,7 @@ func _notification(what: int) -> void:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), true)
 	elif what == NOTIFICATION_APPLICATION_RESUMED:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), false)
+		if _pubblico_attivo:   # dopo la pausa i tempi del pubblico sono tutti scaduti: battimani e ambiente non partono insieme, si riprogrammano
+			var t: float = _ora()
+			_prossimo_battimani = t + _caso.randf_range(4.0, 9.0)
+			_prossima_ambiente = t + _caso.randf_range(8.0, 16.0)

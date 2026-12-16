@@ -522,7 +522,7 @@ func _attivita_squadra(col: VBoxContainer, sv: StatoCarriera) -> void:
 		var costo: int = Economia.costo_attivita(sv, id)
 		var recupero: float = minf(100.0 - sv.chem, float(voce["intesa"]))
 		var nome: String = Traduttore.tr_testo(voce["nome"])
-		var effetto: String = Traduttore.tr_testo("+%s affiatamento") % str(snappedf(recupero, 0.1))
+		var effetto: String = Traduttore.tr_testo("+%s affiatamento") % str(snappedf(recupero, 0.1)).replace(".", ",")
 		var prezzo: String = Traduttore.tr_testo("Costo: %d crediti") % costo
 		var moneta: String = "%d %s" % [costo, TraduzioneGioco.MONETA]
 		var riga: HBoxContainer = HBoxContainer.new()

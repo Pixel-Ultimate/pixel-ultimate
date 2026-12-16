@@ -22,9 +22,12 @@ static func _giornata_poi(n: int) -> String:
 	return "%s%d" % [Traduttore.sigla("G"), n] if RegolePwa.solo_pwa else "Partita %d" % n
 
 
+static var _lettera_serie: RegEx = RegEx.create_from_string(" \\([ABC]\\)$")
+
+
 ## PWA: shortN(n). Il nome senza la lettera di serie, accorciato oltre i 14 caratteri.
 static func short_n(n: Variant) -> String:
-	var s: String = RegEx.create_from_string(" \\([ABC]\\)$").sub(str(n), "")
+	var s: String = _lettera_serie.sub(str(n), "")
 	return s.left(13) + "…" if s.length() > 14 else s
 
 
@@ -50,7 +53,9 @@ static func _ultima(sv: StatoCarriera) -> Array:
 	if res.is_empty():
 		return _nodo("f", "Inizio", "stagione %d" % sv.season)
 	var r: Dictionary = res[res.size() - 1]
-	return _risultato(int(r["su"]) > int(r["so"]), r["su"], r["so"], "%s%d · %s" % [Traduttore.sigla("G"), res.size(), short_n(r["opp"])])
+	# Nell'app «Partita 7 · Solmi»: col carattere a pixel «G7» si legge «67» (come in _giornata_di).
+	var quando: String = "%s%d" % [Traduttore.sigla("G"), res.size()] if RegolePwa.solo_pwa else "Partita %d" % res.size()
+	return _risultato(int(r["su"]) > int(r["so"]), r["su"], r["so"], "%s · %s" % [quando, short_n(r["opp"])])
 
 
 static func _fine(sv: StatoCarriera) -> Array:

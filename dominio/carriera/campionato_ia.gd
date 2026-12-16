@@ -62,6 +62,10 @@ static func league_anchors(sv: StatoCarriera) -> void:
 			var sr: String = t["series"] if t != null else "C"
 			if sv.season <= 1:
 				anc[n] = Js.arrotonda(Potenza.roster_level(rost[n]) * 10.0) / 10.0
+			elif t == null and not RegolePwa.solo_pwa:
+				# Solo app: un club di un'altra lega (non e' tra i club italiani) che entra dopo la prima stagione ancora il suo livello a quello vero della rosa. Con il tetto
+				# 62 della serie C italiana un club estero forte avrebbe un blasone troppo basso e tornerebbe verso il basso (docs/DIFFERENZE-NOTE.md).
+				anc[n] = Js.arrotonda(Potenza.roster_level(rost[n]) * 10.0) / 10.0
 			else:
 				anc[n] = float(t["power"]) if (t != null and sr != "C") else minf(Potenza.roster_level(rost[n]), 62.0)
 	var b: Dictionary = _blasone(sv)

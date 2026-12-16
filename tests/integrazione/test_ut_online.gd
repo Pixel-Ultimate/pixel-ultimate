@@ -584,3 +584,37 @@ func test_letture_contemporanee() -> void:
 	ok("la lettura forzata parte dopo la prima risposta", s.letture == 2 and esiti.size() == 2)
 	s.risposta.emit()
 	ok("tutte le richieste ricevono risposta", esiti.size() == 3 and esiti.all(func(e: Dictionary) -> bool: return e["ok"]))
+
+
+## Accesso online scaduto: il token tenuto in memoria che il server rifiuta si rinnova da solo una volta; un token di rinnovo revocato da' il messaggio chiaro e il profilo si puo' scollegare.
+func test_accesso_scaduto_e_scollega_profilo() -> void:
+	ArchivioUt.cartella = PROVA_ESITO
+	_pulisci([PROVA_ESITO])
+	var db: DbFinto = DbFinto.new()
+	var s: UtOnline = _servizio(db, PROVA_ESITO, {"ms": NOV_10})
+	var squadra: Dictionary = _squadra(16)
+	var r: Dictionary = await s.scegli_nome("Anna", squadra)
+	ok("il nome si sceglie", r["ok"] and not s.p.is_empty())
+	var rt: String = str(s.p["rt"])
+	# 1. il token d'accesso in memoria non vale piu': un solo rinnovo e la richiesta riesce
+	db.token_scaduti.append(s.fb._token)
+	var prima: int = db.richieste.size()
+	var l: Dictionary = await s.fb.chiama("GET", "ut/players/" + str(s.p["id"]), null, "", rt)
+	ok("al primo 401 il token si rinnova e la richiesta riesce", l["ok"], str(l.get("status")))
+	var rinnovi: int = db.richieste.slice(prima).filter(func(x: Dictionary) -> bool: return str(x["url"]).begins_with("https://securetoken.")).size()
+	uguale("il rinnovo e' uno solo", 1, rinnovi)
+	# 2. il token di rinnovo e' stato revocato: messaggio chiaro, nessun tentativo infinito
+	db.rt_revocati.append(rt)
+	s.fb.dimentica_accesso()
+	var e: Dictionary = await s.fb.chiama("GET", "ut/players/" + str(s.p["id"]), null, "", rt)
+	ok("con il rinnovo revocato l'esito e' un accesso perso", not e["ok"] and Firebase.accesso_perso(e), str(e.get("msg")))
+	uguale("il messaggio dice che l'accesso non e' piu' valido", Firebase.MSG_ACCESSO_PERSO, Firebase.messaggio_errore(e, "Sfide online"))
+	ok("un 403 delle regole non e' un accesso perso", not Firebase.accesso_perso({"status": 403, "msg": "Permission denied"}))
+	# 3. scollegare: i file del profilo vanno via e il nome si puo' sceglierne un altro
+	uguale("il profilo si scollega", OK, s.scollega_profilo())
+	ok("il profilo e' vuoto e i file non ci sono piu'", s.p.is_empty() and not Salvataggi.esiste(PROVA_ESITO + KEY_P + ".json"))
+	db.rt_revocati.clear()
+	r = await s.scegli_nome("Bruno", squadra)
+	ok("dopo lo scollegamento si sceglie un nome nuovo, con un accesso nuovo", r["ok"] and s.p["name"] == "Bruno" and str(s.p["rt"]) != rt)
+	_pulisci([PROVA_ESITO])
+

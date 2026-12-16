@@ -93,6 +93,7 @@ Indice: [Repository e CI](#repository-e-ci) · [Motore e stato](#motore-e-stato)
 - Tono e parole fisse dei testi: `legacy-pwa/docs/STILE-TESTI.md`. Guida, tutorial, Primi passi e `docs/CHANGELOG.md` si aggiornano con la modifica.
 - `project.godot` (autoload, mappa degli input, finestra, renderer, orientamento: le prova `tests/unita/test_progetto.gd`) ed `export_presets.cfg` sono contratti: una modifica si annuncia e `npm run confronto` la segnala.
 - Le schermate dell’app si aprono con `Navigazione.apri()`; il callback facoltativo imposta i dati della destinazione dopo l’accettazione del cambio e prima del suo `_ready()`. Creazione di nodi, stato condiviso e salvataggi restano sul thread principale. Vedi [Prestazioni e navigazione](PRESTAZIONI-MOBILE.md).
+- `Js` e `MathJs` (nucleo) usano un buffer statico di lavoro: **non sono sicure tra thread**. Un calcolo lungo in un thread (cambio stagione, calcoli pronti) non deve girare mentre un altro thread, o la partita sul thread principale, usa le stesse funzioni; per cambiare questo vincolo ogni thread deve avere il suo buffer.
 - Le liste progressive e le preparazioni dell’interfaccia condividono il budget di `Navigazione.lavori`. Ogni passo deve essere breve e il proprietario annulla il lavoro quando esce dall’albero. La mappa `Precocita` si calcola su una copia privata dei dati e viene pubblicata sul thread principale solo quando è completa e corrisponde alla revisione corrente. Vedi [Misure della preparazione delle partite](PRESTAZIONI-ACCESSO-PARTITE.md).
 
 ## Grafica e audio

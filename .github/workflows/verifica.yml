@@ -289,11 +289,11 @@ jobs:
           {
             echo "### Verifica"; echo
             echo "| Area | Esito |"; echo "|---|---|"
-            echo "| Cosa è cambiato | $CAMBI |"; echo "| Radice | $RADICE |"; echo "| PWA | $PWA |"; echo "| Godot | $GODOT |"
+            echo "| Cosa è cambiato | $CAMBI |"; echo "| Radice | $RADICE |"; echo "| Infrastruttura | $INFRA |"; echo "| PWA | $PWA |"; echo "| Godot | $GODOT |"
             echo; echo "«skipped» = area non toccata da questa modifica. Un'area saltata non nasconde nessun errore: se tocca file di quell'area viene eseguita."
           } >> "$GITHUB_STEP_SUMMARY"
           bad=0
-          for pair in "Cosa è cambiato=$CAMBI" "Radice=$RADICE" "PWA=$PWA" "Godot=$GODOT"; do
+          for pair in "Cosa è cambiato=$CAMBI" "Radice=$RADICE" "Infrastruttura=$INFRA" "PWA=$PWA" "Godot=$GODOT"; do
             case "${pair#*=}" in success|skipped) ;; *) echo "::error::${pair%%=*}: ${pair#*=}"; bad=1 ;; esac
           done
           # «cambi» non puo' essere saltato: se lo fosse, le altre aree sarebbero saltate senza motivo

@@ -128,6 +128,27 @@ func usa_profilo(per_eroi: bool) -> Error:
 	return OK
 
 
+## Solo app: l'accesso online di questo dispositivo non vale piu' (vedi `Firebase.accesso_perso`) e il giocatore sceglie di scollegare il profilo. Si cancellano i file del profilo online
+## (di Sfide online e dei Superpoteri: condividono lo stesso accesso, e uno rigenererebbe l'altro con lo stesso token morto); la collezione di carte e la Carriera non si toccano.
+## Ritorna OK o l'errore del primo file che non si e' potuto togliere.
+func scollega_profilo() -> Error:
+	_versione_profilo += 1
+	fb.dimentica_accesso()
+	var esito: Error = OK
+	for eroi: bool in [true, false]:
+		var f: String = _percorso(_chiave(eroi))
+		if Salvataggi.esiste(f):
+			var e: Error = Salvataggi.elimina(f)
+			if e != OK:
+				esito = e
+	p = {}
+	opp = null
+	s_key = ""
+	msg = ""
+	errore_salvataggio = OK
+	return esito
+
+
 ## PWA: premiProfile(). Il profilo che riceve i premi: quello di Sfide online o, se manca, quello dei Superpoteri ({} = nessuno).
 func profilo_per_premi() -> Dictionary:
 	var primo: Dictionary = _leggi(false)

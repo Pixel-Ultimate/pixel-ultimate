@@ -73,10 +73,6 @@ func shade(c: String, k: float) -> String:
 	return Pittore.c_shade(c, k)
 
 
-func mix(a: String, b: String, k: float) -> String:
-	return Pittore.c_mix(a, b, k)
-
-
 static func ri(x: float) -> int:
 	return int(Js.arrotonda(x))
 

@@ -6,19 +6,19 @@ Il sistema è quello che già funzionava per due persone (rami, pull request, un
 
 ## Primo avvio (una volta sola)
 
-Il repository è <https://github.com/pelandro/ultimate-frisbee-game> (**pubblico**: chiunque può leggerlo, solo i collaboratori invitati possono scriverci).
+Il repository è <https://github.com/pelandro/pixel-ultimate> (**pubblico**: chiunque può leggerlo, solo i collaboratori invitati possono scriverci).
 Chi lo possiede invita gli altri da GitHub: **Settings › Collaborators › Add people** (permesso di scrittura).
 
 ```bash
-git clone https://github.com/pelandro/ultimate-frisbee-game.git
-cd ultimate-frisbee-game && npm install
+git clone https://github.com/pelandro/pixel-ultimate.git
+cd pixel-ultimate && npm install
 ```
 
 `npm install` attiva i ganci Git del progetto (non scarica nulla: la radice non ha dipendenze). Per la sola PWA: `cd legacy-pwa && npm install && npx playwright install chromium`.
 Per Godot, dalla tappa M2, vedi `docs/CONFIGURAZIONE-AMBIENTE.md`. Per usare Claude Code sul web, collega GitHub da <https://claude.ai/connect-github>, dai all'app Claude l'accesso a questo repository e sceglilo all'avvio della sessione.
 
 Le protezioni di `main` le imposta il proprietario una volta sola (dalle sessioni cloud di Claude non si possono cambiare le impostazioni del repository). Sono già attive: il ruleset *Proteggi main* (pull request obbligatoria, controllo **`verifica`**, ramo aggiornato, niente force push né cancellazione) e *Allow auto-merge*.
-Se vanno rifatte: `bash tools/setup-github.sh ultimate-frisbee-game` (serve `gh auth login`). Non si toccano senza una necessità verificata.
+Se vanno rifatte: `bash tools/setup-github.sh pixel-ultimate` (serve `gh auth login`). Non si toccano senza una necessità verificata.
 
 ## Cosa deve fare ogni collaboratore (una volta sola)
 
@@ -72,7 +72,7 @@ Il riepilogo del lavoro mostra cosa è stato eseguito e cosa saltato: un'area sa
 
 ## Domande frequenti
 
-**Dove trovo la PWA da provare?** <https://pelandro.github.io/ultimate-frisbee-game/>: la pubblica GitHub da sola (workflow `pwa-pages.yml`) quando una modifica di `legacy-pwa/` entra in `main` con la verifica verde. Per provare un ramo: `cd legacy-pwa && npm run build` crea `legacy-pwa/dist/ultimate-frisbee.html`, e ogni verifica che tocca la PWA lo allega tra gli «Artifacts».
+**Dove trovo la PWA da provare?** Non serve più: è obsoleta e non si aggiorna (era la base da cui è nata l'app). Se proprio serve consultarla: <https://pelandro.github.io/pixel-ultimate/>, che GitHub pubblica da sola (workflow `pwa-pages.yml`) quando una modifica di `legacy-pwa/` entra in `main` con la verifica verde. Per provare un ramo: `cd legacy-pwa && npm run build` crea `legacy-pwa/dist/ultimate-frisbee.html`, e ogni verifica che tocca la PWA lo allega tra gli «Artifacts».
 
 **Se consegniamo nello stesso momento?** Le pull request si mettono in fila da sole: entra per prima la prima che ha la verifica verde; le altre restano «indietro» e il lavoro **Aggiorna rami** porta `main` dentro il loro ramo e rilancia la verifica sul risultato (così si prova la combinazione); se è verde entrano da sole.
 Se due lavori toccano le stesse righe c'è un conflitto: il bot non tocca nulla e scrive un commento; chi ha aperto la pull request dice a Claude `/sincronizza` e poi si riprende da sola.

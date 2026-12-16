@@ -15,16 +15,16 @@ Una modifica Android verificata su `main` avanza automaticamente `testing` e avv
    gcloud iam workload-identity-pools providers create-oidc repo-github --project=PROGETTO_ID --location=global \
      --workload-identity-pool=github --issuer-uri="https://token.actions.githubusercontent.com" \
      --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository" \
-     --attribute-condition="assertion.repository=='pelandro/ultimate-frisbee-game' && assertion.ref=='refs/heads/testing'"
+     --attribute-condition="assertion.repository=='pelandro/pixel-ultimate' && assertion.ref=='refs/heads/testing'"
    gcloud iam service-accounts create github-distribuzione --project=PROGETTO_ID
    gcloud projects add-iam-policy-binding PROGETTO_ID \
      --member="serviceAccount:github-distribuzione@PROGETTO_ID.iam.gserviceaccount.com" --role="roles/firebaseappdistro.admin"
    gcloud iam service-accounts add-iam-policy-binding github-distribuzione@PROGETTO_ID.iam.gserviceaccount.com --project=PROGETTO_ID \
      --role="roles/iam.workloadIdentityUser" \
-     --member="principalSet://iam.googleapis.com/projects/NUMERO_PROGETTO/locations/global/workloadIdentityPools/github/attribute.repository/pelandro/ultimate-frisbee-game"
+     --member="principalSet://iam.googleapis.com/projects/NUMERO_PROGETTO/locations/global/workloadIdentityPools/github/attribute.repository/pelandro/pixel-ultimate"
    ```
 
-   La condizione limita l'accesso a questo repository e al ramo `testing`. Se riusi un provider esistente, verifica la sua condizione prima di abilitarlo. Se `gcloud` rifiuta il nome del ruolo, cerca «Firebase App Distribution Admin» nella console IAM.
+   La condizione limita l'accesso a questo repository e al ramo `testing`. Se riusi un provider esistente, verifica la sua condizione prima di abilitarlo. **Se il provider esisteva già prima del cambio di nome del repository** (da `ultimate-frisbee-game` a `pixel-ultimate`), la sua condizione contiene ancora il nome vecchio e la distribuzione fallisce con «permission denied»: aggiornala con `gcloud iam workload-identity-pools providers update-oidc repo-github --project=PROGETTO_ID --location=global --workload-identity-pool=github --attribute-condition="assertion.repository=='pelandro/pixel-ultimate' && assertion.ref=='refs/heads/testing'"` e correggi anche il `principalSet` dell'account di servizio (ultimo comando sopra). Se `gcloud` rifiuta il nome del ruolo, cerca «Firebase App Distribution Admin» nella console IAM.
 4. **Variabili e secret di GitHub** (Settings › Secrets and variables › Actions):
 
    | Nome | Tipo | Valore |

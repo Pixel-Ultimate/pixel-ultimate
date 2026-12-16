@@ -164,11 +164,14 @@ func _elimina(n: int, squadra: String) -> Button:
 	b.name = "elimina_%d" % n
 	b.pressed.connect(func() -> void:
 		conferma("Eliminare la carriera nello slot %d?" % n, "La carriera di %s e la sua copia precedente verranno eliminate definitivamente." % squadra, "Elimina carriera", true, func() -> void:
-			ArchivioCarriera.elimina(n)
+			var esito: Error = ArchivioCarriera.elimina(n)
 			if CarrieraApp.slot == n:
 				CarrieraApp.chiudi()   # la carriera in memoria non deve tornare al prossimo salvataggio
 			_mostra()
-			_mostra_nota("Carriera eliminata.", TemaPixel.ACCENT)))
+			if esito == OK:
+				_mostra_nota("Carriera eliminata.", TemaPixel.ACCENT)
+			else:
+				_mostra_nota("Non sono riuscito a eliminare la carriera: libera spazio sul telefono e riprova.", TemaPixel.AVVISO)))
 	return b
 
 

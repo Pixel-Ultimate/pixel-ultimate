@@ -4,6 +4,8 @@ extends RefCounted
 ## cambi di possesso (band) e la fascia della meta con i coriandoli. PWA: HOOKS.toast (parte del disegno, 20-ui/01-base-camera.js), addFloater,
 ## drawToasts, drawBanner, bandY (02-pixel-art.js). La parte di HOOKS.toast che scrive nello stato e' in SessioneMotore._toast.
 
+static var _esito_rx: RegEx = RegEx.create_from_string("Intercetto|Handblock|Bloccat|Blocco|terra|Fuori!|Stall")   # compilate una volta sola: prima ad ogni messaggio
+static var _perso_rx: RegEx = RegEx.create_from_string("!? Disco perso")
 var p: Pittore
 var cam: CameraPartita
 var effetti: Effetti
@@ -64,12 +66,12 @@ func toast(g: StatoPartita, pal: Dictionary, txt: String, benefit: Variant, ex: 
 	if txt.begins_with("Tuffo mancat") or txt.begins_with("Tuffi mancat"):
 		add_floater(txt, d["x"], d["y"], "#ffffff", "t")
 		return
-	var r: RegEx = RegEx.create_from_string("Intercetto|Handblock|Bloccat|Blocco|terra|Fuori!|Stall")
+	var r: RegEx = _esito_rx
 	if r.search(txt) != null:
 		var terra: bool = txt.contains("terra")
 		var fuori: bool = txt.contains("Fuori")
 		effetti.burst(d["x"] if (terra or fuori) else x, d["y"] if (terra or fuori) else y, "turf" if terra else ("dust" if fuori else "spark"))
-		var testo: String = RegEx.create_from_string("!? Disco perso").sub(txt, "!").to_upper()
+		var testo: String = _perso_rx.sub(txt, "!").to_upper()
 		band = {"txt": testo, "t": 1.25, "max": 1.25, "c": pal["green"] if b == 0 else (pal["red"] if b == 1 else "#ffffff")}
 		return
 	if txt.contains("brick"):

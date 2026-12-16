@@ -26,6 +26,15 @@ func costruisci(titolo: String, _indietro_a: String = "", musica: String = "home
 	_titolo.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
 
+## Il tasto Indietro di Android: una finestra aperta si chiude; da una sezione si torna alla Partita (la Home); dalla Home al menu principale.
+func indietro_android() -> bool:
+	if super.indietro_android():
+		return true
+	var home: String = BarreCarriera.scena("home")
+	Navigazione.apri("res://app/main.tscn" if scene_file_path == home else home)
+	return true
+
+
 ## Barra in alto, colonna di lato e, nello spazio che resta, testata e corpo.
 func _telaio() -> VBoxContainer:
 	_sopra = VBoxContainer.new()

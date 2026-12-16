@@ -10,7 +10,6 @@ const KEYS: Array[String] = ["lan", "buc", "spa", "dif", "sal", "sca", "tuf", "v
 const SHOW: Array[String] = ["lan", "buc", "spa", "pre", "dif", "sal", "sca", "agi", "tuf", "vel", "res", "vis"]   # ordine di visualizzazione
 const SPARO_D: float = 30.0   # da 30 m in su si usa lo sparo
 const MATCH_TARGET: int = 7
-const HALF_AT: int = 4
 const HALF_REST: int = 4
 
 

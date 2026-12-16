@@ -30,7 +30,8 @@ func _esegui() -> int:
 	var tot: int = 0
 	var male: int = 0
 	var saltati: Array[String] = []
-	var suite: Array[Dictionary] = []   # per il rapporto JUnit: {file, risultati}
+	var controlli_saltati: Array[String] = []   # i controlli che un test ha dichiarato di non poter fare (Collaudo.salta)
+	var suite: Array[Dictionary] = []   # per il rapporto JUnit: {file, risultati, saltati, secondi}
 	print("Livello: %s%s." % [_livello, "" if _aree.is_empty() else ", aree: " + ", ".join(_aree)])
 	for percorso in file:
 		var script: Variant = load(percorso)
@@ -56,26 +57,33 @@ func _esegui() -> int:
 			continue
 		print("\n== %s  (area %s, livello %s)" % [percorso.trim_prefix("res://"), t.area(), t.livello()])
 		RegolePwa.solo_pwa = percorso.contains("/tests/parita/")   # i test di parita' provano la PWA: le novita' dell'app si fermano
+		var inizio_ms: int = Time.get_ticks_msec()
 		for m in (script as GDScript).get_script_method_list():
 			var nome: String = m["name"]
 			if nome.begins_with("test_"):
 				await t.call(nome)
+		var secondi: float = (Time.get_ticks_msec() - inizio_ms) / 1000.0
 		for r in t.risultati:
 			tot += 1
 			if not r["ok"]:
 				male += 1
 			print("  [%s] %s: %s%s" % ["OK" if r["ok"] else "NO", r["nome"], r["valore"], "" if r["nota"] == "" else "  (%s)" % r["nota"]])
-		if t.risultati.is_empty():
+		for s in t.saltati:
+			print("  [--] %s: saltato (%s)" % [s["nome"], s["motivo"]])
+			controlli_saltati.append("%s: %s (%s)" % [percorso.trim_prefix("res://"), s["nome"], s["motivo"]])
+		if t.risultati.is_empty() and t.saltati.is_empty():
 			print("  [NO] nessun controllo registrato: un file di test senza controlli non prova nulla")
 			tot += 1
 			male += 1
-		suite.append({"file": percorso, "risultati": t.risultati})
+		suite.append({"file": percorso, "risultati": t.risultati, "saltati": t.saltati, "secondi": secondi})
 	print("\n=== Riepilogo ===")
 	print("  %d controlli superati su %d" % [tot - male, tot])
 	for s in saltati:
 		print("  saltato: " + s)
 	if saltati.is_empty():
 		print("  nessun file di test saltato")
+	for s in controlli_saltati:
+		print("  controllo saltato: " + s)
 	if not _junit.is_empty():
 		_scrivi_junit(suite)
 	return 1 if male > 0 or (tot == 0 and not _solo_elenco) else 0
@@ -131,13 +139,16 @@ func _scrivi_junit(suite: Array[Dictionary]) -> void:
 		for r in rs:
 			if not r["ok"]:
 				kk += 1
-		out += "  <testsuite name=\"%s\" tests=\"%d\" failures=\"%d\">\n" % [(s["file"] as String).xml_escape(), rs.size(), kk]
+		var sal: Array = s.get("saltati", [])
+		out += "  <testsuite name=\"%s\" tests=\"%d\" failures=\"%d\" skipped=\"%d\" time=\"%.2f\">\n" % [(s["file"] as String).xml_escape(), rs.size() + sal.size(), kk, sal.size(), float(s.get("secondi", 0.0))]
 		for r in rs:
 			out += "    <testcase classname=\"%s\" name=\"%s\"" % [(s["file"] as String).xml_escape(), (r["nome"] as String).xml_escape()]
 			if r["ok"]:
 				out += "/>\n"
 			else:
 				out += ">\n      <failure message=\"%s\"/>\n    </testcase>\n" % (r["valore"] as String).xml_escape(true)
+		for x in sal:
+			out += "    <testcase classname=\"%s\" name=\"%s\">\n      <skipped message=\"%s\"/>\n    </testcase>\n" % [(s["file"] as String).xml_escape(), (x["nome"] as String).xml_escape(), (x["motivo"] as String).xml_escape(true)]
 		out += "  </testsuite>\n"
 	out += "</testsuites>\n"
 	var f: FileAccess = FileAccess.open(_junit, FileAccess.WRITE)

@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [string]$Repository = 'pelandro/ultimate-frisbee-game',
+    [string]$Repository = 'pelandro/pixel-ultimate',
     [string]$SideloadlyPath
 )
 

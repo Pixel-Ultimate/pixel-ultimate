@@ -8,7 +8,9 @@ var sim: MatchSim
 var cam: CameraPartita
 var p: Pittore
 var campo: DisegnoCampo
+static var _obiettivo_rx: RegEx = RegEx.create_from_string("^(8|11)")   # una volta sola, non a ogni fotogramma
 var omini: DisegnoOmini
+var _punto_visto: float = -1.0   # il numero del punto gia' disegnato: quando cambia la fase della corsa riparte da zero (PWA: placeTeams azzera p.ph)
 var effetti: Effetti = Effetti.new()
 var eroi: EroiEffetti   ## fumo, onde, combo dei Superpoteri
 var messaggi: MessaggiPartita
@@ -210,6 +212,9 @@ func aggiorna() -> void:
 	ingresso["kind"] = mira.aim_kind
 	ingresso["tgt"] = mira.aim_tgt
 	var t_omini: int = Time.get_ticks_usec() if profila else 0
+	if float(sim.g.point_no) != _punto_visto:
+		_punto_visto = float(sim.g.point_no)
+		omini.nuovo_punto()
 	omini.disegna_giocatori(sim, dt_disegno, look, ingresso, ingresso.get("difesa", false))
 	if invasione != null and invasione.sta_lanciando() and omini.nodi.has(sim.g.holder):
 		omini.nodi[sim.g.holder].hide()
@@ -431,7 +436,7 @@ func _barra() -> void:
 	var y: int = int((cam.bar - 8) / 2.0)
 	var pt: String = "Meta %d" % int(g.point_no)
 	if g.target != Campo.MATCH_TARGET:
-		pt += (" · agli " if RegEx.create_from_string("^(8|11)").search(Js.stringa(g.target)) != null else " · ai ") + Js.stringa(g.target)
+		pt += (" · agli " if _obiettivo_rx.search(Js.stringa(g.target)) != null else " · ai ") + Js.stringa(g.target)
 	if Js.vero(g.match_label):
 		pt += " · " + str(g.match_label)
 	var s0: String = str(int(g.score[0]))

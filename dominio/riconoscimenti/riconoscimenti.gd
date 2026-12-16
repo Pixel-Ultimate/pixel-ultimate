@@ -16,7 +16,6 @@ static func _t() -> Dictionary:
 
 
 ## Solo app: i gruppi in cui la schermata divide i campionati. Women e Mixed sono elencati, tutto il resto e' Open.
-const GRUPPI: Array[String] = ["open", "women", "mixed"]
 const GRUPPO_WOMEN: Array[String] = ["IW", "BEW", "FRW", "DEW", "UKW", "UW"]
 const GRUPPO_MIXED: Array[String] = ["IM", "UM"]
 

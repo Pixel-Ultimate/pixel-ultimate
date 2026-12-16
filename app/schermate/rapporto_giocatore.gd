@@ -4,7 +4,6 @@ extends RefCounted
 ## PWA: scoutReport, compareHTML (30-carriera/12-progressione-club.js), roomHTML (50-schermate/01-cruscotto-rosa.js), FIT_TXT (30-carriera/18-motivazioni.js).
 ## Le frasi si compongono da pezzi tradotti uno per uno, come i nodi di testo della PWA; sulla riga intera passano poi forma femminile e moneta.
 
-const FIT_TXT: Dictionary = {1: "adatto al tuo gioco: si inserisce subito", 0: "neutro", -1: "poco adatto al tuo gioco: ci metterà di più a inserirsi"}
 const OSSERVA_AZZURRO: Color = Color("#7fd8ff")
 
 

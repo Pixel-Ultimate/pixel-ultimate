@@ -62,5 +62,9 @@ func test_pulizia() -> void:
 	CarrieraApp.chiudi()
 	for s in range(1, ArchivioCarriera.SLOT + 1):
 		ArchivioCarriera.elimina(s)
+	var residui: int = 0   # si controlla PRIMA di tornare alla cartella vera: altrimenti si guarderebbero i salvataggi del giocatore
+	for s in range(1, ArchivioCarriera.SLOT + 1):
+		if ArchivioCarriera.esiste(s):
+			residui += 1
 	ArchivioCarriera.cartella = ArchivioCarriera.CARTELLA
-	ok("cartella di prova ripulita", true)
+	ok("cartella di prova ripulita: nessuno slot rimasto", residui == 0, "%d slot rimasti" % residui)

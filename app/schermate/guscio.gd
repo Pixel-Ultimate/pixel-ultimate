@@ -12,10 +12,12 @@ var al_indietro: Callable
 var senza_fascia: bool = false
 const SEP_COLONNA: int = 6
 var _fondo: Control = null   # lo spazio di fondo della colonna (_metti_fondo)
+var _indietro_a: String = ""   # dove porta «Indietro» (anche per il tasto Indietro di Android)
 var _liste_in_fondo: Array[ScrollContainer] = []
 
 
 func costruisci(titolo: String, indietro_a: String = "res://app/main.tscn", musica: String = "home") -> void:
+	_indietro_a = indietro_a
 	add_child(SfondoSchermata.new())
 	var esterno: VBoxContainer = _telaio()
 	_testata = HBoxContainer.new()
@@ -54,6 +56,7 @@ func costruisci(titolo: String, indietro_a: String = "res://app/main.tscn", musi
 ## La schermata fatta a finestra (PWA: .overlay con .gpanel): titolo e «Chiudi» in alto su uno sfondo velato, `corpo` riempie il resto.
 ## Ritorna la colonna sotto il titolo, per il sottotitolo.
 func costruisci_finestra(titolo: String, chiudi_verso: String, larghezza: float = 900.0, musica: String = "home") -> VBoxContainer:
+	_indietro_a = chiudi_verso
 	add_child(SfondoSchermata.new())
 	add_child(TemaPixel.velo())
 	var esterno: VBoxContainer = _telaio()
@@ -260,6 +263,33 @@ func chiudi_finestra() -> void:
 	if _finestra != null and is_instance_valid(_finestra):
 		_finestra.queue_free()
 	_finestra = null
+
+
+## Il tasto Indietro di Android (Navigazione lo chiama prima di tutto): con una finestra aperta preme il suo «Chiudi», «Annulla» o «Indietro»
+## (una scelta obbligata, senza uscita, non si chiude); altrimenti fa quello che fa «‹ Indietro». false = di qui non c'e' un passo indietro.
+func indietro_android() -> bool:
+	if finestra_aperta():
+		var uscita: Button = _pulsante_di_uscita(_finestra)
+		if uscita != null and not uscita.disabled:
+			uscita.pressed.emit()
+		return true
+	if al_indietro.is_valid():
+		al_indietro.call()
+		return true
+	if _indietro_a != "":
+		Navigazione.apri(_indietro_a)
+		return true
+	return false
+
+
+func _pulsante_di_uscita(nodo: Node) -> Button:
+	if nodo is Button and (nodo as Button).text in ["Chiudi", "Annulla", "Indietro"]:
+		return nodo as Button
+	for figlio in nodo.get_children():
+		var b: Button = _pulsante_di_uscita(figlio)
+		if b != null:
+			return b
+	return null
 
 
 ## Il nuovo tentativo ripete soltanto la scrittura dello stato già calcolato.

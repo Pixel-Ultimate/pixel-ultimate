@@ -4,6 +4,17 @@ extends Control
 ## medaglie. Provvisoria (tappa M6 la porta ai componenti definitivi). I progressi stanno in user://allenamento.json (Allenamento.progressi).
 
 
+## Il tasto Indietro di Android fa quello che fa «‹ Indietro».
+var _indietro: Button = null
+
+
+func indietro_android() -> bool:
+	if _indietro == null:
+		return false
+	_indietro.pressed.emit()
+	return true
+
+
 func _ready() -> void:
 	Allenamento.carica()
 	add_child(SfondoSchermata.new())
@@ -17,6 +28,7 @@ func _ready() -> void:
 	var testa: HBoxContainer = HBoxContainer.new()
 	var indietro: Button = TemaPixel.pulsante("‹ Indietro", "sec")
 	indietro.pressed.connect(func() -> void: Navigazione.apri("res://app/main.tscn"))
+	_indietro = indietro
 	testa.add_child(indietro)
 	var t: Label = TemaPixel.titolo("Allenamento")
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL

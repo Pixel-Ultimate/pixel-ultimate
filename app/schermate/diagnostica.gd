@@ -2,6 +2,17 @@ extends Control
 ## Le prove di prestazioni e di costo usate sul telefono (cancelli G1 e C3): banco grafico, costo del motore, partita di prova e le due misure. Si apre da «Diagnostica» nel titolo.
 
 
+## Il tasto Indietro di Android fa quello che fa «‹ Indietro».
+var _indietro: Button = null
+
+
+func indietro_android() -> bool:
+	if _indietro == null:
+		return false
+	_indietro.pressed.emit()
+	return true
+
+
 func _ready() -> void:
 	add_child(SfondoSchermata.new())
 	var m: MarginContainer = MarginContainer.new()
@@ -14,6 +25,7 @@ func _ready() -> void:
 	var testa: HBoxContainer = HBoxContainer.new()
 	var indietro: Button = TemaPixel.pulsante("‹ Indietro", "sec")
 	indietro.pressed.connect(func() -> void: Navigazione.apri("res://app/main.tscn"))
+	_indietro = indietro
 	testa.add_child(indietro)
 	var t: Label = TemaPixel.titolo("Diagnostica")
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL

@@ -57,6 +57,8 @@ func sign_up() -> Dictionary:
 	var e: Dictionary = await _json("POST", "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + chiave.uri_encode(), PackedStringArray(["Content-Type: application/json"]), "{\"returnSecureToken\":true}")
 	if not e["ok"]:
 		return e
+	if not (e["dati"] is Dictionary):   # una risposta vuota o storta non e' un accesso: errore pulito invece di un arresto
+		return _esito(false, null, 0, "Risposta non valida")
 	var j: Dictionary = e["dati"]
 	_token = str(j.get("idToken", ""))
 	_scade = _vita(j.get("expiresIn", 0))
@@ -73,12 +75,14 @@ func sign_up() -> Dictionary:
 ## PWA: uoToken(). Il token d'accesso valido (si rinnova col token di rinnovo `rt` del profilo); `rt_nuovo` e' il nuovo token di rinnovo, se e' cambiato. {ok, token, rt_nuovo}.
 func token(rt: String) -> Dictionary:
 	if rt != "" and _rt_attivo == rt and _token != "" and int(ora.call()) < _scade:
-		return {"ok": true, "token": _token, "rt_nuovo": ""}
+		return {"ok": true, "token": _token, "rt_nuovo": "", "dalla_cache": true}
 	if rt == "":
 		return _esito(false, null, 0, "Nessun accesso: scegli il nome")
 	var e: Dictionary = await _json("POST", "https://securetoken.googleapis.com/v1/token?key=" + chiave.uri_encode(), PackedStringArray(["Content-Type: application/x-www-form-urlencoded"]), "grant_type=refresh_token&refresh_token=" + rt.uri_encode())
 	if not e["ok"]:
 		return e
+	if not (e["dati"] is Dictionary):
+		return _esito(false, null, 0, "Risposta non valida")
 	var j: Dictionary = e["dati"]
 	_token = str(j.get("id_token", ""))
 	_scade = _vita(j.get("expires_in", 0))
@@ -100,7 +104,7 @@ func dimentica_accesso() -> void:
 
 
 ## RTDB REST. La query è interna e non può sostituire le credenziali.
-func chiama(metodo: String, percorso: String, corpo: Variant = null, q: String = "", rt: String = "") -> Dictionary:
+func chiama(metodo: String, percorso: String, corpo: Variant = null, q: String = "", rt: String = "", ritentato: bool = false) -> Dictionary:
 	if q.uri_decode().to_lower().contains("auth=") or percorso.contains("?") or percorso.contains("#"):
 		return _esito(false)
 	var t: Dictionary = await token(rt)
@@ -118,8 +122,30 @@ func chiama(metodo: String, percorso: String, corpo: Variant = null, q: String =
 		e = await _json(metodo, url, PackedStringArray(), "")
 	else:
 		e = await _json(metodo, url, PackedStringArray(["Content-Type: application/json"]), JSON.stringify(corpo))
+	# Un token tenuto in memoria puo' essere stato revocato o scaduto prima del previsto: al primo 401 si dimentica e si rinnova col token di rinnovo, una volta sola.
+	if not ritentato and bool(t.get("dalla_cache", false)) and int(e.get("status", 0)) == 401 and rt != "":
+		dimentica_accesso()
+		var seconda: Dictionary = await chiama(metodo, percorso, corpo, q, rt, true)
+		if rt_nuovo != "" and str(seconda.get("rt_nuovo", "")) == "":
+			seconda["rt_nuovo"] = rt_nuovo
+		return seconda
 	e["rt_nuovo"] = rt_nuovo
 	return e
+
+
+## Il messaggio che compare quando l'accesso anonimo di questo dispositivo non si puo' piu' rinnovare (account cancellato o token revocato).
+const MSG_ACCESSO_PERSO: String = "Il tuo accesso online non è più valido su questo dispositivo. Scollega il profilo e scegli un nome nuovo."
+
+
+## Solo app: il rinnovo dell'accesso e' stato rifiutato per sempre (400: token di rinnovo non valido, scaduto, utente inesistente o disabilitato). Riprovare non serve.
+static func accesso_perso(e: Dictionary) -> bool:
+	if int(e.get("status", 0)) != 400:
+		return false
+	var m: String = str(e.get("msg", ""))
+	for k in ["INVALID_REFRESH_TOKEN", "TOKEN_EXPIRED", "USER_NOT_FOUND", "USER_DISABLED", "INVALID_GRANT"]:
+		if m.begins_with(k):
+			return true
+	return false
 
 
 ## PWA: uoDenied(e). Il server ha rifiutato (401 o 403): spesso e' il database senza le regole nuove.
@@ -131,6 +157,8 @@ static func negato(e: Dictionary) -> bool:
 static func messaggio_errore(e: Dictionary, modo: String) -> String:
 	if not bool(e.get("rete", true)):
 		return "Nessuna connessione: %s ha bisogno di internet. Il resto del gioco funziona anche offline." % modo
+	if accesso_perso(e):
+		return MSG_ACCESSO_PERSO
 	if negato(e):
 		return "Il server di %s ha rifiutato la richiesta: riprova più tardi." % modo
 	return "Errore online: %s. Riprova tra poco." % (str(e.get("msg", "")) if str(e.get("msg", "")) != "" else "sconosciuto")

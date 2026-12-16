@@ -5,6 +5,8 @@ extends RefCounted
 
 const SQ_MIN: int = 12   # rosa minima e massima (PWA: SQ_MIN, SQ_MAX in 04-rosa-linee.js)
 const SQ_MAX: int = 28
+## Solo app: la rosa a cui il vivaio riporta la squadra dopo ritiri e scadenze (14 = due linee da 7). Con 12 due giocatori dovevano giocare in doppia linea (con la stanchezza che ne segue), cosa che il computer non subisce.
+const SQ_COMODA: int = 14
 
 
 static func _inj(p: Dictionary) -> bool:
@@ -31,15 +33,6 @@ static func ids_of(sv: StatoCarriera, nomi: Array) -> Array:
 		if i >= 0:
 			ids.append(i)
 	return ids
-
-
-## PWA: namesOf(ids).
-static func names_of(sv: StatoCarriera, ids: Array) -> Array:
-	var nomi: Array = []
-	for id in ids:
-		if int(id) >= 0 and int(id) < sv.squad.size():
-			nomi.append(sv.squad[int(id)]["full"])
-	return nomi
 
 
 static func _ef(p: Dictionary, r: String) -> float:

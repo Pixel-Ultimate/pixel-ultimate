@@ -18,7 +18,10 @@
         "interfaccia/",
         "grafica/"
       ],
-      "collegate": []
+      "collegate": [
+        "carriera",
+        "campionati"
+      ]
     },
     "collaudo": {
       "percorsi": [

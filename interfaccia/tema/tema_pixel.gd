@@ -26,7 +26,6 @@ const FONT_MONETA: String = "res://assets/fonti/moneta.ttf"
 ## Pixel in piu' tra le lettere del testo (vedi font()).
 const SPAZIO_LETTERE: int = 1
 
-static var _tema: Theme = null
 static var _font: Dictionary = {}
 static var _stili_pulsante: Dictionary[String, Dictionary] = {}
 

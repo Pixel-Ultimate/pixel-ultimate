@@ -1,0 +1,49 @@
+# Verifica completa notturna di main (docs/TEST.md, livello «completo»).
+# La verifica delle pull request esegue solo il livello «pr»: le prove lunghe di parità della carriera (tre stagioni di 13 carriere, dieci stagioni di crescita)
+# girano solo qui. Se un riferimento resta indietro o una modifica sposta la carriera senza volerlo, lo si vede il giorno dopo (GitHub avvisa chi ha
+# programmato il flusso e nella scheda Actions il giro risulta rosso). Si puo' lanciare anche a mano da Actions («Run workflow»).
+name: Verifica completa notturna
+
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verifica-notturna
+  cancel-in-progress: false
+
+jobs:
+  completo:
+    name: Livello completo (Godot e parità)
+    if: github.repository == 'pelandro/pixel-ultimate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Godot in cache (la versione e' fissata in .godot-version)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pixel-ultimate
+          key: godot-${{ runner.os }}-${{ hashFiles('.godot-version') }}
+      - name: Scarica Godot (impronta SHA-512 verificata)
+        run: node tools/godot-scarica.js
+      - name: Browser per i riferimenti di parita' grafici
+        # tools/parita/genera-grafica.js apre la PWA in Chromium: Playwright e' quello di legacy-pwa/
+        working-directory: legacy-pwa
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install chromium
+          if ! node -e "require('playwright').chromium.launch().then(b=>b.close()).catch(e=>{console.error(e.message.split('\n')[0]);process.exit(1);})"; then
+            timeout 240 npx playwright install-deps chromium
+          fi
+      - name: Tutte le aree, livello completo
+        run: node tools/test.js --completo --solo=godot,parita

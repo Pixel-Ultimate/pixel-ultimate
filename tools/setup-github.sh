@@ -3,7 +3,7 @@
 #   Uso:  bash tools/setup-github.sh [nome-repository] [utente-GitHub-del-secondo-sviluppatore]
 #   Serve la riga di comando di GitHub (gh) con accesso già fatto:  gh auth login
 set -euo pipefail
-NAME="${1:-ultimate-frisbee-game}"; COLLAB="${2:-}"
+NAME="${1:-pixel-ultimate}"; COLLAB="${2:-}"
 command -v gh >/dev/null || { echo "Manca «gh» (https://cli.github.com)"; exit 1; }
 gh auth status >/dev/null || { echo "Esegui prima: gh auth login"; exit 1; }
 OWNER="$(gh api user -q .login)"

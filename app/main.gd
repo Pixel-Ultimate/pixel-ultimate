@@ -33,9 +33,24 @@ func _ready() -> void:
 		_apri_partita.call_deferred()
 		return
 	if FileAccess.file_exists(ArchivioCarriera.cartella + "importazione.json") and not (load("res://app/modalita/salvataggio_file.gd") as GDScript).call("recupera"):
+		# Un salvataggio importato a meta': si dice perche' non si parte e come rimediare, dentro i margini sicuri.
+		var sicuri: Dictionary = Layout.sicuri()
+		var margine: MarginContainer = MarginContainer.new()
+		margine.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		for lato in ["left", "top", "right", "bottom"]:
+			margine.add_theme_constant_override("margin_" + lato, int(sicuri[lato]) + 24)
+		var colonna: VBoxContainer = VBoxContainer.new()
+		colonna.alignment = BoxContainer.ALIGNMENT_CENTER
+		colonna.add_theme_constant_override("separation", 14)
+		var spiegazione: Label = TemaPixel.etichetta("Un salvataggio importato non è stato completato. Libera spazio sul telefono e riprova: le carriere che hai già non sono state toccate.", 20)
+		spiegazione.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		spiegazione.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		colonna.add_child(spiegazione)
 		var riprova: Button = TemaPixel.pulsante("Riprova salvataggio", "go")
 		riprova.pressed.connect(func() -> void: get_tree().reload_current_scene())
-		add_child(riprova)
+		colonna.add_child(riprova)
+		margine.add_child(colonna)
+		add_child(margine)
 		return
 	ReteApp.collega()
 	_costruisci()
@@ -346,6 +361,32 @@ func _apri_menu(aperto: bool) -> void:
 	_icona_altro.queue_free()
 	_icona_altro = IconaSezione.su_pulsante(_altro, "menu")
 	_icona_altro.colore = _altro.get_theme_color("font_color")
+
+
+## Il tasto Indietro di Android sul titolo: chiude il menu «Altro»; altrimenti serve un secondo tocco entro due secondi per uscire dal gioco
+## (la schermata e' la prima: non c'e' nessuna schermata prima a cui tornare).
+var _indietro_ms: int = -100000
+
+
+func indietro_android() -> bool:
+	if _menu != null and _menu.visible:
+		_apri_menu(false)
+		return true
+	var ora: int = Time.get_ticks_msec()
+	if ora - _indietro_ms <= 2000:
+		get_tree().quit()
+		return true
+	_indietro_ms = ora
+	var avviso: Label = TemaPixel.etichetta("Tocca ancora Indietro per uscire", 18, TemaPixel.INK)
+	avviso.name = "avviso_uscita"
+	avviso.add_theme_stylebox_override("normal", TemaPixel.riquadro(TemaPixel.SCRIM, TemaPixel.LINE, 2, Vector2(12, 6)))
+	avviso.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE)
+	avviso.offset_bottom = -float(Layout.margine("bottom") + 16)
+	add_child(avviso)
+	get_tree().create_timer(2.0).timeout.connect(func() -> void:
+		if is_instance_valid(avviso):
+			avviso.queue_free())
+	return true
 
 
 func _unhandled_key_input(evento: InputEvent) -> void:
