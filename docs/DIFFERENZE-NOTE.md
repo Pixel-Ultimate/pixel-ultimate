@@ -358,3 +358,9 @@ Solo app, spenti con `RegolePwa.solo_pwa` dove toccano formule o dati. Prove: `t
 - **Ancore dei club di altre leghe** (`CampionatoIA.league_anchors`): un club che non è tra gli italiani e che entra dopo la prima stagione ancora il blasone al livello vero della rosa, non al tetto 62 della serie C. Solo app.
 - **Tasto Indietro di Android** (`Navigazione._indietro_android`, `project.godot`: `quit_on_go_back=false`): non chiude più il gioco. Chiude la finestra aperta, altrimenti torna alla schermata prima; sul titolo serve un secondo tocco entro 2 secondi per uscire; in partita apre la pausa.
 - **Il morale basso toglie punti** (invariato, scelta confermata): in partita il morale basso continua a togliere punti ai giocatori.
+
+## Carriera ed EUCF, 16 dicembre 2026
+
+Nelle nuove edizioni di Carriera Godot, il ranking iniziale dell’EUCF, le simulazioni tra club e le gare del manager usano la stessa rosa di base. Il livello nominale serve a generare la rosa. La forza deriva dai giocatori disponibili, esclusi i trasferiti. La scelta delle qualificate resta separata dal sorteggio. Il bonus per le coppe già vinte resta nella PWA e nei tabelloni già sorteggiati con la vecchia regola. Restano attivi gli effetti della difficoltà. I controlli sono in `tests/integrazione/test_forza_eucf.gd`.
+
+Il prezzo del cartellino cresce più lentamente fino a 82 di overall e il coefficiente sale progressivamente fino a 93. La quota di lega degli sponsor dipende dal costo delle rose rivali. Gli ultimi due livelli delle strutture costano 135 e 220 prima dei coefficienti locali. La preparazione facoltativa dura fino a fine stagione. La difficoltà Dinamica valuta tre risultati alla volta. Le regole storiche restano disponibili per i controlli di parità.

@@ -294,8 +294,11 @@ func test_valore_di_mercato_in_scadenza() -> void:
 	ok("chi e' in scadenza vale meno", Economia.sell_value(sv, p) < pieno)
 	RegolePwa.solo_pwa = true
 	var pwa: int = Economia.sell_value(sv, p)
+	p["ctr"] = 2
+	var pwa_pieno: int = Economia.sell_value(sv, p)
 	RegolePwa.solo_pwa = false
-	uguale("con le regole della PWA il valore non cambia", pieno, pwa)
+	uguale("in PWA la scadenza lascia invariato il prezzo", pwa_pieno, pwa)
+	ok("il nuovo listino si applica anche alla cessione", pieno < pwa_pieno)
 
 
 func test_prezzo_cala_per_gradi_dopo_i_30() -> void:
@@ -309,7 +312,10 @@ func test_prezzo_cala_per_gradi_dopo_i_30() -> void:
 	p["age"] = 30
 	var pwa_30: int = Economia.price_of(p)
 	RegolePwa.solo_pwa = false
-	ok("a 30 anni l'app toglie il 15%% rispetto alla PWA (%d contro %d)" % [prezzi[30], pwa_30], absf(prezzi[30] - pwa_30 * Economia.PREZZO_30) <= 1.0)
+	# A 30 anni cambia anche il margine di crescita. Confronta la stessa età.
+	var listino: float = Economia.fattore_cartellino(Overall.ovr_x(p))
+	ok("listino ridotto in app", listino > 0.0 and listino < 1.0)
+	ok("a 30 anni il nuovo listino applica anche la riduzione del 15%", absf(prezzi[30] - pwa_30 * listino * Economia.PREZZO_30) <= 1.0)
 
 
 func test_sfida_resa_minima() -> void:

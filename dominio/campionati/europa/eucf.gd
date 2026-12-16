@@ -57,12 +57,54 @@ static func eu_pow_of(sv: StatoCarriera, n: String) -> float:
 	var rost: Variant = sv.d.get("rost")
 	if n == sv.team or (rost is Dictionary and rost.get(n) != null and Js.vero(rost.get(n))):
 		return Forza.team_pow(sv, n)
+	if usa_rosa_estera(sv, n):
+		# Si salvano solo le potenze delle partecipanti, mai copie dei giocatori.
+		var forze: Dictionary = sv.d["eu"]["forzeEstere"]
+		if not forze.has(n):
+			forze[n] = Potenza.roster_power(_rosa_estera(sv, n))
+		return float(forze[n])
+	return _livello_estero(sv, n) - Potenza.PW_LV
+
+
+## Le edizioni già sorteggiate prima dell'aggiornamento restano con le regole
+## precedenti fino alla fine, anche alla ripresa di una partita sospesa.
+static func usa_rosa_estera(sv: StatoCarriera, n: String) -> bool:
+	var ed: Variant = sv.d.get("eu")
+	if not (ed is Dictionary and ed.get("forzeEstere") is Dictionary and ed.get("s") == sv.season):
+		return false
+	return ed.get("it") is Array and ed["it"].has(n) and n != sv.team and not sv.d.get("rost", {}).has(n)
+
+
+## Il generatore chiede il livello dei titolari. La potenza si misura solo
+## dopo la generazione, sulla rosa disponibile, come per i club nazionali.
+static func _livello_estero(sv: StatoCarriera, n: String) -> float:
 	var eup: Variant = sv.d.get("eup")
 	var v: Variant = eup.get(n) if eup is Dictionary else null
 	if not Js.vero(v):
 		var vecchio: Variant = _vecchio(n)
 		v = float(vecchio[2]) if vecchio != null else 70.0
-	return float(v) - Potenza.PW_LV
+	return float(v)
+
+
+static func _rosa_estera(sv: StatoCarriera, n: String) -> Array:
+	var seme: String = Js.stringa(sv.d.get("seed")) + "|eu|" + str(sv.season)
+	var livello: float = _livello_estero(sv, n)
+	var rosa: Array
+	if FormatiLeghe.by().has(n):
+		rosa = RoseLega.ln_roster(n, seme, {"p": livello}, sv.season)
+	elif Dati.italia()["real"].has(n):
+		rosa = Mondo.foreign_roster(n, seme, sv.season)
+	else:
+		return GenerazioneRose.make_roster(livello, seme + "|" + n)
+	rosa = LegaIncrociata.abroad_drop(sv, rosa)
+	# Anche dopo molte cessioni una gara giocata richiede sette avversari.
+	if rosa.size() < 7:
+		var riserve: Array = GenerazioneRose.make_roster(livello, seme + "|" + n)
+		for i: int in (7 - rosa.size()):
+			riserve[i]["f"] = Mondo.donne_ora(sv)
+			riserve[i]["gen"] = true
+			rosa.append(riserve[i])
+	return rosa
 
 
 ## PWA: euRate(a,b,sa,sb). Il ranking del torneo (serve alle fasce e ai quarti).
@@ -193,6 +235,9 @@ static func eu_ensure(sv: StatoCarriera, ctx: ContestoCarriera) -> Dictionary:
 			E["it"] = teams
 	if not teams.has(sv.team):
 		teams[teams.size() - 1] = sv.team
+	if not RegolePwa.solo_pwa and old == null:
+		E["it"] = teams
+		E["forzeEstere"] = {}
 	E["rk"] = {}
 	for t in teams:
 		E["rk"][t] = 1500.0 + (eu_pow_of(sv, t) - 82.0) * 18.0
@@ -248,10 +293,13 @@ static func eu_opponent(sv: StatoCarriera, ctx: ContestoCarriera = null) -> Vari
 	var c: Variant = E.get("cur")
 	if c == null:
 		return null
-	var pw: float = eu_pow_of(sv, c["opp"]) + float(Dinamica.eu_plus(sv))   # ogni coppa vinta alza il livello dei club europei
 	var rost: Dictionary = sv.d.get("rost", {})
 	if rost.has(c["opp"]) and Js.vero(rost[c["opp"]]):
 		return {"name": c["opp"], "roster": rost[c["opp"]], "label": c["label"]}
+	if usa_rosa_estera(sv, c["opp"]):
+		return {"name": c["opp"], "roster": _rosa_estera(sv, c["opp"]), "label": c["label"]}
+	# PWA ed edizioni già sorteggiate con il vecchio bonus per le coppe vinte.
+	var pw: float = eu_pow_of(sv, c["opp"]) + float(Dinamica.eu_plus(sv))
 	if FormatiLeghe.by().has(c["opp"]):
 		var ab: Array = sv.d.get("abroad", [])
 		var ro: Array = RoseLega.ln_roster(c["opp"], Js.stringa(sv.d.get("seed")) + "|eu|" + str(sv.season), {"p": pw}, sv.season)

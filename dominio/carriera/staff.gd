@@ -62,6 +62,13 @@ static func train_mul(sv: StatoCarriera, ctx: ContestoCarriera, p: Dictionary, s
 	var individual: float = 1.08 if single and lv == 3 else 1.0
 	var youth: float = 1.08 if p["age"] < 22 and has_tr(sv, "fit", "young") else 1.0
 	var k: float = Potenziali.car_grow_k(sv, ctx) if RegolePwa.solo_pwa else Potenziali.resa_allenamento(sv, ctx, p)
+	if Economia.preparazione_attiva(sv):
+		k *= 1.25 if int(p["age"]) < 22 else 1.15
+	# Sedute più distanziate: recuperiamo parte del lavoro perso, senza più tiri
+	# per gli infortuni. Anche l'anteprima chiama train_mul.
+	if not RegolePwa.solo_pwa:
+		var intervallo: int = int(Forza.car_diff(sv)["n"])
+		k *= 1.30 if intervallo == 2 else (1.45 if intervallo >= 3 else 1.0)
 	return k * minf(TRAIN_CAP, (1.0 + 0.05 * sv.fac_lv("camp")) * team * individual * youth)
 
 
