@@ -36,12 +36,12 @@ func test_la_scena_di_avvio_parte() -> void:
 	var altro: Button = radice.find_child("altro", true, false) as Button
 	ok("il menu «Altro» parte chiuso", menu != null and altro != null and not menu.visible)
 	var in_vista: Array = radice.find_children("rapido_*", "Button", true, false)
-	ok("Guida e Allenamento sono pulsanti in vista accanto a «Altro»", in_vista.size() == 2 and in_vista.all(func(b: Button) -> bool: return b.is_visible_in_tree()), str(in_vista.map(func(b: Button) -> String: return b.text)))
+	ok("Solo Guida è in vista accanto a «Altro»", in_vista.size() == 1 and in_vista[0].name == "rapido_guida" and in_vista.all(func(b: Button) -> bool: return b.is_visible_in_tree()), str(in_vista.map(func(b: Button) -> String: return b.text)))
 	if menu != null and altro != null:
 		altro.pressed.emit()
 		var dentro: Array = menu.find_children("*", "Button", true, false).map(func(b: Node) -> String: return (b as Button).text)
 		ok("«Altro» si apre con le voci rimaste: Amministrazione e Impostazioni", menu.visible and ["Amministrazione", "Impostazioni"].all(func(v: String) -> bool: return dentro.has(v)) and not dentro.has("Guida passo passo") and menu.find_child("musica", true, false) == null, str(dentro))   # la musica sta nelle Impostazioni
-		ok("Guida e Allenamento non stanno piu' nel menu: sono in vista in alto", not dentro.has("Guida") and not dentro.has("Allenamento"), str(dentro))
+		ok("Guida e Allenamento non sono nel menu Altro", not dentro.has("Guida") and not dentro.has("Allenamento"), str(dentro))
 		altro.pressed.emit()
 		ok("«Altro» si richiude", not menu.visible)
 	radice.queue_free()
@@ -89,7 +89,7 @@ func _id_risorse_partita(partita: PartitaApp) -> Dictionary[String, int]:
 		"giocatore": partita.sim.t[0][0].get_instance_id()}
 
 
-func test_campo_facoltativo() -> void:
+func test_consenso_senza_campo() -> void:
 	var imp: Node = albero.root.get_node("Impostazioni")
 	var prima: Dictionary = imp.valori.duplicate(true)
 	var avvio: bool = imp.primo_avvio
@@ -114,7 +114,7 @@ func test_campo_facoltativo() -> void:
 			rifiuta[0].pressed.emit()
 			await albero.process_frame
 			bottoni = titolo.find_children("*", "Button", true, false)
-			ok("è possibile provare o saltare l'allenamento", bottoni.any(func(b: Button) -> bool: return b.text == "Vai al campo") and bottoni.any(func(b: Button) -> bool: return b.text == "Menu principale"))
+			ok("il consenso porta al titolo senza allenamento", not bottoni.any(func(b: Button) -> bool: return b.text == "Vai al campo") and titolo.find_child("rapido_guida", true, false) != null)
 			imp.carica()
 			imp.primo_avvio = false
 		titolo.queue_free()

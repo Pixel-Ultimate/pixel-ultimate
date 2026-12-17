@@ -111,7 +111,7 @@ func test_assegnati_e_ricevuti() -> void:
 
 	# le schermate del giocatore
 	var titolo: Control = await _apri("res://app/main.tscn")
-	ok("il titolo segnala la novita'", (titolo.find_child("riconoscimenti", true, false) as Button).text.ends_with(" •"))
+	ok("solo icona anche con premi nuovi", (titolo.find_child("riconoscimenti", true, false) as Button).text.is_empty())
 	await _chiudi(titolo)
 	var ric: SchermataRiconoscimenti = (await _apri("res://app/schermate/riconoscimenti.tscn")) as SchermataRiconoscimenti
 	ric.apri_scheda("AL")

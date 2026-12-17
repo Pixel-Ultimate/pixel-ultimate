@@ -274,10 +274,16 @@ func _pulsante_riconoscimenti() -> Button:
 	var b: Button = TemaPixel.pulsante("", "sec")
 	b.name = "riconoscimenti"
 	b.tooltip_text = Traduttore.tr_testo("Riconoscimenti")
-	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.custom_minimum_size = Vector2(46, 36)
 	b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	IconaSezione.su_pulsante(b, "coppa")
+	var coppa := IconaSezione.new("coppa", 20.0, TemaPixel.INK)
+	coppa.set_anchors_preset(Control.PRESET_CENTER)
+	coppa.offset_left = -10
+	coppa.offset_top = -10
+	coppa.offset_right = 10
+	coppa.offset_bottom = 10
+	coppa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(coppa)
 	b.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/riconoscimenti.tscn"))
 	return b
 

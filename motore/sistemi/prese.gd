@@ -170,6 +170,8 @@ static func probabilita_tuffo(bonus: float) -> float:
 
 
 func _verde_tuffo(f: Dictionary, p: GiocatoreSim) -> float:
+	if RegolePwa.solo_pwa:
+		return 1.0
 	var distanza := Vector2(p.x - f["tx"], p.y - f["ty"]).length()
 	var extra := clampf((distanza - reach_of(f, p)) / s.punto.dr_of(p), 0.0, 1.0)
 	return lerpf(1.25, 0.75, extra)
@@ -596,7 +598,7 @@ func duel(f: Dictionary, a: Dictionary, d: Dictionary, reach: Callable) -> void:
 	var difesa_torneo: bool = g.opt.get("difesa_torneo", false) and f["team"] == 1
 	var con_tempismo: bool = (d["p"] == g.ctrl and not g.auto and g.skip != true) if difesa_torneo else not won
 	if hi and not won and not free and con_tempismo and g.opt.get("cine", false) and not g.no_cine and s.ganci.acceso("cine") and s.punto.def_evt(f):
-		s.ganci.emetti("cine", [{"kind": "jump", "duello": true, "verde": _verde(f, d["p"]), "a": a["p"], "d": d["p"], "run_a": jump_run(a["p"], f), "run_d": jump_run(d["p"], f), "resolve": _risolutore_duello(a, d, reach, true), "apply": apply}])
+		s.ganci.emetti("cine", [{"kind": "jump", "duello": not RegolePwa.solo_pwa, "verde": _verde(f, d["p"]), "a": a["p"], "d": d["p"], "run_a": jump_run(a["p"], f), "run_d": jump_run(d["p"], f), "resolve": resolve if RegolePwa.solo_pwa else _risolutore_duello(a, d, reach, true), "apply": apply}])
 	else:
 		apply.call(resolve.call(0.0))
 
@@ -737,8 +739,17 @@ func _dive_step(c: Dictionary, i: int) -> void:
 				g.dive_goal = null
 			apply2.call(esito)
 			return
-		var resolve2 := _risolutore_duello(a_o, d_o, reach, false)
-		s.ganci.emetti("cine", [{"kind": "dive2", "duello": true, "verde": _verde_tuffo(f, mine2["p"]), "a": a_o["p"], "d": d_o["p"], "diver": mine2["p"], "att": mine2["att"], "timing": true, "resolve": resolve2, "apply": apply2}])
+		var resolve2: Callable
+		if RegolePwa.solo_pwa:
+			resolve2 = func(b: float) -> Variant:
+				var att_ok := r_a < clampf(p_a + (b * 0.18 if mio == "att" else 0.0), 0.0, 0.97)
+				var dif_ok := r_d < clampf(p_d + (b * 0.18 if mio == "def" else 0.0), 0.0, 0.97)
+				if att_ok and dif_ok:
+					return "att" if a_o["d"] <= d_o["d"] else "def"
+				return "att" if att_ok else ("def" if dif_ok else null)
+		else:
+			resolve2 = _risolutore_duello(a_o, d_o, reach, false)
+		s.ganci.emetti("cine", [{"kind": "dive2", "duello": not RegolePwa.solo_pwa, "verde": _verde_tuffo(f, mine2["p"]), "a": a_o["p"], "d": d_o["p"], "diver": mine2["p"], "att": mine2["att"], "timing": true, "resolve": resolve2, "apply": apply2}])
 		return
 	var p0: float = _dive_p_of(o, reach)
 	var mine: bool = o["p"].t == 0
@@ -759,8 +770,10 @@ func _dive_step(c: Dictionary, i: int) -> void:
 	# chase: un avversario era vicino al tuffatore e lo insegue anche nella scena; da solo resta solo
 	var tempismo: bool = o["p"] == g.ctrl and not g.auto and g.skip != true if difesa_torneo else not preso
 	if show and mine and tempismo and not preso:
-		var tiro: float = s.rng.prossimo()
+		var tiro: float = r if RegolePwa.solo_pwa else s.rng.prossimo()
 		var resolve: Callable = func(b: float) -> bool:
+			if RegolePwa.solo_pwa:
+				return tiro < clampf(p0 + b * 0.18, 0.0, 0.97)
 			return tiro < probabilita_tuffo(b)
 		s.ganci.emetti("cine", [{"kind": "dive", "verde": _verde_tuffo(f, o["p"]), "diver": o["p"], "att": o["att"], "p": p0, "timing": true, "chase": opp_near(o["p"], SOLO_R), "resolve": resolve, "apply": apply}])
 		return
