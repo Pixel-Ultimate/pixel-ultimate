@@ -89,9 +89,24 @@ func think_for(team: int, lo: float, hi: float, p: Variant = null) -> float:
 	return base * (1.0 + (60.0 - p.s.vis) * 0.004 if p != null else 1.0)
 
 
-## PWA: drOf(p). Quanto oltre la portata ci si puo' tuffare: da 3 m (Tuffo 40) a 5,4 m (Tuffo 100).
+## Solo nell'app: quanto oltre la portata ci si puo' tuffare (m): DR_APP[0] con Tuffo 40, DR_APP[1] con Tuffo 100.
+## Nella PWA erano 3 e 5,4 m: nelle partite intere un difensore bloccava il disco in tuffo anche da 6 m, piu' del doppio di qualsiasi altro intercetto.
+const DR_APP: Array = [1.6, 3.2]
+## Solo nell'app: quanto cala la probabilita' di un tuffo per ogni metro oltre la portata (nella PWA 0,10).
+const TUFFO_CALO_APP: float = 0.14
+
+
+## PWA: drOf(p). Quanto oltre la portata ci si puo' tuffare: da 3 m (Tuffo 40) a 5,4 m (Tuffo 100); nell'app da 1,6 a 3,2 m (DR_APP).
 func dr_of(p: GiocatoreSim) -> float:
-	return 3.0 + 2.4 * clampf((s.atl.ath_stat(p, "tuf") - 40.0) / 60.0, 0.0, 1.0)
+	var tf: float = clampf((s.atl.ath_stat(p, "tuf") - 40.0) / 60.0, 0.0, 1.0)
+	if RegolePwa.solo_pwa:
+		return 3.0 + 2.4 * tf
+	return lerpf(DR_APP[0], DR_APP[1], tf)
+
+
+## Quanto cala la probabilita' di un tuffo per ogni metro oltre la portata. PWA: 0,10; nell'app TUFFO_CALO_APP.
+func tuffo_calo() -> float:
+	return 0.1 if RegolePwa.solo_pwa else TUFFO_CALO_APP
 
 
 ## PWA: defEvt(f). In difesa automatica i momenti a tempo sono rari: dopo ognuno passa almeno DEF_EVT_COOL secondi.
