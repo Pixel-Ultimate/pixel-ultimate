@@ -2,7 +2,7 @@ extends Collaudo
 
 
 func area() -> String:
-	return "sostituzioni"
+	return "campionati"
 
 
 func test_riserva() -> void:
