@@ -32,6 +32,12 @@ func _squadra(seme: int) -> Dictionary:
 	return ut
 
 
+func test_percorsi_stagioni_firebase() -> void:
+	ok("il percorso mensile resta invariato", UtOnline._chiave_stagione("2026-11") == "2026-11")
+	ok("prima chiusura manuale", UtOnline._chiave_stagione("2026-11.02") == "2026-11_02")
+	ok("seconda chiusura manuale", UtOnline._chiave_stagione("2026-11.03") == "2026-11_03")
+
+
 func test_senza_squadra_online() -> void:
 	var db: DbFinto = DbFinto.new()
 	var t: Dictionary = {"ms": NOV_10}

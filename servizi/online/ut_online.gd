@@ -441,6 +441,11 @@ func stagione_corrente() -> String:
 	return ClassificaUt.uto_season_now(ora(), meta["s"] if meta != null else null)
 
 
+## Solo nei percorsi RTDB. Il valore della stagione resta invariato nei profili e nei salvataggi.
+static func _chiave_stagione(sid: String) -> String:
+	return sid.replace(".", "_")
+
+
 ## PWA: uoSeasonSync(p). Cambio di mese: prima i punti ripartono (le regole controllano il conto), poi la riga della classifica del mese, poi il badge del mese chiuso. Si chiama dentro `_scrivi`.
 func _stagione_sync(profilo: Dictionary) -> Dictionary:
 	if not stagioni_attive() or profilo["fresh"] or profilo["dirty"] or not is_same(p, profilo):
@@ -473,7 +478,7 @@ func _stagione_sync(profilo: Dictionary) -> Dictionary:
 		if s_key != chiave:
 			var corpo: Dictionary = riga_s.duplicate()
 			corpo["u"] = ora()
-			var path: String = "%s/seasons/%s/%s" % [root, profilo["s"], profilo["id"]]
+			var path: String = "%s/seasons/%s/%s" % [root, _chiave_stagione(str(profilo["s"])), profilo["id"]]
 			var e2: Dictionary = await _db("PUT", path, corpo)
 			if not e2["ok"]:
 				if not Firebase.negato(e2):
@@ -514,7 +519,7 @@ func _stagione_premio(profilo: Dictionary) -> Dictionary:
 			return {"ok": true}
 	elif ClassificaUt.uto_season(ora() - 3600000) == String(v["s"]).substr(0, 7):
 		return {"ok": true}
-	var e: Dictionary = await _db("GET", "%s/seasons/%s" % [radice(), v["s"]], null, "orderBy=%22p%22&limitToLast=60")
+	var e: Dictionary = await _db("GET", "%s/seasons/%s" % [radice(), _chiave_stagione(str(v["s"]))], null, "orderBy=%22p%22&limitToLast=60")
 	if not e["ok"]:
 		return _stagioni_errore(e)
 	var rk: Dictionary = ClassificaUt.uto_season_rank(righe(e["dati"]))
@@ -766,7 +771,7 @@ func classifica(quale: String) -> Dictionary:
 		var cur: String = stagione_corrente()
 		var sid: Variant = cur if quale != "prev" else ClassificaUt.uto_season_before(cur, meta["s"] if meta != null else null, meta["p"] if meta != null else null)
 		if sid != null:
-			var e: Dictionary = await _db("GET", "ut/seasons/%s" % sid, null, "orderBy=%22p%22&limitToLast=60")
+			var e: Dictionary = await _db("GET", "ut/seasons/%s" % _chiave_stagione(str(sid)), null, "orderBy=%22p%22&limitToLast=60")
 			if e["ok"]:
 				var rk: Dictionary = ClassificaUt.uto_season_rank(righe(e["dati"]))
 				return {"ok": true, "tipo": "stagione", "id": sid, "fatti": rk["ok"].slice(0, 50), "attesa": rk["wait"].slice(0, 20)}

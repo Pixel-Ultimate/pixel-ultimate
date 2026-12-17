@@ -18,7 +18,7 @@ export async function processa(db, auth, applica = false, ora = Date.now()) {
   const blocchi = (await db.ref('blockedUntil').once('value')).val() ?? {}
   for (const [uid, fine] of Object.entries(blocchi)) {
     if (/^[a-zA-Z0-9_-]{1,128}$/.test(uid) && Number.isSafeInteger(fine) && fine < ora) {
-      await db.ref('blockedUntil/'+uid).transaction(v => v === fine ? null : undefined)
+      await db.ref('blockedUntil/'+uid).transaction(v => v === null || v === fine ? null : undefined)
     }
   }
   if (!operazioni.length) return report
