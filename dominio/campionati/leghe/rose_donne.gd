@@ -26,7 +26,7 @@ static func uw_roster(club: String, seed_str: String, _stagione: int) -> Array:
 		var rng: Rng = Rng.new(Js.hash_str(seed_str + "|" + club + "|" + name))
 		roster.append(GiocatoriVeri.us_card(sur, nm, absi(age), role, float(overall), rng, {"f": true, "ae": 1} if age < 0 else {"f": true}))
 	RevisioneOvr.applica_tornei(club, roster)
-	return RoseLega.ln_roster_names(roster)
+	return SostituzioniAtleti.rosa(club, RoseLega.ln_roster_names(roster))
 
 
 ## PWA: womenRoster(club,seedStr). La rosa di un club di una lega europea femminile.
@@ -51,7 +51,7 @@ static func women_roster(club: String, seed_str: String, _stagione: int) -> Arra
 				extra["ae"] = 1
 			out.append(GiocatoriVeri.us_card(sur, nm, ag[0], role, float(level), rng, extra))
 		RevisioneOvr.applica_tornei(club, out)
-		return RoseLega.ln_roster_names(out)
+		return SostituzioniAtleti.rosa(club, RoseLega.ln_roster_names(out))
 	for r in (leghe["pl"]["IW"][club] as Array).slice(0, RosaLinee.SQ_MAX):
 		var sur2: String = r[0]
 		var nm2: String = r[1]
@@ -64,4 +64,4 @@ static func women_roster(club: String, seed_str: String, _stagione: int) -> Arra
 		var ya: Array = [-age, false] if age < 0 else GiocatoriVeri.ln_age_of(name2, age, hi2)
 		out.append(GiocatoriVeri.us_card(sur2, nm2, ya[0], role2, float(level2), rng2, {"f": true} if ya[1] else {"f": true, "ae": 1}))
 	RevisioneOvr.applica_tornei(club, out)
-	return RoseLega.ln_roster_names(out)
+	return SostituzioniAtleti.rosa(club, RoseLega.ln_roster_names(out))

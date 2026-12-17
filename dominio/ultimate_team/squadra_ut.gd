@@ -36,7 +36,7 @@ static func da_dizionario(o: Variant) -> Dictionary:
 	var ut: Dictionary = nuovo()
 	if not (o is Dictionary) or not (o.get("col") is Array):
 		return ut
-	ut["col"] = o["col"]
+	ut["col"] = SostituzioniAtleti.collezione(o["col"])
 	var sel: Array = []
 	for i in (o.get("sel", []) as Array):
 		if int(i) >= 0 and int(i) < ut["col"].size():
