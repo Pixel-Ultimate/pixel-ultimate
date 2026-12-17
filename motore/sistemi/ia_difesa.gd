@@ -213,10 +213,11 @@ func _rischio(q: GiocatoreSim, h: GiocatoreSim) -> float:
 		if altro == g.marker:
 			continue
 		var pos := Vector2(altro.x, altro.y)
-		linea = minf(linea, pos.distance_to(Geometry2D.get_closest_point_to_segment(pos, origine, meta)))
+		var vicino := Geometry2D.get_closest_point_to_segment(pos, origine, meta)
+		linea = minf(linea, MathJs.hypot(pos.x - vicino.x, pos.y - vicino.y))
 	var metri := FIELD_L - EZ - u.x if dir_of(1) > 0 else u.x - EZ
 	var apertura := Vector2(u.vx - q.vx, u.vy - q.vy).dot(spazio.normalized())
-	return 35.0 * minf(spazio.length() / 6.0, 1.0) + 25.0 * linea / 3.0 + 20.0 * clampf(1.0 - metri / 30.0, 0.0, 1.0) + 15.0 * clampf(apertura / 6.0, 0.0, 1.0) + 5.0 * maxf(0.0, 1.0 - origine.distance_to(meta) / 40.0)
+	return 35.0 * minf(spazio.length() / 6.0, 1.0) + 25.0 * linea / 3.0 + 20.0 * clampf(1.0 - metri / 30.0, 0.0, 1.0) + 15.0 * clampf(apertura / 6.0, 0.0, 1.0) + 5.0 * maxf(0.0, 1.0 - MathJs.hypot(origine.x - meta.x, origine.y - meta.y) / 40.0)
 
 
 func _ordina_difesa() -> void:
