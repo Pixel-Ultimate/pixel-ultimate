@@ -1,7 +1,7 @@
 class_name SalvataggioFile
 extends RefCounted
 ## Esportare e importare i salvataggi con un file, per cambiare dispositivo. PWA: exportSave, readSaveBackup, importSave (50-schermate/04-club.js).
-## Nel file: la carriera aperta, tutti gli slot e le altre modalita' (Ultimate Team contro il computer, Real player, Superpoteri, torneo, allenamento),
+## Nel file: la carriera aperta, tutti gli slot e le altre modalita' (Ultimate Team contro il computer, Real player, Superpoteri, torneo),
 ## come nella PWA. Il profilo online e le impostazioni restano sul dispositivo. I file della PWA non si importano (decisione di progetto).
 ## Il file e' un involucro di `Salvataggi` (impronta SHA-256) di tipo «esportazione»: docs/CONTRATTI.md, Salvataggi.
 
@@ -20,7 +20,6 @@ static func _altre() -> Array:
 		["ut_eroi", "Superpoteri", ArchivioUt.percorso(ArchivioUt.TIPO_EROI), ArchivioUt.VERSIONE_EROI],
 		[ArchivioUt.TIPO_COSMETICI, "Skin e gemme", ArchivioUt.percorso(ArchivioUt.TIPO_COSMETICI), ArchivioUt.VERSIONE_COSMETICI],
 		["torneo", "Torneo", Torneo.percorso, Torneo.SALVATAGGIO_V],
-		["progressi", "Allenamento", Allenamento.percorso, Allenamento.SALVATAGGIO_V],
 	]
 
 
@@ -90,6 +89,8 @@ static func _controlla(d: Dictionary, no: Dictionary) -> Dictionary:
 		return no
 	var tipi: Array = _altre().map(func(a: Array) -> String: return a[0])
 	for k in d.get("altre", {}):
+		if k == "progressi":  # Ignora il campo libero dei vecchi backup.
+			continue
 		if not tipi.has(k) or not d["altre"][k] is Dictionary:
 			return no
 	var slots: Dictionary = {}
@@ -139,8 +140,6 @@ static func _forma_altra(chiave: String, d: Variant) -> bool:
 					return false
 				n = n >> 1
 			return not d["rounds"].is_empty() and d["rounds"][0].has(d["team"])
-		"progressi":
-			return d.get("best") is Dictionary
 		ArchivioUt.TIPO_COSMETICI:
 			return d.get("skin_own") is Array and d.get("gemme") is int and d.get("kit") is Dictionary
 		"ut_eroi":
@@ -204,7 +203,6 @@ static func importa(backup: Dictionary, destinazione: int, tutti: bool, anche_al
 		UtApp.chiudi()
 		Torneo.errore_salvataggio = OK
 		Torneo.carica()
-		Allenamento.carica()
 	CarrieraApp.chiudi()
 	var aperta: Dictionary = CarrieraApp.apri(destinazione)
 	return "" if aperta["ok"] else fallito

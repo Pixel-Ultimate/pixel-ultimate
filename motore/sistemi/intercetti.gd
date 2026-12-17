@@ -119,10 +119,12 @@ func prevedi_anticipo(f: Dictionary, q: GiocatoreSim, velocita: Vector2, durata:
 		var bersaglio := Vector2(pt["x"], pt["y"])
 		var delta := bersaglio - (origine + velocita * dt)
 		var distanza := delta.length()
-		if distanza >= minimo or delta.dot(velocita) < 0.0:
+		if distanza >= minimo:
 			continue
 		if distanza <= r:
 			return {"diretto": true}
+		if delta.dot(velocita) < 0.0:
+			continue
 		if MathJs.hypot(bersaglio.x - origine.x, bersaglio.y - origine.y) <= r + EXTRA_TUFFO:
 			continue
 		minimo = distanza
@@ -140,13 +142,28 @@ func verifica_anticipo(f: Dictionary, pt: Dictionary, z: float) -> bool:
 	if q == null or not s.ia_def.impegnato(q):
 		return false
 	var w: Variant = g.dive_win
-	var distanza: float = MathJs.hypot(pt["x"] - q.x, pt["y"] - q.y)
+	# Minima distanza relativa nel passo, anche se il disco ha già superato il corpo.
+	var ora := Vector3(q.x, q.y, f["t"])
+	var prima: Vector3 = f.get("campione_scatto", ora)
+	f["campione_scatto"] = ora
 	var portata := lane_r(q, false)
-	var davanti := Vector2(pt["x"] - q.x, pt["y"] - q.y).dot(s.ia_def.velocita_scatto(q)) >= 0.0
-	var valido := davanti and z <= ALTEZZA_ANTICIPO and _oltre_lanciatore(f, pt, f["t"])
-	if valido and distanza <= portata and f["t"] <= f["fine_scatto"] + 0.000001:
-		_intercetta(f, pt, z, q)
-		return true
+	var limite := minf(f["fine_scatto"], f["T"])
+	if prima.z <= limite:
+		if ora.z <= limite and z <= ALTEZZA_ANTICIPO and _oltre_lanciatore(f, pt, ora.z) and Vector2(pt["x"] - q.x, pt["y"] - q.y).length() <= portata:
+			_intercetta(f, pt, z, q)
+			return true
+		if ora.z > prima.z:
+			var inizio := s.lanci.flight_at(f, s.lanci.flight_s(f, prima.z / f["T"]))
+			var da := Vector2(inizio["x"] - prima.x, inizio["y"] - prima.y)
+			var passo := Vector2(pt["x"] - q.x, pt["y"] - q.y) - da
+			var frazione := clampf(-da.dot(passo) / maxf(0.000001, passo.length_squared()), 0.0, clampf((limite - prima.z) / (ora.z - prima.z), 0.0, 1.0))
+			var corpo := prima.lerp(ora, frazione)
+			var fase := s.lanci.flight_s(f, corpo.z / f["T"])
+			var disco := s.lanci.flight_at(f, fase)
+			var quota := disc_z(f, fase)
+			if quota <= ALTEZZA_ANTICIPO and _oltre_lanciatore(f, disco, corpo.z) and Vector2(disco["x"] - corpo.x, disco["y"] - corpo.y).length() <= portata:
+				_intercetta(f, disco, quota, q)
+				return true
 	if w == null or not w.get("anticipo", false):
 		return false
 	w["t"] = f["t"] - w["inizio"]

@@ -25,6 +25,8 @@ func inizia(spec: Dictionary) -> void:
 		mp = spec["diver"]
 	var stat: float = s.atl.ath_stat(mp, sk)
 	var dk: float = Difficolta.scala(CINE_DK, g.lvl_dyn, Difficolta.CINE_DK_TETTO) if g.lvl_dyn >= 0.0 else CINE_DK[clampi(int(g.lvl[1]), 0, 3) if g.lvl.size() > 1 and g.lvl[1] != null else 0]
+	if spec["kind"] in ["dive", "dive2"] and (g.opt.get("difesa_torneo", false) or g.opt.get("tuffo_online", false)):
+		dk = CINE_DK[2]
 	var k: float = clampf((stat - 40.0) / 60.0, 0.0, 1.0)
 	var hw: float = (0.012 + 0.058 * k) * dk   # verde: da 2,4% (Salto o Tuffo 40) a 14% (100) della barra a Facile
 	hw *= float(spec.get("verde", 1.0))
@@ -43,12 +45,22 @@ func inizia(spec: Dictionary) -> void:
 	s.ganci.emetti("vibe", [25])
 
 
+## Nei duelli conserviamo anche la distanza dal centro dentro il verde.
+static func precisione_duello(scarto: float, verde: float, giallo: float) -> float:
+	if scarto <= verde:
+		return lerpf(1.0, 0.6, scarto / verde)
+	if scarto <= verde + giallo:
+		return lerpf(0.6, 0.05, (scarto - verde) / giallo)
+	return 0.0
+
+
 ## PWA: cineTap. Il tocco ferma la barra: verde 1, giallo da 0,5 a 1, nero 0.
 func tocco() -> bool:
 	var c: Variant = cine
 	if c == null or c["phase"] != "aim" or not c["timing"] or c["locked"] or c["t"] < c["bar0"] + 0.8:
 		return false
 	var q: float = absf(c["pos"] - 0.5)
+	c["precisione"] = precisione_duello(q, c["hw"], c["yw"])
 	c["locked"] = true
 	c["lock_t"] = c["t"]
 	if q <= c["hw"]:
@@ -76,7 +88,8 @@ func _risolvi(c: Dictionary) -> void:
 	if spec["kind"] == "greatest":
 		_risolvi_greatest(c, spec)
 		return
-	c["out"] = spec["fixed"] if spec.has("fixed") else (spec["resolve"] as Callable).call(c["bonus"])
+	var valore: float = c.get("precisione", 0.0) if spec.get("duello", false) else c["bonus"]
+	c["out"] = spec["fixed"] if spec.has("fixed") else (spec["resolve"] as Callable).call(valore)
 	c["phase"] = "res"
 	c["rt"] = 0.0
 	c["res_t0"] = c["t"]

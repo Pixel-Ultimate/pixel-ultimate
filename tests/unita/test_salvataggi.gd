@@ -126,10 +126,6 @@ func test_rotazione_fallita() -> void:
 func test_campioni_versione_1() -> void:
 	var r: Dictionary = Salvataggi.leggi("impostazioni", "res://tests/salvataggi/fixture/v1/impostazioni.json", ServizioImpostazioni.SALVATAGGIO_V)
 	ok("campione delle impostazioni v1", r["ok"] and r["contenuto"]["musica"] == false and int(r["contenuto"]["difesa"]) == 1)
-	Allenamento.percorso = "res://tests/salvataggi/fixture/v1/progressi.json"
-	Allenamento.carica()
-	ok("campione dei progressi v1 letto da Allenamento", Allenamento.progressi["lv"] == 3 and Allenamento.progressi["best"]["pass"] == 12 and typeof(Allenamento.progressi["lv"]) == TYPE_INT)
-	Allenamento.percorso = Allenamento.PERCORSO
 
 
 func test_compatto_stessa_impronta() -> void:

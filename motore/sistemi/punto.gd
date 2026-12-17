@@ -404,6 +404,7 @@ func _tuffo_anticipo() -> void:
 	if f["team"] != 1 or f.has("anticipo") or not s.ia_def.in_anticipo(q):
 		return
 	f["anticipo"] = q
+	f["campione_scatto"] = Vector3(q.x, q.y, f["t"])
 	f["fine_scatto"] = f["t"] + s.ia_def.residuo_scatto() * s.eroi.velocita_disco(f)
 	var previsione := s.intercetti.prevedi_anticipo(f, q, s.ia_def.velocita_scatto(q), s.ia_def.residuo_scatto())
 	if previsione.is_empty() or previsione["diretto"] or previsione["dt"] < 0.12:

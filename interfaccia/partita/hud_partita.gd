@@ -28,6 +28,8 @@ var _suggerimenti_anticipo := false
 var _inizio_guida := -1
 var _guida_manuale := false
 var _nome_anticipo: Label
+var _cambia_dif: Button
+var _pressione_dif := -1
 var _leva: LevaDifesa
 var _tuffo: PulsanteGioco
 var _blocca: PulsanteGioco
@@ -86,6 +88,15 @@ func _ready() -> void:
 		_leva.visible = false
 		ancora(_leva, 0.0, 1.0, Layout.dal_bordo("left", Layout.DISTANZA_TASTI), -144 - int(sicuri["bottom"]), 84, 84)
 		add_child(_leva)
+		_cambia_dif = TemaPixel.pulsante("Cambia")
+		_cambia_dif.name = "cambia_difensore"
+		_cambia_dif.icon = icona("M2 5h10M9 2l3 3-3 3M14 11H4M7 8l-3 3 3 3")
+		_cambia_dif.add_theme_constant_override("icon_max_width", 15)
+		_cambia_dif.visible = false
+		ancora(_cambia_dif, 0.0, 1.0, Layout.dal_bordo("left", Layout.DISTANZA_TASTI) + 94, -124 - int(sicuri["bottom"]), 98, 44)
+		_cambia_dif.button_down.connect(func() -> void: _pressione_dif = Time.get_ticks_msec())
+		_cambia_dif.button_up.connect(_rilascia_cambio)
+		add_child(_cambia_dif)
 	_blocca = _gioco("Handblock", PulsanteGioco.MANO, PulsanteGioco.ROSSO, tb, "throw", posti, func() -> void: ses.comando("pulsante_difesa", [false]))
 	_scatto = _gioco("Scatto", PulsanteGioco.FULMINE, PulsanteGioco.SCURO, tb, "sprint", posti, Callable())
 	_scatto.button_down.connect(func() -> void:
@@ -219,11 +230,20 @@ func _salta_scena() -> void:
 
 ## True se la posizione (in pixel logici della finestra) cade su un pulsante visibile: i gesti sul campo la ignorano.
 func copre(pos: Vector2) -> bool:
+	if _cambia_dif != null and _cambia_dif.visible and _cambia_dif.get_global_rect().has_point(pos):
+		return true
 	for c in [_pausa, _schemi, _cambi, _sim_meta, _timeout, _marcatura, _salta_dif, _tuffo, _blocca, _scatto, _salta]:
 		var b: Control = c
 		if b.is_visible_in_tree() and b.get_global_rect().has_point(pos):
 			return true
 	return _eroi.copre(pos)
+
+
+func _rilascia_cambio() -> void:
+	if _pressione_dif >= 0 and _cambia_dif.visible:
+		var lungo := Time.get_ticks_msec() - _pressione_dif >= 400 and ses.sim.g.flight == null
+		_pressione_dif = -1
+		ses.comando("cambia_difensore", [lungo])
 
 
 func centro_leva(pos: Vector2) -> Variant:
@@ -343,6 +363,11 @@ func aggiorna() -> void:
 				_nome_anticipo.text = testo
 		if _leva != null:
 			_leva.visible = _tuffo.visible and not chiuso and g.walk == null and g.freeze <= 0.0
+			_cambia_dif.visible = _leva.visible and not s.ia_def.recupero_anticipo()
+			if not _cambia_dif.visible:
+				_pressione_dif = -1
+			elif _pressione_dif >= 0 and g.flight == null and Time.get_ticks_msec() - _pressione_dif >= 400:
+				_rilascia_cambio()
 			_leva.aggiorna(s.ia_def.direzione_anticipo())
 	else:
 		_tuffo.visible = visibile and difesa and (man or tuffo_pronto)

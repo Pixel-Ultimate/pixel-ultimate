@@ -347,7 +347,6 @@ func _tabellone(col: VBoxContainer) -> void:
 			Navigazione.apri(Navigazione.PARTITA, func() -> void:
 				PartitaApp.torneo_attivo = true
 				PartitaApp.veloce = {}
-				PartitaApp.allenamento_cfg = {}
 				PartitaApp.misura = false
 				PartitaApp.livello_stadio = -1))
 		r.add_child(gioca)

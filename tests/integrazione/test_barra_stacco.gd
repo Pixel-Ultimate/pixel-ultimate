@@ -80,3 +80,26 @@ func test_seconda_barra_e_ridimensionamento() -> void:
 	uguale("seconda istruzione", "LANCIA AL COMPAGNO!", barra._testo)
 	ok("riparte da sinistra con la nuova zona verde", barra.cursore.position.x == 108 and not barra._verde and barra._hw == c.hw)
 	barra.free()
+
+
+func test_probabilita_tuffo_laterale() -> void:
+	vicino("nero o nessun tocco", 0.0, Prese.probabilita_tuffo(0.0))
+	vicino("bordo esterno giallo", 0.4, Prese.probabilita_tuffo(0.5))
+	vicino("metà giallo", 0.6, Prese.probabilita_tuffo(0.75))
+	vicino("giallo vicino al verde", 0.7992, Prese.probabilita_tuffo(0.999))
+	vicino("verde", 0.9, Prese.probabilita_tuffo(1.0))
+
+
+func test_duello_pesi_e_tempismo() -> void:
+	vicino("peso posizione", 35.0, Prese.punti_duello(1, 0, 0))
+	vicino("peso statistica", 35.0, Prese.punti_duello(0, 1, 0))
+	vicino("peso precisione", 30.0, Prese.punti_duello(0, 0, 1))
+	var centro := Vector3(0.5, 0.7, Stacco.precisione_duello(0, 0.03, 0.06))
+	var bordo := Vector3(0.5, 0.7, Stacco.precisione_duello(0.03, 0.03, 0.06))
+	var nero := Vector3(1, 1, Stacco.precisione_duello(0.2, 0.03, 0.06))
+	uguale("verde centrale batte verde esterno", "att", Prese.vincitore_duello(centro, bordo))
+	uguale("stessa regola in difesa", "def", Prese.vincitore_duello(bordo, centro))
+	uguale("nessun blocco sul nero", "att", Prese.vincitore_duello(bordo, nero))
+	uguale("entrambi fuori tempo", "nessuno", Prese.vincitore_duello(nero, nero))
+	uguale("parità assoluta", "nessuno", Prese.vincitore_duello(centro, centro))
+	uguale("la posizione può compensare il tempismo", "def", Prese.vincitore_duello(centro, Vector3(1, 0.7, 0.6)))

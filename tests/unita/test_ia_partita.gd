@@ -205,7 +205,8 @@ func _lancio_torneo(attesa: int) -> void:
 			s.ia_def.update_defenders(DT)
 		ok("nessun cambio fino all'ultimo passo di recupero", g.ctrl == iniziale and s.ia_def.recupero_anticipo())
 		s.ia_def.update_defenders(DT)
-	ok("marcatore del ricevitore dopo il recupero (lancio al passo %d)" % attesa, g.ctrl != iniziale and g.ctrl.mark == rc)
+	for candidato in s.t[0]:
+		ok("dopo il recupero guida chi arriva prima sul disco", g.ctrl._t <= candidato._t)
 	g.ctrl = iniziale
 	g.ctrl_by = true
 	s.ia_def.auto_ctrl()
@@ -333,4 +334,27 @@ func test_cambi_marcatura() -> void:
 		marcati[q.mark] = true
 	uguale("gli scambi conservano le sette marcature", 7, marcati.size())
 	ok("i due difensori incrociati si scambiano l'uomo a difficoltà estrema", dif[1].mark == att[1] and dif[2].mark == att[2])
+	s.chiudi()
+
+
+func test_cambio_per_rischio_torneo() -> void:
+	var s := _campo(1)
+	var g := s.g
+	g.opt.def = 1
+	g.opt.difesa_torneo = true
+	g.marker = s.t[0][0]
+	s.ia_def.auto_ctrl()
+	ok("parti lontano dal marcatore", g.ctrl != null and g.ctrl != g.marker)
+	var visti := {}
+	for i in 7:
+		var prossimo := s.ia_def.prossimo_difensore()
+		s.ia_def.cycle_ctrl()
+		ok("la freccia indica chi riceve il controllo", g.ctrl == prossimo)
+		visti[g.ctrl] = true
+	ok("nessun doppione prima del giro completo", visti.size() == 7)
+	g.ctrl_by = false
+	g.cdir = {"x": 1.0, "y": 0.0}
+	g.ctrl = g.marker
+	s.ia_def.auto_ctrl()
+	ok("la leva mantiene il controllo", g.ctrl == g.marker)
 	s.chiudi()

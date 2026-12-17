@@ -122,7 +122,6 @@ func _gioca() -> void:
 	Navigazione.apri(Navigazione.PARTITA, func() -> void:
 		PartitaApp.ut_attivo = true
 		PartitaApp.veloce = {}
-		PartitaApp.allenamento_cfg = {}
 		PartitaApp.torneo_attivo = false
 		PartitaApp.carriera_attiva = false
 		PartitaApp.misura = false

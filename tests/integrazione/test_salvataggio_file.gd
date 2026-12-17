@@ -17,13 +17,11 @@ const PROVA: String = "user://prova_esporta/"
 func test_file() -> void:
 	var cartella_prima: String = ArchivioCarriera.cartella
 	var torneo_prima: String = Torneo.percorso
-	var allenamento_prima: String = Allenamento.percorso
 	var ut_prima: String = ArchivioUt.cartella
 	Condivisione.cartella = PROVA + "condivisi/"
 	ArchivioCarriera.cartella = PROVA + "uno/"
 	ArchivioUt.cartella = PROVA + "uno/"
 	Torneo.percorso = PROVA + "uno/torneo.json"
-	Allenamento.percorso = PROVA + "uno/progressi.json"
 	_pulisci(PROVA + "uno/")
 	_pulisci(PROVA + "due/")
 	UtApp.chiudi()
@@ -31,7 +29,7 @@ func test_file() -> void:
 	CarrieraApp.slot = 2
 	CarrieraApp.nuova("CUS Padova Barbastreji", 2)
 	CarrieraApp.nuova("BFD La Fotta Offence", 1)
-	Salvataggi.scrivi("progressi", Allenamento.percorso, {"tut": true, "lv": 3, "best": {"a": 5}}, Allenamento.SALVATAGGIO_V)
+	Torneo.crea(Rng.new(5), "BFD La Fotta Offence", 8, "lg", 0, Durata.METE[0])
 	var mia: Dictionary = CarrieraApp.sv.d.duplicate(true)
 	var inviati: Array = []
 	Condivisione.prova_condividi = func(p: String, _m: String, _t: String) -> String:
@@ -51,14 +49,13 @@ func test_file() -> void:
 	ok("anche il testo incollato viene verificato", SalvataggioFile.leggi_testo(FileAccess.get_file_as_string(file))["ok"] and not SalvataggioFile.leggi_testo("testo estraneo")["ok"])
 	ok("il file si rilegge con tutti e due gli slot", letto["ok"] and letto["slot"] == 1 and letto["slots"].size() == 2, str(letto["errore"]))
 	uguale("la carriera torna identica", Salvataggi.impronta(Salvataggi.codifica(_senza_ora(mia))), Salvataggi.impronta(Salvataggi.codifica(_senza_ora((letto["slots"][1] as StatoCarriera).d))))
-	uguale("nel file c'e' anche l'allenamento", ["Allenamento"], SalvataggioFile.nomi_altre(letto))
+	uguale("nel file c'e' anche il torneo", ["Torneo"], SalvataggioFile.nomi_altre(letto))
 
 	# un altro dispositivo, con una carriera diversa
 	ArchivioCarriera.cartella = PROVA + "due/"
 	ArchivioUt.cartella = PROVA + "due/"
 	Torneo.percorso = PROVA + "due/torneo.json"
-	Allenamento.percorso = PROVA + "due/progressi.json"
-	Allenamento.carica()
+	Torneo.attuale = {}
 	CarrieraApp.chiudi()
 	CarrieraApp.nuova("CUS Padova Barbastreji", 1)
 	Condivisione.prova_scegli = func(al_file: Callable) -> bool:
@@ -72,7 +69,7 @@ func test_file() -> void:
 	s.chiudi_finestra()
 	var prima: String = FileAccess.get_sha256(ArchivioCarriera.percorso(1))
 	var indice: String = FileAccess.get_sha256(ArchivioCarriera.percorso_indice())
-	var ostacolo: String = ProjectSettings.globalize_path(Allenamento.percorso + ".tmp")
+	var ostacolo: String = ProjectSettings.globalize_path(Torneo.percorso + ".tmp")
 	uguale("blocca la scrittura dell'ultima modalità", OK, DirAccess.make_dir_absolute(ostacolo))
 	ok("un guasto annulla tutta l'importazione", SalvataggioFile.importa(letto, 0, true, true) != "")
 	DirAccess.remove_absolute(ostacolo)
@@ -80,10 +77,10 @@ func test_file() -> void:
 	ok("il ripristino chiude la transazione", not FileAccess.file_exists(SalvataggioFile._registro()))
 	uguale("solo la carriera aperta, nello slot 3", "", SalvataggioFile.importa(letto, 3, false, false))
 	ok("sta nello slot 3 ed e' aperta", CarrieraApp.slot == 3 and CarrieraApp.sv.team == "BFD La Fotta Offence" and not ArchivioCarriera.esiste(2))
-	ok("le altre modalita' restano com'erano", not FileAccess.file_exists(Allenamento.percorso))
+	ok("le altre modalita' restano com'erano", not FileAccess.file_exists(Torneo.percorso))
 	uguale("tutti gli slot e le altre modalita'", "", SalvataggioFile.importa(letto, 0, true, true))
 	ok("ogni slot al suo posto", CarrieraApp.slot == 1 and CarrieraApp.sv.team == "BFD La Fotta Offence" and ArchivioCarriera.carica(2)["stato"].team == "CUS Padova Barbastreji")
-	ok("l'allenamento e' tornato", bool(Allenamento.progressi["tut"]) and Allenamento.progressi["lv"] == 3)
+	ok("il torneo è tornato", Torneo.attuale.get("size") == 8)
 	uguale("la carriera sostituita resta tra le copie", "CUS Padova Barbastreji", ArchivioCarriera.carica_copia(1)["stato"].team)
 
 	var testo: String = FileAccess.get_file_as_string(file).replace("BFD La Fotta Offence", "CUS Padova Barbastreji")
@@ -115,8 +112,7 @@ func test_file() -> void:
 	ArchivioCarriera.cartella = cartella_prima
 	ArchivioUt.cartella = ut_prima
 	Torneo.percorso = torneo_prima
-	Allenamento.percorso = allenamento_prima
-	Allenamento.carica()
+	Torneo.carica()
 
 
 func _senza_ora(d: Dictionary) -> Dictionary:

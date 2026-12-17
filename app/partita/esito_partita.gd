@@ -13,7 +13,7 @@ func collega(partita: PartitaApp) -> void:
 	_partita = partita
 	if partita.carriera:
 		partita.sessione.alla_fine = _chiudi_carriera
-	if partita.alle == null and not PartitaApp.misura:
+	if not PartitaApp.misura:
 		partita.sessione.a_risultato = _registra
 	partita.sessione.a_over = _mostra_fine
 	partita.pannelli.abbandono_confermato.connect(_abbandona)

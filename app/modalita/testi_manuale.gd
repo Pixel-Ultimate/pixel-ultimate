@@ -55,7 +55,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"Difendere: automatica o manuale":
 		"Difesa manuale e saltata",
 	"I Primi passi si aprono nella tua prima partita. Puoi fare le prove al tuo ritmo.":
-		"Apri <b>Allenamento</b> (in alto nel menu iniziale) per provare le azioni senza modificare la Carriera.",
+		"Apri la <b>Guida passo passo</b> in alto nella Guida per leggere le lezioni.",
 	"<b>Touch e mouse</b>: per lanciare trascina il dito all’indietro e rilascia; per chiamare un compagno toccalo; in difesa usa i pulsanti rossi in basso.":
 		"<b>Comandi touch</b>. Trascina indietro e rilascia per lanciare. Tocca un compagno per chiamarlo.",
 	"Nella prima partita trovi 16 Primi passi. Leggi a gioco fermo, poi segui la barra sotto il campo.":
@@ -77,7 +77,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"<b>Marcatura</b> (pulsante in basso a sinistra, tasto F): <i>contenimento</i> = dietro all’uomo, protegge il profondo; <i>anticipo</i> = davanti all’uomo, toglie i passaggi corti ma rischia sui lanci lunghi (anello arancione).":
 		"<b>Marcatura</b>. Il contenimento protegge il profondo. L’anticipo copre i passaggi corti e rischia sui lanci lunghi.",
 	"Se sbagli, riprovi senza subire mete. Per le prove difensive guidi tu un difensore. Alla fine riparte la partita con le tue impostazioni.":
-		"Apri <b>Allenamento</b> (in alto nel menu iniziale) per provare le azioni senza modificare la Carriera.",
+		"Per giocare senza modificare la Carriera scegli <b>Partita veloce</b>.",
 	"<b>Difesa manuale</b>: guidi un difensore con l’anello azzurro (trascina il dito, o frecce e stick); se non tocchi nulla marca da solo. Tocca un altro difensore per passare a lui (Tab o Q). Quando l’avversario lancia il controllo passa al difensore che arriva prima al punto d’arrivo. Handblock e tuffo stanno sui due pulsanti rossi.":
 		"<b>Difesa manuale</b>. Trascina il difensore cerchiato. Tocca un altro difensore per selezionarlo. Se lo lasci, marca da solo.",
 	"Le conferme (acquisti, miglioramenti, assunzioni) si annullano con «Annulla», Esc o un tocco fuori.":
@@ -96,7 +96,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"Servono internet e la partita va finita: abbandonare o chiudere il gioco conta come sconfitta.":
 		"Per giocare online serve una connessione a internet. Se abbandoni o chiudi il gioco prima della meta decisiva, la sfida conta come <b>sconfitta</b> e puoi perdere punti in classifica.",
 	"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b>, <b>Torneo</b> e <b>Ultimate Team</b> (carte). Guida, Guida passo passo, Audio e Impostazioni stanno in «Altro», in alto a destra.":
-		"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b>, <b>Torneo</b> e <b>Ultimate Team</b> (carte). Guida e Allenamento sono in alto; le Impostazioni stanno in «Altro», in alto a destra: la Guida passo passo si apre dalla Guida, la musica si regola nelle Impostazioni.",
+		"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b>, <b>Torneo</b> e <b>Ultimate Team</b> (carte). La Guida è in alto; le Impostazioni stanno in «Altro», in alto a destra: la Guida passo passo si apre dalla Guida, la musica si regola nelle Impostazioni.",
 	"Il pulsante «Questa settimana» apre l’elenco di ciò che serve adesso (il numero dice quante cose ci sono): ogni riga porta alla schermata giusta. «Consiglio» apre un suggerimento; «Un altro» passa al seguente.":
 		"In «Questa settimana» leggi notizie e avvisi e rispondi alle decisioni. Tocca un’attività per aprire la relativa schermata. «Consiglio» apre un suggerimento.",
 	"<b>Posta</b>: solo ciò che chiede un’azione. «Da decidere» (offerte, ritiri, cessioni, panchine e scambi) e «Avvisi» (infortuni, addii, conti, stanchezza): una riga ciascuno con il suo pulsante, il testo intero al tocco; gli avvisi letti passano nell’Archivio dopo la partita. Crescite, rientri, traguardi e mercato sono nella scheda <b>Notizie</b>, riassunti in «Questa settimana»; non accendono la campanella.":
@@ -182,7 +182,6 @@ static func _tabella() -> Dictionary:
 		_sostituisci(t["guida"])
 		_sostituisci(t["passi"])
 		t["guida"][2]["v"].append({"x": "<b>Anticipo nel Torneo</b>. Trascina il difensore e, con un altro dito, tocca Anticipo. Senza direzione o durante il recupero il comando non è disponibile. Marcatura cambia la tattica."})
-		t["guida"][0]["v"][7]["s"].append({"x": "Apri <b>Allenamento</b> (in alto nel menu iniziale) per provare le azioni senza modificare la Carriera."})
 		t["guida"][5]["v"].append(LEGENDA_CARRIERA)
 		t["guida"][5]["v"].append(GUIDA_MIXED)
 		t["tutorial"][4]["les"].append(LEZIONE_MIXED)

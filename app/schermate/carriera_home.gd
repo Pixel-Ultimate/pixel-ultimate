@@ -130,7 +130,6 @@ func _avanti(sv: StatoCarriera, sospesa: bool) -> void:
 			PartitaApp.carriera_attiva = true
 			PartitaApp.riprendi_carriera = sospesa
 			PartitaApp.veloce = {}
-			PartitaApp.allenamento_cfg = {}
 			PartitaApp.torneo_attivo = false
 			PartitaApp.misura = false
 			PartitaApp.livello_stadio = -1
