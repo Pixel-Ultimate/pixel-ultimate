@@ -166,7 +166,8 @@ func occasione_anticipo() -> bool:
 		if verso_disco.length() < Intercetti.LANE_END + 1.0:
 			return false
 		var spazio: Vector2 = futuro + verso_disco.normalized() - origine
-		return spazio.dot(asse) > 0.9 and spazio.distance_to(asse * clampf(spazio.dot(asse), 0.0, vmax * ANTICIPO_PASSO)) <= 0.85
+		var delta: Vector2 = spazio - asse * clampf(spazio.dot(asse), 0.0, vmax * ANTICIPO_PASSO)
+		return spazio.dot(asse) > 0.9 and MathJs.hypot(delta.x, delta.y) <= 0.85
 
 	return not s.intercetti.prevedi_anticipo(g.flight, q, asse * vmax, ANTICIPO_PASSO).is_empty()
 

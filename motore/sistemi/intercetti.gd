@@ -123,7 +123,7 @@ func prevedi_anticipo(f: Dictionary, q: GiocatoreSim, velocita: Vector2, durata:
 			continue
 		if distanza <= r:
 			return {"diretto": true}
-		if bersaglio.distance_to(origine) <= r + EXTRA_TUFFO:
+		if MathJs.hypot(bersaglio.x - origine.x, bersaglio.y - origine.y) <= r + EXTRA_TUFFO:
 			continue
 		minimo = distanza
 		esito = {"diretto": false, "dt": dt, "tempo": tempo, "precisione": 1.0 - (distanza - r) / EXTRA_TUFFO}
