@@ -56,6 +56,12 @@ func richiedi(metodo: String, url: String, _intestazioni: PackedStringArray, cor
 			_scrivi(percorso, dati)
 			return _ok(dati)
 		"PATCH":
+			# Verifica tutti i percorsi prima di applicare qualsiasi modifica.
+			for chiave in dati:
+				var destinazione: String = percorso.path_join(String(chiave))
+				for prefisso in rifiuta:
+					if destinazione.begins_with(prefisso):
+						return {"rete": true, "status": 403, "testo": "{\"error\":\"Permission denied\"}"}
 			var n: Variant = _nodo(percorso)
 			var d: Dictionary = (n as Dictionary).duplicate(true) if n is Dictionary else {}
 			for k in dati:
