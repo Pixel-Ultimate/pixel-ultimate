@@ -30,22 +30,29 @@ func test_anticipo_torneo_blocca_la_direzione_e_poi_restituisce_il_controllo() -
 	ok("il comando fuori dal torneo non avvia l'anticipo", not sim.ia_def.in_anticipo(p))
 
 	g.opt["difesa_torneo"] = true
+	p.st = 14.0
+	ses.comando("pulsante_difesa", [true])
+	ok("senza energia non parte", not sim.ia_def.in_anticipo(p) and p.st == 14.0)
+	p.st = 100.0
 	ses.comando("pulsante_difesa", [true])
 	ok("il comando in torneo avvia l'anticipo sul difensore selezionato", sim.ia_def.in_anticipo(p))
+	ses.comando("pulsante_difesa", [true])
+	vicino("energia pagata una volta sola", 85.0, p.st)
 	sim.ia_def.auto_ctrl()
 	ok("il controllo automatico rispetta la selezione durante l'anticipo", g.ctrl == p)
 	ses.comando("dir_difesa", [-1.0, 0.0])
 	for i in 6:
 		sim.ia_def.update_defenders(1.0 / 60.0)
 	ok("invertire il comando durante il passo non inverte il movimento", p.x > 50.0 and p.vx > 0.0)
-	for i in 10:
+	vicino("scatto a velocità piena", 2.3 * sim.mov.vmax_of(p), p.vx)
+	for i in 16:
 		sim.ia_def.update_defenders(1.0 / 60.0)
 	ok("durante il recupero il passo non può più intercettare né ripartire", not sim.ia_def.in_anticipo(p) and not sim.ia_def.anticipo_pronto())
-	for i in 24:
+	vicino("distanza dello scatto", 50.0 + 0.35 * 2.3 * sim.mov.vmax_of(p), p.x)
+	for i in 34:
 		sim.ia_def.update_defenders(1.0 / 60.0)
-	ok("a 0,67 s il difensore è ancora sbilanciato", not sim.ia_def.anticipo_pronto())
-	for i in 4:
-		sim.ia_def.update_defenders(1.0 / 60.0)
+	ok("a 0,93 s il difensore è ancora sbilanciato", not sim.ia_def.anticipo_pronto())
+	sim.ia_def.update_defenders(1.0 / 60.0)
 	ok("dopo il recupero si può anticipare di nuovo", sim.ia_def.anticipo_pronto())
 	ses.comando("dir_difesa", [1.0, 0.0])
 	sim.ia_def.update_defenders(1.0 / 60.0)
@@ -131,7 +138,7 @@ func test_duello_manualita_e_rilascio() -> void:
 	uomo.vy = 0.0
 	ok("nessun suggerimento sul ricevitore fermo", not sim.ia_def.occasione_anticipo())
 	uomo.vy = 6.0
-	g.flight = {"team": 1, "sx": 40.0, "sy": 18.0, "tx": 60.0, "ty": 18.0, "cx": 0.0, "cy": 0.0, "t": 0.4, "T": 1.0, "e": 1.0, "H": 0.1}
+	g.flight = {"team": 1, "sx": 40.0, "sy": 18.0, "tx": 60.0, "ty": 18.0, "cx": 0.0, "cy": 0.0, "t": 0.50, "T": 1.0, "e": 1.0, "H": 0.1}
 	ses.comando("dir_difesa", [1.0, 0.0])
 	ok("disco basso intercettabile durante il passo", sim.ia_def.occasione_anticipo())
 	g.flight["H"] = 4.0
@@ -254,3 +261,64 @@ func test_salta_solo_tutorial_anticipo() -> void:
 		ok("conserva gli altri consigli senza duplicati", consigli.size() == 4 and consigli.has("def"))
 		var guida := HudPartita.GuidaAnticipo.new(consigli)
 		ok("nessun indizio dopo il salto", HudPartita.GuidaAnticipo.completata(consigli) and not guida.mostra(true, 0))
+
+		HudPartita.GuidaAnticipo.ripeti(consigli)
+		ok("ripeti conserva gli altri consigli", consigli == ["def"] and HudPartita.GuidaAnticipo.new(consigli).mostra(true, 0))
+
+
+func test_scatto_e_secondo_tocco_sul_campo() -> void:
+	for caso in ["diretto", "verde", "presto", "scaduto", "lontano", "alto", "opposto"]:
+		_prova_scatto(caso)
+
+
+func _prova_scatto(caso: String) -> void:
+	var sim := MatchSim.new()
+	sim.rng = Rng.new(7)
+	sim.prep.prepara_test(GenerazioneRose.make_roster(60, "scatto-A"), GenerazioneRose.make_roster(60, "scatto-B"), {"rec": 1, "lvl": 1})
+	var ses := SessioneMotore.new(sim)
+	var g := sim.g
+	var q: GiocatoreSim = sim.t[0][1]
+	g.mode = "play"
+	g.poss = 1
+	g.auto = false
+	g.opt["def"] = 1
+	g.opt["difesa_torneo"] = true
+	g.pull = null
+	g.walk = null
+	g.freeze = 0.0
+	g.scheme_open = false
+	g.holder = null
+	g.ctrl = q
+	g.k = Punto.K_DEF
+	q.x = 50.0
+	q.y = 18.0
+	q.st = 100.0
+	ses.comando("dir_difesa", [-1.0 if caso == "opposto" else 1.0, 0.0])
+	ses.comando("pulsante_difesa", [true])
+	var v: float = sim.mov.vmax_of(q) * IaDifesa.ANTICIPO_VELOCITA
+	var scarto := 0.25 if caso == "diretto" else (5.0 if caso == "lontano" else 1.4)
+	# Disco in diagonale rispetto alla corsa, distanza minima dopo 0,25 s.
+	var f := {"team": 1, "thrower": sim.t[1][0], "intended": null, "cat": "",
+		"sx": 50.0 - 0.25 * v + scarto, "sy": 8.0, "tx": 50.0 + 0.75 * v + scarto, "ty": 28.0,
+		"cx": 0.0, "cy": 0.0, "t": 0.25, "T": 1.0, "e": 1.0, "H": 4.0 if caso == "alto" else 0.1}
+	g.flight = f
+	sim.punto._tuffo_anticipo()
+	var atteso: bool = caso in ["verde", "presto", "scaduto"]
+	ok("cerchio solo sul quasi intercetto: " + caso, (g.dive_win != null) == atteso)
+	if g.dive_win != null:
+		var w: Dictionary = g.dive_win
+		if caso != "scaduto":
+			w["t"] = w["tp"] if caso == "verde" else 0.0
+			ses.comando("pulsante_difesa", [true])
+			w["t"] = w["tp"]
+			ses.comando("pulsante_difesa", [true])
+			ok("conta solo il primo tocco: " + caso, (w["color"] == "green") == (caso == "verde"))
+		vicino("il tuffo non paga un altro scatto", 85.0, q.st)
+	f["t"] = 0.5
+	q.x += v * 0.25 * (-1.0 if caso == "opposto" else 1.0)
+	var pt := sim.lanci.flight_at(f, 0.5)
+	var preso := sim.intercetti.verifica_anticipo(f, pt, sim.intercetti.disc_z(f, 0.5))
+	ok("intercetto sul campo: " + caso, preso == (caso in ["diretto", "verde"]) and g.mode == "play" and g.dive_win == null)
+	if caso == "presto":
+		ok("il difensore cade e il volo continua", q.dv != null and g.flight != null)
+	ses.chiudi()

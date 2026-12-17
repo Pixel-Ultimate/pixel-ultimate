@@ -58,6 +58,14 @@ func test_filtro_e_ordine() -> void:
 	await albero.process_frame
 	var scheda: FinestraGiocatore = s.find_child("scheda_mercato", true, false) as FinestraGiocatore
 	ok("«Dettagli» apre una scheda con il rapporto e l’osservazione", scheda != null and scheda.find_child("rapporto_mercato", true, false) != null and scheda.find_child("osserva", true, false) != null)
+	var rapporto := scheda.find_child("rapporto_mercato", true, false) as Control
+	var attributi := scheda.find_child("attributi_mercato", true, false) as Control
+	ok("all'apertura si legge il rapporto", rapporto.visible and not attributi.visible)
+	(scheda.find_child("mostra_attributi", true, false) as Button).pressed.emit()
+	await albero.process_frame
+	ok("gli attributi hanno una pagina dedicata", attributi.visible and not rapporto.visible)
+	(scheda.find_child("mostra_rapporto", true, false) as Button).pressed.emit()
+	ok("si può tornare al rapporto", rapporto.visible and not attributi.visible)
 	(scheda.find_child("chiudi_scheda", true, false) as Button).pressed.emit()
 	ok("chiudendo la scheda resta visibile la carta in mercato", not s.finestra_aperta() and s.find_child("dettagli", true, false) != null)
 	s.queue_free()

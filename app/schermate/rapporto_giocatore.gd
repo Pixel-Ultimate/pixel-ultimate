@@ -80,14 +80,14 @@ static func righe_osservatore(sv: StatoCarriera, o: Dictionary) -> Array:
 
 
 ## PWA: compareHTML(a,b,la,lb). Statistiche una per una con la differenza, poi stipendio e valore. `stretto`: dentro una carta del mercato.
-static func confronto(a: Dictionary, b: Dictionary, nome_a: String, nome_b: String, stretto: bool = false) -> GridContainer:
+static func confronto(a: Dictionary, b: Dictionary, nome_a: String, nome_b: String, stretto: bool = false, dimensione: int = 16) -> GridContainer:
 	var g: GridContainer = GridContainer.new()
 	g.name = "confronto"
 	g.columns = 4
 	g.add_theme_constant_override("h_separation", 6 if stretto else 16)
 	g.add_theme_constant_override("v_separation", 1)
 	var cella: Callable = func(testo: String, colore: Color, destra: bool, nome_proprio: bool = false) -> void:
-		var l: Label = TemaPixel.etichetta(testo, 13 if stretto else 16, colore)
+		var l: Label = TemaPixel.etichetta(testo, 13 if stretto else dimensione, colore)
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 		if nome_proprio:
 			l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -97,7 +97,7 @@ static func confronto(a: Dictionary, b: Dictionary, nome_a: String, nome_b: Stri
 	var lungo: int = 12 if stretto else 14
 	# Il nome nell'intestazione non si taglia a meta' parola: se non ci sta va su due righe all'ultimo spazio («Baraldi» / «F.»); solo se non basta si accorcia.
 	var taglia: Callable = func(s: String) -> String:
-		if s.length() <= lungo:
+		if dimensione > 16 or s.length() <= lungo:
 			return s
 		var i: int = s.rfind(" ")
 		if i > 0 and i <= lungo and s.length() - i - 1 <= lungo:

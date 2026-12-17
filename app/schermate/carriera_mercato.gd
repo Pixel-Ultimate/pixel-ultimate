@@ -338,14 +338,31 @@ func _scheda_giocatore(sv: StatoCarriera, m: Dictionary) -> void:
 		var tratto := RapportoGiocatore.riga(Tratti.TRAITS[o["trait"]][0], TemaPixel.ACCENT)
 		tratto.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		azioni.add_child(tratto)
-	var sezioni: GridContainer = GridContainer.new()
-	sezioni.columns = 2 if area.size.x >= 665.0 else 1
-	sezioni.add_theme_constant_override("h_separation", 8)
-	sezioni.add_theme_constant_override("v_separation", 6)
-	f.corpo.add_child(sezioni)
+	# Una sola sezione per volta, con tutto lo spazio per le colonne dei valori.
+	var barra := HBoxContainer.new()
+	f.corpo.add_child(barra)
 	var dettagli: Control = PezziMercato.dettagli(sv, m)
-	sezioni.add_child(dettagli)
-	sezioni.add_child(PezziMercato.confronto(sv, o))
+	var confronto: Control = PezziMercato.confronto(sv, o)
+	f.corpo.add_child(dettagli)
+	confronto.name = "attributi_mercato"
+	f.corpo.add_child(confronto)
+	confronto.hide()
+	var rapporto := TemaPixel.pulsante("Rapporto dell’osservatore", "acceso")
+	var attributi := TemaPixel.pulsante("Attributi", "sec")
+	rapporto.name = "mostra_rapporto"
+	attributi.name = "mostra_attributi"
+	for b in [rapporto, attributi]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.custom_minimum_size.y = 36
+		b.add_theme_font_size_override("font_size", 18)
+		barra.add_child(b)
+		b.pressed.connect(func() -> void:
+			dettagli.visible = b == rapporto
+			confronto.visible = b == attributi
+			for tasto in [rapporto, attributi]:
+				TemaPixel.stile_pulsante(tasto, "acceso" if b == tasto else "sec")
+				tasto.add_theme_font_size_override("font_size", 18))
 	var osserva: Button = dettagli.find_child("osserva", true, false) as Button
 	osserva.pressed.connect(func() -> void:
 		if Mercato.scout_player(sv, o):

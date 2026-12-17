@@ -87,13 +87,22 @@ func test_giro_della_carriera() -> void:
 	squadra.queue_free()
 	var allenatore: Control = _scena("res://app/schermate/carriera_allenatore.tscn")
 	await albero.process_frame
-	ok("la schermata dell'allenatore ha nome, cognome, dodici volti, le quattro difficolta' e «Inizia la carriera»", allenatore.find_children("*", "LineEdit", true, false).size() == 2 and allenatore.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.tooltip_text.begins_with("Volto ")).size() == 12 and ["Facile", "Medio", "Difficile", "Estrema"].all(func(n: String) -> bool: return _pulsanti(allenatore).has(n)) and _pulsanti(allenatore).has("Inizia la carriera"), "; ".join(_pulsanti(allenatore)))
+	ok("la schermata dell'allenatore ha nome, cognome, dodici volti, le cinque difficolta' e «Inizia la carriera»", allenatore.find_children("*", "LineEdit", true, false).size() == 2 and allenatore.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.tooltip_text.begins_with("Volto ")).size() == 12 and ["Facile", "Medio", "Difficile", "Estrema", "Dinamica"].all(func(n: String) -> bool: return _pulsanti(allenatore).has(n)) and _pulsanti(allenatore).has("Inizia la carriera"), "; ".join(_pulsanti(allenatore)))
 	(allenatore.find_children("*", "LineEdit", true, false)[0] as LineEdit).text_changed.emit("Gino")
 	(allenatore.find_children("*", "LineEdit", true, false)[1] as LineEdit).text_changed.emit("Pilota")
+	_premi(allenatore, "Dinamica")
+	await albero.process_frame
+	ok("la descrizione è chiusa anche per Dinamica", allenatore.find_child("spiegazione_difficolta", true, false) == null)
+	(allenatore.find_child("dettagli_difficolta", true, false) as Button).pressed.emit()
+	await albero.process_frame
+	ok("la freccia apre i dettagli del livello selezionato", _testi(allenatore).has(Forza.CAR_DIFF["dyn"]["txt"]))
 	_premi(allenatore, "Difficile")
 	await albero.process_frame
 	ok("scegliere la difficolta' ne mostra la spiegazione", _testi(allenatore).any(func(x: String) -> bool: return x.begins_with("Allenamenti una volta ogni 2 partite")), "; ".join(_testi(allenatore)))
 	CarrieraApp.slot = 2
+	(allenatore.find_child("dettagli_difficolta", true, false) as Button).pressed.emit()
+	await albero.process_frame
+	ok("chiudere i dettagli conserva la scelta", allenatore.find_child("spiegazione_difficolta", true, false) == null and SchermataCarrieraAllenatore.bozza["diff"] == "hard")
 	_premi(allenatore, "Inizia la carriera")
 	for i in 300:
 		if CarrieraApp.attiva():
@@ -215,7 +224,13 @@ func test_rosa_e_decisioni() -> void:
 	uguale("nella vista a carte c'e' una carta per giocatore", sv.squad.size(), quante.size())
 	var panchina: int = sv.squad.find_custom(func(p: Dictionary) -> bool: return not (sv.d["lineO"] as Array).has(p["full"]))
 	var carta_panchina: Control = carte.find_child("carta%d" % panchina, true, false)
+	await albero.process_frame
+	var elenco_carte := carte.find_child("scorrimento_rosa", true, false) as ScrollContainer
+	elenco_carte.scroll_vertical = 80
+	var quota_carte := elenco_carte.scroll_vertical
 	(carta_panchina.find_child("lineO", true, false) as Button).pressed.emit()
+	await albero.process_frame
+	ok("il cambio ATT mantiene carte e posizione", is_instance_valid(carta_panchina) and elenco_carte == carte.find_child("scorrimento_rosa", true, false) and elenco_carte.scroll_vertical == quota_carte)
 	ok("si può aggiungere un ottavo giocatore dalle carte", (sv.d["lineO"] as Array).size() == 8 and _testi(carte).has(TestataRosa.avviso_eccesso(sv)))
 	RosaLinee.fix_lines(sv)
 	uguale("la selezione resta intera ma la partita schiera sette giocatori", [8, 7], [(sv.d["lineO"] as Array).size(), RosaLinee.match_line(sv, "lineO").size()])
@@ -249,6 +264,14 @@ func test_rosa_e_decisioni() -> void:
 			break
 		await albero.process_frame
 	uguale("una riga per giocatore, col pulsante della linea d'attacco", sv.squad.size(), righe)
+	await albero.process_frame
+	var elenco_tabella := rosa.find_child("scorrimento_rosa", true, false) as ScrollContainer
+	elenco_tabella.scroll_vertical = 80
+	var quota_tabella := elenco_tabella.scroll_vertical
+	_premi(rosa, "DIF")
+	await albero.process_frame
+	ok("il cambio DIF conserva la tabella e la posizione", elenco_tabella == rosa.find_child("scorrimento_rosa", true, false) and elenco_tabella.scroll_vertical == quota_tabella)
+	_premi(rosa, "DIF")
 	var cambi: Button = rosa.find_child("cambi_intelligenti", true, false) as Button
 	var prima: bool = Js.vero(sv.d.get("autoSub"))
 	cambi.pressed.emit()
@@ -351,6 +374,10 @@ func test_rosa_e_decisioni() -> void:
 	_premi(club, "Generale")
 	await albero.process_frame
 	ok("Generale mostra saldo, tifosi, reputazione, morale e affiatamento", ["Tifosi", "Reputazione", "Morale", "Affiatamento"].all(func(n: String) -> bool: return club.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == n)))
+	(club.find_child("info_soc", true, false) as Button).pressed.emit()
+	await albero.process_frame
+	ok("i conti si aprono sotto il saldo", club.find_child("info_conti", true, false) != null and _testi(club).has("Saldo"))
+	(club.find_child("info_soc", true, false) as Button).pressed.emit()
 	SchermataCarrieraClub.scheda = "man"
 	club.queue_free()
 	await albero.process_frame
@@ -434,6 +461,7 @@ func test_rosa_e_decisioni() -> void:
 	var camp: Control = _scena("res://app/schermate/carriera_campionato.tscn")
 	await albero.process_frame
 	ok("il campionato mostra le tre serie, il calendario e le statistiche", _pulsanti(camp).has("Serie A (tua)") != _pulsanti(camp).has("Serie A") and (_pulsanti(camp).has("Serie C") or _pulsanti(camp).has("Serie C (tua)")) and _pulsanti(camp).has("Calendario") and _pulsanti(camp).has("Statistiche"))
+	ok("tre posizioni sul podio", camp.find_children("podio_*", "Label", true, false).size() == 3)
 	ok("la classifica ha una riga per ogni squadra della serie", (sv.d["mem"][sv.sr] as Array).all(func(n: String) -> bool: return _testi(camp).has(n)) and camp.find_child("mia", true, false) != null)
 	ok("in cima ci sono il campionato e la coppa europea, chiusa finche' non ci si qualifica", camp.find_child("competizione_camp", true, false) != null and (camp.find_child("competizione_eu", true, false) as Button).disabled == not Js.vero(sv.d.get("euUnlocked")))
 	camp.set("_serie", "B")

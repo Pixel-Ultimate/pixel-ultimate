@@ -24,6 +24,9 @@ var _marcatura: Button
 var _salta_dif: Button
 const FRECCE_ANTICIPO: String = "<path d='M4 23L13 14 4 5M16 23L25 14 16 5' transform='translate(2 2)'/>"
 var _guida_anticipo: GuidaAnticipo
+var _suggerimenti_anticipo := false
+var _inizio_guida := -1
+var _guida_manuale := false
 var _nome_anticipo: Label
 var _leva: LevaDifesa
 var _tuffo: PulsanteGioco
@@ -66,10 +69,7 @@ func _ready() -> void:
 	var torneo: bool = ses.sim.g.opt.get("difesa_torneo", false)
 	_tuffo = _gioco("Anticipo" if torneo else "Tuffo", FRECCE_ANTICIPO if torneo else PulsanteGioco.TUFFO, Color("#18569f") if torneo else PulsanteGioco.ROSSO, tb, "hammer", posti, func() -> void: ses.comando("pulsante_difesa", [true]))
 	if torneo:
-		if imp != null and bool(imp.ottieni("suggerimenti")) and not PrimiPassi.spento:
-			_guida_anticipo = GuidaAnticipo.new(PrimiPassi.consigli)
-			if _guida_anticipo.finita():
-				_guida_anticipo = null
+		_suggerimenti_anticipo = imp != null and bool(imp.ottieni("suggerimenti"))
 		_tuffo.colore_attivo = Color("#63e6ff")
 		var nome: Label = TemaPixel.etichetta("Anticipa", 13)
 		_nome_anticipo = nome
@@ -241,6 +241,10 @@ func su_scatto(pos: Vector2) -> bool:
 func tocco_anticipo(pos: Vector2) -> bool:
 	if not ses.sim.g.opt.get("difesa_torneo", false) or not _tuffo.is_visible_in_tree() or not _tuffo.get_global_rect().has_point(pos):
 		return false
+	var g: StatoPartita = ses.sim.g
+	if g.dive_win == null and g.ctrl != null and g.ctrl.st < IaDifesa.ANTICIPO_COSTO and not ses.sim.ia_def.recupero_anticipo():
+		ses.sim.ganci.emetti("toast", ["Energia insufficiente", 0])
+		return true
 	if not ses.sim.ia_def.anticipo_pronto() and not ses.sim.ia_def.recupero_anticipo() and ses.sim.g.cdir == null:
 		ses.sim.ganci.emetti("toast", ["Indica la direzione con il joystick", 0])
 		return true
@@ -309,20 +313,32 @@ func aggiorna() -> void:
 	if g.opt.get("difesa_torneo", false):
 		_tuffo.visible = visibile and not in_scena and difesa and man and not g.auto and g.skip != true
 		var disponibile: bool = _tuffo.visible and not chiuso and s.ia_def.anticipo_pronto()
-		tuffo_pronto = false
+		var tuffo: bool = tuffo_pronto and g.dive_win.get("anticipo", false)
+		tuffo_pronto = tuffo
+		if g.ctrl != null:
+			_tuffo.anello(g.ctrl.st / 100.0, SegniGiocatore.colore_barra(g.ctrl.st))
+		var manuale: bool = g.opt.get("guida_anticipo", false)
+		if manuale != _guida_manuale:
+			_guida_manuale = manuale
+			_guida_anticipo = null
+		if (_guida_manuale or (_suggerimenti_anticipo and not PrimiPassi.spento)) and _guida_anticipo == null and not GuidaAnticipo.completata(PrimiPassi.consigli):
+			_guida_anticipo = GuidaAnticipo.new(PrimiPassi.consigli)
+			_inizio_guida = -1
 		if _guida_anticipo != null and _guida_anticipo.visti < GuidaAnticipo.ID.size() and GuidaAnticipo.completata(PrimiPassi.consigli):
 			_guida_anticipo = null
-		if _guida_anticipo != null and not PrimiPassi.spento:
+		if _guida_anticipo != null and (_guida_manuale or not PrimiPassi.spento):
+			if _inizio_guida < 0 and _tuffo.visible and not chiuso and g.walk == null and g.freeze <= 0.0:
+				_inizio_guida = Time.get_ticks_msec()
 			var prima: int = _guida_anticipo.visti
-			tuffo_pronto = _guida_anticipo.mostra(disponibile and s.ia_def.occasione_anticipo(), Time.get_ticks_msec())
+			tuffo_pronto = _guida_anticipo.mostra(disponibile and s.ia_def.occasione_anticipo(), Time.get_ticks_msec()) or tuffo
 			if _guida_anticipo.visti > prima:
 				PrimiPassi.consigli.append(GuidaAnticipo.ID[prima])
 				PrimiPassi.salva()
 			if _guida_anticipo.finita():
 				_guida_anticipo = null
-		_tuffo.modulate = Color.WHITE if disponibile else Color("#999999")
+		_tuffo.modulate = Color.WHITE if disponibile or tuffo else Color("#999999")
 		if _nome_anticipo != null:
-			var testo: String = "ORA" if tuffo_pronto else "Anticipa"
+			var testo: String = "TUFFO" if tuffo else ("ORA" if tuffo_pronto else "Anticipa")
 			if _nome_anticipo.text != testo:
 				_nome_anticipo.text = testo
 		if _leva != null:
@@ -348,6 +364,16 @@ func aggiorna() -> void:
 		hint = "Pull avversario tra %d" % maxi(1, ceili(g.ready_t))
 	if g.mode == "play" and g.holder != null and g.flight == null and g.walk != null and not Js.vero(g.walk.get("line")):
 		hint = "Si raccoglie il disco"
+	if hint == "" and _guida_anticipo != null and _inizio_guida >= 0 and _tuffo.visible and not chiuso and (_guida_manuale or not PrimiPassi.spento):
+		var trascorso := Time.get_ticks_msec() - _inizio_guida
+		if g.dive_win != null:
+			hint = "Premi TUFFO sul verde"
+		elif trascorso < 3000:
+			hint = "Punta e premi Anticipa"
+		elif trascorso < 5500:
+			hint = "Scatto: −15 energia"
+		elif trascorso < 8200:
+			hint = "Cerchio? Tuffo sul verde"
 	_hint.visible = visibile and hint != ""
 	_hint.text = hint
 	var h: GiocatoreSim = g.holder
@@ -377,6 +403,10 @@ class GuidaAnticipo:
 
 	static func completata(consigli: Array) -> bool:
 		return consigli.has(ID.back())
+
+	static func ripeti(consigli: Array) -> void:
+		for id in ID:
+			consigli.erase(id)
 
 	static func salta(consigli: Array) -> void:
 		for id in ID:

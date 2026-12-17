@@ -138,7 +138,11 @@ func prendi_vicino(wx: float, wy: float) -> bool:
 ## PWA: aimDown dei pulsanti in difesa: a sinistra il tuffo (hammer), a destra l'handblock; il tempismo decide la qualita'. In difesa automatica vale qualsiasi tasto per il tuffo.
 func pulsante_difesa(hammer: bool) -> void:
 	if hammer and g.opt.get("difesa_torneo", false):
-		s.ia_def.avvia_anticipo()
+		if g.dive_win != null and g.dive_win.get("anticipo", false):
+			if g.paused != true and not g.scheme_open and in_defense() and s.defman() and not g.auto and g.skip != true:
+				s.punto.dive_tap()
+		else:
+			s.ia_def.avvia_anticipo()
 		return
 	var w: Variant = g.dive_win
 	if w != null and not w["done"] and (hammer or not s.defman()):

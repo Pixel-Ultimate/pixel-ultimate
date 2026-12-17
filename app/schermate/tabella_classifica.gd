@@ -3,6 +3,8 @@ extends GridContainer
 ## La classifica come nel web (PWA: table.rt, righe .me, .up, .dn, .pi): una riga sottile sotto ogni squadra, il filo colorato a sinistra per le zone e la
 ## propria riga evidenziata. Le righe si disegnano dietro le celle.
 
+const PODIO := [Color("#ffda64"), Color("#d5e0ef"), Color("#eca373")]
+
 var _righe: Array = []   # per ogni squadra: {barra, mia}
 
 
@@ -24,7 +26,7 @@ func riga(posto: int, club: String, forza: int, valori: Array, barra: Color, mia
 	if mia:
 		r.name = "mia"
 	if posto > 0:   # le tabelle americane ed europee non numerano le righe (PWA: usRow)
-		r.add_child(_scritta("%d." % posto, 17, TemaPixel.INK))
+		r.add_child(_posizione(posto, TemaPixel.INK))
 	r.add_child(StemmaClub.new(club, 15))
 	var nome: Label = _scritta(club, 17, TemaPixel.INK)
 	nome.name = "nome"
@@ -44,7 +46,7 @@ func riga_ranking(posto: int, club: String, colore: Color, celle: Array, mia: bo
 	r.add_theme_constant_override("separation", 6)
 	if mia:
 		r.name = "mia"
-	r.add_child(_scritta("%d." % posto, 17, colore))
+	r.add_child(_posizione(posto, colore))
 	r.add_child(StemmaClub.new(club, 15))
 	var nome: Label = _scritta(club, 17, colore)
 	nome.name = "nome"
@@ -53,6 +55,17 @@ func riga_ranking(posto: int, club: String, colore: Color, celle: Array, mia: bo
 	for x in celle:
 		_cella(_scritta(str(x[0]), 17, x[1]), false)
 	_righe.append({"barra": Color.TRANSPARENT, "mia": mia})
+
+
+static func _posizione(posto: int, colore: Color) -> Label:
+	var podio := posto >= 1 and posto <= PODIO.size()
+	var l := _scritta(str(posto) if podio else "%d." % posto, 17, Color("#15243a") if podio else colore)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size.x = 24
+	if podio:
+		l.name = "podio_%d" % posto
+		l.add_theme_stylebox_override("normal", TemaPixel.riquadro(PODIO[posto - 1], Color("#15243a"), 1, Vector2(2, 0)))
+	return l
 
 
 static func _scritta(testo: String, dimensione: int, colore: Color) -> Label:

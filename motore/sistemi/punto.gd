@@ -202,9 +202,14 @@ func update(dt: float) -> void:
 	g.k = g.k + (kt - g.k) * (1.0 - MathJs.exp(-dt * 3.0)) if g.k != 0.0 else kt   # il cambio di velocita' e' graduale
 	if g.slow_tail > 0.0:
 		g.slow_tail -= dtr
+	if g.opt.get("difesa_torneo", false):
+		_tuffo_anticipo()
 	g.dive_scene = g.dive_win != null or g.slow_tail > 0.0
 	var st: float = SLOW_K if g.dive_scene else 1.0
-	g.slow_k = g.slow_k + (st - g.slow_k) * (1.0 - MathJs.exp(-dtr * 10.0))
+	if g.dive_win != null and g.dive_win.get("anticipo", false):
+		g.slow_k = g.dive_win["scala"]
+	else:
+		g.slow_k = g.slow_k + (st - g.slow_k) * (1.0 - MathJs.exp(-dtr * 10.0))
 	if Superpoteri._n(g.dive_cool) > 0.0:
 		g.dive_cool -= dtr
 	for team in t:
@@ -373,10 +378,37 @@ func dive_candidate(f: Dictionary) -> Variant:
 	return best
 
 
-## PWA: diveOffer(dtr). Il momento del tuffo a tempo: compare il cerchio quando il disco sta per arrivare vicino a un tuo difensore.
+## Torneo: una sola previsione per lancio, anche se lo scatto precede il rilascio.
+func _tuffo_anticipo() -> void:
+	var f: Variant = g.flight
+	var q: GiocatoreSim = g.ctrl
+	if f == null or q == null or g.auto or g.skip == true or not s.defman() or not s.ia_def.impegnato(q):
+		if g.dive_win != null and g.dive_win.get("anticipo", false):
+			g.dive_win = null
+		return
+	if f["team"] != 1 or f.has("anticipo") or not s.ia_def.in_anticipo(q):
+		return
+	f["anticipo"] = q
+	f["fine_scatto"] = f["t"] + s.ia_def.residuo_scatto() * s.eroi.velocita_disco(f)
+	var previsione := s.intercetti.prevedi_anticipo(f, q, s.ia_def.velocita_scatto(q), s.ia_def.residuo_scatto())
+	if previsione.is_empty() or previsione["diretto"] or previsione["dt"] < 0.12:
+		return
+	# Il cerchio segue il volo, anche se cambia la velocità del gioco.
+	var durata: float = previsione["tempo"] - f["t"]
+	var difesa := clampf(s.atl.ath_stat(q, "dif") / 100.0, 0.0, 1.0)
+	var verde: float = 0.09 + 0.065 * difesa + 0.065 * previsione["precisione"]
+	g.dive_win = {
+		"anticipo": true, "p": q, "inizio": f["t"], "contatto": previsione["tempo"],
+		"scala": clampf(previsione["dt"] / (0.54 * (g.k if g.k > 0.0 else K_DEF)), 0.25, 0.72),
+		"t": 0.0, "W": durata, "tp": durata * 0.74, "tol": durata * verde / 0.4,
+		"done": false, "color": null
+	}
+
+
+## PWA: diveOffer(dtr). Cerchio standard vicino al punto di arrivo.
 func dive_offer(dtr: float) -> void:
 	if g.opt.get("difesa_torneo", false):
-		return   # nel Torneo il tempismo si gioca nella scena laterale
+		return   # il cerchio di Anticipa avanza con il disco
 	var f: Variant = g.flight
 	var w: Variant = g.dive_win
 	if w != null:
@@ -422,9 +454,11 @@ func dive_tap() -> bool:
 	w["done"] = true
 	w["color"] = color
 	w["q"] = q
-	g.dive = {"p": w["p"], "qual": q, "color": color}
 	s.ganci.emetti("sfx", ["timing", q])
 	s.ganci.emetti("sfx", ["dive"])
+	if w.get("anticipo", false):
+		return true   # verifica_anticipo risolve il contatto sul campo
+	g.dive = {"p": w["p"], "qual": q, "color": color}
 	w["p"].fl = {"x": f["tx"], "y": f["ty"]}
 	w["p"].fl_d = 0.0
 	w["p"].boost = 1.0   # il difensore si butta verso il punto d'arrivo
