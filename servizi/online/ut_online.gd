@@ -478,8 +478,11 @@ func _stagione_sync(profilo: Dictionary) -> Dictionary:
 		if s_key != chiave:
 			var corpo: Dictionary = riga_s.duplicate()
 			corpo["u"] = ora()
-			var path: String = "%s/seasons/%s/%s" % [root, _chiave_stagione(str(profilo["s"])), profilo["id"]]
-			var e2: Dictionary = await _db("PUT", path, corpo)
+			var stagione_db: String = _chiave_stagione(str(profilo["s"]))
+			var lotto: Dictionary = {}
+			lotto["seasons/%s/%s" % [stagione_db, profilo["id"]]] = corpo
+			lotto["seasonIndex/%s/%s" % [profilo["id"], stagione_db]] = true
+			var e2: Dictionary = await _db("PATCH", root, lotto)
 			if not e2["ok"]:
 				if not Firebase.negato(e2):
 					return {"ok": false, "e": e2}
@@ -487,7 +490,7 @@ func _stagione_sync(profilo: Dictionary) -> Dictionary:
 				if not e3["ok"]:
 					return _stagioni_errore(e3)
 				corpo["u"] = ora()
-				e2 = await _db("PUT", path, corpo)
+				e2 = await _db("PATCH", root, lotto)
 				if not e2["ok"]:
 					return _stagioni_errore(e2)
 			s_key = chiave
