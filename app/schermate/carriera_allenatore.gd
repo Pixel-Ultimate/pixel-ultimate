@@ -1,6 +1,6 @@
 class_name SchermataCarrieraAllenatore
 extends GuscioSchermata
-## «Il tuo allenatore» (PWA: schermata «coachsel», 50-schermate/12-allenatore-scelta.js): nome, cognome e volto tra dodici, con «Personaggio casuale». Per una carriera nuova c'e' anche la difficolta' (quattro scelte,
+## «Il tuo allenatore» (PWA: schermata «coachsel», 50-schermate/12-allenatore-scelta.js): nome, cognome e volto tra dodici, con «Personaggio casuale». Per una carriera nuova c'e' anche la difficolta' (cinque scelte,
 ## una volta sola); la stessa schermata serve per cambiare nome o volto dopo (dalla schermata principale). Provvisoria (tappa M6).
 ## La bozza della carriera nuova passa da `bozza` (squadra, subentro, slot): la carriera nasce solo con «Inizia la carriera».
 
@@ -13,6 +13,7 @@ var _anteprima: Control
 var _facce: GridContainer
 var _nome_coach: Label
 var _diff_box: VBoxContainer
+var _dettagli_diff: bool = false
 var _msg: Label
 
 
@@ -58,6 +59,7 @@ func _ready() -> void:
 	if nuova:   # la difficolta' si sceglie in cima, dopo la squadra (PWA: .codiff)
 		_diff_box = VBoxContainer.new()
 		col.add_child(_diff_box)
+		_difficolta()
 	var due: HBoxContainer = HBoxContainer.new()   # PWA: .coedit, a sinistra l'anteprima coi nomi, a destra i volti
 	due.add_theme_constant_override("separation", 14)
 	col.add_child(due)
@@ -142,7 +144,7 @@ func _aggiorna_nome() -> void:
 	_nome_coach.text = "Coach " + ("%s %s" % [bozza["n"], bozza["s"]]).strip_edges()
 
 
-## PWA: coPaint() e coDiffPaint(). L'anteprima, la griglia dei volti (quello scelto in evidenza) e la difficolta' con la sua spiegazione.
+## PWA: coPaint() e coDiffPaint(). L'anteprima, la griglia dei volti (quello scelto in evidenza) e il volto scelto.
 func _disegna() -> void:
 	for c in _anteprima.get_children():
 		c.queue_free()
@@ -176,31 +178,48 @@ func _disegna() -> void:
 			bozza["lk"] = (facce[i] as Dictionary).duplicate()
 			_disegna())
 		_facce.add_child(b)
-	if _diff_box != null:
-		for c in _diff_box.get_children():
-			c.queue_free()
-		var riga: HFlowContainer = HFlowContainer.new()
-		riga.add_theme_constant_override("h_separation", 8)
-		riga.add_theme_constant_override("v_separation", 4)
-		riga.add_child(TemaPixel.etichetta("Difficoltà", 16, TemaPixel.MUTE))
-		for k in Forza.CAR_DIFF_SCELTE:
-			var bd: Button = TemaPixel.pulsante(str(Forza.CAR_DIFF[k]["name"]), "acceso" if bozza["diff"] == k else "sec")
-			bd.add_theme_font_size_override("font_size", 17)
-			bd.pressed.connect(func() -> void:
-				bozza["diff"] = k
-				_disegna())
-			riga.add_child(bd)
-		var note: VBoxContainer = VBoxContainer.new()   # due etichette: ognuna si traduce da sola
-		note.add_theme_constant_override("separation", 0)
-		note.custom_minimum_size = Vector2(260, 0)
-		note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var piccola: String = "Potrai cambiarla quando vuoi da Impostazioni › Carriera."
-		for testo in [str(Forza.CAR_DIFF[bozza["diff"]]["txt"]), piccola]:
-			var nota: Label = TemaPixel.etichetta(testo, 14 if testo == piccola else 17, TemaPixel.MUTE)   # la descrizione si legge per prima, il promemoria e' piu' piccolo
-			nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			note.add_child(nota)
-		riga.add_child(note)
-		_diff_box.add_child(riga)
+
+
+func _difficolta() -> void:
+	for figlio in _diff_box.get_children():
+		_diff_box.remove_child(figlio)
+		figlio.queue_free()
+	var barra := HBoxContainer.new()
+	_diff_box.add_child(barra)
+	var riga := HFlowContainer.new()
+	riga.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	riga.add_theme_constant_override("h_separation", 6)
+	barra.add_child(riga)
+	var titolo := TemaPixel.etichetta("Difficoltà", 17, TemaPixel.MUTE)
+	titolo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	riga.add_child(titolo)
+	for k in Forza.CAR_DIFF_SCELTE:
+		var b := TemaPixel.pulsante(str(Forza.CAR_DIFF[k]["name"]), "acceso" if bozza["diff"] == k else "sec")
+		b.add_theme_font_size_override("font_size", 17)
+		b.custom_minimum_size.y = 36
+		b.pressed.connect(func() -> void:
+			bozza["diff"] = k
+			_difficolta())
+		riga.add_child(b)
+	var freccia := TemaPixel.pulsante("▴" if _dettagli_diff else "▾", "sec")
+	freccia.name = "dettagli_difficolta"
+	freccia.tooltip_text = Traduttore.tr_testo("Difficoltà")
+	freccia.custom_minimum_size = Vector2(42, 36)
+	freccia.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	freccia.pressed.connect(func() -> void:
+		_dettagli_diff = not _dettagli_diff
+		_difficolta())
+	barra.add_child(freccia)
+	if _dettagli_diff:
+		var note := PezziClub.scheda("")
+		note.name = "spiegazione_difficolta"
+		_diff_box.add_child(note.get_parent())
+		var descrizione := TemaPixel.etichetta(str(Forza.CAR_DIFF[bozza["diff"]]["txt"]), 18)
+		descrizione.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.add_child(descrizione)
+		var promemoria := TemaPixel.etichetta("Potrai cambiarla quando vuoi da Impostazioni › Carriera.", 16, TemaPixel.MUTE)
+		promemoria.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.add_child(promemoria)
 
 
 ## PWA: il gestore di «coGo».

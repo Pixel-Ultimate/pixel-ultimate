@@ -40,7 +40,7 @@ static func energia(valore: float) -> ColorRect:
 
 
 ## Stessa composizione orizzontale per rosa e cambi. La fascia passa dietro al ritratto.
-static func identita(d: Dictionary, volto: Control) -> PanelContainer:
+static func identita(d: Dictionary, volto: Control, sobria: bool = false) -> PanelContainer:
 	var pos: String = d["ruolo"]
 	var box := PanelContainer.new()
 	box.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
@@ -73,11 +73,11 @@ static func identita(d: Dictionary, volto: Control) -> PanelContainer:
 	var ruolo: String = Traduttore.tr_testo(str(Overall.POS_NAME.get(pos, pos)))
 	if int(d.get("eta", 0)) > 0:
 		ruolo += " · %d" % int(d["eta"])
-	col.add_child(TemaPixel.etichetta(ruolo, 14, tinta(pos).lightened(0.28)))
+	col.add_child(TemaPixel.etichetta(ruolo, 14, TemaPixel.INTESTAZIONE if sobria else tinta(pos).lightened(0.28)))
 	var voto := HBoxContainer.new()
 	voto.add_theme_constant_override("separation", 7)
 	col.add_child(voto)
-	voto.add_child(TemaPixel.etichetta(str(d["ovr"]), 14, colore_ovr(int(d["ovr"])), true))
+	voto.add_child(TemaPixel.etichetta(str(d["ovr"]), 14, TemaPixel.INK if sobria else colore_ovr(int(d["ovr"])), true))
 	voto.add_child(TemaPixel.etichetta("OVR", 13, TemaPixel.INTESTAZIONE))
 	return box
 
@@ -112,7 +112,7 @@ func _init(d: Dictionary, volto: Control) -> void:
 	tooltip_text = "%s · %d%%" % [d["nome"], roundi(d["cond"])]
 	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	for k in [["normal", FONDO], ["hover", FONDO.lightened(0.08)], ["pressed", FONDO.darkened(0.1)]]:
-		add_theme_stylebox_override(k[0], TemaPixel.riquadro(k[1], tinta(d["ruolo"]), 2, Vector2.ZERO))
+		add_theme_stylebox_override(k[0], TemaPixel.riquadro(k[1], Color("#445d79"), 1, Vector2.ZERO))
 	var v := VBoxContainer.new()
 	v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
 	add_child(v)
@@ -122,8 +122,12 @@ func _init(d: Dictionary, volto: Control) -> void:
 	v.offset_top = 2
 	v.offset_bottom = -2
 	v.add_theme_constant_override("separation", 0)
-	v.add_child(identita(d, volto))
-	v.add_child(energia(float(d["cond"])))
+	v.add_child(identita(d, volto, true))
+	var barra := energia(float(d["cond"]))
+	barra.custom_minimum_size.y = 2
+	if float(d["cond"]) >= 50.0:
+		(barra.get_child(0) as ColorRect).color = Color("#58998f")
+	v.add_child(barra)
 	var sotto := HBoxContainer.new()
 	sotto.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sotto.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -149,15 +153,24 @@ func _init(d: Dictionary, volto: Control) -> void:
 	_misura()
 
 
+static func evidenzia_linea(b: Button, scelto: bool) -> void:
+	var fondo := Color("#344e6a") if scelto else Color("#1e324c")
+	var testo := TemaPixel.ACCENT if scelto else TemaPixel.MUTE
+	for stato in ["normal", "hover", "pressed"]:
+		var stile := TemaPixel.riquadro(fondo.lightened(0.08) if stato == "pressed" else fondo, testo, 0, Vector2(3, 1))
+		stile.border_width_bottom = 2 if scelto else 0
+		b.add_theme_stylebox_override(stato, stile)
+	for colore in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(colore, testo)
+
+
 func _tasto_linea(testo: String, chiave: String, nome_linea: String, scelto: bool) -> Button:
 	var b: Button = TemaPixel.pulsante(testo, "acceso" if scelto else "sec")
 	b.name = chiave
 	b.tooltip_text = Traduttore.tr_testo(nome_linea)
 	b.add_theme_font_size_override("font_size", 14)
 	b.custom_minimum_size = Vector2(41, 24)
-	for stato in ["normal", "hover", "pressed"]:
-		var riquadro: StyleBox = TemaPixel.riquadro(TemaPixel.ACCENT if scelto else TemaPixel.CHIP, FONDO, 1, Vector2(3, 1))
-		b.add_theme_stylebox_override(stato, riquadro)
+	evidenzia_linea(b, scelto)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.pressed.connect(func() -> void: linea_premuta.emit(chiave))
 	return b

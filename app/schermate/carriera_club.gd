@@ -99,16 +99,7 @@ func _titolo_con_info(col: VBoxContainer, titolo: String, chiave: String, testi:
 
 ## PWA: la card «Societa'» di renderClub: il saldo e le barre di tifosi, reputazione, morale (con la faccina dello spogliatoio) e affiatamento.
 func _stato_club(col: VBoxContainer, sv: StatoCarriera) -> void:
-	var ctx: ContestoCarriera = CarrieraApp.ctx
-	var manutenzione: int = Economia.fac_upkeep(sv)
-	_titolo_con_info(col, "Società", "soc", [
-			"Entrate",
-			"In casa incassi i biglietti: lo stadio ha %d posti e i tifosi, la posta in gioco e la forma decidono quanti ne riempi." % EconomiaPartita.stad_cap(sv, ctx),
-			"In trasferta niente biglietti e %d di viaggio; in campo neutro (tornei, finali) i biglietti si dividono a metà." % EconomiaPartita.travel_cost(sv, ctx),
-			"Lo sponsor paga durante il campionato. La lega premia ogni vittoria, di più nelle partite importanti.",
-			"Uscite",
-			"Gli stipendi costano %d a partita%s." % [Economia.wage_bill(sv), ", la manutenzione delle strutture %d" % manutenzione if manutenzione > 0 else ""],
-			"La reputazione decide chi accetta di venire; morale e affiatamento spostano un poco la forma dei tuoi in partita."])
+	_titolo_con_info(col, "Società", "soc", [])
 	var cassa: HBoxContainer = HBoxContainer.new()
 	cassa.add_theme_constant_override("separation", 12)
 	cassa.add_child(PezziClub.valore("Saldo"))
@@ -447,18 +438,34 @@ func _griglia(pagina: VBoxContainer) -> GridContainer:
 	return griglia
 
 
-func _societa(pagina: VBoxContainer, sv: StatoCarriera) -> void:
-	var griglia: GridContainer = _griglia(pagina)
+func _colonne_societa(pagina: VBoxContainer) -> GridContainer:
+	var griglia := _griglia(pagina)
 	griglia.resized.connect(func() -> void: griglia.columns = 2 if griglia.size.x >= 570.0 else 1)
-	var sinistra: VBoxContainer = VBoxContainer.new()
-	var destra: VBoxContainer = VBoxContainer.new()
-	for lato in [sinistra, destra]:
-		lato.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		lato.add_theme_constant_override("separation", 6)
-		griglia.add_child(lato)
-	var col: VBoxContainer = PezziClub.scheda("")
-	sinistra.add_child(col.get_parent())
-	col.add_theme_constant_override("separation", 2)
+	return griglia
+
+
+func _spiegazioni_societa(pagina: VBoxContainer, sv: StatoCarriera) -> void:
+	var ctx: ContestoCarriera = CarrieraApp.ctx
+	var manutenzione: int = Economia.fac_upkeep(sv)
+	var conti := _colonne_societa(pagina)
+	conti.name = "info_conti"
+	var entrate := PezziClub.scheda("Entrate")
+	var uscite := PezziClub.scheda("Uscite")
+	for sezione in [entrate, uscite]:
+		sezione.add_theme_constant_override("separation", 7)
+		conti.add_child(sezione.get_parent())
+	_testo(entrate, "In casa incassi i biglietti: lo stadio ha %d posti e i tifosi, la posta in gioco e la forma decidono quanti ne riempi." % EconomiaPartita.stad_cap(sv, ctx), TemaPixel.INK, 17)
+	_testo(entrate, "Lo sponsor paga durante il campionato. La lega premia ogni vittoria, di più nelle partite importanti.", TemaPixel.INK, 17)
+	_testo(uscite, "Gli stipendi costano %d a partita%s." % [Economia.wage_bill(sv), ", la manutenzione delle strutture %d" % manutenzione if manutenzione > 0 else ""], TemaPixel.INK, 17)
+	_testo(uscite, "In trasferta niente biglietti e %d di viaggio; in campo neutro (tornei, finali) i biglietti si dividono a metà." % EconomiaPartita.travel_cost(sv, ctx), TemaPixel.INK, 17)
+	_testo(pagina, "La reputazione decide chi accetta di venire; morale e affiatamento spostano un poco la forma dei tuoi in partita.", TemaPixel.MUTE, 17)
+
+
+func _societa(pagina: VBoxContainer, sv: StatoCarriera) -> void:
+	var griglia := _colonne_societa(pagina)
+	var col := PezziClub.scheda("")
+	griglia.add_child(col.get_parent())
+	col.add_theme_constant_override("separation", 5)
 	_stato_club(col, sv)
 	# avviso del rosso (PWA: redNoteHTML)
 	if sv.cash < 0:
@@ -469,20 +476,21 @@ func _societa(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 		var rosa: Button = TemaPixel.pulsante("Apri la rosa", "sec")
 		rosa.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/carriera_rosa.tscn"))
 		col.add_child(rosa)
-	var obiettivi: VBoxContainer = PezziClub.scheda("Obiettivi dei giocatori")
-	var pannello_obiettivi := obiettivi.get_parent() as PanelContainer
-	pannello_obiettivi.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sinistra.add_child(pannello_obiettivi)
-	_obiettivi_giocatori(obiettivi, sv)
-	var sponsor: VBoxContainer = PezziClub.scheda("Sponsor e obiettivo")
-	destra.add_child(sponsor.get_parent())
+	var sponsor := PezziClub.scheda("Sponsor e obiettivo")
+	sponsor.add_theme_constant_override("separation", 6)
+	griglia.add_child(sponsor.get_parent())
 	_sponsor(sponsor, sv)
+	if spiegazioni.has("soc"):
+		_spiegazioni_societa(pagina, sv)
+	var squadra := _colonne_societa(pagina)
+	var obiettivi := PezziClub.scheda("Obiettivi dei giocatori")
+	squadra.add_child(obiettivi.get_parent())
+	_obiettivi_giocatori(obiettivi, sv)
 	var attivita: VBoxContainer = PezziClub.scheda("Attività di squadra")
 	var pannello_attivita := attivita.get_parent() as PanelContainer
-	pannello_attivita.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	pannello_attivita.add_theme_stylebox_override("panel", TemaPixel.riquadro(RiquadriCasa.FONDO, TemaPixel.LINE, 2, Vector2(10, 8)))
 	attivita.add_theme_constant_override("separation", 6)
-	destra.add_child(pannello_attivita)
+	squadra.add_child(pannello_attivita)
 	_attivita_squadra(attivita, sv)
 
 

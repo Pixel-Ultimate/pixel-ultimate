@@ -3,6 +3,8 @@ extends GuscioCarriera
 ## La rosa della carriera (PWA: schermata «roster», renderRoster): i giocatori con forza, condizione e infortuni, le due linee (attacco e difesa) da modificare, e le azioni sul singolo (riposo, colloquio,
 ## vendita con conferma). Due viste come nella web: «Carte» (si tocca una carta per la scheda) e «Tabella». Mancano i rinnovi.
 
+const SPAZIO_CARTE := 10
+
 ## La vista scelta: «carte» o «tabella». Resta quella finche' l'app e' aperta (PWA: rView).
 static var vista: String = "carte"
 
@@ -11,6 +13,10 @@ static var _ordine_salvato: String = "ovr"
 static var _posizione_salvata: int = 0
 
 var _scorri: ScrollContainer
+var _riepilogo_linee: HFlowContainer
+var _eccesso: PanelContainer
+var _avviso_linee: PanelContainer
+var _tasti_linee: Dictionary = {}
 var _righe: CostruzioneProgressiva
 var _ripristina: int
 var _nota: String = ""
@@ -47,11 +53,14 @@ func _mostra() -> void:
 	var scorri: ScrollContainer = ScrollContainer.new()
 	scorri.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scorri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var eccesso: String = TestataRosa.avviso_eccesso(sv)
-	if eccesso != "":
-		corpo.add_child(TestataRosa.riga_avviso(eccesso))
+	_tasti_linee.clear()
+	_eccesso = TestataRosa.riga_avviso("")
+	_avviso_linee = TestataRosa.riga_avviso("")
+	_aggiorna_avvisi(sv)
+	corpo.add_child(_eccesso)
 	corpo.add_child(scorri)
 	_scorri = scorri
+	scorri.name = "scorrimento_rosa"
 	if _ripristina > 0:
 		# le righe arrivano poche per fotogramma: la posizione di prima si ritrova solo alla fine,
 		# e fino ad allora si vedeva la cima e poi un salto. La lista resta invisibile e compare già al suo posto
@@ -64,9 +73,7 @@ func _mostra() -> void:
 	if _info:
 		for paragrafo in TestataRosa.INFO:
 			lista.add_child(TestiManuale.testo_ricco(Traduttore.tr_testo(paragrafo), 16, TemaPixel.MUTE))
-	var testo: String = _nota if _nota != "" else TestataRosa.avviso(sv, false)
-	if testo != "":
-		lista.add_child(TestataRosa.riga_avviso(testo))
+	lista.add_child(_avviso_linee)
 
 	var ordine: Array = TestataRosa.ordinati(sv, _ordine)
 	if vista == "tabella":
@@ -79,13 +86,14 @@ func _mostra() -> void:
 	# la somma delle larghezze della riga precedente quando cambiano i margini.
 	var griglia := HFlowContainer.new()
 	griglia.resized.connect(func() -> void:
+		griglia.add_theme_constant_override("h_separation", _spazio_carte(griglia.size.x))
 		var larghezza := _larghezza_carta(griglia.size.x)
 		for figlio in griglia.get_children():
 			var carta := figlio as CartaGiocatore
 			carta.larghezza_colonna(larghezza))
 	griglia.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	griglia.add_theme_constant_override("h_separation", 6)
-	griglia.add_theme_constant_override("v_separation", 3)
+	griglia.add_theme_constant_override("h_separation", _spazio_carte(griglia.size.x))
+	griglia.add_theme_constant_override("v_separation", SPAZIO_CARTE)
 	lista.add_child(griglia)
 	_righe.avvia(ordine.size(), func(indice: int) -> bool:
 		var i: int = ordine[indice]
@@ -94,13 +102,27 @@ func _mostra() -> void:
 		c.larghezza_colonna(_larghezza_carta(griglia.size.x))
 		c.pressed.connect(_scheda.bind(sv, i))
 		c.linea_premuta.connect(_linea.bind(sv, sv.squad[i]))
+		for chiave in ["lineO", "lineD"]:
+			_registra_tasto(sv.squad[i], chiave, c.find_child(chiave, true, false) as Button)
 		griglia.add_child(c)
 		return true, 8)
 
 
+static func _colonne_carte(spazio: float) -> int:
+	return clampi(int((spazio + 6.0) / (CartaGiocatore.MISURA.x + 6.0)), 1, 4)
+
+
+# Riduci il margine prima di perdere una colonna sugli schermi stretti.
+static func _spazio_carte(spazio: float) -> int:
+	var colonne := _colonne_carte(spazio)
+	if colonne == 1:
+		return SPAZIO_CARTE
+	return clampi(floori((spazio - colonne * CartaGiocatore.MISURA.x) / (colonne - 1)), 6, SPAZIO_CARTE)
+
+
 static func _larghezza_carta(spazio: float) -> float:
-	var colonne := clampi(int((spazio + 6.0) / (CartaGiocatore.MISURA.x + 6.0)), 1, 4)
-	return maxf(CartaGiocatore.MISURA.x, floorf((spazio + 6.0) / colonne) - 6.0)
+	var margine := _spazio_carte(spazio)
+	return maxf(CartaGiocatore.MISURA.x, floorf((spazio + margine) / _colonne_carte(spazio)) - margine)
 
 
 func _torna() -> void:
@@ -120,10 +142,11 @@ func _exit_tree() -> void:
 
 
 ## PWA: .rtop. La «i», quanti in rosa, le due linee e le due azioni sulle linee.
-func _testata_rosa(sv: StatoCarriera) -> Control:
-	var riga: HFlowContainer = HFlowContainer.new()
-	riga.add_theme_constant_override("h_separation", 8)
-	riga.add_theme_constant_override("v_separation", 4)
+func _aggiorna_riepilogo(sv: StatoCarriera) -> void:
+	var riga := _riepilogo_linee
+	for figlio in riga.get_children():
+		riga.remove_child(figlio)
+		figlio.queue_free()
 	var info: Button = TemaPixel.pulsante("i", "acceso" if _info else "sec")
 	info.name = "informazioni"
 	info.add_theme_font_override("font", TemaPixel.font(TemaPixel.FONT_NUMERI))
@@ -152,6 +175,13 @@ func _testata_rosa(sv: StatoCarriera) -> Control:
 		var perche: Label = TemaPixel.etichetta("Contratto in scadenza", 14, TemaPixel.MUTE)
 		perche.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		riga.add_child(perche)
+
+
+func _testata_rosa(sv: StatoCarriera) -> Control:
+	_riepilogo_linee = HFlowContainer.new()
+	_riepilogo_linee.add_theme_constant_override("h_separation", 8)
+	_riepilogo_linee.add_theme_constant_override("v_separation", 4)
+	_aggiorna_riepilogo(sv)
 	var consigliate: Button = TemaPixel.pulsante("Linee consigliate", "sec")
 	consigliate.add_theme_font_size_override("font_size", 16)
 	consigliate.pressed.connect(func() -> void:
@@ -168,7 +198,7 @@ func _testata_rosa(sv: StatoCarriera) -> Control:
 	var pulsanti: HBoxContainer = HBoxContainer.new()
 	pulsanti.add_theme_constant_override("separation", 8)
 	var blocco := VBoxContainer.new()
-	blocco.add_child(CartaGiocatore.riepilogo(riga))
+	blocco.add_child(CartaGiocatore.riepilogo(_riepilogo_linee))
 	var strumenti := HFlowContainer.new()
 	strumenti.add_theme_constant_override("h_separation", 12)
 	blocco.add_child(strumenti)
@@ -233,6 +263,8 @@ func _scheda(sv: StatoCarriera, i: int, nota: String = "") -> void:
 	f.vicino.connect(_vicino.bind(sv, i))
 	for pezzo in SchedaGiocatore.testata(sv, p):
 		f.testata.add_child(pezzo)
+	var messaggio_linea := TestataRosa.riga_avviso(nota)
+	messaggio_linea.visible = nota != ""
 	for k in [["lineO", "ATT"], ["lineD", "DIF"]]:
 		var dentro: bool = (sv.d[k[0]] as Array).has(p["full"])
 		var b: Button = TemaPixel.pulsante(k[1], "acceso" if dentro else "sec")
@@ -241,11 +273,13 @@ func _scheda(sv: StatoCarriera, i: int, nota: String = "") -> void:
 		b.add_theme_font_size_override("font_size", 18)
 		b.pressed.connect(func() -> void:
 			_linea(k[0], sv, p)
-			_scheda(sv, i, TestataRosa.avviso_eccesso(sv)))
+			var attivo: bool = (sv.d[k[0]] as Array).has(p["full"])
+			TemaPixel.stile_pulsante(b, "acceso" if attivo else "sec")
+			b.add_theme_font_size_override("font_size", 18)
+			_scrivi_avviso(messaggio_linea, TestataRosa.avviso_eccesso(sv)))
 		f.comandi.add_child(b)
 	var col: VBoxContainer = f.corpo
-	if nota != "":
-		col.add_child(TestataRosa.riga_avviso(nota))
+	col.add_child(messaggio_linea)
 	if not RegolePwa.solo_pwa:
 		col.add_child(_azioni_scheda(sv, i))   # solo app: le azioni (colloquio, rinnovo, cessione...) in cima, prima di dati e confronto
 	var parti: HBoxContainer = HBoxContainer.new()
@@ -503,6 +537,7 @@ func _riga(sv: StatoCarriera, i: int) -> Control:
 		var b: Button = TemaPixel.pulsante(k[1], "acceso" if dentro else "sec")
 		b.add_theme_font_size_override("font_size", 16)
 		b.custom_minimum_size = Vector2((COLONNE[3][1] - 6.0) / 2.0, 0)
+		_registra_tasto(p, k[0], b)
 		b.pressed.connect(_linea.bind(k[0], sv, p))
 		r.add_child(b)
 	var apri: Button = TemaPixel.pulsante("▾", "sec")
@@ -523,6 +558,22 @@ func _cella(t: String, larghezza: float, c: Color) -> Label:
 	return l
 
 
+func _registra_tasto(p: Dictionary, chiave: String, tasto: Button) -> void:
+	if not _tasti_linee.has(p["full"]):
+		_tasti_linee[p["full"]] = {}
+	_tasti_linee[p["full"]][chiave] = tasto
+
+
+func _scrivi_avviso(pannello: PanelContainer, testo: String) -> void:
+	(pannello.get_child(0) as Label).text = testo
+	pannello.visible = testo != ""
+
+
+func _aggiorna_avvisi(sv: StatoCarriera) -> void:
+	_scrivi_avviso(_eccesso, TestataRosa.avviso_eccesso(sv))
+	_scrivi_avviso(_avviso_linee, _nota if _nota != "" else TestataRosa.avviso(sv, false))
+
+
 ## La selezione può superare i sette posti per permettere di aggiungere il sostituto prima di togliere il titolare.
 func _linea(chiave: String, sv: StatoCarriera, p: Dictionary) -> void:
 	var l: Array = sv.d[chiave]
@@ -531,7 +582,18 @@ func _linea(chiave: String, sv: StatoCarriera, p: Dictionary) -> void:
 	else:
 		l.append(p["full"])
 	CarrieraApp.salva()
-	_mostra()
+	# Mantieni la lista, lo scorrimento e l'eventuale scheda aperta.
+	var tasto: Button = _tasti_linee.get(p["full"], {}).get(chiave)
+	if is_instance_valid(tasto):
+		if vista == "carte":
+			CartaGiocatore.evidenzia_linea(tasto, l.has(p["full"]))
+		else:
+			TemaPixel.stile_pulsante(tasto, "acceso" if l.has(p["full"]) else "sec")
+			tasto.add_theme_font_size_override("font_size", 16)
+	_nota = ""
+	_aggiorna_avvisi(sv)
+	_aggiorna_riepilogo(sv)
+	_programma_barre()
 
 
 func _azione(sv: StatoCarriera, i: int, id: int) -> void:

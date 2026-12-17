@@ -250,6 +250,8 @@ func draw_dive_win(g: StatoPartita) -> void:
 	var r0: int = 11
 	var k: float = clampf((w["tp"] - w["t"]) / w["tp"], 0.0, 1.0)
 	var col: String = "#ffffff"
+	if w.get("anticipo", false) and absf(w["t"] - w["tp"]) <= 0.4 * w["tol"]:
+		col = _c("green")
 	if w["done"]:
 		col = _c("green") if w["color"] == "green" else (_c("gold") if w["color"] == "yellow" else _c("red"))
 	timing_ring(cam.sxw(q.x), cam.syw(q.y) - 10, r0 + 2 if w["done"] else _ri(r0 * (1.0 + 2.2 * k)), r0, col, w["done"])
@@ -258,6 +260,13 @@ func draw_dive_win(g: StatoPartita) -> void:
 ## PWA: drawHb(). Handblock a tempo (difesa manuale): il cerchio sul tuo marcatore.
 func draw_hb(s: MatchSim) -> void:
 	var g: StatoPartita = s.g
+	if g.ctrl != null and s.ia_def.in_anticipo(g.ctrl) and not Animazioni.ridotto():
+		var asse := Vector2(g.ctrl.vx, g.ctrl.vy).normalized()
+		var centro := Vector2(cam.sxw(g.ctrl.x), cam.syw(g.ctrl.y) - 8.0)
+		for lato in [-1, 1]:
+			var da: Vector2 = centro + asse.orthogonal() * lato * 3.0 - asse * 6.0
+			var fine: Vector2 = da - asse * (12.0 if lato == 1 else 8.0)
+			p.pline(da.x, da.y, fine.x, fine.y, "#63e6ff", 2)
 	var uomo: GiocatoreSim = s.ia_def.avversario_duello()
 	if uomo != null:
 		var ux: float = cam.sxw(uomo.x)

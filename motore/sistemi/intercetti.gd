@@ -93,6 +93,86 @@ func tratto_utile(f: Dictionary, pt: Dictionary, tempo: float) -> bool:
 	return tempo >= 0.12 and MathJs.hypot(pt["x"] - f["sx"], pt["y"] - f["sy"]) >= LANE_END and MathJs.hypot(pt["x"] - f["tx"], pt["y"] - f["ty"]) >= LANE_END
 
 
+const EXTRA_TUFFO := 1.25
+const ALTEZZA_ANTICIPO := 1.8
+
+
+# Il disco e il difensore devono passare nello stesso punto nello stesso istante.
+# La previsione non modifica la mira e lascia sempre priorità alla presa diretta.
+func prevedi_anticipo(f: Dictionary, q: GiocatoreSim, velocita: Vector2, durata: float) -> Dictionary:
+	var r := lane_r(q, false)
+	var minimo := r + EXTRA_TUFFO
+	var esito := {}
+	var origine := Vector2(q.x, q.y)
+	var ritmo: float = s.eroi.velocita_disco(f)
+	for i in range(1, 43):
+		var dt := durata * i / 42.0
+		var tempo: float = f["t"] + dt * ritmo
+		if tempo > f["T"]:
+			break
+		var sv := s.lanci.flight_s(f, tempo / f["T"])
+		if disc_z(f, sv) > ALTEZZA_ANTICIPO:
+			continue
+		var pt := s.lanci.flight_at(f, sv)
+		if not _oltre_lanciatore(f, pt, tempo):
+			continue
+		var bersaglio := Vector2(pt["x"], pt["y"])
+		var delta := bersaglio - (origine + velocita * dt)
+		var distanza := delta.length()
+		if distanza >= minimo or delta.dot(velocita) < 0.0:
+			continue
+		if distanza <= r:
+			return {"diretto": true}
+		if bersaglio.distance_to(origine) <= r + EXTRA_TUFFO:
+			continue
+		minimo = distanza
+		esito = {"diretto": false, "dt": dt, "tempo": tempo, "precisione": 1.0 - (distanza - r) / EXTRA_TUFFO}
+	return esito
+
+
+func _oltre_lanciatore(f: Dictionary, pt: Dictionary, tempo: float) -> bool:
+	return tempo >= 0.12 and MathJs.hypot(pt["x"] - f["sx"], pt["y"] - f["sy"]) >= LANE_END
+
+
+# Anche negli ultimi metri il comando manuale precede la normale contesa all'arrivo.
+func verifica_anticipo(f: Dictionary, pt: Dictionary, z: float) -> bool:
+	var q: GiocatoreSim = f.get("anticipo")
+	if q == null or not s.ia_def.impegnato(q):
+		return false
+	var w: Variant = g.dive_win
+	var distanza: float = MathJs.hypot(pt["x"] - q.x, pt["y"] - q.y)
+	var portata := lane_r(q, false)
+	var davanti := Vector2(pt["x"] - q.x, pt["y"] - q.y).dot(s.ia_def.velocita_scatto(q)) >= 0.0
+	var valido := davanti and z <= ALTEZZA_ANTICIPO and _oltre_lanciatore(f, pt, f["t"])
+	if valido and distanza <= portata and f["t"] <= f["fine_scatto"] + 0.000001:
+		_intercetta(f, pt, z, q)
+		return true
+	if w == null or not w.get("anticipo", false):
+		return false
+	w["t"] = f["t"] - w["inizio"]
+	if f["t"] < w["contatto"] and f["t"] < f["T"]:
+		return false
+	g.dive_win = null
+	if not w["done"]:
+		return false
+	# Ricostruisci l'istante del contatto, non il primo frame successivo.
+	var sv := s.lanci.flight_s(f, w["contatto"] / f["T"])
+	var punto := s.lanci.flight_at(f, sv)
+	var ritardo: float = maxf(0.0, minf(f["t"], f["fine_scatto"]) - w["contatto"]) / s.eroi.velocita_disco(f)
+	var velocita := s.ia_def.velocita_scatto(q)
+	var delta := Vector2(punto["x"] - q.x, punto["y"] - q.y) + velocita * ritardo
+	var preso: bool = w["color"] == "green" and disc_z(f, sv) <= ALTEZZA_ANTICIPO and delta.dot(velocita) >= -0.001 and delta.length() <= portata + EXTRA_TUFFO
+	s.prese.field_dive(q, punto, preso)
+	if not preso:
+		f["tuffo_mancato"] = q
+		s.ganci.emetti("toast", ["Tuffo mancato", 1])
+		return false
+	g.st["dive"][q.t] += 1
+	q.m["tuf"] += 1
+	_intercetta(f, punto, disc_z(f, sv), q, true)
+	return true
+
+
 ## PWA: laneCheck(f,P,z). Durante il volo: ogni difensore ha una sola occasione, nel punto in cui il disco gli passa piu' vicino.
 func lane_check(f: Dictionary, pt: Dictionary, z: float) -> bool:
 	if not tratto_utile(f, pt, f["t"]):
@@ -103,17 +183,9 @@ func lane_check(f: Dictionary, pt: Dictionary, z: float) -> bool:
 	var m: Dictionary = f["lnm"]
 	for q in t[1 - int(f["team"])]:
 		var dh: float = MathJs.hypot(q.x - pt["x"], q.y - pt["y"])
-		if s.ia_def.impegnato(q):
-			# Dopo un passo a vuoto non recuperare il disco con un secondo tentativo automatico.
+		if s.ia_def.impegnato(q) or q == f.get("tuffo_mancato"):
 			m.erase(q)
-			if not s.ia_def.in_anticipo(q) or z > 1.8:
-				continue
-			var portata: float = lane_r(q, false)
-			var davanti: float = (pt["x"] - q.x) * q.vx + (pt["y"] - q.y) * q.vy
-			if dh > portata or davanti < 0.0:
-				continue
-			_intercetta(f, pt, z, q, dh > 0.8 * portata)
-			return true
+			continue
 		if s.ia_def.copre_linea(q) and z <= 1.8 and dh <= 0.55 * lane_r(q, false):
 			_intercetta(f, pt, z, q)
 			return true
@@ -140,13 +212,13 @@ func lane_check(f: Dictionary, pt: Dictionary, z: float) -> bool:
 	return false
 
 
-func _intercetta(f: Dictionary, pt: Dictionary, z: float, q: GiocatoreSim, deviazione: bool = false) -> void:
+func _intercetta(f: Dictionary, pt: Dictionary, z: float, q: GiocatoreSim, tuffo: bool = false) -> void:
 	g.st["lane"][q.t] += 1
 	s.punto.end_dive()
 	g.hold = false
 	g.sprint = null
 	g.ai_sprint = []
-	if deviazione:
-		s.prese.finish_turn(f, q, "Disco deviato!", pt, "dif", true)
+	if tuffo:
+		s.prese.finish_turn(f, q, "Intercetto in tuffo!", pt, "tuf")
 		return
 	s.prese.finish_turn(f, q, "Intercetto in salto!" if z > 2.3 else "Intercetto!", {"x": pt["x"], "y": pt["y"]})

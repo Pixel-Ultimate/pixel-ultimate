@@ -702,6 +702,8 @@ func update_disc(dt: float) -> void:
 	d["x"] = pt["x"]
 	d["y"] = pt["y"]
 	d["z"] = s.intercetti.disc_z(f, fs)
+	if f.has("anticipo") and s.intercetti.verifica_anticipo(f, pt, d["z"]):
+		return
 	if f["t"] < f["T"] and g.primi != "defDive" and s.intercetti.lane_check(f, pt, d["z"]):
 		return   # toccato da un difensore lungo il volo
 	if f["t"] >= f["T"]:

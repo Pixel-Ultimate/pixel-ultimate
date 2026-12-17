@@ -107,42 +107,52 @@ static func carta(c: Dictionary) -> PanelContainer:
 ## Compatibilità tattica, motivazione e rapporto dell’osservatore.
 static func dettagli(sv: StatoCarriera, m: Dictionary) -> Control:
 	var o: Dictionary = m["o"]
-	var col: VBoxContainer = PezziClub.scheda("Rapporto dell’osservatore")
+	var col: VBoxContainer = PezziClub.scheda("")
+	col.add_theme_constant_override("separation", 7)
 	var pannello: PanelContainer = col.get_parent() as PanelContainer
 	pannello.name = "rapporto_mercato"
 	var compatibilita: int = Mercato.fit_of(sv, o)
 	var giudizio: String = "Buona: inserimento rapido." if compatibilita > 0 else ("Bassa: serve più tempo per inserirsi." if compatibilita < 0 else "Neutra.")
-	col.add_child(_testo("%s: %s" % [Traduttore.tr_testo("Compatibilità tattica"), Traduttore.tr_testo(giudizio)], 15, RiquadriCasa.SCRITTA))
+	col.add_child(_testo("%s: %s" % [Traduttore.tr_testo("Compatibilità tattica"), Traduttore.tr_testo(giudizio)], 18, RiquadriCasa.SCRITTA))
 	if Js.vero(m.get("mot")) and Tifosi.MOT.has(m["mot"]):
-		col.add_child(_testo("%s: %s (%s)." % [Traduttore.tr_testo("Motivazione"), Traduttore.tr_testo(Tifosi.MOT[m["mot"]][0]).to_lower(), Traduttore.tr_testo(Tifosi.MOT[m["mot"]][1])], 15, RiquadriCasa.SCRITTA))
+		col.add_child(_testo("%s: %s (%s)." % [Traduttore.tr_testo("Motivazione"), Traduttore.tr_testo(Tifosi.MOT[m["mot"]][0]).to_lower(), Traduttore.tr_testo(Tifosi.MOT[m["mot"]][1])], 18, RiquadriCasa.SCRITTA))
 	var osservazioni: int = int(o.get("sk", 0))
 	if osservazioni == 0:
-		col.add_child(_testo("Fai una prima osservazione per sbloccare il rapporto.", 15, TemaPixel.INK))
+		col.add_child(_testo("Fai una prima osservazione per sbloccare il rapporto.", 18, TemaPixel.INK))
 	else:
 		for riga in RapportoGiocatore.righe_osservatore(sv, o):
-			col.add_child(RapportoGiocatore.riga(riga, TemaPixel.INK, 15))
+			col.add_child(RapportoGiocatore.riga(riga, TemaPixel.INK, 18))
 	var al_massimo: bool = osservazioni >= 3
 	var osserva: Button = TemaPixel.pulsante("Osservato al massimo" if al_massimo else "Osserva · %d crediti" % Mercato.scout_cost(sv, o), "sec")
 	osserva.name = "osserva"
 	osserva.disabled = al_massimo or sv.cash < Mercato.scout_cost(sv, o)
-	osserva.add_theme_font_size_override("font_size", 15)
+	osserva.add_theme_font_size_override("font_size", 18)
 	col.add_child(osserva)
-	col.add_child(_testo("Ogni osservazione riduce l’incertezza sul potenziale.", 13, RiquadriCasa.PICCOLA))
+	col.add_child(_testo("Ogni osservazione riduce l’incertezza sul potenziale.", 16, TemaPixel.MUTE))
 	return pannello
 
 
 static func confronto(sv: StatoCarriera, o: Dictionary) -> Control:
 	var titolare: Variant = ProgressioneClub.cmp_target(sv, o)
-	var col: VBoxContainer = PezziClub.scheda("Attributi")
+	var col: VBoxContainer = PezziClub.scheda("")
 	if titolare == null:
 		for pezzo in SchedaGiocatore.gruppi_attributi(o):
 			col.add_child(pezzo)
 	else:
 		var nome: String = Notizie.pname(titolare)
-		col.add_child(_testo("%s %s, %s" % [Traduttore.tr_testo("Confronto con"), nome, Traduttore.tr_testo("il titolare più debole nel ruolo")], 15, TemaPixel.MUTE))
-		var tabella: GridContainer = RapportoGiocatore.confronto(o, titolare, str(o.get("label", o.get("n"))), nome, true)
+		col.add_child(_testo("%s %s, %s" % [Traduttore.tr_testo("Confronto con"), nome, Traduttore.tr_testo("il titolare più debole nel ruolo")], 18, TemaPixel.MUTE))
+		var tabella: GridContainer = RapportoGiocatore.confronto(o, titolare, str(o.get("label", o.get("n"))), nome, false, 18)
+		tabella.add_theme_constant_override("v_separation", 4)
 		for i in range(0, tabella.get_child_count(), tabella.columns):
-			(tabella.get_child(i) as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var voce := tabella.get_child(i) as Label
+			voce.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			voce.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			voce.custom_minimum_size.x = 94
+		for i in [1, 2]:
+			var intestazione := tabella.get_child(i) as Label
+			intestazione.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			intestazione.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			intestazione.custom_minimum_size.x = 84
 		col.add_child(tabella)
 	return col.get_parent() as Control
 

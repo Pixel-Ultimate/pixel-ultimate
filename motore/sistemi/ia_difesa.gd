@@ -27,8 +27,10 @@ const DEEP_FILT: float = 9.0
 const HELP_GS: float = 1.0   # metri dalla parte della meta che tiene chi aiuta
 
 
-const ANTICIPO_PASSO: float = 0.25
-const ANTICIPO_RECUPERO: float = 0.45
+const ANTICIPO_PASSO: float = 0.35
+const ANTICIPO_RECUPERO: float = 0.60
+const ANTICIPO_VELOCITA := 2.3
+const ANTICIPO_COSTO := 15.0
 
 const TENUTA_POSIZIONE: float = 0.8
 const MEMORIA_DIREZIONE: float = 0.35
@@ -133,22 +135,15 @@ func direzione_anticipo() -> Vector2:
 
 
 func anticipo_pronto() -> bool:
-	return _anticipo_disponibile() and _tempo_anticipo <= 0.0 and direzione_anticipo().length_squared() > 0.01
+	return _anticipo_disponibile() and g.ctrl.st >= ANTICIPO_COSTO and _tempo_anticipo <= 0.0 and direzione_anticipo().length_squared() > 0.01
 
 
-func _mira_volo(q: GiocatoreSim, direzione: Vector2) -> Vector2:
-	# Correzione massima di 8 gradi, solo se il disco passa davanti e a portata del passo.
-	var f: Dictionary = g.flight
-	var u: float = minf(1.0, (f["t"] + ANTICIPO_PASSO * 0.5) / f["T"])
-	var sv: float = s.lanci.flight_s(f, u)
-	var punto: Dictionary = s.lanci.flight_at(f, sv)
-	var verso: Vector2 = Vector2(punto["x"] - q.x, punto["y"] - q.y)
-	var angolo: float = MathJs.atan2(direzione.cross(verso), direzione.dot(verso))
-	if verso.length() <= s.mov.vmax_of(q) * ANTICIPO_PASSO + s.intercetti.lane_r(q, false) and absf(angolo) <= deg_to_rad(24.0) and s.intercetti.disc_z(f, sv) <= 1.8:
-		var seno: float = MathJs.sin(angolo / 3.0)
-		var coseno: float = MathJs.cos(angolo / 3.0)
-		return Vector2(direzione.x * coseno - direzione.y * seno, direzione.x * seno + direzione.y * coseno)
-	return direzione
+func residuo_scatto() -> float:
+	return maxf(0.0, _tempo_anticipo - ANTICIPO_RECUPERO)
+
+
+func velocita_scatto(q: GiocatoreSim) -> Vector2:
+	return _direzione_anticipo * s.mov.vmax_of(q) * ANTICIPO_VELOCITA
 
 
 ## Suggerimento visivo. Usa solo il movimento visibile, senza vincolare il comando.
@@ -158,7 +153,7 @@ func occasione_anticipo() -> bool:
 	var q: GiocatoreSim = g.ctrl
 	var asse: Vector2 = direzione_anticipo().normalized()
 	var origine: Vector2 = Vector2(q.x, q.y)
-	var vmax: float = s.mov.vmax_of(q)
+	var vmax: float = s.mov.vmax_of(q) * ANTICIPO_VELOCITA
 	if g.flight == null:
 		var uomo: GiocatoreSim = avversario_duello()
 		if uomo == null:
@@ -171,30 +166,9 @@ func occasione_anticipo() -> bool:
 		if verso_disco.length() < Intercetti.LANE_END + 1.0:
 			return false
 		var spazio: Vector2 = futuro + verso_disco.normalized() - origine
-		var arrivo: Vector2 = asse * vmax * ANTICIPO_PASSO * 0.9
-		return spazio.dot(asse) > 0.9 and MathJs.hypot(spazio.x - arrivo.x, spazio.y - arrivo.y) <= 0.85
+		return spazio.dot(asse) > 0.9 and spazio.distance_to(asse * clampf(spazio.dot(asse), 0.0, vmax * ANTICIPO_PASSO)) <= 0.85
 
-	# Stessa mira, frenata e zona utile dell'intercetto effettivo.
-	var f: Dictionary = g.flight
-	if f["team"] != 1 or f["T"] <= f["t"]:
-		return false
-	asse = _mira_volo(q, asse)
-	var raggio: float = s.intercetti.lane_r(q, false)
-	var posizione: Vector2 = origine
-	var dt: float = ANTICIPO_PASSO / 15.0
-	for i in range(1, 16):
-		var tempo: float = f["t"] + i * dt
-		if tempo >= f["T"]:
-			break
-		posizione += asse * vmax * dt * (0.25 + 1.30 * (1.0 - i / 15.0))
-		var sv: float = s.lanci.flight_s(f, tempo / f["T"])
-		if tempo < 0.12 or s.intercetti.disc_z(f, sv) > 1.8:
-			continue
-		var pt: Dictionary = s.lanci.flight_at(f, sv)
-		var delta: Vector2 = Vector2(pt["x"], pt["y"]) - posizione
-		if delta.dot(asse) >= 0.0 and delta.length_squared() <= raggio * raggio and s.intercetti.tratto_utile(f, pt, tempo):
-			return true
-	return false
+	return not s.intercetti.prevedi_anticipo(g.flight, q, asse * vmax, ANTICIPO_PASSO).is_empty()
 
 
 func avvia_anticipo() -> void:
@@ -203,8 +177,7 @@ func avvia_anticipo() -> void:
 	_anticipo = g.ctrl
 	_direzione_anticipo = direzione_anticipo().normalized()
 	_lascia_linea()
-	if g.flight != null:
-		_direzione_anticipo = _mira_volo(_anticipo, _direzione_anticipo)
+	_anticipo.st -= ANTICIPO_COSTO
 	_tempo_anticipo = ANTICIPO_PASSO + ANTICIPO_RECUPERO
 	s.ganci.emetti("vibe", [12])
 
@@ -344,7 +317,7 @@ func mark_tgt(q: GiocatoreSim, x: float, y: float, dt: float, fast: bool) -> Dic
 func update_defenders(dt: float) -> void:
 	var pp: int = g.poss
 	_aggiorna_posizione(dt)
-	if _anticipo != null and (pp != 1 or g.skip == true or g.auto or not s.defman() or not t[0].has(_anticipo)):
+	if _anticipo != null and (not g.opt.get("difesa_torneo", false) or pp != 1 or g.skip == true or g.auto or not s.defman() or not t[0].has(_anticipo)):
 		_anticipo = null
 		_tempo_anticipo = 0.0
 	var d_t: Array = t[1 - pp]
@@ -447,11 +420,8 @@ func update_defenders(dt: float) -> void:
 	var duello: GiocatoreSim = avversario_duello()
 	for q in d_t:
 		if impegnato(q):
-			var velocita: float = s.mov.vmax_of(q)
-			var quota: float = clampf((_tempo_anticipo - dt - ANTICIPO_RECUPERO) / ANTICIPO_PASSO, 0.0, 1.0)
-			var passo: Vector2 = _direzione_anticipo * velocita * (0.25 + 1.30 * quota)
-			if not in_anticipo(q):
-				passo *= _tempo_anticipo / ANTICIPO_RECUPERO
+			# Integra soltanto la frazione di frame ancora in scatto.
+			var passo: Vector2 = velocita_scatto(q) * (minf(dt, residuo_scatto()) / dt if dt > 0.0 else 0.0)
 			q.vx = passo.x
 			q.vy = passo.y
 			q.x = clampf(q.x + q.vx * dt, 0.5, FIELD_L - 0.5)

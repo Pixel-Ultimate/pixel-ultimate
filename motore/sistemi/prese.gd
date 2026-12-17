@@ -103,6 +103,8 @@ func land_disc() -> void:
 		if p != f["thrower"]:
 			atk.append(p)
 	var def: Array = t[1 - int(f["team"])]
+	if f.has("anticipo"):
+		def = def.filter(func(q: GiocatoreSim) -> bool: return not s.ia_def.impegnato(q) and q != f.get("tuffo_mancato"))
 	var reach: Callable = func(p: GiocatoreSim) -> float: return reach_of(f, p)
 	var in_r: Callable = func(arr: Array) -> Array:
 		var r: Array = []
@@ -121,7 +123,7 @@ func land_disc() -> void:
 	if dv != null and dv["p"].dv != null:
 		dv["p"].dv["end"] = _tick()
 		g.slow_tail = Punto.SLOW_TAIL   # il tuffo e' finito (preso o a vuoto): il rallentatore continua un po' mentre si rialza
-	g.no_cine = dv != null   # dopo un tuffo a tempo la vista resta quella di gioco: niente scene laterali per questo disco
+	g.no_cine = dv != null or f.has("anticipo")   # dopo un tuffo a tempo la vista resta quella di gioco: niente scene laterali per questo disco
 	if dv != null and out and dv["p"].t == 1 - int(f["team"]):
 		d_l = d_l.filter(func(o: Dictionary) -> bool: return o["p"] != dv["p"])   # tuffo verso un disco che esce: atterra fuori, non conta
 	elif dv != null and dv["p"].t == 1 - int(f["team"]):   # il tuo difensore ha tentato il tuffo a tempo
@@ -140,7 +142,7 @@ func land_disc() -> void:
 		s.ganci.emetti("toast", ["Tuffo mancato", f["team"]])
 		d_l = d_l.filter(func(o: Dictionary) -> bool: return o["p"] != p)   # il difensore e' fuori posizione
 	if not a_l.is_empty() and d_l.is_empty():
-		if not out and _contesta_in_tuffo(f, l, a_l[0], def, reach):
+		if not g.no_cine and not out and _contesta_in_tuffo(f, l, a_l[0], def, reach):
 			return
 		try_catch(f, a_l[0], def, l)
 		return

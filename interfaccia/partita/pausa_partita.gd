@@ -119,12 +119,19 @@ static func _impostazioni(pannelli: PannelliPartita, dove: VBoxContainer) -> voi
 		if imp != null:
 			imp.imposta("difesa", nuovo)
 		pannelli.ridisegna_pausa())
-	if g.opt.get("difesa_torneo", false) and imp != null and bool(imp.ottieni("suggerimenti")) and not PrimiPassi.spento and not HudPartita.GuidaAnticipo.completata(PrimiPassi.consigli):
-		var salta: Button = _tasto(dove, "Salta tutorial Anticipa", "sec", 36, 18, func() -> void:
-			HudPartita.GuidaAnticipo.salta(PrimiPassi.consigli)
+	if g.opt.get("difesa_torneo", false):
+		var automatico: bool = imp != null and bool(imp.ottieni("suggerimenti")) and not PrimiPassi.spento
+		var attivo: bool = automatico or g.opt.get("guida_anticipo", false)
+		var ripeti := not attivo or HudPartita.GuidaAnticipo.completata(PrimiPassi.consigli)
+		var salta: Button = _tasto(dove, "Ripeti tutorial Anticipa" if ripeti else "Salta tutorial Anticipa", "sec", 36, 18, func() -> void:
+			g.opt["guida_anticipo"] = ripeti
+			if ripeti:
+				HudPartita.GuidaAnticipo.ripeti(PrimiPassi.consigli)
+			else:
+				HudPartita.GuidaAnticipo.salta(PrimiPassi.consigli)
 			PrimiPassi.salva()
 			pannelli.ridisegna_pausa())
-		salta.name = "pausa_salta_anticipo"
+		salta.name = "pausa_ripeti_anticipo" if ripeti else "pausa_salta_anticipo"
 		salta.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var guida: Button = _tasto(dove, "Guida e comandi", "sec", 36, 18, func() -> void: pannelli.guida_chiesta.emit())
 	guida.alignment = HORIZONTAL_ALIGNMENT_LEFT
