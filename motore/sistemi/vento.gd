@@ -12,6 +12,12 @@ const PULL_WK: float = 1.3
 const WX_N: Array = ["Sereno", "Pioggia", "Neve"]   # G.wx: 0 sereno, 1 pioggia, 2 neve
 const WX_CATCH: Array = [0.0, 0.03, 0.04]   # il disco bagnato o gelato: prese un po' piu' difficili
 const WX_SIG: Array = [1.0, 1.05, 1.07]     # e lanci un po' meno precisi
+## Solo nell'app, pull (vedi IaLanciatore.pull_plan):
+const PULL_WK_ERR: float = 0.10   # quanto il vento allarga l'errore del pull per ogni livello di vento (nella PWA 0,15)
+const PULL_T_RIF: float = 3.0     # secondi di volo di un pull "tipico" (circa 55 m): lo spostamento del vento e' PULL_WK * vento * (tempo di volo / PULL_T_RIF)
+const PULL_WF_MIN: float = 0.6    # limiti di quel fattore: un pull cortissimo sente il vento un po' meno, uno lunghissimo un po' di piu'
+const PULL_WF_MAX: float = 1.2
+const PULL_CONTRO: float = 0.06   # col vento contrario l'errore di distanza in eccesso si smorza di 1 / (1 + PULL_CONTRO * metri di vento contrario): frenato dal vento, il disco non va lungo
 
 
 ## PWA: setWind(lv,a).

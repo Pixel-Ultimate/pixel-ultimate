@@ -129,7 +129,7 @@ func land_disc() -> void:
 	elif dv != null and dv["p"].t == 1 - int(f["team"]):   # il tuo difensore ha tentato il tuffo a tempo
 		var p: GiocatoreSim = dv["p"]
 		var d: float = MathJs.hypot(p.x - l["x"], p.y - l["y"])
-		var base: float = clampf(0.3 + 0.6 * s.atl.ath_stat(p, "tuf") / 100.0 - 0.1 * maxf(0.0, d - reach.call(p)), 0.08, 0.95)
+		var base: float = clampf(0.3 + 0.6 * s.atl.ath_stat(p, "tuf") / 100.0 - s.punto.tuffo_calo() * maxf(0.0, d - reach.call(p)), 0.08, 0.95)
 		var pr: float = clampf(base + Punto.DIVE_BONUS[dv["color"]], 0.03, 0.95)
 		if not a_l.is_empty():
 			pr *= 0.65   # contro un ricevitore gia' a portata e' piu' difficile
@@ -599,7 +599,7 @@ func _dive_p_of(o: Dictionary, reach: Callable) -> float:
 	var potenziato: bool = not g.draft_eroi.is_empty() and s.eroi.hero_on(p, "polpo")
 	if potenziato:
 		s.eroi.fine_bonus(p, "polpo")
-	return minf(1.0, (2.0 if potenziato else 1.0) * clampf(0.3 + 0.6 * s.atl.ath_stat(o["p"], "tuf") / 100.0 - 0.1 * (o["d"] - reach.call(o["p"])), 0.08, 0.95))
+	return minf(1.0, (2.0 if potenziato else 1.0) * clampf(0.3 + 0.6 * s.atl.ath_stat(o["p"], "tuf") / 100.0 - s.punto.tuffo_calo() * (o["d"] - reach.call(o["p"])), 0.08, 0.95))
 
 
 func _disco_a_terra(f: Dictionary, l: Dictionary) -> void:
