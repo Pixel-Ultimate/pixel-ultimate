@@ -422,9 +422,9 @@ func update_defenders(dt: float) -> void:
 	for q in d_t:
 		if impegnato(q):
 			# Integra soltanto la frazione di frame ancora in scatto.
-			var passo: Vector2 = velocita_scatto(q) * (minf(dt, residuo_scatto()) / dt if dt > 0.0 else 0.0)
-			q.vx = passo.x
-			q.vy = passo.y
+			var velocita: float = s.mov.vmax_of(q) * ANTICIPO_VELOCITA * (minf(dt, residuo_scatto()) / dt if dt > 0.0 else 0.0)
+			q.vx = _direzione_anticipo.x * velocita
+			q.vy = _direzione_anticipo.y * velocita
 			q.x = clampf(q.x + q.vx * dt, 0.5, FIELD_L - 0.5)
 			q.y = clampf(q.y + q.vy * dt, 0.5, FIELD_W - 0.5)
 			continue
