@@ -190,6 +190,9 @@ func _disegna_posa(q: GiocatoreSim, x: int, y: int, dvp: float, ddir: int, ghost
 		p.pring(x, y, 9 + pu, 3, pal["gold"], 1)
 	elif tipo_anello == 3 or tipo_anello == 4:
 		p.pring(x, y, 9, 3, "#ff8a5c" if tipo_anello == 4 else "#ffffff", 1, 2)   # arancione: marca in anticipo
+	if tipo_anello == 5:
+		p.parrow(x, y - PH - 12, 1, Pittore.OUT, 4)
+		p.parrow(x, y - PH - 11, 1, "#ffe085", 3)
 	if (an & 8) != 0:   # il difensore che stai guidando
 		var pc: int = 1 if (an & 16) != 0 else 0
 		p.pring(x, y, 10 + pc, 4, Pittore.OUT, 3)
@@ -778,6 +781,8 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			an = 3 + int(g.dmode[q.t])
 		if q == g.ctrl and in_difesa:
 			an |= 8 | (16 if sin(_tick * 8.0) > 0.0 else 0)
+		elif in_difesa and g.opt.get("difesa_torneo", false) and g.ctrl != null and q == s.ia_def.prossimo_difensore() and not s.ia_def.recupero_anticipo():
+			an = 5
 		var en: int = 0
 		if g.mode == "play" and g.in_match and not dva and not ghost:
 			if q.t == 0 and q.st < 62.0:

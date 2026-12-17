@@ -84,7 +84,7 @@ func _misura_avvio(esci: bool) -> void:
 		get_tree().quit()
 
 
-## Primo avvio: lingua, avviso sulla simulazione, scelta sulle statistiche e proposta del campo.
+## Primo avvio: lingua, avviso sulla simulazione, scelta sulle statistiche.
 ## «Prima volta»: non c'era ancora il file delle impostazioni e nessuna carriera salvata; chi gioca gia' non vede la finestra.
 func _primo_avvio() -> void:
 	var imp: Node = get_node_or_null("/root/Impostazioni")
@@ -184,42 +184,16 @@ func _avviso_statistiche() -> void:
 	no.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	no.pressed.connect(func() -> void:
 		StatisticheAnonime.istanza.imposta(false)
-		velo.queue_free()
-		_proponi_campo())
+		velo.queue_free())
 	r.add_child(no)
 	var si: Button = TemaPixel.pulsante("Va bene", "go")
 	si.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	si.pressed.connect(func() -> void:
 		StatisticheAnonime.istanza.imposta(true)
 		StatisticheAnonime.istanza.apertura()
-		velo.queue_free()
-		_proponi_campo())
+		velo.queue_free())
 	r.add_child(si)
 	v.add_child(r)
-
-
-func _proponi_campo() -> void:
-	var velo: ColorRect = TemaPixel.velo()
-	add_child(velo)
-	var centro: CenterContainer = CenterContainer.new()
-	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	velo.add_child(centro)
-	var pannello: PanelContainer = TemaPixel.pannello()
-	pannello.custom_minimum_size.x = minf(480, get_viewport_rect().size.x - 48)
-	centro.add_child(pannello)
-	var col: VBoxContainer = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 10)
-	pannello.add_child(col)
-	col.add_child(TemaPixel.etichetta("Allenamento", 24, TemaPixel.ACCENT))
-	var nota: Label = TemaPixel.etichetta("Prova lancio e difesa senza modificare la Carriera. Puoi tornare qui da Altro.", 18)
-	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	col.add_child(nota)
-	var campo: Button = TemaPixel.pulsante("Vai al campo", "go")
-	campo.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/allenamento.tscn"))
-	col.add_child(campo)
-	var salta: Button = TemaPixel.pulsante("Menu principale", "sec")
-	salta.pressed.connect(velo.queue_free)
-	col.add_child(salta)
 
 
 func _costruisci() -> void:
@@ -228,7 +202,7 @@ func _costruisci() -> void:
 	var m: MarginContainer = MarginContainer.new()
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for lato in ["left", "right", "top", "bottom"]:
-		m.add_theme_constant_override("margin_" + lato, Layout.margine(lato) + (8 if get_viewport_rect().size.y >= 340.0 else 2))
+		m.add_theme_constant_override("margin_" + lato, Layout.margine(lato) + (8 if lato != "bottom" and get_viewport_rect().size.y >= 340.0 else 2))
 	add_child(m)
 	var utile: Vector2 = get_viewport_rect().size - Vector2(Layout.margine("left") + Layout.margine("right"), Layout.margine("top") + Layout.margine("bottom"))
 	var col: VBoxContainer = VBoxContainer.new()
@@ -240,20 +214,14 @@ func _costruisci() -> void:
 	var spazio: Control = Control.new()
 	spazio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cima.add_child(spazio)
-	# Guida e Allenamento in vista (prima stavano dentro «Altro»): sono le due cose che servono a chi comincia
-	for voce in [["Guida", "aiuto", "guida"], ["Allenamento", "disco", "allenamento"]]:
-		var rapido: Button = TemaPixel.pulsante(voce[0], "sec")
-		rapido.name = "rapido_%s" % voce[2]
-		IconaSezione.su_pulsante(rapido, voce[1])
-		rapido.custom_minimum_size = Vector2(0, 36)
-		rapido.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		rapido.tooltip_text = voce[0]
-		if utile.x < 760.0:   # sugli schermi stretti (anche in tedesco e francese) restano le sole icone: la barra deve starci tutta
-			rapido.text = ""
-			rapido.custom_minimum_size = Vector2(46, 36)
-		var scena_rapida: String = "res://app/schermate/%s.tscn" % voce[2]
-		rapido.pressed.connect(func() -> void: Navigazione.apri(scena_rapida))
-		cima.add_child(rapido)
+	var guida: Button = TemaPixel.pulsante("Guida" if utile.x >= 760.0 else "", "sec")
+	guida.name = "rapido_guida"
+	guida.tooltip_text = Traduttore.tr_testo("Guida")
+	guida.custom_minimum_size = Vector2(46, 36)
+	guida.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	IconaSezione.su_pulsante(guida, "aiuto")
+	guida.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/guida.tscn"))
+	cima.add_child(guida)
 	_altro = TemaPixel.pulsante("Altro", "sec")
 	_altro.name = "altro"
 	_icona_altro = IconaSezione.su_pulsante(_altro, "menu")
@@ -302,16 +270,12 @@ func _costruisci() -> void:
 	_costruisci_menu()
 
 
-## I badge vinti, con un punto se ce n'e' uno nuovo (PWA: ricBtn): la coppa e accanto il numero.
 func _pulsante_riconoscimenti() -> Button:
-	var registro: Dictionary = RegistroRiconoscimenti.carica()
-	var n: int = Riconoscimenti.quanti(registro)
-	var nuovo: bool = Riconoscimenti.ha_novita(registro) or Premi.novita(RegistroPremi.carica(), registro)   # PremiApp.stato(), senza compilare Ultimate Team
-	var testo: String = (str(n) if n > 0 else "") + (" •" if nuovo else "")
-	var b: Button = TemaPixel.pulsante(Traduttore.tr_testo("Riconoscimenti") + (" " + testo if testo != "" else ""), "sec")
+	var b: Button = TemaPixel.pulsante("", "sec")
 	b.name = "riconoscimenti"
-	b.tooltip_text = "Riconoscimenti"
-	b.custom_minimum_size.y = 36
+	b.tooltip_text = Traduttore.tr_testo("Riconoscimenti")
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.custom_minimum_size = Vector2(46, 36)
 	b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	IconaSezione.su_pulsante(b, "coppa")
 	b.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/riconoscimenti.tscn"))

@@ -160,7 +160,22 @@ func land_disc() -> void:
 	dive_chain(f, l, atk, def, reach)
 
 
-## Nel torneo conta quanto manca al difensore per raggiungere il disco.
+## La barra restituisce 0 sul nero, [0.5, 1) sul giallo e 1 sul verde.
+static func probabilita_tuffo(bonus: float) -> float:
+	if bonus >= 1.0:
+		return 0.90
+	if bonus < 0.5:
+		return 0.0
+	return lerpf(0.40, 0.80, (bonus - 0.5) * 2.0)
+
+
+func _verde_tuffo(f: Dictionary, p: GiocatoreSim) -> float:
+	var distanza := Vector2(p.x - f["tx"], p.y - f["ty"]).length()
+	var extra := clampf((distanza - reach_of(f, p)) / s.punto.dr_of(p), 0.0, 1.0)
+	return lerpf(1.25, 0.75, extra)
+
+
+## Il duello in salto mantiene la sua regola originale.
 func _verde(f: Dictionary, p: GiocatoreSim) -> float:
 	if not g.opt.get("difesa_torneo", false) or f["team"] != 1 or p != g.ctrl or g.auto or g.skip == true:
 		return 1.0
@@ -180,9 +195,7 @@ func _contesta_in_tuffo(f: Dictionary, l: Dictionary, ricevitore: Dictionary, de
 	if d > reach.call(p) + s.punto.dr_of(p) or not g.opt.get("cine", false) or not s.ganci.acceso("cine"):
 		return false
 	var base: float = _dive_p_of({"p": p, "d": d}, reach) * 0.65
-	var tiro: float = s.rng.prossimo()
-	var resolve: Callable = func(bonus: float) -> bool:
-		return tiro < base + bonus * 0.18
+	var automatico: bool = s.rng.prossimo() < base
 	var apply: Callable = func(preso: bool) -> void:
 		if preso:
 			g.st["dive"][p.t] += 1
@@ -195,7 +208,14 @@ func _contesta_in_tuffo(f: Dictionary, l: Dictionary, ricevitore: Dictionary, de
 				try_catch(f, {"p": att, "d": distanza}, def, l)
 			else:
 				_disco_a_terra(f, l)
-	s.ganci.emetti("cine", [{"kind": "dive", "diver": p, "att": false, "p": base, "timing": true, "verde": _verde(f, p), "resolve": resolve, "apply": apply}])
+	if automatico:
+		field_dive(p, l, true)
+		apply.call(true)
+		return true
+	var tiro: float = s.rng.prossimo()
+	var resolve: Callable = func(bonus: float) -> bool:
+		return tiro < probabilita_tuffo(bonus)
+	s.ganci.emetti("cine", [{"kind": "dive", "diver": p, "att": false, "p": base, "timing": true, "verde": _verde_tuffo(f, p), "resolve": resolve, "apply": apply}])
 	return true
 
 ## PWA: catchBy(f,p,msg,ck). Il ricevitore ha preso il disco: nuovo portatore, statistiche, meta se e' nella meta che attacca.
@@ -464,6 +484,49 @@ func out_turn(f: Dictionary) -> void:
 
 # ---------------------------------------------------------------- duello
 
+## Posizione, abilità e precisione sono normalizzate fra zero e uno.
+static func punti_duello(posizione: float, abilita: float, precisione: float) -> float:
+	return 35.0 * posizione + 35.0 * abilita + 30.0 * precisione
+
+
+static func vincitore_duello(att: Vector3, dif: Vector3) -> String:
+	if att.z <= 0.0:
+		return "nessuno" if dif.z <= 0.0 else "def"
+	if dif.z <= 0.0:
+		return "att"
+	var pa := punti_duello(att.x, att.y, att.z)
+	var pd := punti_duello(dif.x, dif.y, dif.z)
+	if absf(pa - pd) > 0.00001:
+		return "att" if pa > pd else "def"
+	if att.z != dif.z:
+		return "att" if att.z > dif.z else "def"
+	if att.x != dif.x:
+		return "att" if att.x > dif.x else "def"
+	return "nessuno"
+
+
+func _valori_duello(o: Dictionary, reach: Callable, salto: bool) -> Vector3:
+	var p: GiocatoreSim = o["p"]
+	var r: float = reach.call(p)
+	var distanza: float = o["d"] / r if salto else (o["d"] - r) / s.punto.dr_of(p)
+	var stat: float = s.atl.ath_stat(p, "sal" if salto else "tuf")
+	return Vector3(1.0 - clampf(distanza, 0.0, 1.0), clampf(stat / 100.0, 0.0, 1.0), 0.0)
+
+
+func _risolutore_duello(a: Dictionary, d: Dictionary, reach: Callable, salto: bool) -> Callable:
+	var att := _valori_duello(a, reach, salto)
+	var dif := _valori_duello(d, reach, salto)
+	var mio_att: bool = a["p"].t == 0
+	var livello: float = g.lvl_dyn if g.lvl_dyn >= 0.0 else float(g.lvl[1] if g.lvl.size() > 1 and g.lvl[1] != null else 0)
+	# Un solo tocco avversario per scena. L'errore massimo si riduce con la difficoltà.
+	var errore := lerpf(1.60, 1.05, clampf(livello / 3.0, 0.0, 1.0))
+	var ia := Stacco.precisione_duello(s.rng.prossimo() * errore, 0.35, 0.65)
+	return func(tocco: float) -> String:
+		var va := Vector3(att.x, att.y, tocco if mio_att else ia)
+		var vd := Vector3(dif.x, dif.y, ia if mio_att else tocco)
+		return vincitore_duello(va, vd)
+
+
 ## PWA: duelScore(f,a,d,reach). Punteggi del duello (senza il caso).
 func duel_score(f: Dictionary, a: Dictionary, d: Dictionary, reach: Callable) -> Dictionary:
 	var hi: bool = f["high"]
@@ -508,6 +571,9 @@ func duel(f: Dictionary, a: Dictionary, d: Dictionary, reach: Callable) -> void:
 	var resolve: Callable = func(b: float) -> String:
 		return "att" if (sa + r_a + (b * 22.0 if a["p"].t == 0 else 0.0)) >= (sd + r_d + (b * 22.0 if d["p"].t == 0 else 0.0)) else "def"
 	var apply: Callable = func(out: String) -> void:
+		if out == "nessuno":
+			_disco_a_terra(f, {"x": f["tx"], "y": f["ty"]})
+			return
 		if out == "att" and g.opt.get("difesa_torneo", false) and f["team"] == 1:
 			var att: GiocatoreSim = a["p"]
 			if MathJs.hypot(att.x - f["tx"], att.y - f["ty"]) > reach.call(att):
@@ -529,8 +595,8 @@ func duel(f: Dictionary, a: Dictionary, d: Dictionary, reach: Callable) -> void:
 	var won: bool = resolve.call(0.0) == mine
 	var difesa_torneo: bool = g.opt.get("difesa_torneo", false) and f["team"] == 1
 	var con_tempismo: bool = (d["p"] == g.ctrl and not g.auto and g.skip != true) if difesa_torneo else not won
-	if hi and not free and con_tempismo and g.opt.get("cine", false) and not g.no_cine and s.ganci.acceso("cine") and s.punto.def_evt(f):
-		s.ganci.emetti("cine", [{"kind": "jump", "verde": _verde(f, d["p"]), "a": a["p"], "d": d["p"], "run_a": jump_run(a["p"], f), "run_d": jump_run(d["p"], f), "resolve": resolve, "apply": apply}])
+	if hi and not won and not free and con_tempismo and g.opt.get("cine", false) and not g.no_cine and s.ganci.acceso("cine") and s.punto.def_evt(f):
+		s.ganci.emetti("cine", [{"kind": "jump", "duello": true, "verde": _verde(f, d["p"]), "a": a["p"], "d": d["p"], "run_a": jump_run(a["p"], f), "run_d": jump_run(d["p"], f), "resolve": _risolutore_duello(a, d, reach, true), "apply": apply}])
 	else:
 		apply.call(resolve.call(0.0))
 
@@ -646,12 +712,12 @@ func _dive_step(c: Dictionary, i: int) -> void:
 		var mine2: Dictionary = a_o if a_o["p"].t == 0 else d_o
 		var r_a: float = s.rng.prossimo()   # il caso si estrae una volta: cosi' si sa prima se il tuo tuffo riesce anche senza tempismo
 		var r_d: float = s.rng.prossimo()
-		var resolve2: Callable = func(b: float) -> Variant:
-			var ok_a: bool = r_a < clampf(p_a + (b * 0.18 if a_o["p"].t == 0 else 0.0), 0.0, 0.97)
-			var ok_d: bool = r_d < clampf(p_d + (b * 0.18 if d_o["p"].t == 0 else 0.0), 0.0, 0.97)
-			if ok_a and ok_d:
-				return "att" if a_o["d"] <= d_o["d"] else "def"
-			return "att" if ok_a else ("def" if ok_d else null)
+		var ok_a: bool = r_a < clampf(p_a, 0.0, 0.97)
+		var ok_d: bool = r_d < clampf(p_d, 0.0, 0.97)
+		var esito: Variant = null
+		if ok_a or ok_d:
+			esito = "att" if ok_a and (not ok_d or a_o["d"] <= d_o["d"]) else "def"
+		var mio: String = "att" if mine2["att"] else "def"
 		var apply2: Callable = func(out: Variant) -> void:
 			if out == "att":
 				g.st["dive"][a_o["p"].t] += 1
@@ -664,20 +730,20 @@ func _dive_step(c: Dictionary, i: int) -> void:
 			else:
 				s.ganci.emetti("toast", ["Tuffi mancati", 1 - int(f["team"])])
 				_dive_step(c, i + 1)
-		var esito: Variant = resolve2.call(0.0)
-		if not difesa_torneo and esito == ("att" if mine2["att"] else "def"):
+		if esito == mio:
 			field_dive(d_o["p"], l, esito == "def")
 			field_dive(a_o["p"], l, esito == "att")
 			if esito == "def":
 				g.dive_goal = null
 			apply2.call(esito)
 			return
-		s.ganci.emetti("cine", [{"kind": "dive2", "verde": _verde(f, d_o["p"]), "a": a_o["p"], "d": d_o["p"], "diver": mine2["p"], "att": mine2["att"], "timing": true, "resolve": resolve2, "apply": apply2}])
+		var resolve2 := _risolutore_duello(a_o, d_o, reach, false)
+		s.ganci.emetti("cine", [{"kind": "dive2", "duello": true, "verde": _verde_tuffo(f, mine2["p"]), "a": a_o["p"], "d": d_o["p"], "diver": mine2["p"], "att": mine2["att"], "timing": true, "resolve": resolve2, "apply": apply2}])
 		return
 	var p0: float = _dive_p_of(o, reach)
 	var mine: bool = o["p"].t == 0
-	var r: float = (p0 + s.rng.prossimo() * 0.17) if g.primi == "catchDive" else s.rng.prossimo()
-	var resolve: Callable = func(b: float) -> bool: return r < clampf(p0 + (b * 0.18 if mine else 0.0), 0.0, 0.97)
+	var r: float = s.rng.prossimo()
+	var preso: bool = g.primi != "catchDive" and r < clampf(p0, 0.0, 0.97)
 	var apply: Callable = func(ok: bool) -> void:
 		if ok:
 			g.st["dive"][o["p"].t] += 1
@@ -691,10 +757,12 @@ func _dive_step(c: Dictionary, i: int) -> void:
 			_dive_step(c, i + 1)
 	# la scena si apre solo per un tuo tuffo non gia' riuscito; quelli degli avversari da soli si vedono sul campo.
 	# chase: un avversario era vicino al tuffatore e lo insegue anche nella scena; da solo resta solo
-	var preso: bool = resolve.call(0.0)
 	var tempismo: bool = o["p"] == g.ctrl and not g.auto and g.skip != true if difesa_torneo else not preso
-	if show and mine and tempismo:
-		s.ganci.emetti("cine", [{"kind": "dive", "verde": _verde(f, o["p"]), "diver": o["p"], "att": o["att"], "p": p0, "timing": true, "chase": opp_near(o["p"], SOLO_R), "resolve": resolve, "apply": apply}])
+	if show and mine and tempismo and not preso:
+		var tiro: float = s.rng.prossimo()
+		var resolve: Callable = func(b: float) -> bool:
+			return tiro < probabilita_tuffo(b)
+		s.ganci.emetti("cine", [{"kind": "dive", "verde": _verde_tuffo(f, o["p"]), "diver": o["p"], "att": o["att"], "p": p0, "timing": true, "chase": opp_near(o["p"], SOLO_R), "resolve": resolve, "apply": apply}])
 		return
 	field_dive(o["p"], l, preso)
 	apply.call(preso)

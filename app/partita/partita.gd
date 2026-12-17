@@ -12,8 +12,6 @@ static var misura: bool = false
 static var livello_stadio: int = -1
 ## Partita veloce con le squadre vere (schermata di scelta): {a, b, rosa_a, rosa_b, d, len, s}; vuoto = la partita di prova con rose generate.
 static var veloce: Dictionary = {}
-## Il campo di allenamento (schermata «Allenamento»): {genere: «tut», «free» o la chiave di una sfida, lezione}; vuoto = niente allenamento.
-static var allenamento_cfg: Dictionary = {}
 ## Il tuo prossimo incontro del torneo (schermata «Torneo»): vale una volta sola. Il risultato si registra nel torneo a fine partita.
 static var torneo_attivo: bool = false
 ## La tua prossima partita di Ultimate Team (torneo contro il computer): vale una volta sola. A fine partita il risultato entra nel torneo (`UltimateTeam.record`), che si salva.
@@ -52,7 +50,6 @@ var _profila: bool = false
 var _campione_veloce: bool = false
 var _seme_profilazione: int = 0
 var audio: ServizioAudio = null
-var alle: Allenamento = null
 var torneo: bool = false
 var ut: bool = false
 var online: bool = false   # la partita di Ultimate Team e' una sfida online (Real player o Superpoteri)
@@ -66,10 +63,6 @@ var carriera: bool = false
 var _invasione: InvasioneCampo
 var _premio_invasione: bool = false
 var _avvio_carriera: Dictionary = {}   # cio' che PartitaCarriera.avvia ha risposto, per quello che si apre prima del pull
-var _coach: RiquadroAllenatore
-var _fine_velo: Control
-var _fine_testi: Array[Label] = []
-var _fine_riprova: Button
 
 
 static func configura_veloce(configurazione: Dictionary) -> void:
@@ -127,9 +120,9 @@ func _prima_del_pull() -> void:
 			pannelli.apri_presentazione(str(sim.g.my_name), str(sim.g.opp_name), cartello)
 
 
-## PWA: femNow (in partita): mai in allenamento e in Ultimate Team; in carriera conta il campionato, nella partita veloce e nel torneo la tua squadra.
+## PWA: femNow (in partita): mai in Ultimate Team; in carriera conta il campionato, nella partita veloce e nel torneo la tua squadra.
 func _al_femminile() -> bool:
-	if alle != null or ut or misura:
+	if ut or misura:
 		return false
 	if carriera:
 		return Mondo.donne_ora(CarrieraApp.sv)
@@ -159,13 +152,7 @@ func _crea_partita() -> void:
 			Stadio.kit_ut = Stadio.divisa_ut(cosmetici)
 	Stadio.kit_premi = {} if misura else PremiApp.divisa_campo()   # la divisa Oro Nero dei sostenitori vale in tutte le modalita'
 	var t1: int = _fase_avvio("motore_e_impostazioni", t0)
-	if not allenamento_cfg.is_empty() and not misura:
-		alle = Allenamento.new()
-		alle.avvia(sim, str(allenamento_cfg["genere"]), int(allenamento_cfg.get("lezione", 0)))
-		allenamento_cfg = {}   # vale una volta sola: la prossima partita non e' piu' un allenamento
-		sim.ganci.drill = alle.gancio
-		g.auto = false
-	elif carriera_attiva and not misura and CarrieraApp.attiva():
+	if carriera_attiva and not misura and CarrieraApp.attiva():
 		carriera = true
 		carriera_attiva = false
 		var riprende: bool = riprendi_carriera and Sospensione.valida(CarrieraApp.sv)
@@ -192,6 +179,7 @@ func _crea_partita() -> void:
 			var sf: Dictionary = UtApp.sfida
 			UtApp.sfida = {}
 			online = true
+			g.opt["tuffo_online"] = true
 			var onl: UtOnline = UtApp.online
 			_inizio_online = onl.segna_inizio(sf["opp"])
 			var eroi: Variant = null
@@ -223,11 +211,11 @@ func _crea_partita() -> void:
 		sim.prep.prepara_test(GenerazioneRose.make_roster(64, "prova-A"), GenerazioneRose.make_roster(62, "prova-B"), {"rec": 0, "lvl": 1})
 		g.auto = misura   # nella misura C3 gioca l'IA anche per te: nessun tocco serve
 	if not misura:   # statistiche anonime: una partita giocata in questa modalita' (PWA: HOOKS.newMatch -> uosCount)
-		var modo_stat: String = "allenam" if alle != null else ("torneo" if torneo else ("poteri" if (ut and Js.vero(UtApp.ut.get("hm"))) else ("sfide" if online else ("utteam" if ut else ("carriera" if carriera else "veloce")))))
+		var modo_stat: String = ("torneo" if torneo else ("poteri" if (ut and Js.vero(UtApp.ut.get("hm"))) else ("sfide" if online else ("utteam" if ut else ("carriera" if carriera else "veloce")))))
 		StatisticheAnonime.istanza.conta(modo_stat, false, int(g.opt.get("def", 0)), imp == null or bool(imp.ottieni("stacchi")))
 	g.opt["cine"] = not misura and (imp == null or bool(imp.ottieni("stacchi")))   # «Salti, tuffi e replay»: acceso di serie come nella PWA; nella misura C3 resta spento (nessuno tocca la barra: le misure restano confrontabili)
 	g.tick = 0.0
-	if (veloce.is_empty() and alle == null and not torneo and not carriera and g.draft_eroi.is_empty()) or misura:   # la partita veloce e l'allenamento hanno gia' fatto partire il punto
+	if (veloce.is_empty() and not torneo and not carriera and g.draft_eroi.is_empty()) or misura:   # la partita veloce ha gia' fatto partire il punto
 		sim.schier.start_point(int(g.start_rec))
 	if livello_stadio >= 0:
 		g.my_name = "Pixel FC"
@@ -335,57 +323,6 @@ func _controlla_inizio() -> void:
 		pannelli.errore_salvataggio(_riprova_inizio, _esci)
 
 
-## Il riquadro dell'allenatore, i testi della barra e il riquadro finale dell'allenamento (PWA: #coach, drHud, #drEnd).
-func _crea_allenamento_ui() -> void:
-	_coach = RiquadroAllenatore.new()
-	_coach.visible = false
-	add_child(_coach)
-	_fine_velo = Control.new()
-	_fine_velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_fine_velo.add_child(TemaPixel.velo())
-	var pan: PanelContainer = TemaPixel.pannello()
-	pan.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	pan.custom_minimum_size = Vector2(480, 0)
-	pan.position = Vector2(-240, -90)
-	var col: VBoxContainer = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 6)
-	pan.add_child(col)
-	for i in 3:
-		var l2: Label = TemaPixel.etichetta("", [28, 20, 17][i], [TemaPixel.ACCENT, TemaPixel.INK, TemaPixel.MUTE][i])
-		l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		col.add_child(l2)
-		_fine_testi.append(l2)
-	var riga: HBoxContainer = HBoxContainer.new()
-	riga.alignment = BoxContainer.ALIGNMENT_CENTER
-	riga.add_theme_constant_override("separation", 10)
-	_fine_riprova = TemaPixel.pulsante("Riprova", "go")
-	_fine_riprova.pressed.connect(func() -> void: alle.riprova())
-	riga.add_child(_fine_riprova)
-	var ok: Button = TemaPixel.pulsante("OK", "go")
-	ok.pressed.connect(_esci)
-	riga.add_child(ok)
-	col.add_child(riga)
-	_fine_velo.add_child(pan)
-	_fine_velo.visible = false
-	add_child(_fine_velo)
-
-
-func _aggiorna_allenamento() -> void:
-	var q: Dictionary = alle.riquadro()
-	_coach.visible = not q.is_empty() and alle.fine == null
-	if _coach.visible:
-		_coach.mostra([q["titolo"], q["testo"], q["nota"]], size.x)
-	vista.testi_barra = alle.barra()
-	var f: Variant = alle.fine
-	_fine_velo.visible = f != null
-	if f != null:
-		_fine_testi[0].text = str(f["titolo"])
-		_fine_testi[1].text = str(f["sotto"])
-		_fine_testi[2].text = str(f["messaggio"])
-		_fine_riprova.visible = bool(f["ripeti"])
-
-
 func _crea_vista() -> void:
 	var t0: int = Time.get_ticks_usec() if _profila else 0
 	contenitore = SubViewportContainer.new()
@@ -401,8 +338,6 @@ func _crea_vista() -> void:
 	var t1: int = _fase_avvio("viewport_e_strati", t0)
 	sessione.replay.cattura = func() -> Dictionary: return vista.omini.cattura(sim)
 	_crea_interfaccia()
-	if alle != null:
-		_crea_allenamento_ui()
 	sessione.a_toast = func(t: Variant = null, b: Variant = null, ex: Variant = null) -> void: vista.messaggi.toast(sim.g, vista.look.get("pal", Stadio.PAL_BASE), "" if t == null else str(t), b, ex)
 	sim.ganci.band = func(txt: String, durata: float, colore: String) -> void: vista.messaggi.fascia(txt, durata, colore, vista.look.get("pal", Stadio.PAL_BASE))
 	sim.ganci.floater = func(txt: String, x: float, y: float, c: String, f: String) -> void: vista.messaggi.add_floater(txt, x, y, vista.look.get("pal", {}).get(c, c), f)
@@ -437,7 +372,7 @@ func _combo_riuscita(squadra: int, k: String, p: GiocatoreSim) -> void:
 ## I Primi passi partono nella prima partita giocata, se i Suggerimenti sono accesi (PWA: ppTick).
 func _crea_primi() -> void:
 	_imp = null if misura else get_node_or_null("/root/Impostazioni")
-	if _imp == null or alle != null or not sim.g.draft_eroi.is_empty():
+	if _imp == null or not sim.g.draft_eroi.is_empty():
 		return
 	PrimiPassi.carica()
 	pannello_primi = PannelloPrimi.new()
@@ -566,9 +501,6 @@ func _process(delta: float) -> void:
 	vista.cine = sessione.stacco.cine
 	if _prestazioni_mobile != null:
 		_prestazioni_mobile.scena_laterale(vista.cine != null)
-	if alle != null:
-		alle.fotogramma()
-		_aggiorna_allenamento()
 	_aggiorna_mira()
 	var th: int = Time.get_ticks_usec() if _profila else 0
 	hud.aggiorna()
@@ -945,9 +877,7 @@ func _ferma_primi() -> void:
 func _esci() -> void:
 	if not Navigazione.fallita.is_connected(_rientro_fallito):
 		Navigazione.fallita.connect(_rientro_fallito)
-	if alle != null:
-		Navigazione.apri("res://app/schermate/allenamento.tscn")
-	elif ut and not (UtApp.ut["packs"] as Array).is_empty():
+	if ut and not (UtApp.ut["packs"] as Array).is_empty():
 		Navigazione.apri("res://app/schermate/ut_pacchetto.tscn", func() -> void: UtPacchetto.indietro = UtApp.casa())
 	elif ut:
 		Navigazione.apri(UtApp.casa())

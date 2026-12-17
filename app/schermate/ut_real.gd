@@ -452,7 +452,6 @@ func _lancia(o: Dictionary, ros: Array) -> void:
 		UtApp.sfida = {"opp": o, "ros": ros}
 		PartitaApp.ut_attivo = true
 		PartitaApp.veloce = {}
-		PartitaApp.allenamento_cfg = {}
 		PartitaApp.torneo_attivo = false
 		PartitaApp.carriera_attiva = false
 		PartitaApp.misura = false

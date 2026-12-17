@@ -188,6 +188,7 @@ func disegna(c: Dictionary) -> void:
 	var plates: Array = []
 	var impact: Variant = null
 	if jump:
+		var mancato: bool = cs["out"] is String and cs["out"] == "nessuno"
 		var win_a: bool = cs["out"] is String and cs["out"] == "att"
 		var A: GiocatoreSim = sp["a"]
 		var Dd: GiocatoreSim = sp["d"]
@@ -259,6 +260,9 @@ func disegna(c: Dictionary) -> void:
 			pd = 0.88 + 0.12 * (vt / ct)
 			var b1: Vector2 = bez(P0, P1, Vector2(C["x"], C["y"]), pd)
 			dp = {"x": b1.x, "y": b1.y}
+		elif mancato:
+			var caduta: float = vt - ct
+			dp = {"x": C["x"] + u * 4.0 * caduta, "y": minf(gy - 0.2 * u, C["y"] + u * (1.5 + 7.0 * caduta) * caduta)}
 		elif win_a and greatest and DisegnoGreatest.lanciato(c):
 			dp = {"volo": Atleta.held_at_arm(wcur["x"], gyk["a"], wcur["hip"], wcur["fc"], wcur["rot"], huk["a"], wcur["pose"])}   # rilanciato: parte dalla mano
 		elif win_a:
@@ -278,10 +282,10 @@ func disegna(c: Dictionary) -> void:
 		plates = [{"x": cx - 2.7 * u, "p": A, "col": kits[A.t].get("man", kits[A.t]["shirt"])}, {"x": cx + 2.7 * u, "p": Dd, "col": kits[Dd.t].get("man", kits[Dd.t]["shirt"])}]
 		if greatest:
 			plates = [plates[0]]   # chi salta e' solo
-		impact = C
+		impact = null if mancato else C
 		if not aim:
 			benefit = (A.t if win_a else Dd.t) == 0
-			result = "Presa in salto!" if win_a else "Bloccato in salto!"
+			result = "Disco a terra" if mancato else ("Presa in salto!" if win_a else "Bloccato in salto!")
 	elif sp["kind"] == "dive2":
 		var Aa: GiocatoreSim = sp["a"]
 		var Dd2: GiocatoreSim = sp["d"]

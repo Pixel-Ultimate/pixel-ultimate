@@ -267,7 +267,7 @@ func test_salta_solo_tutorial_anticipo() -> void:
 
 
 func test_scatto_e_secondo_tocco_sul_campo() -> void:
-	for caso in ["diretto", "verde", "presto", "scaduto", "lontano", "alto", "opposto"]:
+	for caso in ["diretto", "attraversamento", "dietro", "verde", "presto", "scaduto", "lontano", "alto", "opposto"]:
 		_prova_scatto(caso)
 
 
@@ -296,7 +296,7 @@ func _prova_scatto(caso: String) -> void:
 	ses.comando("dir_difesa", [-1.0 if caso == "opposto" else 1.0, 0.0])
 	ses.comando("pulsante_difesa", [true])
 	var v: float = sim.mov.vmax_of(q) * IaDifesa.ANTICIPO_VELOCITA
-	var scarto := 0.25 if caso == "diretto" else (5.0 if caso == "lontano" else 1.4)
+	var scarto := -0.2 if caso == "dietro" else 0.25 if caso in ["diretto", "attraversamento"] else (5.0 if caso == "lontano" else 1.4)
 	# Disco in diagonale rispetto alla corsa, distanza minima dopo 0,25 s.
 	var f := {"team": 1, "thrower": sim.t[1][0], "intended": null, "cat": "",
 		"sx": 50.0 - 0.25 * v + scarto, "sy": 8.0, "tx": 50.0 + 0.75 * v + scarto, "ty": 28.0,
@@ -314,11 +314,11 @@ func _prova_scatto(caso: String) -> void:
 			ses.comando("pulsante_difesa", [true])
 			ok("conta solo il primo tocco: " + caso, (w["color"] == "green") == (caso == "verde"))
 		vicino("il tuffo non paga un altro scatto", 85.0, q.st)
-	f["t"] = 0.5
-	q.x += v * 0.25 * (-1.0 if caso == "opposto" else 1.0)
-	var pt := sim.lanci.flight_at(f, 0.5)
-	var preso := sim.intercetti.verifica_anticipo(f, pt, sim.intercetti.disc_z(f, 0.5))
-	ok("intercetto sul campo: " + caso, preso == (caso in ["diretto", "verde"]) and g.mode == "play" and g.dive_win == null)
+	f["t"] = 0.57 if caso == "attraversamento" else 0.5
+	q.x += v * (f["t"] - 0.25) * (-1.0 if caso == "opposto" else 1.0)
+	var pt := sim.lanci.flight_at(f, f["t"])
+	var preso := sim.intercetti.verifica_anticipo(f, pt, sim.intercetti.disc_z(f, f["t"]))
+	ok("intercetto sul campo: " + caso, preso == (caso in ["diretto", "dietro", "attraversamento", "verde"]) and g.mode == "play" and g.dive_win == null)
 	if caso == "presto":
 		ok("il difensore cade e il volo continua", q.dv != null and g.flight != null)
 	ses.chiudi()
