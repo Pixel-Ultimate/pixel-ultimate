@@ -51,27 +51,53 @@ static func centro(nome: String, vista: Vector2, tb: float, posizioni: Dictionar
 	return Vector2(clampf(c.x, 2.0 + tb / 2.0, maxf(2.0 + tb / 2.0, vista.x - 2.0 - tb / 2.0)), clampf(c.y, 2.0 + tb / 2.0, maxf(2.0 + tb / 2.0, vista.y - 2.0 - tb / 2.0)))
 
 
-## `acceso`: giallo (e' il momento di premere, o si sta scattando).
-## Le stesse coordinate nell’editor e sul campo. Riserva la barra superiore e i bordi del dispositivo.
+## I rettangoli sono comuni al torneo e all'editor, anche per le posizioni già salvate.
+static func difesa(vista: Vector2, sicuri: Dictionary) -> Array[Rect2]:
+	var base := Vector2(maxi(Layout.DISTANZA_TASTI, int(sicuri.get("left", 0))), vista.y - int(sicuri.get("bottom", 0)))
+	return [Rect2(base - Vector2(0, 144), Vector2(84, 84)), Rect2(base + Vector2(94, -124), Vector2(98, 44))]
+
+
 static func disposizione(vista: Vector2, tb: float, posizioni: Dictionary, sicuri: Dictionary, ripristina: bool = true) -> Dictionary:
 	var mezzo: Vector2 = Vector2.ONE * (tb * 0.5 + 4.0)
 	var minimo: Vector2 = mezzo + Vector2(sicuri.get("left", 0), 54 + int(sicuri.get("top", 0)))
 	var massimo: Vector2 = vista - mezzo - Vector2(sicuri.get("right", 0), sicuri.get("bottom", 0))
-	var usati: Dictionary = {}
-	for nome in ["sprint", "throw", "hammer"]:
-		var c: Vector2 = centro(nome, vista, tb, posizioni).clamp(minimo, massimo)
-		# La fila contestuale (Marcatura, Salta, Timeout) occupa la fascia
-		# bassa a sinistra. A destra resta lo spazio dei tre tasti standard.
-		if posizioni.has(nome) and c.x < massimo.x - 2.0 * (tb + 10):
-			c.y = minf(c.y, maxf(minimo.y, massimo.y - 46.0))
-		if not posizioni.has(nome):
-			c.x = massimo.x - (tb + 10) * usati.size()
-			c.y = massimo.y - 6
-		if c.x < minimo.x or usati.values().any(func(v: Vector2) -> bool: return v.distance_to(c) < tb + 4):
-			if not posizioni.is_empty():
-				return disposizione(vista, tb, {}, sicuri) if ripristina else {}
-		usati[nome] = c
-	return usati
+	var fissi: Array[Rect2] = difesa(vista, sicuri)
+	var posti: Dictionary = {}
+	var occupati: Dictionary = {}
+	var nomi: Array = ["sprint", "throw", "hammer"]
+	for nome in nomi:
+		var c := massimo - Vector2((tb + 10) * nomi.find(nome), 6)
+		if posizioni.has(nome):
+			c = centro(nome, vista, tb, posizioni).clamp(minimo, massimo)
+			if c.x < massimo.x - 2.0 * (tb + 10):
+				c.y = minf(c.y, massimo.y - 46.0)
+			# Lascia spazio al battito del tasto e alla scritta «Anticipa».
+			if nome == "hammer":
+				c.y = maxf(c.y, minimo.y + 24)
+				c.x = clampf(c.x, minimo.x - mezzo.x + 43, massimo.x + mezzo.x - 43)
+			for area in fissi:
+				if area.intersects(Rect2(c - mezzo, mezzo * 2)):
+					var sopra: float = area.position.y - mezzo.y
+					if sopra >= minimo.y + (24 if nome == "hammer" else 0):
+						c.y = sopra
+					else:
+						c.x = area.end.x + mezzo.x
+		var zona := Rect2(c - mezzo, mezzo * 2)
+		var scritta := Rect2(c - Vector2(38, tb / 2 + 24), Vector2(76, 19))
+		for altro in occupati:
+			var r: Rect2 = occupati[altro]
+			if not r.intersects(zona) and (nome != "hammer" or not r.intersects(scritta)):
+				continue
+			# Nell'editor si annulla il trascinamento. Cambiando schermo si ripristina
+			# solo il tasto in conflitto, senza riscrivere le preferenze salvate.
+			if not ripristina:
+				return {}
+			var restanti: Dictionary = posizioni.duplicate()
+			if restanti.erase(nome if posizioni.has(nome) else altro):
+				return disposizione(vista, tb, restanti, sicuri)
+		posti[nome] = c
+		occupati[nome] = zona
+	return posti
 
 
 func stato(acceso: bool) -> void:

@@ -2,7 +2,7 @@ class_name Potenza
 extends RefCounted
 ## LA formula di forza delle squadre (una sola per tutte le leghe: docs/CONTRATTI.md) e il livello dei 7 titolari.
 ## PWA: PW_W, PW_GAP, PW_LV, powerOfVals, rosterPower, rosterLevel, mean9, pickSeven, bestSeven (10-sim/12-allenamenti-rose.js).
-## Potenza = 60% media dei 7 migliori + 35% dall'8o al 14o + 5% dal 15o al 21o; un posto vuoto vale il piu' debole meno PW_GAP (almeno 25).
+## Potenza = 60% media dei 7 migliori + 35% dall'8o al 14o + 5% dal 15o al 21o; nell'app i rincalzi non possono ridurre il valore della rosa.
 ## Il LIVELLO (rosterLevel) e' un'altra cosa: media dei 7 titolari (3 handler e 4 cutter). Non si confrontano tra loro.
 
 const PW_W: Array[float] = [0.60, 0.35, 0.05]
@@ -21,20 +21,36 @@ static func power_of_vals(vals: Array) -> float:
 
 
 ## Come power_of_vals, ma con i valori gia' in ordine decrescente: chi li tiene ordinati (il mercato del computer) evita di riordinarli a ogni confronto.
-static func power_of_sorted(ordinati: Array) -> float:
+static func power_of_sorted(ordinati: Array, schierati: bool = false) -> float:
 	var a: Array = ordinati.slice(0, 21)
 	if a.is_empty():
 		return 0.0
-	var fill: float = maxf(25, a[a.size() - 1] - PW_GAP)
+	# Nella rosa ogni gruppo può sempre richiamare chi lo precede, con il costo di un turno in più.
+	# In partita i 14 posti sono vincolanti. La profondità residua dipende dalle due linee,
+	# senza attribuire minuti a chi non entra o moltiplicare il peso del singolo più debole.
+	var fill: float = maxf(25, a.back() - PW_GAP) if RegolePwa.solo_pwa else 25.0
+	var ultimo: float = fill
+	var totale: float = 0.0
 	var s: float = 0.0
 	var i: int = 0
 	for g in 3:
+		if not RegolePwa.solo_pwa and g > 0:
+			fill = maxf(25.0, (totale / 14.0 if schierati and g == 2 else ultimo) - PW_GAP)
 		var t: float = 0.0
 		for k in 7:
-			t += a[i] if i < a.size() else fill
+			ultimo = a[i] if i < a.size() else fill
+			if not RegolePwa.solo_pwa and not schierati and g > 0:
+				ultimo = maxf(ultimo, fill)
+			t += ultimo
 			i += 1
+		totale += t
 		s += PW_W[g] * t / 7
 	return s
+
+
+## Una voce per posto, compresi i doppi turni già penalizzati. Non rientrano gli esclusi.
+static func forza_linee(valori: Array) -> float:
+	return power_of_sorted(Js.ordina_stabile(valori, func(x: float, y: float) -> float: return y - x), true)
 
 
 ## PWA: rosterPower

@@ -165,6 +165,62 @@ static func salva() -> Error:
 	return errore_salvataggio
 
 
+## Prima di importare o aprire il tabellone ricostruiamo tutti i passaggi dai punteggi.
+## Un salvataggio in corso può non avere ancora il campo del campione.
+static func normalizza(d: Dictionary) -> bool:
+	if not (d.get("rounds") is Array and d.get("res") is Array and d.get("team") is String):
+		return false
+	if not d.get("champ", "") is String:
+		return false
+	if not (d.get("size") is int and d["size"] in DIMENSIONI and d.get("st") in ["play", "won", "out"]):
+		return false
+	if not (d.get("len") is int and Durata.salvata_valida(d["len"]) and d.get("d", 0) is int and d.get("d", 0) in range(4)):
+		return false
+	var in_corso: bool = d["st"] == "play"
+	var turni: Array = d["rounds"]
+	var res: Array = d["res"]
+	if turni.is_empty() or res.size() != turni.size() - (1 if in_corso else 0):
+		return false
+	var n: int = d["size"]
+	var noti: Array = club()
+	var vincitori: Array = []
+	for i in turni.size():
+		var turno: Variant = turni[i]
+		if n < 2 or not turno is Array or turno.size() != n:
+			return false
+		if i == 0:
+			if not turno.has(d["team"]):
+				return false
+			for nome in turno:
+				if not nome is String or not noti.has(nome) or turno.count(nome) != 1:
+					return false
+		elif turno != vincitori:
+			return false
+		if i == res.size():
+			if not turno.has(d["team"]) or d.get("champ", "") != "":
+				return false
+			break
+		var risultati: Variant = res[i]
+		if not risultati is Array or risultati.size() * 2 != n:
+			return false
+		vincitori = []
+		for j in risultati.size():
+			var r: Variant = risultati[j]
+			if not (r is Array and r.size() == 2 and r[0] is int and r[1] is int):
+				return false
+			if mini(r[0], r[1]) < 0 or r[0] == r[1] or maxi(r[0], r[1]) != d["len"]:
+				return false
+			vincitori.append(turno[2 * j + (0 if r[0] > r[1] else 1)])
+		n = n >> 1
+	if not in_corso:
+		if vincitori.size() != 1 or d.get("champ") != vincitori[0] or (d["st"] == "won") != (vincitori[0] == d["team"]):
+			return false
+	d["champ"] = d.get("champ", "")
+	d["d"] = d.get("d", 0)
+	d["len"] = Durata.len_salvata(d["len"])
+	return true
+
+
 ## Rilegge il torneo; un file con club che non esistono piu' si scarta (come tnOk).
 static func carica() -> Error:
 	if errore_salvataggio != OK:
@@ -176,24 +232,9 @@ static func carica() -> Error:
 		attuale = {}
 		return OK
 	var d: Dictionary = Salvataggi.interi(letto["contenuto"])
-	var noti: Array = club()
 	attuale = {}
-	if not (d.get("rounds") is Array) or not noti.has(str(d.get("team", ""))):
+	if not normalizza(d):
 		return ERR_INVALID_DATA
-	for r in d["rounds"]:
-		for n in r:
-			if not noti.has(str(n)):
-				return ERR_INVALID_DATA
-	d["size"] = int(d.get("size", 8))
-	d["d"] = int(d.get("d", 0))
-	d["len"] = Durata.len_salvata(int(d.get("len", Campo.MATCH_TARGET)))
-	var res: Array = []
-	for r in d.get("res", []):
-		var rr: Array = []
-		for x in r:
-			rr.append([int(x[0]), int(x[1])])
-		res.append(rr)
-	d["res"] = res
 	attuale = d
 	if letto["avviso"] != "":
 		messaggio = letto["avviso"]

@@ -27,7 +27,10 @@ func _init(titolo: String, testo_acceso: String, testo_spento: String) -> void:
 	var testa: HBoxContainer = HBoxContainer.new()
 	testa.add_theme_constant_override("separation", 4)
 	testi.add_child(testa)
-	testa.add_child(TemaPixel.etichetta(titolo, 18))
+	var nome: Label = TemaPixel.etichetta(titolo, 18)
+	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	testa.add_child(nome)
 	_stato = TemaPixel.etichetta("", 18)
 	testa.add_child(_stato)
 	_spiega = TemaPixel.etichetta("", 15, TemaPixel.MUTE)

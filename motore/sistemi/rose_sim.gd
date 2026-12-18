@@ -20,7 +20,7 @@ func mean9(o: Variant) -> float:
 	return ovr_x(o)
 
 
-func _in(lista: Array, o: Variant) -> bool:
+static func contiene(lista: Array, o: Variant) -> bool:
 	for x in lista:
 		if is_same(x, o):
 			return true
@@ -46,7 +46,7 @@ func load_opp(p: GiocatoreSim, o: Dictionary, sub: bool) -> void:
 		p.tratto = tr if tr != "" else null   # niente tratto = null, come in JavaScript
 	var dp: float = 0.0
 	var ln: Variant = s.opp.get("ln")
-	if sub and ln != null and _in(ln["dbl"], o):
+	if sub and ln != null and contiene(ln["dbl"], o):
 		dp = DBL_PEN   # in entrambe le linee (21-due-linee.js): non riposa mai
 	for k in Campo.KEYS:
 		if sub:
@@ -108,11 +108,11 @@ func opp_line(rec: int) -> void:
 
 
 ## PWA: twoLines(list). Le due linee di una rosa: i 7 migliori in attacco, i 7 migliori dei rimasti in difesa; chi manca viene preso dai migliori in difesa e gioca in entrambe (dbl).
-func two_lines(lista: Array) -> Dictionary:
+static func two_lines(lista: Array) -> Dictionary:
 	var lo: Array = Potenza.best_seven(lista)
 	var rest: Array = []
 	for o in lista:
-		if not _in(lo, o):
+		if not contiene(lo, o):
 			rest.append(o)
 	var ld: Array = Potenza.best_seven(rest)
 	var dbl: Array = []
@@ -275,7 +275,7 @@ func opp_rapporto() -> void:
 	var uscenti: Array = Js.ordina_stabile(dentro.filter(func(q: GiocatoreSim) -> bool: return Js.vero(q.ro.get("f")) == esce_donna), func(a: GiocatoreSim, b: GiocatoreSim) -> float: return mean9(a.ro) - mean9(b.ro))
 	for k in absi(di_troppo):
 		var in_campo: Array = t[1].map(func(q: GiocatoreSim) -> Variant: return q.ro)
-		var cand: Array = lista.filter(func(o: Dictionary) -> bool: return Js.vero(o.get("f")) != esce_donna and not _in(in_campo, o))
+		var cand: Array = lista.filter(func(o: Dictionary) -> bool: return Js.vero(o.get("f")) != esce_donna and not contiene(in_campo, o))
 		if cand.is_empty():
 			break
 		cand = Js.ordina_stabile(cand, func(a: Dictionary, b: Dictionary) -> float:

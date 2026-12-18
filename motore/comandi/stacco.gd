@@ -57,7 +57,7 @@ static func precisione_duello(scarto: float, verde: float, giallo: float) -> flo
 ## PWA: cineTap. Il tocco ferma la barra: verde 1, giallo da 0,5 a 1, nero 0.
 func tocco() -> bool:
 	var c: Variant = cine
-	if c == null or c["phase"] != "aim" or not c["timing"] or c["locked"] or c["t"] < c["bar0"] + 0.8:
+	if g.paused == true or c == null or c["phase"] != "aim" or not c["timing"] or c["locked"] or c["t"] < c["bar0"] + 0.8:
 		return false
 	var q: float = absf(c["pos"] - 0.5)
 	c["precisione"] = precisione_duello(q, c["hw"], c["yw"])
@@ -160,7 +160,7 @@ func fine() -> void:
 ## PWA: skipCine. Salta la scena (con il tocco ancora da dare vale come nessun tocco).
 func salta() -> void:
 	var c: Variant = cine
-	if c == null:
+	if g.paused == true or c == null:
 		return
 	while c["phase"] == "aim":
 		_risolvi(c)   # Greatest: due barre, senza tocco valgono entrambe «nessun tocco»

@@ -237,6 +237,12 @@ func _mostra_divisione(col: Container) -> void:
 		conti.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		conti.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		testata.add_child(conti)
+		# La testata può essere più larga dell'elenco, soprattutto in «Femminile».
+		# Si misura la scheda esterna, perché il contenuto ha già la larghezza minima del testo.
+		s.resized.connect(func() -> void:
+			var compatta: bool = s.size.x < 270
+			titolo.add_theme_font_size_override("font_size", 28 if compatta else 36)
+			conti.add_theme_font_size_override("font_size", 16 if compatta else 18))
 		s.contenuto.add_child(testata)
 		var linea: ColorRect = ColorRect.new()   # separa il titolo dall'elenco
 		linea.color = TemaPixel.BORDO
@@ -282,7 +288,7 @@ func _riga_lega(lk: String, breve: bool = false) -> Control:
 	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	riga.add_child(nome)
-	var quante: Label = TemaPixel.etichetta("%d squadre" % _tutti_i_club(lk).size(), 17, TemaPixel.MUTE)
+	var quante: Label = TemaPixel.etichetta(("%d" if breve else "%d squadre") % _tutti_i_club(lk).size(), 17, TemaPixel.MUTE)
 	quante.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	riga.add_child(quante)
 	return riga

@@ -228,3 +228,44 @@ func test_gerarchia_squadre_women_italia() -> void:
 		var somma: Callable = func(a: float, b: float) -> float: return a + b
 		ok("le Tane mantengono il picco e le Cheetahs la media più alta (%s)" % seme,
 			valori_tane.max() > valori_cheetahs.max() and valori_cheetahs.reduce(somma, 0.0) / cheetahs.size() > valori_tane.reduce(somma, 0.0) / tane.size())
+
+
+func test_riserve_e_linee_in_simulazione() -> void:
+	var valori: Array = []
+	valori.resize(14)
+	valori.fill(80.0)
+	vicino("quattordici giocatori da 80", 79.6, Potenza.power_of_vals(valori))
+	vicino("la riserva da 50 non penalizza i posti vuoti", 79.6, Potenza.power_of_vals(valori + [50.0]))
+	var monotona := true
+	for n in range(1, 23):
+		var lista: Array = []
+		for i in n:
+			lista.append(99.0 - 3.0 * i)
+		for x in [25.0, 40.0, 59.0, 84.0, 99.0]:
+			if Potenza.power_of_vals(lista + [x]) < Potenza.power_of_vals(lista) - 0.00001:
+				monotona = false
+	ok("aggiungere un giocatore non riduce la forza della rosa", monotona)
+	var sv := StatoCarriera.new()
+	sv.d = {"squad": [], "lineO": [], "lineD": []}
+	for i in 15:
+		var s: Dictionary = {}
+		for k in Overall.KEYS:
+			s[k] = 92 if i == 0 else (50 if i == 14 else 80)
+		sv.squad.append({"full": str(i), "r": "H" if i % 7 < 3 else "C", "s": s, "cond": 100})
+		if i < 14:
+			sv.d["lineO" if i < 7 else "lineD"].append(str(i))
+	var piena: float = Forza.my_pow(sv, true)
+	vicino("il computer usa la stessa scala prima del bonus di carriera", piena - Forza.PW_MY, Forza.forza_avversaria(sv.squad))
+	sv.squad[14]["cond"] = 10
+	vicino("la condizione di chi riposa non pesa", piena, Forza.my_pow(sv, true))
+	sv.d["lineO"][0] = "14"
+	var stanca: float = Forza.my_pow(sv, true)
+	sv.squad[14]["cond"] = 100
+	var debole: float = Forza.my_pow(sv, true)
+	ok("la riserva schierata e la sua condizione cambiano la forza", piena > debole and debole > stanca)
+	sv.d["lineO"][0] = "0"
+	sv.squad[0]["inj"] = 2
+	vicino("entra il sostituto reale dell'infortunato", debole, Forza.my_pow(sv, true))
+	sv.squad[0]["inj"] = 0
+	sv.d["lineD"][0] = "0"
+	ok("il doppio turno ha un costo", Forza.my_pow(sv, true) < piena)

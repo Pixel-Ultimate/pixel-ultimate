@@ -224,9 +224,12 @@ func test_tasto_indietro_android() -> void:
 	Navigazione._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	await albero.process_frame
 	ok("sul titolo il primo Indietro non esce: avvisa", albero.current_scene == titolo and titolo.get_node_or_null("avviso_uscita") != null)
-	titolo.get_node("avviso_uscita").queue_free()
+	# Cambio immediato senza rimuovere a mano l'avviso. Il timer deve scadere a scena già liberata.
+	var avviso: WeakRef = weakref(titolo.get_node("avviso_uscita"))
 	Navigazione.apri(TUTORIAL)
 	ok("si apre il Tutorial", await _attendi(TUTORIAL))
+	await albero.create_timer(2.1).timeout
+	ok("l'avviso è uscito insieme al titolo", avviso.get_ref() == null)
 	Navigazione._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	ok("dal Tutorial Indietro torna al titolo", await _attendi("res://app/main.tscn"))
 

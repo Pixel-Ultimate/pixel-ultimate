@@ -248,18 +248,34 @@ static func my_pow(sv: StatoCarriera, cond: bool) -> float:
 		if _inj(p):
 			continue
 		var n: int = (1 if lo.has(i) else 0) + (1 if ld.has(i) else 0)
+		if n == 0 and not RegolePwa.solo_pwa:
+			continue
 		var hang: float = float(p["hang"]) if p.get("hang") else 0.0
 		var x: float = Potenza.mean9(p) * (1.0 - hang) - (RoseSim.DBL_PEN if n == 2 else 0.0)
 		if cond:
 			x -= RoseSim.COND_PEN * (100.0 - (100.0 if p.get("cond") == null else float(p["cond"])))
 		for k in maxi(1, n):
 			v.append(x)
-	return Potenza.power_of_vals(v) + PW_MY
+	return (Potenza.power_of_vals(v) if RegolePwa.solo_pwa else Potenza.forza_linee(v)) + PW_MY
+
+
+## Il computer schiera gli stessi sette più sette della partita giocata, con lo stesso costo dei doppi turni.
+static func forza_avversaria(rosa: Array) -> float:
+	if RegolePwa.solo_pwa or rosa.is_empty():
+		return Potenza.roster_power(rosa)
+	var linee: Dictionary = RoseSim.two_lines(rosa)
+	var valori: Array = []
+	for p: Dictionary in linee["lo"] + linee["ld"]:
+		valori.append(Potenza.mean9(p) - (RoseSim.DBL_PEN if RoseSim.contiene(linee["dbl"], p) else 0.0))
+	return Potenza.forza_linee(valori)
 
 
 ## PWA: matchPow(n).
 static func match_pow(sv: StatoCarriera, n: String) -> float:
-	return my_pow(sv, false) if n == sv.team else team_pow(sv, n)
+	if n == sv.team:
+		return my_pow(sv, false)
+	var rosa: Array = sv.d.get("rost", {}).get(n, [])
+	return team_pow(sv, n) if rosa.is_empty() else forza_avversaria(rosa)
 
 
 ## PWA: myLinesLevel(). Livello in partita della tua squadra (le due linee scelte, riportate alla scala dei 7 titolari): serve solo al freno di crescita.

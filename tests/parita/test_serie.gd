@@ -60,6 +60,7 @@ func test_figure_dei_primi_passi() -> void:
 	var figure: Array = p.call("_figure_serie")
 	var pannello: PannelloPrimi = PannelloPrimi.new()
 	albero.root.add_child(pannello)
+	pannello.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	pannello.size = Vector2(844, 390)
 	pannello.mostra("Primi passi · 1 di 16", "Le serie", "Testo", "", "Capito", false, figure)
 	await albero.process_frame

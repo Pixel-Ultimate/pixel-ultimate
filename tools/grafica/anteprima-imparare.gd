@@ -34,17 +34,21 @@ func _initialize() -> void:
 	sc = _scena("res://app/schermate/guida.tscn")
 	await _foto("4_guida", dove)
 	sc.queue_free()
-	PartitaApp.veloce = {}
+	var partita_app: GDScript = load("res://app/partita/partita.gd")
+	partita_app.veloce = {}
 	sc = _scena("res://app/partita/partita.tscn")
 	for i in 5:
 		await process_frame
-	sc.sim.g.mode = "ready"
+	# L'app mostra i consigli contestuali. Il percorso a passi esiste solo nella PWA.
+	sc.pannelli._chiudi()
+	sc.consigli.riprendi()
+	sc.consigli._mostra("pull")
 	await _foto("5_primi_spiegazione", dove, 20)
-	sc.primi.azione()   # «Capito» sul primo
-	sc.primi.azione()   # «Capito» o «Prova»: il pull
-	sc.primi.chiudi(false)
-	sc.primi.azione()   # il passaggio in prova
-	await _foto("6_primi_prova", dove, 90)
+	sc.consigli.riprendi()
+	sc.sim.g.mode = "play"
+	sc.sim.g.holder = sc.sim.t[0][0]
+	sc.consigli._mostra("throw")
+	await _foto("6_primi_prova", dove, 20)
 	sc.queue_free()
 	await process_frame
 	Salvataggi.elimina(TestiManuale.percorso)

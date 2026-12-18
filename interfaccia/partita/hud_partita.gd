@@ -66,10 +66,8 @@ func _ready() -> void:
 		_ombra(b, Color("#3f5a80") if (b == _sim_meta or b == _salta_dif) else Color.BLACK)
 	# in basso a destra, da sinistra: tuffo, handblock e scatto (nell'angolo), oppure dove li ha messi il giocatore (Impostazioni, «Comandi»)
 	var imp: Node = get_node_or_null("/root/Impostazioni")
-	var tb: float = PulsanteGioco.lato(get_viewport_rect().size.y, int(imp.ottieni("pulsanti")) if imp != null else 2)
-	var posti: Dictionary = imp.ottieni("posizioni") if imp != null else {}
 	var torneo: bool = ses.sim.g.opt.get("difesa_torneo", false)
-	_tuffo = _gioco("Anticipo" if torneo else "Tuffo", FRECCE_ANTICIPO if torneo else PulsanteGioco.TUFFO, Color("#18569f") if torneo else PulsanteGioco.ROSSO, tb, "hammer", posti, func() -> void: ses.comando("pulsante_difesa", [true]))
+	_tuffo = _gioco("Anticipo" if torneo else "Tuffo", FRECCE_ANTICIPO if torneo else PulsanteGioco.TUFFO, Color("#18569f") if torneo else PulsanteGioco.ROSSO, func() -> void: ses.comando("pulsante_difesa", [true]))
 	if torneo:
 		_suggerimenti_anticipo = imp != null and bool(imp.ottieni("suggerimenti"))
 		_tuffo.colore_attivo = Color("#63e6ff")
@@ -80,25 +78,22 @@ func _ready() -> void:
 		nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		nome.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#101d35"), Color.WHITE, 1, Vector2(3, 1)))
 		_tuffo.add_child(nome)
-		var centro: float = clampf(_tuffo.get_global_rect().get_center().x, 40.0, get_viewport_rect().size.x - 40.0)
-		var sopra: bool = _tuffo.get_global_rect().position.y >= 57.0
-		ancora(nome, 0.0, 0.0, centro - _tuffo.get_global_rect().position.x - 38.0, -24.0 if sopra else tb + 4.0, 76, 19)
 		_leva = LevaDifesa.new()
 		_leva.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_leva.visible = false
-		ancora(_leva, 0.0, 1.0, Layout.dal_bordo("left", Layout.DISTANZA_TASTI), -144 - int(sicuri["bottom"]), 84, 84)
 		add_child(_leva)
 		_cambia_dif = TemaPixel.pulsante("Cambia")
 		_cambia_dif.name = "cambia_difensore"
 		_cambia_dif.icon = icona("M2 5h10M9 2l3 3-3 3M14 11H4M7 8l-3 3 3 3")
 		_cambia_dif.add_theme_constant_override("icon_max_width", 15)
 		_cambia_dif.visible = false
-		ancora(_cambia_dif, 0.0, 1.0, Layout.dal_bordo("left", Layout.DISTANZA_TASTI) + 94, -124 - int(sicuri["bottom"]), 98, 44)
 		_cambia_dif.button_down.connect(func() -> void: _pressione_dif = Time.get_ticks_msec())
 		_cambia_dif.button_up.connect(_rilascia_cambio)
 		add_child(_cambia_dif)
-	_blocca = _gioco("Handblock", PulsanteGioco.MANO, PulsanteGioco.ROSSO, tb, "throw", posti, func() -> void: ses.comando("pulsante_difesa", [false]))
-	_scatto = _gioco("Scatto", PulsanteGioco.FULMINE, PulsanteGioco.SCURO, tb, "sprint", posti, Callable())
+	_blocca = _gioco("Handblock", PulsanteGioco.MANO, PulsanteGioco.ROSSO, func() -> void: ses.comando("pulsante_difesa", [false]))
+	_scatto = _gioco("Scatto", PulsanteGioco.FULMINE, PulsanteGioco.SCURO, Callable())
+	resized.connect(_disponi_comandi)
+	_disponi_comandi()
 	_scatto.button_down.connect(func() -> void:
 		_scatto_giu = true
 		ses.comando("tieni", [true]))
@@ -183,17 +178,28 @@ func _bottone(testo: String, azione: Callable, percorso: String = "", piena: boo
 	return b
 
 
-## `posto`: "sprint", "throw" o "hammer" (PWA: placeBtn). Quelli non spostati restano ancorati all'angolo in basso a destra.
-func _gioco(nome: String, disegno: String, fondo: Color, tb: float, posto: String, posizioni: Dictionary, azione: Callable) -> PulsanteGioco:
+func _disponi_comandi() -> void:
+	var imp: Node = get_node_or_null("/root/Impostazioni")
+	var tb: float = PulsanteGioco.lato(size.y, int(imp.ottieni("pulsanti")) if imp != null else 2)
+	var posti: Dictionary = imp.ottieni("posizioni") if imp != null else {}
+	var centri: Dictionary = PulsanteGioco.disposizione(size, tb, posti, Layout.sicuri())
+	var pulsanti: Dictionary = {"sprint": _scatto, "throw": _blocca, "hammer": _tuffo}
+	for chiave in pulsanti:
+		var b: PulsanteGioco = pulsanti[chiave]
+		b.pivot_offset = Vector2.ONE * tb / 2
+		b.size = Vector2.ONE * tb
+		b.position = centri[chiave] - b.pivot_offset
+	if _leva != null:
+		var aree: Array[Rect2] = PulsanteGioco.difesa(size, Layout.sicuri())
+		_leva.position = aree[0].position
+		_leva.size = aree[0].size
+		_cambia_dif.position = aree[1].position
+		_cambia_dif.size = aree[1].size
+		ancora(_nome_anticipo, 0.0, 0.0, tb / 2 - 38, -24, 76, 19)
+
+
+func _gioco(nome: String, disegno: String, fondo: Color, azione: Callable) -> PulsanteGioco:
 	var b: PulsanteGioco = PulsanteGioco.new(nome, disegno, fondo)
-	var vista: Vector2 = get_viewport_rect().size
-	var c: Vector2 = PulsanteGioco.disposizione(vista, tb, posizioni, Layout.sicuri())[posto]
-	var angolo: Vector2 = c - Vector2(tb, tb) / 2.0
-	if posizioni.get(posto) is Array:
-		ancora(b, c.x / vista.x, c.y / vista.y, -tb / 2.0, -tb / 2.0, tb, tb)
-	else:
-		ancora(b, 1.0, 1.0, angolo.x - vista.x, angolo.y - vista.y, tb, tb)
-	b.pivot_offset = Vector2(tb, tb) / 2.0
 	if azione.is_valid():
 		b.button_down.connect(azione)
 	add_child(b)

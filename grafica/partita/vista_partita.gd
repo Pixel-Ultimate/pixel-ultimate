@@ -57,6 +57,7 @@ var cine: Variant = null
 ## Dall'allenamento: i testi della barra in alto ([sinistra, centro]); vuoto = il punteggio e il numero della meta.
 var testi_barra: Array = []
 var stacchi_mobili: bool = OS.has_feature("mobile")
+var _prepara_pubblico: bool = true
 var barra_stacco: BarraStacco
 var strato_stacco: StratoStacco
 var strato_stacco_fondo: StratoStaccoFondo
@@ -203,6 +204,9 @@ func aggiorna() -> void:
 	if solo_scenario:
 		_aggiorna_strati()
 		return
+	if stacchi_mobili and _prepara_pubblico and cine == null and sim.g.opt.get("cine", false) and sim.g.in_match and cam.vw > 0:
+		_prepara_stacco()
+		_prepara_pubblico = _stacco.tribune.prepara_posti()
 	var cine_attiva: bool = _aggiorna_cine()
 	if profila:
 		tempi_us[1] = Time.get_ticks_usec() - t1
