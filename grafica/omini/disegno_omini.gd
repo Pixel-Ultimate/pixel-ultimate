@@ -857,9 +857,17 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			a["bd"] = 0
 		if C == null and _name_key(g, q, ing):
 			nomi.append(q)
+	var cloni_finiti: Array[GiocatoreSim] = []
 	for q in nodi:
 		if not visti.has(q):
-			(nodi[q] as NodoOmino).visible = false
+			if Js.vero(q.fake):
+				(nodi[q] as NodoOmino).queue_free()
+				cloni_finiti.append(q)
+			else:
+				(nodi[q] as NodoOmino).visible = false
+	for q in cloni_finiti:
+		nodi.erase(q)
+		an.erase(q)
 	_nomi = nomi
 
 

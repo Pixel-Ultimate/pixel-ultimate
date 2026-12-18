@@ -298,6 +298,8 @@ func _entra() -> void:
 	_msg = "Controllo…"
 	_mostra()
 	var r: Dictionary = await _adm.entra(c)
+	if not is_inside_tree():
+		return
 	if r["ok"]:
 		_apri_scheda(_scheda)
 	else:

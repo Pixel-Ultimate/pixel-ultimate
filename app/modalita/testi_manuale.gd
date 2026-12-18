@@ -332,3 +332,9 @@ static func testo_ricco(html: String, dimensione: int = 18, colore: Color = Tema
 		testo = testo.replace("[b]", "[color=#ffd23f]").replace("[/b]", "[/color]")
 	r.text = testo
 	return r
+
+
+## Libera le varianti di font condivise alla chiusura dell'app.
+static func chiudi() -> void:
+	_grassetto = null
+	_corsivo = null

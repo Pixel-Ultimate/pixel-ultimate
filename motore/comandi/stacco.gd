@@ -165,3 +165,9 @@ func salta() -> void:
 	while c["phase"] == "aim":
 		_risolvi(c)   # Greatest: due barre, senza tocco valgono entrambe «nessun tocco»
 	fine()
+
+
+## Sgancia i ganci catturati da una scena in corso se la partita si chiude a meta'.
+func chiudi() -> void:
+	cine = null
+	super.chiudi()

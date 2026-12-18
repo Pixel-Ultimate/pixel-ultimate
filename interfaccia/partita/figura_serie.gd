@@ -14,6 +14,11 @@ var quale: int = 0
 var divisa: Dictionary = {}
 var aspetto: Dictionary = {}
 var _fase: float = 3.6   # la corsa della figura atletica: le lineette si muovono
+var _pittore: Pittore = Pittore.new(self)
+
+
+static func chiudi() -> void:
+	_disegno = null
 
 
 func _init(i: int, uni: Dictionary, look: Dictionary) -> void:
@@ -35,7 +40,7 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var k: float = minf(size.x / LARGA, size.y / ALTA)
 	draw_set_transform(Vector2((size.x - LARGA * k) / 2.0, 0.0), 0.0, Vector2(k, k))
-	var p: Pittore = Pittore.new(self)
+	var p: Pittore = _pittore
 	p.px(0, 0, LARGA, ALTA, "#4b754f")
 	for r in range(1, ALTA, 4):
 		p.px(0, r, LARGA, 1, "#517d55")

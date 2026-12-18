@@ -36,3 +36,26 @@ func emetti(nome: StringName, argomenti: Array = []) -> Variant:
 ## Un gancio e' acceso? (equivale a controllare HOOKS.x nella PWA, per i ganci che possono mancare).
 func acceso(nome: StringName) -> bool:
 	return (get(nome) as Callable).is_valid()
+
+
+## Azzera tutti i collegamenti verso l'interfaccia a fine partita.
+func chiudi() -> void:
+	cine = Callable()
+	toast = Callable()
+	menu = Callable()
+	meta_decisiva = Callable()
+	over = Callable()
+	vibe = Callable()
+	injury = Callable()
+	sfx = Callable()
+	half = Callable()
+	shake = Callable()
+	drill = Callable()
+	hero = Callable()
+	combo = Callable()
+	new_match = Callable()
+	band = Callable()
+	floater = Callable()
+	snap = Callable()
+	azzera_input = Callable()
+	tut_ev = Callable()

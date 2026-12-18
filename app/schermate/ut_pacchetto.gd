@@ -15,6 +15,7 @@ var _catalogo_pronto: bool = false
 var _v: int = 0
 var _vivo: bool = true
 var _salta: bool = false
+var _id_apertura: int = 0
 var _carte: Array = []
 var _zona: VBoxContainer
 var _bottone: Button
@@ -40,6 +41,7 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	Navigazione.lavori.annulla(get_instance_id())
 	_vivo = false
+	_id_apertura += 1
 
 
 func _svuota_zona() -> void:
@@ -57,6 +59,7 @@ func _centro(c: Control) -> void:
 ## Il disco chiuso del primo pacchetto in attesa.
 func _chiuso() -> void:
 	_stato = "closed"
+	_id_apertura += 1
 	_zona.size_flags_vertical = Control.SIZE_FILL
 	_svuota_zona()
 	var ut: Dictionary = UtApp.ut
@@ -170,6 +173,8 @@ func _apri() -> void:
 
 
 func _apri_pronto() -> void:
+	_id_apertura += 1
+	var id_locale: int = _id_apertura
 	var ut: Dictionary = UtApp.ut
 	var q: int = CarteUt.ut_pk_q(_v)
 	var nome: String = _nome(_v)
@@ -213,9 +218,9 @@ func _apri_pronto() -> void:
 	var resto: float = durata - float(Time.get_ticks_msec() - inizio) / 1000.0
 	if resto > 0.0:
 		await get_tree().create_timer(resto).timeout
-	if _vivo and _stato == "opening":
+	if _vivo and _id_apertura == id_locale and _stato == "opening":
 		await _lampo(q)
-		if _vivo and _stato == "opening":
+		if _vivo and _id_apertura == id_locale and _stato == "opening":
 			_scopri()
 
 
@@ -246,6 +251,7 @@ func _lampo(q: int) -> void:
 
 ## Le carte coperte che si girano una alla volta; la migliore per ultima.
 func _scopri() -> void:
+	var id_locale: int = _id_apertura
 	_stato = "open"
 	_salta = Animazioni.ridotto()   # PWA: reveal-all, le carte si vedono tutte subito
 	_zona.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -299,10 +305,14 @@ func _scopri() -> void:
 		if not _salta:
 			# prima di una carta grande, e della migliore in fondo, la carta trema: suspense
 			await get_tree().create_timer(0.32 if not grande else 0.2).timeout
-			if (grande or ultima) and _vivo and _stato == "open" and not _salta:
+			if not _vivo or _id_apertura != id_locale or _stato != "open":
+				return
+			if (grande or ultima) and not _salta and not (carte_ui[i] as CartaUt).girata:
 				await _suspense(carte_ui[i], 1.0 if rc == "leg" else (0.6 if grande else 0.35))
-		if not _vivo or _stato != "open":
+		if not _vivo or _id_apertura != id_locale or _stato != "open":
 			return
+		if (carte_ui[i] as CartaUt).girata:
+			continue
 		carte_ui[i].gira()
 		if grande:
 			_raggi_carta(carte_ui[i], rc)
@@ -311,7 +321,8 @@ func _scopri() -> void:
 			annuncio.pivot_offset = annuncio.size / 2.0
 			annuncio.scale = Vector2(0.4, 0.4)
 			create_tween().tween_property(annuncio, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_bottone.text = ("Prossimo pacchetto (%d)" % (UtApp.ut["packs"] as Array).size()) if not (UtApp.ut["packs"] as Array).is_empty() else "Continua"
+	if _vivo and _id_apertura == id_locale and _stato == "open":
+		_bottone.text = ("Prossimo pacchetto (%d)" % (UtApp.ut["packs"] as Array).size()) if not (UtApp.ut["packs"] as Array).is_empty() else "Continua"
 
 
 ## Il colore della luce di un pacchetto: quello del fianco del suo disco (il super pacchetto, bianco e viola, usa il viola).

@@ -90,3 +90,9 @@ func test_file_campione_v1() -> void:
 	if c["ok"]:
 		var sv: StatoCarriera = c["stato"]
 		ok("campione v1: squadra, stagione e rosa", sv.team != "" and sv.season >= 1 and sv.squad.size() >= 7)
+
+
+func test_riassunto_trofei_mondo() -> void:
+	var sv: StatoCarriera = _carriera()
+	sv.d["troph"] = {"A": 1, "eu": 2, "U": 1, "UW": 1, "UM": 1, "DE.L1": 1, "IM.A": 2, "promo": 4, "aw": 5, "b7": 6, "chal": 3}
+	uguale("riassunto conta tutti i titoli di campionato e coppa di ogni lega", 9, ArchivioCarriera.riassunto(sv)["cups"])

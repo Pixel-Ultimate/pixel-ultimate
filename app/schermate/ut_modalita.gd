@@ -22,6 +22,9 @@ func _ready() -> void:
 	_prima_preparazione = Engine.get_process_frames() + 2
 	Navigazione.lavori.accoda(get_instance_id(), _prepara_catalogo)
 	costruisci("Ultimate Team", "res://app/main.tscn")
+	al_indietro = func() -> void:
+		UtApp.chiudi()
+		Navigazione.apri("res://app/main.tscn")
 	var larga: bool = get_viewport_rect().size.x >= 640.0
 	var scatola: BoxContainer = HBoxContainer.new() if larga else VBoxContainer.new()   # tre schede affiancate; su uno schermo stretto una sotto l'altra
 	scatola.size_flags_vertical = Control.SIZE_EXPAND_FILL

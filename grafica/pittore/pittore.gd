@@ -373,3 +373,8 @@ static func ihash(a: int, b: int) -> int:
 	var h: int = ((a & 0xFFFFFFFF) * 374761393 + ((b + 7) & 0xFFFFFFFF) * 668265263) & 0xFFFFFFFF
 	h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
 	return h ^ (h >> 16)
+
+
+## Svuota i font statici alla chiusura dell'app per non lasciare risorse aperte.
+static func chiudi() -> void:
+	_font.clear()

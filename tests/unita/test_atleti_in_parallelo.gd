@@ -100,3 +100,21 @@ func test_cicli_sul_telefono() -> void:
 	par.prepara([lampo], kits, true, true)
 	uguale("la divisa con riflesso conserva la fase esatta", 0.03, lampo[3])
 	uguale("il cambio di maglia ricalcola l'immagine", 1, par._lavoro.size())
+
+
+func test_ombra_costume_pirata_identica_e_parallela() -> void:
+	for tinta: String in Dati.generazione()["pelle"]:
+		var attesa: Array = Atleta.rgb(Pittore.shade(tinta, -0.16))
+		uguale("ombra pelle identica per %s" % tinta, attesa, Atleta._ombra_pelle(tinta))
+	var par: AtletiInParallelo = AtletiInParallelo.new()
+	var kits: Array = Stadio.UNI_BASE.duplicate(true)
+	kits[0]["skin"] = "pirata"
+	var chi: Chi = Chi.new()
+	chi.look = {"skin": "#f0c9a4", "hair": "#3a2616", "style": 0}
+	var at: Atleta = Atleta.new()
+	var atteso: RegistratorePittore = RegistratorePittore.new()
+	var ottenuto: RegistratorePittore = RegistratorePittore.new()
+	par.prepara([[1, "up", 0.31, 5.0, 38.6, false, chi]], kits)
+	at.disegna(atteso, kits, 300.0, 150.0, 0.52, 1, "up", 0.31, 5.0, 38.6, 1.0, false, chi)
+	par.disegna(at, ottenuto, kits, 300.0, 150.0, 0.52, 1, "up", 0.31, 5.0, 38.6, 1.0, false, chi)
+	ok("il costume pirata in parallelo coincide pixel per pixel con il disegno diretto", ottenuto.chiamate == atteso.chiamate)

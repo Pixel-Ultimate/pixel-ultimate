@@ -69,11 +69,30 @@ func defman() -> bool:
 
 ## Scioglie il ciclo di riferimenti tra la partita e i suoi sistemi (da chiamare quando la partita non serve piu').
 func chiudi() -> void:
+	ganci.chiudi()
 	for sistema in [mov, playbook, schier, ia_att, ia_def, gittata, atl, intesa, vento, durata, poser, pavimento, eroi, lanci, intercetti, prese, greatest, ia_lanc, punto, rose, prep, tmo]:
 		sistema.chiudi()
+	var tutti: Array = sq + t[1]
+	if g.dec is Array:
+		for d in g.dec:
+			if d is GiocatoreSim:
+				tutti.append(d)
 	# anche i giocatori si tengono a vicenda (il difensore marca l'attaccante, mark; l'attaccante ricorda il suo marcatore, mk_a): in JavaScript ci
 	# pensa il garbage collector, in Godot (conteggio dei riferimenti) resterebbero in memoria. Questi campi il motore li azzera a ogni punto.
-	for p in sq + t[1]:
+	for p in tutti:
 		for pr in p.get_property_list():
 			if (int(pr["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE) != 0 and p.get(pr["name"]) is GiocatoreSim:
 				p.set(pr["name"], null)
+	g.holder = null
+	g.marker = null
+	g.puller = null
+	g.reset_h = null
+	g.ctrl_h = null
+	g.ctrl = null
+	g.hb_confermato = null
+	g.flight = null
+	g.banner = null
+	g.dive_goal = null
+	g.dec = null
+	g.draft_eroi.clear()
+	g.injured.clear()

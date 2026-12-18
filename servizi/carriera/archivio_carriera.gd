@@ -19,6 +19,10 @@ const ALLENATORE: String = "res://dominio/carriera/allenatore.gd"
 const AVVIO_CARRIERA: String = "res://dominio/carriera/avvio_carriera.gd"
 const CALENDARIO: String = "res://dominio/carriera/calendario.gd"
 
+static var _allenatore_gd: GDScript = null
+static var _avvio_gd: GDScript = null
+static var _calendario_gd: GDScript = null
+
 
 static func percorso(slot: int) -> String:
 	return "%scarriera_%d.json" % [cartella, slot]
@@ -46,9 +50,15 @@ static func salva(sv: StatoCarriera, slot: int, build: String = "") -> Error:
 static func riassunto(sv: StatoCarriera) -> Dictionary:
 	var posto: Array = _posto(sv)
 	var tr: Dictionary = sv.d.get("troph") if sv.d.get("troph") is Dictionary else {}
-	var coppe: int = int(tr.get("A", 0)) + int(tr.get("B", 0)) + int(tr.get("C", 0)) + int(tr.get("eu", 0))
+	var coppe: int = 0
+	for k in tr:
+		var ks: String = str(k)
+		if ks in ["A", "B", "C", "eu", "U", "UW", "UM"] or ks.contains("."):
+			coppe += int(tr[k])
+	if _allenatore_gd == null:
+		_allenatore_gd = load(ALLENATORE) as GDScript
 	return {"team": sv.team, "sr": sv.sr, "season": sv.season, "round": sv.round, "done": bool(sv.d.get("done", false)), "savedAt": sv.int0("savedAt"),
-		"coach": str((load(ALLENATORE) as GDScript).call("nome", sv)), "rank": posto[0], "rankEnd": posto[1], "cups": coppe, "susp": sv.d.get("susp") != null}
+		"coach": str(_allenatore_gd.call("nome", sv)), "rank": posto[0], "rankEnd": posto[1], "cups": coppe, "susp": sv.d.get("susp") != null}
 
 
 ## PWA: renderCareers(), la posizione della scheda: [posto, a fine stagione]. A fine stagione vale il posto finale, durante il posto in classifica,
@@ -59,7 +69,9 @@ static func _posto(sv: StatoCarriera) -> Array:
 	var tab: Variant = sv.d.get("tab")
 	var mem: Variant = sv.d.get("mem")
 	if sv.round > 0 and tab is Dictionary and mem is Dictionary and (mem as Dictionary).get(sv.sr) is Array:
-		var classifica: Array = (load(CALENDARIO) as GDScript).call("ranking", tab, mem[sv.sr])
+		if _calendario_gd == null:
+			_calendario_gd = load(CALENDARIO) as GDScript
+		var classifica: Array = _calendario_gd.call("ranking", tab, mem[sv.sr])
 		return [classifica.find(sv.team) + 1, false]
 	return [0, false]
 
@@ -104,7 +116,9 @@ static func _completa_rosa(d: Dictionary) -> void:
 	for i in rosa.size():
 		var p: Variant = rosa[i]
 		if p is Dictionary and not p.has("role") and p.has("r"):
-			var intera: Dictionary = (load(AVVIO_CARRIERA) as GDScript).call("da_voce_roster", p)
+			if _avvio_gd == null:
+				_avvio_gd = load(AVVIO_CARRIERA) as GDScript
+			var intera: Dictionary = _avvio_gd.call("da_voce_roster", p)
 			for k in p:
 				if k != "nk" and k != "ex" and k != "hi":
 					intera[k] = p[k]
@@ -202,3 +216,10 @@ static func _aggiorna_indice(slot: int, voce: Dictionary) -> Error:
 	var ind: Dictionary = _leggi_indice()
 	ind[str(slot)] = voce
 	return Salvataggi.scrivi(INDICE, percorso_indice(), ind, 1)
+
+
+## Libera i riferimenti agli script caricati pigramente alla chiusura dell'app.
+static func chiudi() -> void:
+	_allenatore_gd = null
+	_avvio_gd = null
+	_calendario_gd = null

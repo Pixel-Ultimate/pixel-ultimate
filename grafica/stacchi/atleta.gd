@@ -292,6 +292,15 @@ static func tone(c: Array, k: float) -> Array:
 	return r
 
 
+## Ombra della pelle per «@shadow» nelle teste in costume: identica a rgb(Pittore.shade(hex, k)) senza toccare i dizionari statici condivisi tra i thread.
+static func _ombra_pelle(hex: String, k: float = -0.16) -> Array:
+	if not hex.begins_with("#"):
+		return [0.0, 0.0, 0.0]
+	var c: Array = rgb(hex)
+	var f: float = 1.0 + k
+	return [float(int(c[0] * f)), float(int(c[1] * f)), float(int(c[2] * f))]
+
+
 func _t(p: Array) -> Array:
 	var X: float = _cr * p[0] - _sr * p[1]
 	var Y: float = _sr * p[0] + _cr * p[1]
@@ -524,7 +533,7 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 		for chiave in colori:
 			hmap[chiave] = 18 + materiali_skin.size()
 			var c: String = colori[chiave]
-			materiali_skin.append(rgb(tinta if c == "@skin" else (Pittore.shade(tinta, -0.16) if c == "@shadow" else c)))
+			materiali_skin.append(_ombra_pelle(tinta) if c == "@shadow" else rgb(tinta if c == "@skin" else c))
 	# Rettangolo che contiene la testa ruotata, anche per capelli lunghi e skin decentrate.
 	var rx: float = maxf(hcx, hw - hcx)
 	var ry: float = maxf(hcy, hh - hcy)
