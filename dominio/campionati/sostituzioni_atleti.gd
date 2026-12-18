@@ -99,7 +99,7 @@ const COPIE_ONLINE: Dictionary = {}
 
 
 static func impronta_online(p: Dictionary, modo: String, proprietario: String) -> String:
-	return JSON.stringify([modo, proprietario, p["n"], p["r"], p["age"], p["s"], p.get("trait"), p.get("hero"), p.get("hlv")], true).sha256_text()
+	return JSON.stringify([modo, proprietario, p["n"], p["r"], p.get("age"), p["s"], p.get("trait"), p.get("hero"), p.get("hlv")], "", true).sha256_text()
 
 
 static func ospiti(rosa_online: Variant, modo: String, proprietario: String, copie: Dictionary = COPIE_ONLINE) -> Variant:
