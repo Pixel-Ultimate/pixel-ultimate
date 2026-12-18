@@ -54,7 +54,7 @@ static func centro(nome: String, vista: Vector2, tb: float, posizioni: Dictionar
 ## I rettangoli sono comuni al torneo e all'editor, anche per le posizioni già salvate.
 static func difesa(vista: Vector2, sicuri: Dictionary) -> Array[Rect2]:
 	var base := Vector2(maxi(Layout.DISTANZA_TASTI, int(sicuri.get("left", 0))), vista.y - int(sicuri.get("bottom", 0)))
-	return [Rect2(base - Vector2(0, 144), Vector2(84, 84)), Rect2(base + Vector2(94, -124), Vector2(98, 44))]
+	return [Rect2(base - Vector2(0, 94), Vector2(84, 84)), Rect2(base + Vector2(110, -79), Vector2(56, 54))]
 
 
 static func disposizione(vista: Vector2, tb: float, posizioni: Dictionary, sicuri: Dictionary, ripristina: bool = true) -> Dictionary:

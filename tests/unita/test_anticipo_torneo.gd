@@ -267,7 +267,7 @@ func test_salta_solo_tutorial_anticipo() -> void:
 
 
 func test_scatto_e_secondo_tocco_sul_campo() -> void:
-	for caso in ["diretto", "attraversamento", "dietro", "verde", "presto", "scaduto", "lontano", "alto", "opposto"]:
+	for caso in ["diretto", "attraversamento", "dietro", "verde", "vicino", "coda", "presto", "scaduto", "lontano", "alto", "opposto"]:
 		_prova_scatto(caso)
 
 
@@ -301,24 +301,55 @@ func _prova_scatto(caso: String) -> void:
 	var f := {"team": 1, "thrower": sim.t[1][0], "intended": null, "cat": "",
 		"sx": 50.0 - 0.25 * v + scarto, "sy": 8.0, "tx": 50.0 + 0.75 * v + scarto, "ty": 28.0,
 		"cx": 0.0, "cy": 0.0, "t": 0.25, "T": 1.0, "e": 1.0, "H": 4.0 if caso == "alto" else 0.1}
+	if caso == "vicino":
+		f["sy"] = 18.0 - 20.0 * 0.33
+		f["ty"] = f["sy"] + 20.0
+	if caso == "coda":
+		f["sx"] = 50.0 + v * 0.35 + scarto
+		f["tx"] = f["sx"]
+		f["sy"] = 18.0 - 20.0 * 0.67
+		f["ty"] = f["sy"] + 20.0
 	g.flight = f
 	sim.punto._tuffo_anticipo()
-	var atteso: bool = caso in ["verde", "presto", "scaduto"]
+	var verde := caso in ["verde", "vicino", "coda"]
+	var atteso: bool = verde or caso in ["presto", "scaduto"]
 	ok("cerchio solo sul quasi intercetto: " + caso, (g.dive_win != null) == atteso)
 	if g.dive_win != null:
 		var w: Dictionary = g.dive_win
 		if caso != "scaduto":
-			w["t"] = w["tp"] if caso == "verde" else 0.0
+			w["t"] = w["tp"] if verde else 0.0
 			ses.comando("pulsante_difesa", [true])
 			w["t"] = w["tp"]
 			ses.comando("pulsante_difesa", [true])
-			ok("conta solo il primo tocco: " + caso, (w["color"] == "green") == (caso == "verde"))
+			ok("conta solo il primo tocco: " + caso, (w["color"] == "green") == verde)
 		vicino("il tuffo non paga un altro scatto", 85.0, q.st)
 	f["t"] = 0.57 if caso == "attraversamento" else 0.5
-	q.x += v * (f["t"] - 0.25) * (-1.0 if caso == "opposto" else 1.0)
+	if g.dive_win != null:
+		f["t"] = g.dive_win["contatto"] + 0.001
+	q.x += v * minf(f["t"] - 0.25, IaDifesa.ANTICIPO_PASSO) * (-1.0 if caso == "opposto" else 1.0)
 	var pt := sim.lanci.flight_at(f, f["t"])
 	var preso := sim.intercetti.verifica_anticipo(f, pt, sim.intercetti.disc_z(f, f["t"]))
-	ok("intercetto sul campo: " + caso, preso == (caso in ["diretto", "dietro", "attraversamento", "verde"]) and g.mode == "play" and g.dive_win == null)
+	ok("intercetto sul campo: " + caso, preso == (verde or caso in ["diretto", "dietro", "attraversamento"]) and g.mode == "play" and g.dive_win == null)
 	if caso == "presto":
 		ok("il difensore cade e il volo continua", q.dv != null and g.flight != null)
 	ses.chiudi()
+
+
+func test_senza_scatto_nessun_cerchio_tuffo() -> void:
+	var sim := MatchSim.new()
+	sim.rng = Rng.new(7)
+	sim.prep.prepara_test(GenerazioneRose.make_roster(60, "A"), GenerazioneRose.make_roster(60, "B"), {"rec": 1, "lvl": 1})
+	var g := sim.g
+	g.mode = "play"
+	g.opt["difesa_torneo"] = true
+	g.opt["def"] = 1
+	g.ctrl = sim.t[0][1]
+	g.flight = {"team": 1, "t": 0.1, "T": 0.2}
+	g.dive_win = {"p": g.ctrl, "anticipo": true}
+	sim.punto._tuffo_anticipo()
+	sim.punto.dive_offer(0.01)
+	ok("un nuovo volo non eredita il cerchio", g.dive_win == null)
+	var origine := {"sx": 0.0, "sy": 0.0}
+	ok("intercetto vicino al lanciatore", sim.intercetti._oltre_lanciatore(origine, {"x": 1.5, "y": 0.0}, 0.08))
+	ok("il disco appena rilasciato resta protetto", not sim.intercetti._oltre_lanciatore(origine, {"x": 0.2, "y": 0.0}, 0.01))
+	sim.chiudi()

@@ -103,3 +103,36 @@ func test_duello_pesi_e_tempismo() -> void:
 	uguale("entrambi fuori tempo", "nessuno", Prese.vincitore_duello(nero, nero))
 	uguale("parità assoluta", "nessuno", Prese.vincitore_duello(centro, centro))
 	uguale("la posizione può compensare il tempismo", "def", Prese.vincitore_duello(centro, Vector3(1, 0.7, 0.6)))
+
+
+func test_due_barre_con_un_solo_esito() -> void:
+	var sim := MatchSim.new()
+	sim.rng = Rng.new(7)
+	sim.prep.prepara_test(GenerazioneRose.make_roster(60, "A"), GenerazioneRose.make_roster(60, "B"), {"rec": 1, "lvl": 1})
+	sim.g.opt["difesa_torneo"] = true
+	sim.g.opt["duello_locale"] = true
+	var ses := SessioneMotore.new(sim)
+	var st := ses.stacco
+	var esiti := []
+	var spec := {"kind": "jump", "duello": true, "a": sim.t[0][0], "d": sim.t[1][0],
+		"resolve": func(a: float, d: float) -> String: return "att" if a > d else "def",
+		"apply": func(esito: String) -> void: esiti.append(esito)}
+	st.inizia(spec)
+	st.aggiorna(1.0)
+	st.cine.pos = 0.5
+	ok("prima barra bloccata", st.tocco() and not st.tocco())
+	st.aggiorna(0.6)
+	st.salta()
+	ok("la scena attende il secondo tocco", sim.g.mode == "cine" and st.cine.phase == "aim")
+	var seconda: Dictionary = st.vista_lato(1)
+	seconda.pos = 0.0
+	ok("secondo tocco indipendente", st.tocco(1))
+	st.aggiorna(0.5)
+	ok("esito condiviso", st.cine.out == "att" and seconda.out == "att")
+	st.aggiorna(1.5)
+	ok("una sola ripresa", sim.g.mode == "play" and esiti == ["att"])
+	st.inizia(spec)
+	st.aggiorna(2.5)
+	st.aggiorna(1.5)
+	ok("il timeout sblocca la scena", sim.g.mode == "play" and esiti.size() == 2)
+	ses.chiudi()

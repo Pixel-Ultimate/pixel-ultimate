@@ -8,6 +8,7 @@ const CINE_DK: Array = [1.0, 0.85, 0.72, 0.6]   # ampiezza di verde e giallo per
 
 ## La scena in corso (null = nessuna): {yw, spec, t, rt, phase, timing, locked, pos, bonus, quality, out, aim_end, hw, sp, stat_txt, lock_t, res_t0}.
 var cine: Variant = null
+var _seconda: Variant = null
 ## «Riduci animazioni» (prefers-reduced-motion nella PWA): il risultato resta a schermo 0,2 s invece di 1,4.
 var riduci_animazioni: bool = false
 
@@ -15,6 +16,7 @@ var riduci_animazioni: bool = false
 ## PWA: startCine(spec). Il campo si ferma (G.mode = «cine») e parte la barra a tempo.
 func inizia(spec: Dictionary) -> void:
 	g.mode = "cine"
+	_seconda = null
 	var timing: bool = spec["kind"] == "jump" or Js.vero(spec.get("timing"))
 	# ampiezza della zona verde: dipende dal Salto (duello in aria) o dal Tuffo del tuo giocatore
 	var sk: String = "sal" if (spec["kind"] == "jump" or spec.get("sk") == "sal") else "tuf"
@@ -33,6 +35,14 @@ func inizia(spec: Dictionary) -> void:
 	cine = {"yw": 0.09 * dk, "spec": spec, "t": 0.0, "rt": 0.0, "phase": "aim", "timing": timing, "locked": false, "pos": 0.0, "bonus": 0.0,
 		"quality": "", "out": null, "aim_end": 2.4 if timing else 1.0, "hw": hw, "sp": 2.3 - 1.0 * k,
 		"stat_txt": ("Salto " if sk == "sal" else "Tuffo ") + Js.stringa(stat), "stage": 1, "bar0": 0.0, "bonus1": 0.0, "quality1": ""}
+	if spec.get("duello", false) and g.opt.get("difesa_torneo", false) and g.opt.get("duello_locale", false):
+		var rivale: GiocatoreSim = spec["a"] if mp == spec["d"] else spec["d"]
+		var stat2: float = s.atl.ath_stat(rivale, sk)
+		var forza := clampf((stat2 - 40.0) / 60.0, 0.0, 1.0)
+		_seconda = cine.duplicate()
+		_seconda["hw"] = (0.012 + 0.058 * forza) * dk * float(spec.get("verde2", 1.0))
+		_seconda["sp"] = 2.3 - forza
+		_seconda["stat_txt"] = ("Salto " if sk == "sal" else "Tuffo ") + Js.stringa(stat2)
 	if spec["kind"] == "greatest":
 		# seconda barra (lancio): verde dipende soprattutto dal Lancio, un po' da Tuffo o Salto
 		var sl: float = 0.7 * s.atl.ath_stat(mp, "lan") + 0.3 * stat
@@ -55,8 +65,14 @@ static func precisione_duello(scarto: float, verde: float, giallo: float) -> flo
 
 
 ## PWA: cineTap. Il tocco ferma la barra: verde 1, giallo da 0,5 a 1, nero 0.
-func tocco() -> bool:
-	var c: Variant = cine
+func vista_lato(lato: int) -> Variant:
+	return _seconda if lato == 1 and _seconda != null else cine
+
+
+func tocco(lato: int = 0) -> bool:
+	if lato != 0 and (lato != 1 or _seconda == null):
+		return false
+	var c: Variant = vista_lato(lato)
 	if g.paused == true or c == null or c["phase"] != "aim" or not c["timing"] or c["locked"] or c["t"] < c["bar0"] + 0.8:
 		return false
 	var q: float = absf(c["pos"] - 0.5)
@@ -72,7 +88,12 @@ func tocco() -> bool:
 	var b: float = c["bonus"]
 	c["quality"] = "Perfetto!" if b >= 1.0 else ("Buono" if b >= 0.5 else ("Quasi" if b > 0.0 else "Fuori tempo"))
 	s.ganci.emetti("sfx", ["timing", 1 if b >= 1.0 else (0.4 if b >= 0.5 else 0)])
-	c["aim_end"] = c["t"] + 0.45
+	if _seconda != null:
+		if cine["locked"] and _seconda["locked"]:
+			cine["aim_end"] = minf(2.4, c["t"] + 0.45)
+			_seconda["aim_end"] = cine["aim_end"]
+	else:
+		c["aim_end"] = c["t"] + 0.45
 	if c["spec"]["kind"] == "greatest" and c["stage"] == 1:
 		# la presa si sa subito: chi ha preso parte con lo stacco al tocco (la grafica lo legge), la seconda barra arriva dopo
 		c["caught1"] = bool((c["spec"]["resolve"] as Callable).call(c["bonus"])["caught"])
@@ -89,7 +110,13 @@ func _risolvi(c: Dictionary) -> void:
 		_risolvi_greatest(c, spec)
 		return
 	var valore: float = c.get("precisione", 0.0) if spec.get("duello", false) else c["bonus"]
-	c["out"] = spec["fixed"] if spec.has("fixed") else (spec["resolve"] as Callable).call(valore)
+	if _seconda != null:
+		c["out"] = (spec["resolve"] as Callable).call(valore, _seconda.get("precisione", 0.0))
+		_seconda["out"] = c["out"]
+		_seconda["phase"] = "res"
+		_seconda["res_t0"] = c["t"]
+	else:
+		c["out"] = spec["fixed"] if spec.has("fixed") else (spec["resolve"] as Callable).call(valore)
 	c["phase"] = "res"
 	c["rt"] = 0.0
 	c["res_t0"] = c["t"]
@@ -128,6 +155,22 @@ func aggiorna(dt: float) -> void:
 	if c == null:
 		return
 	c["t"] += dt
+	if _seconda != null:
+		_seconda["t"] = c["t"]
+		if c["phase"] == "aim":
+			for barra in [c, _seconda]:
+				if barra["locked"]:
+					continue
+				var fase := fmod((c["t"] - 0.8) * barra["sp"], 2.0)
+				barra["pos"] = maxf(0.0, 1.0 - absf(fase - 1.0))
+				if c["t"] >= c["aim_end"]:
+					barra["locked"] = true
+					barra["lock_t"] = c["t"]
+					barra["quality"] = "Nessun tocco"
+			if c["t"] >= c["aim_end"]:
+				_risolvi(c)
+			return
+		_seconda["rt"] = c["rt"] + dt
 	if c["phase"] == "aim":
 		if c["timing"] and not c["locked"]:
 			var ph: float = fmod((c["t"] - c["bar0"] - 0.8) * c["sp"], 2.0)
@@ -152,6 +195,7 @@ func fine() -> void:
 	if c == null:
 		return
 	cine = null
+	_seconda = null
 	g.mode = "play"
 	s.ganci.emetti("vibe", [20])
 	(c["spec"]["apply"] as Callable).call(c["out"])
@@ -161,6 +205,8 @@ func fine() -> void:
 func salta() -> void:
 	var c: Variant = cine
 	if g.paused == true or c == null:
+		return
+	if _seconda != null or (g.opt.get("difesa_torneo", false) and g.opt.get("duello_locale", false) and c["spec"]["kind"] == "dive"):
 		return
 	while c["phase"] == "aim":
 		_risolvi(c)   # Greatest: due barre, senza tocco valgono entrambe «nessun tocco»

@@ -90,26 +90,34 @@ func aim_threat(th: GiocatoreSim, pl: Dictionary) -> Variant:
 
 
 func tratto_utile(f: Dictionary, pt: Dictionary, tempo: float) -> bool:
-	return tempo >= 0.12 and MathJs.hypot(pt["x"] - f["sx"], pt["y"] - f["sy"]) >= LANE_END and MathJs.hypot(pt["x"] - f["tx"], pt["y"] - f["ty"]) >= LANE_END
+	return tempo >= 0.045 and MathJs.hypot(pt["x"] - f["sx"], pt["y"] - f["sy"]) >= 1.1 and MathJs.hypot(pt["x"] - f["tx"], pt["y"] - f["ty"]) >= LANE_END
 
 
 const EXTRA_TUFFO := 1.25
-const ALTEZZA_ANTICIPO := 1.8
+const ALTEZZA_ANTICIPO := 2.05
+const CODA_TUFFO := 0.10
+const MIN_TUFFO := 0.055
+
+
+func portata_scatto(q: GiocatoreSim) -> float:
+	return lane_r(q, false) + 0.18
 
 
 # Il disco e il difensore devono passare nello stesso punto nello stesso istante.
 # La previsione non modifica la mira e lascia sempre priorità alla presa diretta.
 func prevedi_anticipo(f: Dictionary, q: GiocatoreSim, velocita: Vector2, durata: float) -> Dictionary:
-	var r := lane_r(q, false)
+	var r := portata_scatto(q)
 	var minimo := r + EXTRA_TUFFO
 	var esito := {}
 	var origine := Vector2(q.x, q.y)
 	var ritmo: float = s.eroi.velocita_disco(f)
-	for i in range(1, 43):
-		var dt := durata * i / 42.0
-		var tempo: float = f["t"] + dt * ritmo
-		if tempo > f["T"]:
-			break
+	var finestra := minf(durata + CODA_TUFFO, (f["T"] - f["t"]) / ritmo)
+	if finestra <= 0.0:
+		return esito
+	for i in range(0, 56):
+		# Nella coda il corpo è fermo: soltanto il tuffo può ancora raggiungere il disco.
+		var dt := minf(durata, finestra) if i == 55 else finestra * i / 54.0
+		var tempo: float = minf(f["T"], f["t"] + dt * ritmo)
 		var sv := s.lanci.flight_s(f, tempo / f["T"])
 		if disc_z(f, sv) > ALTEZZA_ANTICIPO:
 			continue
@@ -117,23 +125,22 @@ func prevedi_anticipo(f: Dictionary, q: GiocatoreSim, velocita: Vector2, durata:
 		if not _oltre_lanciatore(f, pt, tempo):
 			continue
 		var bersaglio := Vector2(pt["x"], pt["y"])
-		var delta := bersaglio - (origine + velocita * dt)
+		var corsa := velocita * minf(dt, durata)
+		var delta := bersaglio - origine - corsa
 		var distanza := delta.length()
-		if distanza >= minimo:
-			continue
-		if distanza <= r:
+		if dt <= durata and distanza <= r:
 			return {"diretto": true}
-		if delta.dot(velocita) < 0.0:
+		if dt < MIN_TUFFO or distanza >= minimo:
 			continue
-		if MathJs.hypot(bersaglio.x - origine.x, bersaglio.y - origine.y) <= r + EXTRA_TUFFO:
+		if delta.length_squared() >= (bersaglio - origine).length_squared():
 			continue
 		minimo = distanza
-		esito = {"diretto": false, "dt": dt, "tempo": tempo, "precisione": 1.0 - (distanza - r) / EXTRA_TUFFO}
+		esito = {"diretto": false, "dt": dt, "tempo": tempo, "precisione": clampf(1.0 - (distanza - r) / EXTRA_TUFFO, 0.0, 1.0)}
 	return esito
 
 
 func _oltre_lanciatore(f: Dictionary, pt: Dictionary, tempo: float) -> bool:
-	return tempo >= 0.12 and MathJs.hypot(pt["x"] - f["sx"], pt["y"] - f["sy"]) >= LANE_END
+	return tempo >= 0.045 and MathJs.hypot(pt["x"] - f["sx"], pt["y"] - f["sy"]) >= 1.1
 
 
 # Anche negli ultimi metri il comando manuale precede la normale contesa all'arrivo.
@@ -146,24 +153,28 @@ func verifica_anticipo(f: Dictionary, pt: Dictionary, z: float) -> bool:
 	var ora := Vector3(q.x, q.y, f["t"])
 	var prima: Vector3 = f.get("campione_scatto", ora)
 	f["campione_scatto"] = ora
-	var portata := lane_r(q, false)
+	var portata := portata_scatto(q)
 	var limite := minf(f["fine_scatto"], f["T"])
-	if prima.z <= limite:
-		if ora.z <= limite and z <= ALTEZZA_ANTICIPO and _oltre_lanciatore(f, pt, ora.z) and Vector2(pt["x"] - q.x, pt["y"] - q.y).length() <= portata:
-			_intercetta(f, pt, z, q)
-			return true
-		if ora.z > prima.z:
-			var inizio := s.lanci.flight_at(f, s.lanci.flight_s(f, prima.z / f["T"]))
-			var da := Vector2(inizio["x"] - prima.x, inizio["y"] - prima.y)
-			var passo := Vector2(pt["x"] - q.x, pt["y"] - q.y) - da
-			var frazione := clampf(-da.dot(passo) / maxf(0.000001, passo.length_squared()), 0.0, clampf((limite - prima.z) / (ora.z - prima.z), 0.0, 1.0))
-			var corpo := prima.lerp(ora, frazione)
-			var fase := s.lanci.flight_s(f, corpo.z / f["T"])
+	if prima.z <= limite and ora.z > prima.z:
+		var fine := minf(ora.z, limite)
+		var ultimo := s.lanci.flight_at(f, s.lanci.flight_s(f, fine / f["T"]))
+		var inizio := s.lanci.flight_at(f, s.lanci.flight_s(f, prima.z / f["T"]))
+		var da := Vector2(inizio["x"] - prima.x, inizio["y"] - prima.y)
+		var passo := Vector2(ultimo["x"] - q.x, ultimo["y"] - q.y) - da
+		var minimo := clampf(-da.dot(passo) / maxf(0.000001, passo.length_squared()), 0.0, 1.0)
+		for u in [0.0, minimo, 1.0]:
+			var tempo := lerpf(prima.z, fine, u)
+			var fase := s.lanci.flight_s(f, tempo / f["T"])
 			var disco := s.lanci.flight_at(f, fase)
 			var quota := disc_z(f, fase)
-			if quota <= ALTEZZA_ANTICIPO and _oltre_lanciatore(f, disco, corpo.z) and Vector2(disco["x"] - corpo.x, disco["y"] - corpo.y).length() <= portata:
+			if quota > ALTEZZA_ANTICIPO or not _oltre_lanciatore(f, disco, tempo):
+				continue
+			if MathJs.hypot(disco["x"] - lerpf(prima.x, q.x, u), disco["y"] - lerpf(prima.y, q.y, u)) <= portata:
 				_intercetta(f, disco, quota, q)
 				return true
+	elif ora.z <= limite and z <= ALTEZZA_ANTICIPO and _oltre_lanciatore(f, pt, ora.z) and MathJs.hypot(pt["x"] - q.x, pt["y"] - q.y) <= portata:
+		_intercetta(f, pt, z, q)
+		return true
 	if w == null or not w.get("anticipo", false):
 		return false
 	w["t"] = f["t"] - w["inizio"]
@@ -178,7 +189,7 @@ func verifica_anticipo(f: Dictionary, pt: Dictionary, z: float) -> bool:
 	var ritardo: float = maxf(0.0, minf(f["t"], f["fine_scatto"]) - w["contatto"]) / s.eroi.velocita_disco(f)
 	var velocita := s.ia_def.velocita_scatto(q)
 	var delta := Vector2(punto["x"] - q.x, punto["y"] - q.y) + velocita * ritardo
-	var preso: bool = w["color"] == "green" and disc_z(f, sv) <= ALTEZZA_ANTICIPO and delta.dot(velocita) >= -0.001 and delta.length() <= portata + EXTRA_TUFFO
+	var preso: bool = w["color"] == "green" and disc_z(f, sv) <= ALTEZZA_ANTICIPO and delta.length() <= portata + EXTRA_TUFFO
 	s.prese.field_dive(q, punto, preso)
 	if not preso:
 		f["tuffo_mancato"] = q
