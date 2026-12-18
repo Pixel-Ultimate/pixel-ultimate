@@ -196,3 +196,40 @@ func test_interruttori_su_telefono_piccolo() -> void:
 	SchermataImpostazioni.scheda = scheda
 	Layout.forzati = vecchi
 	ServizioLingua.applica(lingua)
+
+
+func test_frequenza_adattiva() -> void:
+	var menu: int = Engine.max_fps
+	var imp: ServizioImpostazioni = ServizioImpostazioni.new()
+	uguale("Auto è disponibile al primo avvio", 2, imp.ottieni("frequenza"))
+	var meteo: Meteo = Meteo.new(Pittore.new(RegistroDisegno.new()), CameraPartita.new())
+	imp.valori["dettaglio_meteo"] = 2
+	var adattatore: PrestazioniMobile = PrestazioniMobile.new(meteo, imp)
+	albero.root.add_child(adattatore)
+	var frequenze: PackedFloat32Array = PackedFloat32Array([60, 90, 119.98])
+	uguale("Android può partire a 60 Hz nel menu e arrivare a 120 in campo", 120, PrestazioniMobile.limite(2, FrequenzaAndroid.massimo(60.0, frequenze, false)))
+	uguale("il risparmio limita Auto", 60, PrestazioniMobile.limite(2, FrequenzaAndroid.massimo(60.0, frequenze, true)))
+	uguale("un display a 90 Hz mantiene il suo limite", 90, PrestazioniMobile.limite(2, FrequenzaAndroid.massimo(90.0, PackedFloat32Array(), false)))
+	var fps: int = 120
+	for i in 6:
+		fps = adattatore._prossimo(fps, 120, 84.0)
+	uguale("oltre 60 FPS non si blocca il telefono a 60", 120, fps)
+	for i in 2:
+		fps = adattatore._prossimo(fps, 120, 42.0)
+	uguale("due rallentamenti non abbassano il limite", 120, fps)
+	fps = adattatore._prossimo(fps, 120, 42.0)
+	uguale("a carico persistente si passa a 60", 60, fps)
+	for i in 3:
+		fps = adattatore._prossimo(fps, 120, 28.0)
+	uguale("il carico può richiedere 30 FPS", 30, fps)
+	for i in 5:
+		fps = adattatore._prossimo(fps, 120, 30.0)
+	uguale("recupero a 60 FPS", 60, fps)
+	for i in 5:
+		fps = adattatore._prossimo(fps, 120, 59.0)
+	uguale("recupero a 120 FPS", 120, fps)
+	uguale("rispetta subito il nuovo limite del sistema", 60, adattatore._prossimo(fps, 60, 100.0))
+	uguale("il dettaglio della neve non cambia", 2, meteo.dettaglio)
+	adattatore.free()
+	imp.free()
+	uguale("il menu recupera il limite di partenza", menu, Engine.max_fps)

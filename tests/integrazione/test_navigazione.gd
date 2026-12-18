@@ -62,6 +62,8 @@ func test_caricamento_e_ritorno() -> void:
 	ok("si può tornare alla schermata precedente", await _attendi(GUIDA))
 	ok("il ritorno non trattiene i vecchi controlli", id != albero.current_scene.get_instance_id())
 	ok("la navigazione conserva la carriera", is_same(stato, CarrieraApp.sv))
+	Navigazione._prevedo("res://app/main.tscn")
+	ok("dal titolo il campo viene preparato dopo i menu", Navigazione._previsti.front() == Navigazione.VELOCE and Navigazione._previsti.back() == Navigazione.PARTITA)
 	var scena: PackedScene = PackedScene.new()
 	Navigazione._memorizza(Navigazione.PARTITA, scena)
 	Navigazione._prevedo(Navigazione.PARTITA)

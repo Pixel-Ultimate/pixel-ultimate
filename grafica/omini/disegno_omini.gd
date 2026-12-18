@@ -25,6 +25,9 @@ var disc_scr: Vector2 = Vector2(-99, -99)
 var contenitore: Node2D
 var nodi: Dictionary = {}
 var _nomi: Array = []
+var _visibili: Dictionary = {}
+var _registro: RegistroDisegno = RegistroDisegno.new()
+var _pittore_posa: Pittore = Pittore.new(_registro)
 const MAX_REGISTRAZIONI: int = 3   # pose nuove (mai viste) disegnate al massimo per fotogramma
 var _registrate: int = 0
 var misura_pose: MisuraPose
@@ -173,9 +176,10 @@ func _registra(nodo: NodoOmino, q: GiocatoreSim, k: Variant, x: int, y: int, dvp
 
 
 func _disegna_posa(q: GiocatoreSim, x: int, y: int, dvp: float, ddir: int, ghost: bool, an: int, en: int, air: float, fp: int, pp: String, run: float, arm: float, ex: Dictionary, dva: bool, g: StatoPartita, nodo: NodoOmino) -> RegistroDisegno:
-	var reg: RegistroDisegno = RegistroDisegno.new()
+	var reg: RegistroDisegno = _registro
+	reg.svuota()
 	var vero: Pittore = p
-	p = Pittore.new(reg)
+	p = _pittore_posa
 	var cel: Variant = ex.get("cel")   # chi esulta (esultanze.gd): ombra e omino dalla posa data da fuori
 	if cel != null and cel.has("dive"):
 		p.pell(x + int(cel["dive"]["dir"]) * 5 + 1, y, 10, 1, "rgba(10,30,10,.28)")
@@ -692,7 +696,10 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			if c != null:
 				tutti.append(c)
 	var cel: Variant = esultanze.fotogramma(s)   # esultanze dopo la meta (esultanze.gd): posizione e posa disegnate
-	tutti = Js.ordina_stabile(tutti, func(a: GiocatoreSim, b: GiocatoreSim) -> float: return (cel[a]["wy"] if (cel != null and cel.has(a)) else a.y) - (cel[b]["wy"] if (cel != null and cel.has(b)) else b.y))
+	if cel == null:
+		NodoOmino.ordina_in_campo(tutti)
+	else:
+		tutti = Js.ordina_stabile(tutti, func(a: GiocatoreSim, b: GiocatoreSim) -> float: return (cel[a]["wy"] if (cel != null and cel.has(a)) else a.y) - (cel[b]["wy"] if (cel != null and cel.has(b)) else b.y))
 	if g.flight != null and not is_same(g.flight, last_fl):   # lancio in tre tempi
 		last_fl = g.flight
 		var at: Dictionary = _a(g.flight["thrower"])
@@ -704,8 +711,11 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			var ap: Dictionary = _a(g.pull["thrower"])
 			ap["arm_t"] = 0.5
 			ap["arm_t0"] = 0.5
-	var nomi: Array = []
-	var visti: Dictionary = {}
+	_nomi.clear()
+	_visibili.clear()
+	var prossimo: GiocatoreSim = null
+	if in_difesa and g.opt.get("difesa_torneo", false) and g.ctrl != null and not s.ia_def.recupero_anticipo():
+		prossimo = s.ia_def.prossimo_difensore()
 	var profondita: int = 0
 	for q in tutti:
 		var a: Dictionary = _a(q)
@@ -781,7 +791,7 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			an = 3 + int(g.dmode[q.t])
 		if q == g.ctrl and in_difesa:
 			an |= 8 | (16 if sin(_tick * 8.0) > 0.0 else 0)
-		elif in_difesa and g.opt.get("difesa_torneo", false) and g.ctrl != null and q == s.ia_def.prossimo_difensore() and not s.ia_def.recupero_anticipo():
+		elif q == prossimo:
 			an = 5
 		var en: int = 0
 		if g.mode == "play" and g.in_match and not dva and not ghost:
@@ -790,7 +800,7 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			elif q.t == 1 and q.st < 38.0 and sin(_tick * 5.0 + q.i) > 0.0:
 				en = 2
 		var chiave: Variant = -1
-		var exv: Dictionary = {}
+		var exv: Variant = null
 		if C != null:   # chi esulta: niente cerchio del possesso o del marcatore (resta quello del difensore guidato)
 			an &= ~7
 			var ac: Dictionary = argomenti_cel(C)
@@ -815,32 +825,39 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 		var nodo: NodoOmino = _nodo(q)
 		if C == null:
 			a_ph_corrente = a["ph"]
-		var dati_posa: Dictionary = exv
-		if C == null:
-			dati_posa = _ex(brk, view, kind, ca, lungo, pow_v, land)
-			if in_serie != null:
-				dati_posa["serie"] = in_serie
 		if dva or in_serie != null or vivo_eroe or typeof(chiave) != typeof(nodo.chiave) or chiave != nodo.chiave:   # (testo e intero non si confrontano: la chiave di chi esulta e' un testo)
 			var vive: bool = dva or in_serie != null or vivo_eroe   # pose che cambiano a ogni fotogramma: si ridisegnano sempre
 			var in_cache: bool = not vive and nodo.mostra_posa(chiave)
 			if misura_pose != null and not vive:
 				misura_pose.ricerca(in_cache)
+			# La posa già sul nodo o nella cache non richiede opzioni di disegno.
+			var registra: bool = not in_cache and (vive or _registrate < MAX_REGISTRAZIONI or nodo.texture == null)
+			if C == null and (registra or (in_cache and VERIFICA_POSE)):
+				exv = _ex(brk, view, kind, ca, lungo, pow_v, land)
+				if in_serie != null:
+					exv["serie"] = in_serie
 			if in_cache:
 				nodo.chiave = chiave
 				if VERIFICA_POSE:
-					_verifica(nodo, q, chiave, x, y, dvp, ddir, ghost, an, en, air, fp, pp, run, arm, dati_posa, dva, g)
-			elif vive or _registrate < MAX_REGISTRAZIONI or nodo.texture == null:
+					_verifica(nodo, q, chiave, x, y, dvp, ddir, ghost, an, en, air, fp, pp, run, arm, exv, dva, g)
+			elif registra:
 				_registrate += 1
 				nodo.chiave = chiave
-				_registra(nodo, q, chiave if not vive else null, x, y, dvp, ddir, ghost, an, en, air, fp, pp, run, arm, dati_posa, dva, g)
+				_registra(nodo, q, chiave if not vive else null, x, y, dvp, ddir, ghost, an, en, air, fp, pp, run, arm, exv, dva, g)
 			# altrimenti la posa nuova aspetta il fotogramma dopo: per non fare in uno solo il lavoro di tante pose (picchi), al massimo
 			# MAX_REGISTRAZIONI pose nuove a fotogramma; chi aspetta tiene la posa di un fotogramma prima per 1/60 di secondo
 		if vivo_eroe:
 			nodo.chiave = null   # finito il potere la posa di sempre va rimessa
-		nodo.position = Vector2(x, y)
-		nodo.visible = true
-		nodo.self_modulate.a = 0.5 + 0.12 * sin(_tick * 9.0) if (ghost and g.hero_on) else 1.0
-		visti[q] = true
+		var posizione: Vector2 = Vector2(x, y)
+		if nodo.position != posizione:
+			nodo.position = posizione
+		if not nodo.visible:
+			nodo.visible = true
+		if ghost and g.hero_on:
+			nodo.self_modulate.a = 0.5 + 0.12 * sin(_tick * 9.0)
+		elif nodo.self_modulate.a != 1.0:
+			nodo.self_modulate.a = 1.0
+		_visibili[q] = true
 		# Lo stesso ordine dei visibili, lasciando in fondo gli omini fuori campo.
 		if nodo.get_index() != profondita:
 			contenitore.move_child(nodo, profondita)
@@ -856,11 +873,10 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 		elif not brk:
 			a["bd"] = 0
 		if C == null and _name_key(g, q, ing):
-			nomi.append(q)
+			_nomi.append(q)
 	for q in nodi:
-		if not visti.has(q):
+		if not _visibili.has(q):
 			(nodi[q] as NodoOmino).visible = false
-	_nomi = nomi
 
 
 ## La fine di drawPlayers: i nomi di chi conta e l'etichetta dello stall sopra chi ha il disco (sopra tutti i giocatori).

@@ -290,10 +290,12 @@ func _imposta_divisione(d: String) -> void:
 		return
 	_verifica_cache()
 	_preparazione = PreparazioneDivisione.new(d)
-	# Al ritorno le due forze sono normalmente già disponibili.
-	if _preparazione.candidati.is_empty() and _forze.has(_preparazione.a) and _forze.has(_preparazione.b):
-		_preparazione.passo()
-		_preparazione.passo()
+	# Con tutte le forze già note, seleziona subito la rivale senza costruire
+	# una schermata di attesa ed eseguire un callback per ciascun club.
+	var candidati: Array = _preparazione.candidati
+	if _forze.has(_preparazione.a) and (_forze.has(_preparazione.b) if candidati.is_empty() else _forze.has_all(candidati)):
+		while not _preparazione.completata():
+			_preparazione.passo(false)
 		_concludi_preparazione()
 		return
 	_disegna()
@@ -530,8 +532,10 @@ func _prepara_avvio(rosa_a_pronta: Array, rosa_b_pronta: Array) -> void:
 	Navigazione.lavori.accoda(get_instance_id(), func() -> int:
 		if _rosa_a.is_empty():
 			_rosa_a = _rosa_cache(a, 9)
-			return LavoriInterfaccia.Esito.AVANZATO
-		_rosa_b = _rosa_cache(b, 7)
+			if _rosa_b.is_empty():
+				return LavoriInterfaccia.Esito.AVANZATO
+		else:
+			_rosa_b = _rosa_cache(b, 7)
 		_gioca.disabled = false
 		return LavoriInterfaccia.Esito.FINITO)
 

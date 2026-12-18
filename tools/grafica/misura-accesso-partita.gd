@@ -47,6 +47,8 @@ func _misura() -> void:
 	if not await _apri(TITOLO):
 		quit(1)
 		return
+	if OS.get_cmdline_user_args().has("--attendi-titolo"):
+		await create_timer(3.0).timeout
 	for giro in range(1, 4):
 		var inizio: int = Time.get_ticks_usec()
 		if not await _apri(menu):

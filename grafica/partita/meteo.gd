@@ -97,8 +97,7 @@ func tempo(g: StatoPartita, disc_scr: Vector2) -> void:
 	var t: float = float(g.tick)
 	var VW: int = cam.vw
 	var BAR: int = cam.bar
-	var W: Dictionary = g.wind if int(g.wind.get("lv", 0)) != 0 else {"x": 0.0}
-	var wxv: float = float(W["x"])
+	var wxv: float = float(g.wind["x"]) if int(g.wind.get("lv", 0)) != 0 else 0.0
 	var dr: float = wxv * (5.0 if wx == 1 else 3.0)
 	var H: int = cam.vh - BAR
 	var dx: float = disc_scr.x
@@ -106,6 +105,11 @@ func tempo(g: StatoPartita, disc_scr: Vector2) -> void:
 	if wx == 1:
 		p.px(0, BAR, VW, H, "rgba(24,44,78,.13)")
 		var sl: float = clampf(wxv * 0.35 - 0.12, -0.8, 0.6)   # inclinazione: il vento piega la pioggia
+		# L'inclinazione e i colori sono uguali per tutte le gocce di questo fotogramma.
+		var scarti: Vector4i = Vector4i(0, Scena.ri(sl), Scena.ri(sl * 2), Scena.ri(sl * 3))
+		var vicina: Color = p._col("rgba(226,238,255,.8)")
+		var lontana: Color = p._col("rgba(200,218,246,.55)")
+		var spruzzo: Color = p._col("rgba(230,242,255,.75)")
 		for i in (60 if dettaglio == 0 else (156 if dettaglio == 2 else 120)):
 			var nr: bool = i % 3 == 0
 			var sp: float = 150.0 if nr else 95.0 + (i % 4) * 12
@@ -113,9 +117,9 @@ func tempo(g: StatoPartita, disc_scr: Vector2) -> void:
 			var y: float = BAR + fmod(fmod(i * 61.7, H) + t * sp, H)
 			if absf(x - dx) < 12.0 and absf(y - dy) < 9.0:
 				continue
-			var c: String = "rgba(226,238,255,.8)" if nr else "rgba(200,218,246,.55)"
+			var c: Color = vicina if nr else lontana
 			for k in (4 if nr else 2):
-				p.px(x + Scena.ri(sl * k), y + k, 1, 1, c)
+				p.rett(Scena.ri(x + scarti[k]), Scena.ri(y + k), 1, 1, c)
 		for i in (12 if dettaglio == 0 else (44 if dettaglio == 2 else 34)):   # schizzi: una corona di tre pixel che dura un attimo, ognuno nel suo punto
 			var ph: float = t * 2.2 + i * 0.61
 			var cyc: int = int(floor(ph))
@@ -127,24 +131,26 @@ func tempo(g: StatoPartita, disc_scr: Vector2) -> void:
 			var y2: int = BAR + 12 + ((h >> 10) % maxi(1, H - 14))
 			if absf(x2 - dx) < 12.0 and absf(y2 - dy) < 9.0:
 				continue
-			var c2: String = "rgba(230,242,255,.75)"
 			if f < 0.14:
-				p.px(x2, y2, 1, 1, c2)
+				p.rett(x2, y2, 1, 1, spruzzo)
 			else:
-				p.px(x2 - 1, y2, 1, 1, c2)
-				p.px(x2 + 1, y2, 1, 1, c2)
-				p.px(x2, y2 - 1, 1, 1, c2)
+				p.rett(x2 - 1, y2, 1, 1, spruzzo)
+				p.rett(x2 + 1, y2, 1, 1, spruzzo)
+				p.rett(x2, y2 - 1, 1, 1, spruzzo)
 	else:
 		p.px(0, BAR, VW, H, "rgba(236,243,255,.11)")
+		var vicino: Color = p._col("rgba(255,255,255,.95)")
+		var medio: Color = p._col("rgba(255,255,255,.9)")
+		var lontano: Color = p._col("rgba(240,246,255,.8)")
 		for i in (38 if dettaglio == 0 else (98 if dettaglio == 2 else 78)):
 			var sz: int = 2 if i % 7 == 0 else (1 if i % 3 == 0 else 0)
 			var sp2: float = 8.0 + (i % 4) * 4 + sz * 5
-			var x3: float = fposmod(fmod(fmod(i * 83.9, VW) + t * dr * (0.6 + sz * 0.3) + MathJs.sin(t * 0.8 + i) * (4 + sz * 2), VW) + VW, VW)
+			var x3: float = fposmod(fmod(fmod(i * 83.9, VW) + t * dr * (0.6 + sz * 0.3) + sin(t * 0.8 + i) * (4 + sz * 2), VW) + VW, VW)
 			var y3: float = BAR + fmod(fmod(i * 57.3, H) + t * sp2, H)
 			if sz == 2:   # i fiocchi vicini, a croce
-				p.px(x3, y3 - 1, 1, 3, "rgba(255,255,255,.95)")
-				p.px(x3 - 1, y3, 3, 1, "rgba(255,255,255,.95)")
+				p.rett(Scena.ri(x3), Scena.ri(y3 - 1), 1, 3, vicino)
+				p.rett(Scena.ri(x3 - 1), Scena.ri(y3), 3, 1, vicino)
 			elif sz == 1:
-				p.px(x3, y3, 2, 2, "rgba(255,255,255,.9)")
+				p.rett(Scena.ri(x3), Scena.ri(y3), 2, 2, medio)
 			else:
-				p.px(x3, y3, 1, 1, "rgba(240,246,255,.8)")
+				p.rett(Scena.ri(x3), Scena.ri(y3), 1, 1, lontano)
