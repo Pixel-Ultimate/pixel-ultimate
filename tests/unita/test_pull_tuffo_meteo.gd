@@ -35,6 +35,9 @@ func _carica_per(sim: MatchSim, p: GiocatoreSim, pt: int, fwd: float, bersaglio:
 func _lunghi(sim: MatchSim, n: int) -> float:
 	var g: StatoPartita = sim.g
 	var lunghi: int = 0
+	# Vento, lato, posizione e abilità sono costanti nella serie. La mira si calcola una volta,
+	# mentre ogni lancio mantiene lo schieramento e la propria estrazione casuale.
+	var c: float = 0.0
 	for i in n:
 		sim.schier.place_teams(1)
 		var p: GiocatoreSim = g.puller
@@ -42,8 +45,9 @@ func _lunghi(sim: MatchSim, n: int) -> float:
 		p.s["lan"] = 75
 		var pt: int = int(g.pull_team)
 		var fwd: float = 0.0 if sim.punto.dir_of(pt) > 0.0 else PI
-		var bersaglio: float = 92.0 if sim.punto.dir_of(pt) > 0.0 else 8.0
-		var c: float = _carica_per(sim, p, pt, fwd, bersaglio)
+		if i == 0:
+			var bersaglio: float = 92.0 if sim.punto.dir_of(pt) > 0.0 else 8.0
+			c = _carica_per(sim, p, pt, fwd, bersaglio)
 		sim.ia_lanc.do_pull(c, fwd, IaLanciatore.PULL_HUM)
 		var tx: float = g.pull["tx"]
 		if (tx > 100.0 if sim.punto.dir_of(pt) > 0.0 else tx < 0.0):
@@ -68,6 +72,7 @@ func test_il_pull_controvento_non_esce_lungo_piu_che_in_calma() -> void:
 	ok("in calma mirare 8 m dentro la meta resta rischioso (scelta di gioco)", calma > 0.05 and calma < 0.30, "%.1f%%" % (calma * 100.0))
 	ok("controvento forte non esce lungo piu' che in calma", vento_contro <= calma + 0.01, "%.1f%% contro %.1f%% in calma" % [vento_contro * 100.0, calma * 100.0])
 	ok("col vento in coda esce lungo piu' che controvento", vento_coda > vento_contro, "%.1f%% contro %.1f%%" % [vento_coda * 100.0, vento_contro * 100.0])
+	sim.chiudi()
 
 
 func test_il_vento_contrario_sposta_la_tacca_e_il_meteo_allarga_l_errore() -> void:
@@ -106,6 +111,7 @@ func test_il_vento_contrario_sposta_la_tacca_e_il_meteo_allarga_l_errore() -> vo
 	vicino("la pioggia allarga la distanza come WX_SIG", sereno["sd"] * Vento.WX_SIG[1], pioggia["sd"], 1e-9)
 	vicino("la neve allarga l'angolo come WX_SIG", sereno["sa"] * Vento.WX_SIG[2], neve["sa"], 1e-9)
 	ok("neve peggio di pioggia, pioggia peggio del sereno", neve["sd"] > pioggia["sd"] and pioggia["sd"] > sereno["sd"])
+	sim.chiudi()
 
 
 func test_con_solo_pwa_il_pull_resta_quello_della_pwa() -> void:
@@ -129,6 +135,7 @@ func test_con_solo_pwa_il_pull_resta_quello_della_pwa() -> void:
 	vicino("errore d'angolo come nella PWA, senza meteo", (0.6 + (100.0 - skill) * 0.06) * (1.0 + 2.2 * over * over) * wk * IaLanciatore.PULL_ERR * PI / 180.0, pl["sa"], 1e-9)
 	vicino("nessuna frenata del vento contrario", 0.0, pl["hw"], 1e-9)
 	RegolePwa.solo_pwa = prima
+	sim.chiudi()
 
 
 func test_il_tuffo_dei_difensori_ha_una_portata_sensata() -> void:
@@ -178,3 +185,4 @@ func test_il_tuffo_dei_difensori_ha_una_portata_sensata() -> void:
 	var pr: float = sim.prese._dive_p_of(o, reach)
 	ok("app: tuffo a 3 m oltre la portata con Tuffo 80", pr > 0.30 and pr < 0.40, "%.2f" % pr)
 	RegolePwa.solo_pwa = prima
+	sim.chiudi()

@@ -46,4 +46,21 @@ Per isolare l'effetto sul risultato a parità di forza iniziale, il secondo cont
 | Difficile | 37,85% | 29,71% |
 | Estrema | 32,95% | 25,21% |
 
-Sono risultati di uno scenario controllato. In stagione incidono anche avversaria, morale, condizione e schemi. Per valutare il bilanciamento stagionale servono carriere su più squadre e serie.
+Sono risultati di uno scenario controllato. In stagione incidono anche avversaria, morale, condizione e schemi.
+
+## Verifica su più campionati
+
+Ho simulato 50 stagioni nazionali per versione con i club nell'ordine seguente, BFD La Fotta Offence, CUS Padova Barbastreji, Grem, BFD Shout, New York PoNY, Mooncatchers, M.U.C., Ka-Pow!, Iceni e BFD Mix White. Ogni club parte una volta per difficoltà, senza allenatore, con seme `2701 + 100 × indice_difficoltà + indice_club` e indici da zero. Si usa il comando Simula fino alla fine del campionato.
+
+| Difficoltà | Vittorie su partite con 128762a | Vittorie su partite con le due linee |
+| --- | ---: | ---: |
+| Facile | 119/149 | 109/145 |
+| Medio | 103/143 | 100/146 |
+| Difficile | 94/145 | 87/138 |
+| Estrema | 83/138 | 89/142 |
+| Dinamica | 100/145 | 101/145 |
+| Totale | 499/720 (69,31%) | 486/716 (67,88%) |
+
+Tutte le stagioni si sono chiuse, con punteggi coerenti con il vincitore e la durata. Il numero di gare può cambiare per la qualificazione alle fasi finali. Con BFD Shout e seme 2904 sono sufficienti nove partite del girone e una di fase finale. Le percentuali descrivono questo campione, che comprende diverse squadre di vertice. Dieci stagioni per difficoltà non bastano per stabilire se Difficile ed Estrema siano sufficientemente distinte.
+
+Un secondo controllo ha seguito gli stessi dieci club per tre stagioni consecutive a Difficile (semi da 2901 a 2910). Sono state giocate 421 gare nazionali e 50 europee, rifiutando le offerte di cambio squadra e di scambio. Tutti i 30 passaggi di stagione hanno consentito di salvare, riaprire la carriera e trovare la partita successiva. Nessuno dei dieci club ha cambiato serie in questi percorsi. In quattro prove aggiuntive in Serie C a Facile (semi da 4401 a 4404), One Tribe U17 e NoMad Goose hanno ottenuto la promozione. Alla riapertura entrambe risultavano in Serie B con una nuova partita in calendario.

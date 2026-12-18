@@ -104,6 +104,7 @@ static func mk_p(team: int, i: int, r: Array) -> GiocatoreSim:
 
 ## PWA: initTeams() per la sola squadra avversaria: le sette di base. La tua squadra nasce con setSquad.
 func init_avversari() -> void:
+	MatchSim.scollega_giocatori(t[1])
 	t[1].clear()
 	for i in ROSTER_BASE_AVV.size():
 		t[1].append(mk_p(1, i, ROSTER_BASE_AVV[i]))
@@ -112,6 +113,7 @@ func init_avversari() -> void:
 ## PWA: initTeams() + resetStats(): lo stato della PWA appena caricata (rose di base, formazione dei primi 7, statistiche azzerate). Lo usa la suite di prova.
 func init_teams() -> void:
 	init_avversari()
+	MatchSim.scollega_giocatori(s.sq)
 	s.sq.clear()
 	for i in ROSTER_BASE_TUA.size():
 		s.sq.append(mk_p(0, i, ROSTER_BASE_TUA[i]))
@@ -160,6 +162,7 @@ func apply_surnames(lista: Array) -> void:
 
 ## PWA: setSquad(list). La tua squadra: 7 in campo scelti tra i migliori, gli altri in panchina. list: voci di rosa (n, r, tl, tf, tv, age, s...).
 func set_squad(lista: Array) -> void:
+	MatchSim.scollega_giocatori(s.sq)
 	s.sq.clear()
 	for i in lista.size():
 		var o: Dictionary = lista[i]
