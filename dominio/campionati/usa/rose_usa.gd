@@ -265,7 +265,7 @@ static func us_roster(club: String, seed_str: String, opt: Dictionary, stagione:
 		off = clampf(off + d, -34.0, 16.0)
 	out = RevisioneOvr.fix(club, out, seed_str, "US", stagione)   # rosa del foglio di revisione 2026
 	RevisioneOvr.applica_tornei(club, out)
-	return RoseLega.ln_roster_names(out)
+	return SostituzioniAtleti.rosa(club, RoseLega.ln_roster_names(out))
 
 
 ## lv(s, off) di usRoster: livello di una voce: quello assoluto (con il minimo) o quello del club piu' il bonus del posto; mai sopra il limite di usCapOf.

@@ -295,7 +295,7 @@ func sincronizza(ut: Dictionary) -> Dictionary:
 		EroiUt.ut_hero_fix(ut)
 	var profilo: Dictionary = p
 	var v: int = _versione_profilo
-	var col: Array = (ut["col"] as Array).map(func(c: Dictionary) -> Dictionary: return EquipaggiamentoUt.eq_apply(c, ut["eq"]))   # online la squadra va con l'equipaggiamento che indossi: e' quella che gli altri affrontano
+	var col: Array = SostituzioniAtleti.collezione(ut["col"]).map(func(c: Dictionary) -> Dictionary: return EquipaggiamentoUt.eq_apply(c, ut["eq"]))   # online la squadra va con l'equipaggiamento che indossi: e' quella che gli altri affrontano
 	var pk: Dictionary = ClassificaUt.uto_pack(col, ut["sel"], ut["hc"] if hm else null)
 	var radice_: String = radice()
 	return await _scrivi(func() -> Dictionary:
@@ -373,7 +373,7 @@ func scarica_squadra(o: Dictionary) -> Dictionary:
 	if not e["ok"]:
 		return {"ok": false, "e": e}
 	var tm: Variant = e["dati"]
-	return {"ok": true, "ros": ClassificaUt.uto_unpack(tm.get("m"), o["id"]) if tm is Dictionary else null}
+	return {"ok": true, "ros": SostituzioniAtleti.ospiti(ClassificaUt.uto_unpack(tm.get("m"), o["id"]), radice(), str(o["id"])) if tm is Dictionary else null}
 
 
 ## PWA: uoPush(). Invio del risultato in sospeso (in secondo piano: se fallisce resta da inviare e riparte alla prossima occasione).
