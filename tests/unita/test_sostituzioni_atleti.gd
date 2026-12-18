@@ -31,3 +31,43 @@ func test_riserva() -> void:
 		p["age"] = eta
 		var riserva := SostituzioniAtleti.sostituisci(p, "demo", true)
 		ok("cambio età %d" % eta, riserva["age"] != eta)
+
+
+func test_salvataggio_e_ospiti() -> void:
+	var p := {"full": "Atleta Demo", "n": "Demo", "age": 26, "r": "C", "s": {}, "car": {"g": 15}, "cond": 85}
+	for k in Overall.KEYS:
+		p["s"][k] = 77
+	var reg := {}
+	reg["Club Demo\nAtleta Demo".sha256_text()] = "demo"
+	var d := {"team": "Club Demo", "squad": [p.duplicate(true)], "susp": {}}
+	SostituzioniAtleti.carriera(d, reg)
+	uguale("sospensione invariata", p, d["squad"][0])
+	d.erase("susp")
+	SostituzioniAtleti.carriera(d, reg)
+	var nuovo: Dictionary = d["squad"][0]
+	ok("vecchia carriera", nuovo["full"] != p["full"])
+	for k in ["s", "r", "cond", "car"]:
+		uguale("progressi " + k, p[k], nuovo[k])
+	var salvato := StatoCarriera.da_dizionario(d).a_dizionario()
+	SostituzioniAtleti.carriera(salvato, reg)
+	uguale("riapertura", d, salvato)
+	var col := [p]
+	for i in range(6):
+		var altra := p.duplicate(true)
+		altra["n"] = "Altra%d" % i
+		col.append(altra)
+	var pk := ClassificaUt.uto_pack(col, range(7), null)
+	var ospiti: Array = ClassificaUt.uto_unpack(pk["m"], "prova")
+	var copie := {}
+	copie[SostituzioniAtleti.impronta_online(ospiti[0], "ut", "prova")] = "demo"
+	var prima := ospiti.duplicate(true)
+	SostituzioniAtleti.ospiti(ospiti, "uh", "prova", copie)
+	SostituzioniAtleti.ospiti(ospiti, "ut", "altro", copie)
+	uguale("altre squadre", prima, ospiti)
+	var doppia := [ospiti[0].duplicate(true), ospiti[0].duplicate(true)]
+	SostituzioniAtleti.ospiti(doppia, "ut", "prova", copie)
+	uguale("omonimi ambigui", [prima[0], prima[0]], doppia)
+	SostituzioniAtleti.ospiti(ospiti, "ut", "prova", copie)
+	uguale("stessa identità", nuovo["full"], ospiti[0]["full"])
+	uguale("valori online", prima[0]["s"], ospiti[0]["s"])
+	uguale("compagni", prima.slice(1), ospiti.slice(1))

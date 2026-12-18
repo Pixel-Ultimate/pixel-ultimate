@@ -76,3 +76,43 @@ static func rosa(club: String, elenco: Array) -> Array:
 
 static func collezione(elenco: Array) -> Array:
 	return _applica(elenco, "", true)
+
+
+# Partite sospese e relativo snapshot devono restare coerenti.
+static func carriera(d: Dictionary, registro: Dictionary = REGISTRO) -> void:
+	if registro.is_empty() or d.get("susp") != null or not d.get("squad") is Array:
+		return
+	var rosa_salvata: Array = d["squad"]
+	var nuove := _applica(rosa_salvata, str(d.get("team", "")), false, registro)
+	for i in rosa_salvata.size():
+		if not is_same(rosa_salvata[i], nuove[i]):
+			_identita(rosa_salvata[i], nuove[i])
+
+
+static func _identita(p: Dictionary, nuova: Dictionary) -> void:
+	for campo in ["full", "n", "sur", "label", "age", "gen"]:
+		p[campo] = nuova[campo]
+
+
+# Solo copie verificate singolarmente. Le vecchie squadre non contengono il club.
+const COPIE_ONLINE: Dictionary = {}
+
+
+static func impronta_online(p: Dictionary, modo: String, proprietario: String) -> String:
+	return JSON.stringify([modo, proprietario, p["n"], p["r"], p["age"], p["s"], p.get("trait"), p.get("hero"), p.get("hlv")], true).sha256_text()
+
+
+static func ospiti(rosa_online: Variant, modo: String, proprietario: String, copie: Dictionary = COPIE_ONLINE) -> Variant:
+	if copie.is_empty() or not rosa_online is Array:
+		return rosa_online
+	var indici := {}
+	for p in rosa_online:
+		var chiave := impronta_online(p, modo, proprietario)
+		var token := str(copie.get(chiave, ""))
+		if not token.is_empty():
+			indici[token] = null if indici.has(token) else p
+	for token in indici:
+		if indici[token] != null:
+			var p: Dictionary = indici[token]
+			_identita(p, sostituisci(p, token, true))
+	return rosa_online
