@@ -98,6 +98,8 @@ static func catalogo() -> Array:
 static func usa_catalogo(pronto_da_build: Array) -> void:
 	if pronto() or pronto_da_build.is_empty():
 		return
+	if SostituzioniAtleti.attive():
+		return
 	_catalogo = pronto_da_build
 	_catalogo_solo_pwa = RegolePwa.solo_pwa
 	_club = []

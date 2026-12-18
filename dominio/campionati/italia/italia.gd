@@ -32,7 +32,7 @@ static func rosa_reale(n: String, seme: String, minimo: int) -> Array:
 	var real: Dictionary = Dati.italia()["real"]
 	var rosa: Array = RoseVere.real_roster(real.get(n, []), seme, real_opt(n, minimo), Precocita.valore)
 	RevisioneOvr.applica_tornei(n, rosa)
-	return rosa
+	return SostituzioniAtleti.rosa(n, rosa)
 
 
 ## PWA: LEAGUES[0].roster(n): la rosa mostrata prima di scegliere il club (seme «preview|club», 9 giocatori minimi).
