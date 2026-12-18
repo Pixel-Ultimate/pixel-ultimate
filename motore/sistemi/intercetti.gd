@@ -90,7 +90,7 @@ func aim_threat(th: GiocatoreSim, pl: Dictionary) -> Variant:
 
 
 func tratto_utile(f: Dictionary, pt: Dictionary, tempo: float) -> bool:
-	return tempo >= 0.045 and MathJs.hypot(pt["x"] - f["sx"], pt["y"] - f["sy"]) >= 1.1 and MathJs.hypot(pt["x"] - f["tx"], pt["y"] - f["ty"]) >= LANE_END
+	return tempo >= 0.12 and MathJs.hypot(pt["x"] - f["sx"], pt["y"] - f["sy"]) >= LANE_END and MathJs.hypot(pt["x"] - f["tx"], pt["y"] - f["ty"]) >= LANE_END
 
 
 const EXTRA_TUFFO := 1.25
