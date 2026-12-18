@@ -4,6 +4,8 @@ Per il confronto da `aabdc7b` e per la procedura di verifica sui telefoni, veder
 
 Le [misure della preparazione delle partite](PRESTAZIONI-ACCESSO-PARTITE.md) documentano l’intervento successivo e i nuovi strumenti di rilevazione.
 
+La [verifica dei caricamenti e della modalità Auto](PRESTAZIONI-120.md) descrive i dati preparati in fase di esportazione e le prove fino a 120 FPS.
+
 ## Caricamento e stato
 
 `Navigazione` centralizza le transizioni. La richiesta più recente può sostituire quella in attesa. I doppi tocchi sulla stessa destinazione si accorpano. Il caricatore di Godot prepara le risorse e restituisce la scena solo dopo `THREAD_LOAD_LOADED`. La scena corrente rimane attiva durante l’attesa. Dopo 100 ms compare un messaggio con «Annulla». Un errore lascia la scena corrente disponibile e viene segnalato. Un lavoro nativo già avviato viene raccolto anche se la richiesta è stata annullata.
