@@ -169,7 +169,7 @@ func occasione_anticipo() -> bool:
 		var delta: Vector2 = spazio - asse * clampf(spazio.dot(asse), 0.0, vmax * ANTICIPO_PASSO)
 		return spazio.dot(asse) > 0.9 and MathJs.hypot(delta.x, delta.y) <= 0.85
 
-	var fase: float = s.lanci.flight_s(g.flight["t"] / g.flight["T"])
+	var fase: float = s.lanci.flight_s(g.flight, g.flight["t"] / g.flight["T"])
 	if s.intercetti.disc_z(g.flight, fase) > Intercetti.ALTEZZA_ANTICIPO:
 		return false
 	return not s.intercetti.prevedi_anticipo(g.flight, q, asse * vmax, ANTICIPO_PASSO).is_empty()
