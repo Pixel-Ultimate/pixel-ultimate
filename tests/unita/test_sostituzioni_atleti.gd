@@ -71,3 +71,17 @@ func test_salvataggio_e_ospiti() -> void:
 	uguale("stessa identità", nuovo["full"], ospiti[0]["full"])
 	uguale("valori online", prima[0]["s"], ospiti[0]["s"])
 	uguale("compagni", prima.slice(1), ospiti.slice(1))
+
+
+func test_registro_esterno() -> void:
+	# Vettore sintetico condiviso con il gestore Firebase.
+	var p := {"n": "Demo", "age": 25, "r": "C", "s": {}, "trait": "trait", "hero": "eroe", "hlv": 2}
+	for k in Overall.KEYS:
+		p["s"][k] = 77
+	var chiave := "c995119e52fa42edb9260bac23cdb709856cfadd9e384344df7cc5fa8a99070f"
+	uguale("impronta del gestore", chiave, SostituzioniAtleti.impronta_online(p, "ut", "test"))
+	var copie := {}
+	copie[chiave] = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+	SostituzioniAtleti.ospiti([p], "ut", "test", copie)
+	uguale("cognome del gestore", "Nivoli", p["n"])
+	uguale("età del gestore", 24, p["age"])
