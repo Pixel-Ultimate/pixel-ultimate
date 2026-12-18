@@ -68,8 +68,6 @@ func test_impaginazione() -> void:
 		for notch in [false, true]:
 			Layout.forzati = {"left": 48, "top": 0, "right": 48, "bottom": 20} if notch else {}
 			for ris in Layout.RISOLUZIONI if lingua == "it" else [Layout.RISOLUZIONI[0], Layout.RISOLUZIONI[-1]]:
-				if notch and ris.x < 800 and lingua == "it":
-					continue
 				for percorso in _scene():
 					SchermataCarrieraAllenatore.apri_nuova("BFD La Fotta Offence", false)
 					var vp: SubViewport = SubViewport.new()
@@ -90,8 +88,8 @@ func test_impaginazione() -> void:
 							print("MIN ", percorso.get_file(), " ", minimo)
 						var utile: Vector2 = Vector2(float(ris.x - (96 if notch else 0)), float(ris.y - (20 if notch else 0)))
 						# la misura minima comprende gia' i margini del notch: in italiano si tiene il vecchio margine di sicurezza, nelle altre lingue conta lo sforamento vero
-						var largo: float = utile.x if lingua == "it" else float(ris.x)
-						var alto: float = utile.y if lingua == "it" else float(ris.y)
+						var largo: float = utile.x if lingua == "it" and ris.x >= 800 else float(ris.x)
+						var alto: float = utile.y if lingua == "it" and ris.x >= 800 else float(ris.y)
 						if minimo.x > largo or minimo.y > alto:
 							male.append("%s a %dx%d%s (%s): serve almeno %dx%d" % [percorso.get_file(), ris.x, ris.y, " col notch" if notch else "", lingua, int(minimo.x), int(minimo.y)])
 					provate += 1

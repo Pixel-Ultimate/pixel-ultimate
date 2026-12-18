@@ -269,6 +269,9 @@ func chiudi_finestra() -> void:
 ## (una scelta obbligata, senza uscita, non si chiude); altrimenti fa quello che fa «‹ Indietro». false = di qui non c'e' un passo indietro.
 func indietro_android() -> bool:
 	if finestra_aperta():
+		if _finestra is FinestraGiocatore:
+			(_finestra as FinestraGiocatore).chiusa.emit()
+			return true
 		var uscita: Button = _pulsante_di_uscita(_finestra)
 		if uscita != null and not uscita.disabled:
 			uscita.pressed.emit()

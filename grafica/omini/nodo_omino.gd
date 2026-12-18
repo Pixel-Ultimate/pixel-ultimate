@@ -39,15 +39,13 @@ func salva_posa(k: Variant, registro: RegistroDisegno, ax: int, ay: int, m: Vect
 		texture = null
 		mano = m
 		return
-	var minx: int = 1 << 30
-	var miny: int = 1 << 30
-	var maxx: int = -(1 << 30)
-	var maxy: int = -(1 << 30)
-	for r in registro.rett:
-		minx = mini(minx, int(r.position.x))
-		miny = mini(miny, int(r.position.y))
-		maxx = maxi(maxx, int(r.end.x))
-		maxy = maxi(maxy, int(r.end.y))
+	var limiti: Rect2 = registro.rett[0]
+	for r: Rect2 in registro.rett:
+		limiti = limiti.merge(r)
+	var minx: int = int(limiti.position.x)
+	var miny: int = int(limiti.position.y)
+	var maxx: int = int(limiti.end.x)
+	var maxy: int = int(limiti.end.y)
 	var im: Image = Image.create_empty(maxx - minx, maxy - miny, false, Image.FORMAT_RGBA8)
 	for i in registro.rett.size():
 		var r: Rect2 = registro.rett[i]
@@ -59,3 +57,15 @@ func salva_posa(k: Variant, registro: RegistroDisegno, ax: int, ay: int, m: Vect
 			pose.erase(pose.keys()[0])
 		pose[k] = e
 	_applica(e)
+
+
+## I due sette sono già in una lista temporanea. Ordinamento stabile sul posto,
+## senza duplicarla e senza chiamare una funzione di confronto per ogni coppia.
+static func ordina_in_campo(tutti: Array) -> void:
+	for i in range(1, tutti.size()):
+		var q: GiocatoreSim = tutti[i]
+		var j: int = i
+		while j > 0 and (tutti[j - 1] as GiocatoreSim).y > q.y:
+			tutti[j] = tutti[j - 1]
+			j -= 1
+		tutti[j] = q

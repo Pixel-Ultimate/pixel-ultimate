@@ -11,6 +11,7 @@ func _foto(nome: String, dove: String) -> void:
 
 
 func _initialize() -> void:
+	ReteApp.collegata = true
 	var dove: String = OS.get_environment("SALVA")
 	ArchivioCarriera.cartella = "user://anteprima_carriera/"
 	for s in range(1, ArchivioCarriera.SLOT + 1):
@@ -42,7 +43,8 @@ func _initialize() -> void:
 		root.add_child(sc)
 		await _foto("7_" + nome, dove)
 		sc.queue_free()
-	PartitaApp.carriera_attiva = true
+	var partita_app: GDScript = load("res://app/partita/partita.gd")
+	partita_app.carriera_attiva = true
 	var p: Node = (load("res://app/partita/partita.tscn") as PackedScene).instantiate()
 	root.add_child(p)
 	for i in 30:

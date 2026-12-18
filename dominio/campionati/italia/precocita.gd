@@ -81,9 +81,18 @@ static func pronta() -> bool:
 	return _mappa != null
 
 
+## Prima di avviare un lavoro usa, se disponibile, la stessa mappa calcolata in fase di esportazione.
+static func usa_preparata() -> bool:
+	if not pronta() and revisione == 0 and _lavoro == null:
+		var precalcolata: Dictionary = ArchivioCalcoli.giovani()
+		if not precalcolata.is_empty():
+			pubblica(precalcolata, revisione)
+	return pronta()
+
+
 ## Un club di prova o una posizione tra i coetanei. Si pubblica solo la mappa completa.
 static func prepara_passo() -> bool:
-	if not pronta():
+	if not usa_preparata():
 		if _lavoro == null:
 			_lavoro = CalcoloPrecocita.new(Dati.italia(), Dati.generazione()["nomi"])
 		if _lavoro.passo():

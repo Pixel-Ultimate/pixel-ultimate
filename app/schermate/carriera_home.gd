@@ -89,6 +89,7 @@ func _pulsanti(col: VBoxContainer, sv: StatoCarriera, m: Variant) -> void:
 	alto.add_child(gioca)
 	if m != null and not sospesa:   # una partita sospesa si riprende, non si simula
 		var simula: SchedaScelta = RiquadriCasa.tasto("simula", "avanti", "Simula", "partita", false, true, 94.0)
+		simula.custom_minimum_size.x = simula.contenuto.get_combined_minimum_size().x + 20
 		simula.pressed.connect(func() -> void:
 			if sv.event == "eu" or sv.round >= Stagione.regular_games(sv) - 1:
 				conferma("Simulare la partita?", "Il risultato sarà definitivo.", "Simula", true, _simula.bind(sv))
@@ -107,6 +108,10 @@ func _pulsanti(col: VBoxContainer, sv: StatoCarriera, m: Variant) -> void:
 	var consigliami: SchedaScelta = RiquadriCasa.tasto("consiglio", "lampadina", "Consiglio", "Un suggerimento", false, false, 60.0)
 	consigliami.pressed.connect(consiglio)
 	basso.add_child(consigliami)
+	# Sui telefoni stretti si lascia tutta la riga alle parole «settimana» e «Consiglio».
+	for tasto: SchedaScelta in [settimana, consigliami]:
+		var simbolo: Control = tasto.contenuto.get_child(0)
+		tasto.resized.connect(func() -> void: simbolo.visible = tasto.size.x >= 150)
 
 
 ## PWA: hPlayT, hPlayS. [titolo, riga sotto] dell'azione principale.

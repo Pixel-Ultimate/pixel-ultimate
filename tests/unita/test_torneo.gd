@@ -91,3 +91,36 @@ func test_salvataggio() -> void:
 	r = Torneo.simula_la_tua(Rng.new(11))
 	ok("simulare la tua partita registra il turno", Torneo.attuale["res"].size() >= 1 and r["messaggio"] != "")
 	Torneo.nuovo()
+
+
+func test_tabellone_importato_e_locale() -> void:
+	_inizio(4)
+	Torneo.attuale.erase("champ")
+	Torneo.salva()
+	ok("un torneo in corso senza campione si apre", Torneo.carica() == OK and Torneo.attuale.get("champ") == "")
+	var rng := Rng.new(7)
+	Torneo.registra(rng, true, 7, 4)
+	var finale: Dictionary = Torneo.attuale.duplicate(true)
+	Torneo.registra(rng, true, 7, 6)
+	var vinto: Dictionary = Torneo.attuale.duplicate(true)
+	ok("il campione coincide con la finale", SalvataggioFile._forma_altra("torneo", vinto))
+	for errore in ["campione", "assente", "tipo", "duplicata", "turno", "risultato", "pareggio", "punteggio", "stato", "finale"]:
+		var d: Dictionary = vinto.duplicate(true)
+		match errore:
+			"campione": d["champ"] = d["rounds"][0][0] if d["rounds"][0][0] != "Grem" else d["rounds"][0][1]
+			"assente": d.erase("champ")
+			"tipo": d["champ"] = 42
+			"duplicata": d["rounds"][0][1] = d["rounds"][0][0]
+			"turno": d["rounds"][0] = 4
+			"risultato": d["res"][0][0] = [7]
+			"pareggio": d["res"][0][0] = [3, 3]
+			"punteggio": d["res"][0][0] = [70, 5]
+			"stato": d["st"] = "out"
+			"finale": d["rounds"][1].reverse()
+		ok("backup respinto per " + errore, not SalvataggioFile._forma_altra("torneo", d))
+		Salvataggi.scrivi("torneo", Torneo.percorso, d, Torneo.SALVATAGGIO_V)
+		ok("stesso controllo locale per " + errore, Torneo.carica() == ERR_INVALID_DATA and Torneo.attuale.is_empty())
+	Torneo.attuale = finale
+	Torneo.registra(rng, false, 3, 7)
+	ok("anche una sconfitta conserva il campione", Torneo.carica() == OK and Torneo.attuale["st"] == "out")
+	Torneo.nuovo()

@@ -10,7 +10,7 @@ const PREDEFINITE: Dictionary = {
 	"movimento_ridotto": false,
 	"vibrazione": true,
 	"scosse": true,
-	"frequenza": 1,
+	"frequenza": 2,      # 30, 60, Auto fino a 120 in partita. Il menu resta a 30 o 60.
 	"dettaglio_meteo": 1,
 	"musica": true,       # la musica (menu e partita)
 	"effetti": true,      # effetti e pubblico

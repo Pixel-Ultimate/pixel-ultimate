@@ -43,6 +43,7 @@ func test_rapporto_a_turni() -> void:
 	uguale("poi 3, 3, 4, 4, 3 uomini (ABBA)", [[3, 3], [3, 3], [4, 4], [4, 4], [3, 3]], visti)
 	ok("sempre 7 in campo, senza doppioni", sim.t[0].size() == 7 and sim.rose.lineup_ids().size() == 7 and sim.t[1].size() == 7
 		and sim.t[1].map(func(q: GiocatoreSim) -> Variant: return q.ro).filter(func(o: Variant) -> bool: return o != null).size() == 7)
+	sim.chiudi()
 
 
 func test_cambi_dello_stesso_genere() -> void:
@@ -60,6 +61,7 @@ func test_cambi_dello_stesso_genere() -> void:
 	cmd.tocca_cambio(uomo.id)
 	cmd.tocca_cambio(altro.id)
 	ok("un uomo esce per un uomo", sim.rose.lineup_ids().has(altro.id) and not sim.rose.lineup_ids().has(uomo.id))
+	sim.chiudi()
 
 
 func test_poche_donne() -> void:
@@ -71,6 +73,7 @@ func test_poche_donne() -> void:
 	in_campo[0].inj = 2.0
 	sim.rose.fix_lineup()
 	ok("senza donne in panchina si gioca lo stesso in 7, con chi c'e'", sim.rose.lineup_ids().size() == 7 and not sim.t[0].any(func(p: GiocatoreSim) -> bool: return p.inj > 0.0))
+	sim.chiudi()
 
 
 func test_spenta_fuori_dal_mixed() -> void:
@@ -85,3 +88,5 @@ func test_spenta_fuori_dal_mixed() -> void:
 	open.rng = Rng.new(5)
 	open.prep.avvia_veloce("BFD La Fotta Offence", "DiscoBolo", SchermataPartitaVeloce.rosa("BFD La Fotta Offence", 9), SchermataPartitaVeloce.rosa("DiscoBolo", 7), 1, 7, 0)
 	ok("le partite Open restano senza regola", not open.g.mixed)
+	sim.chiudi()
+	open.chiudi()

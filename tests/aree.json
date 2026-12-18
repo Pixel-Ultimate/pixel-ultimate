@@ -124,6 +124,7 @@
         "tools/diagnostica/bilancio-ia.gd",
         "motore/diagnostica/",
         "tests/parita/test_suite_motore.gd",
+        "tests/parita/diagnostica_ut.gd",
         "tests/riferimenti/suite_motore.json",
         "motore/comandi/",
         "tests/parita/test_comandi.gd",

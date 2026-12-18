@@ -46,3 +46,16 @@ func test_partita_giocata_chiusa() -> void:
 		_una_partita_giocata(p, 2500)
 	var dopo: float = Performance.get_monitor(Performance.OBJECT_COUNT)
 	ok("%d partite giocate (comandi, scene, replay) chiuse con SessioneMotore.chiudi() non lasciano oggetti in memoria" % partite.size(), dopo <= prima, "oggetti prima %d, dopo %d" % [prima, dopo])
+
+
+func test_cambio_rose_nella_stessa_sessione() -> void:
+	var sim: MatchSim = MatchSim.new()
+	sim.rng = Rng.new(590)
+	sim.prep.init_teams()
+	var attacco: WeakRef = weakref(sim.t[0][0])
+	var difesa: WeakRef = weakref(sim.t[1][0])
+	sim.t[1][0].mark = sim.t[0][0]
+	sim.t[0][0].mk_a = sim.t[1][0]
+	sim.prep.prepara_test(GenerazioneRose.make_roster(60, "altra-A"), GenerazioneRose.make_roster(60, "altra-B"), {"rec": 0, "lvl": 1})
+	ok("al cambio di entrambe le rose i vecchi marcatori vengono rilasciati", attacco.get_ref() == null and difesa.get_ref() == null)
+	sim.chiudi()

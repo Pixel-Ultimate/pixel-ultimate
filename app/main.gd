@@ -353,9 +353,7 @@ func indietro_android() -> bool:
 	avviso.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE)
 	avviso.offset_bottom = -float(Layout.margine("bottom") + 16)
 	add_child(avviso)
-	get_tree().create_timer(2.0).timeout.connect(func() -> void:
-		if is_instance_valid(avviso):
-			avviso.queue_free())
+	get_tree().create_timer(2.0).timeout.connect(avviso.queue_free)
 	return true
 
 

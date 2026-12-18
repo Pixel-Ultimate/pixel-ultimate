@@ -17,7 +17,7 @@ func _initialize() -> void:
 		printerr("[calcoli-pronti] scrittura non riuscita: %s" % error_string(errore))
 		quit(1)
 		return
-	print("[calcoli-pronti] %s e %s pronti in %d ms (commit %s)" % [CalcoliPronti.FORZE, CalcoliPronti.CATALOGO, Time.get_ticks_msec() - inizio, commit])
+	print("[calcoli-pronti] %d tabelle, mappa dei giovani, %s e %s pronti in %d ms (commit %s)" % [ArchivioCalcoli.TABELLE.size(), CalcoliPronti.FORZE, CalcoliPronti.CATALOGO, Time.get_ticks_msec() - inizio, commit])
 	quit(0)
 
 

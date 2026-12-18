@@ -96,6 +96,12 @@ class ProvaTribuna extends Node2D:
 		for meteo in 3:
 			sc.wx = meteo
 			var tr: TribuneStacco = TribuneStacco.new(sc, Pubblico.new(sc), null, null)
+			# Una fila preparata prima del disegno deve produrre gli stessi pixel del registro.
+			sc.lv = 5
+			for i in 10:
+				tr.prepara_posti()
+			if tr._figure_per_fila.get(0, {}).is_empty():
+				diverse.append([meteo, "nessuna figura preparata"])
 			for passo: float in [0.0, 0.25, 0.5, 0.75, 1.25, 13.5, 45.75, 46.25, 46.5, 46.75]:
 				sc.tick += 0.07
 				var opzioni: Dictionary = {"seated": true, "aisle": 137, "mosaic": true, "cheer": passo == 46.25, "t": sc.tick}

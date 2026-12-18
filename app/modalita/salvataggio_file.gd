@@ -119,27 +119,7 @@ static func _forma_altra(chiave: String, d: Variant) -> bool:
 		return false
 	match chiave:
 		"torneo":
-			if not (d.get("rounds") is Array and d.get("team") is String and d.get("size") in Torneo.DIMENSIONI and d.get("res") is Array and d.get("st") in ["play", "won", "out"]):
-				return false
-			var n: int = d["size"]
-			var club: Array = Torneo.club()
-			if not d.get("len") is int or not Durata.salvata_valida(d["len"]) or d["res"].size() != d["rounds"].size() - (1 if d["st"] == "play" else 0):
-				return false
-			for i in d["rounds"].size():
-				var turno: Variant = d["rounds"][i]
-				if n < 2 or not turno is Array or turno.size() != n or not turno.all(func(t: Variant) -> bool: return t is String and club.has(t)):
-					return false
-				if i < d["res"].size():
-					var risultati: Variant = d["res"][i]
-					if not risultati is Array or risultati.size() * 2 != n:
-						return false
-					for r in risultati:
-						if not r is Array or r.size() != 2 or not r[0] is int or not r[1] is int:
-							return false
-				elif not turno.has(d["team"]):
-					return false
-				n = n >> 1
-			return not d["rounds"].is_empty() and d["rounds"][0].has(d["team"])
+			return Torneo.normalizza(d)
 		ArchivioUt.TIPO_COSMETICI:
 			return d.get("skin_own") is Array and d.get("gemme") is int and d.get("kit") is Dictionary
 		"ut_eroi":

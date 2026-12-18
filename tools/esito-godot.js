@@ -7,7 +7,11 @@ const MORTE_IN_CHIUSURA=['SIGABRT','SIGSEGV'];
 
 /** `uscita`: {status, signal} di spawnSync; `testo`: stdout+stderr dei test. Restituisce {ok, nota}. */
 function esito(uscita,testo){
-  if(uscita.status===0)return {ok:true,nota:''};
+  const righe=testo.split(/\r?\n/);
+  const residui=/^ERROR: \d+ resources still in use at exit \(run with --verbose for details\)\.$/;
+  const errori=righe.filter(l=>/^(SCRIPT )?ERROR:/.test(l)&&!residui.test(l));
+  if(errori.length)return {ok:false,nota:errori[0]};
+  if(uscita.status===0)return {ok:true,nota:righe.find(l=>residui.test(l))||''};
   if(uscita.status!==null||!MORTE_IN_CHIUSURA.includes(uscita.signal))return {ok:false,nota:''};
   const m=/^ {2}(\d+) controlli superati su (\d+)$/m.exec(testo);
   if(!m||Number(m[2])===0||m[1]!==m[2])return {ok:false,nota:''};

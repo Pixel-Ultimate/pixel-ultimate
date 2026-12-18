@@ -64,7 +64,7 @@ func _striscia(ut: Dictionary, ha: bool) -> Control:
 		riga.add_child(stato)
 	var d: int = clampi(int(ut["d"]), 0, 3)
 	var colore: Color = SceltaATasti.COLORI_DIFFICOLTA[d]
-	var b: Button = TemaPixel.pulsante("%s ›" % UltimateTeam.UT_DIFF[d]["name"], "sec")
+	var b: Button = TemaPixel.pulsante("%s ›" % Traduttore.tr_testo(UltimateTeam.UT_DIFF[d]["name"]), "sec")
 	b.name = "difficolta"
 	b.add_theme_font_size_override("font_size", 16)
 	var m: Vector2 = Vector2(10, 2)

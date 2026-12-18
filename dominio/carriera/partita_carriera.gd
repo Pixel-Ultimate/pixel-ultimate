@@ -379,7 +379,7 @@ static func simula(sv: StatoCarriera, ctx: ContestoCarriera) -> Dictionary:
 	var lo: Array = RosaLinee.match_line(sv, "lineO")
 	var ld: Array = RosaLinee.match_line(sv, "lineD")
 	var cd: Dictionary = Forza.car_diff(sv)
-	var base: float = Potenza.roster_power(m["roster"]) if m.get("roster") != null else float(m["power"]) - Potenza.PW_LV   # la rosa avversaria, senza il bonus della difficolta'
+	var base: float = Forza.forza_avversaria(m["roster"]) if m.get("roster") != null else float(m["power"]) - Potenza.PW_LV   # la rosa avversaria, senza il bonus della difficolta'
 	var mia: float = Forza.my_pow(sv, true) + Forza.team_form_b(sv) * 0.8 - Litigi.malus_simulata(sv) + float(Tattica.tactic_plan(sv, m)["edge"])
 	var r: Dictionary
 	if RegolePwa.solo_pwa:

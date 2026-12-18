@@ -24,8 +24,12 @@ func test_stato_dopo_l_avvio() -> void:
 	ok("la partita e' in corso e tocca all'avversaria in attacco", g.in_match and g.next_rec == 1.0 and g.start_rec == 1.0)
 	uguale("sette in campo per squadra", [7, 7], [sim.t[0].size(), sim.t[1].size()])
 	ok("l'identita' tattica dell'avversaria c'e'", g.idn.size() == 2 and g.idn[1] != null)
-	ok("in Facile ci sono i suggerimenti e le linee dei tagli; in Difficile no", _avvia(0, 7, 0).g.hint and _avvia(0, 7, 0).g.routes and not g.hint and not g.routes)
-	vicino("una durata non valida diventa quella predefinita", 7.0, _avvia(0, 4, 0).g.target)
+	var facile: MatchSim = _avvia(0, 7, 0)
+	ok("in Facile ci sono i suggerimenti e le linee dei tagli; in Difficile no", facile.g.hint and facile.g.routes and not g.hint and not g.routes)
+	facile.chiudi()
+	var durata_errata: MatchSim = _avvia(0, 4, 0)
+	vicino("una durata non valida diventa quella predefinita", 7.0, durata_errata.g.target)
+	durata_errata.chiudi()
 	sim.chiudi()
 
 

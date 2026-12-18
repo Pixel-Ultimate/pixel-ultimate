@@ -28,6 +28,18 @@ func test_chiamate_di_disegno() -> void:
 	ok("la serie di lancio e' la stella, dello stesso disegno ma di colore diverso", calda.chiamate.size() > 0 and calda.chiamate.size() == fredda.chiamate.size() and calda.chiamate != fredda.chiamate)
 
 
+func test_ordine_in_campo() -> void:
+	var a: GiocatoreSim = GiocatoreSim.new()
+	var b: GiocatoreSim = GiocatoreSim.new()
+	var c: GiocatoreSim = GiocatoreSim.new()
+	a.y = 5.5
+	b.y = 5.5
+	c.y = 5.4
+	var tutti: Array = [a, b, c]
+	NodoOmino.ordina_in_campo(tutti)
+	ok("a parità di profondità si mantiene l’ordine delle formazioni", tutti == [c, a, b])
+
+
 func test_in_partita() -> void:
 	var p: Node = (load("res://app/partita/partita.tscn") as PackedScene).instantiate()
 	albero.root.add_child(p)
@@ -60,6 +72,7 @@ func test_figure_dei_primi_passi() -> void:
 	var figure: Array = p.call("_figure_serie")
 	var pannello: PannelloPrimi = PannelloPrimi.new()
 	albero.root.add_child(pannello)
+	pannello.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	pannello.size = Vector2(844, 390)
 	pannello.mostra("Primi passi · 1 di 16", "Le serie", "Testo", "", "Capito", false, figure)
 	await albero.process_frame

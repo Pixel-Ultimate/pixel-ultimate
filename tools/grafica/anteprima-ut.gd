@@ -18,6 +18,19 @@ func _premi(sc: Node, inizio: String) -> void:
 			return
 
 
+## Il catalogo è preparato a tranche. Prima di consumare gli altri pacchetti
+## aspettiamo sia l'apertura reale sia l'ultima carta girata.
+func _attendi(sc: Node, stato: String, finite: bool = false) -> bool:
+	var limite: int = Time.get_ticks_msec() + 60000
+	while Time.get_ticks_msec() < limite:
+		if sc.get("_stato") == stato and (not finite or sc.get("_bottone").text != "Mostra tutto"):
+			return true
+		await process_frame
+	push_error("Apertura pacchetto ferma in %s, atteso %s" % [sc.get("_stato"), stato])
+	quit(1)
+	return false
+
+
 func _scena(percorso: String) -> Node:
 	var sc: Node = (load(percorso) as PackedScene).instantiate()
 	root.add_child(sc)
@@ -25,35 +38,47 @@ func _scena(percorso: String) -> Node:
 
 
 func _initialize() -> void:
+	ReteApp.collegata = true
 	var dove: String = OS.get_environment("SALVA")
+	# Carica la scena prima dello stato statico. Con --script l'ordine inverso
+	# tiene in memoria il tema e le texture delle schermate alla chiusura.
+	var modalita: PackedScene = load("res://app/schermate/ut_modalita.tscn")
+	var ut_app: GDScript = load("res://app/modalita/ultimate_team.gd")
+	var iniziale: UtOnline = ut_app.online
 	ArchivioUt.cartella = "user://anteprima_ut/"
 	Salvataggi.elimina("user://anteprima_ut_mio/ut_profilo.json")
 	for t in [ArchivioUt.TIPO_COMPUTER, ArchivioUt.TIPO_REAL, ArchivioUt.TIPO_EROI]:
 		ArchivioUt.elimina(t)
-	UtApp.chiudi()
-	var sc: Node = _scena("res://app/schermate/ut_modalita.tscn")
+	ut_app.chiudi()
+	var sc: Node = modalita.instantiate()
+	root.add_child(sc)
 	await _foto("1_modalita", dove)
 	sc.queue_free()
 	# senza premere «Computer»: il cambio di scena dell'app aggiungerebbe una seconda schermata sopra la nostra
-	UtApp.usa(false, false)
-	UtApp.entra()
+	ut_app.usa(false, false)
+	ut_app.entra()
 	sc = _scena("res://app/schermate/ut_pacchetto.tscn")
 	await _foto("2_pacchetto_chiuso", dove)
 	_premi(sc, "Apri")
-	await create_timer(0.6).timeout
-	await _foto("3_carica", dove)
-	await create_timer(3.0).timeout   # la carica del disco dura un po': poi le carte coperte
+	if not await _attendi(sc, "opening"):
+		return
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("%s/3_carica.png" % dove)
+	if not await _attendi(sc, "open"):
+		return
 	_premi(sc, "Mostra tutto")
-	await create_timer(1.5).timeout
+	if not await _attendi(sc, "open", true):
+		return
 	await _foto("4_carte", dove)
 	sc.queue_free()
+	await process_frame
 	var rng: Rng = Rng.new(11)
-	while not (UtApp.ut["packs"] as Array).is_empty():
-		UltimateTeam.open_pack(UtApp.ut, rng)
-	UltimateTeam.auto(UtApp.ut)
-	EquipaggiamentoUt.eq_gain(UtApp.ut["eq"], [{"k": "boot", "r": 2}, {"k": "glove", "r": 1}, {"k": "drink", "r": 0}, {"k": "band", "r": 2}])
-	UtApp.ut["eq"]["kit"] = {"s": "#e8383d", "p": "#f2f5fa", "c": "#e8383d", "b": "#f2f5fa", "m": "str"}
-	UtApp.salva()
+	while not (ut_app.ut["packs"] as Array).is_empty():
+		UltimateTeam.open_pack(ut_app.ut, rng)
+	UltimateTeam.auto(ut_app.ut)
+	EquipaggiamentoUt.eq_gain(ut_app.ut["eq"], [{"k": "boot", "r": 2}, {"k": "glove", "r": 1}, {"k": "drink", "r": 0}, {"k": "band", "r": 2}])
+	ut_app.ut["eq"]["kit"] = {"s": "#e8383d", "p": "#f2f5fa", "c": "#e8383d", "b": "#f2f5fa", "m": "str"}
+	ut_app.salva()
 	sc = _scena("res://app/schermate/ut_computer.tscn")
 	await _foto("5_torneo", dove)
 	sc.queue_free()
@@ -97,14 +122,14 @@ func _initialize() -> void:
 	mio.fb.trasporto = db
 	mio.fb.ora = func() -> int: return int(ora["ms"])
 	mio.cartella = "user://anteprima_ut_mio/"
-	UtApp.chiudi()
-	UtApp.online = mio
-	UtApp.entra_online(false)
+	ut_app.chiudi()
+	ut_app.online = mio
+	ut_app.entra_online(false)
 	var r3: Rng = Rng.new(77)
-	while not (UtApp.ut["packs"] as Array).is_empty():
-		UltimateTeam.open_pack(UtApp.ut, r3)
-	UltimateTeam.auto(UtApp.ut)
-	UtApp.salva()
+	while not (ut_app.ut["packs"] as Array).is_empty():
+		UltimateTeam.open_pack(ut_app.ut, r3)
+	UltimateTeam.auto(ut_app.ut)
+	ut_app.salva()
 	sc = _scena("res://app/schermate/ut_real.tscn")
 	await _foto("9_real_nome", dove)
 	(sc.find_children("*", "LineEdit", true, false)[0] as LineEdit).text = "Tu"
@@ -121,19 +146,21 @@ func _initialize() -> void:
 	sc = _scena("res://app/schermate/ut_classifica.tscn")
 	await _foto("11_classifica", dove)
 	sc.queue_free()
-	UtApp.ut["hm"] = true
-	(UtApp.ut["hc"] as Dictionary)["lupo"] = 3
-	(UtApp.ut["hc"] as Dictionary)["tele"] = 1
-	(UtApp.ut["hc"] as Dictionary)["clone"] = 2
-	UtApp.ut["col"][UtApp.ut["sel"][0]]["hk"] = "lupo"
+	ut_app.ut["hm"] = true
+	(ut_app.ut["hc"] as Dictionary)["lupo"] = 3
+	(ut_app.ut["hc"] as Dictionary)["tele"] = 1
+	(ut_app.ut["hc"] as Dictionary)["clone"] = 2
+	ut_app.ut["col"][ut_app.ut["sel"][0]]["hk"] = "lupo"
 	sc = _scena("res://app/schermate/ut_eroi.tscn")
 	await _foto("12_eroi", dove)
 	sc.queue_free()
-	UtApp.chiudi()
-	UtApp.online = UtOnline.new()
+	await process_frame
+	ut_app.chiudi()
+	ut_app.online = iniziale
 	for t in [ArchivioUt.TIPO_COMPUTER, ArchivioUt.TIPO_REAL, ArchivioUt.TIPO_EROI]:
 		ArchivioUt.elimina(t)
 	for c in ["mio"] + range(6).map(func(i: int) -> String: return "altri%d" % i):
 		for f in [UtOnline.KEY_REAL, UtOnline.KEY_EROI, UtOnline.KEY_OBIETTIVI]:
 			Salvataggi.elimina("user://anteprima_ut_%s/%s.json" % [c, f])
+	await process_frame
 	quit()
