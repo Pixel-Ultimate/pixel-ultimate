@@ -365,6 +365,12 @@ func _memorizza(percorso: String, scena: PackedScene) -> void:
 func _passa(percorso: String) -> void:
 	var scena: PackedScene = _cache[percorso]
 	_memorizza(percorso, scena)
+	# Il menu di Partita veloce è già pronto. Il caricatore può iniziare il
+	# campo mentre si costruiscono i controlli e le due rose, senza aspettare
+	# un altro fotogramma. Se è occupato, resta la previsione di _prevedo.
+	if percorso == VELOCE and not _memoria_ridotta and not _in_pausa and not _cache.has(PARTITA) \
+			and _in_corso.is_empty() and _compilazione.is_empty():
+		_avvia(PARTITA)
 	_cambio = percorso
 	_generazione += 1
 	ultimi_tempi = {

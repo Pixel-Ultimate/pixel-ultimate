@@ -85,6 +85,10 @@ func _misura() -> void:
 			return
 		print("RITORNO %d oggetti=%d heap_kib=%d" % [
 			giro, int(Performance.get_monitor(Performance.OBJECT_COUNT)), OS.get_static_memory_usage() / 1024])
+	# Al terzo ritorno è appena ripartita la musica del titolo. Lascia che il
+	# mixer completi la dissolvenza prima di chiudere il processo di misura.
+	root.get_node("Audio").call("sincronizza", "none")
+	await create_timer(1.0).timeout
 	quit()
 
 
