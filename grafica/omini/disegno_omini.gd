@@ -1,8 +1,7 @@
 class_name DisegnoOmini
 extends RefCounted
 ## Gli omini a pixel e il disco. PWA: puppet, puppetDive, diveProg, diveAir, poseOf, drawPlayers, drawDisc, pdiscSprite (20-ui/02-pixel-art.js).
-## Nella PWA il disegno scrive nei giocatori i suoi dati di animazione (p.ph, p.fc, p.armT, p.turnT, p.landT, p._hx...); qui stanno in `an`, una tabella
-## per giocatore che vive nella grafica: lo stato del motore non cambia (docs/DIFFERENZE-NOTE.md, D-02).
+## I dati di animazione vivono in `an` per giocatore, senza modificare il motore (docs/DIFFERENZE-NOTE.md, D-02).
 ## Gli eroi dei Superpoteri sono in grafica/superpoteri/ (aspetto, teste, effetti). Le scie di chi e' in serie sono in serie_a_terra.gd.
 
 const DEF_LOOK: Dictionary = Aspetto.DEF_LOOK
@@ -77,15 +76,12 @@ func _nodo(q: GiocatoreSim) -> NodoOmino:
 	return n
 
 
-## Le grandezze discrete che puppet ricava dai suoi argomenti (fotogramma della corsa, salto, fasi del lancio, forza della mira, tempi della presa,
-## respiro, oscillazioni): se sono uguali, puppet disegna gli stessi pixel attorno a (x, y).
+## Parametri discreti che determinano i pixel della posa attorno a (x, y).
 const POSE_ID: Dictionary = {"run": 0, "hold": 1, "aim": 2, "throw": 3, "mark": 4, "reach": 5, "jump": 6, "one": 7, "clap": 8, "runcatch": 9, "cheer": 10, "sad": 11}
 const KIND_ID: Dictionary = {"backhand": 0, "forehand": 1, "hammer": 2, "scoober": 3, "huck": 4}
 
 
-## Tutto cio' che cambia i pixel di una posa, impacchettato in un solo intero (senza creare liste ne' dizionari: si calcola per 14 giocatori a ogni
-## fotogramma): le grandezze discrete che puppet ricava dai suoi argomenti (fotogramma della corsa, salto, fasi del lancio, forza della mira, tempi della
-## presa, respiro, oscillazioni). Se due pose hanno lo stesso intero, puppet disegna gli stessi pixel attorno ai piedi.
+## Chiave intera dei pixel della posa rispetto ai piedi, senza allocazioni per giocatore e fotogramma.
 func _chiave_puppet(x: int, f: int, pose: String, ph: float, run: float, arm: float, view: int, brk: bool, kind: String, ca: float, lungo: bool, pow_v: float, land: bool, lk_style: int) -> int:
 	var moving: bool = run > 0.18
 	var fast: bool = run > 0.45
