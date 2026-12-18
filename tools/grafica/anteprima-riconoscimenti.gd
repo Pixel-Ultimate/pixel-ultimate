@@ -16,7 +16,7 @@ func _initialize() -> void:
 	RegistroPremi.percorso = "user://anteprima_riconoscimenti/premi.json"
 	Salvataggi.elimina(RegistroPremi.percorso)
 	await process_frame
-	var s: SchermataRiconoscimenti = (load("res://app/schermate/riconoscimenti.tscn") as PackedScene).instantiate() as SchermataRiconoscimenti
+	var s: Node = (load("res://app/schermate/riconoscimenti.tscn") as PackedScene).instantiate()
 	root.add_child(s)
 	await process_frame
 	s.scegli("A:xtr")
@@ -29,7 +29,7 @@ func _initialize() -> void:
 	PremiApp.applica({"d": true, "w": true})   # i premi di un sostenitore
 	s.queue_free()
 	await process_frame
-	s = (load("res://app/schermate/riconoscimenti.tscn") as PackedScene).instantiate() as SchermataRiconoscimenti
+	s = (load("res://app/schermate/riconoscimenti.tscn") as PackedScene).instantiate()
 	root.add_child(s)
 	await process_frame
 	s.apri_scheda("AL")

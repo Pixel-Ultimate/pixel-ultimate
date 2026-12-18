@@ -395,7 +395,8 @@ func moment_tick() -> void:
 
 ## PWA: openPause (50-schermate/05-...-pausa.js), la parte del motore. La partita si ferma davvero.
 func pausa() -> bool:
-	if not g.in_match or not (g.mode == "play" or g.mode == "ready") or g.paused == true:
+	var duello: bool = g.mode == "cine" and not RegolePwa.solo_pwa
+	if not g.in_match or not (g.mode == "play" or g.mode == "ready" or duello) or g.paused == true:
 		return false
 	g.paused = true
 	g.scheme_open = true

@@ -63,6 +63,11 @@ ok('la nota resta sotto i limiti di Firebase',componi({piattaforma:'Android',tip
 console.log('== esito-godot (Godot che cade in chiusura)');
 const {esito}=require('./esito-godot');
 const RIEP=n=>`... \n  ${n} controlli superati su ${n}\n`;
+for(const messaggio of ['SCRIPT ERROR: Invalid call','ERROR: Lambda capture at index 0 was freed.']){
+  for(const fine of [{status:0},{status:null,signal:'SIGABRT'}])
+    ok('un errore di Godot resta rosso anche dopo il riepilogo '+messaggio,!esito(fine,RIEP(5)+'\n'+messaggio).ok);
+}
+ok('le risorse residue alla chiusura restano visibili nel rapporto',esito({status:0},RIEP(5)+'\nERROR: 31 resources still in use at exit (run with --verbose for details).').nota.includes('31 resources'));
 ok('uscita normale: buona',esito({status:0,signal:null},RIEP(5)).ok);
 ok('morte per SIGABRT dopo tutti i controlli superati: buona, con la nota',(r=>r.ok&&/SIGABRT/.test(r.nota)&&/807/.test(r.nota))(esito({status:null,signal:'SIGABRT'},RIEP(807))));
 ok('SIGSEGV dopo il riepilogo completo: buona',esito({status:null,signal:'SIGSEGV'},RIEP(3)).ok);

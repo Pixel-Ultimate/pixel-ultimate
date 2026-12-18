@@ -75,7 +75,7 @@ var _revisione_precocita: int
 
 
 func avvia_precocita() -> void:
-	if Precocita.pronta() or _precocita != null:
+	if _precocita != null or Precocita.usa_preparata():
 		return
 	# La copia è privata. Nel lavoro non si accede a Dati, ai nodi o al renderer.
 	var italia: Dictionary = Dati.italia().duplicate(true)
@@ -375,6 +375,12 @@ func _memorizza(percorso: String, scena: PackedScene) -> void:
 func _passa(percorso: String) -> void:
 	var scena: PackedScene = _cache[percorso]
 	_memorizza(percorso, scena)
+	# Il menu di Partita veloce è già pronto. Il caricatore può iniziare il
+	# campo mentre si costruiscono i controlli e le due rose, senza aspettare
+	# un altro fotogramma. Se è occupato, resta la previsione di _prevedo.
+	if percorso == VELOCE and not _memoria_ridotta and not _in_pausa and not _cache.has(PARTITA) \
+			and _in_corso.is_empty() and _compilazione.is_empty():
+		_avvia(PARTITA)
 	_cambio = percorso
 	_generazione += 1
 	ultimi_tempi = {
@@ -448,6 +454,10 @@ func _prevedo(percorso: String) -> void:
 	var nome_scena: String = percorso.get_file().get_basename()
 	for nome: String in PREVISIONI.get(nome_scena, []):
 		_previsti.append(SCHERMATE + nome + ".tscn")
+	# Al titolo lascia la precedenza ai quattro menu. Se si resta qui abbastanza
+	# a lungo, prepara anche il campo, senza istanziarlo né aumentare la cache.
+	if nome_scena == "main":
+		_previsti.append(PARTITA)
 	var partita_carriera_disponibile: bool = nome_scena == "carriera_home" and bool(get_tree().current_scene.get("partita_disponibile"))
 	if partita_carriera_disponibile or nome_scena in ["partita_veloce", "torneo", "ut_computer", "ut_real", "allenamento"]:
 		if _cache.has(PARTITA):

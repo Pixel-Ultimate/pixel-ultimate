@@ -85,15 +85,13 @@ const riepilogo=[];
 let fallito=false;
 function esegui(area,perche,cmd,args,cwd){
   console.log(`\n### ${area}  (${perche})`);
-  // i test di Godot: un errore di script (SCRIPT ERROR) in un percorso non coperto da un controllo non farebbe fallire nessun test, ma e' un difetto: lo si conta come fallimento
-  const controllaScript=area==='Godot: test';
-  const r=spawnSync(cmd,args,controllaScript?{cwd,encoding:'utf8',maxBuffer:1<<28}:{cwd,stdio:'inherit'});
-  let erroriScript=0;
-  if(controllaScript){process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');erroriScript=((r.stdout||'')+(r.stderr||'')).split('\n').filter(l=>/^SCRIPT ERROR:/.test(l)).length;}
-  // se Godot muore per segnale in chiusura DOPO aver superato tutti i controlli (difetto noto del motore) la corsa vale: vedi tools/esito-godot.js
-  const chiusura=controllaScript&&r.status!==0?esito(r,(r.stdout||'')+(r.stderr||'')):{ok:false,nota:''};
-  const ok=(r.status===0||chiusura.ok)&&!erroriScript;if(!ok)fallito=true;
-  riepilogo.push([area,ok?'eseguita: superata'+(chiusura.ok&&r.status!==0?` (${chiusura.nota})`:''):`eseguita: FALLITA (${r.error?r.error.message:(erroriScript&&r.status===0?erroriScript+' errori di script nei test':'codice '+r.status)})`]);
+  const provaGodot=area==='Godot: test';
+  const r=spawnSync(cmd,args,provaGodot?{cwd,encoding:'utf8',maxBuffer:1<<28}:{cwd,stdio:'inherit'});
+  if(provaGodot){process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');}
+  const {ok,nota}=provaGodot?esito(r,(r.stdout||'')+'\n'+(r.stderr||'')):{ok:r.status===0,nota:''};
+  if(!ok)fallito=true;
+  const dettaglio=nota||(r.error?r.error.message:'codice '+r.status);
+  riepilogo.push([area,ok?'eseguita: superata'+(nota?` (${nota})`:''):`eseguita: FALLITA (${dettaglio})`]);
   return ok;
 }
 function salta(area,motivo){riepilogo.push([area,'saltata: '+motivo]);}

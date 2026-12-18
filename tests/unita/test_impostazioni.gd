@@ -18,12 +18,17 @@ func test_predefiniti_e_salvataggio() -> void:
 	var s: ServizioImpostazioni = _servizio(p)
 	s.carica()
 	ok("senza file: tutto acceso, difesa manuale", s.ottieni("musica") == true and s.ottieni("effetti") == true and s.ottieni("stacchi") == true and s.ottieni("meteo") == true and s.ottieni("difesa") == 1)
+	uguale("nuovo profilo in Auto", 2, s.ottieni("frequenza"))
+	s.imposta("frequenza", 1)
 	s.imposta("stacchi", false)
 	s.imposta("difesa", 2)
 	var t: ServizioImpostazioni = _servizio(p)
 	t.carica()
 	ok("riletto da file: scene spente e difesa saltata, il resto invariato", t.ottieni("stacchi") == false and t.ottieni("difesa") == 2 and t.ottieni("musica") == true)
 	uguale("la difesa torna intera (JSON legge i numeri come decimali)", TYPE_INT, typeof(t.ottieni("difesa")))
+	uguale("la scelta esplicita di 60 FPS resta salvata", 1, t.ottieni("frequenza"))
+	s.free()
+	t.free()
 	Salvataggi.elimina(p)
 
 
@@ -45,3 +50,4 @@ func test_file_vecchio_o_rovinato() -> void:
 	s.carica()
 	ok("un file rovinato lascia i valori predefiniti", s.ottieni("musica") == true)
 	Salvataggi.elimina(p)
+	s.free()

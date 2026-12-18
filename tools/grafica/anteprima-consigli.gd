@@ -10,8 +10,8 @@ func _foto(nome: String, dove: String) -> void:
 	root.get_texture().get_image().save_png("%s/%s.png" % [dove, nome])
 
 
-func _scena(percorso: String) -> GuscioCarriera:
-	var sc: GuscioCarriera = (load(percorso) as PackedScene).instantiate() as GuscioCarriera
+func _scena(percorso: String) -> Node:
+	var sc: Node = (load(percorso) as PackedScene).instantiate()
 	root.add_child(sc)
 	return sc
 
@@ -25,7 +25,7 @@ func _initialize() -> void:
 	await process_frame
 	CarrieraApp.nuova("BFD La Fotta Offence", 1)
 	var sv: StatoCarriera = CarrieraApp.sv
-	var sc: GuscioCarriera = _scena("res://app/schermate/carriera_home.tscn")
+	var sc: Node = _scena("res://app/schermate/carriera_home.tscn")
 	await _foto("1_fumetto", dove)
 	sc.chiudi_finestra()
 	sc.queue_free()

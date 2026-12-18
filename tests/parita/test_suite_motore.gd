@@ -4,6 +4,7 @@ extends Collaudo
 ## i passi che usano le partite del primo passo eseguono prima quello. I passi lunghi (molte partite) girano solo al livello «completo».
 ## Con SUITE_PASSI=0,6,8 si eseguono solo quei passi (sviluppo).
 
+const SUITE_CON_UT = preload("res://tests/parita/diagnostica_ut.gd")
 const PASSI_LUNGHI: Array = [1, 2, 3, 5, 6, 7, 9]   # molte partite: livello «completo» (in Godot una partita costa circa 10 s su un server)
 
 var _r: Dictionary
@@ -34,13 +35,13 @@ func test_suite_motore() -> void:
 	var completo: bool = OS.get_environment("SUITE_COMPLETA") == "1" or OS.get_cmdline_user_args().has("--livello=completo")
 	for i in _passi_da_eseguire():
 		var rif: Dictionary = _r["passi"][i]
-		var suite: SuiteMotore = SuiteMotore.new(int(_r["n"]), int(_r["seme"]))
+		var suite: SuiteMotore = SUITE_CON_UT.new(int(_r["n"]), int(_r["seme"]))
 		if not suite.portato(i):
-			ok("%s: rinviato (Ultimate Team arriva con la tappa M10)" % rif["nome"], true, "%d righe della PWA da confrontare quando il dominio esiste" % rif["righe"].size())
+			salta(rif["nome"], "manca il confronto diagnostico con %d righe della PWA" % rif["righe"].size())
 			suite.chiudi()
 			continue
 		if PASSI_LUNGHI.has(i) and not completo and OS.get_environment("SUITE_PASSI") == "":
-			ok("%s: passo lungo, saltato a questo livello: si esegue al livello completo (o con SUITE_COMPLETA=1)" % rif["nome"], true)
+			salta(rif["nome"], "passo lungo disponibile con --livello=completo o SUITE_COMPLETA=1")
 			suite.chiudi()
 			continue
 		if rif["base"]:

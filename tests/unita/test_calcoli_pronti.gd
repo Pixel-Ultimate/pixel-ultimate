@@ -11,14 +11,23 @@ func area() -> String:
 
 
 func _pulisci() -> void:
-	for nome: String in [CalcoliPronti.FORZE, CalcoliPronti.CATALOGO]:
+	var file: Array[String] = [CalcoliPronti.FORZE, CalcoliPronti.CATALOGO, ArchivioCalcoli.GIOVANI]
+	for nome: String in ArchivioCalcoli.TABELLE:
+		file.append(nome + ".bin")
+	for nome: String in file:
 		if FileAccess.file_exists(CARTELLA + nome):
 			DirAccess.remove_absolute(CARTELLA + nome)
 
 
 func test_identici_al_calcolo() -> void:
 	_pulisci()
-	uguale("la preparazione scrive i due file", OK, CalcoliPronti.genera(COMMIT, CARTELLA))
+	uguale("la preparazione scrive i file", OK, CalcoliPronti.genera(COMMIT, CARTELLA))
+	for nome: String in ArchivioCalcoli.TABELLE:
+		var pronta: Dictionary = ArchivioCalcoli.tabella(nome, COMMIT, CARTELLA)
+		ok("tabella %s identica al JSON" % nome, not pronta.is_empty() and var_to_bytes(pronta) == var_to_bytes(Dati.leggi_json(nome)))
+	var mappa: Dictionary = ArchivioCalcoli.giovani(COMMIT, CARTELLA)
+	ok("fasce dei giovani identiche al calcolo", not mappa.is_empty() and var_to_bytes(mappa) == var_to_bytes(Precocita.calcola(Dati.italia(), Dati.generazione()["nomi"])))
+	ok("tabelle e fasce obsolete ignorate", ArchivioCalcoli.tabella("usa", "altro", CARTELLA).is_empty() and ArchivioCalcoli.giovani("altro", CARTELLA).is_empty())
 	var forze: Dictionary = CalcoliPronti.forze(COMMIT, CARTELLA)
 	var calcolate: Dictionary = {}
 	for nome: String in Mondo.all_clubs(StatoCarriera.new()):

@@ -77,4 +77,5 @@ func a_dizionario() -> Dictionary:
 static func da_dizionario(dati: Dictionary) -> StatoCarriera:
 	var s: StatoCarriera = StatoCarriera.new()
 	s.d = (Js.interi(dati) as Dictionary).duplicate(true)
+	SostituzioniAtleti.carriera(s.d)
 	return s

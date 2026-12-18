@@ -679,7 +679,7 @@ func _tasto_pausa() -> bool:
 	if pannelli.in_pausa():
 		pannelli.riprendi_da_pausa()
 		return true
-	if not pannelli.aperto() and not sim.g.scheme_open and (sim.g.mode == "play" or sim.g.mode == "ready"):
+	if not pannelli.aperto() and not sim.g.scheme_open and sim.g.mode in ["play", "ready", "cine"]:
 		fisici.azzera()
 		pannelli.apri_pausa()
 		return true

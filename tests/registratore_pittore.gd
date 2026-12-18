@@ -7,9 +7,21 @@ extends Pittore
 var chiamate: Array = []
 
 
-## La tela e' il registratore stesso: le primitive che disegnano rettangoli direttamente (pell, pline...) finiscono in draw_rect.
+## La tela condivide solo le chiamate, evitando un riferimento circolare al pittore.
+class Tela:
+	var chiamate: Array
+
+	func _init(registro: Array) -> void:
+		chiamate = registro
+
+	func draw_rect(r: Rect2, c: Color, _pieno: bool = true, _spessore: float = -1.0, _aa: bool = false) -> void:
+		if r.size.x <= 0.0 or r.size.y <= 0.0:
+			return
+		chiamate.append(["px", r.position.x, r.position.y, r.size.x, r.size.y, c])
+
+
 func _init(_su: Object = null) -> void:
-	super(self)
+	super(Tela.new(chiamate))
 
 
 func px(x: float, y: float, w: float, h: float, c: String) -> void:
@@ -62,12 +74,6 @@ func fascio(x0: float, y0: float, x1: float, y1: float, half: float, css: String
 
 func stemma(cx: float, cy: float, w: float, nome: Variant, alpha: float = 1.0) -> void:
 	chiamate.append(["stemma", cx, cy, w, nome, alpha])
-
-
-func draw_rect(r: Rect2, c: Color, _pieno: bool = true, _spessore: float = -1.0, _aa: bool = false) -> void:
-	if r.size.x <= 0.0 or r.size.y <= 0.0:
-		return
-	chiamate.append(["px", r.position.x, r.position.y, r.size.x, r.size.y, c])
 
 
 func pat_fill(_trama: Texture2D, x: float, y: float, w: float, h: float, sz: int) -> void:

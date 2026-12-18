@@ -1,7 +1,7 @@
 extends SceneTree
 ## Costo degli script di disegno di salti e tuffi, esclusi GPU, attesa dello schermo e input.
 ## godot --headless --path . --fixed-fps 60 --script res://tools/grafica/misura-stacchi.gd
-## Aggiungere -- --mobile per usare il disegno dei telefoni anche su PC.
+## Aggiungere -- --mobile per usare il disegno dei telefoni anche su PC. Con --mobile --anticipa si misurano anche i lotti di preparazione del pubblico.
 ## La misura C3 ordinaria esclude queste scene. Qui si usa la stessa partita con un passo fisso
 ## per ripetere anche le pose e l'intero tragitto della barra in ogni prova.
 
@@ -94,6 +94,17 @@ func _misura() -> void:
 		var trib: TribuneStacco = vista._stacco.tribune
 		var fondo: Fondo = Fondo.new(trib.sc, trib.pub, trib.trib, trib.cart)
 		vista._stacco.tribune = fondo
+		if OS.get_cmdline_user_args().has("--anticipa"):
+			var tempi: PackedFloat64Array = []
+			while true:
+				var inizio: int = Time.get_ticks_usec()
+				if not fondo.prepara_posti():
+					break
+				tempi.append((Time.get_ticks_usec() - inizio) / 1000.0)
+				await process_frame
+			tempi.sort()
+			if not tempi.is_empty():
+				print("POSTI n=%d p95_ms=%.3f max_ms=%.3f" % [tempi.size(), tempi[int(0.95 * tempi.size())], tempi[-1]])
 		for tipo: String in ["dive2", "jump", "jump_fermo", "dive"]:
 			await _scena(vista, fondo, partita.sessione.stacco, tipo)
 		partita.queue_free()

@@ -72,17 +72,10 @@ func chiudi() -> void:
 	ganci.chiudi()
 	for sistema in [mov, playbook, schier, ia_att, ia_def, gittata, atl, intesa, vento, durata, poser, pavimento, eroi, lanci, intercetti, prese, greatest, ia_lanc, punto, rose, prep, tmo]:
 		sistema.chiudi()
-	var tutti: Array = sq + t[1]
+	scollega_giocatori(sq)
+	scollega_giocatori(t[1])
 	if g.dec is Array:
-		for d in g.dec:
-			if d is GiocatoreSim:
-				tutti.append(d)
-	# anche i giocatori si tengono a vicenda (il difensore marca l'attaccante, mark; l'attaccante ricorda il suo marcatore, mk_a): in JavaScript ci
-	# pensa il garbage collector, in Godot (conteggio dei riferimenti) resterebbero in memoria. Questi campi il motore li azzera a ogni punto.
-	for p in tutti:
-		for pr in p.get_property_list():
-			if (int(pr["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE) != 0 and p.get(pr["name"]) is GiocatoreSim:
-				p.set(pr["name"], null)
+		scollega_giocatori(g.dec.filter(func(d: Variant) -> bool: return d is GiocatoreSim))
 	g.holder = null
 	g.marker = null
 	g.puller = null
@@ -96,3 +89,12 @@ func chiudi() -> void:
 	g.dec = null
 	g.draft_eroi.clear()
 	g.injured.clear()
+
+
+## Prima di sostituire una rosa o chiudere la sessione, scioglie i riferimenti reciproci
+## tra difensore e attaccante (mark e mk_a), anche per chi è uscito dal campo.
+static func scollega_giocatori(rosa: Array) -> void:
+	for p: GiocatoreSim in rosa:
+		for pr in p.get_property_list():
+			if (int(pr["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE) != 0 and p.get(pr["name"]) is GiocatoreSim:
+				p.set(pr["name"], null)

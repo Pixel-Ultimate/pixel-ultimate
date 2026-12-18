@@ -24,17 +24,19 @@ func _scena(percorso: String) -> Node:
 
 
 func _initialize() -> void:
+	ReteApp.collegata = true
 	var dove: String = OS.get_environment("SALVA")
 	ArchivioCarriera.cartella = "user://anteprima_club/"
 	for s in range(1, ArchivioCarriera.SLOT + 1):
 		ArchivioCarriera.elimina(s)
 	CarrieraApp.chiudi()
 	CarrieraApp.slot = 1
-	SchermataCarrieraAllenatore.apri_nuova("BFD La Fotta Offence", false)
+	var allenatore: GDScript = load("res://app/schermate/carriera_allenatore.gd")
+	allenatore.apri_nuova("BFD La Fotta Offence", false)
 	var coach_sc: Node = _scena("res://app/schermate/carriera_allenatore.tscn")
 	await _foto("0_allenatore", dove)
 	coach_sc.queue_free()
-	SchermataCarrieraAllenatore.bozza = {}
+	allenatore.bozza = {}
 	CarrieraApp.nuova("BFD La Fotta Offence", 3)
 	CarrieraApp.sv.d["tips"] = {"home": 1, "roster": 1, "market": 1, "club": 1, "train": 1, "event": 1}   # senza fumetti sopra le schermate
 	var sv: StatoCarriera = CarrieraApp.sv

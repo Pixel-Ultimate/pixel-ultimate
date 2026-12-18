@@ -21,6 +21,10 @@ var completa_file: bool = false
 var _file: Dictionary = {}
 var _figure_per_fila: Dictionary = {}
 var _aspetto: Array = []
+var _divise: Array = []
+var _fila_da_preparare: int = 0
+var _posto_da_preparare: int = 0
+const POSTI_PER_FRAME: int = 6
 
 
 func _init(scena: Scena, pubblico: Pubblico, tribune: Tribune, cartelloni: Cartelloni) -> void:
@@ -85,6 +89,34 @@ func paesaggio(w: float, h: float, y: float, shift: float, land: String, wx: int
 
 
 ## PWA: cineFans(a,b,y,row,offset,V,{standing,seated,aisle,mosaic,cheer,t}).
+## Le figure non dipendono dalla posizione dei cartelloni. Si possono preparare
+## prima del primo duello senza anticipare l'animazione né consumare numeri casuali.
+func _controlla_divise() -> void:
+	var divise: Array = [sc.lv, sc.wx, sc.land, sc.v.get("big"), sc.v.get("vip"), sc.uni[0]["shirt"], sc.uni[1]["shirt"],
+		sc.uni[0].get("shorts"), sc.uni[1].get("shorts")]
+	if divise != _divise:
+		_divise = divise
+		_figure_per_fila.clear()
+		_fila_da_preparare = 0
+		_posto_da_preparare = 0
+
+
+func prepara_posti() -> bool:
+	if sc.lv < 2 or pub.diretto or sc.vw() <= 0:
+		return false
+	_controlla_divise()
+	var fila: int = _fila_da_preparare
+	if fila >= ROWS[sc.lv][0] + (ROWS[sc.lv][1] if sc.lv >= 4 else 0):
+		return false
+	var x: int = _posto_da_preparare * 10 - 5
+	tifosi(x, x + POSTI_PER_FRAME * 10 - 1, 0, fila, 0, {"prepara": true})
+	_posto_da_preparare += POSTI_PER_FRAME
+	if x + POSTI_PER_FRAME * 10 > sc.vw() + 5:
+		_posto_da_preparare = 0
+		_fila_da_preparare += 1
+	return true
+
+
 func tifosi(a: float, b: float, y: float, row: int, offset: float, o: Dictionary) -> void:
 	var V: Dictionary = sc.v
 	var standing: bool = o.get("standing", false)
@@ -105,10 +137,15 @@ func tifosi(a: float, b: float, y: float, row: int, offset: float, o: Dictionary
 	var buio: float = -0.39 if row > 5 else -0.26
 	var riposo: Dictionary = {"dark": buio, "far": row >= 3, "arms": false}
 	var esulta: Dictionary = {"dark": buio, "far": row >= 3, "arms": true}
-	var tela: CanvasItem = sc.p.tela as CanvasItem
+	var tela: CanvasItem = sc.p.tela as CanvasItem if sc.p != null else null
 	var fila: Fila
 	var larghezza_fila: int = maxi(int(larghezza), ceili(b - 5.0))
-	if tela != null and not pub.diretto:
+	var prepara: bool = o.get("prepara", false)
+	if prepara:
+		if not _figure_per_fila.has(row):
+			_figure_per_fila[row] = {}
+		fila = Fila.new(_figure_per_fila[row])
+	elif tela != null and not pub.diretto:
 		if completa_file:
 			b = minf(b, larghezza + 5.0 - (tela as Node2D).position.x)
 		var origine: int = _ri(stagger - offset)
@@ -161,7 +198,7 @@ func tifosi(a: float, b: float, y: float, row: int, offset: float, o: Dictionary
 		else:
 			pub.fan_figure(x, int(y - salto), seed_, squadra, standing, opzioni)
 		i += 1
-	if fila != null:
+	if fila != null and not prepara:
 		# Il confine delle tifoserie è nel campo visibile. Per la texture
 		# occorre anche il tratto che entrerà da destra durante la corsa.
 		fila.disegna(tela, int(y), larghezza_fila)
@@ -443,7 +480,7 @@ func disegna(w: float, y: float, board_h: float, u: float, travel: float, cheer:
 	if aspetto != _aspetto:
 		_aspetto = aspetto
 		_file.clear()
-		_figure_per_fila.clear()
+		_controlla_divise()
 	var shift: float = travel * u
 	if lv <= 1:
 		_aperto(w, y + board_h, shift, lv, land, wx, cheer, t)

@@ -39,7 +39,7 @@ static func rosa(club: String, seed_str: String, _stagione: int) -> Array:
 		out.append(_inventato(lk, club, f2, str(posti[i][0]), float(posti[i][1]), rg, usati, seed_str))
 		donne += 1 if f2 else 0
 	_completa(out, donne, lk, club, Mondo.club_lv(club), seed_str, rg, usati)
-	return RoseLega.ln_roster_names(out)
+	return SostituzioniAtleti.rosa(club, RoseLega.ln_roster_names(out))
 
 
 ## Quanti giocatori inventati servono, e di che genere: prima i minimi per genere, poi la rosa minima alternando.

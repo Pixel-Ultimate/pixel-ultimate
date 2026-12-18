@@ -151,3 +151,85 @@ func test_lingue_mobile() -> void:
 		for frase in TestiManuale.PARAGRAFI_NUOVI.values():
 			ok("guida tradotta " + lingua, ServizioLingua.ricco(frase) != "" or (not frase.contains("<") and Traduttore.tr_testo(frase) != frase), frase)
 	ServizioLingua.applica("it")
+
+
+func test_posti_riservati_alla_difesa() -> void:
+	var vecchi := {"throw": [0.42, 0.4], "hammer": [0.42, 0.4], "sprint": [0.75, 0.45]}
+	var recuperati: Dictionary = PulsanteGioco.disposizione(Vector2(844, 390), 54, vecchi, {})
+	ok("si recupera il tasto in conflitto senza perdere gli altri due", vecchi.size() == 3 and recuperati["throw"] != recuperati["hammer"]
+		and recuperati["sprint"].is_equal_approx(Vector2(844, 390) * Vector2(0.75, 0.45)))
+	for vista: Vector2 in [Vector2(675, 305), Vector2(844, 390), Vector2(1024, 768)]:
+		for sicuri: Dictionary in [{}, {"left": 48, "right": 33, "bottom": 20}]:
+			var liberi := true
+			for taglia in 5:
+				var lato: float = PulsanteGioco.lato(vista.y, taglia)
+				for area in PulsanteGioco.difesa(vista, sicuri):
+					var frazione: Vector2 = area.get_center() / vista
+					for chiave in ["hammer", "throw", "sprint"]:
+						var posti: Dictionary = {chiave: [frazione.x, frazione.y]}
+						var centri: Dictionary = PulsanteGioco.disposizione(vista, lato, posti, sicuri, false)
+						if centri.is_empty() or area.intersects(Rect2(centri[chiave] - Vector2.ONE * lato / 2, Vector2.ONE * lato)):
+							liberi = false
+			ok("leva e cambio restano liberi su %s con %s" % [vista, sicuri], liberi)
+
+
+func test_interruttori_su_telefono_piccolo() -> void:
+	var vecchi: Dictionary = Layout.forzati
+	var lingua: String = Traduttore.lingua
+	var scheda: String = SchermataImpostazioni.scheda
+	Layout.forzati = {"left": 48, "right": 48, "top": 0, "bottom": 20}
+	for codice in ["it", "de"]:
+		ServizioLingua.applica(codice)
+		for caso in [["gen", "statistiche"], ["game", "stacchi"]]:
+			var vp := SubViewport.new()
+			vp.size = Vector2i(675, 305)
+			albero.root.add_child(vp)
+			SchermataImpostazioni.scheda = caso[0]
+			var pagina: Node = load("res://app/schermate/impostazioni.tscn").instantiate()
+			vp.add_child(pagina)
+			for i in 12:
+				await albero.process_frame
+			var riga: Interruttore = pagina.find_child("interruttore_" + caso[1], true, false)
+			ok("levetta di %s tutta nel pulsante (%s)" % [caso[1], codice], riga != null and riga.get_global_rect().encloses(riga._leva.get_global_rect()))
+			vp.queue_free()
+			await albero.process_frame
+	SchermataImpostazioni.scheda = scheda
+	Layout.forzati = vecchi
+	ServizioLingua.applica(lingua)
+
+
+func test_frequenza_adattiva() -> void:
+	var menu: int = Engine.max_fps
+	var imp: ServizioImpostazioni = ServizioImpostazioni.new()
+	uguale("Auto è disponibile al primo avvio", 2, imp.ottieni("frequenza"))
+	var meteo: Meteo = Meteo.new(Pittore.new(RegistroDisegno.new()), CameraPartita.new())
+	imp.valori["dettaglio_meteo"] = 2
+	var adattatore: PrestazioniMobile = PrestazioniMobile.new(meteo, imp)
+	albero.root.add_child(adattatore)
+	var frequenze: PackedFloat32Array = PackedFloat32Array([60, 90, 119.98])
+	uguale("Android può partire a 60 Hz nel menu e arrivare a 120 in campo", 120, PrestazioniMobile.limite(2, FrequenzaAndroid.massimo(60.0, frequenze, false)))
+	uguale("il risparmio limita Auto", 60, PrestazioniMobile.limite(2, FrequenzaAndroid.massimo(60.0, frequenze, true)))
+	uguale("un display a 90 Hz mantiene il suo limite", 90, PrestazioniMobile.limite(2, FrequenzaAndroid.massimo(90.0, PackedFloat32Array(), false)))
+	var fps: int = 120
+	for i in 6:
+		fps = adattatore._prossimo(fps, 120, 84.0)
+	uguale("oltre 60 FPS non si blocca il telefono a 60", 120, fps)
+	for i in 2:
+		fps = adattatore._prossimo(fps, 120, 42.0)
+	uguale("due rallentamenti non abbassano il limite", 120, fps)
+	fps = adattatore._prossimo(fps, 120, 42.0)
+	uguale("a carico persistente si passa a 60", 60, fps)
+	for i in 3:
+		fps = adattatore._prossimo(fps, 120, 28.0)
+	uguale("il carico può richiedere 30 FPS", 30, fps)
+	for i in 5:
+		fps = adattatore._prossimo(fps, 120, 30.0)
+	uguale("recupero a 60 FPS", 60, fps)
+	for i in 5:
+		fps = adattatore._prossimo(fps, 120, 59.0)
+	uguale("recupero a 120 FPS", 120, fps)
+	uguale("rispetta subito il nuovo limite del sistema", 60, adattatore._prossimo(fps, 60, 100.0))
+	uguale("il dettaglio della neve non cambia", 2, meteo.dettaglio)
+	adattatore.free()
+	imp.free()
+	uguale("il menu recupera il limite di partenza", menu, Engine.max_fps)

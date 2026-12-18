@@ -47,6 +47,8 @@ func _misura() -> void:
 	if not await _apri(TITOLO):
 		quit(1)
 		return
+	if OS.get_cmdline_user_args().has("--attendi-titolo"):
+		await create_timer(3.0).timeout
 	for giro in range(1, 4):
 		var inizio: int = Time.get_ticks_usec()
 		if not await _apri(menu):
@@ -83,6 +85,10 @@ func _misura() -> void:
 			return
 		print("RITORNO %d oggetti=%d heap_kib=%d" % [
 			giro, int(Performance.get_monitor(Performance.OBJECT_COUNT)), OS.get_static_memory_usage() / 1024])
+	# Al terzo ritorno è appena ripartita la musica del titolo. Lascia che il
+	# mixer completi la dissolvenza prima di chiudere il processo di misura.
+	root.get_node("Audio").call("sincronizza", "none")
+	await create_timer(1.0).timeout
 	quit()
 
 

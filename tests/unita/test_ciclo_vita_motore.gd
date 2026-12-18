@@ -69,3 +69,16 @@ func test_chiusura_completa_stacco_e_clone() -> void:
 		_chiudi_con_stacco_e_clone()
 	var dopo: float = Performance.get_monitor(Performance.OBJECT_COUNT)
 	ok("chiudere con stacco aperto e clone attivo non lascia oggetti in memoria", dopo <= prima, "oggetti prima %d, dopo %d" % [prima, dopo])
+
+
+func test_cambio_rose_nella_stessa_sessione() -> void:
+	var sim: MatchSim = MatchSim.new()
+	sim.rng = Rng.new(590)
+	sim.prep.init_teams()
+	var attacco: WeakRef = weakref(sim.t[0][0])
+	var difesa: WeakRef = weakref(sim.t[1][0])
+	sim.t[1][0].mark = sim.t[0][0]
+	sim.t[0][0].mk_a = sim.t[1][0]
+	sim.prep.prepara_test(GenerazioneRose.make_roster(60, "altra-A"), GenerazioneRose.make_roster(60, "altra-B"), {"rec": 0, "lvl": 1})
+	ok("al cambio di entrambe le rose i vecchi marcatori vengono rilasciati", attacco.get_ref() == null and difesa.get_ref() == null)
+	sim.chiudi()

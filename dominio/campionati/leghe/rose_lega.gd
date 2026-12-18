@@ -229,4 +229,4 @@ static func ln_roster(club: String, seed_str: String, opt: Dictionary, stagione:
 		off = clampf(off + d, 0.0, 4.0) if n_fix > 0 else clampf(off + d, -8.0, 8.0)   # con i fissi si puo' solo alzare
 	out = RevisioneOvr.fix(club, out, seed_str, "LN", stagione)   # rosa del foglio di revisione 2026
 	RevisioneOvr.applica_tornei(club, out)
-	return ln_roster_names(out)
+	return SostituzioniAtleti.rosa(club, ln_roster_names(out))

@@ -11,13 +11,18 @@ static var _cache: Dictionary = {}
 ## La tabella dati/json/<nome>.json (la parte «dati»), decodificata.
 static func tabella(nome: String) -> Dictionary:
 	if not _cache.has(nome):
-		var testo: String = FileAccess.get_file_as_string("res://dati/json/%s.json" % nome)
-		var json: JSON = JSON.new()
-		if testo.is_empty() or json.parse(testo) != OK:
-			push_error("Dati: tabella non leggibile: " + nome)
-			return {}
-		_cache[nome] = decodifica((json.data as Dictionary)["dati"], true)
+		var pronta: Dictionary = ArchivioCalcoli.tabella(nome)
+		_cache[nome] = leggi_json(nome) if pronta.is_empty() else pronta
 	return _cache[nome]
+
+
+static func leggi_json(nome: String) -> Dictionary:
+	var testo: String = FileAccess.get_file_as_string("res://dati/json/%s.json" % nome)
+	var json: JSON = JSON.new()
+	if testo.is_empty() or json.parse(testo) != OK:
+		push_error("Dati: tabella non leggibile: " + nome)
+		return {}
+	return decodifica((json.data as Dictionary)["dati"], true)
 
 
 ## Nomi, colori e aspetti per generare i giocatori (NAME_POOL, HAIR_COLORS, SKIN_TONES, LOOKS della PWA).

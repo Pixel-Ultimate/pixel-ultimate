@@ -109,9 +109,9 @@ func _mostra() -> void:
 			_comandi(blocchi)
 		"scr":
 			var schermo: VBoxContainer = blocco(blocchi, "Schermo", 1.25)
+			_prestazioni(schermo)
 			_grandezza(schermo)
 			_colonna(schermo)
-			_prestazioni(schermo)
 			var audio: VBoxContainer = blocco(blocchi, "Audio", 1.0)
 			_interruttore(audio, "musica", "Musica", "Musica di sottofondo", "Spento")
 			_interruttore(audio, "effetti", "Effetti sonori", "Suoni di gioco e pubblico", "Spento")
@@ -268,16 +268,10 @@ func _scelte(dove: Container, chiave: String, voci: Array, per_riga: int = 4, do
 ## PWA: sUz. Cambiando, la schermata si rifa' alla nuova misura.
 func _prestazioni(dove: VBoxContainer) -> void:
 	dove.add_child(TemaPixel.etichetta("Fluidità in partita", 18, TemaPixel.INTESTAZIONE))
-	var hz: float = DisplayServer.screen_get_refresh_rate()
-	var voci: Array = ["30 FPS", "60 FPS"]
-	if hz > 60.5:
-		voci.append("%d FPS" % mini(120, roundi(hz)))
-	_scelte(dove, "frequenza", voci, 3)
-	nota(dove, "Sono limiti massimi. Se il gioco rallenta, riduce gli effetti e poi la frequenza.")
+	_scelte(dove, "frequenza", ["30 FPS", "60 FPS", "Auto"], 3)
+	nota(dove, "Auto arriva fino a 120 FPS se lo schermo e il sistema lo permettono. Il dettaglio resta quello scelto.")
 	dove.add_child(TemaPixel.etichetta("Dettaglio di pioggia e neve", 18, TemaPixel.INTESTAZIONE))
 	_scelte(dove, "dettaglio_meteo", ["Basso", "Normale", "Alto"], 3)
-	if int(_imp.ottieni("frequenza")) == 0:
-		nota(dove, "A 30 FPS il dettaglio resta basso.")
 
 
 func _grandezza(dove: VBoxContainer) -> void:

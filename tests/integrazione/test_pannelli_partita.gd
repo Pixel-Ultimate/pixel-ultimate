@@ -265,3 +265,29 @@ func test_possessi_rapidi() -> void:
 		ok("ogni passaggio ha un esito", g.st["thr"][1] == g.st["cmp"][1] + g.st["to"][1])
 		ses.chiudi()
 	ok("provati entrambi gli esiti", recuperi > 0 and mete > 0)
+
+
+func test_pausa_durante_i_duelli() -> void:
+	var p: PartitaApp = await _partita()
+	var stacco: Stacco = p.sessione.stacco
+	for tipo in ["jump", "dive2", "greatest"]:
+		var a: GiocatoreSim = p.sim.t[0][0]
+		stacco.inizia({"kind": tipo, "a": a, "d": p.sim.t[1][0], "diver": a, "att": true, "timing": true,
+			"resolve": func(_bonus: float) -> Dictionary: return {"caught": true}})
+		for fase in (2 if tipo == "greatest" else 1):
+			if fase == 1:
+				stacco._risolvi(stacco.cine)
+			stacco.aggiorna(1.0)
+			var prima: Dictionary = stacco.cine.duplicate()
+			p._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+			p._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+			stacco.salta()
+			ok("i tocchi in pausa non risolvono " + tipo, not stacco.tocco())
+			for i in 100:
+				p.sessione.fotogramma(1.0 / 60, p)
+			ok("duello fermo %s, barra %d" % [tipo, fase + 1], p.pannelli.in_pausa() and prima == stacco.cine)
+			ok("ripresa esplicita " + tipo, _premi(p, "Riprendi"))
+			p.sessione.fotogramma(1.0 / 60, p)
+			ok("riparte dal tempo residuo " + tipo, stacco.cine["t"] > prima["t"] and stacco.cine["phase"] == "aim")
+	p.queue_free()
+	await albero.process_frame

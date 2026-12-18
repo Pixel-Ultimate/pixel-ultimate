@@ -1,13 +1,14 @@
 class_name PrestazioniMobile
 extends Timer
-## Il limite riguarda la presentazione. Il passo della simulazione resta quello del motore.
-## A carico persistente si alleggerisce prima il meteo, poi si riduce la frequenza per la partita.
+## Il limite riguarda la presentazione. Il passo della simulazione e il dettaglio scelto restano invariati.
 
-var _meteo: Meteo
 var _menu: int
 var _lenti: int = 0
+var _stabili: int = 0
 var _scelta: int
+var _disponibile: int
 var _limite_campo: int = 0
+var _suggerimento: int = 0
 
 
 static func limite(scelta: int, hz: float) -> int:
@@ -16,16 +17,27 @@ static func limite(scelta: int, hz: float) -> int:
 
 
 func _init(meteo: Meteo, imp: Node) -> void:
-	_meteo = meteo
 	_menu = Engine.max_fps
-	_meteo.dettaglio = clampi(int(imp.ottieni("dettaglio_meteo")), 0, 2)
+	meteo.dettaglio = clampi(int(imp.ottieni("dettaglio_meteo")), 0, 2)
 	_scelta = int(imp.ottieni("frequenza"))
-	Engine.max_fps = limite(_scelta, DisplayServer.screen_get_refresh_rate())
-	if Engine.max_fps <= 30:
-		_meteo.dettaglio = 0
+	_disponibile = _massimo()
+	_applica(_disponibile)
 	wait_time = 3.0
 	timeout.connect(_adatta)
 	autostart = true
+
+
+func _massimo() -> int:
+	return limite(_scelta, FrequenzaAndroid.disponibile() if _scelta == 2 else DisplayServer.screen_get_refresh_rate())
+
+
+func _applica(fps: int) -> void:
+	if Engine.max_fps != fps:
+		Engine.max_fps = fps
+	var richiesta: int = fps if fps > 60 else 0
+	if _suggerimento != richiesta:
+		_suggerimento = richiesta
+		FrequenzaAndroid.suggerisci(richiesta)
 
 
 ## Il campo si ferma durante la presa. Se era sceso a 30 FPS, ritenta fino a 60
@@ -33,35 +45,52 @@ func _init(meteo: Meteo, imp: Node) -> void:
 func scena_laterale(attiva: bool) -> void:
 	if attiva == (_limite_campo > 0):
 		return
-	var massimo: int = limite(_scelta, DisplayServer.screen_get_refresh_rate())
 	if attiva:
 		_limite_campo = Engine.max_fps
-		Engine.max_fps = mini(massimo, maxi(60, _limite_campo))
+		_applica(mini(_disponibile, maxi(60, _limite_campo)))
 	else:
-		Engine.max_fps = mini(massimo, _limite_campo)
+		_applica(mini(_disponibile, _limite_campo))
 		_limite_campo = 0
 
 
 func _adatta() -> void:
-	if _limite_campo > 0:
-		return
-	var massimo: int = limite(2, DisplayServer.screen_get_refresh_rate())
-	if massimo < Engine.max_fps:
-		Engine.max_fps = massimo
-	if Engine.get_frames_per_second() >= float(Engine.max_fps) * 0.83:
+	_disponibile = _massimo()
+	if _limite_campo == 0:
+		_applica(_prossimo(Engine.max_fps, _disponibile, Engine.get_frames_per_second()))
+	elif _disponibile < Engine.max_fps:
+		_applica(_disponibile)
+
+
+## Non bloccare a 60 un telefono che sta comunque disegnando 80-100 FPS.
+## Tre campioni lenti prima di scendere, cinque stabili per riprovare il livello superiore.
+func _prossimo(attuale: int, massimo: int, misurati: float) -> int:
+	if massimo < attuale:
 		_lenti = 0
-		return
-	_lenti += 1
-	if _lenti < 3:
-		return
-	_lenti = 0
-	if _meteo.dettaglio > 0:
-		_meteo.dettaglio -= 1
-	elif Engine.max_fps > 60:
-		Engine.max_fps = 60
-	elif Engine.max_fps > 30:
-		Engine.max_fps = 30
+		_stabili = 0
+		return massimo
+	var soglia: float = 56.0 if attuale > 60 else attuale * 0.83
+	_lenti = _lenti + 1 if misurati < soglia else 0
+	_stabili = _stabili + 1 if attuale < massimo and misurati >= attuale * 0.93 else 0
+	if _lenti >= 3:
+		_lenti = 0
+		return 60 if attuale > 60 else mini(attuale, 30)
+	if _stabili >= 5:
+		_stabili = 0
+		return mini(massimo, 60) if attuale < 60 else massimo
+	return attuale
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_RESUMED and is_inside_tree():
+		# La superficie Android può essere stata ricreata durante la sospensione.
+		_lenti = 0
+		_stabili = 0
+		_disponibile = _massimo()
+		_suggerimento = -1
+		_applica(mini(Engine.max_fps, _disponibile))
 
 
 func _exit_tree() -> void:
+	if _suggerimento > 0:
+		FrequenzaAndroid.suggerisci(0)
 	Engine.max_fps = _menu

@@ -252,6 +252,7 @@ func test_rosa_e_decisioni() -> void:
 	await albero.process_frame
 	var scheda: Array[String] = _pulsanti(carte)
 	ok("la scheda ha le due linee, riposo, colloquio, cessione e la chiusura", ["ATT", "DIF", "Riposo"].all(func(t: String) -> bool: return scheda.has(t)) and ["Colloquio · ", "Cedi (+"].all(func(t: String) -> bool: return scheda.any(func(s: String) -> bool: return s.begins_with(t))) and carte.find_child("chiudi_scheda", true, false) != null, "; ".join(scheda.slice(-10)))
+	ok("Indietro chiude la scheda senza uscire dalla rosa", carte.indietro_android() and not carte.finestra_aperta())
 	carte.queue_free()
 	await albero.process_frame
 	# la rosa in tabella
