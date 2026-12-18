@@ -345,16 +345,35 @@ func test_cambio_per_rischio_torneo() -> void:
 	g.marker = s.t[0][0]
 	s.ia_def.auto_ctrl()
 	ok("parti lontano dal marcatore", g.ctrl != null and g.ctrl != g.marker)
-	var visti := {}
-	for i in 7:
-		var prossimo := s.ia_def.prossimo_difensore()
-		s.ia_def.cycle_ctrl()
-		ok("la freccia indica chi riceve il controllo", g.ctrl == prossimo)
-		visti[g.ctrl] = true
-	ok("nessun doppione prima del giro completo", visti.size() == 7)
+	var primo: GiocatoreSim = g.ctrl
+	var secondo := s.ia_def.prossimo_difensore()
+	s.ia_def.cycle_ctrl()
+	ok("la freccia indica chi riceve il controllo", g.ctrl == secondo and g.ctrl != primo)
+	s.ia_def.cycle_ctrl()
+	ok("il secondo tocco torna alla priorità massima", g.ctrl == primo)
+	g.ctrl = g.marker
+	s.ia_def.cycle_ctrl()
+	ok("anche dal marcatore prende il primo", g.ctrl == primo)
 	g.ctrl_by = false
 	g.cdir = {"x": 1.0, "y": 0.0}
 	g.ctrl = g.marker
 	s.ia_def.auto_ctrl()
 	ok("la leva mantiene il controllo", g.ctrl == g.marker)
 	s.chiudi()
+
+
+func test_cambio_conserva_bersaglio_alla_pressione() -> void:
+	var sim := _campo(1)
+	sim.g.opt.def = 1
+	sim.g.opt.difesa_torneo = true
+	sim.ia_def.update_defenders(DT)
+	var prossimo := sim.ia_def.prossimo_difensore()
+	var indice: int = sim.t[0].find(prossimo)
+	sim.ia_def._ordine.reverse()
+	sim.ia_def.cycle_ctrl(indice)
+	ok("il rilascio rispetta la freccia vista alla pressione", sim.g.ctrl == prossimo)
+	ok("cambio visibile sul difensore scelto", sim.ia_def.cambio_recente())
+	sim.g.holder = sim.t[1][2]
+	sim.ia_def.update_defenders(DT)
+	ok("il nuovo portatore non ruba il cambio appena eseguito", sim.g.ctrl == prossimo)
+	sim.chiudi()

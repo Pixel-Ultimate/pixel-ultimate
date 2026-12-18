@@ -282,6 +282,8 @@ func draw_hb(s: MatchSim) -> void:
 		var r: int = _ri(r0 * (1.0 + 1.8 * k))
 		var qu: float = w["qual"]
 		var col: String = (_c("green") if qu >= 0.6 else (_c("gold") if qu >= 0.25 else _c("red"))) if w["done"] else "#ffffff"
+		if g.opt.get("difesa_torneo", false) and not w["done"]:
+			col = "#ff6767"
 		timing_ring(cam.sxw(q.x), cam.syw(q.y) - 10, r, r0, col, w["done"])
 	elif s.ia_def.anticipo_pronto():
 		var d: Vector2 = s.ia_def.direzione_anticipo().normalized()

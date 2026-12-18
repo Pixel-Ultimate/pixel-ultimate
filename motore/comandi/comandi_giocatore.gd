@@ -152,15 +152,14 @@ func pulsante_difesa(hammer: bool) -> void:
 
 
 ## PWA: Q o Tab (07-tastiera-controller.js): passa al difensore successivo (solo in difesa manuale).
-func cambia_difensore(marcatore: bool = false) -> void:
+func cambia_difensore(marcatore: bool = false, bersaglio: int = -1) -> void:
 	if marcatore and g.opt.get("difesa_torneo", false):
 		if in_defense() and s.defman() and not s.ia_def.recupero_anticipo() and g.marker != null and g.flight == null:
-			g.ctrl = g.marker
-			g.ctrl_by = true
+			s.ia_def.seleziona_torneo(g.marker)
 			s.ganci.emetti("vibe", [12])
 		return
 	if s.defman() and not s.ia_def.recupero_anticipo():
-		s.ia_def.cycle_ctrl()
+		s.ia_def.cycle_ctrl(bersaglio)
 		s.ganci.emetti("sfx", ["ui"])
 
 

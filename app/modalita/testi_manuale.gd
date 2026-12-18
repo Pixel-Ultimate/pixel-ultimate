@@ -181,7 +181,7 @@ static func _tabella() -> Dictionary:
 		_sostituisci(t["tutorial"])
 		_sostituisci(t["guida"])
 		_sostituisci(t["passi"])
-		t["guida"][2]["v"].append({"x": "<b>Anticipo nel Torneo</b>. Trascina il difensore e, con un altro dito, tocca Anticipo. Senza direzione o durante il recupero il comando non è disponibile. Marcatura cambia la tattica."})
+		t["guida"][2]["v"].append({"x": "<b>Difesa nel Torneo</b>. Punta con il joystick e tocca le frecce blu per scattare. Sul cerchio del tuffo tocca di nuovo sul verde. Il cerchio rosso indica Handblock. Le frecce opposte selezionano il difensore indicato in giallo. Tieni premuto per marcare il lanciatore."})
 		t["guida"][5]["v"].append(LEGENDA_CARRIERA)
 		t["guida"][5]["v"].append(GUIDA_MIXED)
 		t["tutorial"][4]["les"].append(LEZIONE_MIXED)
