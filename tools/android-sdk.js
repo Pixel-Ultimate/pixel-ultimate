@@ -10,10 +10,12 @@
    Le immagini dei runner di GitHub hanno gia' le licenze accettate; sul proprio computer si accettano con «sdkmanager --licenses» oppure,
    dopo averle lette, con l'opzione esplicita --accetta-licenze. Senza, lo strumento si ferma e lo dice.
    NON servono NDK ne' CMake: servono solo alle build Gradle (AAB), non all'APK costruito con il modello precompilato.
-   Uso:  node tools/android-sdk.js [--sdk <cartella>] [--accetta-licenze] [--solo-percorsi]   (--solo-percorsi: non scarica ne' installa nulla)
+   Uso:  node tools/android-sdk.js [--sdk <cartella>] [--accetta-licenze] [--solo-percorsi] [--aab]   (--solo-percorsi: non scarica ne' installa nulla)
    Serve un JDK 17 o piu' recente (JAVA_HOME, oppure «java» nel PATH). NODE_USE_ENV_PROXY=1 se la rete passa da un proxy (Node >= 22.21). */
 const fs=require('fs'),os=require('os'),path=require('path'),crypto=require('crypto'),{spawnSync}=require('child_process'),{Readable}=require('stream'),{pipeline}=require('stream/promises');
 const PACCHETTI=['platform-tools','build-tools;35.0.1','platforms;android-35'];   // https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_android.html
+// Versioni del template Gradle di Godot 4.7.2 (config.gradle in android_source.zip).
+const PACCHETTI_AAB=['platform-tools','build-tools;36.1.0','platforms;android-36','ndk;29.0.14206865'];
 const log=(...a)=>console.error('[android-sdk]',...a);
 const arg=n=>{const i=process.argv.indexOf(n);return i>=0?process.argv[i+1]:null;};
 const cartellaSdk=()=>arg('--sdk')||process.env.ANDROID_HOME||process.env.ANDROID_SDK_ROOT||(process.platform==='win32'?path.join(process.env.LOCALAPPDATA||os.homedir(),'Android','Sdk'):path.join(os.homedir(),'Android','Sdk'));
@@ -58,8 +60,9 @@ function installaPacchetti(sdk,jdk){
     const r=spawnSync(sdkmanager(sdk),['--sdk_root='+sdk,'--licenses'],{input:'y\n'.repeat(40),env,stdio:['pipe','ignore','inherit']});
     if(r.status!==0)throw new Error('accettazione delle licenze fallita');
   }
-  log('installo: '+PACCHETTI.join(', '));
-  const r=spawnSync(sdkmanager(sdk),['--sdk_root='+sdk,...PACCHETTI],{env,stdio:'inherit'});
+  const pacchetti=process.argv.includes('--aab')?PACCHETTI_AAB:PACCHETTI;
+  log('installo: '+pacchetti.join(', '));
+  const r=spawnSync(sdkmanager(sdk),['--sdk_root='+sdk,...pacchetti],{env,stdio:'inherit'});
   if(r.status!==0)throw new Error('installazione dei pacchetti fallita');
 }
 function fileImpostazioni(){   // «editor_settings-4.7.tres» nella cartella di configurazione di Godot

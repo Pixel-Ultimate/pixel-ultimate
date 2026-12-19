@@ -45,6 +45,26 @@ Il testo base64 si incolla in **Settings › Secrets and variables › Actions �
 **Actions › Build Android › Run workflow**: `prova` (firma di debug) o `release` (firma di release). L'APK resta 30 giorni tra gli «Artifacts» del lavoro. Il workflow controlla l'APK prima di consegnarlo: firma valida, version code, identificativo e orientamento orizzontale.
 Sulle pull request il workflow parte da solo **solo** se cambiano esportazione, progetto o strumenti di build. Se manca un valore per la `release`, il lavoro si ferma e scrive nel riepilogo **esattamente** quali.
 
+## AAB per il test interno di Google Play
+
+1. In GitHub, imposta la variabile Actions `APP_ID_ANDROID` con il package definitivo associato all'app in Play Console. Configura `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` e `ANDROID_KEY_ALIAS` con la **chiave di caricamento**. Se Play ha già registrato il certificato di caricamento, usa la chiave corrispondente. Con Play App Signing, Google gestisce la chiave di firma usata sugli APK consegnati ai tester.
+2. Avvia **Actions › Build Android › Run workflow**, scegli il ramo da compilare e il tipo `play`. Usa un `version_code` maggiore dei codici già caricati se il conteggio dei commit non basta. La versione visibile proviene da `project.godot`.
+3. Il job usa JDK 17 e il template Gradle di Godot 4.7.2 con Android API 36, Build Tools 36.1.0 e NDK 29.0.14206865. Verifica firma, package, versione, ABI ARM64 e allineamento a 16 KB. Scarica **Artifacts › aab-play** e apri il file ZIP che contiene l'AAB.
+4. In Play Console, apri **Test e rilascio › Test › Test interno**, aggiungi i tester e crea una release. Carica l'AAB e controlla che package, versione e certificato corrispondano. Completa Play App Signing se richiesto. Salva la bozza. Per consegnarla ai tester occorre avviare esplicitamente il rollout sul canale interno e condividere il link di adesione.
+
+## Caricamento automatico su Google Play (test interni)
+
+Come per TestFlight su iOS: avvii un workflow e la build arriva ai tester interni. Il primo caricamento di un'app resta manuale (lo richiede Google); da lì in poi basta il workflow.
+
+**Una volta sola (valori del proprietario, mai nel repository):**
+1. **Google Cloud**: abilita *Google Play Android Developer API*, crea un **account di servizio** e scarica la sua chiave in formato JSON.
+2. **Play Console › Utenti e autorizzazioni › Invita nuovi utenti**: invita l'email dell'account di servizio (finisce con `iam.gserviceaccount.com`) con accesso all'app e permesso di rilasciare nei test interni. Possono servire alcuni minuti prima che valga.
+3. **GitHub › Settings › Secrets and variables › Actions**: Secret `PLAY_SERVICE_ACCOUNT_JSON` con il contenuto intero del file JSON; Secret `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` e `ANDROID_KEY_ALIAS` della chiave di caricamento; variabile `APP_ID_ANDROID`.
+
+**Ogni volta:** *Actions › Android · Google Play test interno › Run workflow*, ramo `main`. `stato` = `completed` (i tester la ricevono subito) oppure `draft` (resta in bozza in Play Console e la avvii tu). Il version code è il numero di commit e deve superare quelli già caricati; se non basta, scrivilo a mano in `version_code` (obbligatorio se non parti da `main`).
+
+Il workflow carica **solo** nella traccia dei test interni: non può spedire alla produzione. Se qualcosa manca, si ferma e scrive nel riepilogo cosa; se Google rifiuta (permessi, version code già usato, app non trovata) scrive la causa in parole semplici e annulla la modifica a metà. L'AAB resta comunque negli *Artifacts*, quindi si può sempre caricare a mano.
+
 ## Costruire sul proprio computer
 
 Servono: JDK 17 o più recente, SDK Android, modelli di esportazione. Con gli strumenti del repository:
@@ -65,5 +85,5 @@ Per installare l'APK su un telefono: abilita il debug USB e `adb install build/P
 ## Da fare nelle tappe successive
 
 - **Android 15 e successivi** (target 36): le app a tutto schermo con notch e barre di sistema vanno provate su dispositivo; i margini sicuri arrivano con `Layout` (tappa M6) e si verificano in M11.
-- Icone adattive e monocromatiche, schermata di avvio; build AAB con Gradle (serve per il Play Store, non per i tester); riduzione dei permessi dopo aver visto cosa serve davvero.
+- Icone adattive e monocromatiche, schermata di avvio; riduzione dei permessi dopo aver visto cosa serve davvero.
 - Controllo della dimensione e delle prestazioni su un telefono di fascia media (cancello G1 del piano).

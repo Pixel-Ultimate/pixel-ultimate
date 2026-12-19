@@ -2,7 +2,7 @@
 /* Inserisce in export_presets.cfg i valori che NON stanno nel repository (e' pubblico): identificativo dell'app, numero di build, ID del team Apple.
    Si usa in CI, su una copia di lavoro usa e getta: il file del repository resta senza identificativi del proprietario (docs/CONTRATTI.md, «Build e segreti»).
    Fuori da CI rifiuta di scrivere (per non sporcare il file salvato in Git) a meno di --forza; con --prova stampa solo cosa cambierebbe.
-   Uso:  node tools/prepara-export.js --piattaforma android|ios [--tipo debug|release] [--solo-progetto] [--firma [--appstore]] [--prova] [--forza]
+   Uso:  node tools/prepara-export.js --piattaforma android|ios [--tipo debug|release] [--aab] [--solo-progetto] [--firma [--appstore]] [--prova] [--forza]
    Variabili:  NUMERO_BUILD        intero >= 1: version code Android / build number iOS (la CI usa il numero di commit di main)
                APP_ID_ANDROID      identificativo Android (es. it.esempio.pixelultimate): obbligatorio per --tipo release
                APP_BUNDLE_ID_IOS   bundle identifier iOS;  APPLE_TEAM_ID  codice del team di 10 caratteri
@@ -31,11 +31,19 @@ function imposta(testo,piattaforma,chiavi){
   return righe.join('\n');
 }
 // calcola le chiavi da scrivere: {chiavi, avvisi, errori}
-function calcola(piattaforma,tipo,env,{soloProgetto=false,firma=false,appStore=false}={}){
+function calcola(piattaforma,tipo,env,{soloProgetto=false,firma=false,appStore=false,aab=false}={}){
   const chiavi={},avvisi=[],errori=[];
   const build=env.NUMERO_BUILD;
   if(build===undefined||build==='')avvisi.push('NUMERO_BUILD non impostato: resta 1 (una build di prova; per distribuire serve un numero crescente)');
   else if(!/^[1-9]\d*$/.test(build))errori.push(`NUMERO_BUILD deve essere un intero >= 1 (trovato «${build}»)`);
+  if(aab){
+    if(piattaforma!=='android'||tipo!=='release')errori.push('--aab richiede Android in modalità release');
+    if(!build||Number(build)>2100000000)errori.push('--aab richiede un NUMERO_BUILD tra 1 e 2100000000');
+    if(/^com\.example\./.test(env.APP_ID_ANDROID||''))errori.push('--aab richiede un APP_ID_ANDROID definitivo');
+    chiavi['gradle_build/use_gradle_build']=true;
+    chiavi['gradle_build/export_format']=1;
+    chiavi['gradle_build/target_sdk']='36';
+  }
   if(piattaforma==='android'){
     if(build&&!errori.length)chiavi['version/code']=+build;
     const id=env.APP_ID_ANDROID;
@@ -67,7 +75,7 @@ if(require.main===module){
   const a=process.argv.slice(2),arg=n=>{const i=a.indexOf(n);return i>=0?a[i+1]:null;};
   const piattaforma=arg('--piattaforma'),tipo=arg('--tipo')||'debug';
   if(!['debug','release'].includes(tipo)){console.error('--tipo deve essere debug o release');process.exit(2);}
-  const r=calcola(piattaforma,tipo,process.env,{soloProgetto:a.includes('--solo-progetto'),firma:a.includes('--firma'),appStore:a.includes('--appstore')});
+  const r=calcola(piattaforma,tipo,process.env,{soloProgetto:a.includes('--solo-progetto'),firma:a.includes('--firma'),appStore:a.includes('--appstore'),aab:a.includes('--aab')});
   for(const x of r.avvisi)console.error('[prepara-export] avviso: '+x);
   if(r.errori.length){for(const x of r.errori)console.error('[prepara-export] ERRORE: '+x);process.exit(1);}
   const nuovo=imposta(fs.readFileSync(FILE,'utf8'),piattaforma==='android'?'Android':'iOS',r.chiavi);

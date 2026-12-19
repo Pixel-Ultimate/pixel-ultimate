@@ -32,6 +32,15 @@ ok('debug senza APP_ID_ANDROID: solo avviso, identificativo provvisorio',e('andr
 ok('numero di build non valido (0, abc, -1, 1.5): errore',['0','abc','-1','1.5'].every(n=>e('android','debug',{NUMERO_BUILD:n})>0));
 ok('identificativo Android non valido (maiuscole, una sola parte, trattino): errore',['It.Esempio.x','solouno','it.esempio-x.gioco'].every(id=>e('android','debug',{NUMERO_BUILD:'1',APP_ID_ANDROID:id})>0));
 ok('identificativo Android valido: chiavi con il tipo giusto (numero, testo)',(k=>typeof k['version/code']==='number'&&k['package/unique_name']==='it.esempio.pixelultimate')(calcola('android','release',{NUMERO_BUILD:'12',APP_ID_ANDROID:'it.esempio.pixelultimate'}).chiavi));
+const play = {NUMERO_BUILD:'332',APP_ID_ANDROID:'it.esempio.pixelultimate'};
+const aab = calcola('android','release',play,{aab:true});
+ok('AAB release: Gradle, formato bundle e target API 36', !aab.errori.length &&
+  aab.chiavi['gradle_build/use_gradle_build'] && aab.chiavi['gradle_build/export_format']===1 &&
+  aab.chiavi['gradle_build/target_sdk']==='36');
+ok('AAB rifiuta segnaposto, build code fuori intervallo e debug',
+  e('android','release',{...play,APP_ID_ANDROID:'com.example.pixelultimate'},{aab:true})>0 &&
+  e('android','release',{...play,NUMERO_BUILD:'2100000001'},{aab:true})>0 &&
+  e('android','debug',play,{aab:true})>0);
 ok('iOS senza identificativi: errore (senza --solo-progetto)',e('ios','release',{NUMERO_BUILD:'5'})===1);
 ok('iOS solo progetto senza identificativi: segnaposto + avviso',(r=>r.errori.length===0&&r.avvisi.length>=1&&r.chiavi['application/bundle_identifier']==='org.example.pixelultimate')(calcola('ios','debug',{NUMERO_BUILD:'5'},{soloProgetto:true})));
 ok('ID del team: minuscole e nomi sono rifiutati, ABCDE12XYZ accettato',e('ios','release',{NUMERO_BUILD:'5',APP_BUNDLE_ID_IOS:'org.x.y',APPLE_TEAM_ID:'abcde12xyz'})>0&&e('ios','release',{NUMERO_BUILD:'5',APP_BUNDLE_ID_IOS:'org.x.y',APPLE_TEAM_ID:'Mario Rossi'})>0&&e('ios','release',{NUMERO_BUILD:'5',APP_BUNDLE_ID_IOS:'org.x.y',APPLE_TEAM_ID:'ABCDE12XYZ'})===0);
@@ -76,5 +85,58 @@ ok('morte senza riepilogo (a meta\' corsa): rossa',!esito({status:null,signal:'S
 ok('riepilogo con zero controlli: rossa',!esito({status:null,signal:'SIGABRT'},RIEP(0)).ok);
 ok('codice di uscita diverso da zero (test falliti): rossa anche col riepilogo',!esito({status:1,signal:null},RIEP(9)).ok);
 ok('segnale diverso (SIGKILL, tempo scaduto): rossa',!esito({status:null,signal:'SIGKILL'},RIEP(9)).ok);
-console.log(`\n${tot-male} controlli superati su ${tot}`);
-process.exit(male?1:0);
+console.log('== play-carica (caricamento nei test interni di Google Play, con un Google finto)');
+const pc=require('./play-carica'),crypto=require('crypto'),os=require('os');
+(async()=>{
+  const {publicKey,privateKey}=crypto.generateKeyPairSync('rsa',{modulusLength:2048});
+  const chiave=privateKey.export({type:'pkcs8',format:'pem'});
+  const account={type:'service_account',client_email:'prova@progetto.iam.gserviceaccount.com',private_key:chiave};
+  const env={PLAY_SERVICE_ACCOUNT_JSON:JSON.stringify(account)};
+  const aab=path.join(os.tmpdir(),'play-carica-prova.aab');fs.writeFileSync(aab,'aab finto');
+  const base={aab,pacchetto:'com.esempio.app',stato:'completed'};
+  const rispondi=(ok,status,corpo)=>({ok,status,text:async()=>corpo===undefined?'':(typeof corpo==='string'?corpo:JSON.stringify(corpo))});
+  // Google finto: registra le chiamate e risponde come l'API vera
+  const finto=(opz={})=>{const chiamate=[];const f=async(url,o)=>{
+    chiamate.push({metodo:o.method,url,intest:o.headers,corpo:o.body});
+    if(url.includes('oauth2.googleapis.com'))return rispondi(true,200,{access_token:'tok-finto'});
+    if(url.endsWith('/edits')&&o.method==='POST')return rispondi(true,200,{id:'E1'});
+    if(url.includes('/bundles'))return opz.bundle||rispondi(true,200,{versionCode:334});
+    if(url.includes('/tracks/'))return opz.traccia||rispondi(true,200,{});
+    if(url.endsWith(':commit'))return rispondi(true,200,{});
+    return rispondi(true,200,{});
+  };return {f,chiamate};};
+  const jwt=pc.creaJwt(account,1000).split('.');
+  ok('JWT: tre parti, intestazione RS256',jwt.length===3&&JSON.parse(Buffer.from(jwt[0],'base64url')).alg==='RS256');
+  ok('JWT: la firma si verifica con la chiave pubblica',crypto.createVerify('RSA-SHA256').update(jwt[0]+'.'+jwt[1]).verify(publicKey,Buffer.from(jwt[2],'base64url')));
+  const cl=JSON.parse(Buffer.from(jwt[1],'base64url'));
+  ok('JWT: emittente, ambito Play e scadenza',cl.iss===account.client_email&&/androidpublisher$/.test(cl.scope)&&cl.exp>cl.iat);
+  const g1=finto();const r1=await pc.carica({...base,versioneCodice:'334',nome:'0.1.0 (334)'},env,g1.f);
+  ok('esito: version code e traccia interna',r1.versionCode==='334'&&r1.traccia==='internal');
+  ok('ordine delle chiamate: token, modifica, bundle, traccia, conferma',g1.chiamate.map(c=>c.metodo+' '+(c.url.includes('oauth2')?'token':c.url.includes('/bundles')?'bundle':c.url.includes('/tracks/')?'traccia':c.url.endsWith(':commit')?'commit':'modifica')).join(', ')==='POST token, POST modifica, POST bundle, PUT traccia, POST commit');
+  const tr=g1.chiamate.find(c=>c.url.includes('/tracks/'));
+  ok('la traccia è sempre «internal» e il rilascio ha il version code',tr.url.endsWith('/tracks/internal')&&(b=>b.track==='internal'&&b.releases[0].versionCodes[0]==='334'&&b.releases[0].status==='completed')(JSON.parse(tr.corpo)));
+  ok('il token viaggia solo come intestazione Authorization',g1.chiamate.filter(c=>!c.url.includes('oauth2')).every(c=>c.intest.Authorization==='Bearer tok-finto'&&!c.url.includes('tok-finto')));
+  const g2=finto();await pc.carica({...base,stato:'draft'},env,g2.f);
+  ok('stato draft: arriva così a Google',JSON.parse(g2.chiamate.find(c=>c.url.includes('/tracks/')).corpo).releases[0].status==='draft');
+  const g3=finto({bundle:rispondi(true,200,{versionCode:999})});let m3='';
+  try{await pc.carica({...base,versioneCodice:'334'},env,g3.f);}catch(e){m3=e.message;}
+  ok('version code diverso dall\'atteso: non pubblica e annulla la modifica',/999.*334/.test(m3)&&!g3.chiamate.some(c=>c.url.includes('/tracks/'))&&g3.chiamate.some(c=>c.metodo==='DELETE'),m3);
+  const g4=finto({bundle:rispondi(false,403,{error:{message:'The caller does not have permission'}})});let m4='';
+  try{await pc.carica(base,env,g4.f);}catch(e){m4=e.message;}
+  ok('403: errore con spiegazione sui permessi in Play Console, modifica annullata',/403/.test(m4)&&/Utenti e autorizzazioni/.test(m4)&&g4.chiamate.some(c=>c.metodo==='DELETE'),m4.split('\n')[0]);
+  const g5=finto({traccia:rispondi(false,400,{error:{message:'Version code 334 has already been used.'}})});let m5='';
+  try{await pc.carica(base,env,g5.f);}catch(e){m5=e.message;}
+  ok('version code già usato: lo dice in parole semplici',/più alto/.test(m5),m5.split('\n').pop());
+  ok('mai la chiave privata negli errori',![m3,m4,m5].some(m=>m.includes('PRIVATE KEY')));
+  const sbaglia=async(o,e=env)=>{try{await pc.carica(o,e,finto().f);return '';}catch(x){return x.message;}};
+  ok('identificativo provvisorio com.example: rifiutato',/com\.example/.test(await sbaglia({...base,pacchetto:'com.example.pixelultimate'})));
+  ok('identificativo mancante: rifiutato',/identificativo/.test(await sbaglia({...base,pacchetto:undefined})));
+  ok('file AAB inesistente: rifiutato',/non trovato/.test(await sbaglia({...base,aab:'/non/esiste.aab'})));
+  ok('stato sconosciuto: rifiutato',/--stato/.test(await sbaglia({...base,stato:'production'})));
+  ok('secret vuoto o non JSON: errore chiaro',/non è un JSON valido/.test(await sbaglia(base,{PLAY_SERVICE_ACCOUNT_JSON:'non json'}))&&/JSON valido/.test(await sbaglia(base,{})));
+  ok('JSON senza chiave privata: errore chiaro',/account di servizio/.test(await sbaglia(base,{PLAY_SERVICE_ACCOUNT_JSON:'{"type":"service_account"}'})));
+  ok('l\'unica traccia ammessa è quella interna',pc.TRACCIA==='internal');
+  fs.unlinkSync(aab);
+  console.log(`\n${tot-male} controlli superati su ${tot}`);
+  process.exit(male?1:0);
+})();

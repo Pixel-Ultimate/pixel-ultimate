@@ -1,24 +1,32 @@
 name: Build Android
-# Costruisce l'APK dell'app Godot, lo controlla e lo conserva come artefatto. Non distribuisce nulla: la distribuzione ai tester passa da android-build-distribute.yml.
+# Costruisce il pacchetto Android (APK o AAB) dell'app Godot, lo controlla e lo conserva come artefatto. Non distribuisce nulla: la distribuzione ai tester passa da android-build-distribute.yml.
 #   prova    APK firmato con la chiave di DEBUG. Con il Secret ANDROID_DEBUG_KEYSTORE_BASE64 la firma e' sempre la stessa e i tester possono aggiornare senza
 #            disinstallare; senza, si crea una chiave usa e getta (ogni build ha una firma diversa: si deve disinstallare la versione precedente).
 #   release  APK firmato con la chiave di RELEASE (Secret ANDROID_KEYSTORE_*). Serve la variabile APP_ID_ANDROID. Se manca qualcosa il workflow si ferma
 #            e scrive ESATTAMENTE cosa manca: non produce mai un risultato finto.
+#   play     AAB release firmato con la chiave di caricamento Google Play. Solo manuale.
 # Sulle pull request parte solo se cambiano esportazione, progetto o strumenti di build (non a ogni modifica: docs/TEST.md). Usa SDK e JDK dell'immagine di GitHub
 # (licenze Android gia' accettate da GitHub: tools/android-sdk.js non le accetta mai al posto di nessuno). Istruzioni e valori da fornire: docs/BUILD-ANDROID.md.
 on:
   workflow_dispatch:
     inputs:
       tipo:
-        description: "prova = firma di debug · release = firma di release (serve il keystore nei Secret)"
+        description: "prova = APK debug · release = APK release · play = AAB release firmato"
         type: choice
-        options: [prova, release]
+        options: [prova, release, play]
         default: prova
+      version_code:
+        description: "Version code per Play (vuoto = numero di commit)"
+        type: string
+        required: false
   workflow_call:
     inputs:
       tipo:
         type: string
         default: prova
+      version_code:
+        type: string
+        default: ''
     secrets:
       ANDROID_DEBUG_KEYSTORE_BASE64:
         required: false
@@ -52,6 +60,7 @@ on:
       - .godot-version
       - tools/godot-scarica.js
       - tools/android-sdk.js
+      - tools/verifica-aab.sh
       - tools/prepara-export.js
       - tools/build-info.js
       - tools/calcoli-pronti.gd
@@ -60,7 +69,7 @@ permissions:
   contents: read
 jobs:
   apk:
-    name: APK
+    name: Pacchetto Android
     runs-on: ubuntu-latest
     timeout-minutes: 40
     concurrency:
@@ -82,7 +91,7 @@ jobs:
           APP_ID: ${{ vars.APP_ID_ANDROID }}
         run: |
           mancano=""
-          if [ "$TIPO" = "release" ]; then
+          if [ "$TIPO" = "release" ] || [ "$TIPO" = "play" ]; then
             [ -z "$KS" ] && mancano="$mancano ANDROID_KEYSTORE_BASE64 (secret)"
             [ -z "$KS_PASS" ] && mancano="$mancano ANDROID_KEYSTORE_PASSWORD (secret)"
             [ -z "$KS_ALIAS" ] && mancano="$mancano ANDROID_KEY_ALIAS (secret)"
@@ -117,7 +126,12 @@ jobs:
       - name: Godot e modelli Android (impronte SHA-512 verificate)
         run: node tools/godot-scarica.js --modelli --solo android
       - name: SDK Android (percorsi per Godot)
-        run: node tools/android-sdk.js
+        run: |
+          if [ "$TIPO" = "play" ]; then
+            node tools/android-sdk.js --aab
+          else
+            node tools/android-sdk.js
+          fi
       - name: Chiave di firma
         env:
           APP_ID: ${{ vars.APP_ID_ANDROID }}
@@ -132,7 +146,7 @@ jobs:
           # impostata NON si impostano quelle di debug: Godot 4 fallisce se ci sono entrambe (godotengine/godot#109551).
           umask 077
           STABILE=false
-          if [ "$TIPO" = "release" ]; then
+          if [ "$TIPO" = "release" ] || [ "$TIPO" = "play" ]; then
             STABILE=true
             echo "$KS_REL" | base64 --decode > "$RUNNER_TEMP/release.keystore"
             echo "::add-mask::$KS_REL_PASS"
@@ -164,19 +178,30 @@ jobs:
         env:
           APP_ID_ANDROID: ${{ vars.APP_ID_ANDROID }}
           CI: "true"
+          PLAY_VERSION_CODE: ${{ inputs.version_code }}
         run: |
           NUMERO_BUILD=$(git rev-list --count HEAD)
+          T=debug
+          OPTIONS=()
+          if [ "$TIPO" = "play" ]; then
+            NUMERO_BUILD=${PLAY_VERSION_CODE:-$NUMERO_BUILD}
+            OPTIONS+=(--aab)
+          fi
+          if [ "$TIPO" = "release" ] || [ "$TIPO" = "play" ]; then
+            T=release
+          fi
+          NUMERO_BUILD=$NUMERO_BUILD node tools/prepara-export.js --piattaforma android --tipo "$T" "${OPTIONS[@]}"
           echo "NUMERO_BUILD=$NUMERO_BUILD" >> "$GITHUB_ENV"
-          T=$([ "$TIPO" = "release" ] && echo release || echo debug)
           echo "TIPO_GODOT=$T" >> "$GITHUB_ENV"
-          NUMERO_BUILD=$NUMERO_BUILD node tools/prepara-export.js --piattaforma android --tipo "$T"
           node tools/build-info.js --piattaforma Android --tipo "$T"
       - name: Importazione ed esportazione
         run: |
           GODOT=$(node tools/godot-scarica.js)
           mkdir -p build
           VERSIONE=$(node -e "console.log(require('./tools/build-info').versioneProgetto())")
-          FILE="PixelUltimate-$VERSIONE-$NUMERO_BUILD-$TIPO.apk"
+          ESTENSIONE=apk
+          if [ "$TIPO" = "play" ]; then ESTENSIONE=aab; fi
+          FILE="PixelUltimate-$VERSIONE-$NUMERO_BUILD-$TIPO.$ESTENSIONE"
           echo "FILE=$FILE" >> "$GITHUB_ENV"
           "$GODOT" --headless --path . --import
           # Forze dei club e catalogo di Ultimate Team già calcolati per questa build (servizi/calcoli/calcoli_pronti.gd).
@@ -186,13 +211,16 @@ jobs:
             if [ "$TIPO_GODOT" = "release" ]; then echo "::error::calcoli pronti non preparati: la build di rilascio non si pubblica senza"; exit 1; fi
             echo "::warning::calcoli pronti non preparati: il gioco li calcolerà sul telefono"
           fi
-          if [ "$TIPO_GODOT" = "release" ]; then
+          if [ "$TIPO" = "play" ]; then
+            "$GODOT" --headless --path . --install-android-build-template --export-release "Android" "build/$FILE"
+          elif [ "$TIPO_GODOT" = "release" ]; then
             "$GODOT" --headless --path . --export-release "Android" "build/$FILE"
           else
             "$GODOT" --headless --path . --export-debug "Android" "build/$FILE"
           fi
           test -s "build/$FILE" || { echo "::error::Godot non ha prodotto build/$FILE"; exit 1; }
       - name: Controllo dell'APK (firma, versione, identificativo, orientamento)
+        if: env.TIPO != 'play'
         env:
           APP_ID: ${{ vars.APP_ID_ANDROID }}
         run: |
@@ -208,18 +236,30 @@ jobs:
           "$BT/aapt2" dump xmltree --file AndroidManifest.xml "build/$FILE" | grep -i "screenOrientation" | tee "$RUNNER_TEMP/orientamento.txt"
           grep -Eq "screenOrientation.*=((\(type 0x[0-9a-f]+\))?0x(0|6|8|b)|0|6|8|11)$" "$RUNNER_TEMP/orientamento.txt" || { echo "::error::orientamento non orizzontale"; exit 1; }
           { echo "### APK $FILE"; echo; echo '```'; grep -E "^package:|sdkVersion|targetSdkVersion" "$RUNNER_TEMP/badging.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Controllo dell’AAB (firma, manifest e allineamento 16 KB)
+        if: env.TIPO == 'play'
+        env:
+          APP_ID_ANDROID: ${{ vars.APP_ID_ANDROID }}
+        run: |
+          BUNDLETOOL="$RUNNER_TEMP/bundletool.jar"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar \
+            -o "$BUNDLETOOL"
+          echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  $BUNDLETOOL" | sha256sum --check
+          VERSIONE=$(node -e "console.log(require('./tools/build-info').versioneProgetto())")
+          tools/verifica-aab.sh "$BUNDLETOOL" "build/$FILE" "$APP_ID_ANDROID" "$NUMERO_BUILD" "$VERSIONE" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Esito
         id: esito
         run: |
           {
             echo "firma_stabile=$FIRMA_STABILE"
-            echo "artefatto=apk-$TIPO"
+            echo "artefatto=${{ env.TIPO == 'play' && 'aab-play' || format('apk-{0}', env.TIPO) }}"
             echo "file=$FILE"
             echo "build=$NUMERO_BUILD"
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: apk-${{ env.TIPO }}
+          name: ${{ env.TIPO == 'play' && 'aab-play' || format('apk-{0}', env.TIPO) }}
           path: build/${{ env.FILE }}
           retention-days: 30
           if-no-files-found: error

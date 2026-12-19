@@ -1,0 +1,109 @@
+name: Android · Google Play test interno
+# Costruisce l'AAB release (android.yml, tipo «play») e lo CARICA nella traccia dei test interni di Google Play: l'equivalente Android dell'invio a TestFlight (ios.yml).
+# Si avvia a mano: Actions › Android · Google Play test interno › Run workflow. Dopo pochi minuti i tester interni ricevono l'aggiornamento da Google Play.
+# Ramo: di norma main (il version code e' il numero di commit e deve crescere). Da un altro ramo si parte solo scrivendo a mano un version_code piu' alto di quelli gia' caricati.
+# Valori da fornire (nessuno sta nel repository): docs/BUILD-ANDROID.md, sezione «Caricamento automatico su Google Play».
+#   variabile  APP_ID_ANDROID
+#   secret     ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS   (chiave di caricamento)
+#   secret     PLAY_SERVICE_ACCOUNT_JSON                                               (account di servizio invitato in Play Console)
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "Version code (vuoto = numero di commit). Obbligatorio fuori da main e deve essere piu' alto di quelli gia' caricati"
+        type: string
+        required: false
+      stato:
+        description: "completed = i tester la ricevono subito · draft = resta in bozza in Play Console, la avvii tu"
+        type: choice
+        options: [completed, draft]
+        default: completed
+
+permissions:
+  contents: read
+
+# Un solo invio alla volta: un numero di build piu' vecchio non deve superarne uno piu' recente.
+concurrency:
+  group: play-test-interno
+  cancel-in-progress: false
+
+jobs:
+  ramo:
+    name: Controllo del ramo
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ramo e version code
+        env:
+          VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ] && [ -z "$VERSION_CODE" ]; then
+            echo "::error::Scegli il ramo main in «Run workflow», oppure scrivi a mano un version_code piu' alto di quelli gia' caricati."
+            { echo "### Invio a Google Play non eseguito"; echo; echo "Ramo scelto: \`$GITHUB_REF_NAME\`. Il version code automatico (numero di commit) e' affidabile solo da main."; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          if [ -n "$VERSION_CODE" ] && ! printf '%s' "$VERSION_CODE" | grep -Eq '^[1-9][0-9]{0,9}$'; then
+            echo "::error::version_code deve essere un numero intero maggiore di zero."
+            exit 1
+          fi
+
+  build:
+    name: Costruisci l'AAB
+    needs: ramo
+    uses: ./.github/workflows/android.yml
+    with:
+      tipo: play
+      version_code: ${{ inputs.version_code }}
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+
+  carica:
+    name: Carica su Google Play (test interno)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Valori necessari
+        env:
+          ACCOUNT: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          APP_ID: ${{ vars.APP_ID_ANDROID }}
+        run: |
+          mancano=""
+          [ -z "$ACCOUNT" ] && mancano="$mancano PLAY_SERVICE_ACCOUNT_JSON (secret)"
+          [ -z "$APP_ID" ] && mancano="$mancano APP_ID_ANDROID (variabile)"
+          if [ -n "$mancano" ]; then
+            echo "::error::Invio a Google Play non eseguito. Mancano:$mancano. Come crearli: docs/BUILD-ANDROID.md"
+            { echo "### Invio a Google Play non eseguito"; echo; echo "Mancano:$mancano"; echo; echo "L'AAB e' stato costruito ed e' negli Artifacts: puoi caricarlo a mano."; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.artefatto }}
+          path: aab
+      - name: Caricamento nella traccia dei test interni
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          APP_ID_ANDROID: ${{ vars.APP_ID_ANDROID }}
+          FILE: ${{ needs.build.outputs.file }}
+          BUILD: ${{ needs.build.outputs.build }}
+          STATO: ${{ inputs.stato }}
+        run: |
+          VERSIONE=$(node -e "console.log(require('./tools/build-info').versioneProgetto())")
+          node tools/play-carica.js --aab "aab/$FILE" --stato "$STATO" --versione-codice "$BUILD" --nome "$VERSIONE ($BUILD)" | tee "$RUNNER_TEMP/esito.txt"
+          {
+            echo "### Build caricata su Google Play"; echo
+            echo "File: \`$FILE\` · versione $VERSIONE · version code $BUILD · stato \`$STATO\`."; echo
+            if [ "$STATO" = "completed" ]; then
+              echo "Disponibile ai tester interni entro pochi minuti: se hanno gli aggiornamenti automatici attivi la ricevono da soli, altrimenti dal Play Store › Gestisci app."
+            else
+              echo "E' in **bozza**: in Play Console › Test interni apri la release e avvia il rollout."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
