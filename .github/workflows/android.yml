@@ -194,6 +194,15 @@ jobs:
           echo "NUMERO_BUILD=$NUMERO_BUILD" >> "$GITHUB_ENV"
           echo "TIPO_GODOT=$T" >> "$GITHUB_ENV"
           node tools/build-info.js --piattaforma Android --tipo "$T"
+      - name: Gradle in cache (le dipendenze non si riscaricano a ogni build)
+        if: env.TIPO == 'play'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('.godot-version', 'tools/android-sdk.js') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: Importazione ed esportazione
         run: |
           GODOT=$(node tools/godot-scarica.js)
@@ -211,12 +220,26 @@ jobs:
             if [ "$TIPO_GODOT" = "release" ]; then echo "::error::calcoli pronti non preparati: la build di rilascio non si pubblica senza"; exit 1; fi
             echo "::warning::calcoli pronti non preparati: il gioco li calcolerà sul telefono"
           fi
-          if [ "$TIPO" = "play" ]; then
-            "$GODOT" --headless --path . --install-android-build-template --export-release "Android" "build/$FILE"
-          elif [ "$TIPO_GODOT" = "release" ]; then
-            "$GODOT" --headless --path . --export-release "Android" "build/$FILE"
-          else
-            "$GODOT" --headless --path . --export-debug "Android" "build/$FILE"
+          esporta() {
+            if [ "$TIPO" = "play" ]; then
+              # il template Gradle si installa una volta sola: al secondo tentativo c'e' gia'
+              OPZIONI=()
+              [ -d android/build ] || OPZIONI=(--install-android-build-template)
+              "$GODOT" --headless --path . "${OPZIONI[@]}" --export-release "Android" "build/$FILE"
+            elif [ "$TIPO_GODOT" = "release" ]; then
+              "$GODOT" --headless --path . --export-release "Android" "build/$FILE"
+            else
+              "$GODOT" --headless --path . --export-debug "Android" "build/$FILE"
+            fi
+          }
+          # Un errore di rete passeggero (es. Maven Central «429 Too Many Requests» mentre Gradle scarica le dipendenze) non deve far perdere la build:
+          # un solo secondo tentativo, dopo una pausa. Un errore vero si ripete uguale e il lavoro si ferma come prima.
+          esporta || true
+          if ! test -s "build/$FILE"; then
+            echo "::warning::Esportazione non riuscita: secondo tentativo tra 60 secondi (di solito e' un limite passeggero di Maven Central)"
+            rm -f "build/$FILE"
+            sleep 60
+            esporta || true
           fi
           test -s "build/$FILE" || { echo "::error::Godot non ha prodotto build/$FILE"; exit 1; }
       - name: Controllo dell'APK (firma, versione, identificativo, orientamento)

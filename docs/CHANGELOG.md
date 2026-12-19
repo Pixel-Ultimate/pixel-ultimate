@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Google Play: build più robusta.** La build dell'AAB tiene in cache le dipendenze di Gradle e, se l'esportazione fallisce per un limite passeggero di Maven Central (errore 429), la ripete una volta dopo una pausa.
 - **Google Play: numero di versione automatico.** Il workflow di caricamento calcola da solo il version code (1 + il più alto già su Google Play): non serve più scriverlo né tenere il conto dei commit. Funziona da qualsiasi ramo.
 - **Google Play: scelta del canale.** Il workflow di caricamento ora permette di scegliere tra Test interni e Test chiusi - Alpha (`traccia`); la produzione resta esclusa.
 - **Caricamento automatico su Google Play (test interni).** Nuovo workflow «Android · Google Play test interno»: costruisce l'AAB firmato e lo carica da solo nella traccia dei test interni, come l'invio a TestFlight su iOS (`tools/play-carica.js`, provato con un Google finto). Servono l'account di servizio nei Secret e il suo invito in Play Console: passi in `docs/BUILD-ANDROID.md`.
