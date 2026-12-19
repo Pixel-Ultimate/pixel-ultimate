@@ -1,7 +1,7 @@
 name: Android · Google Play (test interni o chiusi)
 # Costruisce l'AAB release (android.yml, tipo «play») e lo CARICA su Google Play nei test interni o nei test chiusi «Alpha» (mai in produzione): l'equivalente Android dell'invio a TestFlight (ios.yml).
 # Si avvia a mano: Actions › Android · Google Play (test interni o chiusi) › Run workflow. Dopo pochi minuti i tester ricevono l'aggiornamento da Google Play.
-# Ramo: di norma main (il version code e' il numero di commit e deve crescere). Da un altro ramo si parte solo scrivendo a mano un version_code piu' alto di quelli gia' caricati.
+# Version code: automatico (1 + il piu' alto gia' presente su Google Play, letto con l'account di servizio); si puo' scrivere a mano solo per forzarlo.
 # Valori da fornire (nessuno sta nel repository): docs/BUILD-ANDROID.md, sezione «Caricamento automatico su Google Play».
 #   variabile  APP_ID_ANDROID
 #   secret     ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS   (chiave di caricamento)
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       version_code:
-        description: "Version code (vuoto = numero di commit). Obbligatorio fuori da main e deve essere piu' alto di quelli gia' caricati"
+        description: "Version code (vuoto = automatico: 1 + il piu' alto gia' su Google Play). Scrivilo solo per forzarlo"
         type: string
         required: false
       traccia:
@@ -33,32 +33,53 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  ramo:
-    name: Controllo del ramo
+  numero:
+    name: Numero di versione
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
+    outputs:
+      codice: ${{ steps.n.outputs.codice }}
     steps:
-      - name: Ramo e version code
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: "Version code (automatico = 1 + il piu' alto gia' su Google Play)"
+        id: n
         env:
           VERSION_CODE: ${{ inputs.version_code }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          APP_ID_ANDROID: ${{ vars.APP_ID_ANDROID }}
         run: |
-          if [ "$GITHUB_REF" != "refs/heads/main" ] && [ -z "$VERSION_CODE" ]; then
-            echo "::error::Scegli il ramo main in «Run workflow», oppure scrivi a mano un version_code piu' alto di quelli gia' caricati."
-            { echo "### Invio a Google Play non eseguito"; echo; echo "Ramo scelto: \`$GITHUB_REF_NAME\`. Il version code automatico (numero di commit) e' affidabile solo da main."; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$VERSION_CODE" ]; then
+            CODICE="$VERSION_CODE"
+          else
+            mancano=""
+            [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ] && mancano="$mancano PLAY_SERVICE_ACCOUNT_JSON (secret)"
+            [ -z "$APP_ID_ANDROID" ] && mancano="$mancano APP_ID_ANDROID (variabile)"
+            if [ -n "$mancano" ]; then
+              echo "::error::Non posso calcolare il numero di versione. Mancano:$mancano. Come crearli: docs/BUILD-ANDROID.md"
+              { echo "### Invio a Google Play non eseguito"; echo; echo "Mancano:$mancano"; } >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            CODICE=$(node tools/play-carica.js --prossimo-codice)
+          fi
+          if ! printf '%s' "$CODICE" | grep -Eq '^[1-9][0-9]{0,9}$'; then
+            echo "::error::Version code non valido: «$CODICE». Deve essere un intero maggiore di zero."
             exit 1
           fi
-          if [ -n "$VERSION_CODE" ] && ! printf '%s' "$VERSION_CODE" | grep -Eq '^[1-9][0-9]{0,9}$'; then
-            echo "::error::version_code deve essere un numero intero maggiore di zero."
-            exit 1
-          fi
+          echo "codice=$CODICE" >> "$GITHUB_OUTPUT"
+          { echo "### Version code: $CODICE"; echo; if [ -n "$VERSION_CODE" ]; then echo "Scritto a mano."; else echo "Calcolato in automatico: 1 + il piu' alto gia' presente su Google Play."; fi; } >> "$GITHUB_STEP_SUMMARY"
 
   build:
     name: Costruisci l'AAB
-    needs: ramo
+    needs: numero
     uses: ./.github/workflows/android.yml
     with:
       tipo: play
-      version_code: ${{ inputs.version_code }}
+      version_code: ${{ needs.numero.outputs.codice }}
     secrets:
       ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}

@@ -139,6 +139,21 @@ const pc=require('./play-carica'),crypto=require('crypto'),os=require('os');
   ok('traccia alpha: arriva così a Google (Test chiusi - Alpha)',ra.traccia==='alpha'&&ga.chiamate.find(c=>c.url.includes('/tracks/')).url.endsWith('/tracks/alpha')&&JSON.parse(ga.chiamate.find(c=>c.url.includes('/tracks/')).corpo).track==='alpha');
   ok('produzione e tracce sconosciute: rifiutate',/--traccia/.test(await sbaglia({...base,traccia:'production'}))&&/--traccia/.test(await sbaglia({...base,traccia:undefined})));
   ok('le uniche tracce ammesse sono interni e Alpha',JSON.stringify(pc.TRACCE)==='["internal","alpha"]');
+  // numero di versione automatico: 1 + il più alto già su Google Play (bundle e release di tutti i canali)
+  const lettura=(bundles,tracks)=>{const chiamate=[];const f=async(url,o)=>{
+    chiamate.push({metodo:o.method,url});
+    if(url.includes('oauth2.googleapis.com'))return rispondi(true,200,{access_token:'tok-finto'});
+    if(url.endsWith('/edits')&&o.method==='POST')return rispondi(true,200,{id:'E2'});
+    if(url.endsWith('/bundles'))return rispondi(true,200,{bundles});
+    if(url.endsWith('/tracks'))return rispondi(true,200,{tracks});
+    return rispondi(true,200,{});};return {f,chiamate};};
+  const l1=lettura([{versionCode:334},{versionCode:12}],[{track:'alpha',releases:[{versionCodes:['334']}]},{track:'internal',releases:[{versionCodes:['340']}]}]);
+  ok('prossimo codice: 1 + il più alto, anche di una release senza bundle',await pc.prossimoCodice(env,'com.esempio.app',l1.f)===341);
+  ok('prossimo codice: sola lettura, la modifica aperta viene annullata',!l1.chiamate.some(c=>['PUT','PATCH'].includes(c.metodo)||c.url.endsWith(':commit'))&&l1.chiamate.some(c=>c.metodo==='DELETE'));
+  ok('prossimo codice: app senza versioni → 1',await pc.prossimoCodice(env,'com.esempio.app',lettura([],[]).f)===1);
+  ok('prossimo codice: solo bundle, release vuote',await pc.prossimoCodice(env,'com.esempio.app',lettura([{versionCode:7}],[{track:'alpha'}]).f)===8);
+  let m6='';try{await pc.prossimoCodice(env,undefined,finto().f);}catch(e){m6=e.message;}
+  ok('prossimo codice senza identificativo: errore chiaro',/identificativo/.test(m6),m6);
   fs.unlinkSync(aab);
   console.log(`\n${tot-male} controlli superati su ${tot}`);
   process.exit(male?1:0);
