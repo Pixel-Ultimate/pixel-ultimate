@@ -22,7 +22,7 @@ const soloI=args.find(a=>a.startsWith('--solo='));const solo=soloI?soloI.slice(7
 const refI=args.indexOf('--ref'),REF=refI>=0&&args[refI+1]?args[refI+1]:'origin/main';
 const baseI=args.indexOf('--base'),base=baseI>=0?args[baseI+1]:null;
 const git=(...a)=>execFileSync('git',a,{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','pipe']});
-const SCOPO_STRUMENTI=/^(tools\/(prepara-export|build-info|note-distribuzione|test-strumenti|android-sdk|esito-godot)\.js|export_presets\.cfg)$/;
+const SCOPO_STRUMENTI=/^(tools\/(prepara-export|build-info|note-distribuzione|test-strumenti|android-sdk|esito-godot|play-carica)\.js|export_presets\.cfg)$/;
 const SCOPO_PARITA=/^(legacy-pwa\/(src\/|package(?:-lock)?\.json$|tools\/build\.js$)|tools\/parita\/|tests\/riferimenti(?:\/|\.gd$))/;
 const SCOPO_GODOT=/^(project\.godot|export_presets\.cfg|\.godot-version|nucleo|motore|dominio|dati|servizi|grafica|interfaccia|app|assets|tests)(\/|$)|^tools\/(controlli|godot-scarica|prepara-export|test)\.js$|^tools\/parita\//;
 const SCOPO_WORKFLOW=/^\.github\/workflows\//;

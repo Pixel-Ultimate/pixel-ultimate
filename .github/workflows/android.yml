@@ -24,6 +24,9 @@ on:
       tipo:
         type: string
         default: prova
+      version_code:
+        type: string
+        default: ''
     secrets:
       ANDROID_DEBUG_KEYSTORE_BASE64:
         required: false
