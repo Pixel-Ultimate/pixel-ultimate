@@ -1,0 +1,56 @@
+name: Firebase · cancellazioni dei profili online
+# Completa le richieste «Elimina profilo online» fatte dai giocatori (firebase/processa.mjs --applica): senza questo passo restano in attesa e per Google Play la cancellazione non vale come completata.
+# Gira ogni ora da solo; a mano si puo' fare anche solo la verifica (applica = falso: stampa i conteggi e non cancella niente).
+# Nessuna chiave nel repository: l'accesso a Google passa da «Workload Identity Federation» (identita' del workflow, niente file di credenziali), come consiglia firebase/README.md.
+# Valori da fornire (docs/GOOGLE-PLAY.md, sezione «Cancellazione automatica dei profili»). Finche' non ci sono, il job viene saltato:
+#   variabile  FIREBASE_WIF_PROVIDER      projects/<numero>/locations/global/workloadIdentityPools/<pool>/providers/<provider>
+#   variabile  FIREBASE_SERVICE_ACCOUNT   l'indirizzo dell'account di servizio (ruoli: Firebase Authentication Admin e Firebase Realtime Database Admin)
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      applica:
+        description: "Vero = esegue le cancellazioni · falso = solo verifica (stampa i conteggi)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Un solo giro alla volta: due esecuzioni sovrapposte non devono lavorare sulle stesse richieste.
+concurrency:
+  group: cancellazioni-firebase
+  cancel-in-progress: false
+
+jobs:
+  cancella:
+    name: Cancellazioni
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: ${{ vars.FIREBASE_WIF_PROVIDER != '' && vars.FIREBASE_SERVICE_ACCOUNT != '' }}
+    permissions:
+      contents: read
+      id-token: write   # serve a Google per riconoscere questo workflow (nessun segreto salvato)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.FIREBASE_WIF_PROVIDER }}
+          service_account: ${{ vars.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Installa Firebase Admin
+        working-directory: firebase
+        run: npm install --omit=dev --no-audit --no-fund
+      - name: Cancellazioni (da pianificazione = applica, da avvio manuale = come scelto)
+        working-directory: firebase
+        env:
+          APPLICA: ${{ github.event_name == 'schedule' || inputs.applica }}
+        run: |
+          if [ "$APPLICA" = "true" ]; then
+            node processa.mjs --applica
+          else
+            node processa.mjs
+          fi

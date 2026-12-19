@@ -375,3 +375,9 @@ Il prezzo del cartellino cresce più lentamente fino a 82 di overall e il coeffi
 - In Carriera l'app calcola la forza di gara usando i posti occupati nelle due linee. Le riserve contano quando entrano. La valutazione della rosa conserva i pesi 60/35/5 e impedisce che un nuovo acquisto abbassi il valore dei posti vuoti. I confronti con la PWA mantengono le regole originali con `RegolePwa.solo_pwa`. Vedi [simulazione delle partite](SIMULAZIONE-LINEE.md).
 - Durante una scena a tempo, se l'app perde il fuoco, si ferma fino a «Riprendi». Impostazioni e partita riservano alla leva e al cambio del difensore lo stesso spazio. Su telefono si preparano poche figure del pubblico alla volta prima del duello.
 - Il caricamento locale e il ripristino dei tornei verificano l'intero percorso dei vincitori. Nei tornei in corso, un campo `champ` assente si legge come stringa vuota. Nessun cambio di versione del salvataggio.
+
+## Conformità a Google Play: nomi, regole e cancellazione (19/12/2026)
+
+- **Filtro dei nomi online** (`FiltroNomi`, solo app): la PWA accettava qualunque nome ripulito dai soli caratteri speciali (`utoName`). Nell'app il nome della classifica passa prima da un filtro prudente (parolacce e offese in quattro lingue, nomi riservati, indirizzi e telefoni) e dalla conferma delle regole: Google Play tratta i nomi in classifica come contenuti degli utenti. `uto_name` resta identico alla PWA; il filtro sta sopra e non cambia né estrazioni né punteggi.
+- **Messaggi di cancellazione**: il testo dopo «Elimina profilo online» non rimanda più a un'assistenza e dice «entro 30 giorni»; la cancellazione vera la completa il workflow `cancellazioni-firebase.yml` (`docs/GOOGLE-PLAY.md`).
+- **Privacy e regole**: nuova schermata raggiungibile da Impostazioni › Generali › Privacy; nessun cambio di gioco.
