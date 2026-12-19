@@ -1,6 +1,6 @@
-name: Android · Google Play test interno
-# Costruisce l'AAB release (android.yml, tipo «play») e lo CARICA nella traccia dei test interni di Google Play: l'equivalente Android dell'invio a TestFlight (ios.yml).
-# Si avvia a mano: Actions › Android · Google Play test interno › Run workflow. Dopo pochi minuti i tester interni ricevono l'aggiornamento da Google Play.
+name: Android · Google Play (test interni o chiusi)
+# Costruisce l'AAB release (android.yml, tipo «play») e lo CARICA su Google Play nei test interni o nei test chiusi «Alpha» (mai in produzione): l'equivalente Android dell'invio a TestFlight (ios.yml).
+# Si avvia a mano: Actions › Android · Google Play (test interni o chiusi) › Run workflow. Dopo pochi minuti i tester ricevono l'aggiornamento da Google Play.
 # Ramo: di norma main (il version code e' il numero di commit e deve crescere). Da un altro ramo si parte solo scrivendo a mano un version_code piu' alto di quelli gia' caricati.
 # Valori da fornire (nessuno sta nel repository): docs/BUILD-ANDROID.md, sezione «Caricamento automatico su Google Play».
 #   variabile  APP_ID_ANDROID
@@ -13,6 +13,11 @@ on:
         description: "Version code (vuoto = numero di commit). Obbligatorio fuori da main e deve essere piu' alto di quelli gia' caricati"
         type: string
         required: false
+      traccia:
+        description: "internal = Test interni · alpha = Test chiusi - Alpha"
+        type: choice
+        options: [internal, alpha]
+        default: internal
       stato:
         description: "completed = i tester la ricevono subito · draft = resta in bozza in Play Console, la avvii tu"
         type: choice
@@ -60,7 +65,7 @@ jobs:
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
 
   carica:
-    name: Carica su Google Play (test interno)
+    name: Carica su Google Play
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -88,22 +93,23 @@ jobs:
         with:
           name: ${{ needs.build.outputs.artefatto }}
           path: aab
-      - name: Caricamento nella traccia dei test interni
+      - name: Caricamento su Google Play
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           APP_ID_ANDROID: ${{ vars.APP_ID_ANDROID }}
           FILE: ${{ needs.build.outputs.file }}
           BUILD: ${{ needs.build.outputs.build }}
           STATO: ${{ inputs.stato }}
+          TRACCIA: ${{ inputs.traccia }}
         run: |
           VERSIONE=$(node -e "console.log(require('./tools/build-info').versioneProgetto())")
-          node tools/play-carica.js --aab "aab/$FILE" --stato "$STATO" --versione-codice "$BUILD" --nome "$VERSIONE ($BUILD)" | tee "$RUNNER_TEMP/esito.txt"
+          node tools/play-carica.js --aab "aab/$FILE" --traccia "$TRACCIA" --stato "$STATO" --versione-codice "$BUILD" --nome "$VERSIONE ($BUILD)" | tee "$RUNNER_TEMP/esito.txt"
           {
             echo "### Build caricata su Google Play"; echo
-            echo "File: \`$FILE\` · versione $VERSIONE · version code $BUILD · stato \`$STATO\`."; echo
+            echo "File: \`$FILE\` · versione $VERSIONE · version code $BUILD · canale \`$TRACCIA\` · stato \`$STATO\`."; echo
             if [ "$STATO" = "completed" ]; then
-              echo "Disponibile ai tester interni entro pochi minuti: se hanno gli aggiornamenti automatici attivi la ricevono da soli, altrimenti dal Play Store › Gestisci app."
+              echo "Disponibile ai tester del canale entro pochi minuti: se hanno gli aggiornamenti automatici attivi la ricevono da soli, altrimenti dal Play Store › Gestisci app."
             else
-              echo "E' in **bozza**: in Play Console › Test interni apri la release e avvia il rollout."
+              echo "E' in **bozza**: in Play Console › Test (interni o chiusi - Alpha, come scelto) apri la release e avvia il rollout."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
