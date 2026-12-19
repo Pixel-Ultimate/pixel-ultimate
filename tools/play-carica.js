@@ -3,6 +3,7 @@
    Nessuna dipendenza: solo Node (crypto e fetch). Si usa in CI dal workflow play-test-interno.yml; l'account di servizio sta nel Secret
    PLAY_SERVICE_ACCOUNT_JSON (mai nel repository, mai stampato).
    Uso:  node tools/play-carica.js --aab build/file.aab [--pacchetto it.esempio.app] [--traccia internal|alpha] [--stato completed|draft] [--versione-codice N] [--nome «0.1.0 (334)»]
+   Numero automatico:  node tools/play-carica.js --prossimo-codice   stampa 1 + il version code più alto già su Google Play (solo lettura)
    Variabili:  PLAY_SERVICE_ACCOUNT_JSON  contenuto del file JSON dell'account di servizio (obbligatoria)
                APP_ID_ANDROID             identificativo dell'app, se non si passa --pacchetto
    Solo «internal» (test interni, predefinita) e «alpha» (il canale «Test chiusi - Alpha»): non esiste un modo di spedire per sbaglio alla produzione. Il primo caricamento di un'app resta manuale (lo richiede Google). */
@@ -49,10 +50,9 @@ function suggerimento(stato,corpo){
   return '';
 }
 
-async function carica(o,env,fetchFn=fetch){
+// accesso a Google: token, funzione di chiamata (errori in parole semplici) e modifica («edit») appena aperta
+async function apri(env,pacchetto,fetchFn){
   const account=leggiAccount(env.PLAY_SERVICE_ACCOUNT_JSON);
-  const errori=controlla(o);
-  if(errori.length)throw new Error(errori.join('\n'));
   const chiama=async(metodo,url,{intest={},corpo}={})=>{
     const r=await fetchFn(url,{method:metodo,headers:intest,body:corpo});
     const testo=await r.text();
@@ -66,8 +66,30 @@ async function carica(o,env,fetchFn=fetch){
     intest:{'Content-Type':'application/x-www-form-urlencoded'},
     corpo:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion:creaJwt(account)}).toString()});
   const auth={Authorization:'Bearer '+tk.access_token};
-  const base=`${API}/androidpublisher/v3/applications/${o.pacchetto}`;
+  const base=`${API}/androidpublisher/v3/applications/${pacchetto}`;
   const edit=await chiama('POST',`${base}/edits`,{intest:{...auth,'Content-Type':'application/json'},corpo:'{}'});
+  return {chiama,auth,base,edit};
+}
+// il prossimo version code: 1 + il più alto già presente su Google Play (bundle caricati e release di tutti i canali)
+async function prossimoCodice(env,pacchetto,fetchFn=fetch){
+  if(!pacchetto)throw new Error('manca l\'identificativo dell\'app (--pacchetto o APP_ID_ANDROID)');
+  const {chiama,auth,base,edit}=await apri(env,pacchetto,fetchFn);
+  try{
+    const b=await chiama('GET',`${base}/edits/${edit.id}/bundles`,{intest:auth});
+    const t=await chiama('GET',`${base}/edits/${edit.id}/tracks`,{intest:auth});
+    const codici=[...(b.bundles||[]).map(x=>x.versionCode),
+      ...(t.tracks||[]).flatMap(x=>(x.releases||[]).flatMap(r=>r.versionCodes||[]))].map(Number).filter(Number.isInteger);
+    return (codici.length?Math.max(...codici):0)+1;
+  }finally{
+    await chiama('DELETE',`${base}/edits/${edit.id}`,{intest:auth}).catch(()=>{});   // solo lettura: la modifica non resta aperta
+  }
+}
+
+async function carica(o,env,fetchFn=fetch){
+  leggiAccount(env.PLAY_SERVICE_ACCOUNT_JSON);
+  const errori=controlla(o);
+  if(errori.length)throw new Error(errori.join('\n'));
+  const {chiama,auth,base,edit}=await apri(env,o.pacchetto,fetchFn);
   try{
     const bundle=await chiama('POST',`${API}/upload/androidpublisher/v3/applications/${o.pacchetto}/edits/${edit.id}/bundles?uploadType=media`,
       {intest:{...auth,'Content-Type':'application/octet-stream'},corpo:fs.readFileSync(o.aab)});
@@ -86,9 +108,13 @@ async function carica(o,env,fetchFn=fetch){
 
 if(require.main===module){
   const a=process.argv.slice(2),arg=n=>{const i=a.indexOf(n);return i>=0?a[i+1]:undefined;};
+  if(a.includes('--prossimo-codice')){
+    prossimoCodice(process.env,arg('--pacchetto')||process.env.APP_ID_ANDROID).then(n=>console.log(n)).catch(e=>{console.error('[play-carica] ERRORE: '+e.message);process.exit(1);});
+    return;
+  }
   const o={aab:arg('--aab'),pacchetto:arg('--pacchetto')||process.env.APP_ID_ANDROID,traccia:arg('--traccia')||'internal',stato:arg('--stato')||'completed',versioneCodice:arg('--versione-codice'),nome:arg('--nome')};
   carica(o,process.env).then(r=>{
     console.log(`Caricato su Google Play (traccia ${r.traccia}, stato ${r.stato}): version code ${r.versionCode}`);
   }).catch(e=>{console.error('[play-carica] ERRORE: '+e.message);process.exit(1);});
 }
-module.exports={leggiAccount,creaJwt,controlla,suggerimento,carica,TRACCE};
+module.exports={leggiAccount,creaJwt,controlla,suggerimento,carica,prossimoCodice,TRACCE};
