@@ -282,6 +282,8 @@ func update(dt: float) -> void:
 	if g.primi != "defDive" and g.primi != "handblock" and g.primi != "score":
 		s.playbook.update_play(dt)
 		s.ia_att.update_attackers(dt)
+		if g.opt.get("difesa_torneo", false) and g.flight != null and not g.flight.has("anticipo"):
+			_tuffo_anticipo()
 		s.ia_def.update_defenders(dt)
 		s.ia_def.separate()
 	if not RegolePwa.solo_pwa:
@@ -397,6 +399,8 @@ func dive_candidate(f: Dictionary) -> Variant:
 func _tuffo_anticipo() -> void:
 	var f: Variant = g.flight
 	var q: GiocatoreSim = g.ctrl
+	if g.dive_win != null and (f == null or not g.dive_win.get("anticipo", false) or f.get("anticipo") != q or g.dive_win.get("p") != q):
+		g.dive_win = null
 	if f == null or q == null or g.auto or g.skip == true or not s.defman() or not s.ia_def.impegnato(q):
 		if g.dive_win != null and g.dive_win.get("anticipo", false):
 			g.dive_win = null
@@ -407,7 +411,7 @@ func _tuffo_anticipo() -> void:
 	f["campione_scatto"] = Vector3(q.x, q.y, f["t"])
 	f["fine_scatto"] = f["t"] + s.ia_def.residuo_scatto() * s.eroi.velocita_disco(f)
 	var previsione := s.intercetti.prevedi_anticipo(f, q, s.ia_def.velocita_scatto(q), s.ia_def.residuo_scatto())
-	if previsione.is_empty() or previsione["diretto"] or previsione["dt"] < 0.12:
+	if previsione.is_empty() or previsione["diretto"]:
 		return
 	# Il cerchio segue il volo, anche se cambia la velocità del gioco.
 	var durata: float = previsione["tempo"] - f["t"]
@@ -415,7 +419,7 @@ func _tuffo_anticipo() -> void:
 	var verde: float = 0.09 + 0.065 * difesa + 0.065 * previsione["precisione"]
 	g.dive_win = {
 		"anticipo": true, "p": q, "inizio": f["t"], "contatto": previsione["tempo"],
-		"scala": clampf(previsione["dt"] / (0.54 * (g.k if g.k > 0.0 else K_DEF)), 0.25, 0.72),
+		"scala": clampf(previsione["dt"] / (0.60 * (g.k if g.k > 0.0 else K_DEF)), 0.10, 0.85),
 		"t": 0.0, "W": durata, "tp": durata * 0.74, "tol": durata * verde / 0.4,
 		"done": false, "color": null
 	}

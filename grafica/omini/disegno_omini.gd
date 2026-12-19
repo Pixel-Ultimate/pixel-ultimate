@@ -1,8 +1,7 @@
 class_name DisegnoOmini
 extends RefCounted
 ## Gli omini a pixel e il disco. PWA: puppet, puppetDive, diveProg, diveAir, poseOf, drawPlayers, drawDisc, pdiscSprite (20-ui/02-pixel-art.js).
-## Nella PWA il disegno scrive nei giocatori i suoi dati di animazione (p.ph, p.fc, p.armT, p.turnT, p.landT, p._hx...); qui stanno in `an`, una tabella
-## per giocatore che vive nella grafica: lo stato del motore non cambia (docs/DIFFERENZE-NOTE.md, D-02).
+## I dati di animazione vivono in `an` per giocatore, senza modificare il motore (docs/DIFFERENZE-NOTE.md, D-02).
 ## Gli eroi dei Superpoteri sono in grafica/superpoteri/ (aspetto, teste, effetti). Le scie di chi e' in serie sono in serie_a_terra.gd.
 
 const DEF_LOOK: Dictionary = Aspetto.DEF_LOOK
@@ -77,15 +76,12 @@ func _nodo(q: GiocatoreSim) -> NodoOmino:
 	return n
 
 
-## Le grandezze discrete che puppet ricava dai suoi argomenti (fotogramma della corsa, salto, fasi del lancio, forza della mira, tempi della presa,
-## respiro, oscillazioni): se sono uguali, puppet disegna gli stessi pixel attorno a (x, y).
+## Parametri discreti che determinano i pixel della posa attorno a (x, y).
 const POSE_ID: Dictionary = {"run": 0, "hold": 1, "aim": 2, "throw": 3, "mark": 4, "reach": 5, "jump": 6, "one": 7, "clap": 8, "runcatch": 9, "cheer": 10, "sad": 11}
 const KIND_ID: Dictionary = {"backhand": 0, "forehand": 1, "hammer": 2, "scoober": 3, "huck": 4}
 
 
-## Tutto cio' che cambia i pixel di una posa, impacchettato in un solo intero (senza creare liste ne' dizionari: si calcola per 14 giocatori a ogni
-## fotogramma): le grandezze discrete che puppet ricava dai suoi argomenti (fotogramma della corsa, salto, fasi del lancio, forza della mira, tempi della
-## presa, respiro, oscillazioni). Se due pose hanno lo stesso intero, puppet disegna gli stessi pixel attorno ai piedi.
+## Chiave intera dei pixel della posa rispetto ai piedi, senza allocazioni per giocatore e fotogramma.
 func _chiave_puppet(x: int, f: int, pose: String, ph: float, run: float, arm: float, view: int, brk: bool, kind: String, ca: float, lungo: bool, pow_v: float, land: bool, lk_style: int) -> int:
 	var moving: bool = run > 0.18
 	var fast: bool = run > 0.45
@@ -195,9 +191,11 @@ func _disegna_posa(q: GiocatoreSim, x: int, y: int, dvp: float, ddir: int, ghost
 	elif tipo_anello == 3 or tipo_anello == 4:
 		p.pring(x, y, 9, 3, "#ff8a5c" if tipo_anello == 4 else "#ffffff", 1, 2)   # arancione: marca in anticipo
 	if tipo_anello == 5:
-		p.parrow(x, y - PH - 12, 1, Pittore.OUT, 4)
-		p.parrow(x, y - PH - 11, 1, "#ffe085", 3)
+		p.parrow(x, y - PH - 14, 1, Pittore.OUT, 6)
+		p.parrow(x, y - PH - 13, 1, "#ffda41", 4)
 	if (an & 8) != 0:   # il difensore che stai guidando
+		if tipo_anello == 6:
+			p.pring(x, y, 13, 6, "#66efff", 2)
 		var pc: int = 1 if (an & 16) != 0 else 0
 		p.pring(x, y, 10 + pc, 4, Pittore.OUT, 3)
 		p.pring(x, y, 10 + pc, 4, pal["sky"], 1)
@@ -790,6 +788,8 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 		elif q == g.marker and g.holder != null:
 			an = 3 + int(g.dmode[q.t])
 		if q == g.ctrl and in_difesa:
+			if g.opt.get("difesa_torneo", false) and s.ia_def.cambio_recente():
+				an = 6
 			an |= 8 | (16 if sin(_tick * 8.0) > 0.0 else 0)
 		elif q == prossimo:
 			an = 5

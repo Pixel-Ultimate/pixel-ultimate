@@ -614,6 +614,9 @@ func _input(evento: InputEvent) -> void:
 		return   # il clic che Godot ricava da un tocco: il tocco e' gia' stato contato (altrimenti varrebbe come un secondo dito)
 	if evento is InputEventScreenTouch:
 		var t: InputEventScreenTouch = evento
+		if hud.tocco_cambio(t):
+			get_viewport().set_input_as_handled()
+			return
 		if t.canceled:
 			gesti.annulla(t.index)
 		elif t.pressed:

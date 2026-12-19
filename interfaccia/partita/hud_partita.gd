@@ -28,6 +28,10 @@ var _suggerimenti_anticipo := false
 var _inizio_guida := -1
 var _guida_manuale := false
 var _nome_anticipo: Label
+var _energia: ColorRect
+var _riserva: ColorRect
+var _bersaglio := -1
+var _dito_cambio := -1
 var _cambia_dif: Button
 var _pressione_dif := -1
 var _leva: LevaDifesa
@@ -71,7 +75,16 @@ func _ready() -> void:
 	if torneo:
 		_suggerimenti_anticipo = imp != null and bool(imp.ottieni("suggerimenti"))
 		_tuffo.colore_attivo = Color("#63e6ff")
-		var nome: Label = TemaPixel.etichetta("Anticipa", 13)
+		_tuffo.tooltip_text = ""
+		_energia = ColorRect.new()
+		_energia.color = Color("#0b1421")
+		_energia.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_tuffo.add_child(_energia)
+		_riserva = ColorRect.new()
+		_riserva.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_energia.add_child(_riserva)
+		var nome: Label = TemaPixel.etichetta("", 13)
+		nome.visible = false
 		_nome_anticipo = nome
 		nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -82,12 +95,16 @@ func _ready() -> void:
 		_leva.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_leva.visible = false
 		add_child(_leva)
-		_cambia_dif = TemaPixel.pulsante("Cambia")
+		_cambia_dif = TemaPixel.pulsante("")
 		_cambia_dif.name = "cambia_difensore"
 		_cambia_dif.icon = icona("M2 5h10M9 2l3 3-3 3M14 11H4M7 8l-3 3 3 3")
-		_cambia_dif.add_theme_constant_override("icon_max_width", 15)
+		_ombra(_cambia_dif, Color.BLACK)
+		_cambia_dif.custom_minimum_size = Vector2(56, 54)
+		_cambia_dif.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_cambia_dif.expand_icon = true
+		_cambia_dif.add_theme_constant_override("icon_max_width", 26)
 		_cambia_dif.visible = false
-		_cambia_dif.button_down.connect(func() -> void: _pressione_dif = Time.get_ticks_msec())
+		_cambia_dif.button_down.connect(_inizia_cambio)
 		_cambia_dif.button_up.connect(_rilascia_cambio)
 		add_child(_cambia_dif)
 	_blocca = _gioco("Handblock", PulsanteGioco.MANO, PulsanteGioco.ROSSO, func() -> void: ses.comando("pulsante_difesa", [false]))
@@ -195,6 +212,8 @@ func _disponi_comandi() -> void:
 		_leva.size = aree[0].size
 		_cambia_dif.position = aree[1].position
 		_cambia_dif.size = aree[1].size
+		ancora(_energia, 0, 0, -12 if _tuffo.position.x >= 12 else tb + 5, 0, 7, tb)
+		ancora(_riserva, 0, 1, 1, 1 - tb, 5, tb - 2)
 		ancora(_nome_anticipo, 0.0, 0.0, tb / 2 - 38, -24, 76, 19)
 
 
@@ -245,11 +264,32 @@ func copre(pos: Vector2) -> bool:
 	return _eroi.copre(pos)
 
 
+func _inizia_cambio() -> void:
+	_pressione_dif = Time.get_ticks_msec()
+	_bersaglio = ses.sim.t[0].find(ses.sim.ia_def.prossimo_difensore())
+
+
+func tocco_cambio(evento: InputEventScreenTouch) -> bool:
+	if _cambia_dif == null:
+		return false
+	if evento.index == _dito_cambio and (evento.canceled or not evento.pressed):
+		_dito_cambio = -1
+		if not evento.canceled and _cambia_dif.get_global_rect().has_point(evento.position):
+			_rilascia_cambio()
+		_pressione_dif = -1
+		return true
+	if evento.pressed and _dito_cambio < 0 and _cambia_dif.is_visible_in_tree() and _cambia_dif.get_global_rect().has_point(evento.position):
+		_dito_cambio = evento.index
+		_inizia_cambio()
+		return true
+	return false
+
+
 func _rilascia_cambio() -> void:
 	if _pressione_dif >= 0 and _cambia_dif.visible:
 		var lungo := Time.get_ticks_msec() - _pressione_dif >= 400 and ses.sim.g.flight == null
 		_pressione_dif = -1
-		ses.comando("cambia_difensore", [lungo])
+		ses.comando("cambia_difensore", [lungo, _bersaglio])
 
 
 func centro_leva(pos: Vector2) -> Variant:
@@ -333,7 +373,7 @@ func aggiorna() -> void:
 	var tuffo_pronto: bool = difesa and g.dive_win != null and not g.dive_win["done"]
 	_timeout.visible = visibile and (not Js.vero(g.primi) or g.primi == "next") and s.tmo.can_timeout(0) and not chiuso and not g.auto and g.freeze <= 0.0 and g.zoom_hold != true
 	_salta_dif.visible = visibile and cmd.can_skip_def()
-	_marcatura.visible = visibile and difesa
+	_marcatura.visible = visibile and difesa and not g.opt.get("difesa_torneo", false)
 	_testo(_marcatura, "Marcatura: anticipo" if int(g.dmode[0]) == 1 else "Marcatura: contenimento")
 	_stile(_marcatura, "acceso" if int(g.dmode[0]) == 1 else "hud")
 	if g.opt.get("difesa_torneo", false):
@@ -341,8 +381,11 @@ func aggiorna() -> void:
 		var disponibile: bool = _tuffo.visible and not chiuso and s.ia_def.anticipo_pronto()
 		var tuffo: bool = tuffo_pronto and g.dive_win.get("anticipo", false)
 		tuffo_pronto = tuffo
-		if g.ctrl != null:
-			_tuffo.anello(g.ctrl.st / 100.0, SegniGiocatore.colore_barra(g.ctrl.st))
+		if _energia != null:
+			_energia.visible = g.ctrl != null
+			if g.ctrl != null:
+				_riserva.offset_top = -1.0 - roundf((_energia.size.y - 2.0) * clampf(g.ctrl.st / 100.0, 0.0, 1.0))
+				_riserva.color = SegniGiocatore.colore_barra(g.ctrl.st)
 		var manuale: bool = g.opt.get("guida_anticipo", false)
 		if manuale != _guida_manuale:
 			_guida_manuale = manuale
@@ -362,15 +405,17 @@ func aggiorna() -> void:
 				PrimiPassi.salva()
 			if _guida_anticipo.finita():
 				_guida_anticipo = null
-		_tuffo.modulate = Color.WHITE if disponibile or tuffo else Color("#999999")
+		_tuffo.self_modulate = Color.WHITE if disponibile or tuffo else Color("#999999")
 		if _nome_anticipo != null:
-			var testo: String = "TUFFO" if tuffo else ("ORA" if tuffo_pronto else "Anticipa")
+			_nome_anticipo.visible = tuffo_pronto
+			var testo: String = "TUFFO" if tuffo else "ORA"
 			if _nome_anticipo.text != testo:
 				_nome_anticipo.text = testo
 		if _leva != null:
 			_leva.visible = _tuffo.visible and not chiuso and g.walk == null and g.freeze <= 0.0
 			_cambia_dif.visible = _leva.visible and not s.ia_def.recupero_anticipo()
 			if not _cambia_dif.visible:
+				_dito_cambio = -1
 				_pressione_dif = -1
 			elif _pressione_dif >= 0 and g.flight == null and Time.get_ticks_msec() - _pressione_dif >= 400:
 				_rilascia_cambio()

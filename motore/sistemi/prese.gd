@@ -519,6 +519,9 @@ func _risolutore_duello(a: Dictionary, d: Dictionary, reach: Callable, salto: bo
 	var att := _valori_duello(a, reach, salto)
 	var dif := _valori_duello(d, reach, salto)
 	var mio_att: bool = a["p"].t == 0
+	if g.opt.get("difesa_torneo", false) and g.opt.get("duello_locale", false):
+		return func(primo: float, secondo: float) -> String:
+			return vincitore_duello(Vector3(att.x, att.y, primo if mio_att else secondo), Vector3(dif.x, dif.y, secondo if mio_att else primo))
 	var livello: float = g.lvl_dyn if g.lvl_dyn >= 0.0 else float(g.lvl[1] if g.lvl.size() > 1 and g.lvl[1] != null else 0)
 	# Un solo tocco avversario per scena. L'errore massimo si riduce con la difficoltà.
 	var errore := lerpf(1.60, 1.05, clampf(livello / 3.0, 0.0, 1.0))
@@ -749,7 +752,7 @@ func _dive_step(c: Dictionary, i: int) -> void:
 				return "att" if att_ok else ("def" if dif_ok else null)
 		else:
 			resolve2 = _risolutore_duello(a_o, d_o, reach, false)
-		s.ganci.emetti("cine", [{"kind": "dive2", "duello": not RegolePwa.solo_pwa, "verde": _verde_tuffo(f, mine2["p"]), "a": a_o["p"], "d": d_o["p"], "diver": mine2["p"], "att": mine2["att"], "timing": true, "resolve": resolve2, "apply": apply2}])
+		s.ganci.emetti("cine", [{"kind": "dive2", "duello": not RegolePwa.solo_pwa, "verde": _verde_tuffo(f, mine2["p"]), "verde2": _verde_tuffo(f, d_o["p"] if mine2["att"] else a_o["p"]), "a": a_o["p"], "d": d_o["p"], "diver": mine2["p"], "att": mine2["att"], "timing": true, "resolve": resolve2, "apply": apply2}])
 		return
 	var p0: float = _dive_p_of(o, reach)
 	var mine: bool = o["p"].t == 0
