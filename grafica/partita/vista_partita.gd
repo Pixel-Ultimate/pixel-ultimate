@@ -22,6 +22,8 @@ var aggancio: Variant = null
 var elastico_difesa: Variant = null
 var look: Dictionary = {}
 var _chiave_look: int = 0
+var _sigla_mia: String
+var _sigla_avversaria: String
 var _squadra_look: Variant
 var _avversaria_look: Variant
 var _meteo_look: int = -1
@@ -34,6 +36,7 @@ var ingresso: Dictionary = {}
 var dt_disegno: float = 0.0
 var inizio_meta: float = 12.0   ## Margine sinistro della meta in pixel logici, inclusa la zona sicura.
 var sopra: Sopra
+var tabellone: Tabellone
 var strato_campo: StratoCampo
 var _bandiere: StratoBandiere
 var _gocce: StratoGocce
@@ -105,6 +108,9 @@ func prepara(partita: MatchSim, camera: CameraPartita, cmd: ComandiGiocatore) ->
 	sopra = Sopra.new()
 	sopra.vista = self
 	add_child(sopra)
+	tabellone = Tabellone.new()
+	tabellone.vista = self
+	sopra.add_child(tabellone)
 	strato_stacco_fondo = StratoStaccoFondo.new()   # lo sfondo della scena laterale, sotto gli omini
 	strato_stacco_fondo.visible = false
 	add_child(strato_stacco_fondo)
@@ -121,6 +127,7 @@ func prepara(partita: MatchSim, camera: CameraPartita, cmd: ComandiGiocatore) ->
 	messaggi = MessaggiPartita.new(p, cam, effetti)
 	meteo = Meteo.new(p, cam)
 	mira = MiraDisegno.new(p, cam)
+	mira.movimento = omini.movimento
 
 
 ## Il titolo condivide gli strati di scenario con la partita.
@@ -176,6 +183,10 @@ func _aggiorna_look() -> void:
 	if _chiave_look != 0 and _squadra_look == g.my_name and _avversaria_look == g.opp_name and _meteo_look == int(g.wx) \
 			and _in_partita_look == g.in_match and _impianto_look == impianto and _kit_ut_look == uk and _kit_premi_look == premi:
 		return
+	# Prepara le sigle col resto della grafica, prima di disegnare campo o duelli.
+	if not solo_scenario:
+		_sigla_mia = IdentitaClub.sigla(g.my_name if Js.vero(g.my_name) else "Blu")
+		_sigla_avversaria = IdentitaClub.sigla(g.opp_name if Js.vero(g.opp_name) else "Rossi")
 	_squadra_look = g.my_name
 	_avversaria_look = g.opp_name
 	_meteo_look = int(g.wx)
@@ -219,7 +230,8 @@ func aggiorna() -> void:
 	if float(sim.g.point_no) != _punto_visto:
 		_punto_visto = float(sim.g.point_no)
 		omini.nuovo_punto()
-	omini.disegna_giocatori(sim, dt_disegno, look, ingresso, ingresso.get("difesa", false))
+	var in_replay: bool = replay_frame != null
+	omini.disegna_giocatori(sim, dt_disegno, look, ingresso, ingresso.get("difesa", false), in_replay)
 	if invasione != null and invasione.sta_lanciando() and omini.nodi.has(sim.g.holder):
 		omini.nodi[sim.g.holder].hide()
 	var t_strati: int = Time.get_ticks_usec() if profila else 0
@@ -227,7 +239,6 @@ func aggiorna() -> void:
 	if profila:
 		tempi_us[2] = t_strati - t_omini
 		tempi_us[3] = Time.get_ticks_usec() - t_strati
-	var in_replay: bool = replay_frame != null
 	omini.contenitore.visible = not in_replay
 	strato_tagli.visible = not in_replay
 	strato_replay.visible = in_replay
@@ -238,7 +249,9 @@ func aggiorna() -> void:
 		if _conta_v % 600 == 0:
 			printerr("VERIFICA_POSE controlli %d errori %d" % [omini.verifica_controlli, omini.verifica_errori])
 	ultimo_disegno_us = Time.get_ticks_usec() - t0
-	strato_tagli.queue_redraw()
+	if not in_replay:
+		strato_tagli.queue_redraw()
+	tabellone.aggiorna()
 	sopra.queue_redraw()
 
 
@@ -259,8 +272,11 @@ func posto_per_ridisegno(costo_us: int) -> bool:
 	var n: int = Engine.get_process_frames()
 	if n != _fotogramma_budget:
 		_fotogramma_budget = n
-		_budget_us = BUDGET_ZOOM_US
-	if _budget_us >= BUDGET_ZOOM_US or costo_us <= _budget_us:
+		# Riserva quasi metà del frame al resto della partita, anche a 90 e 120 Hz.
+		var fps: int = Engine.max_fps if Engine.max_fps > 0 else 120
+		_budget_us = mini(BUDGET_ZOOM_US, int(540000.0 / fps)) - costo_us
+		return true
+	if costo_us <= _budget_us:
 		_budget_us -= costo_us
 		return true
 	return false
@@ -394,7 +410,6 @@ func disegna_sopra(tela: CanvasItem) -> void:
 	messaggi.disc_scr = omini.disc_scr
 	messaggi.draw_toasts(g, dt, pal)
 	messaggi.draw_banner(g, dt, pal, omini.last_fl)
-	_barra()
 	p.tela = vero
 	ultimo_disegno_us += Time.get_ticks_usec() - t0
 
@@ -450,8 +465,8 @@ func _barra() -> void:
 	if not testi_barra.is_empty():   # allenamento: al posto di sigle e punteggio quello che conta nella prova
 		pt = str(testi_barra[0])
 	# [testo, font, colore, larghezza minima]
-	var pezzi: Array = [[IdentitaClub.sigla(g.my_name if Js.vero(g.my_name) else "Blu"), "p", "#8db5ff", 0], [s0, "P", "#ffffff", 16], ["–", "p", "#c4cfda", 0],
-		[s1, "P", "#ffffff", 16], [IdentitaClub.sigla(g.opp_name if Js.vero(g.opp_name) else "Rossi"), "p", "#ff9a9a", 0]]
+	var pezzi: Array = [[_sigla_mia, "p", "#8db5ff", 0], [s0, "P", "#ffffff", 16], ["–", "p", "#c4cfda", 0],
+		[s1, "P", "#ffffff", 16], [_sigla_avversaria, "p", "#ff9a9a", 0]]
 	if not testi_barra.is_empty():
 		pezzi = [[str(testi_barra[1]), "p", "#8db5ff", 0], [str(testi_barra[2]), "P", "#ffffff", 16], ["–", "p", "#c4cfda", 0], [str(testi_barra[3]), "P", "#ffffff", 16], [str(testi_barra[4]), "p", "#ff9a9a", 0]]
 		fase = ""
@@ -492,6 +507,37 @@ class Sopra:
 	func _draw() -> void:
 		if vista != null and vista.stato != null and not vista.look.is_empty():
 			vista.disegna_sopra(self)
+
+
+## Sopra i messaggi come prima. Godot conserva i comandi di disegno tra due cambi di stato.
+class Tabellone:
+	extends Node2D
+	var vista: VistaPartita
+	var _firma: Array = []
+
+	func aggiorna() -> void:
+		var g := vista.sim.g
+		visible = not g.scheme_open and (g.mode == "play" or g.mode == "banner" or g.mode == "ready")
+		if not visible:
+			return
+		var firma := [vista.cam.vw, vista.cam.bar, vista.mira.pxs, vista.inizio_meta, Traduttore.lingua,
+			g.in_match, g.point_no, g.target, g.match_label, g.score[0], g.score[1], VistaPartita.fase_possesso(g),
+			vista._sigla_mia, vista._sigla_avversaria]
+		# L'allenamento può modificare i testi sul posto.
+		firma.append_array(vista.testi_barra)
+		if firma != _firma:
+			_firma = firma
+			queue_redraw()
+
+	func _draw() -> void:
+		if vista.solo_scenario or vista.look.is_empty():
+			return
+		var t0 := Time.get_ticks_usec()
+		var vera := vista.p.tela
+		vista.p.tela = self
+		vista._barra()
+		vista.p.tela = vera
+		vista.ultimo_disegno_us += Time.get_ticks_usec() - t0
 
 
 ## Il campo come strato trattenuto (piano, sezione 3.5): disegnato in coordinate del mondo con una camera tutta sua (stessa scala, origine fissa)
@@ -676,10 +722,12 @@ class StratoReplay:
 	func _draw() -> void:
 		if vista == null or vista.replay_frame == null or vista.look.is_empty():
 			return
+		var t0 := Time.get_ticks_usec()
 		var vero: Object = vista.p.tela
 		vista.p.tela = self
 		vista.omini.disegna_replay(vista.replay_frame, vista.look)
 		vista.p.tela = vero
+		vista.ultimo_disegno_us += Time.get_ticks_usec() - t0
 
 
 class PratoStacco:

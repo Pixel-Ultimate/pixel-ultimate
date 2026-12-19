@@ -11,6 +11,8 @@ func livello() -> String:
 
 
 func test_tocco_nel_tuffo_conteso() -> void:
+	# Anche se il test parte per primo, _ready deve precedere set_process(false).
+	await albero.process_frame
 	PartitaApp.misura = true
 	var partita: PartitaApp = (load(Navigazione.PARTITA) as PackedScene).instantiate()
 	albero.root.add_child(partita)

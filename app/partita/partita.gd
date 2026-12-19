@@ -479,6 +479,8 @@ func _process(delta: float) -> void:
 		consigli.fotogramma(not gesti.occupato() and not pannelli.aperto() and not is_instance_valid(_guida), bool(_imp.ottieni("suggerimenti")))
 	if not misura:
 		fisici.fotogramma(fisici.leggi_controller())
+	var interpola: bool = Engine.max_fps > 60 or Engine.max_fps == 0
+	sessione.prima_del_passo = vista.omini.movimento.acquisisci if interpola else Callable()
 	sessione.fotogramma(dt, self)
 	if carriera and not sim.g.recorded and (primi == null or not primi.attivo()):
 		Sospensione.controlla_punto(CarrieraApp.sv, sim)   # PWA: capturePointCheckpoint
@@ -488,6 +490,7 @@ func _process(delta: float) -> void:
 	var rp: Variant = sessione.ultimo_replay
 	vista.omini.esultanze.replay_on = sessione.replay.on != null
 	vista.omini.esultanze.riduci_animazioni = sessione.replay.riduci_animazioni
+	vista.omini.movimento.interpola(g, sessione.resto, interpola and rp == null and not cam.snap)
 	if rp != null:   # renderReplay: la camera segue il disco registrato
 		var fr: Dictionary = sessione.replay.interpola(rp)
 		vista.replay_frame = fr
@@ -495,11 +498,13 @@ func _process(delta: float) -> void:
 		cam.aggiorna(g, dt, null, [fr["d"][0], fr["d"][1]])
 	else:
 		vista.replay_frame = null
-		cam.aggiorna(g, dt, gesti.mira_camera())
+		cam.aggiorna(g, dt, gesti.mira_camera(), null, vista.omini.movimento.disco_visivo)
 	vista.dt_disegno = dt
 	vista.position = scossa.passo(dt)
 	vista.cine = sessione.stacco.cine
 	if _prestazioni_mobile != null:
+		if g.mode == "play" and not g.paused and rp == null and vista.cine == null:
+			_prestazioni_mobile.campiona(delta)
 		_prestazioni_mobile.scena_laterale(vista.cine != null)
 	_aggiorna_mira()
 	var th: int = Time.get_ticks_usec() if _profila else 0

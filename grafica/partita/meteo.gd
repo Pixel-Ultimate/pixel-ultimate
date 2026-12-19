@@ -107,6 +107,11 @@ func tempo(g: StatoPartita, disc_scr: Vector2) -> void:
 		var sl: float = clampf(wxv * 0.35 - 0.12, -0.8, 0.6)   # inclinazione: il vento piega la pioggia
 		# L'inclinazione e i colori sono uguali per tutte le gocce di questo fotogramma.
 		var scarti: Vector4i = Vector4i(0, Scena.ri(sl), Scena.ri(sl * 2), Scena.ri(sl * 3))
+		# Sulla tela accorpa solo i pixel contigui della stessa goccia.
+		# Nei registri conserva la sequenza di primitive del riferimento.
+		var unisci := p.tela is CanvasItem
+		var lunghe := _tratti(scarti, 4, unisci)
+		var corte := _tratti(scarti, 2, unisci)
 		var vicina: Color = p._col("rgba(226,238,255,.8)")
 		var lontana: Color = p._col("rgba(200,218,246,.55)")
 		var spruzzo: Color = p._col("rgba(230,242,255,.75)")
@@ -118,8 +123,11 @@ func tempo(g: StatoPartita, disc_scr: Vector2) -> void:
 			if absf(x - dx) < 12.0 and absf(y - dy) < 9.0:
 				continue
 			var c: Color = vicina if nr else lontana
-			for k in (4 if nr else 2):
-				p.rett(Scena.ri(x + scarti[k]), Scena.ri(y + k), 1, 1, c)
+			# Ogni scarto è intero. Arrotonda una sola volta per goccia.
+			var px := Scena.ri(x)
+			var py := Scena.ri(y)
+			for tratto: Vector3i in (lunghe if nr else corte):
+				p.rett(px + tratto.x, py + tratto.y, 1, tratto.z, c)
 		for i in (12 if dettaglio == 0 else (44 if dettaglio == 2 else 34)):   # schizzi: una corona di tre pixel che dura un attimo, ognuno nel suo punto
 			var ph: float = t * 2.2 + i * 0.61
 			var cyc: int = int(floor(ph))
@@ -148,9 +156,22 @@ func tempo(g: StatoPartita, disc_scr: Vector2) -> void:
 			var x3: float = fposmod(fmod(fmod(i * 83.9, VW) + t * dr * (0.6 + sz * 0.3) + sin(t * 0.8 + i) * (4 + sz * 2), VW) + VW, VW)
 			var y3: float = BAR + fmod(fmod(i * 57.3, H) + t * sp2, H)
 			if sz == 2:   # i fiocchi vicini, a croce
-				p.rett(Scena.ri(x3), Scena.ri(y3 - 1), 1, 3, vicino)
-				p.rett(Scena.ri(x3 - 1), Scena.ri(y3), 3, 1, vicino)
+				var px := Scena.ri(x3)
+				var py := Scena.ri(y3)
+				p.rett(px, py - 1, 1, 3, vicino)
+				p.rett(px - 1, py, 3, 1, vicino)
 			elif sz == 1:
 				p.rett(Scena.ri(x3), Scena.ri(y3), 2, 2, medio)
 			else:
 				p.rett(Scena.ri(x3), Scena.ri(y3), 1, 1, lontano)
+
+
+## Colonna, riga iniziale e lunghezza di ogni segmento verticale.
+static func _tratti(scarti: Vector4i, lunghezza: int, unisci: bool) -> Array[Vector3i]:
+	var tratti: Array[Vector3i] = []
+	var da := 0
+	for i in range(1, lunghezza + 1):
+		if i == lunghezza or not unisci or scarti[i] != scarti[da]:
+			tratti.append(Vector3i(scarti[da], da, i - da))
+			da = i
+	return tratti

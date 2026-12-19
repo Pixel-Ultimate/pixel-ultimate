@@ -18,6 +18,7 @@ static var _font: Dictionary = {}
 ## Dove si disegna: un CanvasItem dentro il suo _draw(), oppure un RegistroDisegno che conserva i rettangoli per ridisegnarli dopo (strati trattenuti).
 var tela: Object
 var trama_o: Vector2i = Vector2i.ZERO
+var _anelli: Dictionary = {}
 
 
 ## ctx.globalAlpha della PWA: moltiplica l'opacita' di tutto cio' che si disegna (dissolvenze delle scene laterali). 1 = niente.
@@ -122,6 +123,24 @@ func pring(cxf: float, cyf: float, rx: float, ry: float, c: String, t: int = 1, 
 	var col: Color = _col(c)
 	var n: int = maxi(16, ceili((rx + ry) * 3.4))
 	var o: int = t >> 1
+	# Cerchi di mira, possesso e arrivo del disco. Conserva anche le ripetizioni
+	# dei pixel per rispettare la trasparenza e il passo del tratteggio.
+	if a0 == null and a1 == null and rx >= 0 and ry >= 0 and rx <= 32 and ry <= 32 and rx == int(rx) and ry == int(ry):
+		var chiave := Vector2i(int(rx), int(ry))
+		var punti: PackedVector2Array = _anelli.get(chiave, PackedVector2Array())
+		if punti.is_empty():
+			punti.resize(n + 1)
+			for i in n + 1:
+				var angolo := 6.2832 * i / n
+				punti[i] = Vector2(_ri(cos(angolo) * rx), _ri(sin(angolo) * ry))
+			if _anelli.size() < 64:
+				_anelli[chiave] = punti
+		var origine := Vector2(cx - o, cy - o)
+		var lato := Vector2(t, t)
+		for i in n + 1:
+			if dash == 0 or ((i / dash) & 1) == 0:
+				tela.draw_rect(Rect2(origine + punti[i], lato), col)
+		return
 	var s: float = 0.0 if a0 == null else float(a0)
 	var e: float = 6.2832 if a1 == null else float(a1)
 	for i in n + 1:

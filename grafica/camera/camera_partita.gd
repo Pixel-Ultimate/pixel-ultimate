@@ -105,7 +105,7 @@ static func _ease_io(t: float) -> float:
 
 
 ## PWA: updateCamera(dt, replayDisc). mira: il punto mirato da chi lancia ({wx, wy}) o null; replay_disc: [x, y] del disco nel replay o null.
-func aggiorna(g: StatoPartita, dt: float, mira: Variant = null, replay_disc: Variant = null) -> void:
+func aggiorna(g: StatoPartita, dt: float, mira: Variant = null, replay_disc: Variant = null, disco_visivo: Variant = null) -> void:
 	var defend: bool = g.mode == "play" and int(g.poss) == 1 and g.pull == null
 	var zt: float = zoom_target(g)
 	if snap:
@@ -136,7 +136,7 @@ func aggiorna(g: StatoPartita, dt: float, mira: Variant = null, replay_disc: Var
 	var fx: float
 	var fy: float
 	var ref: Dictionary = g.ref
-	var disc: Dictionary = g.disc
+	var disc: Variant = g.disc if disco_visivo == null else disco_visivo
 	if g.mode == "ready":
 		dc = g.dir[pt]
 		fx = g.puller.x if (pt == 0 and g.puller != null) else ref["x"]

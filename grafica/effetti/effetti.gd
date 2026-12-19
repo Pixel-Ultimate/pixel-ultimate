@@ -48,24 +48,27 @@ func catch_pop(x: float, y: float, c: String) -> void:
 
 ## PWA: updateFx(dt).
 func update_fx(dt: float) -> void:
-	var i: int = parts.size() - 1
-	while i >= 0:
+	# Compattazione stabile in un solo passaggio anche quando scade un intero gruppo.
+	var vivi: int = 0
+	var freno: float = -1.0
+	for i in parts.size():
 		var p: Dictionary = parts[i]
 		p["life"] -= dt
 		if p["life"] <= 0.0:
-			parts.remove_at(i)
-			i -= 1
 			continue
+		if vivi != i:
+			parts[vivi] = p
+		vivi += 1
 		if p["t"] != "ring":
 			if not p.has("vx"):   # l'anello della presa (pop) non ha velocita': nella PWA x, y e z diventano NaN e non si disegna (DIFFERENZE-NOTE, P-01)
 				p["nan"] = true
-				i -= 1
 				continue
 			if p["t"] == "smoke":   # il fumo frena e resta a mezz'aria
-				var k: float = exp(-dt * 3.0)
-				p["vx"] *= k
-				p["vy"] *= k
-				p["vz"] *= k
+				if freno < 0.0:
+					freno = exp(-dt * 3.0)
+				p["vx"] *= freno
+				p["vy"] *= freno
+				p["vz"] *= freno
 			p["x"] += p["vx"] * dt
 			p["y"] += p["vy"] * dt
 			p["z"] += p["vz"] * dt
@@ -73,7 +76,8 @@ func update_fx(dt: float) -> void:
 			if p["z"] < 0.0:
 				p["z"] = 0.0
 				p["vz"] *= -0.3
-		i -= 1
+	if vivi < parts.size():
+		parts.resize(vivi)
 
 
 ## PWA: drawFx().

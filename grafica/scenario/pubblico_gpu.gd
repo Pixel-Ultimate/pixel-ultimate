@@ -20,7 +20,8 @@ var materiale: ShaderMaterial = ShaderMaterial.new()
 var _aspetto: Array = []
 var _righe: Array = []
 var _inizi_riga: PackedInt32Array = PackedInt32Array()
-var _ascisse: PackedFloat64Array = PackedFloat64Array()
+const PASSO_BUFFER: int = 12
+var _buffer := PackedFloat32Array()
 var _param: Dictionary = {}
 var costruzioni: int = 0
 var costruzione_us: int = 0
@@ -63,7 +64,7 @@ func imposta(sc: Scena, pub: Pubblico, righe: Array) -> void:
 			_aspetto.clear()
 			_righe.clear()
 			_inizi_riga.clear()
-			_ascisse.clear()
+			_buffer.clear()
 		return
 	var aspetto: Array = [sc.lv, sc.wx, sc.uni[0]["shirt"], sc.uni[1]["shirt"],
 		sc.uni[0].get("shorts"), sc.uni[1].get("shorts"), sc.side(), sc.land, sc.v.get("fill"),
@@ -74,11 +75,15 @@ func imposta(sc: Scena, pub: Pubblico, righe: Array) -> void:
 		if _stessi_posti(righe):
 			# Lo zoom cambia solo l'altezza in pixel delle file. Teniamo
 			# l'atlante e i dati dello shader e spostiamo le istanze interessate.
+			var spostati := false
 			for i in righe.size():
 				var y: float = righe[i]["yb"]
 				if y != float(_righe[i]["yb"]):
 					for j in range(_inizi_riga[i], _inizi_riga[i + 1]):
-						multimesh.set_instance_transform_2d(j, Transform2D(0.0, Vector2(_ascisse[j], y)))
+						_buffer[j * PASSO_BUFFER + 7] = y
+					spostati = true
+			if spostati:
+				multimesh.buffer = _buffer
 			_righe = righe.duplicate(true)
 			return
 	_aspetto = aspetto
@@ -106,6 +111,9 @@ func imposta(sc: Scena, pub: Pubblico, righe: Array) -> void:
 		var corridoi: int = 32 if o.get("aisle", false) else 0
 		var seggiolini: bool = o.get("seat", false)
 		var indietro: bool = o.get("back", false)
+		var mosaico: bool = o.get("mosaic", false)
+		var chiaro: String = sc.shade(seat_w, dark) if dark != 0.0 else seat_w
+		var base: String = sc.shade(seat_base, dark) if dark != 0.0 else seat_base
 		for k in range(int(floor(lo / STEP)), int(ceil(hi / STEP)) + 1):
 			var h: int = sc.ihash(k, row * 131 + 7)
 			var wxm: float = k * STEP + (STEP / 2.0 if (row & 1) == 1 else 0.0) + ((h >> 3) % 5) * 0.1
@@ -113,8 +121,8 @@ func imposta(sc: Scena, pub: Pubblico, righe: Array) -> void:
 				continue
 			if (h % 1000) / 1000.0 >= fill:   # posto vuoto: il seggiolino (a mosaico nel grande stadio)
 				if seggiolini:
-					var c: String = seat_w if (o.get("mosaic", false) and ((k >> 2) + row) % 3 == 0) else seat_base
-					var cella: int = atlante.cella_seggiolino(sc.shade(c, dark) if dark != 0.0 else c)
+					var c: String = chiaro if (mosaico and ((k >> 2) + row) % 3 == 0) else base
+					var cella: int = atlante.cella_seggiolino(c)
 					if cella >= 0:
 						istanze.append([yb, cella, wxm, 0.0, 16 + corridoi])
 				continue
@@ -137,7 +145,6 @@ func imposta(sc: Scena, pub: Pubblico, righe: Array) -> void:
 					if cl >= 0:
 						istanze.append([yb, cl, wxm, fase, tipo + 128])
 	_inizi_riga.append(istanze.size())
-	_ascisse.resize(istanze.size())
 	var t_atlante: int = Time.get_ticks_usec() if profila_costruzione else 0
 	atlante.aggiorna()
 	var t_istanze: int = Time.get_ticks_usec() if profila_costruzione else 0
@@ -147,12 +154,10 @@ func imposta(sc: Scena, pub: Pubblico, righe: Array) -> void:
 	multimesh.instance_count = istanze.size()
 	# Otto float per la trasformazione 2D e quattro per i dati dello shader.
 	# Un solo invio evita due chiamate al renderer per ogni posto.
-	const PASSO_BUFFER: int = 12
 	var buffer: PackedFloat32Array = PackedFloat32Array()
 	buffer.resize(istanze.size() * PASSO_BUFFER)
 	for i in istanze.size():
 		var d: Array = istanze[i]
-		_ascisse[i] = float(d[2])
 		var offset: int = i * PASSO_BUFFER
 		buffer[offset] = 1.0
 		buffer[offset + 3] = d[2]
@@ -163,6 +168,7 @@ func imposta(sc: Scena, pub: Pubblico, righe: Array) -> void:
 		buffer[offset + 9] = cella / AtlanteTifosi.COLONNE
 		buffer[offset + 10] = d[3]
 		buffer[offset + 11] = d[4]
+	_buffer = buffer
 	multimesh.buffer = buffer
 	costruzioni += 1
 	var fine: int = Time.get_ticks_usec()

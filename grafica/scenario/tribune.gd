@@ -247,16 +247,22 @@ func bleacher(front: int, a: float, b: float, land: String) -> void:
 	var us: bool = land == "US"
 	var pl: String = "#c3cbd6" if us else "#b8925e"
 	var pl2: String = "#8b95a3" if us else "#8a6a40"
-	var fr: String = "#5f6676"
 	for r in [2, 1, 0]:
 		var y: int = front - 5 * r
 		sc.px(aa, y - 1, bb - aa, 2, pl)
 		sc.px(aa, y + 1, bb - aa, 1, pl2)   # asse del gradino
 		pub.crowd_row(y, r, {"a": a, "b": b, "seat": false})
+	if pub.raccolta == null:
+		sostegni(sc.p, front, aa, bb)
+
+
+## Con la MultiMesh i sostegni vanno disegnati dopo le istanze del pubblico.
+static func sostegni(p: Pittore, front: int, aa: int, bb: int) -> void:
+	var fr: String = "#5f6676"
 	for x in [aa, bb - 1, Scena.ri((aa + bb) / 2.0)]:
-		sc.px(x, front - 14, 1, 15, fr)
-	sc.p.pline(aa, front + 1, aa + 8, front - 13, fr, 1)   # controventi
-	sc.p.pline(bb - 1, front + 1, bb - 9, front - 13, fr, 1)
+		p.px(x, front - 14, 1, 15, fr)
+	p.pline(aa, front + 1, aa + 8, front - 13, fr, 1)   # controventi
+	p.pline(bb - 1, front + 1, bb - 9, front - 13, fr, 1)
 
 
 # ---------------------------------------------------------------- livelli 2-5

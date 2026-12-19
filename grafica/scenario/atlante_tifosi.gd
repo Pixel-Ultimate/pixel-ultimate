@@ -43,9 +43,16 @@ func cella_tifoso(pub: Pubblico, h: int, t: int, indietro: bool, lontano: bool, 
 	var i: int = _alloca()
 	if i < 0:
 		return -1
-	for braccia in 2:
-		var reg: RegistroDisegno = pub.disegna_registro(h, t, false, {"back": indietro, "far": lontano, "dark": buio, "arms": braccia == 1})
-		_scrivi(reg, i + braccia)
+	var reg := pub.disegna_registro(h, t, false, {"back": indietro, "far": lontano, "dark": buio})
+	_scrivi(reg, i)
+	# Il tifoso seduto cambia solo i quattro pixel delle braccia. Le due
+	# celle possono trovarsi su righe diverse dell'atlante.
+	var da := Vector2i((i % COLONNE) * CW, (i / COLONNE) * CH)
+	var a := Vector2i(((i + 1) % COLONNE) * CW, ((i + 1) / COLONNE) * CH)
+	immagine.blit_rect(immagine, Rect2i(da, Vector2i(CW, CH)), a)
+	var pelle := Pittore.colore(pub.colore_braccia(h, buio))
+	immagine.fill_rect(Rect2i(a.x + AX - 2, a.y + AY - 8, 1, 2), pelle)
+	immagine.fill_rect(Rect2i(a.x + AX + 2, a.y + AY - 8, 1, 2), pelle)
 	_celle[chiave] = i
 	return i
 

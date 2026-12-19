@@ -16,7 +16,7 @@ var pal: Dictionary = {}
 var uni: Array = []
 ## Dati di animazione per giocatore (chiave: GiocatoreSim).
 var an: Dictionary = {}
-var trail: Array = []
+var movimento := MovimentoVisivo.new()
 var last_fl: Variant = null
 var last_pull: Variant = null
 var disc_scr: Vector2 = Vector2(-99, -99)
@@ -677,7 +677,7 @@ func puppet_dive(xf: float, yf: float, un: Dictionary, lk: Dictionary, d: int, l
 # ---------------------------------------------------------------- giocatori in campo
 
 ## PWA: drawPlayers(dt). ing: {mira: bool, ang: float, kind: String, pow: float, tgt: GiocatoreSim o null} dall'interfaccia.
-func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary, in_difesa: bool) -> void:
+func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary, in_difesa: bool, in_replay: bool = false) -> void:
 	var g: StatoPartita = s.g
 	pal = look["pal"]
 	uni = look["uni"]
@@ -687,6 +687,10 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			(n as NodoOmino).pose.clear()
 			(n as NodoOmino).chiave = null
 	_tick = float(g.tick)
+	if in_replay:
+		# Il disco registrato continua a ruotare. Le pose in campo sono nascoste.
+		movimento.azzera_scia()
+		return
 	_registrate = 0
 	var tutti: Array = s.t[0] + s.t[1]
 	if g.dec != null:
@@ -718,8 +722,9 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 	for q in tutti:
 		var a: Dictionary = _a(q)
 		var C: Variant = cel[q] if (cel != null and cel.has(q)) else null
-		var x: int = int(C["x"]) if C != null else cam.sxw(q.x)
-		var y: int = int(C["y"]) if C != null else cam.syw(q.y)
+		var pos: Vector2 = movimento.posizione(q)
+		var x: int = int(C["x"]) if C != null else cam.sxw(pos.x)
+		var y: int = int(C["y"]) if C != null else cam.syw(pos.y)
 		if x < -30 or x > cam.vw + 30:
 			continue
 		var ghost: bool = q.fake == true and q.t == 0 and g.draft_eroi.is_empty()
@@ -888,7 +893,8 @@ func disegna_nomi(s: MatchSim, _ing: Dictionary) -> void:
 	for q in nomi:
 		var oro: bool = Js.vero(q.star) or (q.aw is Array and not (q.aw as Array).is_empty()) or (q.ro is Dictionary and Js.vero(q.ro.get("star")))
 		var sopra_costume: int = AspettoSkin.altezza(uni[q.t].get("skin", "")) if not uni.is_empty() else 0
-		p.ptext(q.name, cam.sxw(q.x), cam.syw(q.y) - _ri(PH * EroiAspetto.scala(g, q)) - sopra_costume - 10 - (4 if dv_attivo(g, q) else 0) - EroiAspetto.sopra(g, q), {"letterale": true, "f": "t", "c": pal["gold"] if oro else ("#ffffff" if q.t == 0 else "#ffd9d9")})
+		var pos: Vector2 = movimento.posizione(q)
+		p.ptext(q.name, cam.sxw(pos.x), cam.syw(pos.y) - _ri(PH * EroiAspetto.scala(g, q)) - sopra_costume - 10 - (4 if dv_attivo(g, q) else 0) - EroiAspetto.sopra(g, q), {"letterale": true, "f": "t", "c": pal["gold"] if oro else ("#ffffff" if q.t == 0 else "#ffd9d9")})
 	# etichetta della situazione sopra chi ha il disco (stall da 6 e ultimo lancio)
 	var hh: GiocatoreSim = g.holder
 	if hh != null and g.flight == null and g.mode == "play":
@@ -898,8 +904,9 @@ func disegna_nomi(s: MatchSim, _ing: Dictionary) -> void:
 		var lb: Variant = s.tmo.situation_label(hh, n)
 		if lb != null and (not lb["hot"] or sin(_tick * 18.0) > -0.4):
 			var tw: int = Pittore.ptw(lb["txt"], "p") + 8
-			var bx: int = clampi(cam.sxw(hh.x) - _ri(tw / 2.0), 2, cam.vw - tw - 2)
-			var by: int = cam.syw(hh.y) - PH - 34
+			var portatore := movimento.posizione(hh)
+			var bx: int = clampi(cam.sxw(portatore.x) - _ri(tw / 2.0), 2, cam.vw - tw - 2)
+			var by: int = cam.syw(portatore.y) - PH - 34
 			p.pbox(bx, by, tw, 12, "#000000", pal["red"] if lb["hot"] else "#ffffff")
 			p.ptext(lb["txt"], bx + 4, by + 2, {"f": "p", "a": "l", "c": pal["red"] if lb["hot"] else "#ffffff", "o": false})
 
@@ -932,10 +939,11 @@ func disegna_disco(s: MatchSim) -> void:
 	if esultanze.disco(s):   # durante un'esultanza il disco lo disegna esultanze.gd (in mano, schiacciato a terra, lanciato in alto)
 		return
 	var g: StatoPartita = s.g
-	var d: Dictionary = g.disc
+	var disco := movimento.disco(g)
 	var f: Variant = g.flight if g.flight != null else (g.pull if (g.pull != null and not g.pull["landed"]) else null)
+	var hi_f: bool = f != null and (Js.vero(f.get("high")) or is_same(f, g.pull))
+	var quota: float = disco.z * (1.7 if hi_f else 1.0) if f != null else 0.0
 	if f != null:
-		var hi_f: bool = Js.vero(f.get("high")) or is_same(f, g.pull)
 		var tx: int = cam.sxw(f["tx"])
 		var ty: int = cam.syw(f["ty"])
 		var c: String = pal["gold"] if hi_f else "#ffffff"
@@ -950,39 +958,29 @@ func disegna_disco(s: MatchSim) -> void:
 		p.pring(tx, ty, 7 + pu, 4, c, 1)
 		p.px(tx - 1, ty, 3, 1, c)
 		p.px(tx, ty - 1, 1, 3, c)
-		trail.append({"x": d["x"], "y": d["y"], "z": d["z"] * (1.7 if hi_f else 1.0)})
-		if trail.size() > 12:
-			trail.pop_front()
-	elif not trail.is_empty():
-		trail.clear()
-	var sc: float = cam.s
-	for i in trail.size() - 1:   # scia a nastro che si assottiglia verso la coda
-		var a: Dictionary = trail[i]
-		var b: Dictionary = trail[i + 1]
-		var k: float = float(i + 1) / trail.size()
-		p.pline(cam.sxw(a["x"]), cam.syw(a["y"]) - a["z"] * sc * 0.5, cam.sxw(b["x"]), cam.syw(b["y"]) - b["z"] * sc * 0.5, "#ffffff" if k > 0.66 else ("#e6f0dc" if k > 0.33 else "#c6dcb2"), 2 if k > 0.66 else 1)
+	movimento.disegna_scia(p, cam, f, Vector3(disco.x, disco.y, quota), _tick)
 	var car: GiocatoreSim = g.holder if g.holder != null else (g.puller if g.mode == "ready" else null)
-	var x: float = cam.sxw(d["x"])
-	var y: float = cam.syw(d["y"])
-	var z: float = float(d["z"]) if f != null else 0.0
+	var x: float = cam.sxw(disco.x)
+	var y: float = cam.syw(disco.y)
 	if f == null and car != null:
 		var ac: Dictionary = _a(car)
 		var fc: int = ac["fc"] if ac["fc"] != 0 else int(g.dir[car.t])
-		x = cam.sxw(car.x) + fc * 6
-		y = cam.syw(car.y) - 8
+		var pos := movimento.posizione(car)
+		x = cam.sxw(pos.x) + fc * 6
+		y = cam.syw(pos.y) - 8
 		if ac["ht"] == _tick:
 			var verso: int = int(car.dv["dir"]) if dive_prog(g, car) > 0.0 else fc
 			var centro: Vector2i = _disco_sulla_mano(Vector2i(ac["hx"], ac["hy"]), verso)
 			x = centro.x
 			y = centro.y
 		if g.walk != null and not Js.vero(g.walk.get("stage")):
-			x = cam.sxw(d["x"])
-			y = cam.syw(d["y"])
+			x = cam.sxw(g.disc.x)
+			y = cam.syw(g.disc.y)
 		disc_scr = Vector2(x, y)
 		pdisc_sprite(x, y, _tick * 3.0, 0, 0, false)
 		return
-	var gy: int = cam.syw(d["y"])
-	var lift: int = _ri(z * (1.7 if (f != null and (Js.vero(f.get("high")) or is_same(f, g.pull))) else 1.0) * sc * 0.5)
+	var gy: int = int(y)
+	var lift: int = _ri(quota * cam.s * 0.5)
 	disc_scr = Vector2(x, gy - 2 - lift)
 	# l'ombra resta a terra e si stringe e schiarisce man mano che il disco sale; sopra i 3 metri una fila di puntini la collega al disco
 	var hk: float = clampf(lift / 40.0, 0.0, 1.0)
