@@ -9,6 +9,7 @@ const MODALITA: Array[String] = ["carriera", "veloce", "utteam", "sfide", "poter
 const MASSIMO_PER_SCRITTURA: int = 100
 
 static var istanza: StatisticheAnonime = StatisticheAnonime.new()
+static var _re_metrica: RegEx = RegEx.create_from_string("^[a-z]{3,12}$")
 
 var fb: Firebase = Firebase.new()
 var cartella: String = Salvataggi.CARTELLA
@@ -180,14 +181,13 @@ func invia(forza: bool = false) -> void:
 		return
 	var patch := {}
 	var inviato: Dictionary = {}
-	var re: RegEx = RegEx.create_from_string("^[a-z]{3,12}$")
 	for d in o0["c"]:
 		if ClassificaUt.uto_season_ok(str(d).substr(0, 7)) and str(d).length() == 10:
 			var corpo: Dictionary = {}
 			inviato[d] = {}
 			for m in o0["c"][d]:
 				var n: int = mini(MASSIMO_PER_SCRITTURA, int(o0["c"][d][m]))
-				if n > 0 and re.search(str(m)) != null:
+				if n > 0 and _re_metrica.search(str(m)) != null:
 					corpo[m] = {".sv": {"increment": n}}   # le regole accettano al massimo +100 per volta
 					inviato[d][m] = n
 			if not corpo.is_empty():

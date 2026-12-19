@@ -54,7 +54,11 @@ static func nuova_stagione(albero: SceneTree) -> bool:
 		return false
 	var velo: VeloAttesa = VeloAttesa.apri(albero, "Prepariamo la nuova stagione")
 	var gancio_salva: Callable = ctx.salva
+	var gancio_ric: Callable = ctx.riconoscimento
+	var gancio_oro: Callable = ctx.stadio_oro
 	ctx.salva = Callable()
+	ctx.riconoscimento = Callable()
+	ctx.stadio_oro = Callable()
 	var esito: Array = [false]
 	var stato: StatoCarriera = sv
 	var contesto: ContestoCarriera = ctx
@@ -63,6 +67,8 @@ static func nuova_stagione(albero: SceneTree) -> bool:
 		await albero.process_frame
 	WorkerThreadPool.wait_for_task_completion(compito)
 	contesto.salva = gancio_salva
+	contesto.riconoscimento = gancio_ric
+	contesto.stadio_oro = gancio_oro
 	velo.chiudi()
 	return esito[0]
 
@@ -159,3 +165,5 @@ static func chiudi() -> void:
 	errore_salvataggio = OK
 	messaggio = ""
 	stampa = null
+	Eucf.contesto_attivo = null
+	Sospensione.punto = null

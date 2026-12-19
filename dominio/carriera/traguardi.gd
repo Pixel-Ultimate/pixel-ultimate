@@ -65,6 +65,14 @@ static func italian_titles(sv: StatoCarriera) -> int:
 	return trophy(sv, "A") + trophy(sv, "B") + trophy(sv, "C")
 
 
+## PWA: trTot() (+ UM nell'app). Tutti i titoli vinti in carriera (serie italiane, Nationals USA e campionati nazionali).
+static func tr_tot(sv: StatoCarriera) -> int:
+	var n: int = italian_titles(sv) + trophy(sv, "U") + trophy(sv, "UW") + trophy(sv, "UM")
+	for lk in FormatiLeghe.ids():
+		n += trophy(sv, national_key(lk))
+	return n
+
+
 ## PWA: nationalKey(lk). La chiave dei trofei del livello piu' alto di una lega europea.
 static func national_key(lk: String) -> String:
 	return FormatiLeghe.key(lk, FormatiLeghe.def(lk)["tiers"][0]["id"])
@@ -98,6 +106,8 @@ static func ach_list(sv: StatoCarriera) -> Array:
 		out.append(["ln:UK", "Campioni del Regno Unito", "Vinci i Nationals britannici", 1, 100])
 	elif lk == "IW":
 		out.append(["ln:IW", "Scudetto Women", "Vinci lo scudetto in Serie A Women", 1, 100])
+	elif lk == "IM":   # solo app
+		out.append(["ln:IM", "Scudetto Mixed", "Vinci lo scudetto in Serie A Mixed", 1, 100])
 	else:
 		var de: String = FormatiLeghe.def(lk)["de"]
 		out.append(["ln:" + lk, "Campioni " + de, "Vinci il campionato " + de, 1, 100])

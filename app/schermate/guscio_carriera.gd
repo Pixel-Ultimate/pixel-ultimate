@@ -31,7 +31,11 @@ func indietro_android() -> bool:
 	if super.indietro_android():
 		return true
 	var home: String = BarreCarriera.scena("home")
-	Navigazione.apri("res://app/main.tscn" if scene_file_path == home else home)
+	if scene_file_path == home:
+		CarrieraApp.chiudi()
+		Navigazione.apri("res://app/main.tscn")
+	else:
+		Navigazione.apri(home)
 	return true
 
 
@@ -149,6 +153,7 @@ func _menu() -> void:
 					script_impostazioni.set("ritorno", ritorno)
 					script_impostazioni.set("dalla_carriera", true)
 					script_impostazioni.set("scheda", "car"))], ["Menu principale", "esci", func() -> void:
+				CarrieraApp.chiudi()
 				Navigazione.apri("res://app/main.tscn")]]:
 		var b: Button = TemaPixel.pulsante(voce[0], "sec")
 		b.custom_minimum_size = Vector2(0, 40)

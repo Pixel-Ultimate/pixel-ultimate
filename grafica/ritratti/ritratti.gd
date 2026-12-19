@@ -605,3 +605,10 @@ static func controllo(p: Dictionary, px: int, club_carriera: String = "") -> Tex
 	var z: int = 32 if px < 40 else (64 if px < 72 else 96)
 	r.custom_minimum_size = Vector2(z, z)
 	return r
+
+
+## Libera le texture e il foglio dei ritratti alla chiusura dell'app.
+static func chiudi() -> void:
+	_ritagli.clear()
+	_cache.clear()
+	_foglio = null

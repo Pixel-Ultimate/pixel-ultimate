@@ -45,7 +45,7 @@ static func trofei_elenco(sv: StatoCarriera) -> Array:
 	if Mondo.is_us(sv):
 		titoli = [[sv.sr, "Nationals USA"]]
 	elif Mondo.is_ln(sv):
-		titoli = [[Traguardi.national_key(lk), "Scudetti Women" if Mondo.lega_donne(lk) else ("Nationals britannici" if lk == "UK" else "Titoli " + str(FormatiLeghe.def(lk)["de"]))]]
+		titoli = [[Traguardi.national_key(lk), "Scudetti Women" if Mondo.lega_donne(lk) else ("Scudetti Mixed" if lk == "IM" else ("Nationals britannici" if lk == "UK" else "Titoli " + str(FormatiLeghe.def(lk)["de"])))]]
 	else:
 		titoli = [["A", "Scudetti Serie A"], ["B", "Titoli Serie B"], ["C", "Titoli Serie C"]]
 	if Traguardi.league_has_promotion(lk):
@@ -299,7 +299,7 @@ static func hall(sv: StatoCarriera) -> Control:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	if Js.vero(sv.d.get("coach")):
-		v.add_child(_nota(Traduttore.tr_testo("In panchina · %s · stagione %d con %s · vittorie %d · titoli %d") % [Allenatore.nome(sv), sv.season, sv.team, Traguardi.wins_tot(sv), Traguardi.italian_titles(sv) + Traguardi.trophy(sv, "U") + Traguardi.trophy(sv, "UW") + Traguardi.trophy(sv, "UM")], TemaPixel.INK))
+		v.add_child(_nota(Traduttore.tr_testo("In panchina · %s · stagione %d con %s · vittorie %d · titoli %d") % [Allenatore.nome(sv), sv.season, sv.team, Traguardi.wins_tot(sv), Traguardi.tr_tot(sv)], TemaPixel.INK))
 	var hof: Array = sv.d.get("hof", [])
 	if hof.is_empty():
 		v.add_child(_nota("I grandi giocatori che si ritirano dopo una carriera speciale (molte partite e mete, due premi o tre titoli) entrano qui."))

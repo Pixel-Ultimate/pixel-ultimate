@@ -73,6 +73,7 @@ func _draw() -> void:
 class Fascia extends Node2D:
 	var tribune: TribuneStacco
 	var _dati: Array = []
+	var _pittore: Pittore = Pittore.new(self)
 
 	func scorri(w: float, y: float, bw: int, h: int, offset: float, seq: Array) -> void:
 		var tratto: int = maxi(1, bw)
@@ -87,6 +88,6 @@ class Fascia extends Node2D:
 		if _dati.is_empty():
 			return
 		var prima: Pittore = tribune.sc.p
-		tribune.sc.p = Pittore.new(self)
+		tribune.sc.p = _pittore
 		tribune.disegna_cartelloni(_dati[0], _dati[1], _dati[2], _dati[3], _dati[4], _dati[5])
 		tribune.sc.p = prima

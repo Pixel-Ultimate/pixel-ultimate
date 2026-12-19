@@ -16,10 +16,15 @@ static func pulsante_avanti(sv: StatoCarriera, ridisegna: Callable) -> Button:
 		avanti.disabled = true   # un solo tocco: la nuova stagione richiede qualche istante
 		if europa:
 			Eucf.open_season_europe(sv, CarrieraApp.ctx)
-		elif await CarrieraApp.nuova_stagione(avanti.get_tree()):
+		else:
+			if not await CarrieraApp.nuova_stagione(avanti.get_tree()):
+				if is_instance_valid(avanti):
+					avanti.disabled = false
+				return
 			CarrieraApp.messaggio = "Comincia la stagione %d." % sv.season
 		CarrieraApp.salva()
-		ridisegna.call())
+		if is_instance_valid(avanti) and avanti.is_inside_tree():
+			ridisegna.call())
 	return avanti
 
 

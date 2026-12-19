@@ -874,9 +874,10 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			a["bd"] = 0
 		if C == null and _name_key(g, q, ing):
 			_nomi.append(q)
-	for q in nodi:
+	for q in nodi.keys():   # copia delle chiavi: i cloni finiti si tolgono mentre si scorre
 		if not _visibili.has(q):
 			(nodi[q] as NodoOmino).visible = false
+			if Js.vero(q.fake): (nodi[q] as NodoOmino).queue_free(); nodi.erase(q); an.erase(q)
 
 
 ## La fine di drawPlayers: i nomi di chi conta e l'etichetta dello stall sopra chi ha il disco (sopra tutti i giocatori).

@@ -359,7 +359,7 @@ func _eroe_trasformato(p: GiocatoreSim, k: String, acceso: bool) -> void:
 	if k == "ghiaccio":
 		vista.eroi.gelo(sim.t[1 - p.t])
 	if p.t == 0 or sim.g.auto:
-		sessione.a_toast.call(str(Superpoteri.HERO[k]["n"]) + "!")
+		sessione.a_toast.call(Traduttore.tr_testo(str(Superpoteri.HERO[k]["n"])) + "!")
 
 
 ## PWA: HOOKS.combo.

@@ -254,7 +254,8 @@ func apri_draft() -> void:
 		b.riga(str(DraftEroi.ABILITA[k]), 16)
 		for altro in g.draft_eroi["squadre"][0]:
 			if k != altro and Superpoteri.HERO_COMBO.has(ses.sim.eroi.combo_key(k, altro)):
-				b.riga("Combo + " + Traduttore.tr_testo(Superpoteri.HERO[altro]["n"]), 15, TemaPixel.GOOD)
+				var riga_combo: Label = b.riga("%s + %s" % [Traduttore.tr_testo("Combo"), Traduttore.tr_testo(Superpoteri.HERO[altro]["n"])], 15, TemaPixel.GOOD)
+				riga_combo.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		b.tooltip_text = "%s · %s" % [Traduttore.tr_testo("Livello %d su %d") % [livello, DraftEroi.LV_MAX], Traduttore.tr_testo(DraftEroi.ABILITA[k])]
 		b.pressed.connect(func() -> void:
 			if ses.comando("eroe", [id, false]):

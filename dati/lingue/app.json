@@ -769,7 +769,17 @@
   "Scollega": ["Unlink", "Dissocier", "Trennen"],
   "Non sono riuscito a cancellare il profilo: libera spazio e riprova.": ["I could not delete the profile: free up some space and try again.", "Je n’ai pas pu supprimer le profil : libère de l’espace et réessaie.", "Das Profil konnte nicht gelöscht werden: Schaffe Platz und versuche es erneut."],
   "Non sono riuscito a eliminare la carriera: libera spazio sul telefono e riprova.": ["I could not delete the career: free up space on the phone and try again.", "Je n’ai pas pu supprimer la carrière : libère de l’espace sur le téléphone et réessaie.", "Die Karriere konnte nicht gelöscht werden: Schaffe Platz auf dem Telefon und versuche es erneut."],
-  "Un salvataggio importato non è stato completato. Libera spazio sul telefono e riprova: le carriere che hai già non sono state toccate.": ["An imported save was not completed. Free up space on the phone and try again: the careers you already have were not touched.", "Une sauvegarde importée n’a pas été terminée. Libère de l’espace sur le téléphone et réessaie : tes carrières existantes n’ont pas été touchées.", "Ein importierter Spielstand wurde nicht abgeschlossen. Schaffe Platz auf dem Telefon und versuche es erneut: Deine vorhandenen Karrieren wurden nicht angetastet."]
+  "Un salvataggio importato non è stato completato. Libera spazio sul telefono e riprova: le carriere che hai già non sono state toccate.": ["An imported save was not completed. Free up space on the phone and try again: the careers you already have were not touched.", "Une sauvegarde importée n’a pas été terminée. Libère de l’espace sur le téléphone et réessaie : tes carrières existantes n’ont pas été touchées.", "Ein importierter Spielstand wurde nicht abgeschlossen. Schaffe Platz auf dem Telefon und versuche es erneut: Deine vorhandenen Karrieren wurden nicht angetastet."],
+  "Combo": ["Combo", "Combo", "Kombo"],
+  "Energia insufficiente": ["Not enough energy", "Énergie insuffisante", "Nicht genug Energie"],
+  "TUFFO": ["DIVE", "PLONGEON", "LAYOUT"],
+  "Premi TUFFO sul verde": ["Press DIVE on the green", "Appuie sur PLONGEON dans le vert", "Drücke LAYOUT im Grünen"],
+  "Punta e premi Anticipa": ["Aim and press Intercept", "Vise et appuie sur Anticipe", "Ziele und drücke Antizipieren"],
+  "Scatto: −15 energia": ["Sprint: −15 energy", "Sprint : −15 énergie", "Sprint: −15 Energie"],
+  "Cerchio? Tuffo sul verde": ["Circle? Dive on the green", "Cercle ? Plongeon dans le vert", "Kreis? Layout im Grünen"],
+  "Scudetto Mixed": ["Mixed Italian title", "Titre d’Italie Mixte", "Mixed-Meistertitel"],
+  "Vinci lo scudetto in Serie A Mixed": ["Win the title in Serie A Mixed", "Gagne le titre en Serie A Mixte", "Gewinne den Meistertitel in der Serie A Mixed"],
+  "Scudetti Mixed": ["Mixed titles", "Titres Mixte", "Mixed-Meistertitel"]
  },
  "modelli": [
     ["Preparazione · {0}", "Training · {0}", "Préparation · {0}", "Vorbereitung · {0}"],

@@ -69,10 +69,26 @@ func defman() -> bool:
 
 ## Scioglie il ciclo di riferimenti tra la partita e i suoi sistemi (da chiamare quando la partita non serve piu').
 func chiudi() -> void:
+	ganci.chiudi()
 	for sistema in [mov, playbook, schier, ia_att, ia_def, gittata, atl, intesa, vento, durata, poser, pavimento, eroi, lanci, intercetti, prese, greatest, ia_lanc, punto, rose, prep, tmo]:
 		sistema.chiudi()
 	scollega_giocatori(sq)
 	scollega_giocatori(t[1])
+	if g.dec is Array:
+		scollega_giocatori(g.dec.filter(func(d: Variant) -> bool: return d is GiocatoreSim))
+	g.holder = null
+	g.marker = null
+	g.puller = null
+	g.reset_h = null
+	g.ctrl_h = null
+	g.ctrl = null
+	g.hb_confermato = null
+	g.flight = null
+	g.banner = null
+	g.dive_goal = null
+	g.dec = null
+	g.draft_eroi.clear()
+	g.injured.clear()
 
 
 ## Prima di sostituire una rosa o chiudere la sessione, scioglie i riferimenti reciproci

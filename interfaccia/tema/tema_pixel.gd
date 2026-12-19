@@ -214,3 +214,9 @@ static func velo() -> ColorRect:
 	c.color = SCRIM
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return c
+
+
+## Svuota font e stili statici alla chiusura dell'app.
+static func chiudi() -> void:
+	_font.clear()
+	_stili_pulsante.clear()

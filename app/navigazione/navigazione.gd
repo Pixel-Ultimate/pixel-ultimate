@@ -103,11 +103,21 @@ func _exit_tree() -> void:
 	if _precocita != null:
 		_precocita.wait_to_finish()
 		_precocita = null
+	CarrieraApp.chiudi()
+	UtApp.chiudi()
+	TestiManuale.chiudi()
+	FiguraSerie.chiudi()
+	TemaPixel.chiudi()
+	Ritratti.chiudi()
+	Pittore.chiudi()
+	ArchivioCarriera.chiudi()
 
 
 ## Il tasto Indietro di Android (o il gesto dal bordo): senza questo Godot chiuderebbe il gioco da qualsiasi schermata. Ogni schermata dice se ha un passo
 ## indietro (`indietro_android`); in partita la pausa la apre la partita stessa (partita.gd); le schermate senza risposta tornano al titolo.
 func _indietro_android() -> void:
+	if get_tree().root.get_node_or_null("velo_attesa") != null:
+		return
 	var scena: Node = get_tree().current_scene
 	if scena == null or scena.scene_file_path == PARTITA or not _richiesta.is_empty():
 		return

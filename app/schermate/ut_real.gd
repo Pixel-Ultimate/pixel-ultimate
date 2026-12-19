@@ -29,7 +29,7 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	_versione_ricerca += 1   # una ricerca in corso si annulla (PWA: uoCancelSearch)
 	if UtApp.online != null:
-		if UtApp.online.busy and UtApp.online.msg == "Salvo il nome…":
+		if UtApp.online.busy and UtApp.online.msg in ["Salvo il nome…", "Cerco un avversario con i tuoi punti…"]:
 			UtApp.online.msg = ""   # uscendo a meta' l'attesa non resta scritta per sempre al rientro
 		UtApp.online.busy = false
 
