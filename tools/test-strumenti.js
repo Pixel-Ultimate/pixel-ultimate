@@ -32,6 +32,15 @@ ok('debug senza APP_ID_ANDROID: solo avviso, identificativo provvisorio',e('andr
 ok('numero di build non valido (0, abc, -1, 1.5): errore',['0','abc','-1','1.5'].every(n=>e('android','debug',{NUMERO_BUILD:n})>0));
 ok('identificativo Android non valido (maiuscole, una sola parte, trattino): errore',['It.Esempio.x','solouno','it.esempio-x.gioco'].every(id=>e('android','debug',{NUMERO_BUILD:'1',APP_ID_ANDROID:id})>0));
 ok('identificativo Android valido: chiavi con il tipo giusto (numero, testo)',(k=>typeof k['version/code']==='number'&&k['package/unique_name']==='it.esempio.pixelultimate')(calcola('android','release',{NUMERO_BUILD:'12',APP_ID_ANDROID:'it.esempio.pixelultimate'}).chiavi));
+const play = {NUMERO_BUILD:'332',APP_ID_ANDROID:'it.esempio.pixelultimate'};
+const aab = calcola('android','release',play,{aab:true});
+ok('AAB release: Gradle, formato bundle e target API 36', !aab.errori.length &&
+  aab.chiavi['gradle_build/use_gradle_build'] && aab.chiavi['gradle_build/export_format']===1 &&
+  aab.chiavi['gradle_build/target_sdk']==='36');
+ok('AAB rifiuta segnaposto, build code fuori intervallo e debug',
+  e('android','release',{...play,APP_ID_ANDROID:'com.example.pixelultimate'},{aab:true})>0 &&
+  e('android','release',{...play,NUMERO_BUILD:'2100000001'},{aab:true})>0 &&
+  e('android','debug',play,{aab:true})>0);
 ok('iOS senza identificativi: errore (senza --solo-progetto)',e('ios','release',{NUMERO_BUILD:'5'})===1);
 ok('iOS solo progetto senza identificativi: segnaposto + avviso',(r=>r.errori.length===0&&r.avvisi.length>=1&&r.chiavi['application/bundle_identifier']==='org.example.pixelultimate')(calcola('ios','debug',{NUMERO_BUILD:'5'},{soloProgetto:true})));
 ok('ID del team: minuscole e nomi sono rifiutati, ABCDE12XYZ accettato',e('ios','release',{NUMERO_BUILD:'5',APP_BUNDLE_ID_IOS:'org.x.y',APPLE_TEAM_ID:'abcde12xyz'})>0&&e('ios','release',{NUMERO_BUILD:'5',APP_BUNDLE_ID_IOS:'org.x.y',APPLE_TEAM_ID:'Mario Rossi'})>0&&e('ios','release',{NUMERO_BUILD:'5',APP_BUNDLE_ID_IOS:'org.x.y',APPLE_TEAM_ID:'ABCDE12XYZ'})===0);
