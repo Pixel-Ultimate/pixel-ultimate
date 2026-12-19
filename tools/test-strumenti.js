@@ -85,7 +85,7 @@ ok('morte senza riepilogo (a meta\' corsa): rossa',!esito({status:null,signal:'S
 ok('riepilogo con zero controlli: rossa',!esito({status:null,signal:'SIGABRT'},RIEP(0)).ok);
 ok('codice di uscita diverso da zero (test falliti): rossa anche col riepilogo',!esito({status:1,signal:null},RIEP(9)).ok);
 ok('segnale diverso (SIGKILL, tempo scaduto): rossa',!esito({status:null,signal:'SIGKILL'},RIEP(9)).ok);
-console.log('== play-carica (caricamento nei test interni di Google Play, con un Google finto)');
+console.log('== play-carica (caricamento nei test di Google Play, con un Google finto)');
 const pc=require('./play-carica'),crypto=require('crypto'),os=require('os');
 (async()=>{
   const {publicKey,privateKey}=crypto.generateKeyPairSync('rsa',{modulusLength:2048});
@@ -93,7 +93,7 @@ const pc=require('./play-carica'),crypto=require('crypto'),os=require('os');
   const account={type:'service_account',client_email:'prova@progetto.iam.gserviceaccount.com',private_key:chiave};
   const env={PLAY_SERVICE_ACCOUNT_JSON:JSON.stringify(account)};
   const aab=path.join(os.tmpdir(),'play-carica-prova.aab');fs.writeFileSync(aab,'aab finto');
-  const base={aab,pacchetto:'com.esempio.app',stato:'completed'};
+  const base={aab,pacchetto:'com.esempio.app',traccia:'internal',stato:'completed'};
   const rispondi=(ok,status,corpo)=>({ok,status,text:async()=>corpo===undefined?'':(typeof corpo==='string'?corpo:JSON.stringify(corpo))});
   // Google finto: registra le chiamate e risponde come l'API vera
   const finto=(opz={})=>{const chiamate=[];const f=async(url,o)=>{
@@ -135,7 +135,10 @@ const pc=require('./play-carica'),crypto=require('crypto'),os=require('os');
   ok('stato sconosciuto: rifiutato',/--stato/.test(await sbaglia({...base,stato:'production'})));
   ok('secret vuoto o non JSON: errore chiaro',/non è un JSON valido/.test(await sbaglia(base,{PLAY_SERVICE_ACCOUNT_JSON:'non json'}))&&/JSON valido/.test(await sbaglia(base,{})));
   ok('JSON senza chiave privata: errore chiaro',/account di servizio/.test(await sbaglia(base,{PLAY_SERVICE_ACCOUNT_JSON:'{"type":"service_account"}'})));
-  ok('l\'unica traccia ammessa è quella interna',pc.TRACCIA==='internal');
+  const ga=finto();const ra=await pc.carica({...base,traccia:'alpha'},env,ga.f);
+  ok('traccia alpha: arriva così a Google (Test chiusi - Alpha)',ra.traccia==='alpha'&&ga.chiamate.find(c=>c.url.includes('/tracks/')).url.endsWith('/tracks/alpha')&&JSON.parse(ga.chiamate.find(c=>c.url.includes('/tracks/')).corpo).track==='alpha');
+  ok('produzione e tracce sconosciute: rifiutate',/--traccia/.test(await sbaglia({...base,traccia:'production'}))&&/--traccia/.test(await sbaglia({...base,traccia:undefined})));
+  ok('le uniche tracce ammesse sono interni e Alpha',JSON.stringify(pc.TRACCE)==='["internal","alpha"]');
   fs.unlinkSync(aab);
   console.log(`\n${tot-male} controlli superati su ${tot}`);
   process.exit(male?1:0);

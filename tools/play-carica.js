@@ -1,16 +1,16 @@
 #!/usr/bin/env node
-/* Carica un AAB nella traccia dei TEST INTERNI di Google Play (Google Play Developer API, «edits»). E' l'equivalente Android dell'invio a TestFlight.
+/* Carica un AAB nei TEST INTERNI o nei TEST CHIUSI «Alpha» di Google Play (Google Play Developer API, «edits»). E' l'equivalente Android dell'invio a TestFlight.
    Nessuna dipendenza: solo Node (crypto e fetch). Si usa in CI dal workflow play-test-interno.yml; l'account di servizio sta nel Secret
    PLAY_SERVICE_ACCOUNT_JSON (mai nel repository, mai stampato).
-   Uso:  node tools/play-carica.js --aab build/file.aab [--pacchetto it.esempio.app] [--stato completed|draft] [--versione-codice N] [--nome «0.1.0 (334)»]
+   Uso:  node tools/play-carica.js --aab build/file.aab [--pacchetto it.esempio.app] [--traccia internal|alpha] [--stato completed|draft] [--versione-codice N] [--nome «0.1.0 (334)»]
    Variabili:  PLAY_SERVICE_ACCOUNT_JSON  contenuto del file JSON dell'account di servizio (obbligatoria)
                APP_ID_ANDROID             identificativo dell'app, se non si passa --pacchetto
-   Solo la traccia «internal»: non esiste un modo di spedire per sbaglio alla produzione. Il primo caricamento di un'app resta manuale (lo richiede Google). */
+   Solo «internal» (test interni, predefinita) e «alpha» (il canale «Test chiusi - Alpha»): non esiste un modo di spedire per sbaglio alla produzione. Il primo caricamento di un'app resta manuale (lo richiede Google). */
 const fs=require('fs'),crypto=require('crypto');
 const SCOPE='https://www.googleapis.com/auth/androidpublisher';
 const API='https://androidpublisher.googleapis.com';
 const TOKEN_URI='https://oauth2.googleapis.com/token';
-const TRACCIA='internal';
+const TRACCE=['internal','alpha'];   // mai «production»
 const b64u=b=>Buffer.from(b).toString('base64url');
 
 // legge e controlla il JSON dell'account di servizio: errore chiaro, senza mai citare il contenuto
@@ -34,6 +34,7 @@ function controlla(o){
   if(!o.pacchetto)errori.push('manca l\'identificativo dell\'app (--pacchetto o APP_ID_ANDROID)');
   else if(!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(o.pacchetto))errori.push('identificativo non valido: '+o.pacchetto);
   else if(/^com\.example\./.test(o.pacchetto))errori.push('l\'identificativo provvisorio com.example.* non si può pubblicare');
+  if(!TRACCE.includes(o.traccia))errori.push('--traccia deve essere internal o alpha (la produzione non è ammessa)');
   if(!['completed','draft'].includes(o.stato))errori.push('--stato deve essere completed o draft');
   if(o.versioneCodice!==undefined&&!/^[1-9]\d{0,9}$/.test(String(o.versioneCodice)))errori.push('--versione-codice deve essere un intero >= 1');
   return errori;
@@ -72,10 +73,10 @@ async function carica(o,env,fetchFn=fetch){
       {intest:{...auth,'Content-Type':'application/octet-stream'},corpo:fs.readFileSync(o.aab)});
     const vc=String(bundle.versionCode);
     if(o.versioneCodice!==undefined&&vc!==String(o.versioneCodice))throw new Error(`Il bundle caricato ha version code ${vc}, atteso ${o.versioneCodice}: non lo pubblico.`);
-    await chiama('PUT',`${base}/edits/${edit.id}/tracks/${TRACCIA}`,{intest:{...auth,'Content-Type':'application/json'},
-      corpo:JSON.stringify({track:TRACCIA,releases:[{name:o.nome||vc,versionCodes:[vc],status:o.stato}]})});
+    await chiama('PUT',`${base}/edits/${edit.id}/tracks/${o.traccia}`,{intest:{...auth,'Content-Type':'application/json'},
+      corpo:JSON.stringify({track:o.traccia,releases:[{name:o.nome||vc,versionCodes:[vc],status:o.stato}]})});
     await chiama('POST',`${base}/edits/${edit.id}:commit`,{intest:{...auth,'Content-Length':'0'}});
-    return {versionCode:vc,stato:o.stato,traccia:TRACCIA};
+    return {versionCode:vc,stato:o.stato,traccia:o.traccia};
   }catch(e){
     // la modifica a metà non resta in sospeso: la annullo (se non riesce, l'errore vero è comunque quello sopra)
     await chiama('DELETE',`${base}/edits/${edit.id}`,{intest:auth}).catch(()=>{});
@@ -85,9 +86,9 @@ async function carica(o,env,fetchFn=fetch){
 
 if(require.main===module){
   const a=process.argv.slice(2),arg=n=>{const i=a.indexOf(n);return i>=0?a[i+1]:undefined;};
-  const o={aab:arg('--aab'),pacchetto:arg('--pacchetto')||process.env.APP_ID_ANDROID,stato:arg('--stato')||'completed',versioneCodice:arg('--versione-codice'),nome:arg('--nome')};
+  const o={aab:arg('--aab'),pacchetto:arg('--pacchetto')||process.env.APP_ID_ANDROID,traccia:arg('--traccia')||'internal',stato:arg('--stato')||'completed',versioneCodice:arg('--versione-codice'),nome:arg('--nome')};
   carica(o,process.env).then(r=>{
     console.log(`Caricato su Google Play (traccia ${r.traccia}, stato ${r.stato}): version code ${r.versionCode}`);
   }).catch(e=>{console.error('[play-carica] ERRORE: '+e.message);process.exit(1);});
 }
-module.exports={leggiAccount,creaJwt,controlla,suggerimento,carica,TRACCIA};
+module.exports={leggiAccount,creaJwt,controlla,suggerimento,carica,TRACCE};

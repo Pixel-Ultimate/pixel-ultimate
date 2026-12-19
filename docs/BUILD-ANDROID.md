@@ -52,18 +52,18 @@ Sulle pull request il workflow parte da solo **solo** se cambiano esportazione, 
 3. Il job usa JDK 17 e il template Gradle di Godot 4.7.2 con Android API 36, Build Tools 36.1.0 e NDK 29.0.14206865. Verifica firma, package, versione, ABI ARM64 e allineamento a 16 KB. Scarica **Artifacts › aab-play** e apri il file ZIP che contiene l'AAB.
 4. In Play Console, apri **Test e rilascio › Test › Test interno**, aggiungi i tester e crea una release. Carica l'AAB e controlla che package, versione e certificato corrispondano. Completa Play App Signing se richiesto. Salva la bozza. Per consegnarla ai tester occorre avviare esplicitamente il rollout sul canale interno e condividere il link di adesione.
 
-## Caricamento automatico su Google Play (test interni)
+## Caricamento automatico su Google Play (test interni o chiusi)
 
-Come per TestFlight su iOS: avvii un workflow e la build arriva ai tester interni. Il primo caricamento di un'app resta manuale (lo richiede Google); da lì in poi basta il workflow.
+Come per TestFlight su iOS: avvii un workflow e la build arriva ai tester dei test interni o dei test chiusi «Alpha». Il primo caricamento di un'app resta manuale (lo richiede Google); da lì in poi basta il workflow.
 
 **Una volta sola (valori del proprietario, mai nel repository):**
 1. **Google Cloud**: abilita *Google Play Android Developer API*, crea un **account di servizio** e scarica la sua chiave in formato JSON.
 2. **Play Console › Utenti e autorizzazioni › Invita nuovi utenti**: invita l'email dell'account di servizio (finisce con `iam.gserviceaccount.com`) con accesso all'app e permesso di rilasciare nei test interni. Possono servire alcuni minuti prima che valga.
 3. **GitHub › Settings › Secrets and variables › Actions**: Secret `PLAY_SERVICE_ACCOUNT_JSON` con il contenuto intero del file JSON; Secret `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` e `ANDROID_KEY_ALIAS` della chiave di caricamento; variabile `APP_ID_ANDROID`.
 
-**Ogni volta:** *Actions › Android · Google Play test interno › Run workflow*, ramo `main`. `stato` = `completed` (i tester la ricevono subito) oppure `draft` (resta in bozza in Play Console e la avvii tu). Il version code è il numero di commit e deve superare quelli già caricati; se non basta, scrivilo a mano in `version_code` (obbligatorio se non parti da `main`).
+**Ogni volta:** *Actions › Android · Google Play (test interni o chiusi) › Run workflow*, ramo `main`. `traccia` = `internal` (Test interni, predefinita) oppure `alpha` (Test chiusi - Alpha). `stato` = `completed` (i tester la ricevono subito) oppure `draft` (resta in bozza in Play Console e la avvii tu). Il version code è il numero di commit e deve superare quelli già caricati; se non basta, scrivilo a mano in `version_code` (obbligatorio se non parti da `main`).
 
-Il workflow carica **solo** nella traccia dei test interni: non può spedire alla produzione. Se qualcosa manca, si ferma e scrive nel riepilogo cosa; se Google rifiuta (permessi, version code già usato, app non trovata) scrive la causa in parole semplici e annulla la modifica a metà. L'AAB resta comunque negli *Artifacts*, quindi si può sempre caricare a mano.
+Il workflow carica **solo** nei test interni o nei test chiusi Alpha: non può spedire alla produzione. Per «Alpha» servono, come per il caricamento a mano, l'elenco dei tester e i paesi già impostati in Play Console; l'account di servizio deve avere il permesso *Rilascio di app per i canali di test*. Se qualcosa manca, si ferma e scrive nel riepilogo cosa; se Google rifiuta (permessi, version code già usato, app non trovata) scrive la causa in parole semplici e annulla la modifica a metà. L'AAB resta comunque negli *Artifacts*, quindi si può sempre caricare a mano.
 
 ## Costruire sul proprio computer
 
