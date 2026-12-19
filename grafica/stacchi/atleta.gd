@@ -53,14 +53,17 @@ const GRIP_RIM: bool = true   # PX_GRIP 'rim': la mano stringe il disco dal bord
 var _n: int = 0
 ## Grandezza fissa del pixel per chi disegna fuori dalle scene (il titolo: TD_Z). 0 = quella solita.
 var z_fisso: int = 0
+# La scia mostra solo i pixel pari della scacchiera. Evita di calcolare quelli trasparenti.
+var _passo_pixel: int = 1
 var _id: PackedByteArray = PackedByteArray()
 var _c0: float = 0.0
 var _hs: float = 1.0
 var _cr: float = 1.0
 var _sr: float = 0.0
 var _face: int = 1
-var _bx0: int = 0
-var _bx1: int = 0
+# Limiti di ogni riga, con due righe vuote ai bordi per il contorno.
+var _sx := PackedInt32Array()
+var _dx := PackedInt32Array()
 var _by0: int = 0
 var _by1: int = 0
 
@@ -314,10 +317,12 @@ func _seg(a: Array, b: Array, r0: float, r1: float, m: int) -> void:
 	var ra: float = r0 * _hs
 	var rb: float = r1 * _hs
 	var rm: float = maxf(ra, rb)
-	var x0: int = int(floor(minf(p[0], q[0]) - rm - 1.0))
-	var x1: int = int(ceil(maxf(p[0], q[0]) + rm + 1.0))
-	var y0: int = int(floor(minf(p[1], q[1]) - rm - 1.0))
-	var y1: int = int(ceil(maxf(p[1], q[1]) + rm + 1.0))
+	# Il centro del pixel dista al massimo sqrt(r² + 0.15) dal segmento.
+	var margine := sqrt(rm * rm + 0.15)
+	var x0 := maxi(0, floori(minf(p[0], q[0]) - margine))
+	var x1 := mini(_n - 1, floori(maxf(p[0], q[0]) + margine))
+	var y0 := maxi(0, floori(minf(p[1], q[1]) - margine))
+	var y1 := mini(_n - 1, floori(maxf(p[1], q[1]) + margine))
 	var px0: float = p[0]
 	var py0: float = p[1]
 	var dx: float = q[0] - px0
@@ -325,15 +330,25 @@ func _seg(a: Array, b: Array, r0: float, r1: float, m: int) -> void:
 	var l2: float = dx * dx + dy * dy
 	if l2 == 0.0:
 		l2 = 1.0
-	_bx0 = mini(_bx0, maxi(0, x0))
-	_bx1 = maxi(_bx1, mini(_n - 1, x1))
-	_by0 = mini(_by0, maxi(0, y0))
-	_by1 = maxi(_by1, mini(_n - 1, y1))
-	for j in range(maxi(0, y0), mini(_n - 1, y1) + 1):
+	_by0 = mini(_by0, y0)
+	_by1 = maxi(_by1, y1)
+	# Per i segmenti obliqui interseca la riga con la fascia attorno alla retta.
+	var obliquo := absf(dy) > margine and absf(dx) > margine
+	var pendenza := dx / dy if obliquo else 0.0
+	var fascia := margine * sqrt(1.0 + pendenza * pendenza)
+	for j in range(y0, y1 + 1):
 		var py: float = j + 0.5
 		var proj_y: float = (py - py0) * dy
 		var offset: int = j * _n
-		for i in range(maxi(0, x0), mini(_n - 1, x1) + 1):
+		var inizio := x0
+		var fine := x1
+		if obliquo:
+			var centro := px0 + (py - py0) * pendenza
+			inizio = maxi(inizio, floori(centro - fascia))
+			fine = mini(fine, floori(centro + fascia))
+		_sx[j + 1] = mini(_sx[j + 1], inizio)
+		_dx[j + 1] = maxi(_dx[j + 1], fine)
+		for i in range(inizio + ((inizio + j) & (_passo_pixel - 1)), fine + 1, _passo_pixel):
 			var px_: float = i + 0.5
 			var t: float = clampf(((px_ - px0) * dx + proj_y) / l2, 0.0, 1.0)
 			var ex: float = px0 + dx * t - px_
@@ -362,8 +377,6 @@ func _poly(pts: Array, m: int) -> void:
 	var yb: int = mini(_n - 1, int(ceil(y1)))
 	var xa: int = maxi(0, int(floor(x0)))
 	var xb: int = mini(_n - 1, int(ceil(x1)))
-	_bx0 = mini(_bx0, xa)
-	_bx1 = maxi(_bx1, xb)
 	_by0 = mini(_by0, ya)
 	_by1 = maxi(_by1, yb)
 	# riempimento a righe (pari-dispari sul centro del pixel): stesso risultato del test pixel per pixel della PWA, ma si calcolano solo gli incroci di ogni riga
@@ -384,7 +397,9 @@ func _poly(pts: Array, m: int) -> void:
 			# dentro per x in [xs[k], xs[k+1]): i + 0,5 >= xs[k] e i + 0,5 < xs[k+1]
 			var i0: int = maxi(xa, int(ceil(xs[k] - 0.5)))
 			var i1: int = mini(xb, int(ceil(xs[k + 1] - 0.5)) - 1)
-			for i in range(i0, i1 + 1):
+			_sx[j + 1] = mini(_sx[j + 1], i0)
+			_dx[j + 1] = maxi(_dx[j + 1], i1)
+			for i in range(i0 + ((i0 + j) & (_passo_pixel - 1)), i1 + 1, _passo_pixel):
 				_id[j * _n + i] = m
 			k += 2
 
@@ -466,10 +481,13 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 	_c0 = c0
 	_hs = hs
 	_face = face
+	_passo_pixel = 2 if ghost else 1
 	_id = PackedByteArray()
 	_id.resize(n * n)
-	_bx0 = n
-	_bx1 = -1
+	_sx.resize(n + 2)
+	_sx.fill(n)
+	_dx.resize(n + 2)
+	_dx.fill(-1)
 	_by0 = n
 	_by1 = -1
 	var side: int = who.t
@@ -539,12 +557,20 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 	var ry: float = maxf(hcy, hh - hcy)
 	var ex: float = hq * (absf(hcr) * rx + absf(hsr) * ry)
 	var ey: float = hq * (absf(hsr) * rx + absf(hcr) * ry)
-	var ix0: int = maxi(0, floori(hc[0] - ex))
+	var testa_x: float = hc[0]
+	var testa_y: float = hc[1]
+	var ix0: int = maxi(0, floori(testa_x - ex))
 	var ix1: int = mini(n - 1, ceili(hc[0] + ex))
-	for j in range(maxi(0, floori(hc[1] - ey)), mini(n - 1, ceili(hc[1] + ey)) + 1):
-		for i in range(ix0, ix1 + 1):
-			var dx: float = (i + 0.5 - hc[0]) * face / hq
-			var dy: float = (j + 0.5 - hc[1]) / hq
+	var iy0 := maxi(0, floori(testa_y - ey))
+	var iy1 := mini(n - 1, ceili(testa_y + ey))
+	_by0 = mini(_by0, iy0)
+	_by1 = maxi(_by1, iy1)
+	for j in range(iy0, iy1 + 1):
+		_sx[j + 1] = mini(_sx[j + 1], ix0)
+		_dx[j + 1] = maxi(_dx[j + 1], ix1)
+		var dy: float = (j + 0.5 - testa_y) / hq
+		for i in range(ix0 + ((ix0 + j) & (_passo_pixel - 1)), ix1 + 1, _passo_pixel):
+			var dx: float = (i + 0.5 - testa_x) * face / hq
 			var qx: int = int(floor(hcr * dx + hsr * dy + hcx))
 			var qy: int = int(floor(-hsr * dx + hcr * dy + hcy))
 			if qx < 0 or qy < 0 or qx >= hw or qy >= hh:
@@ -552,10 +578,6 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 			var ch: String = (hd[qy] as String)[qx]
 			if ch != ".":
 				_id[j * n + i] = M_BND if (materiali_skin.is_empty() and man and qy == (2 if sm else 5)) else hmap[ch]
-				_bx0 = mini(_bx0, i)
-				_bx1 = maxi(_bx1, i)
-				_by0 = mini(_by0, j)
-				_by1 = maxi(_by1, j)
 	_arm(A[1], M_SK, man)   # davanti: braccio vicino
 	# Il molleggio a volte muove le ginocchia di meno di un pixel. Riusa la
 	# colorazione solo quando la mappa dei materiali è identica per intero.
@@ -571,14 +593,14 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 	var cs: Array = skin if un.get("skin") == EquipaggiamentoUt.SKIN_TIFOSO else rgb(un["shirt"])
 	var y0: int = maxi(0, _by0 - 1)
 	var y1: int = mini(n - 1, _by1 + 1)
-	var x0: int = maxi(0, _bx0 - 1)
-	var x1: int = mini(n - 1, _bx1 + 1)
 	var out: PackedByteArray = PackedByteArray()
 	out.resize(n * n * 4)
 	if ghost:
 		# La scia usa solo la sagoma a scacchiera e un colore della maglia.
 		var gc: int = _rgba(tone(cs, 0.35))
 		for j in range(y0, y1 + 1):
+			var x0 := _sx[j + 1]
+			var x1 := _dx[j + 1]
 			for i in range(x0 + ((x0 + j) & 1), x1 + 1, 2):
 				var pos: int = j * n + i
 				if _id[pos] != 0:
@@ -603,6 +625,9 @@ func rasterizza(kits: Array, face: int, pose: Variant, rot: float, tt: float, hu
 		var row_start: int = j * n
 		var has_below: bool = j + 1 < n
 		var has_above: bool = j > 0
+		# Il contorno usa i quattro vicini, anche su righe senza materiale.
+		var x0 := maxi(0, mini(_sx[j + 1] - 1, mini(_sx[j], _sx[j + 2])))
+		var x1 := mini(n - 1, maxi(_dx[j + 1] + 1, maxi(_dx[j], _dx[j + 2])))
 		for i in range(x0, x1 + 1):
 			var p: int = row_start + i
 			var k: int = idv[p]

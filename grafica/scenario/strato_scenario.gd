@@ -24,6 +24,7 @@ var _ultimo: float = -1.0
 var cielo: StratoCielo
 var gpu: PubblicoGpu   # il pubblico seduto, disegnato dalla GPU (sta dopo questo strato)
 var led: StratoLed     # il LED del parapetto, a ogni fotogramma
+var _sostegni: Sostegni
 var _nascosto: bool = false   # il bordo alto del campo e' sotto la barra: la scenografia non si vede e non si disegna
 var _ultimo_cielo: float = -1.0
 var _s_disegnata: float = 0.0
@@ -116,6 +117,29 @@ func aggiorna() -> void:
 	var r: float = cam.s / _s_disegnata
 	scale = Vector2(r, r)   # in tutte e due le direzioni, riancorato al bordo del campo (vedi StratoMondo)
 	position = Vector2(int(Js.arrotonda(-MARGINE_X * cam.s)) - cam.cx, int(Js.arrotonda(cam.oyi - r * ALTEZZA_SOPRA)))
+	if con_gpu and lv_ora == 1:
+		# Stessa trasformazione dei gradini, ma davanti ai tifosi anche nello zoom.
+		if _sostegni == null:
+			_sostegni = Sostegni.new()
+			_sostegni.cam = cam_sc
+			gpu.add_child(_sostegni)
+		_sostegni.visible = true
+		_sostegni.position = position - gpu.position
+		_sostegni.scale = scale
+		if cambia:
+			_sostegni.queue_redraw()
+	elif _sostegni != null:
+		_sostegni.visible = false
+
+
+class Sostegni:
+	extends Node2D
+	var cam: CameraPartita
+
+	func _draw() -> void:
+		var centro := Campo.FIELD_L / 2.0
+		Tribune.sostegni(Pittore.new(self), cam.syw(0.0) - 3,
+			cam.sxw(centro - Tribune.BLEACH_HALF), cam.sxw(centro + Tribune.BLEACH_HALF))
 
 
 ## Il cielo (con le nuvole) dello stadio di oggi.

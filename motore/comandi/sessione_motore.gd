@@ -25,6 +25,7 @@ var sim: MatchSim
 var comandi: ComandiGiocatore
 var stacco: Stacco
 var replay: ReplayMeta
+var prima_del_passo: Callable
 var resto: float = 0.0                 # simRemainder: il tempo non ancora simulato (passo fisso di 1/60 s)
 var registrazione: Variant = null      # Array di fotogrammi registrati, o null se non si registra
 var ultimo_replay: Variant = null      # cio' che la grafica disegna al posto del campo durante il replay ({a, b, f}) o null
@@ -125,6 +126,8 @@ func _passo(step: float) -> bool:
 	var g: StatoPartita = sim.g
 	if not Js.vero(g.primi):
 		replay.registra(step)
+	if prima_del_passo.is_valid():
+		prima_del_passo.call(sim)
 	sim.punto.update(step)
 	return g.paused != true and not g.scheme_open and g.mode != "cine"
 
@@ -205,6 +208,7 @@ func _nuova_partita() -> void:
 
 ## Contratto C4: a fine partita si scioglie il ciclo di riferimenti tra la partita, i suoi sistemi e i comandi.
 func chiudi() -> void:
+	prima_del_passo = Callable()
 	if sim == null:
 		return
 	sim.ganci.cine = Callable()

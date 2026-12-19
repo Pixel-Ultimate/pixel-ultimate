@@ -157,8 +157,25 @@ var _look_cache: String = ""
 
 ## La chiave intera della texture di un tifoso: solo cio' che cambia i pixel (non x ne' y).
 func chiave_fan(h: int, t: int, stand: bool, back: bool, far: bool, arms: bool, dk: float) -> int:
-	return (h % 4) | (((h >> 2) % 8) << 2) | (((h >> 3) % 8) << 5) | (((h >> 5) % 5) << 8) | (int((h >> 6) % 100 < 46) << 11) | (int((h >> 7) % 100 < 64) << 12) | (int((h >> 8) % 100 < 55) << 13) \
-		| (((h >> 9) % 6) << 14) | (((h >> 10) % 8) << 17) | (int(h % 3 != 0) << 20) | ((t + 1) << 21) | (int(stand) << 23) | (int(back) << 24) | (int(far) << 25) | (int(arms) << 26) | (int(dk * 100.0) << 27) | (sc.wx << 34)
+	# Condividi le celle che _corpo disegna identiche. Per esempio al sereno
+	# né il colore dell'ombrello né quello del berretto cambiano il tifoso.
+	var ombrello := sc.wx == 1 and (h >> 6) % 100 < 46
+	var cappuccio := sc.wx == 1 and not ombrello
+	var berretto := sc.wx == 2 and (h >> 7) % 100 < 64
+	var k: int = (h % 4) | ((t + 1) << 21) | (int(stand) << 23) | (int(back) << 24) | (int(far) << 25) | (int(arms) << 26) | (int(dk * 100.0) << 27) | (sc.wx << 34)
+	if cappuccio:
+		return k | (((h >> 9) % 6) << 14)
+	if t < 0:
+		k |= ((h >> 2) % 8) << 2
+	k |= ((h >> 5) % 5) << 8
+	if ombrello:
+		k |= (1 << 11) | (((h >> 10) % 8) << 17)
+	if berretto:
+		k |= 1 << 12
+		k |= (1 << 20) if t >= 0 and h % 3 != 0 else (((h >> 3) % 8) << 5)
+	if sc.wx == 2 and t >= 0 and (h >> 8) % 100 < 55:
+		k |= 1 << 13
+	return k
 
 
 ## PWA: fanFigure(x,y,h,V,t,stand,o). Un tifoso: seduto (5x9) o in piedi (5x12, con le gambe). Il tempo decide come e' vestito.
@@ -302,8 +319,9 @@ func _corpo(x: int, y: int, h: int, t: int, stand: bool, o: Dictionary) -> void:
 		sc.px(x - 1, top + 8, 3, 3, _col("#2b3142", dk))
 		sc.px(x, top + 9, 1, 2, Pittore.OUT)
 	if o.get("arms", false):
-		sc.px(x - 2, top, 1, 2, _col(sk, dk))
-		sc.px(x + 2, top, 1, 2, _col(sk, dk))
+		var pelle := colore_braccia(h, dk)
+		sc.px(x - 2, top, 1, 2, pelle)
+		sc.px(x + 2, top, 1, 2, pelle)
 	if umb:   # ombrello aperto sopra la testa
 		var u: String = UMB_C[(h >> 10) % 8]
 		var y0: int = top - 4   # quattro rettangoli soli: in tribuna sono centinaia
@@ -312,6 +330,10 @@ func _corpo(x: int, y: int, h: int, t: int, stand: bool, o: Dictionary) -> void:
 		sc.px(x - 2, y0, 5, 1, _col(u, dk))
 		sc.px(x - 3, y0 + 1, 7, 1, _col(sc.shade(u, -0.18), dk))
 		sc.px(x, y0 + 2, 1, 1, Pittore.OUT)
+
+
+func colore_braccia(h: int, dk: float) -> String:
+	return _col(FAN_S[h % 4], dk)
 
 
 func _col(c: String, dk: float) -> String:

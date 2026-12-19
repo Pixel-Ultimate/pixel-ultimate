@@ -56,6 +56,40 @@ func test_barra_e_pausa() -> void:
 	await albero.process_frame
 
 
+func test_tabellone() -> void:
+	var p: PartitaApp = await _partita()
+	var barra := p.vista.tabellone
+	var disegni := [0]
+	barra.draw.connect(func() -> void: disegni[0] += 1)
+	var g := p.sim.g
+	g.mode = "play"
+	g.score = [2.0, 1.0]
+	barra.aggiorna()
+	await albero.process_frame
+	barra.aggiorna()
+	await albero.process_frame
+	uguale("tabellone fermo, un solo disegno", 1, disegni[0])
+	g.score[0] += 1.0
+	barra.aggiorna()
+	await albero.process_frame
+	uguale("il tabellone segue il nuovo punteggio", 2, disegni[0])
+	p.vista.testi_barra = ["Prova", "A", "1", "2", "B"]
+	barra.aggiorna()
+	await albero.process_frame
+	p.vista.testi_barra[2] = "3"
+	barra.aggiorna()
+	await albero.process_frame
+	uguale("il tabellone segue le modifiche della prova", 4, disegni[0])
+	g.scheme_open = true
+	barra.aggiorna()
+	ok("gli schemi nascondono il punteggio", not barra.visible)
+	g.scheme_open = false
+	barra.aggiorna()
+	ok("il punteggio torna alla chiusura degli schemi", barra.visible)
+	p.queue_free()
+	await albero.process_frame
+
+
 func test_intervallo() -> void:
 	var p: PartitaApp = await _partita()
 	var g: StatoPartita = p.sim.g

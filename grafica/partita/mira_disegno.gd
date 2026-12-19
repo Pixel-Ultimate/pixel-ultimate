@@ -11,6 +11,7 @@ const PM_N: int = 42
 
 var p: Pittore
 var cam: CameraPartita
+var movimento: MovimentoVisivo
 var pal: Dictionary = {}
 var aim_kind: String = "backhand"
 var aim_f: float = 0.0
@@ -21,6 +22,14 @@ var pxs: float = 2.0   # pixel logici per pixel di gioco (PXS/DPR della PWA): le
 func _init(pittore: Pittore, camera: CameraPartita) -> void:
 	p = pittore
 	cam = camera
+
+
+# I segnali seguono lo sprite. La scelta del bersaglio usa le coordinate del motore.
+func _centro(q: GiocatoreSim) -> Vector2i:
+	if movimento == null:
+		return Vector2i(cam.sxw(q.x), cam.syw(q.y))
+	var pos := movimento.posizione(q)
+	return Vector2i(cam.sxw(pos.x), cam.syw(pos.y))
 
 
 static func _ri(x: float) -> int:
@@ -56,10 +65,11 @@ func draw_aim(s: MatchSim, m: Variant, snap: Variant, mostra_compagni: bool = tr
 		return
 	var sc: float = cam.s
 	var w: Vector2 = cam.to_world(m["x"], m["y"])
-	var hx: int = cam.sxw(h.x) + int(m.get("fc", 1)) * 5
-	var hy: int = cam.syw(h.y) - 9
-	var gx: int = cam.sxw(h.x)
-	var gy: int = cam.syw(h.y)
+	var origine := _centro(h)
+	var hx: int = origine.x + int(m.get("fc", 1)) * 5
+	var hy: int = origine.y - 9
+	var gx: int = origine.x
+	var gy: int = origine.y
 	var dist: float = Vector2(w.x - h.x, w.y - h.y).length()
 	var pl: Dictionary = s.lanci.plan_throw(h, w.x, w.y, g.high)
 	var kd: String = pl["kind"]
@@ -112,8 +122,9 @@ func draw_aim(s: MatchSim, m: Variant, snap: Variant, mostra_compagni: bool = tr
 		p.pring(gx, gy, rg, rg, _c("red") if pl["short"] else "#ff9a8a", 1, 3, an - 0.2, an + 0.2)
 	var tr: Variant = s.intercetti.aim_threat(h, pl)   # rischio d'intercetto: il difensore che fa in tempo lampeggia, con una croce
 	if tr != null:
-		var qx: int = cam.sxw(tr["q"].x)
-		var qy: int = cam.syw(tr["q"].y)
+		var difensore := _centro(tr["q"])
+		var qx: int = difensore.x
+		var qy: int = difensore.y
 		var cx2: int = cam.sxw(tr["x"])
 		var cy2: int = cam.syw(tr["y"]) - 6
 		var bl: bool = sin(float(g.tick) * 14.0) > 0.0
@@ -146,8 +157,9 @@ func _aim_assist(s: MatchSim, m: Dictionary, dist: float, pl: Dictionary, snap: 
 		var pr: float = s.lanci.estimate_throw(g.holder, a["x"], a["y"], a["intended"], g.high)["p"]
 		col = _c("green") if pr >= 0.75 else (_c("gold") if pr >= 0.5 else _c("red"))
 	if q != null:
-		var x: int = cam.sxw(q.x)
-		var y: int = cam.syw(q.y)
+		var bersaglio := _centro(q)
+		var x: int = bersaglio.x
+		var y: int = bersaglio.y
 		var pu: int = 1 if sin(float(g.tick) * 10.0) > 0.0 else 0
 		p.pring(x, y, 10 + pu, 4, Pittore.OUT, 3, 0 if locked else 2)
 		p.pring(x, y, 10 + pu, 4, col, 1, 0 if locked else 2)
@@ -174,8 +186,9 @@ func draw_routes(s: MatchSim) -> void:
 		if q == h or q.rt == null:
 			continue
 		var called: bool = g.call != null and g.call["q"] == q
-		var x0: float = cam.sxw(q.x)
-		var y0: float = cam.syw(q.y) - 2
+		var inizio_taglio := _centro(q)
+		var x0: float = inizio_taglio.x
+		var y0: float = inizio_taglio.y - 2
 		var x1: float = cam.sxw(q.rt["x"])
 		var y1: float = cam.syw(q.rt["y"]) - 2
 		var d: float = Vector2(x1 - x0, y1 - y0).length()
@@ -209,8 +222,9 @@ func draw_sprint(g: StatoPartita) -> void:
 	if r == null or g.flight == null or not Js.vero(g.flight.get("sparo")):
 		return
 	var q: GiocatoreSim = r["p"]
-	var x: int = cam.sxw(q.x)
-	var y: int = cam.syw(q.y)
+	var corridore := _centro(q)
+	var x: int = corridore.x
+	var y: int = corridore.y
 	var tk: float = float(g.tick)
 	var on: bool = g.hold and q.st > 3.0
 	var pu: int = 1 if sin(tk * 12.0) > 0.0 else 0
@@ -254,7 +268,8 @@ func draw_dive_win(g: StatoPartita) -> void:
 		col = _c("green")
 	if w["done"]:
 		col = _c("green") if w["color"] == "green" else (_c("gold") if w["color"] == "yellow" else _c("red"))
-	timing_ring(cam.sxw(q.x), cam.syw(q.y) - 10, r0 + 2 if w["done"] else _ri(r0 * (1.0 + 2.2 * k)), r0, col, w["done"])
+	var presa := _centro(q)
+	timing_ring(presa.x, presa.y - 10, r0 + 2 if w["done"] else _ri(r0 * (1.0 + 2.2 * k)), r0, col, w["done"])
 
 
 ## PWA: drawHb(). Handblock a tempo (difesa manuale): il cerchio sul tuo marcatore.
@@ -262,15 +277,17 @@ func draw_hb(s: MatchSim) -> void:
 	var g: StatoPartita = s.g
 	if g.ctrl != null and s.ia_def.in_anticipo(g.ctrl) and not Animazioni.ridotto():
 		var asse := Vector2(g.ctrl.vx, g.ctrl.vy).normalized()
-		var centro := Vector2(cam.sxw(g.ctrl.x), cam.syw(g.ctrl.y) - 8.0)
+		var marcatore := _centro(g.ctrl)
+		var centro := Vector2(marcatore.x, marcatore.y - 8.0)
 		for lato in [-1, 1]:
 			var da: Vector2 = centro + asse.orthogonal() * lato * 3.0 - asse * 6.0
 			var fine: Vector2 = da - asse * (12.0 if lato == 1 else 8.0)
 			p.pline(da.x, da.y, fine.x, fine.y, "#63e6ff", 2)
 	var uomo: GiocatoreSim = s.ia_def.avversario_duello()
 	if uomo != null:
-		var ux: float = cam.sxw(uomo.x)
-		var uy: float = cam.syw(uomo.y) - 22.0
+		var avversario := _centro(uomo)
+		var ux: float = avversario.x
+		var uy: float = avversario.y - 22.0
 		for lato in [-1, 1]:
 			p.pline(ux + lato * 4, uy - 3, ux, uy, Pittore.OUT, 4)
 			p.pline(ux + lato * 4, uy - 3, ux, uy, "#63e6ff", 2)
@@ -284,10 +301,12 @@ func draw_hb(s: MatchSim) -> void:
 		var col: String = (_c("green") if qu >= 0.6 else (_c("gold") if qu >= 0.25 else _c("red"))) if w["done"] else "#ffffff"
 		if g.opt.get("difesa_torneo", false) and not w["done"]:
 			col = "#ff6767"
-		timing_ring(cam.sxw(q.x), cam.syw(q.y) - 10, r, r0, col, w["done"])
+		var blocco := _centro(q)
+		timing_ring(blocco.x, blocco.y - 10, r, r0, col, w["done"])
 	elif s.ia_def.anticipo_pronto():
 		var d: Vector2 = s.ia_def.direzione_anticipo().normalized()
-		var base: Vector2 = Vector2(cam.sxw(g.ctrl.x), cam.syw(g.ctrl.y) - 9)
+		var controllato := _centro(g.ctrl)
+		var base: Vector2 = Vector2(controllato.x, controllato.y - 9)
 		var punta: Vector2 = base + d * 23.0
 		for spessore in [4, 2]:
 			var colore: String = Pittore.OUT if spessore == 4 else "#63e6ff"

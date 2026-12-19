@@ -3,6 +3,8 @@ extends Timer
 ## Il limite riguarda la presentazione. Il passo della simulazione e il dettaglio scelto restano invariati.
 
 var _menu: int
+var _campioni: int = 0
+var _ritardi: int = 0
 var _lenti: int = 0
 var _stabili: int = 0
 var _scelta: int
@@ -53,23 +55,34 @@ func scena_laterale(attiva: bool) -> void:
 		_limite_campo = 0
 
 
+func campiona(dt: float) -> void:
+	if _limite_campo == 0 and Engine.max_fps > 60:
+		_campioni += 1
+		if dt > 1.0 / 40.0:
+			_ritardi += 1
+
+
 func _adatta() -> void:
+	# Gli FPS medi possono nascondere molti intervalli sopra i 25 ms.
+	var irregolare := _campioni >= 90 and _ritardi * 20 >= _campioni
+	_campioni = 0
+	_ritardi = 0
 	_disponibile = _massimo()
 	if _limite_campo == 0:
-		_applica(_prossimo(Engine.max_fps, _disponibile, Engine.get_frames_per_second()))
+		_applica(_prossimo(Engine.max_fps, _disponibile, Engine.get_frames_per_second(), irregolare))
 	elif _disponibile < Engine.max_fps:
 		_applica(_disponibile)
 
 
 ## Non bloccare a 60 un telefono che sta comunque disegnando 80-100 FPS.
 ## Tre campioni lenti prima di scendere, cinque stabili per riprovare il livello superiore.
-func _prossimo(attuale: int, massimo: int, misurati: float) -> int:
+func _prossimo(attuale: int, massimo: int, misurati: float, irregolare: bool = false) -> int:
 	if massimo < attuale:
 		_lenti = 0
 		_stabili = 0
 		return massimo
 	var soglia: float = 56.0 if attuale > 60 else attuale * 0.83
-	_lenti = _lenti + 1 if misurati < soglia else 0
+	_lenti = _lenti + 1 if misurati < soglia or irregolare else 0
 	_stabili = _stabili + 1 if attuale < massimo and misurati >= attuale * 0.93 else 0
 	if _lenti >= 3:
 		_lenti = 0
@@ -86,6 +99,8 @@ func _notification(what: int) -> void:
 		_lenti = 0
 		_stabili = 0
 		_disponibile = _massimo()
+		_campioni = 0
+		_ritardi = 0
 		_suggerimento = -1
 		_applica(mini(Engine.max_fps, _disponibile))
 

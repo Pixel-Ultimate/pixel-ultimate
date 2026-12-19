@@ -229,6 +229,9 @@ func test_frequenza_adattiva() -> void:
 		fps = adattatore._prossimo(fps, 120, 59.0)
 	uguale("recupero a 120 FPS", 120, fps)
 	uguale("rispetta subito il nuovo limite del sistema", 60, adattatore._prossimo(fps, 60, 100.0))
+	for i in 3:
+		fps = adattatore._prossimo(fps, 120, 85.0, true)
+	uguale("scatti persistenti anche con media alta", 60, fps)
 	uguale("il dettaglio della neve non cambia", 2, meteo.dettaglio)
 	adattatore.free()
 	imp.free()
