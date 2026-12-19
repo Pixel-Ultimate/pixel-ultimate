@@ -208,7 +208,9 @@ jobs:
             if [ "$TIPO_GODOT" = "release" ]; then echo "::error::calcoli pronti non preparati: la build di rilascio non si pubblica senza"; exit 1; fi
             echo "::warning::calcoli pronti non preparati: il gioco li calcolerà sul telefono"
           fi
-          if [ "$TIPO_GODOT" = "release" ]; then
+          if [ "$TIPO" = "play" ]; then
+            "$GODOT" --headless --path . --install-android-build-template --export-release "Android" "build/$FILE"
+          elif [ "$TIPO_GODOT" = "release" ]; then
             "$GODOT" --headless --path . --export-release "Android" "build/$FILE"
           else
             "$GODOT" --headless --path . --export-debug "Android" "build/$FILE"
