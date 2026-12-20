@@ -64,3 +64,29 @@ func test_non_ruba_il_tocco_ai_vicini() -> void:
 	ok("se il vicino e' nascosto, il margine di A torna intero", a._has_point(sopra_b))
 	riga.free()
 	PulsantePixel.punti_per_unita_prova = 0.0
+
+
+func test_non_ruba_il_tocco_a_un_pulsante_in_un_altro_contenitore() -> void:
+	PulsantePixel.punti_per_unita_prova = 1.0
+	var colonna: VBoxContainer = VBoxContainer.new()
+	colonna.add_theme_constant_override("separation", 5)
+	albero.root.add_child(colonna)
+	var riga_a: HBoxContainer = HBoxContainer.new()
+	var riga_b: HBoxContainer = HBoxContainer.new()
+	colonna.add_child(riga_a)
+	colonna.add_child(riga_b)
+	var a: PulsantePixel = _pulsante(Vector2(60, 24))
+	var b: PulsantePixel = _pulsante(Vector2(60, 24))
+	riga_a.add_child(a)
+	riga_b.add_child(b)
+	colonna.size = Vector2(200, 100)
+	await albero.process_frame
+	# la striscia sotto A (margine verticale 10) arriva fin dentro B, che sta in un'altra riga a 5 unita'
+	var dentro_b: Vector2 = a.get_global_transform().affine_inverse() * (b.get_global_transform() * Vector2(30, 1))
+	ok("quel punto e' nel margine di A (sotto il suo disegno)", dentro_b.y > a.size.y and dentro_b.y < a.size.y + a.margine_tocco().y, str(dentro_b))
+	ok("sopra il disegno di B (altro contenitore), A non risponde", not a._has_point(dentro_b))
+	ok("nella fessura vuota tra i due, A risponde", a._has_point(Vector2(30, a.size.y + 2.0)))
+	b.visible = false
+	ok("se B e' nascosto il margine di A torna intero", a._has_point(dentro_b))
+	colonna.free()
+	PulsantePixel.punti_per_unita_prova = 0.0
