@@ -7,7 +7,7 @@ nessun intervento sulle aree escluse (Firebase, privacy, account, firma, store: 
 
 | Fase | Contenuto | Stato |
 |---|---|---|
-| F1 | Baseline: test completo, misure, schermate di riferimento | test completo di `main` avviato in una copia a parte (risultato sotto); misure di memoria e caricamento: da fare |
+| F1 | Baseline: test completo, misure, schermate di riferimento | test completo di `main` (807a209): 3515 controlli su 3515, nessun file saltato; memoria misurata (F3); schermate prima/dopo di Riconoscimenti USA e Home Carriera acquisite |
 | P1-P4 | Quattro segnalazioni dell'utente (sotto) | P1, P2, P3 corretti; P4 non riprodotto (indurimento + prova) |
 | F2 | Bug, stabilità, input, salvataggi | prova di uscita/ripresa fatta; diagnosi partite con invarianti, salvataggi su copie: da fare |
 | F3 | Caricamenti, fluidità, memoria | memoria: 105 cambi di schermata e 10 partite senza crescita; caricamenti e allocazioni per fotogramma: da fare |
