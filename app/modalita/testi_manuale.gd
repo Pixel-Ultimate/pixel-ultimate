@@ -154,7 +154,7 @@ const SOLO_PWA: Array = [
 const LEGENDA_CARRIERA: Dictionary = {
 	"x": "<b>Legenda: numeri e simboli</b>",
 	"s": [
-		{"x": "<b>Forza</b>: il numero che confronta le squadre (Partita «Forza tu 88 · 78 loro», Classifica, Mercato). Pesa tutta la rosa, di più i migliori. Il <i>livello</i> dei 7 titolari nella Squadra è un'altra misura, più alta: la media dei soli sette in campo."},
+		{"x": "<b>Forza</b>: il numero che confronta le squadre (Partita «Forza tu 88 · 78 loro», Classifica, Mercato). Pesa tutta la rosa, di più i migliori. Il <i>livello</i> dei 7 titolari nella Squadra è un'altra misura, più alta: la media dei soli sette in campo. In Carriera, se la difficoltà dà un bonus agli avversari, compare in arancione accanto al loro numero («Forza tu 88 · 78 +4 loro»): in partita conta già."},
 		{"x": "<b>! rosso</b> accanto a Squadra: le linee non sono complete o c'è un infortunato in campo. <b>! verde</b> accanto ad Allena: c'è un allenamento da fare. <b>NEW</b> accanto a Mercato: sono arrivati giocatori nuovi."},
 		{"x": "<b>Morale</b>: l'umore della squadra, da 0 a 100. Sale con le vittorie e scende con le sconfitte. A fine stagione torna a metà strada verso 60. <b>Affiatamento</b>: quanto gioca bene insieme il gruppo. <b>Energia</b>: quanto è fresco ogni giocatore."},
 		{"x": "<b>Overall e POT</b>: l'Overall è il valore di oggi. POT è il potenziale: un intervallo che si restringe osservando il giocatore, e che mostra quanto cresce di solito, non il massimo possibile. Qualcuno lo supera."},
