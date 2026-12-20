@@ -22,18 +22,27 @@ export async function processa(db, auth, applica = false, ora = Date.now()) {
     }
   }
   if (!operazioni.length) return report
+  // Le regole impediscono nuove segnalazioni verso profili in coda o rimossi.
+  // Leggere dopo la coda e prima di Auth. Nessuna riscrittura dell'intero ramo.
+  const reports = await db.ref('ut/reports').once('value')
   const stagioni = []
   const archivio = await db.ref('ut/seasons').once('value')
   archivio.forEach(s => { stagioni.push(s.key) })
   for (const uid of operazioni) {
     try {
       // La richiesta resta attiva fino alla riuscita di entrambe le operazioni.
-      try { await auth.deleteUser(uid) }
-      catch (err) { if (err.code !== 'auth/user-not-found') throw err }
       const paths = ['ut/players','ut/teams','uh/players','uh/teams','ut/gifts',
-        'ut/admins','ut/sessions','ut/statRate','deletionRequests',
+        'ut/admins','ut/sessions','ut/statRate','ut/reports','deletionRequests',
         ...stagioni.map(s => 'ut/seasons/'+s)]
       const patch = Object.fromEntries(paths.map(path => [path+'/'+uid, null]))
+      reports.forEach(sender => {
+        if (sender.key !== uid && sender.hasChild(uid)) {
+          if (!/^[a-zA-Z0-9_-]{1,128}$/.test(sender.key)) throw Error('UID segnalante non valido')
+          patch['ut/reports/'+sender.key+'/'+uid] = null
+        }
+      })
+      try { await auth.deleteUser(uid) }
+      catch (err) { if (err.code !== 'auth/user-not-found') throw err }
       patch['blockedUntil/'+uid] = Math.max(ora, Date.now()) + 7200000
       await db.ref().update(patch)
       report.completate++
