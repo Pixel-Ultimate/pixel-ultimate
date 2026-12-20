@@ -402,3 +402,6 @@ Il prezzo del cartellino cresce più lentamente fino a 82 di overall e il coeffi
 - **Privacy e regole**: nuova schermata raggiungibile da Impostazioni › Generali › Privacy; nessun cambio di gioco.
 - **Segnalare, nascondere, togliere** (solo app): `UtOnline.segnala`, `GiocatoriNascosti`, regole `ut/reports` in `firebase/database.rules.json`, `firebase/modera.mjs`. Il filtro dei giocatori nascosti agisce prima di `uto_pick_opp`, che resta identico alla PWA: scegliendo tra i candidati rimasti le estrazioni casuali non cambiano per chi non nasconde nessuno.
 
+## Traduzioni di Ultimate Team: primo pacchetto ed equipaggiamento (20/12/2026)
+
+- **Difetto della PWA corretto** (solo traduzioni, `dati/lingue/app.json`): in inglese, francese e tedesco il primo pacchetto si chiamava «iniziale pack» (il modello «Pacchetto {0}» non conosceva «iniziale») e nell'equipaggiamento restavano in italiano la statistica accanto al numero («+3 Lancio», «Bonus a tutta la squadra: Lancio +3»), le scritte «indossato» ed «equipaggia» e la rarità in minuscolo nel messaggio di conferma («Scarpini raro: …»). Ora: «Starter pack», «+3 Throw», «worn», «equip», «Cleats rare: …» (e le versioni francese e tedesca). Le scritte italiane, il gioco e i dizionari della PWA non cambiano. Prova: `test_pacchetti_e_equipaggiamento` in `tests/parita/test_lingue.gd`.
