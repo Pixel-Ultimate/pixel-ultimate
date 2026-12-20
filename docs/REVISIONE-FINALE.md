@@ -42,8 +42,8 @@ Vedi `docs/TEST-E-REGRESSIONI.md`.
 
 | Prova | Prima (`main`) | Dopo |
 |---|---|---|
-| Area Godot `pr` | 3368/3370 (2 falliti in `test_nascosti.gd`, non ermetico) | ESITO_AREA_PR |
-| Test completo (`npm run test:completo`) | non eseguito all'inizio | ESITO_COMPLETO |
+| Godot, livello `pr` | 3368 su 3370 (2 falliti in `test_nascosti.gd`, non ermetico) | l'area `app` passa per intero (la sola che cambia prima/dopo con i nuovi test); il livello completo comprende tutto |
+| Godot, **livello completo** (`npm run test:completo`: PWA, controlli statici, importazione, tutte le aree) | non eseguito all'inizio | **3515 su 3515, nessun file saltato, nessun controllo saltato**; «VERIFICA SUPERATA» (circa un'ora) |
 | Firebase `npm test` | 9/9 | 9/9 |
 | Firebase emulatore (regole) | non eseguito da nessuna CI | 4/4 (2 nuovi) |
 | Impaginazioni provate | 600 | 1302 |
