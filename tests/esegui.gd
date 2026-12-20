@@ -1,6 +1,6 @@
 extends SceneTree
 ## Esecutore dei test del progetto. Uso (dalla radice, dopo `godot --headless --path . --import`):
-##   godot --headless --path . --script res://tests/esegui.gd -- --livello=pr [--area=app,progetto] [--junit=rapporto.xml] [--elenco]
+##   godot --headless --path . --script res://tests/esegui.gd -- --livello=pr [--area=app,progetto] [--file=test_a,test_b] [--junit=rapporto.xml] [--elenco]
 ## Trova tests/**/test_*.gd, li esegue per livello e area, stampa «[OK] nome: valore (nota)», scrive a fine corsa che cosa è stato
 ## SALTATO e perché (un controllo saltato non si nasconde mai) e esce con 0 solo se tutto è passato.
 
@@ -10,6 +10,7 @@ var _livello: String = "pr"
 var _aree: Array[String] = []
 var _junit: String = ""
 var _solo_elenco: bool = false
+var _file: Array[String] = []   # --file=: solo i file il cui percorso contiene uno di questi pezzi (per lavorare su un test alla volta; senza, si eseguono tutti)
 
 
 func _initialize() -> void:
@@ -34,6 +35,8 @@ func _esegui() -> int:
 	var suite: Array[Dictionary] = []   # per il rapporto JUnit: {file, risultati, saltati, secondi}
 	print("Livello: %s%s." % [_livello, "" if _aree.is_empty() else ", aree: " + ", ".join(_aree)])
 	for percorso in file:
+		if not _file.is_empty() and not _file.any(func(pezzo: String) -> bool: return percorso.contains(pezzo)):
+			continue
 		var script: Variant = load(percorso)
 		if script == null or not (script is GDScript) or not (script as GDScript).can_instantiate():
 			print("\n== %s\n  [NO] il file di test non si carica (errore di sintassi o di tipo: vedi sopra)" % percorso)
@@ -109,6 +112,9 @@ func _leggi_argomenti() -> bool:
 				_aree.append(x)
 		elif a.begins_with("--junit="):
 			_junit = a.trim_prefix("--junit=")
+		elif a.begins_with("--file="):
+			for x in a.trim_prefix("--file=").split(",", false):
+				_file.append(x)
 		elif a == "--elenco":
 			_solo_elenco = true
 		else:

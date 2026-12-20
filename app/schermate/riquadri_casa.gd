@@ -23,6 +23,13 @@ static func _riga(testo: String, dimensione: int, colore: Color) -> Label:
 	return l
 
 
+## La forza dell'avversaria che si mostra: `base` e' la forza della sua rosa (lo stesso numero della scelta della squadra), `plus` il bonus della difficolta' della carriera,
+## che la partita aggiunge ma che la scelta della squadra non puo' conoscere (si sceglie la difficolta' dopo). Mostrarli separati evita che lo stesso club abbia due numeri diversi.
+static func forza_avversaria(sv: StatoCarriera, m: Dictionary) -> Dictionary:
+	var base: float = Potenza.roster_power(m["roster"]) if m.get("roster") != null else float(m["power"]) - Potenza.PW_LV
+	return {"base": base, "plus": int(Js.arrotonda(float(Forza.car_diff(sv)["plus"])))}
+
+
 ## Il riquadro in alto a sinistra: linea delle giornate, avversaria con le forze, meteo e pubblico; senza partita, com'e' finita e dove si va. PWA: #hNext.
 static func prossima(sv: StatoCarriera, ctx: ContestoCarriera, m: Variant, meteo: bool) -> PanelContainer:
 	var p: PanelContainer = riquadro()
@@ -41,8 +48,12 @@ static func prossima(sv: StatoCarriera, ctx: ContestoCarriera, m: Variant, meteo
 	var stemma: Control = StemmaClub.accanto(str(m["name"]), 26, nome)
 	stemma.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	riga.add_child(stemma)
-	var loro: float = (Potenza.roster_power(m["roster"]) if m.get("roster") != null else float(m["power"]) - Potenza.PW_LV) + float(Forza.car_diff(sv)["plus"])
-	for pezzo in [["Forza", 14, PICCOLA], ["tu", 16, PICCOLA], [str(int(Js.arrotonda(Forza.squad_power(sv)))), 22, TemaPixel.ACCENT], ["·", 22, TemaPixel.ACCENT], [str(int(Js.arrotonda(loro))), 22, TemaPixel.ACCENT], ["loro", 16, PICCOLA]]:
+	var loro: Dictionary = forza_avversaria(sv, m)
+	var pezzi: Array = [["Forza", 14, PICCOLA], ["tu", 16, PICCOLA], [str(int(Js.arrotonda(Forza.squad_power(sv)))), 22, TemaPixel.ACCENT], ["·", 22, TemaPixel.ACCENT], [str(int(Js.arrotonda(float(loro["base"])))), 22, TemaPixel.ACCENT]]
+	if int(loro["plus"]) > 0:
+		pezzi.append(["+%d" % int(loro["plus"]), 16, ARANCIO])   # il bonus della difficolta': il numero base e' quello della scelta della squadra
+	pezzi.append(["loro", 16, PICCOLA])
+	for pezzo in pezzi:
 		var l: Label = TemaPixel.etichetta(pezzo[0], pezzo[1], pezzo[2])
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		riga.add_child(l)
