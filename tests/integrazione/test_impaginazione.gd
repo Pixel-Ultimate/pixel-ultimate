@@ -92,8 +92,11 @@ func test_impaginazione() -> void:
 							print("MIN ", percorso.get_file(), " ", minimo)
 						var utile: Vector2 = Vector2(float(ris.x - (96 if notch else 0)), float(ris.y - (20 if notch else 0)))
 						# la misura minima comprende gia' i margini del notch: in italiano si tiene il vecchio margine di sicurezza, nelle altre lingue conta lo sforamento vero
-						var largo: float = utile.x if lingua == "it" and ris.x >= 800 else float(ris.x)
-						var alto: float = utile.y if lingua == "it" and ris.x >= 800 else float(ris.y)
+						# le misure dei dispositivi veri (RISOLUZIONI_DISPOSITIVI) si giudicano sul vero: il minimo comprende gia' i margini del notch, quindi basta che stia nello schermo intero
+						# (il margine di sicurezza in piu' resta per le misure storiche, dove lo si teneva da prima)
+						var storica: bool = not RISOLUZIONI_DISPOSITIVI.has(ris)
+						var largo: float = utile.x if lingua == "it" and ris.x >= 800 and storica else float(ris.x)
+						var alto: float = utile.y if lingua == "it" and ris.x >= 800 and storica else float(ris.y)
 						if minimo.x > largo or minimo.y > alto:
 							male.append("%s a %dx%d%s (%s): serve almeno %dx%d" % [percorso.get_file(), ris.x, ris.y, " col notch" if notch else "", lingua, int(minimo.x), int(minimo.y)])
 					provate += 1
