@@ -161,3 +161,27 @@ func _prova(con_tocchi: bool, in_carriera: bool, con_invasione: bool = false, in
 		if in_carriera:
 			CarrieraApp.chiudi()
 	ok("la partita riparte sempre dopo Riprendi", casuali.is_empty(), "\n  ".join(casuali))
+
+
+## «Simula» la meta in corso e si esce dall'app: la pausa non si da' (la meta si simula comunque, e' un calcolo) e alla fine il gioco torna com'era, senza pannelli ne' pausa rimaste.
+func test_uscire_durante_la_simulazione_della_meta() -> void:
+	primi_passi_gia_fatti()
+	PartitaApp.torneo_attivo = false
+	_p = (load(Navigazione.PARTITA) as PackedScene).instantiate()
+	albero.root.add_child(_p)
+	await albero.process_frame
+	_p.set_process(false)
+	_p.hud._inizia_simulazione()
+	ok("la simulazione e' partita", _p.hud.simulando)
+	_p._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_p._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	ok("uscendo non si apre la pausa sopra la simulazione", not _p.pannelli.aperto() and _p.sim.g.paused != true)
+	var fotogrammi: int = 0
+	while _p.hud.simulando and fotogrammi < 3000:
+		_p._process(1.0 / 60.0)
+		fotogrammi += 1
+	var g: StatoPartita = _p.sim.g
+	ok("la simulazione finisce da sola", not _p.hud.simulando, "dopo %d fotogrammi" % fotogrammi)
+	ok("dopo la simulazione non restano pausa, schemi aperti o pannelli", g.paused != true and not g.scheme_open and (g.mode in ["ready", "play", "banner", "over", "half"]), str(g.mode))
+	_p.queue_free()
+	await albero.process_frame

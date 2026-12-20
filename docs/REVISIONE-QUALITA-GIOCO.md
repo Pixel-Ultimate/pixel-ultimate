@@ -10,7 +10,7 @@ nessun intervento sulle aree escluse (Firebase, privacy, account, firma, store: 
 | F1 | Baseline: test completo, misure, schermate di riferimento | test completo di `main` avviato in una copia a parte (risultato sotto); misure di memoria e caricamento: da fare |
 | P1-P4 | Quattro segnalazioni dell'utente (sotto) | P1, P2, P3 corretti; P4 non riprodotto (indurimento + prova) |
 | F2 | Bug, stabilità, input, salvataggi | prova di uscita/ripresa fatta; diagnosi partite con invarianti, salvataggi su copie: da fare |
-| F3 | Caricamenti, fluidità, memoria | da fare |
+| F3 | Caricamenti, fluidità, memoria | memoria: 105 cambi di schermata e 10 partite senza crescita; caricamenti e allocazioni per fotogramma: da fare |
 | F4 | Tocco, impaginazione, accessibilità, lingue | test del tocco vero fatto; 12 risoluzioni, contrasto, lingue: da fare |
 | F5 | Gameplay, IA, bilanciamento (solo proposte) | simulazioni dei quattro livelli fatte (1200 partite), nessuna proposta di cambio |
 | F6 | Carriera e Ultimate Team locale | 12 stagioni di seguito senza errori (Dinamica ed Estrema); Ultimate Team: da fare |
@@ -61,6 +61,13 @@ Classificazioni usate: GIÀ RISOLTO · VERIFICATO E FUNZIONANTE · CORRETTO E VE
 
 - **Strumenti** (F7): `tools/grafica/anteprima-ut.gd` ora accetta le regole del nome («Accetto») e arriva in fondo (12 immagini, prima si fermava con un errore su `fresh`); `tools/esito-godot.js` separa test, chiusura, risorse residue ed errori e ha la modalità rigorosa (`node tools/test.js --rigoroso`, o `PIXEL_ESITO_RIGOROSO=1`): con Godot 4.7.2 la chiusura cade quasi sempre per un difetto noto del motore, quindi non è la predefinita e non si attiva in CI finché il difetto non c'è più; `--file=` in `tests/esegui.gd` per lanciare solo alcuni file di test.
 - **Nomi coerenti**: gli strumenti di bilanciamento e `docs/TEST-E-REGRESSIONI.md` dicevano «Normale»; nel gioco il livello si chiama «Medio». Allineati.
+
+## F3 · Memoria — VERIFICATO E FUNZIONANTE (Linux, senza grafica)
+`tools/grafica/misura-memoria.gd --dieci-partite` sul ramo (con l'interpolazione sempre accesa): 105 cambi di schermata (7 schermate × 15 giri) e poi 10 partite.
+- Memoria degli oggetti dopo i cambi di schermata: 146,2 → 146,3 → 146,6 → 148,0 MB (7, 35, 70, 105 cambi); oggetti 2772 → 2778; nodi sempre 250. Il salto di RSS fra 70 e 105 cambi (394 → 430 MB) avviene una volta sola e poi resta piatto.
+- Dopo ogni partita si torna sempre agli stessi numeri: 143,6 MB di oggetti, 35 nodi, 2267 oggetti, 367 risorse (identici dopo la 1ª e dopo la 10ª): nessuna partita lascia qualcosa in memoria (contratto C4).
+- Durante la partita: 98-103 nodi, 2882-2920 oggetti, 146-147 MB; RSS piatto a 431 MB dalla seconda partita.
+Non misurato: memoria video e texture (la macchina non ha GPU), Carriera e Ultimate Team in cicli, telefono vero (**DA VERIFICARE SU DISPOSITIVO**).
 
 ## F4 · Il tocco vero attraverso la finestra — VERIFICATO E FUNZIONANTE
 Il test delle aree di tocco (`test_aree_tocco`) chiama `_has_point` a mano e non vede come Godot sceglie fra controlli sovrapposti. Nuovo `tests/integrazione/test_tocco_vero.gd`: su Menu principale, Partita veloce, Impostazioni e Torneo, a 844×390, 667×375 e 1194×834, spinge un vero movimento del mouse in una finestra virtuale e guarda quale controllo lo riceve:
