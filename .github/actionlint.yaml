@@ -1,0 +1,6 @@
+# Configurazione di actionlint (il controllo «Workflow e strumenti» di verifica.yml la legge da sola).
+# «xcode-27» è l'immagine macOS 27 con Xcode 27 messa a disposizione da GitHub (solo Apple Silicon): non è nell'elenco predefinito di actionlint.
+# Si usa in ios.yml; l'elenco ufficiale è su github.com/actions/runner-images. Se GitHub la rinomina, si cambia qui e in ios.yml.
+self-hosted-runner:
+  labels:
+    - xcode-27
