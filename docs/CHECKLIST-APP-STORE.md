@@ -16,7 +16,7 @@ Stati: **CONFORME** (provato nel codice o in CI), **DA VERIFICARE SU DISPOSITIVO
 | Bundle identifier definitivo e Team ID | **RICHIEDE DECISIONE DEL PROPRIETARIO** | `APP_BUNDLE_ID_IOS`, `APPLE_TEAM_ID`; non modificati |
 | Manifesto della privacy (`PrivacyInfo.xcprivacy`) con le ragioni delle API di sistema e i dati raccolti | **DA VERIFICARE SU MAC** | il preset dichiara User ID, Gameplay Content, Other User Content (collegati, App Functionality) e Product Interaction (non collegato, Analytics), nessun tracciamento; ragioni delle API: valori predefiniti di Godot. Il riepilogo di `ios.yml` mostra il file generato (vedi `docs/PRIVACY-E-DATI.md`) |
 | Orientamento, iPhone e iPad, schermate sicure (notch, indicatore Home) | **DA VERIFICARE SU DISPOSITIVO** | `Layout` + rapporto di `Info.plist` in `ios.yml`; impaginazione provata su 15 risoluzioni (`test_impaginazione.gd`) |
-| Icona 1024×1024 senza trasparenza, schermata di avvio | **DA VERIFICARE IN CONSOLE** | `assets/immagini/icona.png`, `avvio.png`; controllare nell'archivio |
+| Icona 1024×1024 senza trasparenza, schermata di avvio | **FILE PRONTO, DA VERIFICARE IN CONSOLE** | `assets/immagini/icona.png` è 1024×1024, RGB senza trasparenza (20/12/2026): Godot ne ricava tutte le misure di iOS senza ingrandirla. `avvio.png`; controllare nell'archivio |
 | Nessuna API vietata o SDK di terzi | CONFORME | nessun plugin nativo (`.gdextension`) né SDK nel repository |
 | Prestazioni, memoria, batteria su iPhone vecchi | **DA VERIFICARE SU DISPOSITIVO** | `docs/PRESTAZIONI-MOBILE.md`; misure di Linux non sostituiscono quelle su telefono |
 
