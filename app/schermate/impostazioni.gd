@@ -171,6 +171,10 @@ func _generale(blocchi: HBoxContainer) -> void:
 	regole.name = "privacy_regole"
 	regole.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/informativa.tscn"))
 	privacy.add_child(regole)
+	var crediti := TemaPixel.pulsante("Autori e licenze", "sec")
+	crediti.name = "crediti_licenze"
+	crediti.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/crediti.tscn"))
+	privacy.add_child(crediti)
 	var profilo: Dictionary = UtApp.online.profilo_per_premi()
 	if not profilo.is_empty():
 		var elimina := TemaPixel.pulsante("Elimina profilo online", "pericolo")
