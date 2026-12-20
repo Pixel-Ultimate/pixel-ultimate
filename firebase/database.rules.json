@@ -187,7 +187,7 @@
         "$uid": {
           ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid",
           "$target": {
-            ".validate": "!data.exists() && newData.hasChildren(['n','r','at']) && $target.matches(/^[a-zA-Z0-9_-]{1,128}$/) && $target !== $uid",
+            ".validate": "!data.exists() && newData.hasChildren(['n','r','at']) && $target.matches(/^[a-zA-Z0-9_-]{1,128}$/) && $target !== $uid && !root.child('deletionRequests').child($target).exists() && !root.child('blockedUntil').child($target).exists() && (root.child('ut/players').child($target).exists() || root.child('uh/players').child($target).exists())",
             "n": {
               ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
             },

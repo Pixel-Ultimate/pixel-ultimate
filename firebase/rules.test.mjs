@@ -51,6 +51,9 @@ test('segnalazioni dei nomi: solo scrittura, una per giocatore, mai a nome di al
   await env.clearDatabase()
   const a = env.authenticatedContext('a').database()
   const b = env.authenticatedContext('b').database()
+  await env.withSecurityRulesDisabled(c=>update(ref(c.database()),{
+    'ut/players/a/n':'A','uh/players/b/n':'B','ut/players/c/n':'C','ut/players/d/n':'D','blockedUntil/d':Date.now()+60000
+  }))
   const segnalazione = {n:'Nome',r:'o',at:serverTimestamp()}
   await assertFails(set(ref(env.unauthenticatedContext().database(),'ut/reports/a/b'),segnalazione))
   await assertFails(set(ref(b,'ut/reports/a/b'),segnalazione))
@@ -59,11 +62,16 @@ test('segnalazioni dei nomi: solo scrittura, una per giocatore, mai a nome di al
   await assertFails(set(ref(a,'ut/reports/a/b'),{...segnalazione,n:''}))
   await assertFails(set(ref(a,'ut/reports/a/b'),{...segnalazione,n:'x'.repeat(21)}))
   await assertFails(set(ref(a,'ut/reports/a/b'),{...segnalazione,extra:1}))
+  await assertFails(set(ref(a,'ut/reports/a/missing'),segnalazione))
+  await assertFails(set(ref(a,'ut/reports/a/d'),segnalazione))
   await assertSucceeds(set(ref(a,'ut/reports/a/b'),segnalazione))
   await assertFails(set(ref(a,'ut/reports/a/b'),{...segnalazione,r:'i'}))   // una sola segnalazione per giocatore, senza riscriverla
   await assertFails(get(ref(a,'ut/reports/a/b')))
   await assertFails(get(ref(b,'ut/reports')))
   await assertSucceeds(set(ref(b,'ut/reports/b/a'),{...segnalazione,r:'a'}))
   await assertSucceeds(set(ref(a,'deletionRequests/a'),serverTimestamp()))
+  const c = env.authenticatedContext('c').database()
+  await assertFails(set(ref(c,'ut/reports/c/a'),segnalazione))
+  await assertSucceeds(set(ref(c,'ut/reports/c/b'),segnalazione))
   await assertFails(set(ref(a,'ut/reports/a/c'),segnalazione))   // chi ha chiesto la cancellazione non scrive piu'
 })
