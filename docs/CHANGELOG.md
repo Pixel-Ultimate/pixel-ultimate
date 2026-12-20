@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Esito del tempismo leggibile anche senza i colori.** Quando chiudi il cerchio di un tuffo o di un handblock, sopra l'anello compare un piccolo segno a pixel: spunta (perfetto), trattino (buono), croce (mancato). Colori, tempi e bonus restano gli stessi.
 - **Google Play: build più robusta.** La build dell'AAB tiene in cache le dipendenze di Gradle e, se l'esportazione fallisce per un limite passeggero di Maven Central (errore 429), la ripete una volta dopo una pausa.
 - **Google Play: numero di versione automatico.** Il workflow di caricamento calcola da solo il version code (1 + il più alto già su Google Play): non serve più scriverlo né tenere il conto dei commit. Funziona da qualsiasi ramo.
 - **Google Play: scelta del canale.** Il workflow di caricamento ora permette di scegliere tra Test interni e Test chiusi - Alpha (`traccia`); la produzione resta esclusa.
