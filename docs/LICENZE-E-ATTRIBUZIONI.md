@@ -45,7 +45,7 @@ Il filtro di esportazione prima non includeva i `.txt` delle licenze: senza di e
 
 Cosa serve al proprietario (nessuna di queste cose è stata decisa o dichiarata dal codice):
 
-1. Per ogni campionato reale: chi ne è titolare e se esiste un'autorizzazione, oppure la decisione di usare nomi fittizi (il gioco ha già un meccanismo di nomi nei dizionari, ma **non è stato toccato**).
+1. Per ogni campionato reale: chi ne è titolare e se esiste un'autorizzazione, oppure la decisione di usare nomi fittizi.
 2. Per ogni stemma reale: fonte dell'originale e licenza/permesso, oppure la decisione di sostituirlo. Fino ad allora il testo della schermata dice soltanto che sono reinterpretazioni e che marchi e nomi appartengono ai loro titolari.
 3. Il titolare dichiarato per le schede degli store e per `LICENSE`.
 4. Le risposte alle domande sui contenuti nelle schede store (App Store: contenuti di terzi; Google Play: dichiarazione dei contenuti/diritti) devono riflettere i punti sopra.
