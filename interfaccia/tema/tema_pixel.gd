@@ -146,7 +146,7 @@ static func riquadro_personale(b: Button, stato: String) -> StyleBox:
 
 
 static func pulsante(testo: String, tipo: String = "hud") -> Button:
-	var b: Button = Button.new()
+	var b: Button = PulsantePixel.new()   # stesso aspetto di Button, ma con l'area di tocco allargata fino a 44 punti (Apple HIG)
 	b.text = testo
 	if Traduttore.tr_testo(testo).length() > 30:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # un testo lungo va a capo invece di allargare il pulsante oltre lo schermo

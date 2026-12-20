@@ -167,6 +167,10 @@ func _generale(blocchi: HBoxContainer) -> void:
 	_interruttore(lingua, "suggerimenti", "Suggerimenti", "Fumetti alla prima visita e consigli nelle prime partite", "Spenti: riaccendendoli si rivedono tutti")
 	var privacy: VBoxContainer = blocco(blocchi, "Privacy", 1.0)
 	_interruttore(privacy, "statistiche", "Statistiche facoltative", "Conteggi giornalieri con ID tecnico separato", "Spente: non viene inviato niente")
+	var regole := TemaPixel.pulsante("Privacy e regole", "sec")
+	regole.name = "privacy_regole"
+	regole.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/informativa.tscn"))
+	privacy.add_child(regole)
 	var profilo: Dictionary = UtApp.online.profilo_per_premi()
 	if not profilo.is_empty():
 		var elimina := TemaPixel.pulsante("Elimina profilo online", "pericolo")
@@ -279,7 +283,7 @@ func _grandezza(dove: VBoxContainer) -> void:
 	var spazio: Vector2 = get_viewport_rect().size * get_tree().root.content_scale_factor
 	var indice: int = clampi(int(_imp.ottieni("interfaccia")), 0, 3)
 	var effettivo: float = ServizioImpostazioni.ingrandimento(indice, spazio)
-	nota(dove, "Limite di ingrandimento raggiunto per questo schermo." if effettivo < ServizioImpostazioni.INGRANDIMENTI[indice] else "Ingrandisci o riduci menu, pannelli e testi.")
+	nota(dove, "Su questo schermo i livelli più grandi arrivano fino al massimo che ci sta." if effettivo < ServizioImpostazioni.INGRANDIMENTI[indice] else "Ingrandisci o riduci menu, pannelli e testi.")
 	_scelte(dove, "interfaccia", ["Più piccola", "Automatica", "Più grande", "Molto più grande"], 2, func() -> void:
 		if get_tree().current_scene == self:
 			get_tree().reload_current_scene())
@@ -367,9 +371,9 @@ func _invia_eliminazione(id: String) -> void:
 	_mostra()
 	var testo: String = "Richiesta non confermata. Controlla la connessione e riprova."
 	if esito == "richiesta":
-		testo = "Richiesta ricevuta. Il profilo è scollegato. Il team completerà la cancellazione dal server."
+		testo = "Richiesta ricevuta. Il profilo è scollegato e la cancellazione dal server si completa entro 30 giorni."
 	elif esito == "locale":
-		testo = "Richiesta ricevuta. Per rimuovere i dati di accesso rimasti sul dispositivo, contatta l’assistenza."
+		testo = "Richiesta ricevuta. I dati di accesso rimasti sul dispositivo si tolgono disinstallando il gioco."
 	var col := finestra("Elimina profilo online", testo)
 	var chiudi := TemaPixel.pulsante("Chiudi", "go")
 	chiudi.pressed.connect(chiudi_finestra)

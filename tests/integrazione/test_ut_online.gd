@@ -76,6 +76,27 @@ func test_giro_online() -> void:
 	ok("l'avversario con punti vicini e' l'altro giocatore (mai se stessi)", f["ok"] and f["opp"] != null and f["opp"]["id"] == b.p["id"], str(f))
 	var sq: Dictionary = await a.scarica_squadra(f["opp"])
 	ok("la sua squadra si scarica ed e' di 14 giocatori", sq["ok"] and sq["ros"] != null and (sq["ros"] as Array).size() == 14)
+	# solo app: segnalare e nascondere (docs/GOOGLE-PLAY.md)
+	GiocatoriNascosti.percorso = "user://prova_nascosti_online.json"
+	DirAccess.remove_absolute(GiocatoriNascosti.percorso)
+	GiocatoriNascosti.ricarica()
+	var seg: Dictionary = await a.segnala(b.p["id"], "Bruno", "o")
+	var scritta: Dictionary = db.radice["ut"]["reports"][id_a][b.p["id"]]
+	ok("la segnalazione e' scritta con nome, motivo e ora, a nome di chi segnala", seg["ok"] and not seg["gia"] and scritta["n"] == "Bruno" and scritta["r"] == "o" and scritta.has("at"), str(scritta))
+	ok("non ci si segnala da soli, ne' con un motivo inventato, ne' un id strano", not (await a.segnala(id_a, "Anna", "o"))["ok"] and not (await a.segnala(b.p["id"], "Bruno", "x"))["ok"] and not (await a.segnala("../x", "Bruno", "o"))["ok"])
+	db.rifiuta = ["ut/reports"]
+	var doppia: Dictionary = await a.segnala(b.p["id"], "Bruno", "i")
+	ok("una seconda segnalazione (rifiutata dal server) non e' un errore: «gia» segnalato", doppia["ok"] and doppia["gia"])
+	db.rifiuta = []
+	GiocatoriNascosti.nascondi(b.p["id"], "Bruno")
+	var nascosto: Dictionary = await a.trova_avversario(func() -> bool: return true, rng)
+	ok("chi hai nascosto non e' piu' scelto come avversario", nascosto["ok"] and nascosto["opp"] == null, str(nascosto))
+	GiocatoriNascosti.mostra_tutti()
+	var di_nuovo: Dictionary = await a.trova_avversario(func() -> bool: return true, rng)
+	ok("mostrandoli di nuovo torna possibile", di_nuovo["ok"] and di_nuovo["opp"] != null)
+	DirAccess.remove_absolute(GiocatoriNascosti.percorso)
+	GiocatoriNascosti.percorso = GiocatoriNascosti.PERCORSO
+	GiocatoriNascosti.ricarica()
 	var da_solo: UtOnline = _servizio(db, "user://prova_online_c/", t)
 	_pulisci(["user://prova_online_c/"])
 	da_solo.p = da_solo.nuovo_profilo("nessuno", "Solo", "rt")
@@ -263,8 +284,16 @@ func test_schermata_real_player() -> void:
 	await albero.process_frame
 	ok("un nome troppo corto e' rifiutato", mio.p.is_empty() and mio.msg.begins_with("Il nome deve avere almeno 2 lettere"), mio.msg)
 	campo = sc.find_children("*", "LineEdit", true, false)[0] as LineEdit
+	campo.text = "Vaffanculo"
+	_premi(sc, "Conferma")
+	await albero.process_frame
+	ok("un nome offensivo e' rifiutato senza toccare il server", mio.p.is_empty() and mio.msg == FiltroNomi.MOTIVO_OFFENSIVO, mio.msg)
+	campo = sc.find_children("*", "LineEdit", true, false)[0] as LineEdit
 	campo.text = "Carla"
 	_premi(sc, "Conferma")
+	await albero.process_frame
+	ok("prima di salvare il nome si chiede di accettare le regole, e il nome non e' ancora salvato", mio.p.is_empty() and _testi(sc).has("Prima di scegliere il nome"))
+	ok("«Accetto» salva il nome", _premi(sc, "Accetto"))
 	await albero.process_frame
 	await albero.process_frame
 	ok("il nome e' salvato, con la squadra online", not mio.p.is_empty() and mio.p["name"] == "Carla" and db.radice["ut"]["teams"].has(mio.p["id"]) and mio.msg == "Nome salvato: Carla.", mio.msg)

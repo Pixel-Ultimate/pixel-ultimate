@@ -1,0 +1,70 @@
+name: Firebase · moderazione dei nomi
+# Per chi gestisce il gioco: elenca le segnalazioni dei nomi delle squadre online e, se serve, toglie un giocatore (firebase/modera.mjs).
+# Togliere = richiesta di cancellazione di quel profilo: la completa il giro orario di «Firebase · cancellazioni dei profili online» (profilo, rosa, classifiche, premi, accesso bloccato).
+# Si avvia a mano: Actions › Firebase · moderazione dei nomi › Run workflow. Stesso accesso senza chiavi delle cancellazioni (variabili FIREBASE_WIF_PROVIDER e FIREBASE_SERVICE_ACCOUNT, docs/GOOGLE-PLAY.md);
+# per scrivere servono anche i ruoli sul database, gia' dati a quell'account di servizio.
+on:
+  workflow_dispatch:
+    inputs:
+      azione:
+        description: "elenco = mostra le segnalazioni · rimuovi = toglie il giocatore indicato"
+        type: choice
+        options: [elenco, rimuovi]
+        default: elenco
+      uid:
+        description: "Solo per «rimuovi»: l'identificativo (uid) letto nell'elenco"
+        type: string
+        required: false
+      applica:
+        description: "Solo per «rimuovi»: vero = scrive la richiesta · falso = prova a vuoto"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: moderazione-firebase
+  cancel-in-progress: false
+
+jobs:
+  modera:
+    name: Moderazione
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: ${{ vars.FIREBASE_WIF_PROVIDER != '' && vars.FIREBASE_SERVICE_ACCOUNT != '' }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.FIREBASE_WIF_PROVIDER }}
+          service_account: ${{ vars.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Installa Firebase Admin
+        working-directory: firebase
+        run: npm install --omit=dev --no-audit --no-fund
+      - name: Moderazione
+        working-directory: firebase
+        env:
+          AZIONE: ${{ inputs.azione }}
+          UID_GIOCATORE: ${{ inputs.uid }}
+          APPLICA: ${{ inputs.applica }}
+        run: |
+          if [ "$AZIONE" = "rimuovi" ]; then
+            if ! printf '%s' "$UID_GIOCATORE" | grep -Eq '^[A-Za-z0-9_-]{1,128}$'; then
+              echo "Indica un uid valido (lo trovi nell'elenco)." >&2
+              exit 1
+            fi
+            if [ "$APPLICA" = "true" ]; then
+              node modera.mjs --rimuovi "$UID_GIOCATORE" --applica
+            else
+              node modera.mjs --rimuovi "$UID_GIOCATORE"
+            fi
+          else
+            node modera.mjs --elenco
+          fi
