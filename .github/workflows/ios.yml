@@ -20,6 +20,10 @@ on:
         description: "Firma con il profilo App Store e CARICA la build su TestFlight (solo da main; servono profilo App Store e chiave App Store Connect nei Secret). Ha la precedenza su «firma»"
         type: boolean
         default: false
+      numero_build:
+        description: "Numero di build (vuoto = numero di commit di main, lo stesso che usa Android). Scrivilo solo per forzarlo e metti lo STESSO numero in version_code del workflow Android"
+        type: string
+        required: false
 concurrency:
   group: ios-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -135,8 +139,14 @@ jobs:
           APP_BUNDLE_ID_IOS: ${{ vars.APP_BUNDLE_ID_IOS }}
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
           CI: "true"
+          NUMERO_FORZATO: ${{ inputs.numero_build }}
         run: |
-          NUMERO_BUILD=$(git rev-list --count HEAD)
+          # stessa regola di Android (play-test-interno.yml): numero di commit, salvo numero scritto a mano. Cosi' TestFlight e Google Play mostrano lo stesso numero
+          NUMERO_BUILD=${NUMERO_FORZATO:-$(git rev-list --count HEAD)}
+          if ! printf '%s' "$NUMERO_BUILD" | grep -Eq '^[1-9][0-9]{0,9}$'; then
+            echo "::error::Numero di build non valido: «$NUMERO_BUILD». Deve essere un intero maggiore di zero."
+            exit 1
+          fi
           echo "NUMERO_BUILD=$NUMERO_BUILD" >> "$GITHUB_ENV"
           if [ "$TESTFLIGHT" = "si" ]; then
             NUMERO_BUILD=$NUMERO_BUILD node tools/prepara-export.js --piattaforma ios --tipo release --firma --appstore

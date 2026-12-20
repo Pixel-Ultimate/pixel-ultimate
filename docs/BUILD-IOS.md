@@ -25,7 +25,7 @@ I file `.p12`, `.mobileprovision`, `.p8` non vanno mai nel repository (il reposi
 - **Spenta** (predefinita): Godot esporta il progetto Xcode e `xcodebuild` lo compila **senza firma**. Verifica che l'app compili; non produce un IPA installabile. Se mancano `APP_BUNDLE_ID_IOS` e `APPLE_TEAM_ID` usa valori **segnaposto** (`org.example.pixelultimate`, `ABCDE12XYZ`), validi solo per questo controllo.
 - **Accesa**: importa certificato e profilo in un portachiavi temporaneo, fa produrre a Godot l'IPA firmato (metodo ad hoc), controlla `Info.plist` e conserva l'IPA 30 giorni. Se manca anche un solo valore, **si ferma e scrive quale**; a fine lavoro cancella portachiavi e profili.
 
-Il numero di build è il numero di commit, uguale a quello di Android. La versione di Xcode è quella dell'immagine `macos-15` di GitHub (da fissare in modo esplicito se serve una versione precisa).
+Il numero di build è il numero di commit, **uguale a quello di Android** (workflow «Android · Google Play», stessa regola): nome e numero della build su TestFlight e su Google Play coincidono. Per forzarlo c'è il campo `numero_build` (vuoto = numero di commit): se lo scrivi, metti lo stesso numero in `version_code` del workflow Android. La versione di Xcode è quella dell'immagine `macos-15` di GitHub (da fissare in modo esplicito se serve una versione precisa).
 
 ## Aggiungere un tester (UDID)
 
