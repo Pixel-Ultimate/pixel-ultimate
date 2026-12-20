@@ -1,7 +1,8 @@
 name: Android · Google Play (test interni o chiusi)
 # Costruisce l'AAB release (android.yml, tipo «play») e lo CARICA su Google Play nei test interni o nei test chiusi «Alpha» (mai in produzione): l'equivalente Android dell'invio a TestFlight (ios.yml).
 # Si avvia a mano: Actions › Android · Google Play (test interni o chiusi) › Run workflow. Dopo pochi minuti i tester ricevono l'aggiornamento da Google Play.
-# Version code: automatico (1 + il piu' alto gia' presente su Google Play, letto con l'account di servizio); si puo' scrivere a mano solo per forzarlo.
+# Version code: il numero di commit del ramo (git rev-list --count HEAD), lo STESSO numero che ios.yml dà alla build di TestFlight: cosi' si riconosce la stessa versione sui due store.
+#   Se Google Play ha gia' un numero uguale o piu' alto (letto con l'account di servizio) il lavoro si ferma subito e dice cosa fare; si puo' anche scrivere a mano (e allora va scritto uguale in ios.yml).
 # Valori da fornire (nessuno sta nel repository): docs/BUILD-ANDROID.md, sezione «Caricamento automatico su Google Play».
 #   variabile  APP_ID_ANDROID
 #   secret     ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS   (chiave di caricamento)
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       version_code:
-        description: "Version code (vuoto = automatico: 1 + il piu' alto gia' su Google Play). Scrivilo solo per forzarlo"
+        description: "Version code (vuoto = numero di commit, lo stesso di iOS). Scrivilo solo per forzarlo e metti lo STESSO numero in numero_build del workflow iOS"
         type: string
         required: false
       traccia:
@@ -43,10 +44,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0   # il numero di build e' il numero di commit
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: "Version code (automatico = 1 + il piu' alto gia' su Google Play)"
+      - name: "Version code (numero di commit, uguale a quello di iOS)"
         id: n
         env:
           VERSION_CODE: ${{ inputs.version_code }}
@@ -55,23 +57,27 @@ jobs:
         run: |
           if [ -n "$VERSION_CODE" ]; then
             CODICE="$VERSION_CODE"
+            ORIGINE="Scritto a mano: metti lo stesso numero in numero_build del workflow iOS, altrimenti le due build avranno numeri diversi."
           else
-            mancano=""
-            [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ] && mancano="$mancano PLAY_SERVICE_ACCOUNT_JSON (secret)"
-            [ -z "$APP_ID_ANDROID" ] && mancano="$mancano APP_ID_ANDROID (variabile)"
-            if [ -n "$mancano" ]; then
-              echo "::error::Non posso calcolare il numero di versione. Mancano:$mancano. Come crearli: docs/BUILD-ANDROID.md"
-              { echo "### Invio a Google Play non eseguito"; echo; echo "Mancano:$mancano"; } >> "$GITHUB_STEP_SUMMARY"
-              exit 1
+            CODICE=$(git rev-list --count HEAD)
+            ORIGINE="Numero di commit del ramo: e' lo stesso numero che il workflow iOS dà alla build di TestFlight."
+            [ "$GITHUB_REF_NAME" = "main" ] || echo "::warning::Ramo «$GITHUB_REF_NAME»: il numero di commit non e' quello di main, quindi non coincide con la build di TestFlight (che parte solo da main)."
+            # se Google Play ha gia' un numero uguale o piu' alto, meglio fermarsi ora che dopo 20 minuti di build
+            if [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ] && [ -n "$APP_ID_ANDROID" ]; then
+              PROSSIMO=$(node tools/play-carica.js --prossimo-codice)
+              if [ "$CODICE" -lt "$PROSSIMO" ]; then
+                echo "::error::Il numero di commit ($CODICE) non supera il piu' alto gia' su Google Play ($((PROSSIMO - 1))). Fai un nuovo commit su main oppure scrivi a mano lo stesso numero (almeno $PROSSIMO) in version_code qui e in numero_build nel workflow iOS."
+                { echo "### Invio a Google Play non eseguito"; echo; echo "Il numero di commit ($CODICE) non supera il piu' alto gia' su Google Play ($((PROSSIMO - 1)))."; echo; echo "Per tenere uguali Android e iOS scrivi lo stesso numero (almeno $PROSSIMO) in \`version_code\` qui e in \`numero_build\` nel workflow iOS."; } >> "$GITHUB_STEP_SUMMARY"
+                exit 1
+              fi
             fi
-            CODICE=$(node tools/play-carica.js --prossimo-codice)
           fi
           if ! printf '%s' "$CODICE" | grep -Eq '^[1-9][0-9]{0,9}$'; then
             echo "::error::Version code non valido: «$CODICE». Deve essere un intero maggiore di zero."
             exit 1
           fi
           echo "codice=$CODICE" >> "$GITHUB_OUTPUT"
-          { echo "### Version code: $CODICE"; echo; if [ -n "$VERSION_CODE" ]; then echo "Scritto a mano."; else echo "Calcolato in automatico: 1 + il piu' alto gia' presente su Google Play."; fi; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "### Version code: $CODICE"; echo; echo "$ORIGINE"; } >> "$GITHUB_STEP_SUMMARY"
 
   build:
     name: Costruisci l'AAB

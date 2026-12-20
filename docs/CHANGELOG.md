@@ -5,6 +5,8 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **iOS: build con Xcode 27.** Apple avvisa (ITMS-90725) che da aprile 2027 le build per TestFlight e App Store devono usare l'SDK iOS 27. Il workflow iOS ora usa sempre Xcode 27 (immagine `xcode-27` di GitHub), senza opzioni. Da provare al primo invio. Nessun cambiamento al gioco.
+- **Stesso nome e stesso numero su TestFlight e Google Play.** Il nome della versione era già uguale (`project.godot`); ora lo è anche il numero: il workflow di Google Play usa il numero di commit di `main`, come iOS, invece di «1 + il più alto su Google Play». Se Google Play ha già un numero più alto il lavoro si ferma prima di costruire e spiega come allinearli; il workflow iOS ha il nuovo campo facoltativo `numero_build` per forzarlo. Nessun cambiamento al gioco.
 - **Pulsanti: il tocco allargato rispetta anche i pulsanti in altri contenitori.** La striscia invisibile intorno ai pulsanti piccoli non copre più un pulsante vicino che sta in un'altra riga o colonna.
 - **Amministrazione isolata.** Un interruttore unico (`UtAmministrazione.abilitata`) permette di togliere la funzione dalla vista senza altre modifiche; per ora resta com'è. Passi per rimuoverla del tutto in `docs/SICUREZZA.md`. Nuovo test: token e codici non finiscono nel file di esportazione dei salvataggi né nei log.
 - **Verifiche e strumenti.** Il rapporto dei test (JUnit) è sempre XML valido; l'impaginazione si prova anche in inglese e su nove misure di telefoni e tablet veri (1302 prove); `ios.yml` mostra il manifesto della privacy generato da Godot; nuovo strumento `tools/diagnostica/simula-bilanciamento.gd` (solo misura).

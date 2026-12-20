@@ -25,7 +25,7 @@ I file `.p12`, `.mobileprovision`, `.p8` non vanno mai nel repository (il reposi
 - **Spenta** (predefinita): Godot esporta il progetto Xcode e `xcodebuild` lo compila **senza firma**. Verifica che l'app compili; non produce un IPA installabile. Se mancano `APP_BUNDLE_ID_IOS` e `APPLE_TEAM_ID` usa valori **segnaposto** (`org.example.pixelultimate`, `ABCDE12XYZ`), validi solo per questo controllo.
 - **Accesa**: importa certificato e profilo in un portachiavi temporaneo, fa produrre a Godot l'IPA firmato (metodo ad hoc), controlla `Info.plist` e conserva l'IPA 30 giorni. Se manca anche un solo valore, **si ferma e scrive quale**; a fine lavoro cancella portachiavi e profili.
 
-Il numero di build è il numero di commit, uguale a quello di Android. La versione di Xcode è quella dell'immagine `macos-15` di GitHub (da fissare in modo esplicito se serve una versione precisa).
+Il numero di build è il numero di commit, **uguale a quello di Android** (workflow «Android · Google Play», stessa regola): nome e numero della build su TestFlight e su Google Play coincidono. Per forzarlo c'è il campo `numero_build` (vuoto = numero di commit): se lo scrivi, metti lo stesso numero in `version_code` del workflow Android. La versione di Xcode è quella dell'immagine `macos-15` di GitHub (da fissare in modo esplicito se serve una versione precisa).
 
 ## Aggiungere un tester (UDID)
 
@@ -62,6 +62,7 @@ Possibili ostacoli del primo giro: l'icona (ora Godot usa quella del progetto, 5
 - La schermata di lancio usa `assets/immagini/avvio.png` (opzioni `storyboard/*` del preset, «Scale to Fill»), la stessa del boot splash di Godot: da verificare su iPhone con la prima build che la contiene.
 - **Privacy**: Apple chiede il manifesto della privacy e la dichiarazione dei dati raccolti (identificativo anonimo e statistiche d'uso del gioco online): si compila in `export_presets.cfg` (sezione `privacy/…`) quando si prepara l'uscita pubblica.
 - Fissare la versione di Xcode, provare l'esportazione con firma e le installazioni su iPhone e iPad.
+- **Xcode 27 (scadenza Apple: aprile 2027).** Dopo ogni invio a TestFlight Apple scriveva l'avviso ITMS-90725: la build con l'SDK iOS 26.2 era accettata, ma da aprile 2027 serve l'SDK iOS 27. Il workflow ora usa **sempre Xcode 27** (immagine `xcode-27` di GitHub, macOS 27, solo Apple Silicon), senza opzione da scegliere. **Non provato** (non c'è un Mac qui): la prima esecuzione dice se Godot 4.7.2 compila con l'SDK 27. Primo giro consigliato: **Run workflow** su `main` con tutto spento (compila senza firma), poi `firma`, poi `testflight`. Se non compila, per tornare a prima basta rimettere `runs-on: macos-15` e `XCODE_VERSIONE: "26"` in `ios.yml` (finché Apple accetta l'SDK 26, cioè fino ad aprile 2027); la soluzione definitiva sarebbe una versione di Godot più recente, decisione di architettura da prendere prima di toccare il motore.
 
 ## iPad, schermate sicure e accessibilità (Apple HIG): stato al 20/12/2026
 

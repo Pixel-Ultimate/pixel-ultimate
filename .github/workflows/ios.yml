@@ -20,6 +20,10 @@ on:
         description: "Firma con il profilo App Store e CARICA la build su TestFlight (solo da main; servono profilo App Store e chiave App Store Connect nei Secret). Ha la precedenza su «firma»"
         type: boolean
         default: false
+      numero_build:
+        description: "Numero di build (vuoto = numero di commit di main, lo stesso che usa Android). Scrivilo solo per forzarlo e metti lo STESSO numero in version_code del workflow Android"
+        type: string
+        required: false
 concurrency:
   group: ios-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -29,11 +33,14 @@ jobs:
   ios:
     if: github.event_name == 'workflow_dispatch' && github.ref_type == 'branch'
     name: iOS
-    runs-on: macos-15
+    # Immagine «xcode-27» di GitHub (macOS 27, solo Apple Silicon): Apple vuole l'SDK iOS 27 per i caricamenti dal 04/2027 (avviso ITMS-90725, build 345).
+    # Fino al 20/12/2026 il workflow usava macos-15 con Xcode 26: se Godot non compilasse con l'SDK 27 si torna a quella riga (vedi docs/BUILD-IOS.md).
+    runs-on: xcode-27
     timeout-minutes: 60
     env:
       FIRMA: ${{ (inputs.firma || inputs.testflight) && 'si' || 'no' }}
       TESTFLIGHT: ${{ inputs.testflight && 'si' || 'no' }}
+      XCODE_VERSIONE: "27"
     steps:
       - name: TestFlight solo da main
         if: env.TESTFLIGHT == 'si' && github.ref != 'refs/heads/main'
@@ -120,12 +127,12 @@ jobs:
           echo "IOS_IDENTITA_FIRMA=${IDENTITA:-Apple Distribution}" >> "$GITHUB_ENV"
           echo "Profilo: $NOME ($UUID)"
           security find-identity -v -p codesigning "$KEYCHAIN"
-      - name: Xcode 26 (le librerie di Godot 4.7 usano API di iOS 26)
+      - name: Xcode 27 (SDK iOS 27, richiesto da Apple dal 04/2027; le librerie di Godot 4.7 usano API di iOS 26, quindi mai meno di 26)
         # Il primo avvio del 07/12/2026 con Xcode 16.4 (SDK iOS 18.5) si e' fermato al collegamento: mancavano _CADynamicRange* e _MTLTensorDomain.
         run: |
-          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
+          XC=$(ls -d "/Applications/Xcode_${XCODE_VERSIONE}"*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
           if [ -z "$XC" ]; then
-            echo "::error::Su questo computer di GitHub non c'e' Xcode 26. Installati: $(ls -d /Applications/Xcode*.app | tr '\n' ' '). Serve un'immagine piu' recente (runs-on)."
+            echo "::error::Su questo computer di GitHub non c'e' Xcode $XCODE_VERSIONE (versione definitiva, non beta). Installati: $(ls -d /Applications/Xcode*.app | tr '\n' ' '). Se e' una 27 appena uscita, controlla l'elenco dei programmi dell'immagine su github.com/actions/runner-images."
             exit 1
           fi
           sudo xcode-select -s "$XC/Contents/Developer"
@@ -135,8 +142,14 @@ jobs:
           APP_BUNDLE_ID_IOS: ${{ vars.APP_BUNDLE_ID_IOS }}
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
           CI: "true"
+          NUMERO_FORZATO: ${{ inputs.numero_build }}
         run: |
-          NUMERO_BUILD=$(git rev-list --count HEAD)
+          # stessa regola di Android (play-test-interno.yml): numero di commit, salvo numero scritto a mano. Cosi' TestFlight e Google Play mostrano lo stesso numero
+          NUMERO_BUILD=${NUMERO_FORZATO:-$(git rev-list --count HEAD)}
+          if ! printf '%s' "$NUMERO_BUILD" | grep -Eq '^[1-9][0-9]{0,9}$'; then
+            echo "::error::Numero di build non valido: «$NUMERO_BUILD». Deve essere un intero maggiore di zero."
+            exit 1
+          fi
           echo "NUMERO_BUILD=$NUMERO_BUILD" >> "$GITHUB_ENV"
           if [ "$TESTFLIGHT" = "si" ]; then
             NUMERO_BUILD=$NUMERO_BUILD node tools/prepara-export.js --piattaforma ios --tipo release --firma --appstore
