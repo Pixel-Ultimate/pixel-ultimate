@@ -43,3 +43,27 @@ test('permessi RTDB su progetto dimostrativo', async t => {
   await assertFails(set(ref(a,'deletionRequests/a'),null))
   await assertSucceeds(classifica(b,40))
 })
+
+test('segnalazioni dei nomi: solo scrittura, una per giocatore, mai a nome di altri', async t => {
+  const env = await initializeTestEnvironment({projectId:'demo-pixel-ultimate',database:{
+    host:'127.0.0.1',port:9000,rules:readFileSync(new URL('./database.rules.json',import.meta.url),'utf8')}})
+  t.after(() => env.cleanup())
+  await env.clearDatabase()
+  const a = env.authenticatedContext('a').database()
+  const b = env.authenticatedContext('b').database()
+  const segnalazione = {n:'Nome',r:'o',at:serverTimestamp()}
+  await assertFails(set(ref(env.unauthenticatedContext().database(),'ut/reports/a/b'),segnalazione))
+  await assertFails(set(ref(b,'ut/reports/a/b'),segnalazione))
+  await assertFails(set(ref(a,'ut/reports/a/a'),segnalazione))
+  await assertFails(set(ref(a,'ut/reports/a/b'),{...segnalazione,r:'x'}))
+  await assertFails(set(ref(a,'ut/reports/a/b'),{...segnalazione,n:''}))
+  await assertFails(set(ref(a,'ut/reports/a/b'),{...segnalazione,n:'x'.repeat(21)}))
+  await assertFails(set(ref(a,'ut/reports/a/b'),{...segnalazione,extra:1}))
+  await assertSucceeds(set(ref(a,'ut/reports/a/b'),segnalazione))
+  await assertFails(set(ref(a,'ut/reports/a/b'),{...segnalazione,r:'i'}))   // una sola segnalazione per giocatore, senza riscriverla
+  await assertFails(get(ref(a,'ut/reports/a/b')))
+  await assertFails(get(ref(b,'ut/reports')))
+  await assertSucceeds(set(ref(b,'ut/reports/b/a'),{...segnalazione,r:'a'}))
+  await assertSucceeds(set(ref(a,'deletionRequests/a'),serverTimestamp()))
+  await assertFails(set(ref(a,'ut/reports/a/c'),segnalazione))   // chi ha chiesto la cancellazione non scrive piu'
+})
