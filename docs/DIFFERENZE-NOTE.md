@@ -375,3 +375,9 @@ Il prezzo del cartellino cresce più lentamente fino a 82 di overall e il coeffi
 - In Carriera l'app calcola la forza di gara usando i posti occupati nelle due linee. Le riserve contano quando entrano. La valutazione della rosa conserva i pesi 60/35/5 e impedisce che un nuovo acquisto abbassi il valore dei posti vuoti. I confronti con la PWA mantengono le regole originali con `RegolePwa.solo_pwa`. Vedi [simulazione delle partite](SIMULAZIONE-LINEE.md).
 - Durante una scena a tempo, se l'app perde il fuoco, si ferma fino a «Riprendi». Impostazioni e partita riservano alla leva e al cambio del difensore lo stesso spazio. Su telefono si preparano poche figure del pubblico alla volta prima del duello.
 - Il caricamento locale e il ripristino dei tornei verificano l'intero percorso dei vincitori. Nei tornei in corso, un campo `champ` assente si legge come stringa vuota. Nessun cambio di versione del salvataggio.
+
+## Interfaccia per iPhone e iPad: aree di tocco (20/12/2026)
+
+- **Area sensibile allargata** (`PulsantePixel`, creato solo da `TemaPixel.pulsante`; solo app): l'aspetto e le dimensioni dei pulsanti non cambiano. L'area che risponde al dito arriva a 44×44 punti (Apple Human Interface Guidelines) con un margine invisibile di al più 16 unità per lato. Dove due pulsanti sono vicini, nella striscia di margine risponde solo chi non ha sopra il disegno di un altro pulsante. Le unità si convertono in punti con la scala vera dello schermo (`DisplayServer.screen_get_scale`): su un iPhone SE una unità vale circa 0,8 punti, quindi il margine è più largo.
+- **Limiti noti**: i pochi controlli che non nascono da `TemaPixel.pulsante` (schede e carte toccabili, interruttori) restano con la loro area; sono già grandi, o si valuteranno uno a uno. Sui telefoni più piccoli il tetto di 16 unità può non bastare a 44 punti per i pulsanti più bassi (Pausa 26): si preferisce non coprire il campo.
+

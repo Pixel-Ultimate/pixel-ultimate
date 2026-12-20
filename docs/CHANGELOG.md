@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Pulsanti più facili da toccare.** Ogni pulsante del gioco risponde al dito anche in una striscia invisibile intorno al disegno, fino a coprire 44×44 punti (linee guida di Apple): Pausa, ATT/DIF, «‹ Indietro», «?» e gli altri pulsanti bassi si colpiscono meglio, senza cambiare grafica né posizioni. La striscia non ruba il tocco ai pulsanti vicini.
 - **Google Play: build più robusta.** La build dell'AAB tiene in cache le dipendenze di Gradle e, se l'esportazione fallisce per un limite passeggero di Maven Central (errore 429), la ripete una volta dopo una pausa.
 - **Google Play: numero di versione automatico.** Il workflow di caricamento calcola da solo il version code (1 + il più alto già su Google Play): non serve più scriverlo né tenere il conto dei commit. Funziona da qualsiasi ramo.
 - **Google Play: scelta del canale.** Il workflow di caricamento ora permette di scegliere tra Test interni e Test chiusi - Alpha (`traccia`); la produzione resta esclusa.
