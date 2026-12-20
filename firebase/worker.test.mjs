@@ -7,7 +7,7 @@ function prova() {
   const db = {ref: path => ({
     once: async () => ({
       val: () => path === 'deletionRequests' ? {a:1, 'non valido':2, futuro:9999} : {},
-      forEach: fn => ['2026-10','2026-11'].forEach(key => fn({key}))
+      forEach: fn => path === 'ut/seasons' && ['2026-10','2026-11'].forEach(key => fn({key}))
     }),
     update: async patch => {scritture.push(patch)}
   })}
@@ -25,10 +25,10 @@ test('unica modifica atomica, solo per il richiedente', async () => {
   assert.deepEqual(utenti,['a'])
   assert.equal(scritture.length,1)
   const [patch] = scritture
-  for (const k of ['ut/players','uh/players','ut/teams','uh/teams','ut/seasons/2026-10','ut/seasons/2026-11','ut/statRate','ut/sessions','ut/gifts','ut/admins','deletionRequests']) assert.equal(patch[k+'/a'],null)
+  for (const k of ['ut/players','uh/players','ut/teams','uh/teams','ut/seasons/2026-10','ut/seasons/2026-11','ut/statRate','ut/sessions','ut/gifts','ut/admins','ut/reports','deletionRequests']) assert.equal(patch[k+'/a'],null)
   assert.ok(patch['blockedUntil/a'] > Date.now())
   assert.ok(Object.keys(patch).every(k => k.endsWith('/a')))
-  assert.equal(Object.keys(patch).length,12)
+  assert.equal(Object.keys(patch).length,13)
 })
 test('errore Auth conserva la richiesta', async () => {
   const {db,auth,scritture} = prova()
@@ -62,4 +62,25 @@ test('nessuna richiesta, nessun account cancellato e blocco rinnovato preservato
   await processa(db,auth,true,100)
   assert.ok(controllato)
   assert.deepEqual([...utenti,...scritture],[])
+})
+
+test('rimuove in entrambe le direzioni, preserva terzi e non sovrappone i percorsi',async()=>{
+  const {db,auth,scritture}=prova()
+  const ref=db.ref
+  const dati={a:['b','a'],b:['a','c'],c:['b'],d:['a']}
+  db.ref=p=>p==='ut/reports'?{once:async()=>({
+    forEach:fn=>Object.entries(dati).forEach(([key,ids])=>fn({key,hasChild:id=>ids.includes(id)}))
+  })}:ref(p)
+  assert.equal((await processa(db,auth,true,100)).completate,1)
+  const [patch]=scritture
+  assert.deepEqual(Object.keys(patch).filter(k=>k.startsWith('ut/reports/')).sort(),
+    ['ut/reports/a','ut/reports/b/a','ut/reports/d/a'])
+  for(const k of ['ut/reports/a','ut/reports/b/a','ut/reports/d/a','deletionRequests/a']) assert.equal(patch[k],null)
+})
+test('lettura segnalazioni fallita prima di Auth, nessuna scrittura',async()=>{
+  const {db,auth,scritture,utenti}=prova()
+  const ref=db.ref
+  db.ref=p=>p==='ut/reports'?{once:async()=>{throw Error('offline')}}:ref(p)
+  await assert.rejects(processa(db,auth,true,100),/offline/)
+  assert.deepEqual([...scritture,...utenti],[])
 })
