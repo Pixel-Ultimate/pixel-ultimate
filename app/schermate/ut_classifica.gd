@@ -9,6 +9,8 @@ var _nota: Label
 var _stagione: Label
 var _schede: HBoxContainer
 var _versione: int = 0
+## Di quanto puo' muoversi il dito perche' resti un tocco (sopra, e' un trascinamento della lista).
+const TOLLERANZA_TOCCO: float = 12.0
 
 
 func _ready() -> void:
@@ -77,6 +79,7 @@ func _riga(r: Dictionary, pos: int, testo: String) -> void:
 	h.add_child(TemaPixel.etichetta(str(r["p"]), 19, TemaPixel.ACCENT))
 	if pos == 0:
 		fondo.modulate.a = 1.0 if io else 0.9
+	_toccabile(fondo, r)
 	_lista.add_child(fondo)
 
 
@@ -117,6 +120,10 @@ func _carica() -> void:
 		_nota.text = ""
 		_lista.add_child(TemaPixel.etichetta(Firebase.messaggio_errore(r["e"], onl.modo()), 15, TemaPixel.ACCENT))
 		return
+	r["fatti"] = GiocatoriNascosti.senza(r["fatti"])   # solo app: chi hai nascosto non compare piu' (docs/GOOGLE-PLAY.md)
+	if r.has("attesa"):
+		r["attesa"] = GiocatoriNascosti.senza(r["attesa"])
+	_aiuto_giocatori()
 	_disegna_schede(r["tipo"] == "stagione")   # se il database non ha le stagioni le schede spariscono
 	if r["tipo"] == "stagione":
 		_nota.text = ("Classifica finale: %s." % ClassificaUt.uto_season_name(r["id"])) if scheda == "prev" and r["id"] != "" else ("%s: la classifica riparte ogni mese. Badge ai primi 10 con almeno %d partite." % [ClassificaUt.uto_season_name(r["id"]), ClassificaUt.UTO_SEASON_G])
@@ -156,6 +163,7 @@ func _classificati(fatti: Array, provvisori: bool = false) -> void:
 		carta.custom_minimum_size.x = 150
 		carta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		carta.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#21374e"), colori[i], 3, Vector2(12, 8)))
+		_toccabile(carta, x)
 		podio.add_child(carta)
 		var col: VBoxContainer = VBoxContainer.new()
 		carta.add_child(col)
@@ -182,6 +190,81 @@ func _classificati(fatti: Array, provvisori: bool = false) -> void:
 		elif i == 10:
 			_lista.add_child(TemaPixel.intestazione("Altri classificati", 16))
 		_riga(fatti[i], i + 1, _record(fatti[i]))
+
+
+## Solo app: la riga o la carta di un altro giocatore si tocca per segnalarne il nome o nasconderlo (regole di Google Play sui contenuti degli utenti, docs/GOOGLE-PLAY.md).
+## Passa l'evento anche al ScrollContainer (PASS), cosi' trascinando la lista scorre ancora; conta come tocco solo se il dito non si e' mosso.
+func _toccabile(c: Control, r: Dictionary) -> void:
+	if UtApp.online.p.is_empty() or str(r["id"]) == str(UtApp.online.p["id"]):
+		return
+	c.mouse_filter = Control.MOUSE_FILTER_PASS
+	var giu: Array[Vector2] = [Vector2.ZERO]
+	c.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			var punto: Vector2 = (e as InputEventMouseButton).global_position
+			if (e as InputEventMouseButton).pressed:
+				giu[0] = punto
+			elif punto.distance_to(giu[0]) < TOLLERANZA_TOCCO:
+				_azioni_giocatore(r))
+
+
+## In cima alla lista: come si segnala o si nasconde, e come si rivedono i nascosti.
+func _aiuto_giocatori() -> void:
+	if UtApp.online.p.is_empty():
+		return
+	_lista.add_child(TemaPixel.etichetta("Tocca un giocatore per segnalarne il nome o nasconderlo.", 14, TemaPixel.MUTE))
+	if GiocatoriNascosti.quanti() > 0:
+		var mostra: Button = TemaPixel.pulsante("Mostra di nuovo i giocatori nascosti", "sec")
+		mostra.name = "mostra_nascosti"
+		mostra.pressed.connect(func() -> void:
+			GiocatoriNascosti.mostra_tutti()
+			_carica())
+		_lista.add_child(mostra)
+
+
+func _azioni_giocatore(r: Dictionary) -> void:
+	if finestra_aperta():
+		return
+	var col: VBoxContainer = finestra("Segnala o nascondi", str(r["n"]))
+	_voce(col, "Segnala il nome", "sec", func() -> void: _scegli_motivo(r))
+	_voce(col, "Nascondi questo giocatore", "sec", func() -> void:
+		chiudi_finestra()
+		if GiocatoriNascosti.nascondi(str(r["id"]), str(r["n"])) == OK:
+			_carica())
+	_voce(col, "Chiudi", "go", chiudi_finestra)
+
+
+func _scegli_motivo(r: Dictionary) -> void:
+	chiudi_finestra()
+	var col: VBoxContainer = finestra("Perché lo segnali?", str(r["n"]))
+	_voce(col, "Nome offensivo", "sec", func() -> void: _invia_segnalazione(r, "o"))
+	_voce(col, "Finge di essere altri o il gioco", "sec", func() -> void: _invia_segnalazione(r, "i"))
+	_voce(col, "Altro motivo", "sec", func() -> void: _invia_segnalazione(r, "a"))
+	_voce(col, "Annulla", "go", chiudi_finestra)
+
+
+func _invia_segnalazione(r: Dictionary, motivo: String) -> void:
+	chiudi_finestra()
+	finestra("Segnalazione", "Invio in corso…")
+	var onl: UtOnline = UtApp.online
+	var esito: Dictionary = await onl.segnala(str(r["id"]), str(r["n"]), motivo)
+	if not is_inside_tree():
+		return
+	chiudi_finestra()
+	var testo: String = "Segnalazione inviata. Grazie: chi gestisce il gioco la controllerà."
+	if not esito["ok"]:
+		testo = Firebase.messaggio_errore(esito["e"], onl.modo()) if not bool(esito["e"].get("locale", false)) else "Non posso inviare la segnalazione."
+	elif esito["gia"]:
+		testo = "Hai già segnalato questo giocatore."
+	var col: VBoxContainer = finestra("Segnalazione", testo)
+	_voce(col, "Chiudi", "go", chiudi_finestra)
+
+
+func _voce(col: VBoxContainer, testo: String, stile: String, azione: Callable) -> void:
+	var b: Button = TemaPixel.pulsante(testo, stile)
+	b.custom_minimum_size.y = 44   # un tocco comodo anche con il pollice (Apple HIG: 44 punti)
+	b.pressed.connect(azione)
+	col.add_child(b)
 
 
 func _badge(id: int, lato: int) -> TextureRect:

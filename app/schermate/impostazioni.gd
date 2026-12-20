@@ -167,6 +167,10 @@ func _generale(blocchi: HBoxContainer) -> void:
 	_interruttore(lingua, "suggerimenti", "Suggerimenti", "Fumetti alla prima visita e consigli nelle prime partite", "Spenti: riaccendendoli si rivedono tutti")
 	var privacy: VBoxContainer = blocco(blocchi, "Privacy", 1.0)
 	_interruttore(privacy, "statistiche", "Statistiche facoltative", "Conteggi giornalieri con ID tecnico separato", "Spente: non viene inviato niente")
+	var regole := TemaPixel.pulsante("Privacy e regole", "sec")
+	regole.name = "privacy_regole"
+	regole.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/informativa.tscn"))
+	privacy.add_child(regole)
 	var profilo: Dictionary = UtApp.online.profilo_per_premi()
 	if not profilo.is_empty():
 		var elimina := TemaPixel.pulsante("Elimina profilo online", "pericolo")
@@ -367,9 +371,9 @@ func _invia_eliminazione(id: String) -> void:
 	_mostra()
 	var testo: String = "Richiesta non confermata. Controlla la connessione e riprova."
 	if esito == "richiesta":
-		testo = "Richiesta ricevuta. Il profilo è scollegato. Il team completerà la cancellazione dal server."
+		testo = "Richiesta ricevuta. Il profilo è scollegato e la cancellazione dal server si completa entro 30 giorni."
 	elif esito == "locale":
-		testo = "Richiesta ricevuta. Per rimuovere i dati di accesso rimasti sul dispositivo, contatta l’assistenza."
+		testo = "Richiesta ricevuta. I dati di accesso rimasti sul dispositivo si tolgono disinstallando il gioco."
 	var col := finestra("Elimina profilo online", testo)
 	var chiudi := TemaPixel.pulsante("Chiudi", "go")
 	chiudi.pressed.connect(chiudi_finestra)

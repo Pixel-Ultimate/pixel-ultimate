@@ -7,6 +7,10 @@ extends RefCounted
 ## Le chiamate di rete si fanno con `await` e ritornano un esito {ok, ...}; un errore porta con se' l'esito di Firebase (`e`), che `messaggio_errore` trasforma in una frase per il giocatore.
 ## Il badge del mese chiuso passa dal gancio `dai_badge` (Riconoscimenti: arrivano con la carriera completa); senza, la stagione si chiude lo stesso.
 
+## I motivi di una segnalazione (come nelle regole di Firebase) e la forma di un id valido.
+const MOTIVI_SEGNALAZIONE: PackedStringArray = ["o", "i", "a"]
+static var _ID_VALIDO: RegEx = RegEx.create_from_string("^[a-zA-Z0-9_-]{1,128}$")
+
 const KEY_REAL: String = ArchivioUt.PROFILO
 const KEY_EROI: String = ArchivioUt.PROFILO_EROI
 const KEY_OBIETTIVI: String = ArchivioUt.OBIETTIVI
@@ -341,6 +345,18 @@ func sincronizza(ut: Dictionary) -> Dictionary:
 		return {"ok": true, "pk": pk})
 
 
+## Solo app (docs/GOOGLE-PLAY.md): segnala a chi gestisce il gioco il nome di un altro giocatore. `motivo`: «o» offensivo, «i» finge di essere altri o il gioco, «a» altro.
+## Una sola segnalazione per giocatore: la seconda il server la rifiuta e qui diventa {ok: true, gia: true}. Si legge solo da chi gestisce (regole di Firebase: `ut/reports`).
+func segnala(id: String, nome: String, motivo: String) -> Dictionary:
+	if p.is_empty() or id == "" or id == str(p["id"]) or not MOTIVI_SEGNALAZIONE.has(motivo) or not _ID_VALIDO.search(id):
+		return {"ok": false, "e": {"locale": true}}
+	var nome_ripulito: String = ClassificaUt.uto_name(nome, 20)
+	var e: Dictionary = await _db("PUT", "ut/reports/%s/%s" % [str(p["id"]).uri_encode(), id.uri_encode()], {"n": nome_ripulito if nome_ripulito != "" else "?", "r": motivo, "at": {".sv": "timestamp"}})
+	if not e["ok"] and Firebase.negato(e) and not Firebase.accesso_perso(e):
+		return {"ok": true, "gia": true}
+	return {"ok": e["ok"], "gia": false, "e": e}
+
+
 ## PWA: uoFindOpp(current). Cerca l'avversario: prima chi ha punti vicini, poi la finestra si allarga; infine il piu' vicino tra gli ultimi arrivati. `corrente`: false se la ricerca e' stata annullata. {ok, opp} (opp = null: nessuno).
 func trova_avversario(corrente: Callable, rng: Rng) -> Dictionary:
 	var root: String = radice()
@@ -354,7 +370,7 @@ func trova_avversario(corrente: Callable, rng: Rng) -> Dictionary:
 			visti[r["id"]] = r
 		if not corrente.call():
 			return {"ok": true, "opp": null}
-		var o: Variant = ClassificaUt.uto_pick_opp(visti.values(), profilo["id"], int(profilo["p"]), str(profilo["last"]), rng, str(profilo["name"]))
+		var o: Variant = ClassificaUt.uto_pick_opp(GiocatoriNascosti.senza(visti.values()), profilo["id"], int(profilo["p"]), str(profilo["last"]), rng, str(profilo["name"]))
 		if o != null:
 			return {"ok": true, "opp": o}
 	var e2: Dictionary = await _db("GET", root + "/players", null, "orderBy=%22p%22&limitToLast=40")   # nessuno vicino: il piu' vicino tra gli ultimi arrivati in classifica
@@ -364,7 +380,7 @@ func trova_avversario(corrente: Callable, rng: Rng) -> Dictionary:
 		visti[r["id"]] = r
 	if not corrente.call():
 		return {"ok": true, "opp": null}
-	return {"ok": true, "opp": ClassificaUt.uto_pick_opp(visti.values(), profilo["id"], int(profilo["p"]), str(profilo["last"]), rng, str(profilo["name"]))}
+	return {"ok": true, "opp": ClassificaUt.uto_pick_opp(GiocatoriNascosti.senza(visti.values()), profilo["id"], int(profilo["p"]), str(profilo["last"]), rng, str(profilo["name"]))}
 
 
 ## PWA: la parte di uoStart che scarica la squadra dell'avversario. {ok, ros} (ros = null: squadra non valida).

@@ -377,3 +377,16 @@ Il prezzo del cartellino cresce più lentamente fino a 82 di overall e il coeffi
 - Il caricamento locale e il ripristino dei tornei verificano l'intero percorso dei vincitori. Nei tornei in corso, un campo `champ` assente si legge come stringa vuota. Nessun cambio di versione del salvataggio.
 - **Livelli di ingrandimento distinti** (`ServizioImpostazioni.ingrandimento`; solo app, PWA `UZ_STEP` invariata): i livelli sopra l'Automatica stanno alla stessa frazione del massimo di quello schermo in cui stanno tra 1 e 1,5 (livello 2 a metà strada, livello 3 al massimo). Su un telefono (massimo circa 1,25-1,28) diventano 1,12 e 1,25 invece di 1,25 e 1,25; da tablet in su (massimo 1,5 o più) restano 1,25 e 1,5. Le schermate non escono mai dallo spazio minimo (`SPAZIO_MINIMO`). **Non fatto**: ingrandire un poco l'Automatica sui telefoni più piccoli (iPhone SE, mini): cambierebbe l'aspetto di partenza per chi non ha toccato niente, e va provato su uno schermo vero prima di deciderlo.
 
+
+## Interfaccia per iPhone e iPad: aree di tocco (20/12/2026)
+
+- **Area sensibile allargata** (`PulsantePixel`, creato solo da `TemaPixel.pulsante`; solo app): l'aspetto e le dimensioni dei pulsanti non cambiano. L'area che risponde al dito arriva a 44×44 punti (Apple Human Interface Guidelines) con un margine invisibile di al più 16 unità per lato. Dove due pulsanti sono vicini, nella striscia di margine risponde solo chi non ha sopra il disegno di un altro pulsante. Le unità si convertono in punti con la scala vera dello schermo (`DisplayServer.screen_get_scale`): su un iPhone SE una unità vale circa 0,8 punti, quindi il margine è più largo.
+- **Limiti noti**: i pochi controlli che non nascono da `TemaPixel.pulsante` (schede e carte toccabili, interruttori) restano con la loro area; sono già grandi, o si valuteranno uno a uno. Sui telefoni più piccoli il tetto di 16 unità può non bastare a 44 punti per i pulsanti più bassi (Pausa 26): si preferisce non coprire il campo.
+
+## Conformità a Google Play: nomi, regole e cancellazione (19/12/2026)
+
+- **Filtro dei nomi online** (`FiltroNomi`, solo app): la PWA accettava qualunque nome ripulito dai soli caratteri speciali (`utoName`). Nell'app il nome della classifica passa prima da un filtro prudente (parolacce e offese in quattro lingue, nomi riservati, indirizzi e telefoni) e dalla conferma delle regole: Google Play tratta i nomi in classifica come contenuti degli utenti. `uto_name` resta identico alla PWA; il filtro sta sopra e non cambia né estrazioni né punteggi.
+- **Messaggi di cancellazione**: il testo dopo «Elimina profilo online» non rimanda più a un'assistenza e dice «entro 30 giorni»; la cancellazione vera la completa il workflow `cancellazioni-firebase.yml` (`docs/GOOGLE-PLAY.md`).
+- **Privacy e regole**: nuova schermata raggiungibile da Impostazioni › Generali › Privacy; nessun cambio di gioco.
+- **Segnalare, nascondere, togliere** (solo app): `UtOnline.segnala`, `GiocatoriNascosti`, regole `ut/reports` in `firebase/database.rules.json`, `firebase/modera.mjs`. Il filtro dei giocatori nascosti agisce prima di `uto_pick_opp`, che resta identico alla PWA: scegliendo tra i candidati rimasti le estrazioni casuali non cambiano per chi non nasconde nessuno.
+
