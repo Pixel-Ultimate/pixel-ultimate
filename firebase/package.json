@@ -7,6 +7,6 @@
   "devDependencies": {"firebase-tools": "^14.0.0", "firebase": "^12.0.0", "@firebase/rules-unit-testing": "^5.0.0"},
   "scripts": {
     "test": "node --test worker.test.mjs moderazione.test.mjs",
-    "emulator": "firebase emulators:exec --project demo-pixel-ultimate --only database 'node --test rules.test.mjs'"
+    "emulator": "firebase emulators:exec --project demo-pixel-ultimate --only database 'node --test --test-concurrency=1 rules.test.mjs rules-risultati.test.mjs'"
   }
 }

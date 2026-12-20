@@ -148,6 +148,8 @@ func _init(d: Dictionary, volto: Control) -> void:
 		scadenza.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sotto.add_child(scadenza)
 		tooltip_text += "\n" + Traduttore.tr_testo("Contratto in scadenza")
+	if str(d["avviso"]) == "ULT":
+		tooltip_text += "\n" + Traduttore.tr_testo("Ultima stagione: si ritira a fine stagione")
 	_contenuto = v
 	v.minimum_size_changed.connect(_misura)
 	_misura()

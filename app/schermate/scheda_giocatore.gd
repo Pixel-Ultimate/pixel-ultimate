@@ -18,7 +18,7 @@ static func carta(sv: StatoCarriera, p: Dictionary) -> CartaGiocatore:
 		avviso = "%s %d" % ["IND" if Js.vero(p.get("abs")) else "INF", inj]
 	elif Js.vero(p.get("hang")):
 		avviso = "−%d%%" % int(Js.arrotonda(float(p["hang"]) * 100.0))
-	elif int(p.get("ret", 0)) == 1:
+	elif Contratti.ultima_stagione(p):
 		avviso = "ULT"
 		grave = false
 	var overall: int = Overall.ovr(p)

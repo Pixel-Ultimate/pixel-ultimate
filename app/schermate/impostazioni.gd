@@ -166,7 +166,7 @@ func _generale(blocchi: HBoxContainer) -> void:
 	_lingua(lingua)
 	_interruttore(lingua, "suggerimenti", "Suggerimenti", "Fumetti alla prima visita e consigli nelle prime partite", "Spenti: riaccendendoli si rivedono tutti")
 	var privacy: VBoxContainer = blocco(blocchi, "Privacy", 1.0)
-	_interruttore(privacy, "statistiche", "Statistiche facoltative", "Conteggi giornalieri con ID tecnico separato", "Spente: non viene inviato niente")
+	_interruttore(privacy, "statistiche", "Statistiche facoltative", "Conteggi giornalieri con ID tecnico separato", "Spente: nessun conteggio inviato. Le sfide online usano comunque la rete")
 	var regole := TemaPixel.pulsante("Privacy e regole", "sec")
 	regole.name = "privacy_regole"
 	regole.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/informativa.tscn"))

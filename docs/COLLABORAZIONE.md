@@ -6,11 +6,11 @@ Il sistema è quello che già funzionava per due persone (rami, pull request, un
 
 ## Primo avvio (una volta sola)
 
-Il repository è <https://github.com/pelandro/pixel-ultimate> (**pubblico**: chiunque può leggerlo, solo i collaboratori invitati possono scriverci).
+Il repository è <https://github.com/Pixel-Ultimate/pixel-ultimate> (**pubblico**: chiunque può leggerlo, solo i collaboratori invitati possono scriverci).
 Chi lo possiede invita gli altri da GitHub: **Settings › Collaborators › Add people** (permesso di scrittura).
 
 ```bash
-git clone https://github.com/pelandro/pixel-ultimate.git
+git clone https://github.com/Pixel-Ultimate/pixel-ultimate.git
 cd pixel-ultimate && npm install
 ```
 
