@@ -108,7 +108,7 @@ static func confronto(a: Dictionary, b: Dictionary, nome_a: String, nome_b: Stri
 		cella.call(nome, TemaPixel.MUTE, false)
 		cella.call(str(x), TemaPixel.INK, true)
 		cella.call(str(y), TemaPixel.INK, true)
-		cella.call("+%d" % d if d > 0 else (str(d) if d < 0 else "="), TemaPixel.GOOD if d > 0 else (TemaPixel.BAD if d < 0 else TemaPixel.MUTE), true)
+		cella.call("+%d" % d if d > 0 else (str(d) if d < 0 else "="), TemaPixel.GOOD if d > 0 else (TemaPixel.BAD_TESTO if d < 0 else TemaPixel.MUTE), true)
 	var testo: Callable = func(nome: String, x: String, y: String) -> void:
 		cella.call(nome, TemaPixel.MUTE, false)
 		cella.call(x, TemaPixel.INK, true)

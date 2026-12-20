@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Testi più leggibili.** Il rosso delle scritte d'errore e d'avviso (contratto in scadenza, infortuni, cassa in rosso, messaggi di errore) è un corallo più chiaro (`BAD_TESTO`, contrasto 5,3:1 sui pannelli invece di 3,6:1); barre, punti e bordi restano del rosso di prima. Dodici scritte di servizio a 13 px (ruolo e stato delle carte, note del Club, della Bacheca, di Partita veloce, degli Eroi) passano a 15 px. Nuova prova che misura il contrasto dei colori del testo (`tests/unita/test_contrasto.gd`).
 - **Google Play: build più robusta.** La build dell'AAB tiene in cache le dipendenze di Gradle e, se l'esportazione fallisce per un limite passeggero di Maven Central (errore 429), la ripete una volta dopo una pausa.
 - **Google Play: numero di versione automatico.** Il workflow di caricamento calcola da solo il version code (1 + il più alto già su Google Play): non serve più scriverlo né tenere il conto dei commit. Funziona da qualsiasi ramo.
 - **Google Play: scelta del canale.** Il workflow di caricamento ora permette di scegliere tra Test interni e Test chiusi - Alpha (`traccia`); la produzione resta esclusa.

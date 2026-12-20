@@ -323,7 +323,7 @@ func _mostra_altro() -> void:
 		col.add_child(_interruttore("stadio_oro", "Acceso" if acceso else "Spento", acceso, func() -> void: PremiApp.accendi_stadio(not acceso)))
 	else:
 		col.add_child(TemaPixel.etichetta("Per i sostenitori", 14, TemaPixel.MUTE))
-	var nota_campo: Label = TemaPixel.etichetta("In carriera, al posto del campo di livello 6", 13, TemaPixel.MUTE)
+	var nota_campo: Label = TemaPixel.etichetta("In carriera, al posto del campo di livello 6", 15, TemaPixel.MUTE)
 	nota_campo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(nota_campo)
 	riga.add_child(col)

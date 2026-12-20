@@ -88,7 +88,7 @@ static func girone(sv: StatoCarriera, col: Container, N: Dictionary, p: int) -> 
 	var pl: Array = N["pools"][p]
 	var tab: Dictionary = N["tabs"][p]
 	titolo(col, "Girone %s" % StagioneUsa.US_POOL[p])
-	col.add_child(tabella(sv, TabelleUsa.ranking(tab, pl), tab, [TemaPixel.GOOD, TemaPixel.ACCENT, TemaPixel.ACCENT, TemaPixel.BAD]))
+	col.add_child(tabella(sv, TabelleUsa.ranking(tab, pl), tab, [TemaPixel.GOOD, TemaPixel.ACCENT, TemaPixel.ACCENT, TemaPixel.BAD_TESTO]))
 	for turno in N["pg"][p]:
 		for m in turno:
 			partita(sv, col, m)
@@ -329,7 +329,7 @@ static func ranking(sv: StatoCarriera) -> Control:
 		var da_giornata: int = int(pl[n]) - (i + 1) if pl is Dictionary and Js.vero(pl.get(n)) else 0
 		var celle: Array = [[str(StagioneUsa.conf_of(n)), c], [str(int(Js.arrotonda(float(U["pr"][n])))), c]]
 		for d in [da_giornata, da_inizio]:
-			celle.append([("▲%d" % d) if d > 0 else (("▼%d" % -d) if d < 0 else "–"), TemaPixel.GOOD if d > 0 else (TemaPixel.BAD if d < 0 else c)])
+			celle.append([("▲%d" % d) if d > 0 else (("▼%d" % -d) if d < 0 else "–"), TemaPixel.GOOD if d > 0 else (TemaPixel.BAD_TESTO if d < 0 else c)])
 		g.riga_ranking(i + 1, n, c, celle, n == sv.team)
 	return col
 

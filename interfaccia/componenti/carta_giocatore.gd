@@ -138,7 +138,7 @@ func _init(d: Dictionary, volto: Control) -> void:
 	sotto.add_child(_tasto_linea("ATT", "lineO", "Attacco", d["attacco"]))
 	sotto.add_child(_tasto_linea("DIF", "lineD", "Difesa", d["difesa"]))
 	if str(d["avviso"]) != "":
-		var nota := TemaPixel.etichetta(str(d["avviso"]), 13, TemaPixel.BAD if d["grave"] else TemaPixel.INTESTAZIONE)
+		var nota := TemaPixel.etichetta(str(d["avviso"]), 15, TemaPixel.BAD_TESTO if d["grave"] else TemaPixel.INTESTAZIONE)
 		nota.name = "avviso"
 		nota.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sotto.add_child(nota)

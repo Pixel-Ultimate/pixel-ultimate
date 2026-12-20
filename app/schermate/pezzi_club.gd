@@ -92,7 +92,7 @@ static func striscia_sponsor(nome: String) -> Control:
 	testi.add_child(n)
 	if str(m.get("sl", "")) != "":
 		var sl: Label = valore(str(m["sl"]))
-		sl.add_theme_font_size_override("font_size", 13)
+		sl.add_theme_font_size_override("font_size", 15)
 		sl.add_theme_color_override("font_color", Color(str(m["ac"])))
 		testi.add_child(sl)
 	return p
