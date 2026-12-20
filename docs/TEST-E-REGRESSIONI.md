@@ -24,16 +24,24 @@ Nuova verifica automatica: `.github/workflows/firebase.yml` esegue `npm test` e 
 
 Strumento nuovo (solo misura, non cambia il gioco): `tools/diagnostica/simula-bilanciamento.gd` e `tools/diagnostica/riassumi-bilanciamento.js`.
 Metodo: partita veloce a 5 mete, senza grafica; il **lato 0** è una rosa di forza 62 pilotata dall'IA di base (non da una persona); il **lato 1** è la rivale della forza indicata con il bonus del livello
-(Medio +2, Estrema +6: `Punto.DIFF_PLUS`); 100 partite per scenario, semi 1000-1049 e 1050-1099 (ripetibili), chi riceve alterna. Tutte le 600 partite sono finite (nessun blocco, nessuna posizione non valida).
+(Medio +2, Estrema +6: `Punto.DIFF_PLUS`); 100 partite per scenario, semi 1000-1049 e 1050-1099 (ripetibili), chi riceve alterna. Tutte le partite sono finite (nessun blocco, nessuna posizione non valida).
 
 | Forza rivale | Livello | Partite | Finite | Vince lato 0 | Vince lato 1 | Punti lato 0 | Punti lato 1 | Durata mediana (s) |
 |---|---|---|---|---|---|---|---|---|
+| 50 | Facile | 100 | 100 | 99 (99%) | 1 (1%) | 4.98 | 0.68 | 166 |
 | 50 | Medio | 100 | 100 | 92 (92%) | 8 (8%) | 4.86 | 1.58 | 207 |
+| 50 | Difficile | 100 | 100 | 73 (73%) | 27 (27%) | 4.42 | 2.89 | 272 |
 | 50 | Estrema | 100 | 100 | 67 (67%) | 33 (33%) | 4.22 | 3.17 | 262 |
+| 62 | Facile | 100 | 100 | 50 (50%) | 50 (50%) | 3.83 | 3.63 | 229 |
 | 62 | Medio | 100 | 100 | 21 (21%) | 79 (79%) | 2.58 | 4.48 | 218 |
+| 62 | Difficile | 100 | 100 | 8 (8%) | 92 (92%) | 1.89 | 4.87 | 207 |
 | 62 | Estrema | 100 | 100 | 5 (5%) | 95 (95%) | 1.49 | 4.85 | 188 |
+| 74 | Facile | 100 | 100 | 0 (0%) | 100 (100%) | 0.69 | 5.00 | 168 |
 | 74 | Medio | 100 | 100 | 0 (0%) | 100 (100%) | 0.35 | 5.00 | 142 |
+| 74 | Difficile | 100 | 100 | 0 (0%) | 100 (100%) | 0.40 | 5.00 | 139 |
 | 74 | Estrema | 100 | 100 | 0 (0%) | 100 (100%) | 0.33 | 5.00 | 135 |
+
+*(20/12/2026: aggiunti i livelli Facile e Difficile, stessi semi 1000-1099; tutte le 1200 partite sono finite, nessun blocco, nessuna posizione non valida. Con forze uguali (62 contro 62) la curva scende regolare: 50% Facile, 21% Medio, 8% Difficile, 5% Estrema; nessuna anomalia, nessun cambio proposto. Il lato 0 resta un'IA di base, non una persona.)*
 
 **Che cosa dice e che cosa no.** Conferma il dato del rapporto (con rivale 74 il lato 0 non vince mai) con un campione vero invece di 8 partite. Ma attenzione:
 - il lato 0 è un'IA di base, **non un giocatore**: l'esito di una persona (che schiva, sceglie il lancio, usa i poteri) è molto diverso e non si misura così;

@@ -11,9 +11,9 @@ nessun intervento sulle aree escluse (Firebase, privacy, account, firma, store: 
 | P1-P4 | Quattro segnalazioni dell'utente (sotto) | P1, P2, P3 corretti; P4 non riprodotto (indurimento + prova) |
 | F2 | Bug, stabilità, input, salvataggi | prova di uscita/ripresa fatta; diagnosi partite con invarianti, salvataggi su copie: da fare |
 | F3 | Caricamenti, fluidità, memoria | da fare |
-| F4 | Tocco, impaginazione, accessibilità, lingue | da fare |
-| F5 | Gameplay, IA, bilanciamento (solo proposte) | simulazioni in corso (livelli Facile ed Difficile, tre forze) |
-| F6 | Carriera e Ultimate Team locale | da fare |
+| F4 | Tocco, impaginazione, accessibilità, lingue | test del tocco vero fatto; 12 risoluzioni, contrasto, lingue: da fare |
+| F5 | Gameplay, IA, bilanciamento (solo proposte) | simulazioni dei quattro livelli fatte (1200 partite), nessuna proposta di cambio |
+| F6 | Carriera e Ultimate Team locale | 12 stagioni di seguito senza errori (Dinamica ed Estrema); Ultimate Team: da fare |
 | F7 | Strumenti e CI | anteprima UT corretta; esito dei test separato in test, chiusura, risorse (modalità rigorosa); benchmark da fare |
 | F8 | Collaudo completo | da fare |
 
@@ -61,6 +61,22 @@ Classificazioni usate: GIÀ RISOLTO · VERIFICATO E FUNZIONANTE · CORRETTO E VE
 
 - **Strumenti** (F7): `tools/grafica/anteprima-ut.gd` ora accetta le regole del nome («Accetto») e arriva in fondo (12 immagini, prima si fermava con un errore su `fresh`); `tools/esito-godot.js` separa test, chiusura, risorse residue ed errori e ha la modalità rigorosa (`node tools/test.js --rigoroso`, o `PIXEL_ESITO_RIGOROSO=1`): con Godot 4.7.2 la chiusura cade quasi sempre per un difetto noto del motore, quindi non è la predefinita e non si attiva in CI finché il difetto non c'è più; `--file=` in `tests/esegui.gd` per lanciare solo alcuni file di test.
 - **Nomi coerenti**: gli strumenti di bilanciamento e `docs/TEST-E-REGRESSIONI.md` dicevano «Normale»; nel gioco il livello si chiama «Medio». Allineati.
+
+## F4 · Il tocco vero attraverso la finestra — VERIFICATO E FUNZIONANTE
+Il test delle aree di tocco (`test_aree_tocco`) chiama `_has_point` a mano e non vede come Godot sceglie fra controlli sovrapposti. Nuovo `tests/integrazione/test_tocco_vero.gd`: su Menu principale, Partita veloce, Impostazioni e Torneo, a 844×390, 667×375 e 1194×834, spinge un vero movimento del mouse in una finestra virtuale e guarda quale controllo lo riceve:
+1. ogni punto dentro il disegno di un pulsante (centro e quattro angoli interni) raggiunge quel pulsante;
+2. su una griglia di punti ogni 6 unità, un pulsante preso per la sua area allargata non toglie mai il punto a un altro pulsante che lo contiene.
+36 controlli superati. Per sapere che la prova vede il difetto si è tolta a mano la regola «non rubare il tocco ai vicini»: i controlli superati scendono da 36 a 14 (poi ripristinata). La parte di pulsante fuori schermo o sotto il bordo di un'area scorrevole non si conta (si scorre). Non coperto: le altre schermate (Carriera, Ultimate Team), il tocco con più dita, la partita.
+
+## F5 · Bilanciamento — VERIFICATO E FUNZIONANTE · nessun cambio, nessuna proposta
+Aggiunti i livelli Facile e Difficile alla tabella di `docs/TEST-E-REGRESSIONI.md` (100 partite per scenario, semi ripetibili): con forze uguali (62 contro 62) il lato 0 vince il 50% a Facile, 21% a Medio, 8% a Difficile, 5% a Estrema; con rivale 74 non vince mai a nessun livello. La curva è regolare e nessuna partita si blocca. Il lato 0 è un'IA di base, non una persona: il bilanciamento vero richiede partite di tester. Il nome del livello negli strumenti era «Normale», nel gioco è «Medio»: allineato.
+
+## F6 · Carriera lunga — VERIFICATO E FUNZIONANTE
+Nuovo `tools/diagnostica/carriera-lunga.gd` (solo misura): gioca N stagioni di fila «simulate» con EUCF, mercato e offerte, controlla a ogni stagione che si chiuda, che la nuova parta, rosa tra 7 e 40, età plausibili, valori finiti e che il salvataggio ricodificato e riaperto sia uguale. 12 stagioni di fila con Mooncatchers in Dinamica ed Estrema (seme 401): 0 errori. Osservazioni, non errori:
+- la rosa passa da 27 a 19 e poi resta a 14 giocatori perché la carriera simulata non rinnova né compra nessuno; la forza scende da 89 a circa 71 in dodici stagioni (circa −1,5 a stagione): è l'effetto dell'età senza un allenatore che gestisca la squadra, non un difetto;
+- il salvataggio passa da 391 KB (stagione 1) a 912 KB (stagione 12), crescita che rallenta (da +70 a +15 KB a stagione): nessuna crescita fuori controllo;
+- una stagione simulata dura 1,1-2,5 s su questa macchina.
+Non coperto: la differenza fra partita giocata e simulata, gli altri campionati nello stesso strumento (si cambia con `--club=`), Ultimate Team locale (pacchetti, acquisti).
 
 ## Interventi rinviati alla fase Firebase e Privacy
 
