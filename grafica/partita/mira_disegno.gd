@@ -244,12 +244,50 @@ func draw_sprint(g: StatoPartita) -> void:
 			p.px(xx if sg > 0 else xx - 6, yy, 6, 1, "#ffffff")
 
 
-## PWA: timingRing(x,y,R,R0,col,done).
-func timing_ring(x: float, y: float, r: float, r0: float, col: String, done: bool) -> void:
+## Segni a pixel dell'esito del tempismo (ACCESSIBILITA' iOS: il colore da solo non basta a chi non distingue verde, giallo e rosso).
+## Perfetto = spunta, buono = trattino, mancato = croce. Righe di 5 colonne: "X" e' un pixel pieno.
+const SEGNI_ESITO: Dictionary = {
+	"green": ["....X", "...X.", "X.X..", ".X..."],
+	"yellow": ["XXXXX", "XXXXX"],
+	"red": ["X...X", ".X.X.", "..X..", ".X.X.", "X...X"],
+}
+const SEGNO_CELLA: int = 3   # lato di un pixel del segno, in pixel di gioco (leggibile accanto a un anello spesso 3)
+
+
+## Esito del tempismo come nome del colore: "green", "yellow" o "red" (stesse soglie con cui si sceglie il colore dell'anello).
+static func esito_da_qualita(qu: float) -> String:
+	return "green" if qu >= 0.6 else ("yellow" if qu >= 0.25 else "red")
+
+
+## Disegna il segno dell'esito sopra l'anello: bordo scuro come il resto del disegno, poi il colore.
+func draw_segno_esito(x: float, y: float, esito: String, col: String) -> void:
+	var righe: Array = SEGNI_ESITO.get(esito, [])
+	if righe.is_empty():
+		return
+	var larghezza: int = (righe[0] as String).length() * SEGNO_CELLA
+	var x0: float = x - larghezza * 0.5
+	var y0: float = y - SEGNO_CELLA * righe.size() * 0.5
+	for passo in 2:
+		for j in righe.size():
+			var riga: String = righe[j]
+			for i in riga.length():
+				if riga[i] != "X":
+					continue
+				if passo == 0:
+					p.px(x0 + i * SEGNO_CELLA - 1, y0 + j * SEGNO_CELLA - 1, SEGNO_CELLA + 2, SEGNO_CELLA + 2, Pittore.OUT)
+				else:
+					p.px(x0 + i * SEGNO_CELLA, y0 + j * SEGNO_CELLA, SEGNO_CELLA, SEGNO_CELLA, col)
+
+
+## PWA: timingRing(x,y,R,R0,col,done). Con `esito` ("green", "yellow", "red") a cerchio concluso aggiunge il segno a pixel sopra l'anello:
+## e' l'unica differenza dalla PWA (docs/DIFFERENZE-NOTE.md); anelli, tempi e fotogrammi restano identici.
+func timing_ring(x: float, y: float, r: float, r0: float, col: String, done: bool, esito: String = "") -> void:
 	p.pring(x, y, r0, r0, Pittore.OUT, 3)
 	p.pring(x, y, r0, r0, "#d9ecc8", 1, 2)
 	p.pring(x, y, r, r, Pittore.OUT, 5 if done else 4)
 	p.pring(x, y, r, r, col, 3 if done else 2)
+	if done and esito != "":
+		draw_segno_esito(x, y - r - 9, esito, col)
 
 
 ## PWA: drawDiveWin(). Tuffo difensivo a tempo: velo scuro del rallentatore e cerchio che si stringe sul difensore.
@@ -269,7 +307,7 @@ func draw_dive_win(g: StatoPartita) -> void:
 	if w["done"]:
 		col = _c("green") if w["color"] == "green" else (_c("gold") if w["color"] == "yellow" else _c("red"))
 	var presa := _centro(q)
-	timing_ring(presa.x, presa.y - 10, r0 + 2 if w["done"] else _ri(r0 * (1.0 + 2.2 * k)), r0, col, w["done"])
+	timing_ring(presa.x, presa.y - 10, r0 + 2 if w["done"] else _ri(r0 * (1.0 + 2.2 * k)), r0, col, w["done"], str(w["color"]) if w["done"] else "")
 
 
 ## PWA: drawHb(). Handblock a tempo (difesa manuale): il cerchio sul tuo marcatore.
@@ -298,11 +336,12 @@ func draw_hb(s: MatchSim) -> void:
 		var k: float = clampf((w["remain"] - 0.12) / (w["tot"] - 0.12), 0.0, 1.0)
 		var r: int = _ri(r0 * (1.0 + 1.8 * k))
 		var qu: float = w["qual"]
-		var col: String = (_c("green") if qu >= 0.6 else (_c("gold") if qu >= 0.25 else _c("red"))) if w["done"] else "#ffffff"
+		var esito: String = esito_da_qualita(qu)
+		var col: String = (_c("green") if esito == "green" else (_c("gold") if esito == "yellow" else _c("red"))) if w["done"] else "#ffffff"
 		if g.opt.get("difesa_torneo", false) and not w["done"]:
 			col = "#ff6767"
 		var blocco := _centro(q)
-		timing_ring(blocco.x, blocco.y - 10, r, r0, col, w["done"])
+		timing_ring(blocco.x, blocco.y - 10, r, r0, col, w["done"], esito if w["done"] else "")
 	elif s.ia_def.anticipo_pronto():
 		var d: Vector2 = s.ia_def.direzione_anticipo().normalized()
 		var controllato := _centro(g.ctrl)

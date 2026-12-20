@@ -376,6 +376,11 @@ Il prezzo del cartellino cresce più lentamente fino a 82 di overall e il coeffi
 - Durante una scena a tempo, se l'app perde il fuoco, si ferma fino a «Riprendi». Impostazioni e partita riservano alla leva e al cambio del difensore lo stesso spazio. Su telefono si preparano poche figure del pubblico alla volta prima del duello.
 - Il caricamento locale e il ripristino dei tornei verificano l'intero percorso dei vincitori. Nei tornei in corso, un campo `champ` assente si legge come stringa vuota. Nessun cambio di versione del salvataggio.
 
+## Segno oltre il colore nell'anello del tempismo (20/12/2026)
+
+- **Spunta, trattino, croce** (`MiraDisegno.timing_ring`, `draw_segno_esito`, `SEGNI_ESITO`; solo app): a cerchio concluso, l'anello del tuffo e dell'handblock porta sopra di sé un piccolo segno a pixel dello stesso colore con il bordo scuro: spunta per «perfetto» (verde), trattino per «buono» (giallo), croce per «mancato» (rosso). Prima l'esito si leggeva solo dal colore (HIG: non affidarsi al solo colore). Soglie, tempi, colori, fotogrammi e fisica non cambiano; le chiamate di disegno dell'anello restano le stesse e il segno si aggiunge in coda, solo a cerchio concluso. Prova: `tests/unita/test_segno_tempismo.gd`.
+- **Non fatto**: lo stesso segno sulle barre del pull a tempo e sulle barre del salto (il pull ha già un'etichetta di testo accanto al bersaglio; le barre del salto sono divise in zone di posizione e larghezza diverse, ma il colore resta il solo segno della zona). Si valuterà se i tester non distinguono le zone.
+
 ## Interfaccia per iPhone e iPad: contrasto e testi piccoli (20/12/2026)
 
 - **Rosso per le scritte** (`TemaPixel.BAD_TESTO`, `#ffa3a6`; solo app): `BAD` (`#ff6b70`) misura 3,6:1 sul pannello e 2,7:1 sullo sfondo, sotto i 4,5:1 consigliati per il testo. Le scritte rosse (avvisi della Rosa e delle schede, cassa in rosso, errori, contratti in scadenza, tipo «Infortunio» e «Dirigenza» nella Posta) usano la versione chiara, 5,3:1 sul pannello. Barre, punti di legenda, bordi e il marcatore dell'avversaria in Partita veloce restano del rosso di prima, dove il colore serve a risaltare e non a essere letto. Non cambia nient'altro della palette.
