@@ -847,6 +847,13 @@
   "Scudetto Mixed": ["Mixed Italian title", "Titre d’Italie Mixte", "Mixed-Meistertitel"],
   "Vinci lo scudetto in Serie A Mixed": ["Win the title in Serie A Mixed", "Gagne le titre en Serie A Mixte", "Gewinne den Meistertitel in der Serie A Mixed"],
   "Scudetti Mixed": ["Mixed titles", "Titres Mixte", "Mixed-Meistertitel"]
+,
+  "Pacchetto iniziale": ["Starter pack", "Paquet de départ", "Starter-Pack"],
+  "indossato": ["worn", "porté", "angelegt"],
+  "equipaggia": ["equip", "équiper", "anlegen"],
+  "comune": ["common", "commun", "gewöhnlich"],
+  "raro": ["rare", "rare", "selten"],
+  "epico": ["epic", "épique", "episch"]
  },
  "modelli": [
     ["Preparazione · {0}", "Training · {0}", "Préparation · {0}", "Vorbereitung · {0}"],
@@ -1132,6 +1139,18 @@
   ["La rosa era corta: {#0} ragazzi dal vivaio entrano in squadra.", "The roster was short: {0} academy players join the team.", "L’effectif était trop court : {0} jeunes du centre de formation rejoignent l’équipe.", "Der Kader war zu klein: {0} Nachwuchsspieler kommen ins Team."],
   ["La rosa era corta: {#0} ragazzo dal vivaio entra in squadra.", "The roster was short: {0} academy player joins the team.", "L’effectif était trop court : {0} jeune du centre de formation rejoint l’équipe.", "Der Kader war zu klein: {0} Nachwuchsspieler kommt ins Team."],
   ["Partita {#0} di {#1}", "Match {0} of {1}", "Match {0} sur {1}", "Spiel {0} von {1}"],
-  ["Partita {#0}", "Match {0}", "Match {0}", "Spiel {0}"]
+  ["Partita {#0}", "Match {0}", "Match {0}", "Spiel {0}"],
+  ["+{#0} Scatto", "+{0} Sprint", "+{0} Sprint", "+{0} Sprint"],
+  ["Scatto +{#0}", "Sprint +{0}", "Sprint +{0}", "Sprint +{0}"],
+  ["+{#0} Resistenza", "+{0} Stamina", "+{0} Endurance", "+{0} Ausdauer"],
+  ["Resistenza +{#0}", "Stamina +{0}", "Endurance +{0}", "Ausdauer +{0}"],
+  ["+{#0} Visione", "+{0} Vision", "+{0} Vision", "+{0} Übersicht"],
+  ["Visione +{#0}", "Vision +{0}", "Vision +{0}", "Übersicht +{0}"],
+  ["+{#0} Lancio", "+{0} Throw", "+{0} Lancer", "+{0} Wurf"],
+  ["Lancio +{#0}", "Throw +{0}", "Lancer +{0}", "Wurf +{0}"],
+  ["+{#0} Sparo", "+{0} Huck", "+{0} Huck", "+{0} Huck"],
+  ["Sparo +{#0}", "Huck +{0}", "Huck +{0}", "Huck +{0}"],
+  ["+{#0} Salto", "+{0} Jump", "+{0} Saut", "+{0} Sprung"],
+  ["Salto +{#0}", "Jump +{0}", "Saut +{0}", "Sprung +{0}"]
  ]
 }

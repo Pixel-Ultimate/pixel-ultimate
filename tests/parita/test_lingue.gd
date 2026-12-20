@@ -89,3 +89,27 @@ func test_nomi_e_messaggi() -> void:
 		var testo: String = Traduttore.campo("assist Basso")
 		ok("%s: il nome di chi ha fatto l’assist resta invariato" % codice, testo.ends_with("Basso") and testo != "assist Basso", testo)
 	ServizioLingua.applica(prima)
+
+
+## Ultimate Team: nome del primo pacchetto e accessori dell'equipaggiamento (statistica e rarità). Nella PWA restavano in italiano: «iniziale pack», «+3 Lancio».
+func test_pacchetti_e_equipaggiamento() -> void:
+	var prima: String = Traduttore.lingua
+	for codice in ["en", "fr", "de"]:
+		ServizioLingua.applica(codice)
+		var errori: Array[String] = []
+		for it in EquipaggiamentoUt.EQ_ITEMS:
+			var nome: String = Overall.LBL[it["st"]]
+			var attesa: String = Traduttore.tr_testo(nome)
+			for frase in ["+%d %s" % [int(EquipaggiamentoUt.EQ_PLUS[1]), nome], "%s +%d" % [nome, int(EquipaggiamentoUt.EQ_PLUS[2])], "Bonus a tutta la squadra: %s +3 · Salto +6" % nome]:
+				var tradotta: String = Traduttore.tr_testo(frase)
+				if tradotta.contains(nome) or not tradotta.contains(attesa):
+					errori.append(tradotta)
+		for r in EquipaggiamentoUt.EQ_RAR:
+			var frase: String = "Scarpini %s: +3 Scatto a tutta la squadra." % str(r[0]).to_lower()
+			if Traduttore.tr_testo(frase).contains(str(r[0]).to_lower()):
+				errori.append(Traduttore.tr_testo(frase))
+		for frase in ["+3 · indossato", "+3 · equipaggia", "Pacchetto iniziale"]:
+			if Traduttore.tr_testo(frase).contains(frase.split(" ")[-1]):
+				errori.append(Traduttore.tr_testo(frase))
+		ok("%s: pacchetto iniziale e accessori tradotti" % codice, errori.is_empty(), str(errori.slice(0, 3)))
+	ServizioLingua.applica(prima)
