@@ -85,6 +85,10 @@ Nuovo `tools/diagnostica/carriera-lunga.gd` (solo misura): gioca N stagioni di f
 - una stagione simulata dura 1,1-2,5 s su questa macchina.
 Non coperto: la differenza fra partita giocata e simulata, gli altri campionati nello stesso strumento (si cambia con `--club=`), Ultimate Team locale (pacchetti, acquisti).
 
+## Consegna per gli store (richiesta del 20/12/2026, area privacy aperta su richiesta esplicita)
+Confronto del documento «Consegna per gli store» con il gioco: quasi tutto c'era già (pagine del sito raggiungibili senza accesso, nome in classifica e segnalazione, statistiche spente in partenza con revoca che riparte alla riapertura, eliminazione con due conferme, solo HTTPS, Android senza AD_ID).
+Fatto su richiesta: dati raccolti nel manifesto iOS (`export_presets.cfg`, tabella in `docs/PRIVACY-E-DATI.md`), pagine del sito in italiano per chi gioca in italiano (`Legale.nella_lingua`), pulsante «Assistenza sul sito» in «Privacy e regole». CORRETTO E VERIFICATO con `test_legale` (manifesto, lingue, pulsanti) e `test_impaginazione`; il manifesto esportato va controllato su Mac (riepilogo di `ios.yml`).
+
 ## Interventi rinviati alla fase Firebase e Privacy
 
 Nessuno finora. (Le prove di Ultimate Team online usano solo il database simulato dei test.)
