@@ -20,11 +20,6 @@ on:
         description: "Firma con il profilo App Store e CARICA la build su TestFlight (solo da main; servono profilo App Store e chiave App Store Connect nei Secret). Ha la precedenza su «firma»"
         type: boolean
         default: false
-      xcode:
-        description: "Versione di Xcode. 26 = come finora (computer macos-15). 27 = SDK iOS 27, richiesto da Apple dal 04/2027 (computer xcode-27, solo Apple Silicon): provalo PRIMA senza TestFlight"
-        type: choice
-        options: ["26", "27"]
-        default: "26"
       numero_build:
         description: "Numero di build (vuoto = numero di commit di main, lo stesso che usa Android). Scrivilo solo per forzarlo e metti lo STESSO numero in version_code del workflow Android"
         type: string
@@ -38,13 +33,14 @@ jobs:
   ios:
     if: github.event_name == 'workflow_dispatch' && github.ref_type == 'branch'
     name: iOS
-    # Xcode 26 (predefinito): immagine macos-15. Xcode 27: immagine «xcode-27» di GitHub (macOS 27, solo arm64). Apple vuole l'SDK iOS 27 dal 04/2027 (avviso ITMS-90725)
-    runs-on: ${{ inputs.xcode == '27' && 'xcode-27' || 'macos-15' }}
+    # Immagine «xcode-27» di GitHub (macOS 27, solo Apple Silicon): Apple vuole l'SDK iOS 27 per i caricamenti dal 04/2027 (avviso ITMS-90725, build 345).
+    # Fino al 20/12/2026 il workflow usava macos-15 con Xcode 26: se Godot non compilasse con l'SDK 27 si torna a quella riga (vedi docs/BUILD-IOS.md).
+    runs-on: xcode-27
     timeout-minutes: 60
     env:
       FIRMA: ${{ (inputs.firma || inputs.testflight) && 'si' || 'no' }}
       TESTFLIGHT: ${{ inputs.testflight && 'si' || 'no' }}
-      XCODE_VERSIONE: ${{ inputs.xcode || '26' }}
+      XCODE_VERSIONE: "27"
     steps:
       - name: TestFlight solo da main
         if: env.TESTFLIGHT == 'si' && github.ref != 'refs/heads/main'
@@ -131,7 +127,7 @@ jobs:
           echo "IOS_IDENTITA_FIRMA=${IDENTITA:-Apple Distribution}" >> "$GITHUB_ENV"
           echo "Profilo: $NOME ($UUID)"
           security find-identity -v -p codesigning "$KEYCHAIN"
-      - name: Xcode scelto (26 o 27; le librerie di Godot 4.7 usano API di iOS 26, quindi mai meno di 26)
+      - name: Xcode 27 (SDK iOS 27, richiesto da Apple dal 04/2027; le librerie di Godot 4.7 usano API di iOS 26, quindi mai meno di 26)
         # Il primo avvio del 07/12/2026 con Xcode 16.4 (SDK iOS 18.5) si e' fermato al collegamento: mancavano _CADynamicRange* e _MTLTensorDomain.
         run: |
           XC=$(ls -d "/Applications/Xcode_${XCODE_VERSIONE}"*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)

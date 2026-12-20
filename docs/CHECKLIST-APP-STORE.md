@@ -8,8 +8,8 @@ Stati: **CONFORME** (provato nel codice o in CI), **DA VERIFICARE SU DISPOSITIVO
 
 | Requisito | Stato | Dettaglio |
 |---|---|---|
-| Build con Xcode 26 e SDK iOS 26 (obbligatorio per i caricamenti dal 28/04/2026, secondo la pagina «Upcoming requirements» di Apple, letta il 20/12/2026) | CONFORME in CI | `ios.yml` seleziona Xcode 26 (le librerie di Godot 4.7 usano API di iOS 26); su `macos-15` |
-| Build con Xcode 27 e SDK iOS 27 (obbligatorio per i caricamenti da **aprile 2027**: avviso ITMS-90725 ricevuto da Apple dopo la build 345, 20/12/2026) | **DA FARE PRIMA DI APRILE 2027** | `ios.yml` ha l'opzione `xcode` (27 = immagine GitHub `xcode-27`, solo Apple Silicon). Da provare con Godot 4.7.2: prima compilazione senza firma, poi TestFlight. Se non compila serve un Godot più recente (decisione di architettura: chiedere) |
+| Build con Xcode 26 e SDK iOS 26 (obbligatorio per i caricamenti dal 28/04/2026, secondo la pagina «Upcoming requirements» di Apple, letta il 20/12/2026) | CONFORME in CI | `ios.yml` selezionava Xcode 26 su `macos-15` fino al 20/12/2026; ora è sostituito dalla riga sotto |
+| Build con Xcode 27 e SDK iOS 27 (obbligatorio per i caricamenti da **aprile 2027**: avviso ITMS-90725 ricevuto da Apple dopo la build 345, 20/12/2026) | **IN CI, DA PROVARE** | `ios.yml` ora usa sempre Xcode 27 (immagine GitHub `xcode-27`, solo Apple Silicon). **Non ancora provato** con Godot 4.7.2: prima compilazione senza firma, poi TestFlight. Se non compila serve un Godot più recente (decisione di architettura: chiedere) |
 | Target minimo di distribuzione iOS 13 o superiore (requisito Apple dal 09/09/2026, stessa pagina) | **DA VERIFICARE SU DISPOSITIVO / MAC** | il valore del progetto è quello del modello di Godot 4.7.2: da leggere nell'`Info.plist` esportato (il rapporto di `ios.yml` stampa le chiavi principali) |
 | Archivio firmato e caricamento su TestFlight | Scritto, **non ancora provato** su GitHub (`docs/BUILD-IOS.md`) | servono variabili e secret del proprietario |
 | Firma, certificato di distribuzione, profilo App Store | **RICHIEDE DECISIONE DEL PROPRIETARIO** | non si creano né si sostituiscono qui |
