@@ -14,7 +14,7 @@ Stati: **CONFORME** (provato nel codice o in CI), **DA VERIFICARE SU DISPOSITIVO
 | Archivio firmato e caricamento su TestFlight | Scritto, **non ancora provato** su GitHub (`docs/BUILD-IOS.md`) | servono variabili e secret del proprietario |
 | Firma, certificato di distribuzione, profilo App Store | **RICHIEDE DECISIONE DEL PROPRIETARIO** | non si creano né si sostituiscono qui |
 | Bundle identifier definitivo e Team ID | **RICHIEDE DECISIONE DEL PROPRIETARIO** | `APP_BUNDLE_ID_IOS`, `APPLE_TEAM_ID`; non modificati |
-| Manifesto della privacy (`PrivacyInfo.xcprivacy`) con le ragioni delle API di sistema | **DA VERIFICARE SU DISPOSITIVO / MAC** | il preset non imposta `privacy/*`; il riepilogo di `ios.yml` ora mostra il file generato (vedi `docs/PRIVACY-E-DATI.md`). Non si sono inventati codici di motivo |
+| Manifesto della privacy (`PrivacyInfo.xcprivacy`) con le ragioni delle API di sistema e i dati raccolti | **DA VERIFICARE SU MAC** | il preset dichiara User ID, Gameplay Content, Other User Content (collegati, App Functionality) e Product Interaction (non collegato, Analytics), nessun tracciamento; ragioni delle API: valori predefiniti di Godot. Il riepilogo di `ios.yml` mostra il file generato (vedi `docs/PRIVACY-E-DATI.md`) |
 | Orientamento, iPhone e iPad, schermate sicure (notch, indicatore Home) | **DA VERIFICARE SU DISPOSITIVO** | `Layout` + rapporto di `Info.plist` in `ios.yml`; impaginazione provata su 15 risoluzioni (`test_impaginazione.gd`) |
 | Icona 1024×1024 senza trasparenza, schermata di avvio | **DA VERIFICARE IN CONSOLE** | `assets/immagini/icona.png`, `avvio.png`; controllare nell'archivio |
 | Nessuna API vietata o SDK di terzi | CONFORME | nessun plugin nativo (`.gdextension`) né SDK nel repository |

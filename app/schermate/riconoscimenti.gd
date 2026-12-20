@@ -223,10 +223,12 @@ func _mostra_campionato() -> void:
 		if l["k"] == scheda:
 			lega = l
 	_blocco(str(lega["name"]), lega["comps"])
-	_blocco("EUCF", Riconoscimenti.eu()["comps"])
+	var con_eucf: bool = RegolePwa.solo_pwa or Riconoscimenti.ha_eucf(scheda)   # i campionati USA non giocano l'EUCF (la PWA lo mostrava sempre)
+	if con_eucf:
+		_blocco("EUCF", Riconoscimenti.eu()["comps"])
 	var c: Dictionary = Riconoscimenti.di_id(scelto) if scelto != "" else {}
 	if c.is_empty():
-		_info.text = "Conta la difficoltà minima della stagione. Sblocchi anche i livelli inferiori e, in EUCF, i gradini inferiori del podio."
+		_info.text = "Conta la difficoltà minima della stagione. Sblocchi anche i livelli inferiori e, in EUCF, i gradini inferiori del podio." if con_eucf else "Conta la difficoltà minima della stagione. Sblocchi anche i livelli inferiori."
 		return
 	var d: String = scelto.get_slice(":", 1)
 	var nome_d: String = Forza.CAR_DIFF[d]["name"]

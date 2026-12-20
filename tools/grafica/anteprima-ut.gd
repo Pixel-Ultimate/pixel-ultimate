@@ -134,6 +134,8 @@ func _initialize() -> void:
 	await _foto("9_real_nome", dove)
 	(sc.find_children("*", "LineEdit", true, false)[0] as LineEdit).text = "Tu"
 	_premi(sc, "Conferma")
+	await process_frame
+	_premi(root, "Accetto")   # la finestra con le regole del nome (senza, il profilo non nasce e l'invio piu' sotto fallisce)
 	await _foto("10_real", dove)
 	sc.queue_free()
 	mio.p["p"] = 1137

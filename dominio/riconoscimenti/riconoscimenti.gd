@@ -32,6 +32,12 @@ static func campionati() -> Array:
 	return _t()["lg"] if RegolePwa.solo_pwa else BadgeLegheApp.con_nuovi(_t()["lg"])
 
 
+## Solo app: il campionato ha un posto nell'EUCF? Lo hanno l'Italia, le leghe europee e le loro Women (la tabella dei paesi di `dati/json/europa.json`);
+## USA, USA Women, USA Mixed e Italia Mixed non lo giocano, quindi i loro Riconoscimenti non mostrano il podio dell'EUCF.
+static func ha_eucf(lk: String) -> bool:
+	return (Dati.europa()["cc"] as Dictionary).has(lk)
+
+
 ## RIC_EU, RIC_UT, RIC_AL.
 static func eu() -> Dictionary:
 	return _t()["eu"]

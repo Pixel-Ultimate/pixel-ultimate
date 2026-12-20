@@ -44,9 +44,21 @@ Stato: **DA VERIFICARE IN CONSOLE** (compila il proprietario). Le risposte vanno
 ### Privacy Manifest di Apple
 
 Apple chiede `PrivacyInfo.xcprivacy` e le «ragioni» per l'uso di certe API di sistema (timestamp dei file, spazio su disco, orologio di avvio, preferenze). Godot 4.7.2 lo genera
-dal preset iOS (`privacy/*_access_reasons`, `privacy/collected_data/*`). **Il preset del progetto non imposta queste opzioni**: non è stato possibile verificare qui che il manifest esportato sia completo
-(serve un Mac e l'esportazione). La CI iOS (`ios.yml`) ora scrive nel riepilogo il contenuto di `PrivacyInfo.xcprivacy` del progetto esportato, così si decide con i dati veri.
-Stato: **DA VERIFICARE SU DISPOSITIVO / MAC**. Non si sono inventati codici di motivo.
+dal preset iOS (`privacy/*_access_reasons`, `privacy/collected_data/*`).
+
+- **Ragioni delle API**: il preset lascia i valori predefiniti di Godot 4.7.2 (timestamp dei file DDA9.1 e C617.1, spazio su disco E174.1 e 85F4.1, orologio di avvio 35F9.1), quelli dell'uso del motore. Non si sono inventati codici di motivo.
+- **Dati raccolti** (dal 20/12/2026 nel preset, come la proposta per App Store Connect di «Consegna per gli store»): nessun tracciamento (`privacy/tracking_enabled=false`) e quattro tipi.
+
+| Tipo (Apple) | Opzione di Godot | Collegato all'utente | Finalità | Che cosa |
+|---|---|---|---|---|
+| User ID | `user_id` | Sì | App Functionality | UID del profilo online; ID tecnico delle statistiche, usato solo per limitare gli invii ripetuti |
+| Gameplay Content | `gameplay_content` | Sì | App Functionality | nome della squadra, rose, risultati, abbinamenti, classifiche e premi online (non i salvataggi che restano sul dispositivo) |
+| Other User Content | `other_user_content` | Sì | App Functionality | segnalazioni dei nomi: nome contestato, motivo, orario (la sicurezza rientra in App Functionality per Apple) |
+| Product Interaction | `product_interaction` | No | Analytics | statistiche facoltative: contatori giornalieri sommati per tutti i giocatori, senza ID accanto (`ut/stats/<giorno>/<metrica>`) |
+
+`tests/unita/test_legale.gd` controlla che il preset dica esattamente questo e che ogni opzione abbia un nome che Godot conosce (un nome sbagliato Godot lo ignora in silenzio).
+Se cambiano i dati scritti sul server, si cambiano insieme il preset, questa tabella, il test e la scheda App Privacy.
+Stato: **DA VERIFICARE SU MAC** — il riepilogo di `ios.yml` mostra il `PrivacyInfo.xcprivacy` esportato: deve contenere i quattro `NSPrivacyCollectedDataType…` della tabella; le risposte in App Store Connect devono coincidere.
 
 ## Cancellazione
 

@@ -7,6 +7,7 @@
          node tools/test.js --ref <rif>  confronta con un altro riferimento invece di origin/main
          --base <sha> usa il diff esatto fino a HEAD in CI, anche con --solo
          --piano stampa le aree da verificare in JSON senza eseguire i test
+         --rigoroso (o PIXEL_ESITO_RIGOROSO=1) anche la caduta di Godot in chiusura e le risorse rimaste vive rendono rossa la corsa dei test Godot
    Aree:  radice  sempre (tools/controlli-radice.js)
           strumenti  se cambiano tools/prepara-export.js, android-sdk.js o export_presets.cfg: tools/test-strumenti.js
           pwa     se cambia qualcosa in legacy-pwa/: la sua verifica (npm test; con --rapido npm run test:rapido)
@@ -15,6 +16,7 @@
                   (tests/aree.json). Il programma e' quello di tools/godot-scarica.js (o GODOT_BIN, o «godot» nel PATH se e' la versione di .godot-version) */
 const {spawnSync,execFileSync}=require('child_process'),fs=require('fs'),path=require('path');
 const {esito}=require('./esito-godot');
+const RIGOROSO=process.argv.includes('--rigoroso')||process.env.PIXEL_ESITO_RIGOROSO==='1';   // anche la caduta in chiusura e le risorse residue di Godot rendono rossa la corsa (tools/esito-godot.js)
 const ROOT=path.join(__dirname,'..');
 const args=process.argv.slice(2),flag=f=>args.includes(f);
 const livello=flag('--completo')?'completo':flag('--rapido')?'rapido':'pr';
@@ -88,7 +90,7 @@ function esegui(area,perche,cmd,args,cwd){
   const provaGodot=area==='Godot: test';
   const r=spawnSync(cmd,args,provaGodot?{cwd,encoding:'utf8',maxBuffer:1<<28}:{cwd,stdio:'inherit'});
   if(provaGodot){process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');}
-  const {ok,nota}=provaGodot?esito(r,(r.stdout||'')+'\n'+(r.stderr||'')):{ok:r.status===0,nota:''};
+  const {ok,nota}=provaGodot?esito(r,(r.stdout||'')+'\n'+(r.stderr||''),{rigoroso:RIGOROSO}):{ok:r.status===0,nota:''};
   if(!ok)fallito=true;
   const dettaglio=nota||(r.error?r.error.message:'codice '+r.status);
   riepilogo.push([area,ok?'eseguita: superata'+(nota?` (${nota})`:''):`eseguita: FALLITA (${dettaglio})`]);

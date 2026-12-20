@@ -51,7 +51,7 @@ Stato: **Confermato** (c'è, lo provo) · **Già risolto** (prima di questa revi
 | R-01 | P1 | Documentato | Avvisi di istanze e risorse vive alla chiusura dell'anteprima Ultimate Team | Riprodotto: sono dello strumento di anteprima (si ferma con un errore di script), non del gioco; 105 cambi di schermata non fanno crescere nodi, oggetti, risorse né heap (`docs/TEST-E-REGRESSIONI.md`) | `tools/grafica/misura-memoria.gd` |
 | I-01 | P0 | Documentato | App Store: archivio firmato, TestFlight, App Privacy, Privacy Manifest, età, crittografia, schermate iPhone/iPad | Checklist con i passi dal Mac e dal sito di Apple | — |
 | I-02 | P0 | Documentato | Google Play: modulo Sicurezza dei dati, IARC, contatti, schermate, test chiuso (12 tester per 14 giorni) | Checklist con i passi in Play Console | — |
-| I-03 | P0 | Documentato | Privacy Manifest di Apple: il preset iOS non imposta le opzioni `privacy/*`; non è verificabile qui che il manifesto esportato sia completo | `ios.yml` scrive nel riepilogo il `PrivacyInfo.xcprivacy` esportato; da controllare su Mac prima dell'invio | — |
+| I-03 | P0 | Fatto, da verificare su Mac | Privacy Manifest di Apple: dal 20/12/2026 il preset iOS dichiara i dati raccolti (`privacy/collected_data/*`, vedi `docs/PRIVACY-E-DATI.md`); le ragioni delle API restano quelle predefinite di Godot | `ios.yml` scrive nel riepilogo il `PrivacyInfo.xcprivacy` esportato; da controllare su Mac prima dell'invio | — |
 | X-01 | P2 | Documentato | VoiceOver e TalkBack sui controlli disegnati a mano; backup e cambio telefono | Da provare su dispositivo; limiti di Godot in `docs/BUILD-IOS.md` | — |
 
 ## Cosa non si può fare da qui

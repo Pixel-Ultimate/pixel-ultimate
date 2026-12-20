@@ -11,8 +11,22 @@ const URL_SUPPORTO: String = SITO + "/support/index.html"
 const GIORNI_CANCELLAZIONE: int = 30
 
 
-## Apre una pagina nel browser del telefono. Falso se l'indirizzo non e' sicuro o il sistema non sa aprirlo (il gioco allora mostra il testo che ha gia' dentro).
+## Le lingue del sito oltre all'inglese (indirizzo senza lingua): ci sono l'italiano (/it/) e lo spagnolo (/es/). Il gioco non ha lo spagnolo,
+## quindi solo l'italiano porta alla sua versione; inglese, francese e tedesco aprono la pagina inglese.
+const LINGUE_SITO: Array[String] = ["it"]
+
+
+## L'indirizzo di una pagina del sito nella lingua del gioco (`lingua` come «it» o «it_IT»). Gli indirizzi fuori dal sito restano come sono.
+static func nella_lingua(url: String, lingua: String) -> String:
+	var l: String = lingua.substr(0, 2).to_lower()
+	if not url.begins_with(SITO + "/") or not LINGUE_SITO.has(l):
+		return url
+	return SITO + "/" + l + url.trim_prefix(SITO)
+
+
+## Apre una pagina nel browser del telefono, nella lingua del gioco se il sito la ha. Falso se l'indirizzo non e' sicuro o il sistema non sa aprirlo
+## (il gioco allora mostra il testo che ha gia' dentro).
 static func apri(url: String) -> bool:
 	if not url.begins_with("https://"):
 		return false
-	return OS.shell_open(url) == OK
+	return OS.shell_open(nella_lingua(url, TranslationServer.get_locale())) == OK

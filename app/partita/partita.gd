@@ -337,6 +337,9 @@ func _crea_vista() -> void:
 	vista.prepara(sim, cam, sessione.comandi)
 	var t1: int = _fase_avvio("viewport_e_strati", t0)
 	sessione.replay.cattura = func() -> Dictionary: return vista.omini.cattura(sim)
+	# Il motore va a passi fissi di 1/60 s e il fotogramma non dura quasi mai esattamente un passo (anche a 60 Hz basta 1 ms di scarto):
+	# senza interpolazione il numero di passi per fotogramma oscilla (0, 1, 2) e la visuale «scatta». Quindi si interpola sempre, a qualunque frequenza.
+	sessione.prima_del_passo = vista.omini.movimento.acquisisci
 	_crea_interfaccia()
 	sessione.a_toast = func(t: Variant = null, b: Variant = null, ex: Variant = null) -> void: vista.messaggi.toast(sim.g, vista.look.get("pal", Stadio.PAL_BASE), "" if t == null else str(t), b, ex)
 	sim.ganci.band = func(txt: String, durata: float, colore: String) -> void: vista.messaggi.fascia(txt, durata, colore, vista.look.get("pal", Stadio.PAL_BASE))
@@ -479,8 +482,6 @@ func _process(delta: float) -> void:
 		consigli.fotogramma(not gesti.occupato() and not pannelli.aperto() and not is_instance_valid(_guida), bool(_imp.ottieni("suggerimenti")))
 	if not misura:
 		fisici.fotogramma(fisici.leggi_controller())
-	var interpola: bool = Engine.max_fps > 60 or Engine.max_fps == 0
-	sessione.prima_del_passo = vista.omini.movimento.acquisisci if interpola else Callable()
 	sessione.fotogramma(dt, self)
 	if carriera and not sim.g.recorded and (primi == null or not primi.attivo()):
 		Sospensione.controlla_punto(CarrieraApp.sv, sim)   # PWA: capturePointCheckpoint
@@ -490,7 +491,7 @@ func _process(delta: float) -> void:
 	var rp: Variant = sessione.ultimo_replay
 	vista.omini.esultanze.replay_on = sessione.replay.on != null
 	vista.omini.esultanze.riduci_animazioni = sessione.replay.riduci_animazioni
-	vista.omini.movimento.interpola(g, sessione.resto, interpola and rp == null and not cam.snap)
+	vista.omini.movimento.interpola(g, sessione.resto, rp == null and not cam.snap)
 	if rp != null:   # renderReplay: la camera segue il disco registrato
 		var fr: Dictionary = sessione.replay.interpola(rp)
 		vista.replay_frame = fr
@@ -676,6 +677,8 @@ func _riprende_dal_consiglio(evento: InputEvent) -> bool:
 func _azzera_gesti() -> void:
 	gesti.azzera()
 	fisici.dimentica()
+	if hud != null:
+		hud.azzera_dita()
 
 
 ## PWA: Esc o P. Toglie la pausa se e' aperta, altrimenti la mette durante il gioco.

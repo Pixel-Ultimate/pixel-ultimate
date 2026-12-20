@@ -54,6 +54,16 @@ func test_con_le_regole_della_pwa_non_ci_sono() -> void:
 	ok("i campionati restano ordinati: il Mixed e le Women accanto ai cugini", Riconoscimenti.campionati().map(func(l: Dictionary) -> String: return str(l["k"])) == ["IT", "IW", "IM", "BE", "BEW", "FR", "FRW", "DE", "DEW", "UK", "UKW", "US", "UW", "UM"])
 
 
+func test_solo_i_campionati_europei_hanno_l_eucf() -> void:
+	for lk: String in ["IT", "IW", "BE", "BEW", "FR", "FRW", "DE", "DEW", "UK", "UKW"]:
+		ok("%s gioca l'EUCF" % lk, Riconoscimenti.ha_eucf(lk))
+	for lk: String in ["US", "UW", "UM", "IM"]:
+		ok("%s non gioca l'EUCF: niente podio nei suoi Riconoscimenti" % lk, not Riconoscimenti.ha_eucf(lk))
+	# l'elenco coincide con quello delle leghe che mandano squadre all'EUCF (campo «eu» dei formati): nessun campionato in piu' o in meno
+	for lk: String in FormatiLeghe.ids():
+		ok("%s: ha_eucf coincide con i posti EUCF del formato" % lk, Riconoscimenti.ha_eucf(lk) == (int(FormatiLeghe.def(lk).get("eu", 0)) > 0))
+
+
 func test_i_gruppi_della_schermata() -> void:
 	var gruppi: Dictionary = {}
 	for l: Dictionary in Riconoscimenti.campionati():

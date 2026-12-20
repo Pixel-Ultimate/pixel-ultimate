@@ -61,7 +61,7 @@ func _ready() -> void:
 	_pagine(colonna)
 
 
-## I due indirizzi del sito: l'informativa completa e la richiesta di cancellazione. Se il telefono non riesce ad aprirli il testo qui sopra resta quello che vale.
+## Gli indirizzi del sito: l'informativa completa, la richiesta di cancellazione e l'assistenza. Se il telefono non riesce ad aprirli il testo qui sopra resta quello che vale.
 func _pagine(colonna: VBoxContainer) -> void:
 	var riga: HFlowContainer = HFlowContainer.new()
 	riga.add_theme_constant_override("h_separation", 8)
@@ -74,6 +74,10 @@ func _pagine(colonna: VBoxContainer) -> void:
 	cancellazione.name = "apri_cancellazione"
 	cancellazione.pressed.connect(_apri.bind(Legale.URL_CANCELLAZIONE))
 	riga.add_child(cancellazione)
+	var assistenza: Button = TemaPixel.pulsante("Assistenza sul sito", "sec")   # la pagina di supporto chiesta dagli store: domande, problemi, contatto
+	assistenza.name = "apri_assistenza"
+	assistenza.pressed.connect(_apri.bind(Legale.URL_SUPPORTO))
+	riga.add_child(assistenza)
 	colonna.add_child(riga)
 
 

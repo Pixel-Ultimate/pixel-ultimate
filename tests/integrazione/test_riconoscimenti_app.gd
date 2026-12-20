@@ -56,6 +56,8 @@ func test_dal_titolo_vinto_alla_schermata() -> void:
 		s.apri_scheda(l["k"])
 		await albero.process_frame
 		ok("la linguetta %s mostra i suoi badge" % l["name"], s.find_children("badge_*", "Button", true, false).size() >= (l["comps"] as Array).size())
+		var con_eucf: bool = s.find_child("badge_E1_hard", true, false) != null
+		ok("%s: il podio dell'EUCF c'e' solo se il campionato gioca l'EUCF" % l["name"], con_eucf == Riconoscimenti.ha_eucf(str(l["k"])), "podio EUCF visibile: %s" % con_eucf)
 	# I campionati sono divisi in Open, Women e Mixed; Ultimate Team e Altro non hanno campionati sotto.
 	var attesi: Dictionary = {"open": ["IT", "BE", "FR", "DE", "UK", "US"], "women": ["IW", "BEW", "FRW", "DEW", "UKW", "UW"], "mixed": ["IM", "UM"]}
 	for g: String in attesi:
