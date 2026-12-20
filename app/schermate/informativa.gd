@@ -22,7 +22,8 @@ const SEZIONI: Array = [
 		"Il nome della squadra lo vedono tutti i giocatori nella classifica e nelle sfide: scegline uno rispettoso.",
 		"Non sono ammessi nomi offensivi, volgari o discriminatori, né nomi di persone reali usati per prenderle in giro, né indirizzi web, email o numeri di telefono.",
 		"Non si può usare il nome del gioco o di chi lo gestisce, né fingersi qualcun altro.",
-		"Chi gestisce il gioco può cambiare il nome di una squadra o toglierla dalla classifica quando le regole non sono rispettate.",
+		"In Classifica tocca un giocatore per segnalarne il nome a chi gestisce il gioco, o per nasconderlo: un giocatore nascosto sparisce dalla classifica e non sarà più il tuo avversario.",
+		"Chi gestisce il gioco può togliere una squadra dalla classifica e bloccarne l'accesso quando le regole non sono rispettate.",
 	]],
 	["Cancellare i dati", [
 		"In Impostazioni › Privacy, «Elimina profilo online» chiede due conferme, scollega subito il profilo e blocca l'accesso.",

@@ -356,7 +356,7 @@ func _conferma_nome() -> void:
 		onl.msg = motivo
 		_mostra()
 		return
-	conferma("Prima di scegliere il nome", "Il nome lo vedranno tutti i giocatori. Scegliendolo accetti le regole: niente offese o parolacce, niente nomi di persone reali o del gioco, niente indirizzi o contatti. Chi gestisce il gioco può cambiarlo o toglierlo dalla classifica. Si sceglie una volta sola.", "Accetto", false, _salva_nome.bind(nm))
+	conferma("Prima di scegliere il nome", "Il nome lo vedranno tutti i giocatori. Scegliendolo accetti le regole: niente offese o parolacce, niente nomi di persone reali o del gioco, niente indirizzi o contatti. Chi gestisce il gioco può togliere la squadra dalla classifica. Si sceglie una volta sola.", "Accetto", false, _salva_nome.bind(nm))
 
 
 ## Dopo che il giocatore ha accettato le regole: il nome si salva sul server (PWA: il resto di «urNameOk»).

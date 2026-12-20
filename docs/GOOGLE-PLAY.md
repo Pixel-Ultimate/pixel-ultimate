@@ -18,7 +18,7 @@ Il caricamento delle build è in [BUILD-ANDROID.md](BUILD-ANDROID.md). I testi d
 | Eliminare i dati anche senza l'app (pagina web) | Fatto: pagina esistente, con richiesta via email | `Legale.URL_CANCELLAZIONE` |
 | Contenuti degli utenti (nomi delle squadre): regole da accettare | Fatto | conferma «Prima di scegliere il nome» (`ut_real.gd`) |
 | Contenuti degli utenti: filtro dei nomi offensivi | Fatto | `FiltroNomi` |
-| Contenuti degli utenti: segnalare, bloccare, rimuovere | Vedi la sezione «Moderazione» più sotto | — |
+| Contenuti degli utenti: segnalare, nascondere (bloccare), rimuovere | Fatto nel codice; **le nuove regole di Firebase vanno pubblicate (proprietario)** | sezione «Moderazione dei nomi» |
 | Modulo «Sicurezza dei dati» in Play Console | **Da fare (proprietario)** | risposte pronte: [sicurezza-dati.md](google-play/sicurezza-dati.md) |
 | Pubblico di destinazione e classificazione dei contenuti | **Da fare (proprietario)** | consigli in [sicurezza-dati.md](google-play/sicurezza-dati.md) |
 | Nomi reali di giocatori e club | **Decisione del proprietario** | sotto |
@@ -82,11 +82,38 @@ Il diritto di accesso è minimo: solo Authentication e Realtime Database del pro
 
 ## Moderazione dei nomi
 
-Il nome della squadra online compare in classifica, quindi è un contenuto creato dagli utenti. Nel gioco:
-- prima di salvarlo il giocatore accetta le regole (niente offese, niente nomi di persone reali o del gioco, niente indirizzi o contatti);
-- `FiltroNomi` rifiuta parolacce, offese, nomi riservati («admin», il nome del gioco…) e contatti. È prudente di proposito: meglio lasciar passare un nome strano che rifiutare un cognome onesto;
-- le regole sono lette anche in «Privacy e regole».
-Il filtro non basta da solo: servono anche la segnalazione dei giocatori e uno strumento per rimuovere un nome. Quelli toccano le regole di Firebase e sono descritti nella sezione dedicata di questo documento quando entrano.
+Il nome della squadra online compare in classifica, quindi è un contenuto creato dagli utenti. Google chiede regole da accettare, un filtro, la possibilità di segnalare e bloccare, e un modo per rimuovere. Nel gioco:
+
+| Cosa | Come |
+|---|---|
+| Regole da accettare | Prima di salvare il nome compare «Prima di scegliere il nome» (`ut_real.gd`); le stesse regole sono in «Privacy e regole» |
+| Filtro | `FiltroNomi`: parolacce e offese in quattro lingue, nomi riservati («admin», il nome del gioco…), indirizzi e telefoni. È prudente di proposito: meglio un nome strano che rifiutare un cognome onesto |
+| Segnalare | In Classifica si tocca un giocatore › «Segnala il nome» › motivo. Scrive `ut/reports/<chi segnala>/<chi è segnalato>` (una sola segnalazione per giocatore) |
+| Nascondere (bloccare) | In Classifica si tocca un giocatore › «Nascondi questo giocatore». Vale su quel dispositivo: sparisce dalla classifica e non è più scelto come avversario (`GiocatoriNascosti`). «Mostra di nuovo i giocatori nascosti» in cima alla lista |
+| Rimuovere | Strumento per chi gestisce (sotto): toglie profilo, rosa, classifiche e blocca l'accesso |
+
+### Pubblicare le regole nuove (una volta)
+
+Le segnalazioni usano un percorso nuovo del database, `ut/reports`, che le regole attuali non conoscono: **finché non si pubblicano, «Segnala» risponde «il server ha rifiutato la richiesta»**, mentre tutto il resto funziona. Le regole nuove aggiungono solo quel percorso (solo scrittura per chi segnala, mai lettura dai giocatori) e sono provate con l'emulatore (`cd firebase && npm test && npm run emulator`).
+Si pubblicano come dice `firebase/README.md`: console Firebase › Realtime Database › Regole › contenuto di `firebase/database.rules.json`. Non cambia niente per le versioni già installate.
+
+### Leggere le segnalazioni e togliere un giocatore
+
+Dal computer di chi gestisce (stesso accesso delle cancellazioni, `firebase/README.md`) o da GitHub: Actions › «Firebase · moderazione dei nomi» › Run workflow.
+
+```bash
+cd firebase && node modera.mjs --elenco
+```
+
+L'elenco mostra, per ogni giocatore segnalato, il suo identificativo, il nome attuale, quante persone diverse lo hanno segnalato e i motivi. Per toglierlo (prima senza `--applica`, che prova a vuoto):
+
+```bash
+cd firebase && node modera.mjs --rimuovi UID --applica
+```
+
+Togliere scrive la richiesta di cancellazione di quel profilo e pulisce le segnalazioni che lo riguardano; il giro orario delle cancellazioni (sezione sopra) completa il lavoro e blocca l'accesso. Chi viene tolto vede «accesso perso» e può scegliere un nome nuovo scollegando il profilo.
+Attenzione: i log di un repository pubblico sono pubblici. L'elenco stampa nomi e identificativi che chi usa il gioco vede già in classifica, ma per non esporli senza bisogno conviene lanciarlo dal proprio computer.
+Limite noto: chi ha un profilo può inviare molte segnalazioni; contano le persone diverse, non il numero di segnalazioni. Non c'è cancellazione automatica per numero di segnalazioni: decide una persona.
 
 ## Nomi reali di giocatori e club
 

@@ -21,6 +21,7 @@ Pixel Ultimate è un gioco di Ultimate Frisbee per Android e iOS, in italiano, i
 | Nome della squadra che scegli | Solo se usi le Sfide online | Mostrarlo agli altri giocatori in classifica e nelle sfide |
 | Rosa, punti, vittorie e sconfitte | Solo se usi le Sfide online | Classifica e ricerca di avversari con punti simili |
 | Conteggi giornalieri senza nomi (partite giocate, difesa scelta, aperture) con un codice tecnico separato dal profilo | Solo se accendi «Statistiche facoltative» (spente di partenza) | Capire come si usa il gioco per migliorarlo |
+| Segnalazioni dei nomi: il tuo identificativo anonimo, quello del giocatore segnalato, il nome che aveva, il motivo e l'ora | Solo se segnali un giocatore | Controllare i nomi in classifica e togliere chi non rispetta le regole |
 | Dati tecnici di connessione (ad esempio indirizzo IP) | Quando il gioco parla con i server | Sono trattati da Google per far funzionare il servizio e proteggerlo da abusi |
 
 Non usiamo questi dati per profilarti, per pubblicità o per decisioni automatiche.
@@ -31,7 +32,7 @@ Usiamo Firebase (Realtime Database e Authentication), un servizio di Google, con
 
 ## Il nome della squadra
 
-Il nome è visibile a tutti i giocatori. Non sono ammessi nomi offensivi, volgari o discriminatori, né nomi di persone reali usati per prenderle in giro, né indirizzi web, email o numeri di telefono, né il nome del gioco o di chi lo gestisce. Possiamo cambiare il nome di una squadra o toglierla dalla classifica quando le regole non sono rispettate.
+Il nome è visibile a tutti i giocatori. Non sono ammessi nomi offensivi, volgari o discriminatori, né nomi di persone reali usati per prenderle in giro, né indirizzi web, email o numeri di telefono, né il nome del gioco o di chi lo gestisce. Chi gioca può segnalare il nome di un altro giocatore o nasconderlo (solo sul proprio dispositivo). Possiamo togliere una squadra dalla classifica e bloccarne l'accesso quando le regole non sono rispettate.
 
 ## Per quanto tempo conserviamo i dati
 
