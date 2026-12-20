@@ -14,6 +14,7 @@
 | ID dispositivo o altri ID › ID anonimo di Firebase Authentication | Sì | No (Google/Firebase agisce come responsabile del trattamento per conto nostro) | Sì: solo con le Sfide online | Funzionalità dell'app; Gestione dell'account |
 | Info personali › Nome (il nome della squadra scelto dal giocatore, visibile agli altri) | Sì | No (visibile agli altri giocatori nell'app) | Sì | Funzionalità dell'app |
 | Attività nell'app › Altre azioni (punti, vittorie e sconfitte, rosa online) | Sì | No | Sì | Funzionalità dell'app |
+| Attività nell'app › Altre azioni (segnalazioni di nomi: identificativo anonimo di chi segnala e del segnalato, nome, motivo) | Sì, solo se il giocatore segnala | No | Sì | Sicurezza e conformità |
 | Attività nell'app › Interazioni con l'app (conteggi anonimi: partite giocate, difesa scelta, aperture) | Sì, **solo se il giocatore accende «Statistiche facoltative»** | No | Sì (spente di partenza) | Analisi |
 | Dati sul dispositivo o altri ID (indirizzo IP trattato da Google per la connessione) | Non raccolti da noi | — | — | — |
 
