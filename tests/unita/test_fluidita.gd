@@ -173,3 +173,40 @@ func test_braccia_pubblico() -> void:
 				attesa.fill_rect(r, reg.colori[k])
 			identici = identici and atlante.immagine.get_region(area).get_data() == attesa.get_data()
 		ok("tifosi esultanti identici al disegno diretto, meteo %d" % meteo, identici)
+
+
+## Segnalazione del 20/12/2026: «la visuale ogni tanto sembra tremare e scattare». Un fotogramma vero non dura mai esattamente 1/60 s (nemmeno a 60 Hz): il motore, a passi fissi,
+## fa 0, 1 o 2 passi per fotogramma e chi corre a 6 m/s si ferma o salta di due passi. Con l'interpolazione (sempre accesa in partita) lo spostamento a schermo resta regolare.
+func test_movimento_regolare_con_fotogrammi_irregolari() -> void:
+	var caso := RandomNumberGenerator.new()
+	for hz: int in [30, 60, 90, 120]:
+		for scarto_ms: float in [0.5, 1.0, 2.0]:
+			caso.seed = 11 + hz
+			var sim := MatchSim.new()
+			sim.g.mode = "play"
+			var q := GiocatoreSim.new()
+			sim.t[0].append(q)
+			var movimento := MovimentoVisivo.new()
+			var resto := 0.0
+			var prima := 0.0
+			var nominale: float = 6.0 / hz
+			var peggiore := 0.0
+			var passi_irregolari := 0
+			for i in hz * 20:
+				var conta := [0]
+				resto = sim.punto.advance_simulation(resto, 1.0 / hz + caso.randf_range(-scarto_ms, scarto_ms) / 1000.0, func(dt: float) -> bool:
+					movimento.acquisisci(sim)
+					q.x += dt * 6.0
+					conta[0] += 1
+					return true)
+				if hz <= 60 and conta[0] != maxi(1, 60 / hz):
+					passi_irregolari += 1
+				movimento.interpola(sim.g, resto, true)
+				var x: float = movimento.posizione(q).x
+				if i > 2:
+					peggiore = maxf(peggiore, absf((x - prima) / nominale - 1.0))
+				prima = x
+			ok("a %d Hz con fotogrammi di ±%.1f ms lo spostamento a schermo non salta" % [hz, scarto_ms], peggiore < 0.15 * scarto_ms + 0.02, "scarto massimo %.0f%%" % (peggiore * 100.0))
+			if hz <= 60 and scarto_ms >= 1.0:
+				ok("a %d Hz con ±%.1f ms la prova e' significativa: il motore da solo sbaglia il numero di passi in qualche fotogramma" % [hz, scarto_ms], passi_irregolari > 0, "%d fotogrammi" % passi_irregolari)
+			sim.chiudi()

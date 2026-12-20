@@ -325,3 +325,24 @@ func test_pausa_durante_i_duelli() -> void:
 			ok("riparte dal tempo residuo " + tipo, stacco.cine["t"] > prima["t"] and stacco.cine["phase"] == "aim")
 	p.queue_free()
 	await albero.process_frame
+
+
+func test_la_visuale_si_interpola_a_ogni_frequenza() -> void:
+	var menu: int = Engine.max_fps
+	for fps: int in [30, 60, 120, 0]:
+		Engine.max_fps = fps
+		var p: PartitaApp = await _partita()
+		ok("a %d FPS il motore prepara l'interpolazione prima di ogni passo" % fps, p.sessione.prima_del_passo.is_valid())
+		p.queue_free()
+		await albero.process_frame
+	Engine.max_fps = menu
+
+
+func test_la_pausa_dimentica_il_dito_sul_cambio_difensore() -> void:
+	var p: PartitaApp = await _partita()
+	p.hud._dito_cambio = 0
+	p.hud._pressione_dif = Time.get_ticks_msec() - 5000   # il dito era sul pulsante quando si e' usciti dall'app
+	p.pannelli.apri_pausa()
+	ok("in pausa il rilascio mai arrivato non conta piu'", p.hud._dito_cambio == -1 and p.hud._pressione_dif == -1)
+	p.queue_free()
+	await albero.process_frame

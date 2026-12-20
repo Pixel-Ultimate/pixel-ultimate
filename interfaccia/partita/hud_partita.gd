@@ -264,6 +264,13 @@ func copre(pos: Vector2) -> bool:
 	return _eroi.copre(pos)
 
 
+## Il dito sul pulsante «cambia difensore» si dimentica (pausa, uscita dall'app): il rilascio non arriverebbe mai e, riprendendo,
+## il tempo trascorso varrebbe come una pressione lunga e un nuovo tocco sul pulsante verrebbe ignorato.
+func azzera_dita() -> void:
+	_dito_cambio = -1
+	_pressione_dif = -1
+
+
 func _inizia_cambio() -> void:
 	_pressione_dif = Time.get_ticks_msec()
 	_bersaglio = ses.sim.t[0].find(ses.sim.ia_def.prossimo_difensore())
