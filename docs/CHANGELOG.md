@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Dimensione dell'interfaccia: i livelli ora sono diversi.** Su un telefono «Più grande» e «Molto più grande» davano quasi lo stesso risultato (lo schermo non permette di più di circa 125%). Ora i livelli sopra l'Automatica si distribuiscono fino al massimo che ci sta: su un iPhone 14 in orizzontale sono 75%, 100%, 112% e 125%. Sui tablet restano 125% e 150%. Chi aveva scelto «Più grande» su un telefono vede 112% invece di 125%: «Molto più grande» dà il 125% di prima.
 - **Google Play: build più robusta.** La build dell'AAB tiene in cache le dipendenze di Gradle e, se l'esportazione fallisce per un limite passeggero di Maven Central (errore 429), la ripete una volta dopo una pausa.
 - **Google Play: numero di versione automatico.** Il workflow di caricamento calcola da solo il version code (1 + il più alto già su Google Play): non serve più scriverlo né tenere il conto dei commit. Funziona da qualsiasi ramo.
 - **Google Play: scelta del canale.** Il workflow di caricamento ora permette di scegliere tra Test interni e Test chiusi - Alpha (`traccia`); la produzione resta esclusa.
