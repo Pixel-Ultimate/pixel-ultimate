@@ -62,3 +62,18 @@ Possibili ostacoli del primo giro: l'icona (ora Godot usa quella del progetto, 5
 - La schermata di lancio usa `assets/immagini/avvio.png` (opzioni `storyboard/*` del preset, «Scale to Fill»), la stessa del boot splash di Godot: da verificare su iPhone con la prima build che la contiene.
 - **Privacy**: Apple chiede il manifesto della privacy e la dichiarazione dei dati raccolti (identificativo anonimo e statistiche d'uso del gioco online): si compila in `export_presets.cfg` (sezione `privacy/…`) quando si prepara l'uscita pubblica.
 - Fissare la versione di Xcode, provare l'esportazione con firma e le installazioni su iPhone e iPad.
+
+## iPad, schermate sicure e accessibilità (Apple HIG): stato al 20/12/2026
+
+Fatto nel gioco (ogni voce ha la sua pull request e le sue prove): area di tocco di 44 punti per i pulsanti, livelli di ingrandimento distinti anche sui telefoni, rosso più leggibile e testi di servizio a 15 px, segno a pixel (spunta, trattino, croce) accanto al colore dell'esito del tempismo.
+
+Verificato leggendo il codice, senza bisogno di cambiare nulla:
+- **Margini sicuri** (notch, Dynamic Island, indicatore Home): tutte le schermate li prendono da `Layout`. iOS riserva lo stesso margine a destra e a sinistra (non dice da che parte sta l'isola), quindi la colonna della Carriera in modalità «Automatica» resta a sinistra ma già fuori dall'isola (`Layout.accanto_al_ritaglio`). Su Android il lato è quello vero. La scelta si può cambiare in Impostazioni.
+- **iPad**: stessa impaginazione dei telefoni, il test di impaginazione prova ogni schermata sulle risoluzioni di `Layout.RISOLUZIONI` (tra cui 1024×768, il formato 4:3 dell'iPad), con e senza margini finti del notch, in italiano, tedesco e francese.
+
+Da verificare su un dispositivo vero (non si può da qui):
+- **Multitasking su iPad** (Split View, Slide Over, finestre ridimensionabili): il workflow `ios.yml` ora scrive nel riepilogo di ogni build le chiavi di `Info.plist` che lo decidono (`UIRequiresFullScreen`, orientamenti, famiglia di dispositivi). Se compare `UIRequiresFullScreen` = vero, l'app resta a schermo intero (scelta adatta a un gioco); se manca, iPadOS può ridimensionarla e va provata l'impaginazione nelle finestre strette.
+- **Vibrazione**: gli impulsi brevi (8-25 ms) sono pensati per Android; su iPhone il motore usa il feedback tattile del sistema e può rendere diversamente. Si spegne da Impostazioni.
+- Comodità del tocco su Pausa, ATT/DIF e «Indietro» sui telefoni più piccoli (iPhone SE/mini), dove l'area sensibile ha un tetto di 16 unità per lato.
+
+Non realizzabile con Godot, motivo: **VoiceOver**, **Riduci movimento** e **Dynamic Type** di sistema richiedono moduli nativi iOS che il motore non offre per iOS. Il gioco ha già il proprio «Riduci movimento» e i livelli di ingrandimento in Impostazioni.

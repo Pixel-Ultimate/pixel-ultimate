@@ -157,6 +157,22 @@ jobs:
           # Se il passo non riesce il gioco li calcola sul telefono come prima: l'avviso resta nel riepilogo.
           "$GODOT" --headless --path . --script res://tools/calcoli-pronti.gd || echo "::warning::calcoli pronti non preparati: il gioco li calcolerà sul telefono"
           "$GODOT" --headless --path . --export-release "iOS" build/ios/PixelUltimate.ipa
+      - name: Impostazioni di Info.plist per iPhone e iPad (solo rapporto)
+        # Non ferma la build: scrive nel riepilogo gli orientamenti e se l'app chiede lo schermo intero su iPad (multitasking). Serve a decidere con i dati veri
+        # se lasciare cosi' le cose (docs/BUILD-IOS.md, «iPad e schermate sicure»).
+        run: |
+          PLIST=$(find build/ios -maxdepth 3 -name '*Info.plist' -not -path '*/Pods/*' | head -1)
+          {
+            echo "### Info.plist generato da Godot"
+            echo
+            if [ -n "$PLIST" ]; then
+              echo '```'
+              plutil -p "$PLIST" 2>/dev/null | grep -E "UIRequiresFullScreen|UISupportedInterfaceOrientations|UIDeviceFamily|UIStatusBarHidden|UIViewControllerBasedStatusBarAppearance|UIRequiredDeviceCapabilities" -A4 | head -40 || true
+              echo '```'
+            else
+              echo "Non ho trovato l'Info.plist nel progetto esportato."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Compilazione senza firma (verifica)
         if: env.FIRMA == 'no'
         run: |
