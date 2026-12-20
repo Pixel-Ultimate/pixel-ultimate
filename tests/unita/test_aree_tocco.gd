@@ -14,7 +14,9 @@ func _pulsante(dim: Vector2) -> PulsantePixel:
 
 
 func test_ogni_pulsante_del_tema_e_largo_al_tocco() -> void:
-	ok("TemaPixel.pulsante crea un PulsantePixel (cosi' lo sono tutti, Pausa e ATT/DIF compresi)", TemaPixel.pulsante("Prova") is PulsantePixel)
+	var b: Button = TemaPixel.pulsante("Prova")
+	ok("TemaPixel.pulsante crea un PulsantePixel (cosi' lo sono tutti, Pausa e ATT/DIF compresi)", b is PulsantePixel)
+	b.free()   # un pulsante con testo lasciato vivo fa scrivere a Godot, in chiusura, errori di risorse non liberate (e la verifica diventa rossa)
 
 
 func test_isolato_arriva_a_44_punti() -> void:
@@ -60,5 +62,5 @@ func test_non_ruba_il_tocco_ai_vicini() -> void:
 	ok("sopra il disegno di B risponde B", b._has_point(Vector2(1, 12)))
 	b.visible = false
 	ok("se il vicino e' nascosto, il margine di A torna intero", a._has_point(sopra_b))
-	riga.queue_free()
+	riga.free()
 	PulsantePixel.punti_per_unita_prova = 0.0
