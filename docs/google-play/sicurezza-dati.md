@@ -1,6 +1,6 @@
 # Risposte per Play Console
 
-*Risposte pronte per i moduli di Google Play Console, ricavate dal comportamento del gioco (oggi: versione 0.1.0). Il modulo lo compila il proprietario: Play Console › Monitora e migliora › Norme e programmi › Contenuti dell'app. Se il gioco cambia (nuovi SDK, nuovi dati), si ricontrolla tutto.*
+*Risposte pronte per i moduli di Google Play Console, ricavate dal comportamento del gioco (oggi: versione 1.0.0). Il modulo lo compila il proprietario: Play Console › Monitora e migliora › Norme e programmi › Contenuti dell'app. Se il gioco cambia (nuovi SDK, nuovi dati), si ricontrolla tutto.*
 
 ## Sicurezza dei dati
 
