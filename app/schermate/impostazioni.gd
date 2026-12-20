@@ -283,7 +283,7 @@ func _grandezza(dove: VBoxContainer) -> void:
 	var spazio: Vector2 = get_viewport_rect().size * get_tree().root.content_scale_factor
 	var indice: int = clampi(int(_imp.ottieni("interfaccia")), 0, 3)
 	var effettivo: float = ServizioImpostazioni.ingrandimento(indice, spazio)
-	nota(dove, "Limite di ingrandimento raggiunto per questo schermo." if effettivo < ServizioImpostazioni.INGRANDIMENTI[indice] else "Ingrandisci o riduci menu, pannelli e testi.")
+	nota(dove, "Su questo schermo i livelli più grandi arrivano fino al massimo che ci sta." if effettivo < ServizioImpostazioni.INGRANDIMENTI[indice] else "Ingrandisci o riduci menu, pannelli e testi.")
 	_scelte(dove, "interfaccia", ["Più piccola", "Automatica", "Più grande", "Molto più grande"], 2, func() -> void:
 		if get_tree().current_scene == self:
 			get_tree().reload_current_scene())

@@ -288,7 +288,7 @@
   "Fluidità in partita": ["Match frame rate", "Fluidité en match", "Bildrate im Spiel"],
   "Auto arriva fino a 120 FPS se lo schermo e il sistema lo permettono. Il dettaglio resta quello scelto.": ["Auto supports up to 120 FPS when the display and system allow it. Your detail setting stays the same.", "Auto atteint 120 FPS si l’écran et le système le permettent. Le niveau de détail choisi est conservé.", "Auto erreicht bis zu 120 FPS, wenn Display und System es zulassen. Die gewählte Detailstufe bleibt erhalten."],
   "Dettaglio di pioggia e neve": ["Rain and snow detail", "Détail de la pluie et de la neige", "Details für Regen und Schnee"],
-  "Limite di ingrandimento raggiunto per questo schermo.": ["Maximum zoom for this screen reached.", "Agrandissement maximal atteint pour cet écran.", "Maximale Vergrößerung für diesen Bildschirm erreicht."],
+  "Su questo schermo i livelli più grandi arrivano fino al massimo che ci sta.": ["On this screen the larger levels go up to the largest size that fits.", "Sur cet écran, les niveaux les plus grands vont jusqu’à la taille maximale possible.", "Auf diesem Bildschirm reichen die größeren Stufen bis zur größten passenden Größe."],
   "Normale": ["Normal", "Normal", "Normal"],
   "Alto": ["High", "Élevé", "Hoch"],
   "La tua squadra": ["Your team", "Ton équipe", "Dein Team"],

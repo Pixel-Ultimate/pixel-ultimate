@@ -375,6 +375,8 @@ Il prezzo del cartellino cresce più lentamente fino a 82 di overall e il coeffi
 - In Carriera l'app calcola la forza di gara usando i posti occupati nelle due linee. Le riserve contano quando entrano. La valutazione della rosa conserva i pesi 60/35/5 e impedisce che un nuovo acquisto abbassi il valore dei posti vuoti. I confronti con la PWA mantengono le regole originali con `RegolePwa.solo_pwa`. Vedi [simulazione delle partite](SIMULAZIONE-LINEE.md).
 - Durante una scena a tempo, se l'app perde il fuoco, si ferma fino a «Riprendi». Impostazioni e partita riservano alla leva e al cambio del difensore lo stesso spazio. Su telefono si preparano poche figure del pubblico alla volta prima del duello.
 - Il caricamento locale e il ripristino dei tornei verificano l'intero percorso dei vincitori. Nei tornei in corso, un campo `champ` assente si legge come stringa vuota. Nessun cambio di versione del salvataggio.
+- **Livelli di ingrandimento distinti** (`ServizioImpostazioni.ingrandimento`; solo app, PWA `UZ_STEP` invariata): i livelli sopra l'Automatica stanno alla stessa frazione del massimo di quello schermo in cui stanno tra 1 e 1,5 (livello 2 a metà strada, livello 3 al massimo). Su un telefono (massimo circa 1,25-1,28) diventano 1,12 e 1,25 invece di 1,25 e 1,25; da tablet in su (massimo 1,5 o più) restano 1,25 e 1,5. Le schermate non escono mai dallo spazio minimo (`SPAZIO_MINIMO`). **Non fatto**: ingrandire un poco l'Automatica sui telefoni più piccoli (iPhone SE, mini): cambierebbe l'aspetto di partenza per chi non ha toccato niente, e va provato su uno schermo vero prima di deciderlo.
+
 
 ## Interfaccia per iPhone e iPad: aree di tocco (20/12/2026)
 
