@@ -238,7 +238,7 @@ func _turni(dove: VBoxContainer, ut: Dictionary) -> void:
 		var ora: bool = not fatto and i == int(ut["round"])
 		var perso: bool = ora and ut["st"] == "out"
 		var fondo: Color = TemaPixel.ACCENT if ora and not perso else Color("#3f5a80")
-		var tinta: Color = TemaPixel.BAD if perso else (TemaPixel.GOOD if fatto else (TemaPixel.ACCENT_INK if ora else TemaPixel.INK))
+		var tinta: Color = TemaPixel.BAD_TESTO if perso else (TemaPixel.GOOD if fatto else (TemaPixel.ACCENT_INK if ora else TemaPixel.INK))
 		var p: PanelContainer = PanelContainer.new()
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		p.add_theme_stylebox_override("panel", TemaPixel.riquadro(fondo, Color.BLACK, 3, Vector2(2, 6)))

@@ -87,11 +87,16 @@ func salva() -> Error:
 
 
 ## Quanto ingrandire: la scelta del giocatore, senza far uscire le schermate da `vista` (lo spazio a grandezza automatica).
+## Su un telefono il massimo che ci sta e' circa 1,28 (844/675): senza altro, «Più grande» (1,25) e «Molto più grande» (1,5) davano quasi lo stesso risultato. Per questo i due livelli sopra
+## l'Automatica si distribuiscono fino al massimo di questo schermo: il livello 2 arriva a meta' strada (al massimo 1,25), il livello 3 al massimo possibile (al massimo 1,5). Dove il massimo e' 1,5 o piu'
+## (tablet) i valori sono quelli di sempre.
 static func ingrandimento(scelta: int, vista: Vector2) -> float:
 	var f: float = INGRANDIMENTI[clampi(scelta, 0, INGRANDIMENTI.size() - 1)]
 	if f <= 1.0:
 		return f
-	return minf(f, maxf(1.0, minf(vista.x / SPAZIO_MINIMO.x, vista.y / SPAZIO_MINIMO.y)))
+	var tetto: float = maxf(1.0, minf(vista.x / SPAZIO_MINIMO.x, vista.y / SPAZIO_MINIMO.y))
+	var frazione: float = (f - 1.0) / (INGRANDIMENTI[INGRANDIMENTI.size() - 1] - 1.0)   # 0,5 per «Più grande», 1 per «Molto più grande»
+	return minf(f, 1.0 + (tetto - 1.0) * frazione)
 
 
 ## PWA: resize(), la parte di UIZ. Il campo non cambia: si calcola sui pixel veri.

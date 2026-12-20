@@ -53,7 +53,7 @@ static func alta(sv: StatoCarriera, allenatore: Callable, menu: Callable) -> Con
 	cassa.name = "cassa"
 	cassa.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#1d293c"), Color.BLACK, 2, Vector2(8, 0)))
 	cassa.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cassa.add_child(TemaPixel.etichetta("%d %s" % [sv.cash, TraduzioneGioco.MONETA], 18, TemaPixel.BAD if sv.cash < 0 else TemaPixel.ACCENT))
+	cassa.add_child(TemaPixel.etichetta("%d %s" % [sv.cash, TraduzioneGioco.MONETA], 18, TemaPixel.BAD_TESTO if sv.cash < 0 else TemaPixel.ACCENT))
 	r.add_child(cassa)
 	if sv.d.get("coach") is Dictionary:
 		var c: Button = TemaPixel.pulsante("", "sec")
@@ -113,7 +113,7 @@ static func segnalino(sv: StatoCarriera, sezione: String) -> Array:
 			var o: Array = sv.d.get("lineO", [])
 			var d: Array = sv.d.get("lineD", [])
 			if o.size() != 7 or d.size() != 7 or sv.squad.any(func(x: Dictionary) -> bool: return int(x.get("inj", 0)) != 0 and (o.has(x["full"]) or d.has(x["full"]))):
-				return ["!", TemaPixel.BAD]
+				return ["!", TemaPixel.BAD_TESTO]
 		"train":
 			var restano: int = 3 - sv.squad.filter(func(x: Dictionary) -> bool: return Js.vero(x.get("tr"))).size()
 			if AllenamentiCarriera.train_open(sv) and (not Js.vero(sv.d.get("tTeam")) or restano > 0):
@@ -153,7 +153,7 @@ static func colonna(sv: StatoCarriera, attiva: String, vai: Callable) -> Control
 		dentro.add_theme_constant_override("separation", 0)
 		dentro.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		dentro.add_child(IconaSezione.new(x[0], 22, tinta))
-		var nome: Label = TemaPixel.etichetta(x[1], 13, tinta)
+		var nome: Label = TemaPixel.etichetta(x[1], 15, tinta)
 		nome.autowrap_mode = TextServer.AUTOWRAP_OFF
 		nome.clip_text = true
 		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

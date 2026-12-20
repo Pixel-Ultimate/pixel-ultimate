@@ -129,7 +129,7 @@ static func riepilogo_lite(d: Dictionary) -> VBoxContainer:
 	var titolo: String = Traduttore.tr_testo(d["motivo"])
 	if d["via"] != "":
 		titolo += " · " + str(d["via"])
-	col.add_child(RapportoGiocatore.riga(titolo, TemaPixel.BAD if vendita else TemaPixel.GOOD, 20))
+	col.add_child(RapportoGiocatore.riga(titolo, TemaPixel.BAD_TESTO if vendita else TemaPixel.GOOD, 20))
 	if vendita:
 		col.add_child(RapportoGiocatore.riga("Incasso a metà valore: +%d crediti" % int(d["incasso"]), TemaPixel.GOOD, 17))
 	if vendita or d["motivo"] == "Incontro organizzato dal club":

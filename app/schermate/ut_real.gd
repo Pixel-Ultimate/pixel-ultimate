@@ -295,7 +295,7 @@ func _traguardo(disco: DiscoUt, punti: int, testo: String, stato: String, mancan
 	colonna.add_theme_constant_override("separation", -4)
 	r.add_child(colonna)
 	colonna.add_child(TemaPixel.etichetta("%d punti ★" % punti, 16, TemaPixel.INK))
-	var det: Label = TemaPixel.etichetta(testo, 13, Color("#dde6f1"))
+	var det: Label = TemaPixel.etichetta(testo, 15, Color("#dde6f1"))
 	det.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	det.add_theme_constant_override("line_spacing", -4)
 	colonna.add_child(det)
@@ -350,6 +350,19 @@ func _conferma_nome() -> void:
 		_mostra()
 		return
 	if onl.busy or not onl.configurato():
+		return
+	var motivo: String = FiltroNomi.motivo(nm)   # solo app: il nome lo vedono tutti, non puo' essere offensivo (docs/GOOGLE-PLAY.md)
+	if motivo != "":
+		onl.msg = motivo
+		_mostra()
+		return
+	conferma("Prima di scegliere il nome", "Il nome lo vedranno tutti i giocatori. Scegliendolo accetti le regole: niente offese o parolacce, niente nomi di persone reali o del gioco, niente indirizzi o contatti. Chi gestisce il gioco può togliere la squadra dalla classifica. Si sceglie una volta sola.", "Accetto", false, _salva_nome.bind(nm))
+
+
+## Dopo che il giocatore ha accettato le regole: il nome si salva sul server (PWA: il resto di «urNameOk»).
+func _salva_nome(nm: String) -> void:
+	var onl: UtOnline = UtApp.online
+	if onl.busy or not onl.p.is_empty():
 		return
 	onl.busy = true
 	onl.msg = "Salvo il nome…"
