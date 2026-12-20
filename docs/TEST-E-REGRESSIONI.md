@@ -24,22 +24,22 @@ Nuova verifica automatica: `.github/workflows/firebase.yml` esegue `npm test` e 
 
 Strumento nuovo (solo misura, non cambia il gioco): `tools/diagnostica/simula-bilanciamento.gd` e `tools/diagnostica/riassumi-bilanciamento.js`.
 Metodo: partita veloce a 5 mete, senza grafica; il **lato 0** è una rosa di forza 62 pilotata dall'IA di base (non da una persona); il **lato 1** è la rivale della forza indicata con il bonus del livello
-(Normale +2, Estrema +6: `Punto.DIFF_PLUS`); 100 partite per scenario, semi 1000-1049 e 1050-1099 (ripetibili), chi riceve alterna. Tutte le 600 partite sono finite (nessun blocco, nessuna posizione non valida).
+(Medio +2, Estrema +6: `Punto.DIFF_PLUS`); 100 partite per scenario, semi 1000-1049 e 1050-1099 (ripetibili), chi riceve alterna. Tutte le 600 partite sono finite (nessun blocco, nessuna posizione non valida).
 
 | Forza rivale | Livello | Partite | Finite | Vince lato 0 | Vince lato 1 | Punti lato 0 | Punti lato 1 | Durata mediana (s) |
 |---|---|---|---|---|---|---|---|---|
-| 50 | Normale | 100 | 100 | 92 (92%) | 8 (8%) | 4.86 | 1.58 | 207 |
+| 50 | Medio | 100 | 100 | 92 (92%) | 8 (8%) | 4.86 | 1.58 | 207 |
 | 50 | Estrema | 100 | 100 | 67 (67%) | 33 (33%) | 4.22 | 3.17 | 262 |
-| 62 | Normale | 100 | 100 | 21 (21%) | 79 (79%) | 2.58 | 4.48 | 218 |
+| 62 | Medio | 100 | 100 | 21 (21%) | 79 (79%) | 2.58 | 4.48 | 218 |
 | 62 | Estrema | 100 | 100 | 5 (5%) | 95 (95%) | 1.49 | 4.85 | 188 |
-| 74 | Normale | 100 | 100 | 0 (0%) | 100 (100%) | 0.35 | 5.00 | 142 |
+| 74 | Medio | 100 | 100 | 0 (0%) | 100 (100%) | 0.35 | 5.00 | 142 |
 | 74 | Estrema | 100 | 100 | 0 (0%) | 100 (100%) | 0.33 | 5.00 | 135 |
 
 **Che cosa dice e che cosa no.** Conferma il dato del rapporto (con rivale 74 il lato 0 non vince mai) con un campione vero invece di 8 partite. Ma attenzione:
 - il lato 0 è un'IA di base, **non un giocatore**: l'esito di una persona (che schiva, sceglie il lancio, usa i poteri) è molto diverso e non si misura così;
 - a parità di forza (62 contro 62) il lato 1 vince lo stesso il 79%: c'è il bonus di livello (+2) e l'IA avversaria è fatta per sfidare; dice che la curva è ripida (circa 10 punti di forza fanno passare da ~90% a ~0%), non che sia sbagliata;
 - la durata mediana (2-4 minuti di gioco) è in linea con il formato a 5 mete.
-**Nessun cambio al bilanciamento.** Proposta (da decidere, con prove su giocatori veri): misurare lo stesso con un giocatore di riferimento (ad esempio registrare partite di tester su Normale) prima di toccare `DIFF_PLUS` o la forza delle rivali in Carriera.
+**Nessun cambio al bilanciamento.** Proposta (da decidere, con prove su giocatori veri): misurare lo stesso con un giocatore di riferimento (ad esempio registrare partite di tester su Medio) prima di toccare `DIFF_PLUS` o la forza delle rivali in Carriera.
 Ripetere la misura: `godot --headless --path . --script res://tools/diagnostica/simula-bilanciamento.gd -- --forza=74 --livello=1 --partite=50 --seme=1000` (circa 25 s a partita su un computer con più processi in parallelo).
 
 ## Memoria e istanze vive (R-01)

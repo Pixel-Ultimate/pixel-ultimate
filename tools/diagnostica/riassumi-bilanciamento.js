@@ -13,7 +13,7 @@ for(const file of process.argv.slice(2)){
     scenari.get(k).push(r);
   }
 }
-const nomi=['Facile','Normale','Difficile','Estrema'];
+const nomi=['Facile','Medio','Difficile','Estrema'];
 const mediana=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor(s.length/2)]:0;};
 const media=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 console.log('| Forza rivale | Livello | Partite | Finite | Vince lato 0 | Vince lato 1 | Punti lato 0 | Punti lato 1 | Durata mediana (s) |');

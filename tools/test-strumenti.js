@@ -85,6 +85,10 @@ ok('morte senza riepilogo (a meta\' corsa): rossa',!esito({status:null,signal:'S
 ok('riepilogo con zero controlli: rossa',!esito({status:null,signal:'SIGABRT'},RIEP(0)).ok);
 ok('codice di uscita diverso da zero (test falliti): rossa anche col riepilogo',!esito({status:1,signal:null},RIEP(9)).ok);
 ok('segnale diverso (SIGKILL, tempo scaduto): rossa',!esito({status:null,signal:'SIGKILL'},RIEP(9)).ok);
+ok('il risultato separa test, chiusura, risorse ed errori',(r=>r.dettagli.test==='807/807'&&/SIGABRT/.test(r.dettagli.chiusura)&&r.dettagli.risorse===31&&r.dettagli.errori===0)(esito({status:null,signal:'SIGABRT'},RIEP(807)+'\nERROR: 31 resources still in use at exit (run with --verbose for details).')));
+ok('rigoroso: la caduta in chiusura rende rossa la corsa',!esito({status:null,signal:'SIGABRT'},RIEP(9),{rigoroso:true}).ok);
+ok('rigoroso: le risorse rimaste vive rendono rossa la corsa',!esito({status:0,signal:null},RIEP(9)+'\nERROR: 2 resources still in use at exit (run with --verbose for details).',{rigoroso:true}).ok);
+ok('rigoroso: un\'uscita pulita resta verde',esito({status:0,signal:null},RIEP(9),{rigoroso:true}).ok);
 console.log('== play-carica (caricamento nei test di Google Play, con un Google finto)');
 const pc=require('./play-carica'),crypto=require('crypto'),os=require('os');
 (async()=>{
