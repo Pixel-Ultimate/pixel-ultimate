@@ -263,8 +263,16 @@ func test_schermata_real_player() -> void:
 	await albero.process_frame
 	ok("un nome troppo corto e' rifiutato", mio.p.is_empty() and mio.msg.begins_with("Il nome deve avere almeno 2 lettere"), mio.msg)
 	campo = sc.find_children("*", "LineEdit", true, false)[0] as LineEdit
+	campo.text = "Vaffanculo"
+	_premi(sc, "Conferma")
+	await albero.process_frame
+	ok("un nome offensivo e' rifiutato senza toccare il server", mio.p.is_empty() and mio.msg == FiltroNomi.MOTIVO_OFFENSIVO, mio.msg)
+	campo = sc.find_children("*", "LineEdit", true, false)[0] as LineEdit
 	campo.text = "Carla"
 	_premi(sc, "Conferma")
+	await albero.process_frame
+	ok("prima di salvare il nome si chiede di accettare le regole, e il nome non e' ancora salvato", mio.p.is_empty() and _testi(sc).has("Prima di scegliere il nome"))
+	ok("«Accetto» salva il nome", _premi(sc, "Accetto"))
 	await albero.process_frame
 	await albero.process_frame
 	ok("il nome e' salvato, con la squadra online", not mio.p.is_empty() and mio.p["name"] == "Carla" and db.radice["ut"]["teams"].has(mio.p["id"]) and mio.msg == "Nome salvato: Carla.", mio.msg)

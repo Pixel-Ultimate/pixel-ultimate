@@ -351,6 +351,19 @@ func _conferma_nome() -> void:
 		return
 	if onl.busy or not onl.configurato():
 		return
+	var motivo: String = FiltroNomi.motivo(nm)   # solo app: il nome lo vedono tutti, non puo' essere offensivo (docs/GOOGLE-PLAY.md)
+	if motivo != "":
+		onl.msg = motivo
+		_mostra()
+		return
+	conferma("Prima di scegliere il nome", "Il nome lo vedranno tutti i giocatori. Scegliendolo accetti le regole: niente offese o parolacce, niente nomi di persone reali o del gioco, niente indirizzi o contatti. Chi gestisce il gioco può cambiarlo o toglierlo dalla classifica. Si sceglie una volta sola.", "Accetto", false, _salva_nome.bind(nm))
+
+
+## Dopo che il giocatore ha accettato le regole: il nome si salva sul server (PWA: il resto di «urNameOk»).
+func _salva_nome(nm: String) -> void:
+	var onl: UtOnline = UtApp.online
+	if onl.busy or not onl.p.is_empty():
+		return
 	onl.busy = true
 	onl.msg = "Salvo il nome…"
 	_mostra()
