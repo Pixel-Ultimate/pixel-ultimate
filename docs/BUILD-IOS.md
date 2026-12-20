@@ -62,6 +62,7 @@ Possibili ostacoli del primo giro: l'icona (ora Godot usa quella del progetto, 5
 - La schermata di lancio usa `assets/immagini/avvio.png` (opzioni `storyboard/*` del preset, «Scale to Fill»), la stessa del boot splash di Godot: da verificare su iPhone con la prima build che la contiene.
 - **Privacy**: Apple chiede il manifesto della privacy e la dichiarazione dei dati raccolti (identificativo anonimo e statistiche d'uso del gioco online): si compila in `export_presets.cfg` (sezione `privacy/…`) quando si prepara l'uscita pubblica.
 - Fissare la versione di Xcode, provare l'esportazione con firma e le installazioni su iPhone e iPad.
+- **Xcode 27 (scadenza Apple: aprile 2027).** Dopo ogni invio a TestFlight Apple scrive l'avviso ITMS-90725: la build con l'SDK iOS 26.2 è accettata oggi, ma da aprile 2027 serve l'SDK iOS 27. Il workflow ha l'opzione `xcode` (26 predefinita, come finora; 27 usa l'immagine `xcode-27` di GitHub, macOS 27, solo Apple Silicon). Procedura: 1) **Run workflow** su `main` con `xcode` = 27 e **tutto il resto spento** (compila senza firma); 2) se compila, di nuovo con `firma` e poi con `testflight`; 3) se tutto va, cambiare il valore predefinito a 27 in `ios.yml`. Non provato (serve GitHub, non c'è un Mac qui): se Godot 4.7.2 non compila con l'SDK 27 serve una versione di Godot più recente, che è una decisione da prendere prima di toccare il motore.
 
 ## iPad, schermate sicure e accessibilità (Apple HIG): stato al 20/12/2026
 

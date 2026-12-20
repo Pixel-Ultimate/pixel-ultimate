@@ -20,6 +20,11 @@ on:
         description: "Firma con il profilo App Store e CARICA la build su TestFlight (solo da main; servono profilo App Store e chiave App Store Connect nei Secret). Ha la precedenza su «firma»"
         type: boolean
         default: false
+      xcode:
+        description: "Versione di Xcode. 26 = come finora (computer macos-15). 27 = SDK iOS 27, richiesto da Apple dal 04/2027 (computer xcode-27, solo Apple Silicon): provalo PRIMA senza TestFlight"
+        type: choice
+        options: ["26", "27"]
+        default: "26"
       numero_build:
         description: "Numero di build (vuoto = numero di commit di main, lo stesso che usa Android). Scrivilo solo per forzarlo e metti lo STESSO numero in version_code del workflow Android"
         type: string
@@ -33,11 +38,13 @@ jobs:
   ios:
     if: github.event_name == 'workflow_dispatch' && github.ref_type == 'branch'
     name: iOS
-    runs-on: macos-15
+    # Xcode 26 (predefinito): immagine macos-15. Xcode 27: immagine «xcode-27» di GitHub (macOS 27, solo arm64). Apple vuole l'SDK iOS 27 dal 04/2027 (avviso ITMS-90725)
+    runs-on: ${{ inputs.xcode == '27' && 'xcode-27' || 'macos-15' }}
     timeout-minutes: 60
     env:
       FIRMA: ${{ (inputs.firma || inputs.testflight) && 'si' || 'no' }}
       TESTFLIGHT: ${{ inputs.testflight && 'si' || 'no' }}
+      XCODE_VERSIONE: ${{ inputs.xcode || '26' }}
     steps:
       - name: TestFlight solo da main
         if: env.TESTFLIGHT == 'si' && github.ref != 'refs/heads/main'
@@ -124,12 +131,12 @@ jobs:
           echo "IOS_IDENTITA_FIRMA=${IDENTITA:-Apple Distribution}" >> "$GITHUB_ENV"
           echo "Profilo: $NOME ($UUID)"
           security find-identity -v -p codesigning "$KEYCHAIN"
-      - name: Xcode 26 (le librerie di Godot 4.7 usano API di iOS 26)
+      - name: Xcode scelto (26 o 27; le librerie di Godot 4.7 usano API di iOS 26, quindi mai meno di 26)
         # Il primo avvio del 07/12/2026 con Xcode 16.4 (SDK iOS 18.5) si e' fermato al collegamento: mancavano _CADynamicRange* e _MTLTensorDomain.
         run: |
-          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
+          XC=$(ls -d "/Applications/Xcode_${XCODE_VERSIONE}"*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true)
           if [ -z "$XC" ]; then
-            echo "::error::Su questo computer di GitHub non c'e' Xcode 26. Installati: $(ls -d /Applications/Xcode*.app | tr '\n' ' '). Serve un'immagine piu' recente (runs-on)."
+            echo "::error::Su questo computer di GitHub non c'e' Xcode $XCODE_VERSIONE (versione definitiva, non beta). Installati: $(ls -d /Applications/Xcode*.app | tr '\n' ' '). Se e' una 27 appena uscita, controlla l'elenco dei programmi dell'immagine su github.com/actions/runner-images."
             exit 1
           fi
           sudo xcode-select -s "$XC/Contents/Developer"
