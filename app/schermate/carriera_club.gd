@@ -105,7 +105,7 @@ func _stato_club(col: VBoxContainer, sv: StatoCarriera) -> void:
 	cassa.add_child(PezziClub.valore("Saldo"))
 	var quanto: Label = PezziClub.valore("%d %s" % [sv.cash, TraduzioneGioco.MONETA])
 	quanto.add_theme_font_size_override("font_size", 20)
-	quanto.add_theme_color_override("font_color", TemaPixel.BAD if sv.cash < 0 else TemaPixel.ACCENT)
+	quanto.add_theme_color_override("font_color", TemaPixel.BAD_TESTO if sv.cash < 0 else TemaPixel.ACCENT)
 	cassa.add_child(quanto)
 	col.add_child(cassa)
 	var tifosi: float = Tifosi.fans_of(sv)
@@ -170,7 +170,7 @@ func _preparazione(col: VBoxContainer, sv: StatoCarriera) -> void:
 	b.add_theme_font_size_override("font_size", 16)
 	b.pressed.connect(func() -> void:
 		var saldo: int = sv.cash - costo
-		var righe: Array = [_riga("Costo", "%d crediti" % costo), _riga("Saldo dopo", str(saldo), TemaPixel.BAD if saldo < 30 else TemaPixel.INK)]
+		var righe: Array = [_riga("Costo", "%d crediti" % costo), _riga("Saldo dopo", str(saldo), TemaPixel.BAD_TESTO if saldo < 30 else TemaPixel.INK)]
 		conferma("Preparazione personalizzata", resa, "Finanzia", false, func() -> void:
 			if Economia.finanzia_preparazione(sv):
 				_nota = "Preparazione personalizzata attiva"
@@ -263,7 +263,7 @@ func _ruolo(sv: StatoCarriera, k: String) -> Control:
 		var ruolo: HFlowContainer = HFlowContainer.new()
 		for t in [str(Staff.STAFF[k]["n"]), "%d anni" % int(s["a"])]:
 			ruolo.add_child(PezziClub.valore(t))
-			(ruolo.get_child(-1) as Label).add_theme_font_size_override("font_size", 13)
+			(ruolo.get_child(-1) as Label).add_theme_font_size_override("font_size", 15)
 		nomi.add_child(ruolo)
 		var aperto: bool = spiegazioni.has("s" + k)
 		if k != "ana":

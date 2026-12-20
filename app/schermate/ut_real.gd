@@ -295,7 +295,7 @@ func _traguardo(disco: DiscoUt, punti: int, testo: String, stato: String, mancan
 	colonna.add_theme_constant_override("separation", -4)
 	r.add_child(colonna)
 	colonna.add_child(TemaPixel.etichetta("%d punti ★" % punti, 16, TemaPixel.INK))
-	var det: Label = TemaPixel.etichetta(testo, 13, Color("#dde6f1"))
+	var det: Label = TemaPixel.etichetta(testo, 15, Color("#dde6f1"))
 	det.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	det.add_theme_constant_override("line_spacing", -4)
 	colonna.add_child(det)

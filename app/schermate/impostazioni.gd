@@ -68,7 +68,7 @@ func _schede() -> Array:
 func _mostra() -> void:
 	svuota()
 	if _imp == null:
-		corpo.add_child(TemaPixel.etichetta("Le impostazioni non sono disponibili in questa esecuzione.", 20, TemaPixel.BAD))
+		corpo.add_child(TemaPixel.etichetta("Le impostazioni non sono disponibili in questa esecuzione.", 20, TemaPixel.BAD_TESTO))
 		return
 	var linguette: GridContainer = GridContainer.new()
 	linguette.columns = _schede().size()

@@ -514,7 +514,7 @@ func _riga(dove: Container, titolo: String, chiave: String, voci: Array) -> Labe
 		tasti.add_child(b)
 	if chiave != "d":
 		return null
-	var nota: Label = TemaPixel.etichetta("", 13, TemaPixel.MUTE)
+	var nota: Label = TemaPixel.etichetta("", 15, TemaPixel.MUTE)
 	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nota.custom_minimum_size = Vector2(220, 0)
 	tasti.add_child(nota)
