@@ -315,7 +315,10 @@ func _costruisci_menu() -> void:
 	pan.add_child(v)
 	# una voce per riga con la sua icona; l'Amministrazione chiede il codice una volta per dispositivo (prima stava nella classifica online)
 	# la musica non c'e': sta gia' nelle Impostazioni (richiesta del proprietario)
-	for voce in [["Impostazioni", "ingranaggio", "impostazioni"], ["Amministrazione", "lucchetto", "ut_admin"]]:
+	var voci: Array = [["Impostazioni", "ingranaggio", "impostazioni"]]
+	if UtAmministrazione.disponibile():   # l'interruttore unico: docs/SICUREZZA.md
+		voci.append(["Amministrazione", "lucchetto", "ut_admin"])
+	for voce in voci:
 		var b: Button = TemaPixel.pulsante(voce[0], "sec")
 		b.custom_minimum_size = Vector2(0, 40)
 		IconaSezione.su_pulsante(b, voce[1])

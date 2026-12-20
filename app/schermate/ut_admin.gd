@@ -21,6 +21,9 @@ var _esito: Label
 
 
 func _ready() -> void:
+	if not UtAmministrazione.disponibile():   # l'interruttore unico (docs/SICUREZZA.md): senza Amministrazione la scena si richiude
+		Navigazione.apri.call_deferred("res://app/main.tscn")
+		return
 	_adm = UtAmministrazione.new(UtApp.online)
 	costruisci("Amministratore", "res://app/main.tscn")
 	_mostra()
