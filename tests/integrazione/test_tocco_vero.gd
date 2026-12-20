@@ -3,13 +3,18 @@ extends Collaudo
 ##  1) un punto dentro il disegno di un pulsante lo raggiunge sempre (nessun pulsante vicino, con la sua area allargata, glielo ruba);
 ##  2) un punto qualunque dello schermo non finisce mai su un pulsante diverso da quello che lo contiene, se ne contiene uno.
 ## Segnalazione di revisione: il test unitario delle aree di tocco chiama `_has_point` a mano e non vede come Godot sceglie fra controlli sovrapposti.
+## Il titolo dipende dalle impostazioni (al primo avvio ci mette sopra la scelta della lingua): lo stato si fissa qui, cosi' il risultato
+## e' lo stesso su ogni macchina, e si provano due casi: il titolo libero e la scelta della lingua (dove contano solo i pulsanti della finestra).
 
 
 func area() -> String:
 	return "app"
 
 
-const SCHERMATE: Array[String] = ["res://app/main.tscn", "res://app/schermate/partita_veloce.tscn", "res://app/schermate/impostazioni.tscn", "res://app/schermate/torneo.tscn"]
+const TITOLO: String = "res://app/main.tscn"
+## [scena, finestra in cima da provare ("" = la scena intera), lingua da chiedere al primo avvio]
+const CASI: Array = [[TITOLO, "", false], [TITOLO, "scelta_lingua", true], ["res://app/schermate/partita_veloce.tscn", "", false],
+	["res://app/schermate/impostazioni.tscn", "", false], ["res://app/schermate/torneo.tscn", "", false]]
 const DIMENSIONI: Array[Vector2i] = [Vector2i(844, 390), Vector2i(667, 375), Vector2i(1194, 834)]
 
 
@@ -42,7 +47,16 @@ func _sotto(vp: SubViewport, p: Vector2) -> Control:
 
 
 func test_il_tocco_arriva_al_pulsante_giusto() -> void:
-	for percorso in SCHERMATE:
+	var imp: Node = albero.root.get_node("Impostazioni")
+	var prima: Dictionary = imp.valori.duplicate(true)
+	var avvio: bool = imp.primo_avvio
+	var percorso_imp: String = imp.percorso
+	imp.percorso = "user://prova_tocco_vero.json"   # niente scritture sulle impostazioni vere
+	imp.primo_avvio = false
+	for caso in CASI:
+		var percorso: String = caso[0]
+		var strato: String = caso[1]
+		imp.valori.merge({"lingua_chiedi": caso[2], "avviso_simulazione": false, "stat_scelta": true}, true)
 		for dim in DIMENSIONI:
 			var vp := SubViewport.new()   # come nella prova di impaginazione: una finestra virtuale della misura voluta, senza il ridimensionamento della finestra vera
 			vp.size = dim
@@ -51,8 +65,15 @@ func test_il_tocco_arriva_al_pulsante_giusto() -> void:
 			vp.add_child(sc)
 			for i in 6:
 				await albero.process_frame
-			var pulsanti: Array[BaseButton] = _pulsanti(sc)
-			var nome: String = "%s %dx%d" % [percorso.get_file(), dim.x, dim.y]
+			var cima: Node = sc.get_node_or_null(strato) if strato != "" else sc
+			var nome: String = "%s%s %dx%d" % [percorso.get_file(), (" (" + strato + ")") if strato != "" else "", dim.x, dim.y]
+			if strato != "":
+				ok("%s: la finestra c'e'" % nome, cima != null)
+			if cima == null:
+				vp.queue_free()
+				await albero.process_frame
+				continue
+			var pulsanti: Array[BaseButton] = _pulsanti(cima)
 			ok("%s: ci sono pulsanti da provare" % nome, pulsanti.size() >= 1, str(pulsanti.size()))
 			var rubati: Array[String] = []
 			var dentro_sbagliato: Array[String] = []
@@ -90,3 +111,7 @@ func test_il_tocco_arriva_al_pulsante_giusto() -> void:
 			ok("%s: il margine allargato non toglie un punto a un altro pulsante" % nome, dentro_sbagliato.is_empty(), "; ".join(dentro_sbagliato.slice(0, 5)))
 			vp.queue_free()
 			await albero.process_frame
+	Salvataggi.elimina(imp.percorso)
+	imp.valori = prima
+	imp.primo_avvio = avvio
+	imp.percorso = percorso_imp
