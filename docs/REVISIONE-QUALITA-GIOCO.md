@@ -14,8 +14,8 @@ nessun intervento sulle aree escluse (Firebase, privacy, account, firma, store: 
 | F4 | Tocco, impaginazione, accessibilità, lingue | test del tocco vero fatto; 12 risoluzioni, contrasto, lingue: da fare |
 | F5 | Gameplay, IA, bilanciamento (solo proposte) | simulazioni dei quattro livelli fatte (1200 partite), nessuna proposta di cambio |
 | F6 | Carriera e Ultimate Team locale | 12 stagioni di seguito senza errori (Dinamica ed Estrema); Ultimate Team: da fare |
-| F7 | Strumenti e CI | anteprima UT corretta; esito dei test separato in test, chiusura, risorse (modalità rigorosa); benchmark da fare |
-| F8 | Collaudo completo | da fare |
+| F7 | Strumenti e CI | anteprima UT corretta; esito dei test separato in test, chiusura, risorse (modalità rigorosa); benchmark con mediana e p95: non fatto |
+| F8 | Collaudo completo | `npm run test:completo` sul ramo: **3635 controlli su 3635** (main: 3515; +120 nuovi), nessun file saltato, controlli statici, parità e PWA superati; Godot segnala a chiusura «1 resources still in use» (difetto noto 4.7.2, la corsa è verde); esportazioni Android/iOS e prove su dispositivo: non eseguite |
 
 Classificazioni usate: GIÀ RISOLTO · VERIFICATO E FUNZIONANTE · CORRETTO E VERIFICATO · MIGLIORATO E VERIFICATO · NON RIPRODOTTO · DA VERIFICARE SU DISPOSITIVO · RICHIEDE DECISIONE DI GAME DESIGN · RINVIATO ALLA FASE FIREBASE E PRIVACY.
 
