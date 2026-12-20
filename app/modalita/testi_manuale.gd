@@ -14,6 +14,13 @@ static var lette: Dictionary = {}
 
 ## Paragrafi dell'app che non sono piu' quelli della PWA (docs/DIFFERENZE-NOTE.md): il testo vecchio e quello nuovo. Le traduzioni dei nuovi stanno in dati/lingue/app.json («ricchi»).
 const PARAGRAFI_NUOVI: Dictionary = {
+	# Le durate vere sono in Durata.METE (5, 7, 9): tests/unita/test_tutorial_durate.gd controlla che il manuale non ne citi altre.
+	"Vince chi arriva per primo a 7 mete (11 o 15 nelle partite più lunghe).":
+		"Vince chi arriva per primo a 7 mete (5 o 9 nelle partite più brevi o più lunghe).",
+	"<b>Durata</b>: Arcade 7 mete, Competitiva 11, Lunga 15. <b>Difficoltà</b>: da Facile a Estrema.":
+		"<b>Durata</b>: 5, 7 o 9 mete (di solito 7). <b>Difficoltà</b>: da Facile a Estrema.",
+	"Dopo ogni meta si cambia campo e chi ha segnato tira il pull. Vince chi arriva per primo a 7 mete (11 o 15 nelle partite più lunghe).":
+		"Dopo ogni meta si cambia campo e chi ha segnato tira il pull. Vince chi arriva per primo a 7 mete (5 o 9 nelle partite più brevi o più lunghe).",
 	"<b>Campionato europeo (EUCF)</b>: dopo la qualificazione, devi concluderlo prima di avviare un nuovo campionato. Puoi giocare o simulare le partite.":
 		"<b>Campionato europeo (EUCF)</b>. Gioca o simula le partite prima di iniziare la nuova stagione. Le fasce dipendono dalla forza delle rose al sorteggio. Se acquisti un giocatore da una rivale europea, non lo affronterai in coppa.",
 	"La crescita è più rapida in Serie C e più lenta in A, e rallenta se la tua squadra domina già la serie.":

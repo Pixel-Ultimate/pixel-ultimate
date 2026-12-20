@@ -19,7 +19,7 @@ concurrency:
 jobs:
   completo:
     name: Livello completo (Godot e parità)
-    if: github.repository == 'pelandro/pixel-ultimate'
+    if: github.repository == 'Pixel-Ultimate/pixel-ultimate'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

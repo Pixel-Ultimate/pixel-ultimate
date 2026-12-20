@@ -139,6 +139,12 @@ static func in_scadenza(p: Dictionary) -> bool:
 	return not RegolePwa.solo_pwa and anni(p) <= 1
 
 
+## Solo app: chi ha gia' annunciato che questa e' la sua ultima stagione (`ret` = 1) lascia la squadra a fine stagione. La Rosa lo scrive accanto al nome,
+## come «Contratto in scadenza» (la PWA lo mostrava solo nella scheda del giocatore).
+static func ultima_stagione(p: Dictionary) -> bool:
+	return not RegolePwa.solo_pwa and int(p.get("ret", 0)) == 1
+
+
 ## Un giocatore appena arrivato firma per gli anni che la sua eta' chiede.
 static func firma(p: Dictionary) -> void:
 	if RegolePwa.solo_pwa:

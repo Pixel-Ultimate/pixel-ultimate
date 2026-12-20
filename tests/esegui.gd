@@ -132,25 +132,7 @@ func _cerca(cartella: String, fuori: Array[String]) -> void:
 
 
 func _scrivi_junit(suite: Array[Dictionary]) -> void:
-	var out: String = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuites>\n"
-	for s in suite:
-		var rs: Array = s["risultati"]
-		var kk: int = 0
-		for r in rs:
-			if not r["ok"]:
-				kk += 1
-		var sal: Array = s.get("saltati", [])
-		out += "  <testsuite name=\"%s\" tests=\"%d\" failures=\"%d\" skipped=\"%d\" time=\"%.2f\">\n" % [(s["file"] as String).xml_escape(), rs.size() + sal.size(), kk, sal.size(), float(s.get("secondi", 0.0))]
-		for r in rs:
-			out += "    <testcase classname=\"%s\" name=\"%s\"" % [(s["file"] as String).xml_escape(), (r["nome"] as String).xml_escape()]
-			if r["ok"]:
-				out += "/>\n"
-			else:
-				out += ">\n      <failure message=\"%s\"/>\n    </testcase>\n" % (r["valore"] as String).xml_escape(true)
-		for x in sal:
-			out += "    <testcase classname=\"%s\" name=\"%s\">\n      <skipped message=\"%s\"/>\n    </testcase>\n" % [(s["file"] as String).xml_escape(), (x["nome"] as String).xml_escape(), (x["motivo"] as String).xml_escape(true)]
-		out += "  </testsuite>\n"
-	out += "</testsuites>\n"
+	var out: String = RapportoJunit.costruisci(suite)
 	var f: FileAccess = FileAccess.open(_junit, FileAccess.WRITE)
 	if f == null:
 		printerr("Non riesco a scrivere il rapporto JUnit in " + _junit)

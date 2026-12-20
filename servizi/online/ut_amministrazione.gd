@@ -5,12 +5,22 @@ extends RefCounted
 ## Chiudere la stagione scrive `ut/meta` = {s: stagione nuova «AAAA-MM.NN», p: quella chiusa, at}: tutti la leggono e, al primo accesso, ripartono con 200 punti in meno come a inizio mese.
 ## Assegna anche i premi (PWA: 35-premi.js): l'elenco di chi ha un profilo online, con Sostenitore e Prima settimana da accendere e spegnere (`ut/gifts`).
 
+## L'INTERRUTTORE UNICO dell'Amministrazione. Con `false` il gioco si comporta come se non esistesse: sparisce la voce nel menu «Altro» (app/main.gd), la scena `ut_admin`
+## si richiude da sola e il Negozio non verifica ne' concede acquisti illimitati. Tutti i punti che la usano passano da `disponibile()`: per toglierla del tutto si seguono i passi di
+## docs/SICUREZZA.md («Rimozione dell'Amministrazione»). E' una variabile (non una costante) perche' i test provano anche lo stato spento; nel gioco non cambia mai.
+static var abilitata: bool = true
+
 const CHIAVE: String = "ut_admin"
 const VERSIONE: int = 1
 ## Le modalita' con il loro nome, come le contano le statistiche anonime.
 const MODALITA: Array = [["carriera", "Carriera"], ["veloce", "Partita veloce"], ["utteam", "Ultimate Team"], ["sfide", "Sfide online"], ["poteri", "Superpoteri"], ["torneo", "Torneo"], ["allenam", "Allenamento"]]
 
 var online: UtOnline
+
+
+## Se l'Amministrazione e' disponibile in questa build (vedi `abilitata`).
+static func disponibile() -> bool:
+	return abilitata
 
 
 func _init(servizio: UtOnline) -> void:

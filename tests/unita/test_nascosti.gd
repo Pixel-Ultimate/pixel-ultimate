@@ -10,12 +10,12 @@ func area() -> String:
 
 func _prepara() -> void:
 	GiocatoriNascosti.percorso = FILE
-	DirAccess.remove_absolute(FILE)
+	Salvataggi.elimina(FILE)
 	GiocatoriNascosti.ricarica()
 
 
 func _chiudi() -> void:
-	DirAccess.remove_absolute(FILE)
+	Salvataggi.elimina(FILE)
 	GiocatoriNascosti.percorso = GiocatoriNascosti.PERCORSO
 	GiocatoriNascosti.ricarica()
 

@@ -1,0 +1,43 @@
+# Test delle regole del database e dei processi di cancellazione e moderazione (cartella firebase/).
+# Girano sull'emulatore locale con un progetto «demo-» e profili finti: non toccano mai il Firebase vero e non servono credenziali.
+# Si avvia solo se cambia firebase/ (o questo file): le regole sono un contratto (docs/CONTRATTI.md) e prima di questo lavoro nessuna verifica le provava.
+name: Firebase (regole e processi)
+on:
+  pull_request:
+    paths: ['firebase/**', '.github/workflows/firebase.yml']
+  push:
+    branches: [main]
+    paths: ['firebase/**', '.github/workflows/firebase.yml']
+  workflow_dispatch:
+concurrency:
+  group: firebase-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  regole:
+    name: Regole e processi su emulatore
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: firebase
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: firebase/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Dipendenze (versioni del lockfile)
+        run: npm ci --no-audit --no-fund
+      - name: Processi di cancellazione e moderazione
+        run: npm test
+      - name: Regole del database sull'emulatore
+        run: npm run emulator

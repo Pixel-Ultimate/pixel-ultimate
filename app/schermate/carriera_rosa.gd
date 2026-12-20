@@ -175,6 +175,14 @@ func _aggiorna_riepilogo(sv: StatoCarriera) -> void:
 		var perche: Label = TemaPixel.etichetta("Contratto in scadenza", 14, TemaPixel.MUTE)
 		perche.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		riga.add_child(perche)
+	if sv.squad.any(func(g: Dictionary) -> bool: return Contratti.ultima_stagione(g)):   # solo app: la stessa spiegazione per «ULT» sulle carte
+		var sigla: Label = TemaPixel.etichetta("ULT", 12, TemaPixel.INTESTAZIONE, true)
+		sigla.name = "legenda_ultima_stagione"
+		sigla.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		riga.add_child(sigla)
+		var chi: Label = TemaPixel.etichetta("Ultima stagione", 14, TemaPixel.MUTE)
+		chi.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		riga.add_child(chi)
 
 
 func _testata_rosa(sv: StatoCarriera) -> Control:
@@ -507,9 +515,10 @@ func _riga(sv: StatoCarriera, i: int) -> Control:
 	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nomi.alignment = BoxContainer.ALIGNMENT_CENTER
 	nomi.add_child(nome)
-	if inj > 0 or Contratti.in_scadenza(p):
-		var messaggio := "%s %d" % ["IND" if Js.vero(p.get("abs")) else "INF", inj] if inj > 0 else "Contratto in scadenza"
-		var nota := TemaPixel.etichetta(messaggio, 15, TemaPixel.BAD_TESTO)
+	var ultima: bool = Contratti.ultima_stagione(p)
+	if inj > 0 or ultima or Contratti.in_scadenza(p):
+		var messaggio := "%s %d" % ["IND" if Js.vero(p.get("abs")) else "INF", inj] if inj > 0 else ("Ultima stagione" if ultima else "Contratto in scadenza")
+		var nota := TemaPixel.etichetta(messaggio, 15, TemaPixel.INTESTAZIONE if ultima and inj == 0 else TemaPixel.BAD_TESTO)   # il ritiro non e' un guaio: stesso giallo di «ULT» sulle carte
 		nota.clip_text = true
 		nomi.add_child(nota)
 	r.add_child(SegniGiocatore.umore(Tifosi.mood_key(sv, p)))

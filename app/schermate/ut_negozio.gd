@@ -38,6 +38,8 @@ func _carica() -> void:
 
 
 func _verifica_amministratore() -> void:
+	if not UtAmministrazione.disponibile():
+		return
 	_illimitato = await UtAmministrazione.new(UtApp.online).verifica_negozio()
 	if _illimitato and is_inside_tree() and not is_queued_for_deletion():
 		_mostra()

@@ -40,16 +40,26 @@ func _has_point(punto: Vector2) -> bool:
 	var margine: Vector2 = margine_tocco()
 	if margine == Vector2.ZERO or not Rect2(-margine, size + margine * 2.0).has_point(punto):
 		return false
-	return not _e_di_un_vicino(get_transform() * punto)
+	return not _e_di_un_vicino(get_global_transform() * punto)
 
 
-## Se il punto (nelle coordinate del genitore) cade sul disegno di un altro pulsante, il tocco e' suo.
-func _e_di_un_vicino(punto_nel_genitore: Vector2) -> bool:
-	var padre: Node = get_parent()
-	if padre == null:
+## Fin dove si cercano i pulsanti vicini: i genitori fino a questo livello (i vicini stanno quasi sempre nello stesso pannello, ma a volte in un'altra riga o colonna).
+const LIVELLI_VICINI: int = 4
+
+
+## Se il punto (in coordinate globali) cade sul disegno di un altro pulsante, il tocco e' suo. Si guarda anche nei contenitori vicini, non solo tra i fratelli.
+## Il controllo scatta solo per un tocco nella striscia invisibile (mai per fotogramma) e visita al massimo il sottoalbero del genitore a LIVELLI_VICINI livelli di distanza.
+func _e_di_un_vicino(punto_globale: Vector2) -> bool:
+	var radice: Node = get_parent()
+	if radice == null:
 		return false
-	for f in padre.get_children():
-		if f != self and f is BaseButton and (f as Control).is_visible_in_tree() and (f as Control).mouse_filter != Control.MOUSE_FILTER_IGNORE \
-				and Rect2((f as Control).position, (f as Control).size).has_point(punto_nel_genitore):
+	for _i in LIVELLI_VICINI - 1:
+		var sopra: Node = radice.get_parent()
+		if sopra == null or sopra is Window:
+			break
+		radice = sopra
+	for f in radice.find_children("*", "BaseButton", true, false):
+		var c: Control = f as Control
+		if c != self and c.is_visible_in_tree() and c.mouse_filter != Control.MOUSE_FILTER_IGNORE and c.get_global_rect().has_point(punto_globale):
 			return true
 	return false
