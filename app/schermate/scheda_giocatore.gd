@@ -279,18 +279,18 @@ static func _stato(sv: StatoCarriera, p: Dictionary) -> Array:
 	if not RegolePwa.solo_pwa:
 		var anni: int = Contratti.anni(p)
 		out.append(RapportoGiocatore.riga(_t("contratto in scadenza a fine stagione: rinnova o se ne andrà a parametro zero") if anni <= 1
-			else _t("contratto: ancora %d stagioni" % anni), TemaPixel.BAD if anni <= 1 else TemaPixel.INK))
+			else _t("contratto: ancora %d stagioni" % anni), TemaPixel.BAD_TESTO if anni <= 1 else TemaPixel.INK))
 	if int(p.get("injC", 0)) > 0:
 		out.append(_dato("Infortuni seri", str(int(p["injC"]))))
 	if cond < 45.0:
-		out.append(RapportoGiocatore.riga(_t("Condizione bassa: rende meno, più prese mancate e rischio di infortunio."), TemaPixel.BAD))
+		out.append(RapportoGiocatore.riga(_t("Condizione bassa: rende meno, più prese mancate e rischio di infortunio."), TemaPixel.BAD_TESTO))
 	if Js.vero(p.get("hang")):
-		out.append(RapportoGiocatore.riga(_t("serata storta: −%d%% nella prossima partita" % int(Js.arrotonda(float(p["hang"]) * 100.0))), TemaPixel.BAD))
+		out.append(RapportoGiocatore.riga(_t("serata storta: −%d%% nella prossima partita" % int(Js.arrotonda(float(p["hang"]) * 100.0))), TemaPixel.BAD_TESTO))
 	if (sv.d["lineO"] as Array).has(p["full"]) and (sv.d["lineD"] as Array).has(p["full"]):
-		out.append(RapportoGiocatore.riga(_t("in entrambe le linee: rende %d in meno e si stanca il doppio" % int(RoseSim.DBL_PEN)), TemaPixel.BAD))
+		out.append(RapportoGiocatore.riga(_t("in entrambe le linee: rende %d in meno e si stanca il doppio" % int(RoseSim.DBL_PEN)), TemaPixel.BAD_TESTO))
 	var inj: int = int(p.get("inj", 0))
 	if inj > 0:
-		out.append(RapportoGiocatore.riga("%s, %d %s" % [_t("indisponibile" if Js.vero(p.get("abs")) else "infortunat" + Notizie.oa(p)), inj, _t("partite" if inj > 1 else "partita")], TemaPixel.BAD))
+		out.append(RapportoGiocatore.riga("%s, %d %s" % [_t("indisponibile" if Js.vero(p.get("abs")) else "infortunat" + Notizie.oa(p)), inj, _t("partite" if inj > 1 else "partita")], TemaPixel.BAD_TESTO))
 	return out
 
 
@@ -406,10 +406,10 @@ static func _storico(p: Dictionary) -> Array:
 	var massimo: int = ora
 	for x in h:
 		var v: int = int(x[1])
-		r.add_child(TemaPixel.etichetta("S%d %d" % [int(x[0]), v], 16, TemaPixel.GOOD if v > prima else (TemaPixel.BAD if v < prima else TemaPixel.INK)))
+		r.add_child(TemaPixel.etichetta("S%d %d" % [int(x[0]), v], 16, TemaPixel.GOOD if v > prima else (TemaPixel.BAD_TESTO if v < prima else TemaPixel.INK)))
 		massimo = maxi(massimo, v)
 		prima = v
-	r.add_child(TemaPixel.etichetta("ora %d" % ora, 16, TemaPixel.GOOD if ora > prima else (TemaPixel.BAD if ora < prima else TemaPixel.ACCENT)))
+	r.add_child(TemaPixel.etichetta("ora %d" % ora, 16, TemaPixel.GOOD if ora > prima else (TemaPixel.BAD_TESTO if ora < prima else TemaPixel.ACCENT)))
 	if massimo > ora:
 		r.add_child(TemaPixel.etichetta("massimo toccato %d" % massimo, 16, TemaPixel.MUTE))
 	out.append(r)

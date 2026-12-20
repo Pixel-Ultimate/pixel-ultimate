@@ -53,7 +53,7 @@ func _ready() -> void:
 	var w: Label = TemaPixel.etichetta(perche, 19, TemaPixel.MUTE)
 	w.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(w)
-	_msg = TemaPixel.etichetta("", 15, TemaPixel.BAD)
+	_msg = TemaPixel.etichetta("", 15, TemaPixel.BAD_TESTO)
 	_msg.visible = false   # riservato ai messaggi: finche' e' vuoto non occupa una riga
 	col.add_child(_msg)
 	if nuova:   # la difficolta' si sceglie in cima, dopo la squadra (PWA: .codiff)

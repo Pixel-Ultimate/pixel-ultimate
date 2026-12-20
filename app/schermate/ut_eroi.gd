@@ -80,7 +80,7 @@ func _scheda_eroe(k: String, lv: int) -> SchedaScelta:
 		nome.add_child(_pallini(lv))
 	var sotto: String = "Nella collezione" if lv > 0 else "Non ancora trovato"
 	for pezzo in [sotto, DraftEroi.ABILITA[k]]:
-		var t: Label = TemaPixel.etichetta(pezzo, 13, Color("#dde6f1"))
+		var t: Label = TemaPixel.etichetta(pezzo, 15, Color("#dde6f1"))
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.add_theme_constant_override("line_spacing", -4)
 		testi.add_child(t)

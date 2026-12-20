@@ -100,7 +100,7 @@ func _giocatore(ut: Dictionary, i: int) -> SchedaScelta:
 	dati.add_child(ruolo)
 	dati.add_child(CartaGiocatore.bollo_ovr(int(p["ovr"]), 10))
 	interno.add_child(dati)
-	var stato: Label = TemaPixel.etichetta("Titolare" if titolare else "Riserva", 13, TemaPixel.ACCENT if titolare else TemaPixel.MUTE)
+	var stato: Label = TemaPixel.etichetta("Titolare" if titolare else "Riserva", 15, TemaPixel.ACCENT if titolare else TemaPixel.MUTE)
 	stato.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	interno.add_child(stato)
 	if Js.vero(p.get("isNew")):

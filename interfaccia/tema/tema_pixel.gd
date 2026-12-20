@@ -16,6 +16,9 @@ const INTESTAZIONE: Color = Color("#a9c8ff")   # --hd: i titoli delle sezioni
 const AVVISO: Color = Color("#ffb15c")   # --warn
 const GOOD: Color = Color("#4fe58f")
 const BAD: Color = Color("#ff6b70")
+## Lo stesso rosso schiarito per le SCRITTE su pannello: #ff6b70 su PANEL ha un contrasto di 3,6:1 (su BG 2,7:1), sotto i 4,5:1 consigliati per il testo; questo arriva a 5,3:1 e resta rosso corallo.
+## Barre, punti di legenda e bordi usano ancora BAD, che li fa risaltare di piu' (tests/unita/test_contrasto.gd misura entrambi).
+const BAD_TESTO: Color = Color("#ffa3a6")
 const SCRIM: Color = Color(22 / 255.0, 31 / 255.0, 45 / 255.0, 0.78)
 
 const FONT_TESTO: String = "res://assets/fonti/jersey10.woff2"
@@ -143,7 +146,7 @@ static func riquadro_personale(b: Button, stato: String) -> StyleBox:
 
 
 static func pulsante(testo: String, tipo: String = "hud") -> Button:
-	var b: Button = Button.new()
+	var b: Button = PulsantePixel.new()   # stesso aspetto di Button, ma con l'area di tocco allargata fino a 44 punti (Apple HIG)
 	b.text = testo
 	if Traduttore.tr_testo(testo).length() > 30:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # un testo lungo va a capo invece di allargare il pulsante oltre lo schermo

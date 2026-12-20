@@ -509,7 +509,7 @@ func _riga(sv: StatoCarriera, i: int) -> Control:
 	nomi.add_child(nome)
 	if inj > 0 or Contratti.in_scadenza(p):
 		var messaggio := "%s %d" % ["IND" if Js.vero(p.get("abs")) else "INF", inj] if inj > 0 else "Contratto in scadenza"
-		var nota := TemaPixel.etichetta(messaggio, 13, TemaPixel.BAD)
+		var nota := TemaPixel.etichetta(messaggio, 15, TemaPixel.BAD_TESTO)
 		nota.clip_text = true
 		nomi.add_child(nota)
 	r.add_child(SegniGiocatore.umore(Tifosi.mood_key(sv, p)))

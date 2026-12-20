@@ -6,8 +6,8 @@ extends Control
 signal chiusa
 
 # nome e colore dell'etichetta di ogni avviso (PWA: AL_KIND)
-const AL_KIND: Dictionary = {"ret": ["Ritiro", "#c9a0ff"], "inj": ["Infortunio", "#ff6b70"], "ok": ["Rientro", "#4fe58f"], "mood": ["Spogliatoio", "#ff9a3a"], "off": ["Offerta", "#ffd23f"], "dec": ["Declino", "#9fb0de"],
-	"up": ["Crescita", "#4fe58f"], "bye": ["Addio", "#e8ecf8"], "dir": ["Dirigenza", "#ff6b70"], "goal": ["Obiettivo", "#7fd8ff"], "ach": ["Traguardo", "#ffd23f"], "club": ["Club", "#5ac8ff"],
+const AL_KIND: Dictionary = {"ret": ["Ritiro", "#c9a0ff"], "inj": ["Infortunio", "#ffa3a6"], "ok": ["Rientro", "#4fe58f"], "mood": ["Spogliatoio", "#ff9a3a"], "off": ["Offerta", "#ffd23f"], "dec": ["Declino", "#9fb0de"],
+	"up": ["Crescita", "#4fe58f"], "bye": ["Addio", "#e8ecf8"], "dir": ["Dirigenza", "#ffa3a6"], "goal": ["Obiettivo", "#7fd8ff"], "ach": ["Traguardo", "#ffd23f"], "club": ["Club", "#5ac8ff"],
 	"evt": ["Imprevisto", "#ffb347"], "tired": ["Fatica", "#ff9a3a"], "staff": ["Staff", "#7fd8ff"], "mkt": ["Mercato", "#8fe3b0"]}
 const AL_GO_TXT: Dictionary = {"roster": "Vai alla Squadra", "club": "Vai alla Società", "market": "Vai al Mercato"}
 const SCENE_GO: Dictionary = {"roster": "res://app/schermate/carriera_rosa.tscn", "club": "res://app/schermate/carriera_club.tscn", "market": "res://app/schermate/carriera_mercato.tscn"}

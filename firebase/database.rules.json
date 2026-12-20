@@ -182,6 +182,26 @@
           ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid && newData.val() === now && (!data.exists() || data.val() <= now - 30000)",
           ".validate": "newData.isNumber()"
         }
+      },
+      "reports": {
+        "$uid": {
+          ".write": "auth != null && !root.child('deletionRequests').child(auth.uid).exists() && !root.child('blockedUntil').child(auth.uid).exists() && auth.uid === $uid",
+          "$target": {
+            ".validate": "!data.exists() && newData.hasChildren(['n','r','at']) && $target.matches(/^[a-zA-Z0-9_-]{1,128}$/) && $target !== $uid",
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+            },
+            "r": {
+              ".validate": "newData.isString() && newData.val().matches(/^[oia]$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() % 1 === 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
       }
     },
     "uh": {

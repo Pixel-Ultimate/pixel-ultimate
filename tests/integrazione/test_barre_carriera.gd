@@ -45,7 +45,7 @@ func test_barre() -> void:
 	ok("dopo averlo guardato no", BarreCarriera.segnalino(sv, "market").is_empty())
 	ok("con le linee complete la squadra non ha segnalini", BarreCarriera.segnalino(sv, "roster").is_empty())
 	(sv.d["lineO"] as Array).pop_back()
-	ok("con una linea incompleta ha «!»", BarreCarriera.segnalino(sv, "roster") == ["!", TemaPixel.BAD])
+	ok("con una linea incompleta ha «!»", BarreCarriera.segnalino(sv, "roster") == ["!", TemaPixel.BAD_TESTO])
 	sv.d["cash"] = 4321
 	casa.aggiorna_barre()
 	await albero.process_frame
