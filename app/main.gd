@@ -11,6 +11,7 @@ var _versione: Label
 var _altro: Button
 var _icona_altro: IconaSezione
 var _menu: Control
+var _tuffo: TuffoTitolo
 
 
 func _ready() -> void:
@@ -105,6 +106,7 @@ func _scegli_lingua(imp: Node) -> void:
 	velo.color = Color(0, 0, 0, 0.6)
 	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(velo)
+	_tuffo.attendi(velo)
 	var c: CenterContainer = CenterContainer.new()
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	velo.add_child(c)
@@ -136,6 +138,7 @@ func _avviso_simulazione(imp: Node) -> void:
 	var velo: ColorRect = TemaPixel.velo()
 	velo.name = "avviso_simulazione"
 	add_child(velo)
+	_tuffo.attendi(velo)
 	var centro := CenterContainer.new()
 	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	velo.add_child(centro)
@@ -165,6 +168,7 @@ func _avviso_statistiche() -> void:
 	velo.color = Color(0, 0, 0, 0.6)
 	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(velo)
+	_tuffo.attendi(velo)
 	var c: CenterContainer = CenterContainer.new()
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	velo.add_child(c)
@@ -261,12 +265,11 @@ func _costruisci() -> void:
 	_versione.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	piede.add_child(crediti)
 	col.add_child(piede)
-	# il giocatore in tuffo: sopra lo stadio e il velo, sotto insegna e pulsanti
-	var tuffo: TuffoTitolo = TuffoTitolo.new(insegna, griglia)
-	tuffo.name = "tuffo"
-	add_child(tuffo)
-	move_child(tuffo, m.get_index())
-	stadio.sul_campo(tuffo.prato())
+	# Il campo resta sotto l'azione, i pulsanti restano sempre disponibili.
+	_tuffo = TuffoTitolo.new(insegna, griglia)
+	_tuffo.name = "tuffo"
+	add_child(_tuffo)
+	move_child(_tuffo, m.get_index())
 	_costruisci_menu()
 
 

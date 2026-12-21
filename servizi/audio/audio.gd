@@ -99,6 +99,22 @@ func _nuovo_giocatore(bus: StringName) -> AudioStreamPlayer:
 	return p
 
 
+## Gli effetti dell’introduzione usano la stessa coda e gli stessi bus della partita.
+## Se un suono arriva tardi si salta il suo attacco, senza bloccare il menu.
+func prepara_titolo(eventi: Array) -> void:
+	if not effetti_accesi:
+		return
+	for evento in eventi:
+		var nome: String = evento[1]
+		if not _cache.has(nome) and nome != _lettura and not _da_preparare.has(nome):
+			_da_preparare.append(nome)
+
+
+func effetto_titolo(nome: String, volume: float) -> void:
+	if effetti_accesi and scena == "home" and _cache.has(nome):
+		suona(nome, BUS_PUBBLICO if nome.begins_with("pubblico_") else BUS_EFFETTI, volume)
+
+
 ## Avvia una sola lettura per volta prima della partita, senza far partire
 ## alcun suono. La scena e la sequenza casuale dell'audio restano invariate.
 func prepara_partita() -> void:
