@@ -641,6 +641,12 @@ func test_accesso_scaduto_e_scollega_profilo() -> void:
 	ok("con il rinnovo revocato l'esito e' un accesso perso", not e["ok"] and Firebase.accesso_perso(e), str(e.get("msg")))
 	uguale("il messaggio dice che l'accesso non e' piu' valido", Firebase.MSG_ACCESSO_PERSO, Firebase.messaggio_errore(e, "Sfide online"))
 	ok("un 403 delle regole non e' un accesso perso", not Firebase.accesso_perso({"status": 403, "msg": "Permission denied"}))
+	var sospeso: Dictionary = {"status": 400, "msg": "USER_DISABLED"}
+	ok("la sospensione non implica che il profilo sia perso", not Firebase.accesso_perso(sospeso))
+	for modalita in ["Sfide online", "Superpoteri"]:
+		var avviso: String = Firebase.messaggio_errore(sospeso, modalita)
+		ok("durante la sospensione si propone di riprovare", avviso.begins_with("Accesso online sospeso") and avviso != Firebase.MSG_ACCESSO_PERSO)
+	ok("un account eliminato resta distinguibile", Firebase.accesso_perso({"status": 400, "msg": "USER_NOT_FOUND"}))
 	# 3. scollegare: i file del profilo vanno via e il nome si puo' sceglierne un altro
 	uguale("il profilo si scollega", OK, s.scollega_profilo())
 	ok("il profilo e' vuoto e i file non ci sono piu'", s.p.is_empty() and not Salvataggi.esiste(PROVA_ESITO + KEY_P + ".json"))
