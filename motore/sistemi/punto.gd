@@ -405,13 +405,27 @@ func _tuffo_anticipo() -> void:
 		if g.dive_win != null and g.dive_win.get("anticipo", false):
 			g.dive_win = null
 		return
-	if f["team"] != 1 or f.has("anticipo") or not s.ia_def.in_anticipo(q):
+	if f["team"] != 1:
 		return
-	f["anticipo"] = q
-	f["campione_scatto"] = Vector3(q.x, q.y, f["t"])
-	f["fine_scatto"] = f["t"] + s.ia_def.residuo_scatto() * s.eroi.velocita_disco(f)
-	var previsione := s.intercetti.prevedi_anticipo(f, q, s.ia_def.velocita_scatto(q), s.ia_def.residuo_scatto())
-	if previsione.is_empty() or previsione["diretto"]:
+	if not f.has("anticipo"):
+		if not s.ia_def.in_anticipo(q):
+			return
+		f["anticipo"] = q
+		f["campione_scatto"] = Vector3(q.x, q.y, f["t"])
+		f["fine_scatto"] = f["t"] + s.ia_def.residuo_scatto() * s.eroi.velocita_disco(f)
+		var stima := s.intercetti.prevedi_anticipo(f, q, s.ia_def.velocita_scatto(q), s.ia_def.residuo_scatto())
+		if stima.is_empty() or stima["diretto"]:
+			return
+		f["tuffo_previsto"] = stima
+	if f.get("anticipo") != q or not f.has("tuffo_previsto"):
+		return
+	# Attendi l'ultimo decimo prima del contatto, anche se il disco passa durante il passo.
+	var previsione: Dictionary = f["tuffo_previsto"]
+	var residuo: float = (previsione["tempo"] - f["t"]) / s.eroi.velocita_disco(f)
+	if residuo > 0.10:
+		return
+	f.erase("tuffo_previsto")
+	if residuo <= 0.0:
 		return
 	# Il cerchio segue il volo, anche se cambia la velocità del gioco.
 	var durata: float = previsione["tempo"] - f["t"]
@@ -419,7 +433,7 @@ func _tuffo_anticipo() -> void:
 	var verde: float = 0.09 + 0.065 * difesa + 0.065 * previsione["precisione"]
 	g.dive_win = {
 		"anticipo": true, "p": q, "inizio": f["t"], "contatto": previsione["tempo"],
-		"scala": clampf(previsione["dt"] / (0.60 * (g.k if g.k > 0.0 else K_DEF)), 0.10, 0.85),
+		"scala": clampf(residuo / (0.60 * (g.k if g.k > 0.0 else K_DEF)), 0.10, 0.85),
 		"t": 0.0, "W": durata, "tp": durata * 0.74, "tol": durata * verde / 0.4,
 		"done": false, "color": null
 	}
