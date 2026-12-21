@@ -634,6 +634,17 @@ func test_accesso_scaduto_e_scollega_profilo() -> void:
 	ok("al primo 401 il token si rinnova e la richiesta riesce", l["ok"], str(l.get("status")))
 	var rinnovi: int = db.richieste.slice(prima).filter(func(x: Dictionary) -> bool: return str(x["url"]).begins_with("https://securetoken.")).size()
 	uguale("il rinnovo e' uno solo", 1, rinnovi)
+	# Una sospensione deve lasciare intatti profilo e rinnovo dopo il riavvio.
+	var identita: String = str(s.p["id"])
+	db.rt_sospesi.append(rt)
+	s.fb.dimentica_accesso()
+	var pausa: Dictionary = await s.fb.chiama("GET", "ut/players/" + identita, null, "", rt)
+	ok("il rinnovo sospeso non propone lo scollegamento", not pausa["ok"] and not Firebase.accesso_perso(pausa) and Firebase.messaggio_errore(pausa, "Sfide online").begins_with("Accesso online sospeso"))
+	var riavviato: UtOnline = _servizio(db, PROVA_ESITO, {"ms": NOV_10})
+	ok("identita e credenziale sono conservate", riavviato.p.get("id") == identita and riavviato.p.get("rt") == rt)
+	db.rt_sospesi.clear()
+	var ripresa: Dictionary = await riavviato.fb.chiama("GET", "ut/players/" + identita, null, "", str(riavviato.p.get("rt", "")))
+	ok("il rinnovo riprende dopo la riattivazione", ripresa["ok"])
 	# 2. il token di rinnovo e' stato revocato: messaggio chiaro, nessun tentativo infinito
 	db.rt_revocati.append(rt)
 	s.fb.dimentica_accesso()
