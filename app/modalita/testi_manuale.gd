@@ -58,7 +58,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"<b>Tuffo difensivo</b>: al rallentatore si illumina il pulsante rosso del tuffo. Premilo quando il cerchio raggiunge l’anello interno. In difesa automatica puoi toccare il campo.":
 		"<b>Tuffo difensivo</b>. Tocca il pulsante rosso quando il cerchio raggiunge l’anello interno.",
 	"<b>Difesa automatica</b> (predefinita): i tuoi difendono da soli seguendo lo schema scelto e il gioco scorre più in fretta.":
-		"<b>Difesa manuale</b> attiva di serie. In Torneo e Ultimate Team è obbligatoria.",
+		"<b>Difesa manuale</b> attiva di serie. In Eventi e Ultimate Team è obbligatoria.",
 	"Difendere: automatica o manuale":
 		"Difesa manuale e saltata",
 	"I Primi passi si aprono nella tua prima partita. Puoi fare le prove al tuo ritmo.":
@@ -70,7 +70,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"Puoi saltare una prova o uscire dal tutorial. Per rifarlo, spegni e riaccendi i Suggerimenti in Impostazioni › Partita.":
 		"Gestisci i consigli in <b>Impostazioni › Generali</b>.",
 	"<b>Automatica</b> (predefinita): i tuoi difendono da soli. Quando vuoi tocchi <b>Salta</b> (Invio, Y sul controller): il possesso avversario si gioca in un istante. Ogni tanto arriva un momento a tempo (un tuffo o un duello in salto).":
-		"La difesa è <b>manuale</b> di serie. Puoi scegliere <b>Saltata</b> in Partita veloce e Carriera. In Torneo e Ultimate Team difendi sempre tu.",
+		"La difesa è <b>manuale</b> di serie. Puoi scegliere <b>Saltata</b> in Partita veloce e Carriera. In Eventi e Ultimate Team difendi sempre tu.",
 	"Il pulsante <b>Marcatura</b> (tasto F) sceglie tra <b>contenimento</b> (dietro all’uomo, protegge il profondo) e <b>anticipo</b> (davanti all’uomo: toglie i passaggi corti ma rischia sui lanci lunghi).":
 		"<b>Marcatura</b>. Il contenimento protegge il profondo. L’anticipo copre i passaggi corti e rischia sui lanci lunghi.",
 	"<i>Comandi</i>: sensibilità del lancio, carica con tastiera e controller, pulsanti di gioco.":
@@ -99,11 +99,11 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"In carriera, nel torneo e in Ultimate Team abbandonare è una <b>sconfitta a tavolino</b>; nella partita veloce non viene registrato nulla.":
 		"Se abbandoni nelle <b>Sfide online</b> o in <b>Superpoteri</b>, perdi la partita e puoi perdere punti in classifica. Offline il risultato non viene registrato.",
 	"<b>Torneo</b>: eliminazione diretta a 4, 8 o 16 squadre vere di tutti i campionati. Scegli la tua squadra, se le avversarie vengono dalla sua serie, dal suo campionato o da tutti e la difficoltà; le tue partite le giochi o le simuli e il tabellone resta salvato. Abbandonare una partita è una sconfitta a tavolino.":
-		"Nel <b>Torneo</b> a eliminazione diretta giocano 4, 8 o 16 squadre reali. Scegli la tua squadra, la difficoltà e le avversarie della stessa serie, dello stesso campionato o di tutti i campionati. Puoi giocare o simulare le partite. Se abbandoni, il tabellone resta com’era prima della partita.",
+		"In <b>Eventi</b> gli amministratori possono giocare una partita singola scegliendo le squadre come in Partita veloce.",
 	"Servono internet e la partita va finita: abbandonare o chiudere il gioco conta come sconfitta.":
 		"Per giocare online serve una connessione a internet. Se abbandoni o chiudi il gioco prima della meta decisiva, la sfida conta come <b>sconfitta</b> e puoi perdere punti in classifica.",
 	"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b>, <b>Torneo</b> e <b>Ultimate Team</b> (carte). Guida, Guida passo passo, Audio e Impostazioni stanno in «Altro», in alto a destra.":
-		"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b>, <b>Torneo</b> e <b>Ultimate Team</b> (carte). La Guida è in alto; le Impostazioni stanno in «Altro», in alto a destra: la Guida passo passo si apre dalla Guida, la musica si regola nelle Impostazioni.",
+		"Dal menu iniziale scegli: <b>Carriera</b> (più stagioni: si apre con i tre slot), <b>Partita veloce</b> e <b>Ultimate Team</b> (carte). La Guida è in alto; le Impostazioni stanno in «Altro», in alto a destra: la Guida passo passo si apre dalla Guida, la musica si regola nelle Impostazioni.",
 	"Il pulsante «Questa settimana» apre l’elenco di ciò che serve adesso (il numero dice quante cose ci sono): ogni riga porta alla schermata giusta. «Consiglio» apre un suggerimento; «Un altro» passa al seguente.":
 		"In «Questa settimana» leggi notizie e avvisi e rispondi alle decisioni. Tocca un’attività per aprire la relativa schermata. «Consiglio» apre un suggerimento.",
 	"<b>Posta</b>: solo ciò che chiede un’azione. «Da decidere» (offerte, ritiri, cessioni, panchine e scambi) e «Avvisi» (infortuni, addii, conti, stanchezza): una riga ciascuno con il suo pulsante, il testo intero al tocco; gli avvisi letti passano nell’Archivio dopo la partita. Crescite, rientri, traguardi e mercato sono nella scheda <b>Notizie</b>, riassunti in «Questa settimana»; non accendono la campanella.":
@@ -129,7 +129,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"Puoi passare a «Difesa: manuale» o «Difesa: saltata» da Impostazioni, Opzioni o Pausa.":
 		"Puoi passare a «Difesa: manuale» o «Difesa: saltata» da Impostazioni o dalla Pausa.",
 	"<b>Durata e intervallo</b>: Arcade (7 mete), Competitiva (11) o Lunga (15), a scelta nelle Opzioni della carriera, nella partita veloce e nel torneo; in Ultimate Team sempre 7. L’esperienza di una partita è la stessa qualunque sia la durata. Alla 4ª meta (la 6ª su 11, l’8ª su 15) c’è l’<b>intervallo</b>: si recupera pochissima energia e chi aveva iniziato in difesa riprende in attacco.":
-		"<b>Durata e intervallo</b>: si gioca a 7 mete di default. Puoi scegliere 5, 7 o 9 mete in Impostazioni › Carriera, nella Partita veloce e nel Torneo. Ultimate Team si gioca a 7 mete. L’esperienza guadagnata è la stessa per tutte le durate. L’<b>intervallo</b> scatta a metà del punteggio obiettivo, arrotondato per eccesso. Si recupera un po’ di energia e chi ha iniziato in difesa riparte in attacco.",
+		"<b>Durata e intervallo</b>: si gioca a 7 mete di default. Puoi scegliere 5, 7 o 9 mete in Impostazioni › Carriera, nella Partita veloce e in Eventi. Ultimate Team si gioca a 7 mete. L’esperienza guadagnata è la stessa per tutte le durate. L’<b>intervallo</b> scatta a metà del punteggio obiettivo, arrotondato per eccesso. Si recupera un po’ di energia e chi ha iniziato in difesa riparte in attacco.",
 	"In alto: stemma, <span class=\"cr\"><i class=\"coin\" role=\"img\" aria-label=\"Moneta\"></i></span>, Posta, volto dell’allenatore e Menu (Guida, Tutorial, Opzioni, Menu principale).":
 		"In alto: stemma, <span class=\"cr\"><i class=\"coin\" role=\"img\" aria-label=\"Moneta\"></i></span>, Posta, volto dell’allenatore e Menu (Guida, Impostazioni, Menu principale).",
 	"<b>Statistiche anonime</b>: il gioco manda solo conteggi (quante partite, in che modalità, con quale difesa), senza nome né dati personali. Si spengono da Impostazioni › Avanzate.":
@@ -141,7 +141,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"<b>Pull</b>: si tira con due tocchi (o Spazio).":
 		"<b>Pull</b>: si tira con due tocchi.",
 	"In Carriera, prima del campionato, scegli la divisione: maschile o femminile. Nella partita veloce la scelta Maschile / Femminile in alto mostra solo le squadre di quella divisione.":
-		"In Carriera, prima del campionato, scegli la divisione: maschile, femminile o <b>Mixed</b>. In Partita veloce e Torneo la stessa scelta mostra solo le squadre di quella divisione. Nel Mixed in campo vanno 4 giocatori di un genere e 3 dell’altro, a turni, e si cambia solo con lo stesso genere.",
+		"In Carriera, prima del campionato, scegli la divisione: maschile, femminile o <b>Mixed</b>. In Partita veloce ed Eventi la stessa scelta mostra solo le squadre di quella divisione. Nel Mixed in campo vanno 4 giocatori di un genere e 3 dell’altro, a turni, e si cambia solo con lo stesso genere.",
 }
 const SOLO_PWA: Array = [
 	"Il tasto «!» in alto a sinistra (o «Segnala un problema» nella pausa) salva in un file gli ultimi 15 secondi: posizioni, disco, schemi e un filmato dello schermo, salti e tuffi compresi. Mandalo a chi sviluppa il gioco con due righe su cosa è successo.",
@@ -167,7 +167,7 @@ const GUIDA_MIXED: Dictionary = {
 const LEZIONE_MIXED: Dictionary = {
 	"id": "lega-mixed", "t": "Mixed: Italia e USA",
 	"b": [
-		"La divisione <b>Mixed</b> si sceglie all'inizio della Carriera, nella Partita veloce e nel Torneo. I club Mixed giocano solo tra loro.",
+		"La divisione <b>Mixed</b> si sceglie all'inizio della Carriera, nella Partita veloce e in Eventi. I club Mixed giocano solo tra loro.",
 		[
 			"<b>Italia Mixed</b>: Serie A e Serie B, 30 club.",
 			"<b>USA Mixed</b>: 48 club nel formato USA (8 Conference, interregionali, Play-in e Nationals).",
@@ -188,7 +188,7 @@ static func _tabella() -> Dictionary:
 		_sostituisci(t["tutorial"])
 		_sostituisci(t["guida"])
 		_sostituisci(t["passi"])
-		t["guida"][2]["v"].append({"x": "<b>Difesa nel Torneo</b>. Punta con il joystick e tocca le frecce blu per scattare. Sul cerchio del tuffo tocca di nuovo sul verde. Il cerchio rosso indica Handblock. Le frecce opposte selezionano il difensore indicato in giallo. Tieni premuto per marcare il lanciatore."})
+		t["guida"][2]["v"].append({"x": "<b>Difesa in Eventi</b>. Punta con il joystick e tocca le frecce blu per scattare. Sul cerchio del tuffo tocca di nuovo sul verde. Il cerchio rosso indica Handblock. Le frecce opposte selezionano il difensore indicato in giallo. Tieni premuto per marcare il lanciatore."})
 		t["guida"][5]["v"].append(LEGENDA_CARRIERA)
 		t["guida"][5]["v"].append(GUIDA_MIXED)
 		t["tutorial"][4]["les"].append(LEZIONE_MIXED)
