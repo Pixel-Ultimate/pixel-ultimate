@@ -207,7 +207,7 @@ func test_torneo() -> void:
 func test_avvisi_e_guida() -> void:
 	var guida: String = JSON.stringify(TestiManuale.schede_guida())
 	var lezioni: String = JSON.stringify(TestiManuale.capitoli())
-	ok("la guida distingue abbandono online e offline", guida.contains("prima della meta decisiva") and guida.contains("il tabellone resta com’era") and not guida.contains("sconfitta a tavolino"))
+	ok("la guida distingue abbandono online e offline", guida.contains("prima della meta decisiva") and guida.contains("Offline il risultato non viene registrato") and guida.contains("<b>Eventi</b>") and not guida.contains("sconfitta a tavolino"))
 	ok("le lezioni non attribuiscono sconfitte offline", lezioni.contains("partite offline") and not lezioni.contains("sconfitta a tavolino"))
 	var lingua: String = Traduttore.lingua
 	for codice in ["en", "fr", "de"]:
