@@ -125,10 +125,11 @@ func assisti_scatto(f: Dictionary, q: GiocatoreSim, asse: Vector2, velocita: flo
 		var errore := (delta - asse * corsa).length()
 		if dt <= durata and errore <= r:
 			return asse
-		var angolo := asse.angle_to(delta)
+		var angolo := MathJs.atan2(asse.cross(delta), asse.dot(delta))
 		if absf(angolo) > 2.0 * limite:
 			continue
-		var direzione := asse.rotated(clampf(angolo, -limite, limite))
+		var correzione := clampf(angolo, -limite, limite)
+		var direzione := asse * MathJs.cos(correzione) + Vector2(-asse.y, asse.x) * MathJs.sin(correzione)
 		var distanza := (delta - direzione * corsa).length()
 		if distanza < migliore and distanza < errore:
 			migliore = distanza
