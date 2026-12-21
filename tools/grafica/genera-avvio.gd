@@ -8,7 +8,6 @@ extends SceneTree
 ## Con SALVA=percorso/file.png scrive altrove (per un'anteprima senza toccare il file del repository).
 
 const DESTINAZIONE: String = "res://assets/immagini/avvio.png"
-const GIRO_DISCO: float = 4.5   # InsegnaTitolo.GIRO: a un quarto del giro il disco sta al centro, dritto
 const ATTESA: int = 40          # fotogrammi per far disegnare stadio e velo
 
 
@@ -28,10 +27,6 @@ func _genera() -> void:
 	var insegna: InsegnaTitolo = InsegnaTitolo.new(root.get_visible_rect().size)
 	centro.add_child(insegna)
 	await process_frame
-	# l'immagine e' statica: il disco resta fermo nel punto di partenza
-	insegna.set_process(false)
-	insegna.set("_t", GIRO_DISCO * 0.25)
-	insegna.queue_redraw()
 	for i in ATTESA:
 		await process_frame
 	var dove: String = OS.get_environment("SALVA")

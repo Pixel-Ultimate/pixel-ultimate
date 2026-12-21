@@ -1,248 +1,257 @@
 class_name TuffoTitolo
 extends Control
-## Il giocatore che prende il disco dell'insegna (PWA: 20-ui/28-titolo-tuffo.js). Entra di corsa da sinistra, si tuffa in salita e prende al volo il disco sotto l'insegna,
-## poi resta fermo in quella posa, come un manifesto; le volte dopo (e con «riduci animazioni») la scena e' gia' ferma. Il giocatore e' quello delle scene laterali (Atleta).
-## Questo nodo sta sopra il velo del menu; l'ombra e la luce (`Prato`) stanno sul campo, sotto il velo. Si lavora in pixel del gioco, come la PWA.
+## Corsa, presa in tuffo, rovescio e ritorno del disco sotto l'insegna.
+## L'atlante contiene solo l'atleta. Campo, disco, luci e menu restano indipendenti.
 
-const WHO: Dictionary = {"t": 0, "look": {"hair": "#2b1b10", "skin": "#d9a57c", "style": 1, "hs": 1, "bw": 1, "hd": 1}}
-## Rossa come l'omino dell'icona (non quella del campo, che e' blu).
-const KIT: Dictionary = {"shirt": "#e23b3b", "shorts": "#1f2740", "socks": "#e23b3b", "shoe": "#18202e"}
-const MIN_H: float = 40.0     # TD_MINH: spazio minimo tra insegna e pulsanti
-const ROT: float = 1.0        # TD_ROT: inclinazione del tuffo
-const LEAP: float = 0.62      # TD_LEAP: durata del volo in secondi
-const TILT: float = -6.0      # TD_TILT: inclinazione del disco preso
-const STK: float = 2.0        # TD_STK: bordo da adesivo
-const Z: int = 4              # TD_Z: grandezza del pixel dell'omino
-const DISCO_Z: int = 10       # TD_DISC: larghezza del disco in pixel grossi
-## PWA: SK_FLY2 (03-stacchi.js): in volo con la mano lontana tesa avanti.
-const BRACCIA_VOLO: Array = [[[-0.08, -0.48], [-0.04, -1.04], [0.0, -1.6]], [[0.08, -0.48], [0.36, -0.56], [0.6, -0.74]]]
+const ATLANTE: Texture2D = preload("res://assets/immagini/rovescio.png")
+const POSE: Array = preload("res://app/titolo/pose_rovescio.gd").FOTOGRAMMI
+const FPS: float = 60.0
+const PRESA: int = 116
+const LANCIO: int = 295
+const RIENTRO: int = 402
+const ARRIVO: float = 7.87
+const FINE: float = 9.78
+const CENTRO := Vector2(422, 186.5)
+const ORO := Color("#ffd23f")
+const SUONI: Array = [
+	[0.12, "sfx_lancio_basso_3", 2.4], [1.415, "sfx_tuffo", 2.25],
+	[1.922, "sfx_presa", 2.35], [1.96, "pubblico_gioia_035_a", 2.05],
+	[4.903, "sfx_lancio_basso_3", 3.8], [6.70, "sfx_lancio_alto_1", 3.28],
+	[7.74, "sfx_tempismo_verde", 2.5], [8.25, "sfx_ui", 2.1],
+]
+const STELLE: Array = [[49, -17, 7.89], [-67, 13, 8.12], [85, 8, 8.51], [-40, -18, 8.99], [29, 14, 9.20]]
 
-## La scena si e' gia' vista: le volte dopo e' ferma (PWA: TDS.done resta in memoria).
 static var vista: bool = false
 
 var t: float = 0.0
 var fatto: bool = false
-var _dopo: float = 0.0
-var _da: Variant = null      # dove fluttuava il disco quando la scena e' cominciata (pixel del gioco)
 var _insegna: InsegnaTitolo
-var _sotto: Control          # chi sta sotto l'insegna (la griglia dei pulsanti)
-var _atleta: Atleta = Atleta.new()
-var _prato: Prato
-var _figura: Dictionary = {}   # la figura da disegnare in questo fotogramma
-
-
-class Prato:
-	extends Control
-	## L'ombra a pixel del giocatore e, a presa fatta, la luce dietro il disco: stanno nel campo, sotto il velo.
-
-	var pxs: float = 1.0
-	var ombra: Variant = null     # [x, y, raggio x, raggio y]
-	var luce: Variant = null      # [x, y, raggio]
-	var _alone: GradientTexture2D
-
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var g: Gradient = Gradient.new()
-		g.set_color(0, Color(1.0, 0.97, 0.84, 0.45))
-		g.set_color(1, Color(1.0, 0.97, 0.84, 0.0))
-		_alone = GradientTexture2D.new()
-		_alone.gradient = g
-		_alone.fill = GradientTexture2D.FILL_RADIAL
-		_alone.fill_from = Vector2(0.5, 0.5)
-		_alone.fill_to = Vector2(1.0, 0.5)
-		_alone.width = 128
-		_alone.height = 128
-
-	func _draw() -> void:
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2(pxs, pxs))
-		if luce != null:
-			var r: float = luce[2]
-			draw_texture_rect(_alone, Rect2(luce[0] - r, luce[1] - r, r * 2.0, r * 2.0), false)
-		if ombra != null:
-			var ry: int = int(ombra[3])
-			for riga in range(-ry, ry + 1):   # ellisse a righe, come pell
-				var mezza: float = floorf(ombra[2] * sqrt(maxf(0.0, 1.0 - pow(float(riga) / (ry + 0.5), 2.0))))
-				draw_rect(Rect2(ombra[0] - mezza, ombra[1] + riga, mezza * 2.0 + 1.0, 1.0), Color(20 / 255.0, 40 / 255.0, 20 / 255.0, 0.35))
+var _sotto: Control
+var _avviso: Control
+var _audio: ServizioAudio
+var _ridotte: bool
+var _fase: float = 0.0
+var _suono: int = 0
+var _scala: float = 1.0
+var _origine := Vector2.ZERO
+var _luce := GradientTexture2D.new()
 
 
 func _init(insegna: InsegnaTitolo, sotto: Control) -> void:
 	_insegna = insegna
+	_insegna.disco_esterno = true
 	_sotto = sotto
-	_atleta.z_fisso = Z
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_prato = Prato.new()
-	_prato.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	fatto = vista or Animazioni.ridotto()
+	_ridotte = Animazioni.ridotto()
+	fatto = vista or _ridotte
+	var g := Gradient.new()
+	g.set_color(0, Color("#ffe886"))
+	g.set_color(1, Color("#ffe88600"))
+	_luce.gradient = g
+	_luce.fill = GradientTexture2D.FILL_RADIAL
+	_luce.fill_from = Vector2(0.5, 0.5)
+	_luce.fill_to = Vector2(1.0, 0.5)
+	_luce.width = 128
+	_luce.height = 128
 
 
-## Dove va l'ombra: nello sfondo, prima del velo.
-func prato() -> Control:
-	return _prato
+func _ready() -> void:
+	_audio = get_node_or_null("/root/Audio") as ServizioAudio
+	if not fatto and _audio != null:
+		_audio.prepara_titolo(SUONI)
+	_insegna.item_rect_changed.connect(queue_redraw)
+	_sotto.item_rect_changed.connect(queue_redraw)
+	set_process(not _ridotte)
+
+
+## L'ultimo avviso sostituisce il precedente anche se i due si chiudono nello stesso frame.
+func attendi(avviso: Control) -> void:
+	_avviso = avviso
 
 
 func _process(delta: float) -> void:
+	if not is_visible_in_tree() or is_instance_valid(_avviso):
+		return
 	avanza(minf(delta, 0.05))
 
 
-static func posa_volo(tuffo: bool) -> Dictionary:
-	var d: Dictionary = Atleta.SK_FLY.duplicate(true)
-	d["A"] = BRACCIA_VOLO.duplicate(true)
-	d["ch"] = 0
-	if tuffo:
-		d["dv"] = true
-	return d
-
-
-## Quante unita' dell'interfaccia e' grande un pixel del gioco (PWA: tdK = PXS / DPR). L'ingrandimento intero si decide sui pixel veri dello schermo, non sulle unita' logiche:
-## altrimenti sui telefoni il giocatore e il disco vengono piu' grandi e il disco gli copre la testa.
-func pixel_di_gioco() -> float:
-	if size.y < 1.0:
-		return 1.0
-	var scala: float = get_viewport().get_final_transform().get_scale().y if is_inside_tree() else 1.0
-	if scala <= 0.0:
-		scala = 1.0
-	return float(SchermoPixel.calcola(int(size.x * scala), int(size.y * scala))["pxs"]) / scala
-
-
-## PWA: drawTitleDive(dt). Un passo della scena: calcola dove stanno giocatore e disco.
 func avanza(dt: float) -> void:
-	var pxs: float = pixel_di_gioco()
-	_prato.pxs = pxs
-	var y0: float = (_insegna.global_position.y + _insegna.fondo_targa()) / pxs
-	var y1: float = _sotto.global_position.y / pxs
-	var banda: float = y1 - y0
-	if banda < MIN_H:   # non c'e' spazio: il disco continua a fluttuare sotto l'insegna
-		_figura = {}
-		_prato.ombra = null
-		_prato.luce = null
-		_insegna.lascia_disco()
-		_ridisegna()
+	if _ridotte:
 		return
-	var largo_disco: float = DISCO_Z * Z
-	if _da == null:
-		_da = _insegna.centro_disco() / pxs
-	var riposo: Vector2 = Vector2((_insegna.global_position.x + _insegna.size.x / 2.0) / pxs, y0 + 8.0 / pxs + largo_disco / 4.0)
-	# posa finale (tdFinal): la mano sul bordo del disco, il resto del corpo scende verso sinistra
-	var hu: float = Js.arrotonda(clampf(banda * 0.46, 24.0, 52.0))
-	var w: float = largo_disco / 2.0
-	var presa: Vector2 = Vector2(riposo.x + w * 0.4, riposo.y)
-	var h: Dictionary = Atleta.hand_pos(0.0, 0.0, 0.0, 1, ROT, hu, posa_volo(false))
-	var asse: Vector2 = Vector2(sin(ROT), -cos(ROT))
-	var e: float = 1.0 / Vector2(asse.x / w, asse.y / (w * 0.4)).length()
-	var anca: Vector2 = presa - Vector2(h["x"], h["y"]) - asse * e
-	var terra: float = Js.arrotonda(y1 - 2.0)
-	var fx: float = anca.x
-	var fhip: float = (terra - anca.y) / hu
-	if not fatto:
-		t += dt
-	var larghezza: float = size.x / pxs
-	var xr: float = fx - hu * 1.7
-	var x0: float = -hu * 1.5
-	var corsa: float = clampf((xr - x0) / (larghezza * 0.36), 1.0, 2.0)
-	if t >= corsa + LEAP and not fatto:
-		fatto = true
-		_dopo = 0.0
 	if fatto:
-		_dopo += dt
-		vista = true
-	var adesivo: float = 0.0
-	if fatto:
-		adesivo = 1.0 if (t < 0.01 or Animazioni.ridotto()) else clampf(_dopo / 0.18, 0.0, 1.0)
-	var x: float = fx
-	var hip: float = fhip
-	var posa: Variant = posa_volo(true)
-	var rot: float = ROT
-	var disco: Vector2 = presa
-	var linee: bool = false
-	if not fatto:
-		var kd: float = Atleta.ease_io(clampf(t / (corsa + LEAP), 0.0, 1.0))
-		disco = (_da as Vector2).lerp(presa, kd) - Vector2(0.0, sin(PI * kd) * hu * 0.25)
-		if t < corsa:
-			x = x0 + (xr - x0) * (t / corsa)
-			hip = 0.92
-			posa = "run"
-			rot = 0.15
-		else:   # stacco come nel tuffo laterale (diveMo): carica sul ginocchio, spinta e volo verso il disco
-			var v: float = t - corsa
-			var kx: float = clampf(v / LEAP, 0.0, 1.0)
-			x = xr + (fx - xr) * (1.0 - (1.0 - kx) * (1.0 - kx))
-			if v < Atleta.DV_LOAD:
-				var a: float = Atleta.ease_io(v / Atleta.DV_LOAD)
-				posa = Atleta.sk_mix(Atleta.skel_of("run", t * 13.0), Atleta.SK_LOAD, a)
-				hip = 0.92 - 0.24 * a
-				rot = 0.15 + 0.17 * a
-			elif v < Atleta.DV_PUSH:
-				var b: float = Atleta.ease_io((v - Atleta.DV_LOAD) / (Atleta.DV_PUSH - Atleta.DV_LOAD))
-				posa = Atleta.sk_mix(Atleta.SK_LOAD, Atleta.SK_PUSH, b)
-				hip = 0.68 + 0.12 * b
-				rot = 0.32 + 0.5 * b
-			else:
-				var c: float = Atleta.ease_io(clampf((v - Atleta.DV_PUSH) / (LEAP - Atleta.DV_PUSH), 0.0, 1.0))
-				posa = Atleta.sk_mix(Atleta.SK_PUSH, posa_volo(false), c)
-				hip = 0.8 + (fhip - 0.8) * c
-				rot = 0.82 + (ROT - 0.82) * c
-				linee = true
-	_prato.ombra = [Js.arrotonda(x + hu * 0.1), terra, Js.arrotonda(hu * (0.55 if (posa is String) else (1.1 if fatto else 1.0))), maxf(2.0, Js.arrotonda(hu * 0.1))]
-	_prato.luce = [presa.x, presa.y, hu * 3.2] if fatto else null
-	var chiave: Array = [x, hip, rot, hu, adesivo, 0.0 if fatto else t]
-	if _figura.get("chiave") != chiave or _figura.get("pxs") != pxs:
-		var passi: float = 0.0 if fatto else t * 13.0   # passi piu' fitti: la corsa e' lenta ma le gambe non rallentano
-		var im: Dictionary = _atleta.rasterizza([KIT, KIT], 1, posa, rot, passi, hu, false, WHO)
-		var img: Image = im["img"]
-		var c0: int = im["c0"]
-		var n: int = im["n"]
-		_figura = {"chiave": chiave, "pxs": pxs, "tex": ImageTexture.create_from_image(img), "sagoma": ImageTexture.create_from_image(_sagoma(img)) if adesivo > 0.0 else null,
-			"rect": Rect2(Js.arrotonda(x) - c0 * Z, Js.arrotonda(terra - hip * hu) - c0 * Z, n * Z, n * Z), "adesivo": adesivo,
-			"a_terra": null if adesivo > 0.0 else [x, terra, hip, hu],
-			"linee": [x - Js.arrotonda(hu * 0.8), terra - hip * hu, hu] if linee else null}
-	_insegna.tieni_disco(disco * pxs, largo_disco * pxs, TILT, maxf(1.0, Js.arrotonda(STK * adesivo)) * pxs if adesivo > 0.0 else 0.0)
-	_ridisegna()
-
-
-func _ridisegna() -> void:
+		_fase = fmod(_fase + dt * 3.2, TAU)
+		queue_redraw()
+		return
+	# Tornando al titolo dopo aver scelto subito una modalità, non ripartire da capo.
+	vista = true
+	t = minf(t + dt, FINE)
+	while _suono < SUONI.size() and t >= float(SUONI[_suono][0]):
+		if _audio != null:
+			_audio.effetto_titolo(SUONI[_suono][1], SUONI[_suono][2])
+		_suono += 1
+	var riflesso: float = (t - (1.94 if t < 5.0 else 7.61)) / 0.78
+	if riflesso < 0.0 or riflesso > 1.0:
+		riflesso = -1.0
+	if _insegna.riflesso != riflesso:
+		_insegna.riflesso = riflesso
+		_insegna.queue_redraw()
+	fatto = t >= FINE
+	_fase = maxf(0.0, t - ARRIVO) * 3.2
 	queue_redraw()
-	_prato.queue_redraw()
 
 
-static func _sagoma(img: Image) -> Image:
-	var out: Image = img.duplicate()
-	for y in out.get_height():
-		for x in out.get_width():
-			var c: Color = out.get_pixel(x, y)
-			out.set_pixel(x, y, Color(1, 1, 1, c.a))
-	return out
+## Con notch o su tablet si adatta la corsa ai lati, senza allungare il corpo
+## né separare la mano dal disco nella zona centrale della presa e del lancio.
+func _x(x: float) -> float:
+	var scarto: float = x - CENTRO.x
+	var bordo: float = size.x - _origine.x if scarto >= 0.0 else -_origine.x
+	var lato: float = absf(bordo / _scala - CENTRO.x)
+	return x + signf(scarto) * (lato - CENTRO.x) * clampf((absf(scarto) - 112.0) / 310.0, 0.0, 1.0)
+
+
+func _posizione_disco(i: int) -> Vector2:
+	if i < RIENTRO:
+		var posa: Array = POSE[i]
+		return Vector2(_x(posa[8]), posa[9])
+	var u: float = clampf((i / FPS - 6.7) / 1.17, 0.0, 1.0)
+	return Vector2(_x(422.0 + 508.0 * pow(1.0 - u, 2.4)), 165.0 + 17.0 * u + 31.0 * sin(PI * u))
 
 
 func _draw() -> void:
-	if _figura.is_empty():
+	var alto: float = _insegna.global_position.y + _insegna.fondo_targa() - global_position.y
+	var banda: float = _sotto.global_position.y - global_position.y - alto
+	if banda <= 0.0 or size.x <= 0.0:
 		return
-	var pxs: float = _figura["pxs"]
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(pxs, pxs))
-	var linee: Variant = _figura["linee"]
-	if linee != null:   # linee di velocita' dietro al giocatore (tdLines)
-		var hu: float = linee[2]
-		for i in 5:
-			var lungo: float = Js.arrotonda(hu * 1.3 * (0.5 + ((i * 37) % 10) / 14.0))
-			draw_rect(Rect2(linee[0] - lungo, Js.arrotonda(linee[1] - hu * 0.5 + i * hu * 0.22), lungo, 1), Color(1, 1, 1, 0.45))
-	var a_terra: Variant = _figura["a_terra"]
-	if a_terra != null:   # l'ombra dell'omino in corsa (PWA: athlete senza noSh)
-		var k: float = clampf(1.0 - (a_terra[2] - 0.9) * 0.25, 0.45, 1.0)
-		var cx: float = Js.arrotonda(a_terra[0])
-		var cy: float = Js.arrotonda(a_terra[1] + a_terra[3] * 0.04)
-		var rx: float = Js.arrotonda(a_terra[3] * 0.6 * k)
-		var ry: int = maxi(2, int(Js.arrotonda(a_terra[3] * 0.1 * k)))
-		for riga in range(-ry, ry + 1):
-			var mezza: float = floorf(rx * sqrt(maxf(0.0, 1.0 - pow(float(riga) / (ry + 0.5), 2.0))))
-			draw_rect(Rect2(cx - mezza, cy + riga, mezza * 2.0 + 1.0, 1.0), Color(40 / 255.0, 70 / 255.0, 30 / 255.0, 0.38))
-	var r: Rect2 = _figura["rect"]
-	if _figura["sagoma"] != null:   # adesivo: ombra spostata e bordo bianco
-		var s: Texture2D = _figura["sagoma"]
-		var raggio: int = maxi(1, int(Js.arrotonda(STK * float(_figura["adesivo"]))))
-		draw_texture_rect(s, Rect2(r.position + Vector2(raggio + 2, raggio + 2), r.size), false, Color(10 / 255.0, 20 / 255.0, 40 / 255.0, 0.45))
-		for a in range(-raggio, raggio + 1):
-			for b in range(-raggio, raggio + 1):
-				if (a != 0 or b != 0) and a * a + b * b <= raggio * raggio + 1:
-					draw_texture_rect(s, Rect2(r.position + Vector2(a, b), r.size), false)
-	draw_texture_rect(_figura["tex"], r, false)
+	var centro := Vector2(_insegna.global_position.x - global_position.x + _insegna.size.x * 0.5, alto + banda * 0.5)
+	_scala = minf(banda / 131.0, size.x / 550.0)
+	_origine = centro - CENTRO * _scala
+	draw_set_transform(_origine, 0.0, Vector2.ONE * _scala)
+	var i: int = roundi(t * FPS)
+	var tempo: float = FINE if fatto else t
+	var disco: Vector2 = _posizione_disco(i) if not fatto else Vector2(422, 182)
+	var larghezza: float = 27.0
+	var angolo: float = 0.0
+	if tempo >= 6.7:
+		var u: float = clampf((tempo - 6.7) / 1.17, 0.0, 1.0)
+		larghezza = 70.0 + 46.0 * pow(1.0 - u, 2.0)
+		var moto: float = sin(_fase) * smoothstep(7.8, 8.41, tempo)
+		disco.y += 2.7 * moto
+		angolo = -0.23 * (1.0 - u) + 0.046 * sin(TAU * u) + 0.04 * moto
+	else:
+		angolo = float(POSE[i][10]) * 0.001
+		if i > LANCIO:
+			var u: float = clampf((tempo - LANCIO / FPS) / (6.21 - LANCIO / FPS), 0.0, 1.0)
+			var k: float = u + 0.60 * u * pow(1.0 - u, 2.0)
+			larghezza += 89.0 * k * k
+			angolo = -0.11 - 0.08 * sin(PI * k) + 0.31 * k * k
+	if tempo > LANCIO / FPS:
+		var bagliore: float = (0.24 + 0.22 * smoothstep(6.79, 7.85, tempo)) * smoothstep(4.92, 5.10, tempo)
+		_alone(disco, Vector2(45 + larghezza * 1.55, 24 + larghezza * 0.73), bagliore)
+	if not fatto:
+		if i < PRESA:
+			_scia(i, 11)
+		elif i > LANCIO and i < 396:
+			_scia(i, mini(17, i - LANCIO))
+		elif i > RIENTRO and tempo < 7.77:
+			_scia(i, mini(19, i - RIENTRO))
+		_lampo(Vector2(455, 189), t - 1.925, 1.0)
+		_lampo(Vector2(422, 182), t - 7.72, 1.5)
+		if i < POSE.size():
+			_atleta(POSE[i])
+	if tempo > 7.57:
+		_ali(disco, tempo)
+	_disco(disco, larghezza, angolo, minf(tempo, ARRIVO))
+
+
+func _atleta(posa: Array) -> void:
+	var anca := Vector2(_x(posa[6]), posa[7])
+	var volo: float = smoothstep(1.32, 1.87, t) * (1.0 - smoothstep(2.62, 3.1, t))
+	var raggio: float = 22.0 + 25.0 * volo
+	for j in range(-3, 4):
+		var dx: float = roundf(raggio * sqrt(1.0 - j * j / 15.6))
+		draw_rect(Rect2(anca.x + 4 - dx, 236 + j, 2 * dx, 1), Color("#152a2e65"))
+	if t < 1.55:
+		for j in 6:
+			_erba(1 + j * 49, t - 0.23 - j * 0.217, 5, -0.52)
+	_erba(241, t - 1.42, 12, -0.8)
+	_erba(389, t - 2.23, 31, -1.0)
+	_erba(444, t - 2.28, 15, 0.68)
+	_erba(401, t - 5.02, 9, -0.58)
+	if t > 5.53:
+		for j in 6:
+			_erba(484 + j * 73, t - 5.53 - j * 0.213, 5, -0.44)
+	var sorgente := Rect2(posa[0], posa[1], posa[2], posa[3])
+	var destinazione := Rect2(anca + Vector2(posa[4], posa[5]), sorgente.size * 2.0)
+	draw_texture_rect_region(ATLANTE, destinazione, sorgente)
+
+
+const ERBA: Array[Color] = [Color("#aada57"), Color("#5b973d"), Color("#def697"), Color("#396343")]
+
+
+func _erba(x: float, eta: float, quanti: int, spinta: float) -> void:
+	if eta < 0 or eta > 0.75:
+		return
+	for j in quanti:
+		var q: float = eta - (j * 17 % 13) * 0.01
+		var dy: float = q * (245.0 * q - (53 + j * 47 % 98) * absf(spinta))
+		if q > 0 and dy < 0:
+			var dx: float = (20 + j * 31 % 90) * spinta * q - j % 12
+			var lato: float = maxf(1, (j % 5 + 1) * absf(spinta))
+			draw_rect(Rect2(_x(x) + dx, 235 + dy, lato, lato), ERBA[j % 4])
+
+
+func _scia(i: int, lunga: int) -> void:
+	var prima: Vector2 = _posizione_disco(i - lunga)
+	for j in lunga:
+		var dopo: Vector2 = _posizione_disco(i - lunga + j + 1)
+		var k: float = float(j) / lunga
+		draw_line(prima, dopo, Color(1, 1, 1, k * 0.6), 1.0 + 2.0 * k)
+		if j % 4 != 0:
+			draw_line(prima + Vector2(0, 4), dopo + Vector2(0, 4), Color(ORO, k * 0.6), 1.0)
+		prima = dopo
+
+
+func _alone(p: Vector2, raggio: Vector2, intensita: float) -> void:
+	draw_texture_rect(_luce, Rect2(p - raggio, raggio * 2), false, Color(1, 1, 1, intensita))
+
+
+func _lampo(p: Vector2, eta: float, scala: float) -> void:
+	if eta < 0.0 or eta > 0.48:
+		return
+	var k: float = eta / 0.48
+	_alone(p, Vector2(60, 55), 0.85 * (1.0 - k))
+	for j in 9:
+		var asse: Vector2 = Vector2.from_angle(j * TAU / 9.0 + 0.1)
+		var punto: Vector2 = p + asse * (12.0 + 24.0 * sqrt(k)) * scala
+		for n in roundi(4.0 * (1.0 - k)):
+			draw_rect(Rect2(punto - asse * n * 3.0, Vector2(3, 3)), Color(ORO if j % 2 else Color.WHITE, 1.0 - k))
+
+
+func _ali(p: Vector2, tempo: float) -> void:
+	var k: float = smoothstep(7.57, 8.14, tempo)
+	for lato in [-1, 1]:
+		for j in 3:
+			var l: float = roundf((100.0 - j * 27.0) * k)
+			var x: float = p.x + lato * (47 + j * 3) - (l if lato < 0 else 0.0)
+			var y: float = p.y - 10 + j * 8
+			draw_rect(Rect2(x, y + 3, l, 4), Color(Color("#1b283b"), k))
+			draw_rect(Rect2(x, y, l, 4), Color(ORO, k))
+			if j == 0:
+				draw_rect(Rect2(p.x + lato * (55 + l) - 2, y, 4, 4), Color(Color("#fff1c5"), k))
+	for stella in STELLE:
+		var u: float = (tempo - stella[2]) / 0.44
+		if u > 0.0 and u < 1.0:
+			var q: Vector2 = p + Vector2(stella[0], stella[1])
+			var r: float = roundf(8.0 * sin(PI * u))
+			draw_rect(Rect2(q.x - 1, q.y - r, 2, r * 2), Color("#fff2a1"))
+			draw_rect(Rect2(q.x - r, q.y - 1, r * 2, 2), Color("#fff2a1"))
+
+
+func _disco(p: Vector2, larghezza: float, angolo: float, tempo: float) -> void:
+	draw_set_transform(_origine + p * _scala, angolo, Vector2.ONE * (_scala * larghezza / 240.0))
+	for q in InsegnaTitolo.DISCO:
+		draw_rect(Rect2(q[0] - 120, q[1] - 48, q[2], q[3]), Color(q[4]))
+	var giro: float = 1.94 if tempo >= 1.94 and tempo < LANCIO / FPS else tempo
+	draw_rect(Rect2(-72 + (int(giro * 16) % 6) * 24, -24, 19, 24), Color("#ffffffa8"))

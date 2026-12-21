@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Nuova animazione del titolo.** Il giocatore prende il disco in tuffo, si rialza e lancia di rovescio. Il disco torna sotto il logo. I pulsanti sono subito attivi e con «Riduci animazioni» si vede direttamente il finale.
 - **Difesa Torneo.** Anticipa dura 0,30 s, corregge leggermente la direzione in base a Difesa e Scatto e intercetta con 22 cm di portata in più. Il cerchio del tuffo compare solo a ridosso del contatto previsto.
 
 - **Icona dell'app a 1024×1024.** `assets/immagini/icona.png` passa da 512×512 a 1024×1024 (stesso disegno, senza trasparenza): è la misura che chiede App Store per l'icona della scheda, così Godot non la deve più ingrandire. Android e iOS la ricavano da questo file. Nessun cambiamento al gioco.
