@@ -137,12 +137,12 @@ func chiama(metodo: String, percorso: String, corpo: Variant = null, q: String =
 const MSG_ACCESSO_PERSO: String = "Il tuo accesso online non è più valido su questo dispositivo. Scollega il profilo e scegli un nome nuovo."
 
 
-## Solo app: il rinnovo dell'accesso e' stato rifiutato per sempre (400: token di rinnovo non valido, scaduto, utente inesistente o disabilitato). Riprovare non serve.
+## Solo app: il rinnovo dell'accesso e' stato rifiutato per sempre (400: token di rinnovo non valido, scaduto, utente inesistente). USER_DISABLED può essere temporaneo.
 static func accesso_perso(e: Dictionary) -> bool:
 	if int(e.get("status", 0)) != 400:
 		return false
 	var m: String = str(e.get("msg", ""))
-	for k in ["INVALID_REFRESH_TOKEN", "TOKEN_EXPIRED", "USER_NOT_FOUND", "USER_DISABLED", "INVALID_GRANT"]:
+	for k in ["INVALID_REFRESH_TOKEN", "TOKEN_EXPIRED", "USER_NOT_FOUND", "INVALID_GRANT"]:
 		if m.begins_with(k):
 			return true
 	return false
@@ -157,6 +157,8 @@ static func negato(e: Dictionary) -> bool:
 static func messaggio_errore(e: Dictionary, modo: String) -> String:
 	if not bool(e.get("rete", true)):
 		return "Nessuna connessione: %s ha bisogno di internet. Il resto del gioco funziona anche offline." % modo
+	if int(e.get("status", 0)) == 400 and str(e.get("msg", "")).begins_with("USER_DISABLED"):
+		return "Accesso online sospeso. Riprova più tardi. Se il problema continua, contatta l’assistenza."
 	if accesso_perso(e):
 		return MSG_ACCESSO_PERSO
 	if negato(e):
