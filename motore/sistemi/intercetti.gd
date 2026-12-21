@@ -100,7 +100,41 @@ const MIN_TUFFO := 0.055
 
 
 func portata_scatto(q: GiocatoreSim) -> float:
-	return lane_r(q, false) + 0.18
+	return lane_r(q, false) + 0.40
+
+
+# Correzione unica alla pressione. Conserva una presa già in linea e ignora dischi irraggiungibili.
+func assisti_scatto(f: Dictionary, q: GiocatoreSim, asse: Vector2, velocita: float, durata: float, limite: float) -> Vector2:
+	var ritmo: float = s.eroi.velocita_disco(f)
+	var finestra := minf(durata + CODA_TUFFO, (f["T"] - f["t"]) / ritmo)
+	var origine := Vector2(q.x, q.y)
+	var r := portata_scatto(q)
+	var migliore := r + EXTRA_TUFFO
+	var risultato := asse
+	for i in range(1, 56):
+		var dt := minf(durata, finestra) if i == 55 else finestra * i / 54.0
+		var tempo: float = minf(f["T"], f["t"] + dt * ritmo)
+		var fase := s.lanci.flight_s(f, tempo / f["T"])
+		if disc_z(f, fase) > ALTEZZA_ANTICIPO:
+			continue
+		var pt := s.lanci.flight_at(f, fase)
+		if not _oltre_lanciatore(f, pt, tempo):
+			continue
+		var delta := Vector2(pt["x"], pt["y"]) - origine
+		var corsa := velocita * minf(dt, durata)
+		var errore := (delta - asse * corsa).length()
+		if dt <= durata and errore <= r:
+			return asse
+		var angolo := MathJs.atan2(asse.cross(delta), asse.dot(delta))
+		if absf(angolo) > 2.0 * limite:
+			continue
+		var correzione := clampf(angolo, -limite, limite)
+		var direzione := asse * MathJs.cos(correzione) + Vector2(-asse.y, asse.x) * MathJs.sin(correzione)
+		var distanza := (delta - direzione * corsa).length()
+		if distanza < migliore and distanza < errore:
+			migliore = distanza
+			risultato = direzione
+	return risultato
 
 
 # Il disco e il difensore devono passare nello stesso punto nello stesso istante.

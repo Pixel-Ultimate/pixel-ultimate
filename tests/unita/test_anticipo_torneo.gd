@@ -48,10 +48,10 @@ func test_anticipo_torneo_blocca_la_direzione_e_poi_restituisce_il_controllo() -
 	for i in 16:
 		sim.ia_def.update_defenders(1.0 / 60.0)
 	ok("durante il recupero il passo non può più intercettare né ripartire", not sim.ia_def.in_anticipo(p) and not sim.ia_def.anticipo_pronto())
-	vicino("distanza dello scatto", 50.0 + 0.35 * 2.3 * sim.mov.vmax_of(p), p.x)
-	for i in 34:
+	vicino("distanza dello scatto", 50.0 + 0.30 * 2.3 * sim.mov.vmax_of(p), p.x)
+	for i in 31:
 		sim.ia_def.update_defenders(1.0 / 60.0)
-	ok("a 0,93 s il difensore è ancora sbilanciato", not sim.ia_def.anticipo_pronto())
+	ok("a 0,88 s il difensore è ancora sbilanciato", not sim.ia_def.anticipo_pronto())
 	sim.ia_def.update_defenders(1.0 / 60.0)
 	ok("dopo il recupero si può anticipare di nuovo", sim.ia_def.anticipo_pronto())
 	ses.comando("dir_difesa", [1.0, 0.0])
@@ -271,6 +271,12 @@ func test_scatto_e_secondo_tocco_sul_campo() -> void:
 		_prova_scatto(caso)
 
 
+func test_assistenza_direzione() -> void:
+	vicino("minimo", 3.0, rad_to_deg(IaDifesa.limite_assistenza(40, 40)))
+	vicino("difesa al 60%", 8.4, rad_to_deg(IaDifesa.limite_assistenza(100, 40)))
+	vicino("massimo", 12.0, rad_to_deg(IaDifesa.limite_assistenza(100, 100)))
+
+
 func _prova_scatto(caso: String) -> void:
 	var sim := MatchSim.new()
 	sim.rng = Rng.new(7)
@@ -296,7 +302,7 @@ func _prova_scatto(caso: String) -> void:
 	ses.comando("dir_difesa", [-1.0 if caso == "opposto" else 1.0, 0.0])
 	ses.comando("pulsante_difesa", [true])
 	var v: float = sim.mov.vmax_of(q) * IaDifesa.ANTICIPO_VELOCITA
-	var scarto := -0.2 if caso == "dietro" else 0.25 if caso in ["diretto", "attraversamento"] else (5.0 if caso == "lontano" else 1.4)
+	var scarto := -0.2 if caso == "dietro" else 0.25 if caso in ["diretto", "attraversamento"] else (5.0 if caso == "lontano" else 1.7)
 	# Disco in diagonale rispetto alla corsa, distanza minima dopo 0,25 s.
 	var f := {"team": 1, "thrower": sim.t[1][0], "intended": null, "cat": "",
 		"sx": 50.0 - 0.25 * v + scarto, "sy": 8.0, "tx": 50.0 + 0.75 * v + scarto, "ty": 28.0,
@@ -305,14 +311,24 @@ func _prova_scatto(caso: String) -> void:
 		f["sy"] = 18.0 - 20.0 * 0.33
 		f["ty"] = f["sy"] + 20.0
 	if caso == "coda":
-		f["sx"] = 50.0 + v * 0.35 + scarto
+		f["sx"] = 50.0 + v * IaDifesa.ANTICIPO_PASSO + scarto
 		f["tx"] = f["sx"]
-		f["sy"] = 18.0 - 20.0 * 0.67
+		f["sy"] = 18.0 - 20.0 * 0.62
 		f["ty"] = f["sy"] + 20.0
 	g.flight = f
+	if caso == "verde":
+		var asse := Vector2.RIGHT.rotated(deg_to_rad(-10.0))
+		var aiuto := sim.intercetti.assisti_scatto(f, q, asse, v, IaDifesa.ANTICIPO_PASSO, deg_to_rad(9.0))
+		ok("correzione limitata verso il disco", aiuto.angle() > asse.angle() and absf(asse.angle_to(aiuto)) <= deg_to_rad(9.01))
+		var opposta := sim.intercetti.assisti_scatto(f, q, Vector2.LEFT, v, IaDifesa.ANTICIPO_PASSO, deg_to_rad(12.0))
+		ok("nessuna inversione assistita", opposta == Vector2.LEFT)
 	sim.punto._tuffo_anticipo()
 	var verde := caso in ["verde", "vicino", "coda"]
 	var atteso: bool = verde or caso in ["presto", "scaduto"]
+	if atteso and caso != "vicino":
+		ok("nessun cerchio in anticipo: " + caso, g.dive_win == null)
+		f["t"] = 0.54 if caso == "coda" else 0.42
+		sim.punto._tuffo_anticipo()
 	ok("cerchio solo sul quasi intercetto: " + caso, (g.dive_win != null) == atteso)
 	if g.dive_win != null:
 		var w: Dictionary = g.dive_win
