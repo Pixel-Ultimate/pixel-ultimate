@@ -5,6 +5,8 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Difesa Torneo.** Anticipa dura 0,30 s, corregge leggermente la direzione in base a Difesa e Scatto e intercetta con 22 cm di portata in più. Il cerchio del tuffo compare solo a ridosso del contatto previsto.
+
 - **Icona dell'app a 1024×1024.** `assets/immagini/icona.png` passa da 512×512 a 1024×1024 (stesso disegno, senza trasparenza): è la misura che chiede App Store per l'icona della scheda, così Godot non la deve più ingrandire. Android e iOS la ricavano da questo file. Nessun cambiamento al gioco.
 - **Ultimate Team: traduzioni mancanti.** In inglese, francese e tedesco il primo pacchetto si chiamava «iniziale pack» e nell'equipaggiamento alcune scritte restavano in italiano (la statistica accanto al bonus, come «+3 Lancio», le scritte «indossato» ed «equipaggia», la rarità nel messaggio di conferma). Ora sono tradotte: «Starter pack», «+3 Throw», «worn», «equip». Un nuovo test le controlla nelle tre lingue.
 - **Versione 1.0.0.** La versione del gioco passa da 0.1.0 a 1.0.0 (`application/config/version`): è il nome che vedono gli utenti su App Store e Google Play e deve coincidere con la versione della scheda in App Store Connect (Apple mostra solo le build con la stessa versione). Il numero di build non cambia (numero di commit, uguale sui due store). Le build già caricate restano «0.1.0»: per la scheda serve una build nuova.

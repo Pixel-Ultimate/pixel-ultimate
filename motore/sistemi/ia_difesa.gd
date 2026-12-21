@@ -27,7 +27,7 @@ const DEEP_FILT: float = 9.0
 const HELP_GS: float = 1.0   # metri dalla parte della meta che tiene chi aiuta
 
 
-const ANTICIPO_PASSO: float = 0.35
+const ANTICIPO_PASSO: float = 0.30
 const ANTICIPO_RECUPERO: float = 0.60
 const ANTICIPO_VELOCITA := 2.3
 const ANTICIPO_COSTO := 15.0
@@ -175,11 +175,19 @@ func occasione_anticipo() -> bool:
 	return not s.intercetti.prevedi_anticipo(g.flight, q, asse * vmax, ANTICIPO_PASSO).is_empty()
 
 
+static func limite_assistenza(difesa: float, scatto: float) -> float:
+	return deg_to_rad(clampf((0.6 * difesa + 0.4 * scatto - 20.0) * 0.15, 3.0, 12.0))
+
+
 func avvia_anticipo() -> void:
 	if not anticipo_pronto():
 		return
 	_anticipo = g.ctrl
 	_direzione_anticipo = direzione_anticipo().normalized()
+	if g.flight != null and g.flight["team"] == 1:
+		var limite := limite_assistenza(s.atl.ath_stat(_anticipo, "dif"), s.atl.ath_stat(_anticipo, "sca"))
+		_direzione_anticipo = s.intercetti.assisti_scatto(g.flight, _anticipo, _direzione_anticipo,
+			s.mov.vmax_of(_anticipo) * ANTICIPO_VELOCITA, ANTICIPO_PASSO, limite)
 	_lascia_linea()
 	_anticipo.st -= ANTICIPO_COSTO
 	_tempo_anticipo = ANTICIPO_PASSO + ANTICIPO_RECUPERO
