@@ -63,6 +63,13 @@ const PARAGRAFI_NUOVI: Dictionary = {
 		"<b>Difesa manuale</b> attiva di serie. In Eventi e Ultimate Team è obbligatoria.",
 	"Difendere: automatica o manuale":
 		"Difesa manuale e saltata",
+	# Nell'app la casella del Mercato si chiama «Solo disponibili» e i Suggerimenti stanno in «Generali».
+	"Si rinnova ogni 5 giornate: <b>15 giocatori</b> di livello vicino al tuo (giovani, svincolati, in vendita da altre squadre e, con la stella, internazionali veri). «Solo chi posso prendere» nasconde chi costa troppo o non ha posto in rosa.":
+		"Si rinnova ogni 5 giornate: <b>15 giocatori</b> di livello vicino al tuo (giovani, svincolati, in vendita da altre squadre e, con la stella, internazionali veri). «Solo disponibili» nasconde chi costa troppo o non ha posto in rosa.",
+	"Alla prima visita di ogni sezione un fumetto la spiega (si spegne da Impostazioni › Partita › Suggerimenti).":
+		"Alla prima visita di ogni sezione un fumetto la spiega (si spegne da Impostazioni › Generali › Suggerimenti).",
+	"«Solo chi posso prendere» nasconde chi costa troppo, chiede più reputazione o non ha posto in rosa; «Ordina per» cambia l’ordine.":
+		"«Solo disponibili» nasconde chi costa troppo, chiede più reputazione o non ha posto in rosa; «Ordina per» cambia l’ordine.",
 	"I Primi passi si aprono nella tua prima partita. Puoi fare le prove al tuo ritmo.":
 		"Apri la <b>Guida passo passo</b> in alto nella Guida per leggere le lezioni.",
 	"<b>Touch e mouse</b>: per lanciare trascina il dito all’indietro e rilascia; per chiamare un compagno toccalo; in difesa usa i pulsanti rossi in basso.":
