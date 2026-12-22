@@ -9,6 +9,7 @@ const UT_LETTERS: String = "ABCDEFGHILMNOPRSTVZ"
 const UT_PK_ROLES: Array = ["H", "C", "H", "C", "D", "H", "C", "C", "D"]
 ## Le carte dei pacchetti non scendono sotto questo Overall: i giocatori veri piu' bassi vengono alzati (dopo la migrazione a Godot, decisione del proprietario).
 const OVR_MINIMO: int = 42
+const VICINI: int = 5   # quante carte vere si tengono in lizza per ogni estrazione (real_pick)
 const UT_FIRST_N: int = 14   # il primo pacchetto in assoluto: due linee intere
 const UT_FIRST_ROLES: Array = ["H", "H", "H", "H", "H", "C", "C", "C", "C", "C", "C", "D", "D", "D"]
 
@@ -198,15 +199,31 @@ static func _ha_marca_generato(full: String) -> bool:
 
 ## PWA: utRealPick(ps,target,rng,taken). Un giocatore vero di ruolo ps con l'Overall vicino a target: uno a caso tra i 5 piu' vicini che non hai gia'. Null se non ce n'e'.
 static func real_pick(ps: String, target: float, rng: Rng, taken: Dictionary) -> Variant:
-	var cand: Array = catalogo().filter(func(x: Dictionary) -> bool: return x["ps"] == ps and not taken.has(x["c"]["full"]))
+	# Una sola passata che tiene i piu' vicini, invece di mettere in ordine tutto il catalogo (migliaia di carte) a ogni carta estratta. A parita' di distanza vale il nome.
+	var cand: Array = []
+	var distanze: PackedFloat64Array = []
+	for x: Dictionary in catalogo():
+		if x["ps"] != ps:
+			continue
+		var d: float = absf(float(x["ov"]) - target)
+		var i: int = cand.size()
+		if i == VICINI and d > distanze[i - 1]:
+			continue
+		var nome: String = x["c"]["full"]
+		if taken.has(nome):
+			continue
+		while i > 0 and (d < distanze[i - 1] or (d == distanze[i - 1] and nome < str(cand[i - 1]["c"]["full"]))):
+			i -= 1
+		if i == VICINI:
+			continue
+		cand.insert(i, x)
+		distanze.insert(i, d)
+		if cand.size() > VICINI:
+			cand.pop_back()
+			distanze.resize(VICINI)
 	if cand.is_empty():
 		return null
-	cand = Js.ordina_stabile(cand, func(a: Dictionary, b: Dictionary) -> float:
-		var d: float = absf(float(a["ov"]) - target) - absf(float(b["ov"]) - target)
-		if d != 0.0:
-			return d
-		return -1.0 if str(a["c"]["full"]) < str(b["c"]["full"]) else 1.0)
-	var x: Dictionary = cand[int(floorf(rng.prossimo() * float(mini(5, cand.size()))))]
+	var x: Dictionary = cand[int(floorf(rng.prossimo() * float(cand.size())))]
 	var out: Dictionary = (x["c"] as Dictionary).duplicate()
 	out["s"] = (x["c"]["s"] as Dictionary).duplicate()
 	return out

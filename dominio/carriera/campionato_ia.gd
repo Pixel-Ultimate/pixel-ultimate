@@ -94,13 +94,6 @@ static func ai_need(ro: Array, o: Dictionary) -> float:
 	return Overall.ovr_x(o) - Overall.ovr_x(w)
 
 
-static func _indice(ro: Array, o: Dictionary) -> int:
-	for i in ro.size():
-		if is_same(ro[i], o):
-			return i
-	return -1
-
-
 ## PWA: faAdd(o,club). Un giocatore lasciato libero da un club entra tra gli svincolati (i piu' forti, se sono troppi).
 static func fa_add(sv: StatoCarriera, o: Dictionary, club: String = "") -> void:
 	if int(o.get("ret", 0)) == 1 or int(o["age"]) > MK_FA_AGE or (Mondo.donne_ora(sv) != Js.vero(o.get("f")) and not Mondo.mixed_ora(sv)):   # nel Mixed entrano tutti
@@ -162,7 +155,7 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		var top: Array = Js.ordina_stabile(ro, by_ovr_desc)
 		var starters: Array = top.slice(0, 9)
 		for o in ro:
-			var parts: Dictionary = ctx.scala_xp(Progressione.sim_parts(ctx.rng, o, 1.0 if _indice(starters, o) >= 0 else 0.4))
+			var parts: Dictionary = ctx.scala_xp(Progressione.sim_parts(ctx.rng, o, 1.0 if Js.indice(starters, o) >= 0 else 0.4))
 			for k in parts:
 				parts[k] *= 14.0
 			Progressione.grow_by(ctx.rng, o, parts, Progressione.XP_ROLE[Overall.pos_of(o)])
@@ -171,9 +164,9 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		for o in Js.ordina_stabile(ro, func(a: Dictionary, b: Dictionary) -> float: return float(b["age"] - a["age"])):
 			if out >= 2 or ro.size() <= 10:
 				break
-			var sc: float = VitaGiocatori.ai_ret_score(o, pw, _indice(starters, o) >= 0)
+			var sc: float = VitaGiocatori.ai_ret_score(o, pw, Js.indice(starters, o) >= 0)
 			if o.get("ret") or (sc > 0.0 and ctx.rng.prossimo() < clampf(0.3 + sc * 0.3, 0.0, 0.95)):
-				ro.remove_at(_indice(ro, o))
+				ro.remove_at(Js.indice(ro, o))
 				out += 1
 				if Overall.ovr(o) >= pw - 3.0:
 					ret.append("%s (%s, %d anni)" % [o.get("label") if o.get("label") else o.get("n"), n, o["age"]])
@@ -198,7 +191,7 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 				b = c
 		if b == null:
 			continue
-		rost[a].remove_at(_indice(rost[a], o2))
+		rost[a].remove_at(Js.indice(rost[a], o2))
 		rost[b].append(o2)
 		moves += 1
 	var anc: Dictionary = sv.d["anc"]
@@ -229,7 +222,7 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 			j += 1
 		while ro3.size() > 20:
 			var w: Dictionary = Js.ordina_stabile(ro3, func(a2: Dictionary, b2: Dictionary) -> float: return Overall.ovr_x(a2) - Overall.ovr_x(b2))[0]
-			ro3.remove_at(_indice(ro3, w))
+			ro3.remove_at(Js.indice(ro3, w))
 			fa_add(sv, w, n)
 		var prev: float = float(cyc.get(n, 0.0)) if cyc.get(n) else 0.0
 		cyc[n] = clampf(prev * 0.75 + (R.call() * 2.0 - 1.0) * 2.6, -7.0, 7.0)

@@ -21,13 +21,6 @@ const RINFORZO_ATTIVO: float = 0.45   # probabilita' in piu' di muoversi sul mer
 const RINFORZO_BUDGET: float = 1.5    # budget moltiplicato
 
 
-static func _has(lista: Array, o: Dictionary) -> bool:
-	for x in lista:
-		if is_same(x, o):
-			return true
-	return false
-
-
 ## PWA: aimTop(n). Punta al vertice: in un ciclo buono o tra i club piu' importanti.
 static func aim_top(sv: StatoCarriera, n: String) -> bool:
 	var cyc: Variant = sv.d.get("cyc")
@@ -38,28 +31,6 @@ static func aim_top(sv: StatoCarriera, n: String) -> bool:
 static func aim_reb(sv: StatoCarriera, n: String) -> bool:
 	var cyc: Variant = sv.d.get("cyc")
 	return (float(cyc.get(n, 0.0)) if (cyc is Dictionary and cyc.get(n) != null) else 0.0) <= -1.5
-
-
-## PWA: aimPow(ro,add,rem). Potenza della rosa con un giocatore in piu' (add) e/o in meno (rem).
-static func aim_pow(ro: Array, add: Variant, rem: Variant) -> float:
-	var v: Array = []
-	for o in ro:
-		if rem == null or not is_same(o, rem):
-			v.append(Potenza.mean9(o))
-	if add != null:
-		v.append(Potenza.mean9(add))
-	return Potenza.power_of_vals(v)
-
-
-## PWA: aimWage(ro,add,rem). Monte stipendi della rosa (il quarto oltre il ventesimo vale solo per la tua rosa).
-static func aim_wage(ro: Array, add: Variant, rem: Variant) -> float:
-	var v: Array = []
-	for o in ro:
-		if rem == null or not is_same(o, rem):
-			v.append(Economia.wage_of(o))
-	if add != null:
-		v.append(Economia.wage_of(add))
-	return _somma_stipendi(Js.ordina_stabile(v, func(a: float, b: float) -> float: return b - a))
 
 
 ## Gli stipendi gia' in ordine decrescente: i primi WAGE_FULL per intero, gli altri a meta' (il quarto oltre il ventesimo vale solo per la tua rosa).
@@ -87,14 +58,9 @@ static func _scheda(ro: Array) -> Dictionary:
 		p.append(-1)
 		if o["r"] == "H":
 			h += 1
-	var s: Array = _decrescente(m)
-	var ws: Array = _decrescente(w)
+	var s: Array = Potenza.decrescenti(m)
+	var ws: Array = Potenza.decrescenti(w)
 	return {"ro": ro, "m": m, "w": w, "p": p, "h": h, "s": s, "ws": ws, "weak": (s[13] if s.size() >= 14 else (s[s.size() - 1] if not s.is_empty() else 0.0))}
-
-
-## I numeri in ordine decrescente (ordinamento di Js: lo stesso su ogni piattaforma).
-static func _decrescente(valori: Array) -> Array:
-	return Js.ordina_stabile(valori.duplicate(), func(a: float, b: float) -> float: return b - a)
 
 
 ## La lista in ordine decrescente senza il giocatore `rem` (SENZA = nessuno) e con `add` al posto giusto.
@@ -155,15 +121,6 @@ static func aim_role_ok(ro: Array, add: Variant, rem: Variant) -> bool:
 		if add["r"] == "H":
 			h += 1
 	return n >= AIM["minRo"] and h >= AIM["minRole"] and n - h >= AIM["minRole"]
-
-
-## PWA: aimWeak(ro). Il 14º della rosa: chi non lo supera cambia la potenza di meno di un decimo.
-static func aim_weak(ro: Array) -> float:
-	var v: Array = ro.map(func(o: Dictionary) -> float: return Potenza.mean9(o))
-	v = Js.ordina_stabile(v, func(a: float, b: float) -> float: return b - a)
-	if v.size() < 14:
-		return v[v.size() - 1] if not v.is_empty() else 0.0
-	return v[13]
 
 
 ## PWA: aimTopTier(). I club della serie piu' alta del tuo campionato: in Italia la Serie A, negli USA tutta la lega (nelle leghe europee il primo livello: tappa M9).
@@ -234,7 +191,7 @@ static func ai_market(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 		act[i] = act[j]
 		act[j] = t
 		i -= 1
-	var libero: Callable = func(o: Dictionary) -> bool: return int(o.get("ret", 0)) != 1 and int(o.get("inj", 0)) == 0 and not _has(moved, o)
+	var libero: Callable = func(o: Dictionary) -> bool: return int(o.get("ret", 0)) != 1 and int(o.get("inj", 0)) == 0 and not Js.contiene(moved, o)
 	var best: Callable = func(b: String) -> Variant:
 		var rb: Array = rost[b]
 		var scb: Dictionary = sch[b]
@@ -258,7 +215,7 @@ static func ai_market(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 			for io in ra.size():
 				var o: Dictionary = ra[io]
 				var mo: float = sca["m"][io]
-				if not libero.call(o) or mo <= wk.get(o["r"], 0.0):
+				if mo <= wk.get(o["r"], 0.0) or not libero.call(o):   # prima il confronto che costa meno
 					continue
 				var fee: int = _prezzo(sca, io)
 				if fee > sb["bud"]:
@@ -272,11 +229,11 @@ static func ai_market(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 				take.call({"k": "buy", "o": o, "a": a, "b": b, "fee": fee}, g)
 			for ix in rb.size():
 				var x: Dictionary = rb[ix]
-				if not libero.call(x) or scb["m"][ix] <= wa.get(x["r"], 0.0):
+				if scb["m"][ix] <= wa.get(x["r"], 0.0) or not libero.call(x):
 					continue
 				for iy in ra.size():
 					var y: Dictionary = ra[iy]
-					if not libero.call(y) or y["r"] == x["r"] or sca["m"][iy] <= wk.get(y["r"], 0.0):
+					if y["r"] == x["r"] or sca["m"][iy] <= wk.get(y["r"], 0.0) or not libero.call(y):
 						continue
 					if not _ruoli_ok(scb, y["r"], ix) or not _ruoli_ok(sca, x["r"], iy):
 						continue
@@ -324,7 +281,7 @@ static func ai_market(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 					break
 			if w == null:
 				break
-			ro.remove_at(CampionatoIA._indice(ro, w))
+			ro.remove_at(Js.indice(ro, w))
 			CampionatoIA.fa_add(sv, w, n)
 	act = Js.ordina_stabile(act, func(a: String, b: String) -> float: return float(int(st[b]["ch"]) - int(st[a]["ch"])))
 	if not RegolePwa.solo_pwa:   # solo app: dopo le inseguitrici, prima chi si rinforza
@@ -348,17 +305,17 @@ static func ai_market(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 			if m["k"] == "fa" or m["k"] == "est":
 				rb2.append(m["o"])
 				if m["k"] == "fa":
-					var k2: int = CampionatoIA._indice(fa, m["o"])
+					var k2: int = Js.indice(fa, m["o"])
 					if k2 >= 0:
 						fa.remove_at(k2)
 				else:
 					CampionatoIA.abroad_add(sv, m["o"])
 			else:
 				var ra2: Array = rost[m["a"]]
-				ra2.remove_at(CampionatoIA._indice(ra2, m["o"]))
+				ra2.remove_at(Js.indice(ra2, m["o"]))
 				rb2.append(m["o"])
 				if m["k"] == "swap":
-					rb2.remove_at(CampionatoIA._indice(rb2, m["x"]))
+					rb2.remove_at(Js.indice(rb2, m["x"]))
 					ra2.append(m["x"])
 				st[m["a"]]["bud"] += m["fee"]
 				st[m["a"]]["mv"] += 1

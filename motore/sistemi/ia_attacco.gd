@@ -164,6 +164,8 @@ func spread_from(p: GiocatoreSim, x: float, y: float, mates: Array, r: float, k:
 		var my: float = q.ty if (q.cs == "cut") else q.y
 		var dx: float = px - mx
 		var dy: float = py - my
+		if absf(dx) >= r or absf(dy) >= r:
+			continue   # la distanza non e' minore di uno dei due scarti: chi e' lontano si salta senza calcolarla
 		var d: float = MathJs.hypot(dx, dy)
 		if d >= r:
 			continue
@@ -200,6 +202,8 @@ func skirt(p: GiocatoreSim, h: GiocatoreSim, x: float, y: float, r: float) -> Di
 func away_from(h: Variant, x: float, y: float, r: float) -> Dictionary:
 	var dx: float = x - h.x
 	var dy: float = y - h.y
+	if absf(dx) >= r or absf(dy) >= r:
+		return {"x": x, "y": y}
 	var d: float = MathJs.hypot(dx, dy)
 	if d >= r:
 		return {"x": x, "y": y}

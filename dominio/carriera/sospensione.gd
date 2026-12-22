@@ -52,15 +52,8 @@ static func fotografia(sv: StatoCarriera, sim: MatchSim) -> Variant:
 			"rep": _copia(g.rep if not g.rep.is_empty() else [{"k": "", "n": 0}, {"k": "", "n": 0}]), "adw": _copia(g.adw if not g.adw.is_empty() else {"k": "", "n": 0}), "obs": _copia(g.obs if not g.obs.is_empty() else {"u": 0, "d": 0, "n": 0}),
 			"aiRec": _copia(g.ai_rec), "sch": _copia(g.sch), "opp": _copia(g.opp), "dmode": g.dmode.duplicate(),
 			"my": sim.sq.map(func(p: GiocatoreSim) -> Dictionary: return {"f": p.full, "forma": p.s.duplicate(), "st": int(Js.arrotonda(p.st)), "m": _copia(p.m), "inj": p.inj if p.inj_new else 0}),
-			"op": sim.t[1].map(func(q: GiocatoreSim) -> Dictionary: return {"ro": _indice(lista, q.ro), "st": int(Js.arrotonda(q.st)), "m": _copia(q.m)}),
+			"op": sim.t[1].map(func(q: GiocatoreSim) -> Dictionary: return {"ro": Js.indice(lista, q.ro), "st": int(Js.arrotonda(q.st)), "m": _copia(q.m)}),
 			"ol": lista.map(func(o: Dictionary) -> int: return 100 if o.get("st") == null else int(Js.arrotonda(float(o["st"]))))}
-
-
-static func _indice(lista: Array, o: Variant) -> int:
-	for i in lista.size():
-		if is_same(lista[i], o):
-			return i
-	return -1
 
 
 ## PWA: capturePointCheckpoint(). Alla partenza di ogni meta (i giocatori sono schierati) si fotografa lo stato: sospendendo a meta' azione si riparte da qui.

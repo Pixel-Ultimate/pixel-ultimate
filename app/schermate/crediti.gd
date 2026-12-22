@@ -47,7 +47,7 @@ func _ready() -> void:
 	colonna.add_theme_constant_override("separation", 3)
 	scorri.add_child(colonna)
 	for sezione: Array in SEZIONI:
-		colonna.add_child(_titolo_sezione(str(sezione[0])))
+		colonna.add_child(titolo_sezione(str(sezione[0])))
 		for riga: String in sezione[1]:
 			var rientro: MarginContainer = MarginContainer.new()
 			rientro.add_theme_constant_override("margin_left", 14)
@@ -68,8 +68,8 @@ func _pulsanti(colonna: VBoxContainer) -> void:
 	riga.add_theme_constant_override("h_separation", 8)
 	riga.add_theme_constant_override("v_separation", 8)
 	var voci: Array = [
-		["licenza_tsunami", "Licenza CC BY-SA 4.0", _apri.bind(URL_CC_BY_SA)],
-		["fonte_tsunami", "Stemma originale", _apri.bind(URL_TSUNAMI)],
+		["licenza_tsunami", "Licenza CC BY-SA 4.0", apri_pagina.bind(URL_CC_BY_SA)],
+		["fonte_tsunami", "Stemma originale", apri_pagina.bind(URL_TSUNAMI)],
 		["licenza_caratteri", "Licenza dei caratteri", _mostra.bind("Licenza dei caratteri", testo_licenza_caratteri())],
 		["licenza_motore", "Licenza di Godot", _mostra.bind("Licenza di Godot", testo_licenza_motore())],
 	]
@@ -123,29 +123,3 @@ func _mostra(titolo: String, testo: String) -> void:
 	chiudi.name = "chiudi_licenza"
 	chiudi.pressed.connect(chiudi_finestra)
 	col.add_child(chiudi)
-
-
-func _apri(url: String) -> void:
-	if not Legale.apri(url):
-		var col: VBoxContainer = finestra("Non riesco ad aprire la pagina", "Il telefono non ha aperto il browser. Riprova più tardi: il testo di questa schermata è quello che vale.")
-		var chiudi: Button = TemaPixel.pulsante("Chiudi", "go")
-		chiudi.pressed.connect(chiudi_finestra)
-		col.add_child(chiudi)
-
-
-## Il titolo di una sezione: la stessa fascia scura con la barra dorata della schermata «Privacy e regole».
-func _titolo_sezione(testo: String) -> PanelContainer:
-	var p: PanelContainer = PanelContainer.new()
-	var stile: StyleBoxFlat = StyleBoxFlat.new()
-	stile.bg_color = Color("#1a2640")
-	stile.border_color = TemaPixel.ACCENT
-	stile.border_width_left = 6
-	stile.content_margin_left = 12
-	stile.content_margin_right = 10
-	stile.content_margin_top = 3
-	stile.content_margin_bottom = 3
-	p.add_theme_stylebox_override("panel", stile)
-	var l: Label = TemaPixel.etichetta(testo, 20, TemaPixel.ACCENT, true)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	p.add_child(l)
-	return p

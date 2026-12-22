@@ -734,13 +734,27 @@ func drill_start() -> void:
 ## PWA: separate(). Nessuno si sovrappone: chi e' troppo vicino viene allontanato (meno vicino al portatore).
 func separate() -> void:
 	var all: Array = t[0] + t[1]
-	for i in all.size():
-		for j in range(i + 1, all.size()):
+	var n: int = all.size()
+	# le posizioni si leggono una volta: le coppie sono 91 e quasi tutte lontane
+	var xs: PackedFloat64Array = PackedFloat64Array()
+	var ys: PackedFloat64Array = PackedFloat64Array()
+	xs.resize(n)
+	ys.resize(n)
+	for i in n:
+		var p: GiocatoreSim = all[i]
+		xs[i] = p.x
+		ys[i] = p.y
+	for i in n:
+		for j in range(i + 1, n):
+			var dx: float = xs[j] - xs[i]
+			if absf(dx) >= 0.95:
+				continue   # la distanza non e' mai minore di uno dei due scarti: chi e' lontano si salta senza calcolarla
+			var dy: float = ys[j] - ys[i]
+			if absf(dy) >= 0.95:
+				continue
+			var d: float = MathJs.hypot(dx, dy)
 			var a: GiocatoreSim = all[i]
 			var b: GiocatoreSim = all[j]
-			var dx: float = b.x - a.x
-			var dy: float = b.y - a.y
-			var d: float = MathJs.hypot(dx, dy)
 			var mn: float = 0.55 if (a == g.holder or b == g.holder) else 0.95
 			if d < mn and d > 0.001:
 				var k: float = (mn - d) * 0.5 / d
@@ -748,3 +762,7 @@ func separate() -> void:
 				a.y -= dy * k
 				b.x += dx * k
 				b.y += dy * k
+				xs[i] = a.x
+				ys[i] = a.y
+				xs[j] = b.x
+				ys[j] = b.y

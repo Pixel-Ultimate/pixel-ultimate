@@ -166,6 +166,8 @@ func hero_wind(team: int) -> float:
 
 ## PWA: heroSlow(p). In vmaxOf e accOf: il gelo dello stregone, e il lupo della «Corsa nel vento».
 func hero_slow(p: GiocatoreSim) -> float:
+	if p.frz == null and not g.hero_on and g.draft_eroi.is_empty():
+		return 1.0   # le partite senza superpoteri
 	if not g.draft_eroi.is_empty() and g.draft_eroi.get("blocco", {}).has(p):
 		return 0.0
 	var frz: float = _n(p.frz)

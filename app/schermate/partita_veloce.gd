@@ -258,10 +258,14 @@ static func prepara_divisione(div: String) -> void:
 
 
 func _ready() -> void:
+	_prepara_schermata("Partita veloce")
+
+
+func _prepara_schermata(titolo_pagina: String) -> void:
 	var divisione: String = scelte["div"]
 	if divisione == "":
 		divisione = "x" if CarrieraApp.attiva() and Mondo.mixed_ora(CarrieraApp.sv) else ("w" if CarrieraApp.attiva() and Mondo.donne_ora(CarrieraApp.sv) else "m")
-	costruisci("Partita veloce")
+	costruisci(titolo_pagina)
 	_div_tasti = HBoxContainer.new()
 	_div_tasti.add_theme_constant_override("separation", 6)
 	in_testata(_div_tasti)
@@ -543,7 +547,13 @@ func _prepara_avvio(rosa_a_pronta: Array, rosa_b_pronta: Array) -> void:
 func _avvia() -> void:
 	if _gioca.disabled:
 		return
+	_avvia_veloce(false)
+
+
+func _avvia_veloce(eventi: bool) -> void:
 	var configurazione: Dictionary = scelte.duplicate()
+	if eventi:
+		configurazione["eventi"] = true
 	configurazione.erase("div")
 	configurazione["rosa_a"] = _rosa_a.duplicate(true)
 	configurazione["rosa_b"] = _rosa_b.duplicate(true)

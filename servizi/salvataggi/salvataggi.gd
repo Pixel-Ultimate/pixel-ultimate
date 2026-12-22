@@ -25,54 +25,124 @@ static func codifica(v: Variant) -> Variant:
 	return _codifica(v, {})
 
 
-static func _codifica(v: Variant, decimali: Dictionary[float, Variant], normalizza: bool = false) -> Variant:
-	if v is Dictionary:
-		var d: Dictionary = {}
-		for k in v:
-			d[k] = _codifica(v[k], decimali, normalizza)
+## Con `copia` spento un contenitore in cui non c'e' niente da cambiare resta lo stesso oggetto, senza copie: e' il caso di quasi tutta una carriera, che si salva a ogni scelta
+## del giocatore. Serve solo a chi scrive subito il testo (`prepara`): l'originale non si tocca mai.
+static func _codifica(v: Variant, decimali: Dictionary[float, Variant], normalizza: bool = false, copia: bool = true) -> Variant:
+	var tipo: int = typeof(v)
+	if tipo == TYPE_DICTIONARY:
+		var d: Dictionary = v
+		var mia: bool = copia
+		if copia:
+			d = {}
+			d.merge(v)
+		for k: Variant in v:
+			var x: Variant = v[k]
+			var t: int = typeof(x)
+			var y: Variant
+			if t == TYPE_FLOAT:
+				y = _codifica_decimale(x, decimali, normalizza)
+				if typeof(y) == TYPE_FLOAT:
+					continue
+			elif t == TYPE_DICTIONARY or t == TYPE_ARRAY:
+				y = _codifica(x, decimali, normalizza, copia)
+				if is_same(x, y):
+					continue
+			else:
+				continue
+			if not mia:
+				d = {}
+				d.merge(v)
+				mia = true
+			d[k] = y
 		return d
-	if v is Array:
-		var a: Array = []
-		for x in v:
-			a.append(_codifica(x, decimali, normalizza))
+	if tipo == TYPE_ARRAY:
+		var a: Array = v
+		var mia: bool = copia
+		if copia:
+			a = []
+			a.assign(v)
+		for i in (v as Array).size():
+			var x: Variant = v[i]
+			var t: int = typeof(x)
+			var y: Variant
+			if t == TYPE_FLOAT:
+				y = _codifica_decimale(x, decimali, normalizza)
+				if typeof(y) == TYPE_FLOAT:
+					continue
+			elif t == TYPE_DICTIONARY or t == TYPE_ARRAY:
+				y = _codifica(x, decimali, normalizza, copia)
+				if is_same(x, y):
+					continue
+			else:
+				continue
+			if not mia:
+				a = []
+				a.assign(v)
+				mia = true
+			a[i] = y
 		return a
-	if v is float:
-		var f: float = v
-		var finito: bool = is_finite(f)
-		# Stessa rappresentazione di Js.interi per il documento compatto.
-		if normalizza and finito and f == floorf(f) and absf(f) < 9007199254740992.0:
-			return int(f)
-		if finito:
-			var precedente: Variant = decimali.get(f)
-			if precedente != null:
-				return precedente if precedente is String else v
-		var codice: Variant = v
-		if not finito or float(JSON.parse_string("[" + JSON.stringify(f) + "]")[0]) != f:
-			var b: PackedByteArray = PackedByteArray()
-			b.resize(8)
-			b.encode_double(0, f)
-			codice = MARCA_DECIMALE + b.hex_encode()
-		# I decimali ricorrenti condividono la verifica per questa sola scrittura.
-		if finito and decimali.size() < LIMITE_DECIMALI:
-			decimali[f] = codice
-		return codice
-	return v
+	return _codifica_decimale(v, decimali, normalizza) if tipo == TYPE_FLOAT else v
+
+
+static func _codifica_decimale(f: float, decimali: Dictionary[float, Variant], normalizza: bool) -> Variant:
+	var finito: bool = is_finite(f)
+	# Stessa rappresentazione di Js.interi per il documento compatto.
+	if normalizza and finito and f == floorf(f) and absf(f) < 9007199254740992.0:
+		return int(f)
+	if finito:
+		var precedente: Variant = decimali.get(f)
+		if precedente != null:
+			return precedente if precedente is String else f
+	var codice: Variant = f
+	if not finito or float(JSON.parse_string("[" + JSON.stringify(f) + "]")[0]) != f:
+		var b: PackedByteArray = PackedByteArray()
+		b.resize(8)
+		b.encode_double(0, f)
+		codice = MARCA_DECIMALE + b.hex_encode()
+	# I decimali ricorrenti condividono la verifica per questa sola scrittura.
+	if finito and decimali.size() < LIMITE_DECIMALI:
+		decimali[f] = codice
+	return codice
 
 
 ## Il contrario di codifica: rimette i decimali esatti al posto del testo con i bit.
-static func decodifica(v: Variant) -> Variant:
-	if v is Dictionary:
-		var d: Dictionary = {}
-		for k in v:
-			d[k] = decodifica(v[k])
+## Ritorna una copia; con `in_sede` cambia direttamente il contenuto ricevuto (appena letto dal file).
+static func decodifica(v: Variant, in_sede: bool = false) -> Variant:
+	var tipo: int = typeof(v)
+	if tipo == TYPE_DICTIONARY:
+		var d: Dictionary = v
+		if not in_sede:
+			d = {}
+			d.merge(v)
+		for k: Variant in d:
+			var x: Variant = d[k]
+			var t: int = typeof(x)
+			if t == TYPE_STRING:
+				if x.begins_with(MARCA_DECIMALE):
+					d[k] = _decodifica_testo(x)
+			elif t == TYPE_DICTIONARY or t == TYPE_ARRAY:
+				d[k] = decodifica(x, in_sede)
 		return d
-	if v is Array:
-		var a: Array = []
-		for x in v:
-			a.append(decodifica(x))
+	if tipo == TYPE_ARRAY:
+		var a: Array = v
+		if not in_sede:
+			a = []
+			a.assign(v)
+		for i in a.size():
+			var x: Variant = a[i]
+			var t: int = typeof(x)
+			if t == TYPE_STRING:
+				if x.begins_with(MARCA_DECIMALE):
+					a[i] = _decodifica_testo(x)
+			elif t == TYPE_DICTIONARY or t == TYPE_ARRAY:
+				a[i] = decodifica(x, in_sede)
 		return a
-	if v is String and v.begins_with(MARCA_DECIMALE) and v.length() == MARCA_DECIMALE.length() + 16:
-		return (v.substr(MARCA_DECIMALE.length()) as String).hex_decode().decode_double(0)
+	return _decodifica_testo(v) if tipo == TYPE_STRING else v
+
+
+static func _decodifica_testo(v: String) -> Variant:
+	if v.begins_with(MARCA_DECIMALE) and v.length() == MARCA_DECIMALE.length() + 16:
+		return v.substr(MARCA_DECIMALE.length()).hex_decode().decode_double(0)
 	return v
 
 
@@ -101,11 +171,11 @@ static func prepara(tipo: String, contenuto: Variant, versione: int, app: String
 	if compatto:
 		# Il contenuto canonico serve sia all'impronta sia al file. Evita una
 		# seconda copia dell'intera carriera e una seconda serializzazione.
-		var corpo: String = JSON.stringify(_codifica(contenuto, {}, true), "", true)
+		var corpo: String = JSON.stringify(_codifica(contenuto, {}, true, false), "", true)
 		involucro["sha256"] = corpo.sha256_text()
 		var intestazione: String = JSON.stringify(involucro, "", true)
 		return intestazione.trim_suffix("}") + ',"contenuto":' + corpo + "}\n"
-	var cod: Variant = codifica(contenuto)
+	var cod: Variant = _codifica(contenuto, {}, false, false)
 	involucro["sha256"] = impronta(cod)
 	involucro["contenuto"] = cod
 	return JSON.stringify(involucro, "\t", true) + "\n"
@@ -179,8 +249,9 @@ static func _conserva_precedente(percorso: String, tipo: String, versione: int) 
 	return DirAccess.copy_absolute(_assoluto(percorso), _assoluto(_percorso_copia(percorso, 1)))
 
 
+## `decodifica_contenuto` spento: solo la verifica. `numeri_interi`: il contenuto torna gia' con i numeri interi al loro tipo (come Js.interi), senza altre copie.
 ## Legge e controlla un file: {ok, errore, v, sha256, contenuto, futuro}. «futuro» = creato da una versione piu' recente (non si tocca).
-static func _leggi_file(percorso: String, tipo: String, decodifica_contenuto: bool = true) -> Dictionary:
+static func _leggi_file(percorso: String, tipo: String, decodifica_contenuto: bool = true, numeri_interi: bool = false) -> Dictionary:
 	var r: Dictionary = {"ok": false, "errore": "", "v": 0, "sha256": "", "contenuto": null, "futuro": false}
 	if not FileAccess.file_exists(percorso):
 		r["errore"] = "non c'è"
@@ -193,27 +264,29 @@ static func _leggi_file(percorso: String, tipo: String, decodifica_contenuto: bo
 	if d.get("formato") != FORMATO or d.get("tipo") != tipo or not d.has("contenuto") or not d.has("sha256"):
 		r["errore"] = "non è un salvataggio di questo tipo"
 		return r
-	if str(d["sha256"]) != impronta(d["contenuto"]):
+	# l'impronta (vedi impronta()) si calcola sui numeri interi: se servono proprio quelli, o se il contenuto non serve, si normalizza in sede senza copiare tutto
+	var normale: Variant = Js.interi(d["contenuto"], numeri_interi or not decodifica_contenuto)
+	if str(d["sha256"]) != JSON.stringify(normale, "", true).sha256_text():
 		r["errore"] = "l'impronta non torna: il file è stato modificato o danneggiato"
 		return r
 	r["ok"] = true
 	r["v"] = int(d.get("v", 0))
 	r["sha256"] = d["sha256"]
 	if decodifica_contenuto:
-		r["contenuto"] = decodifica(d["contenuto"])
+		r["contenuto"] = decodifica(normale if numeri_interi else d["contenuto"], true)
 	return r
 
 
 ## Legge un salvataggio: prova il file e poi le copie .bak1, .bak2, .bak3. migrazioni: {versione: Callable(contenuto) -> contenuto} (migra_da_N_a_N+1, pura).
 ## Ritorna {ok, contenuto, origine («principale» o «bak1»...), avviso, errore, futuro}. Un file di una versione futura non si usa e non si sostituisce con una copia.
-static func leggi(tipo: String, percorso: String, versione_corrente: int, migrazioni: Dictionary = {}) -> Dictionary:
+static func leggi(tipo: String, percorso: String, versione_corrente: int, migrazioni: Dictionary = {}, numeri_interi: bool = false) -> Dictionary:
 	var esito: Dictionary = {"ok": false, "contenuto": null, "origine": "", "avviso": "", "errore": "", "futuro": false}
 	var candidati: Array = [[percorso, "principale"]]
 	for n in range(1, COPIE + 1):
 		candidati.append([_percorso_copia(percorso, n), "bak%d" % n])
 	var primo_errore: String = ""
 	for c in candidati:
-		var r: Dictionary = _leggi_file(c[0], tipo)
+		var r: Dictionary = _leggi_file(c[0], tipo, true, numeri_interi)
 		if not r["ok"]:
 			if primo_errore == "" and r["errore"] != "non c'è":
 				primo_errore = "%s: %s" % [c[1], r["errore"]]
@@ -241,8 +314,8 @@ static func leggi(tipo: String, percorso: String, versione_corrente: int, migraz
 
 
 ## Legge solo la copia numero `n` (1 = quella prima dell'ultima scrittura): per tornare indietro quando lo chiede il giocatore. {ok, contenuto, errore}.
-static func leggi_copia(tipo: String, percorso: String, versione_corrente: int, migrazioni: Dictionary = {}, n: int = 1) -> Dictionary:
-	var r: Dictionary = _leggi_file(_percorso_copia(percorso, n), tipo)
+static func leggi_copia(tipo: String, percorso: String, versione_corrente: int, migrazioni: Dictionary = {}, n: int = 1, numeri_interi: bool = false) -> Dictionary:
+	var r: Dictionary = _leggi_file(_percorso_copia(percorso, n), tipo, true, numeri_interi)
 	if not r["ok"] or int(r["v"]) > versione_corrente:
 		return {"ok": false, "contenuto": null, "errore": r["errore"] if not r["ok"] else "creata da una versione più recente del gioco"}
 	var contenuto: Variant = r["contenuto"]

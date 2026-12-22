@@ -9,7 +9,6 @@ const UTO_K: int = 32   # peso di una partita
 const UTO_MAXP: int = 5000   # tetto dei punti
 const UTO_WIN: Array = [150, 500, 2000]   # finestre di ricerca dell'avversario
 const UTO_DIFF: int = 2   # difficolta' fissa di Real player: Difficile (indice di DIFF_AI e DIFF_PLUS), uguale per tutti
-const UTO_PACK: int = 130
 const UTO_COIN_W: int = 40
 const UTO_COIN_L: int = 15
 const UTO_UPSET: Array = [[150, 60], [100, 40], [50, 20], [25, 10]]
