@@ -24,6 +24,8 @@ func ath_bonus(p: GiocatoreSim) -> float:
 	if g.ath.size() <= p.t:
 		return 0.0
 	var team: Dictionary = g.ath[p.t]
+	if team.is_empty():
+		return 0.0   # nessuna serie in corso (quasi sempre): inutile cercare il posto del giocatore nella rosa
 	var e: Variant = team.get(ath_key(p))
 	if e == null:
 		return 0.0

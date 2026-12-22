@@ -57,8 +57,11 @@ func move_to(p: GiocatoreSim, tx: float, ty: float, dt: float, am: float = 1.0, 
 	var dx: float = tx - p.x
 	var dy: float = ty - p.y
 	var d: float = MathJs.hypot(dx, dy)
-	var vmax: float = vmax_of(p) * vm
-	var acc: float = acc_of(p) * am
+	# vmax_of(p) * vm e acc_of(p) * am, con la stanchezza e il gelo calcolati una volta sola (stessi fattori, stesso ordine)
+	var ftg: float = fatigue(p)
+	var gelo: float = s.eroi.hero_slow(p)
+	var vmax: float = (5.2 + p.s.vel * 0.045) * ftg * edge_of(p) * gelo * vm
+	var acc: float = (3.5 + p.s.sca * 0.085) * ftg * (1.08 if p.tratto == "explosive" else 1.0) * gelo * am
 	var braking: bool = false
 	# cambio di direzione netto: se la nuova direzione e' molto diversa da quella di corsa il giocatore frena in linea retta (senza curvare),
 	# poi gira di colpo e riaccelera. Piu' e' ampio il cambio, piu' deve rallentare; con Scatto alto frena meglio e gira a velocita' piu' alta.
@@ -82,7 +85,10 @@ func move_to(p: GiocatoreSim, tx: float, ty: float, dt: float, am: float = 1.0, 
 				p.vx = ux * sp0
 				p.vy = uy * sp0
 				p._brk = 0.0   # abbastanza lento: cambio di direzione netto
-	if not braking:
+	var spd2: float
+	if braking:
+		spd2 = MathJs.hypot(p.vx, p.vy)
+	else:
 		var dvx: float = 0.0
 		var dvy: float = 0.0
 		if d > 0.05:
@@ -98,11 +104,12 @@ func move_to(p: GiocatoreSim, tx: float, ty: float, dt: float, am: float = 1.0, 
 			ay *= md / al
 		p.vx += ax
 		p.vy += ay
-		var sp: float = MathJs.hypot(p.vx, p.vy)
-		if sp > vmax:
-			p.vx *= vmax / sp
-			p.vy *= vmax / sp
-	var spd2: float = MathJs.hypot(p.vx, p.vy)
+		spd2 = MathJs.hypot(p.vx, p.vy)
+		if spd2 > vmax:
+			var kv: float = vmax / spd2
+			p.vx *= kv
+			p.vy *= kv
+			spd2 = MathJs.hypot(p.vx, p.vy)
 	if not p.spr and spd2 > 0.78 * vmax:
 		p.spr = true
 		p.m["res"] = p.m.get("res", NAN) + 1

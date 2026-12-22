@@ -162,27 +162,29 @@ static func _con_bassa(x: float, bassa: int) -> float:
 static func hypot(a: float, b: float) -> float:
 	var aa: float = absf(a)
 	var ab: float = absf(b)
-	var nan: bool = is_nan(a) or is_nan(b)
-	var m: float = 0.0
-	if not is_nan(a) and aa > m:
-		m = aa
-	if not is_nan(b) and ab > m:
-		m = ab
-	if m == INF:
+	# somma di Kahan srotolata sui due valori (niente lista a ogni chiamata: e' la funzione piu' usata dal motore). Stesse operazioni, stesso ordine:
+	# al primo giro somma e compensazione sono 0, quindi al secondo l'addendo e' il quadrato esatto. Il valore piu' grande diviso per se stesso fa 1.
+	if aa >= ab and aa > 0.0 and aa < INF:
+		var na: float = ab / aa
+		return sqrt(1.0 + na * na) * aa
+	if ab > aa and ab < INF:
+		var nb: float = aa / ab
+		return sqrt(nb * nb + 1.0) * ab
+	# restano i casi speciali: tutti e due 0, un infinito (vince anche su NaN) o un NaN (ogni confronto sopra e' falso)
+	if aa == INF or ab == INF:
 		return INF
-	if nan:
-		return NAN
-	if m == 0.0:
-		return 0.0
-	# somma di Kahan srotolata sui due valori (niente lista a ogni chiamata: e' la funzione piu' usata dal motore). Stesse operazioni, stesso ordine.
-	var n: float = aa / m
-	var somma: float = n * n                 # primo giro: somma=0, comp=0 -> addendo = n*n, comp = (n*n - 0) - n*n = 0
-	n = ab / m
-	return sqrt(somma + n * n) * m           # secondo giro: comp e' 0, quindi addendo = n*n e la somma e' quella
+	return NAN if is_nan(a) or is_nan(b) else 0.0
 
 
 ## Math.exp
 static func exp(x: float) -> float:
+	# Gli esponenti piccoli (i filtri di movimento e marcatura, dieci volte per passo) saltano la riduzione dell'argomento: e' il ramo k = 0 di fdlibm,
+	# scritto da solo. I limiti stanno dentro quelli del ramo completo (2^-28 e 0,5 ln 2).
+	var ax: float = absf(x)
+	if ax > 1.0e-8 and ax < 0.34:
+		var q: float = x * x
+		var r: float = x - q * (_K[3] + q * (-_K[4] + q * (_K[5] + q * (-_K[6] + q * _K[7]))))
+		return 1.0 - ((x * r) / (r - 2.0) - x)
 	var O_THRESHOLD: float = _K[0]
 	var U_THRESHOLD: float = -_K[1]
 	var INVLN2: float = _K[2]
