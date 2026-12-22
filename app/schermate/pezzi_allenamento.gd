@@ -2,9 +2,6 @@ class_name PezziAllenamento
 extends RefCounted
 ## I pezzi grafici della schermata «Allena» (PWA: renderTrain, forecastTxt, trCfHTML; .tch, .tteam2, .ttype, .prow, .tcf, .tres): non toccano lo stato della carriera.
 
-## PWA: TR_INT[...].t.
-const INTENSITA: Array[String] = ["metà fatica, crescita ridotta", "l’equilibrio di sempre", "si cresce di più, ma costa molta condizione e aumenta il rischio di infortuni"]
-
 
 static func testo(s: String, dimensione: int, colore: Color) -> Label:
 	var l: Label = TemaPixel.etichetta(s, dimensione, colore)

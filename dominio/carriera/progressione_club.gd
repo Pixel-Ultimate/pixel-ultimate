@@ -149,7 +149,7 @@ static func goals_assign(sv: StatoCarriera) -> void:
 	var chosen: Array = pick.slice(0, 2)
 	var young: Variant = null
 	for p in pick:
-		if p["age"] <= 22 and not _in(chosen, p):
+		if p["age"] <= 22 and not Js.contiene(chosen, p):
 			young = p
 			break
 	if young != null:
@@ -163,13 +163,6 @@ static func goals_assign(sv: StatoCarriera) -> void:
 		lines.append("%s vuole %s" % [Notizie.pname(p), goal_txt(g)])
 	if not lines.is_empty():
 		Notizie.alert_add(sv, "goal", "Obiettivi personali di questa stagione: %s. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via." % "; ".join(lines))
-
-
-static func _in(lista: Array, p: Dictionary) -> bool:
-	for q in lista:
-		if is_same(q, p):
-			return true
-	return false
 
 
 ## PWA: goalOk(p).

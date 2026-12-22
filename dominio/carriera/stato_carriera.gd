@@ -74,8 +74,9 @@ func a_dizionario() -> Dictionary:
 	return out
 
 
-static func da_dizionario(dati: Dictionary) -> StatoCarriera:
+## `pronto`: il dizionario e' gia' normalizzato (Js.interi) e nessun altro lo usa, si tiene com'e' senza ricopiarlo.
+static func da_dizionario(dati: Dictionary, pronto: bool = false) -> StatoCarriera:
 	var s: StatoCarriera = StatoCarriera.new()
-	s.d = (Js.interi(dati) as Dictionary).duplicate(true)
+	s.d = dati if pronto else (Js.interi(dati) as Dictionary).duplicate(true)
 	SostituzioniAtleti.carriera(s.d)
 	return s

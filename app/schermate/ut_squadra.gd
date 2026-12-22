@@ -3,7 +3,7 @@ extends GuscioSchermata
 ## Rosa di Ultimate Team a carte o in tabella. Dal dettaglio si gestiscono il posto da titolare, la vendita e i potenziamenti.
 
 static var vista: String = "carte"
-var _righe := CostruzioneProgressiva.new()
+var _righe: CostruzioneProgressiva
 var _scorrimento: ScrollContainer
 var _msg: String = ""
 
@@ -21,6 +21,7 @@ func _ready() -> void:
 		UltimateTeam.auto(UtApp.ut)
 		salva_e_continua(UtApp.salva, _mostra))
 	_testata.add_child(migliori)
+	_righe = CostruzioneProgressiva.new()
 	add_child(_righe)
 	_mostra()
 

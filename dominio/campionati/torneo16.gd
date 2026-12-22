@@ -35,50 +35,81 @@ static func begin(ctx: Dictionary, q: Array, me: String) -> Dictionary:
 	var seed: Array = Js.ordina_stabile(q, func(x: String, y: String) -> float:
 		var d: float = float(rate.call(y)) - float(rate.call(x))
 		return d if d != 0.0 else (-1.0 if x < y else 1.0))
-	var pools: Array = []
-	var bs: float = INF
-	var tutte: Array = _t16_perms()
-	var forze: Dictionary = {}
+	var forze: PackedFloat64Array = []
+	var gruppi: PackedInt32Array = []   # un numero per gruppo: due squadre dello stesso gruppo hanno lo stesso numero
+	var visti: Array = []
 	for t in seed:
-		forze[t] = float(rate.call(t))
-	var gruppi: Dictionary = {}
-	for t in seed:
-		gruppi[t] = grp.call(t)
-	for a in tutte:
-		for b in tutte:
-			for c in tutte:
-				var pl: Array = [[seed[0]], [seed[1]], [seed[2]], [seed[3]]]
-				var fp: Array = [[1, a], [2, b], [3, c]]
-				for e in fp:
-					var f: int = e[0]
-					var pm: Array = e[1]
-					for i in 4:
-						pl[pm[i]].append(seed[f * 4 + i])
-				var conf: int = 0
-				for p in pl:
-					var visti: Dictionary = {}
-					for t in p:
-						visti[gruppi[t]] = true
-					conf += p.size() - visti.size()
-				var sums: Array = []
-				for p in pl:
-					var s: float = 0.0
-					for t in p:
-						s += forze[t]
-					sums.append(s)
-				var m: float = (sums[0] + sums[1] + sums[2] + sums[3]) / 4.0
-				var v: float = 0.0
-				for y in sums:
-					v += (y - m) * (y - m)
-				var sc: float = float(conf) * 1.0e9 + v
-				if sc < bs:
-					bs = sc
-					pools = pl
+		forze.append(float(rate.call(t)))
+		var gr: Variant = grp.call(t)
+		if not visti.has(gr):
+			visti.append(gr)
+		gruppi.append(visti.find(gr))
+	var pools: Array = _sorteggio(seed, forze, gruppi)
 	var N: Dictionary = {"seed": seed, "pools": pools, "tabs": pools.map(func(pl: Array) -> Dictionary: return TabelleUsa.fresh_tab(pl)), "sched": Calendario.round_robin(4), "pg": pools.map(func(_pl: Array) -> Array: return []),
 			"rd": 0, "ord": null, "ko": [], "champ": null, "out": not q.has(me)}
 	if ctx.get("bronze"):
 		N["br"] = true
 	return N
+
+
+## Il sorteggio migliore fra i 13.824 possibili (24 ordini per ognuna delle tre fasce dopo le teste di serie), nello stesso ordine di prova della PWA: a parita' resta il primo trovato.
+## I gironi si completano una fascia alla volta: le coppie dello stesso gruppo e le somme parziali si calcolano una volta per fascia, e un ramo che ha gia' piu' coppie
+## del migliore si salta (le coppie possono solo aumentare e pesano 1e9 l'una). Le squadre dei gironi si scrivono solo alla fine.
+static func _sorteggio(seed: Array, forze: PackedFloat64Array, gruppi: PackedInt32Array) -> Array:
+	var tutte: Array = _t16_perms()
+	# posti[p][g]: il posto nella fascia di chi va nel girone g con l'ordine p
+	var posti: Array[PackedInt32Array] = []
+	for pm: Array in tutte:
+		var riga: PackedInt32Array = [0, 0, 0, 0]
+		for i in 4:
+			riga[pm[i]] = i
+		posti.append(riga)
+	var bs: float = INF
+	var scelta: Array[PackedInt32Array] = []
+	for a in posti:
+		var conf_a: int = 0
+		for g in 4:
+			if gruppi[4 + a[g]] == gruppi[g]:
+				conf_a += 1
+		if conf_a * 1.0e9 >= bs:
+			continue
+		var a0: float = forze[0] + forze[4 + a[0]]
+		var a1: float = forze[1] + forze[4 + a[1]]
+		var a2: float = forze[2] + forze[4 + a[2]]
+		var a3: float = forze[3] + forze[4 + a[3]]
+		for b in posti:
+			var conf_b: int = conf_a
+			for g in 4:
+				var gb: int = gruppi[8 + b[g]]
+				if gb == gruppi[g] or gb == gruppi[4 + a[g]]:
+					conf_b += 1
+			if conf_b * 1.0e9 >= bs:
+				continue
+			var b0: float = a0 + forze[8 + b[0]]
+			var b1: float = a1 + forze[8 + b[1]]
+			var b2: float = a2 + forze[8 + b[2]]
+			var b3: float = a3 + forze[8 + b[3]]
+			for c in posti:
+				var conf: int = conf_b
+				for g in 4:
+					var gc: int = gruppi[12 + c[g]]
+					if gc == gruppi[g] or gc == gruppi[4 + a[g]] or gc == gruppi[8 + b[g]]:
+						conf += 1
+				if conf * 1.0e9 >= bs:
+					continue
+				var s0: float = b0 + forze[12 + c[0]]
+				var s1: float = b1 + forze[12 + c[1]]
+				var s2: float = b2 + forze[12 + c[2]]
+				var s3: float = b3 + forze[12 + c[3]]
+				var m: float = (s0 + s1 + s2 + s3) / 4.0
+				var sc: float = conf * 1.0e9 + ((s0 - m) * (s0 - m) + (s1 - m) * (s1 - m) + (s2 - m) * (s2 - m) + (s3 - m) * (s3 - m))
+				if sc < bs:
+					bs = sc
+					scelta = [a, b, c]
+	var pools: Array = []
+	for g in 4:
+		pools.append([seed[g], seed[4 + scelta[0][g]], seed[8 + scelta[1][g]], seed[12 + scelta[2][g]]])
+	return pools
 
 
 ## PWA: t16Pool(N,t). Il girone di una squadra (-1 se non c'e').

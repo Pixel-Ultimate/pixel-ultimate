@@ -32,7 +32,7 @@ func _ready() -> void:
 	colonna.add_theme_constant_override("separation", 3)
 	scorri.add_child(colonna)
 	for sezione: Array in SEZIONI:
-		colonna.add_child(_titolo_sezione(str(sezione[0])))
+		colonna.add_child(titolo_sezione(str(sezione[0]), 25, false))
 		for riga: String in sezione[1]:
 			var rientro: MarginContainer = MarginContainer.new()
 			rientro.add_theme_constant_override("margin_left", 14)
@@ -45,20 +45,3 @@ func _ready() -> void:
 		var spazio: Control = Control.new()
 		spazio.custom_minimum_size = Vector2(0, 8)
 		colonna.add_child(spazio)
-
-
-## Il titolo di una sezione: una fascia scura con la barra dorata a sinistra, cosi' si distingue dal testo sotto.
-func _titolo_sezione(testo: String) -> PanelContainer:
-	var p: PanelContainer = PanelContainer.new()
-	var stile: StyleBoxFlat = StyleBoxFlat.new()
-	stile.bg_color = Color("#1a2640")
-	stile.border_color = TemaPixel.ACCENT
-	stile.border_width_left = 6
-	stile.content_margin_left = 12
-	stile.content_margin_right = 10
-	stile.content_margin_top = 3
-	stile.content_margin_bottom = 3
-	p.add_theme_stylebox_override("panel", stile)
-	var l: Label = TemaPixel.etichetta(testo, 25, TemaPixel.ACCENT, true)
-	p.add_child(l)
-	return p

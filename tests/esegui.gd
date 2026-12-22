@@ -25,6 +25,7 @@ func _initialize() -> void:
 func _esegui() -> int:
 	if not _leggi_argomenti():
 		return 2
+	await process_frame   # gli autoload (Impostazioni, Navigazione...) entrano nell'albero col primo fotogramma: senza, un file lanciato da solo non li trovava e falliva
 	var file: Array[String] = []
 	_cerca("res://tests", file)
 	file.sort()

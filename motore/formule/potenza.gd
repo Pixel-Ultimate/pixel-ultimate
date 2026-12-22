@@ -17,7 +17,17 @@ static func mean9(o: Dictionary) -> float:
 
 ## PWA: powerOfVals
 static func power_of_vals(vals: Array) -> float:
-	return power_of_sorted(Js.ordina_stabile(vals, func(x: float, y: float) -> float: return y - x))
+	return power_of_sorted(decrescenti(vals))
+
+
+## I numeri dal piu' grande al piu' piccolo. Sono numeri semplici: due valori uguali non si distinguono, quindi non serve l'ordinamento stabile con il confronto
+## da chiamare a ogni coppia (il mercato e le simulazioni lo fanno decine di migliaia di volte). Ognuno si mette al suo posto in una lista gia' ordinata.
+static func decrescenti(vals: Array) -> Array:
+	var a: PackedFloat64Array = []
+	for v: float in vals:
+		a.insert(a.bsearch(v), v)
+	a.reverse()
+	return Array(a)
 
 
 ## Come power_of_vals, ma con i valori gia' in ordine decrescente: chi li tiene ordinati (il mercato del computer) evita di riordinarli a ogni confronto.
@@ -28,18 +38,20 @@ static func power_of_sorted(ordinati: Array, schierati: bool = false) -> float:
 	# Nella rosa ogni gruppo può sempre richiamare chi lo precede, con il costo di un turno in più.
 	# In partita i 14 posti sono vincolanti. La profondità residua dipende dalle due linee,
 	# senza attribuire minuti a chi non entra o moltiplicare il peso del singolo più debole.
-	var fill: float = maxf(25, a.back() - PW_GAP) if RegolePwa.solo_pwa else 25.0
+	var solo_pwa: bool = RegolePwa.solo_pwa
+	var n: int = a.size()
+	var fill: float = maxf(25, a.back() - PW_GAP) if solo_pwa else 25.0
 	var ultimo: float = fill
 	var totale: float = 0.0
 	var s: float = 0.0
 	var i: int = 0
 	for g in 3:
-		if not RegolePwa.solo_pwa and g > 0:
+		if not solo_pwa and g > 0:
 			fill = maxf(25.0, (totale / 14.0 if schierati and g == 2 else ultimo) - PW_GAP)
 		var t: float = 0.0
 		for k in 7:
-			ultimo = a[i] if i < a.size() else fill
-			if not RegolePwa.solo_pwa and not schierati and g > 0:
+			ultimo = a[i] if i < n else fill
+			if not solo_pwa and not schierati and g > 0:
 				ultimo = maxf(ultimo, fill)
 			t += ultimo
 			i += 1
@@ -50,7 +62,7 @@ static func power_of_sorted(ordinati: Array, schierati: bool = false) -> float:
 
 ## Una voce per posto, compresi i doppi turni già penalizzati. Non rientrano gli esclusi.
 static func forza_linee(valori: Array) -> float:
-	return power_of_sorted(Js.ordina_stabile(valori, func(x: float, y: float) -> float: return y - x), true)
+	return power_of_sorted(decrescenti(valori), true)
 
 
 ## PWA: rosterPower
@@ -58,37 +70,46 @@ static func roster_power(lista: Array) -> float:
 	return power_of_vals(lista.map(func(o: Dictionary) -> float: return mean9(o)))
 
 
-static func _contiene(lista: Array, o: Dictionary) -> bool:   # Array.includes sugli oggetti: per identita', non per contenuto
-	for x in lista:
-		if is_same(x, o):
-			return true
-	return false
-
-
-## PWA: pickSeven. In campo i migliori 3 handler e i migliori 4 cutter; se ne mancano, i migliori rimasti.
+## PWA: pickSeven. In campo i migliori 3 handler e i migliori 4 cutter; se ne mancano, i migliori rimasti. La lista e' di schede (Dictionary) o di giocatori in campo (GiocatoreSim).
 static func pick_seven(lista: Array, ruolo_di: Callable, valore_di: Callable) -> Array:
-	# La rosa non cambia durante la scelta. Calcoliamo l'Overall una volta
-	# per giocatore, anche se compare più volte nei confronti dell'ordinamento.
-	var valutati: Array[Array] = []
-	var handler: Array[Array] = []
-	var cutter: Array[Array] = []
-	for giocatore: Dictionary in lista:
-		var voce: Array = [giocatore, float(valore_di.call(giocatore))]
-		valutati.append(voce)
+	# Ogni Overall si calcola una volta sola. Bastano i primi 3 e i primi 4: si tengono due graduatorie corte invece di ordinare tutta la rosa.
+	var handler: Array = []
+	var handler_v: PackedFloat64Array = []
+	var cutter: Array = []
+	var cutter_v: PackedFloat64Array = []
+	var valori: PackedFloat64Array = []
+	for giocatore: Variant in lista:
+		var v: float = valore_di.call(giocatore)
+		valori.append(v)
 		var ruolo: String = ruolo_di.call(giocatore)
 		if ruolo == "H":
-			handler.append(voce)
+			_in_graduatoria(handler, handler_v, 3, giocatore, v)
 		elif ruolo == "C":
-			cutter.append(voce)
-	var per_valore: Callable = func(a: Array, b: Array) -> float: return b[1] - a[1]
-	var h: Array = Js.ordina_stabile(handler, per_valore).slice(0, 3)
-	var c: Array = Js.ordina_stabile(cutter, per_valore).slice(0, 4)
-	var scelti: Array = (h + c).map(func(voce: Array) -> Dictionary: return voce[0])
-	if scelti.size() < 7:
-		var resto: Array = valutati.filter(func(voce: Array) -> bool: return not _contiene(scelti, voce[0]))
-		for voce: Array in Js.ordina_stabile(resto, per_valore).slice(0, 7 - scelti.size()):
-			scelti.append(voce[0])
+			_in_graduatoria(cutter, cutter_v, 4, giocatore, v)
+	var scelti: Array = handler + cutter
+	var mancano: int = 7 - scelti.size()
+	if mancano > 0:
+		var altri: Array = []
+		var altri_v: PackedFloat64Array = []
+		for i in lista.size():
+			if not Js.contiene(scelti, lista[i]):
+				_in_graduatoria(altri, altri_v, mancano, lista[i], valori[i])
+		scelti.append_array(altri)
 	return scelti
+
+
+## Inserisce chi vale `v` in una graduatoria di al massimo `posti` voci. A parita' resta davanti chi c'era gia' (come un ordinamento stabile).
+static func _in_graduatoria(chi: Array, quanto: PackedFloat64Array, posti: int, giocatore: Variant, v: float) -> void:
+	var i: int = quanto.size()
+	if i == posti and v <= quanto[i - 1]:
+		return
+	while i > 0 and v > quanto[i - 1]:
+		i -= 1
+	chi.insert(i, giocatore)
+	quanto.insert(i, v)
+	if chi.size() > posti:
+		chi.resize(posti)
+		quanto.resize(posti)
 
 
 ## PWA: bestSeven (handler prima, poi cutter)

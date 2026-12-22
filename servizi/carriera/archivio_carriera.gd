@@ -78,7 +78,7 @@ static func _posto(sv: StatoCarriera) -> Array:
 
 ## Apre lo slot. Ritorna {ok, stato, avviso, errore, futuro}: `avviso` dice se si e' dovuta usare una copia.
 static func carica(slot: int) -> Dictionary:
-	var r: Dictionary = Salvataggi.leggi(TIPO, percorso(slot), StatoCarriera.SALVATAGGIO_V, MIGRAZIONI)
+	var r: Dictionary = Salvataggi.leggi(TIPO, percorso(slot), StatoCarriera.SALVATAGGIO_V, MIGRAZIONI, true)
 	if not r["ok"]:
 		return {"ok": false, "stato": null, "avviso": "", "errore": r["errore"], "futuro": r["futuro"]}
 	return _stato_da(r["contenuto"], r["avviso"])
@@ -86,7 +86,7 @@ static func carica(slot: int) -> Dictionary:
 
 ## La carriera com'era prima dell'ultimo salvataggio (PWA: la chiave «-bak» di «Ripristina la copia precedente»). Non scrive nulla: decide chi chiama.
 static func carica_copia(slot: int) -> Dictionary:
-	var r: Dictionary = Salvataggi.leggi_copia(TIPO, percorso(slot), StatoCarriera.SALVATAGGIO_V, MIGRAZIONI)
+	var r: Dictionary = Salvataggi.leggi_copia(TIPO, percorso(slot), StatoCarriera.SALVATAGGIO_V, MIGRAZIONI, 1, true)
 	if not r["ok"]:
 		return {"ok": false, "stato": null, "avviso": "", "errore": r["errore"], "futuro": false}
 	return _stato_da(r["contenuto"], "")
@@ -98,15 +98,15 @@ static func stato_da_file(contenuto: Variant, v: int) -> Dictionary:
 		if not MIGRAZIONI.has(versione):
 			return {"ok": false, "stato": null, "avviso": "", "errore": "Manca la conversione del formato.", "futuro": false}
 		contenuto = (MIGRAZIONI[versione] as Callable).call(contenuto)
-	return _stato_da(contenuto, "")
+	return _stato_da(Js.interi(contenuto), "")
 
 
-static func _stato_da(grezzo: Variant, avviso: String) -> Dictionary:
-	var contenuto: Variant = Js.interi(grezzo)
+## `contenuto`: gia' con i numeri interi e tutto suo (appena letto dal file o appena copiato): diventa lo stato della carriera senza altre copie.
+static func _stato_da(contenuto: Variant, avviso: String) -> Dictionary:
 	if not (contenuto is Dictionary) or not _forma_valida(contenuto):
 		return {"ok": false, "stato": null, "avviso": "", "errore": "Il salvataggio non ha la forma di una carriera.", "futuro": false}
 	_completa_rosa(contenuto)
-	return {"ok": true, "stato": StatoCarriera.da_dizionario(contenuto), "avviso": avviso, "errore": "", "futuro": false}
+	return {"ok": true, "stato": StatoCarriera.da_dizionario(contenuto, true), "avviso": avviso, "errore": "", "futuro": false}
 
 
 ## Le prime versioni di prova salvavano i ragazzi del vivaio e dei provini come semplici voci di rosa (senza ruolo, talento e aspetto): qui si completano,

@@ -18,22 +18,35 @@ const LBL: Dictionary = {"lan": "Lancio", "buc": "Buco", "spa": "Sparo", "pre": 
 const POS_NAME: Dictionary = {"H": "Handler", "C": "Cutter", "D": "Defender"}
 
 
+const _H: Dictionary = ROLE_W["H"]
+const _C: Dictionary = ROLE_W["C"]
+const _D: Dictionary = ROLE_W["D"]
+
+
 ## PWA: rate (02-overall-tratti.js)
+## La somma e' scritta per esteso, nell'ordine di ROLE_W: i pesi sono costanti note alla compilazione e non si scorre il dizionario a ogni giocatore
+## (un mercato d'estate la chiama centinaia di migliaia di volte). Che resti uguale a ROLE_W lo controlla test_overall_veloce.
 static func rate(st: Dictionary, r: String) -> float:
-	var w: Dictionary = ROLE_W[r]
-	var t: float = 0.0
-	for k in w:
-		t += w[k] * st[k]
-	return t
+	match r:
+		"H":
+			return _H["lan"] * st["lan"] + _H["buc"] * st["buc"] + _H["spa"] * st["spa"] + _H["vis"] * st["vis"] + _H["pre"] * st["pre"] + _H["agi"] * st["agi"] + _H["sca"] * st["sca"] + _H["vel"] * st["vel"] + _H["res"] * st["res"] + _H["dif"] * st["dif"] + _H["sal"] * st["sal"] + _H["tuf"] * st["tuf"]
+		"C":
+			return _C["pre"] * st["pre"] + _C["vel"] * st["vel"] + _C["sca"] * st["sca"] + _C["agi"] * st["agi"] + _C["sal"] * st["sal"] + _C["res"] * st["res"] + _C["vis"] * st["vis"] + _C["lan"] * st["lan"] + _C["tuf"] * st["tuf"] + _C["dif"] * st["dif"] + _C["buc"] * st["buc"] + _C["spa"] * st["spa"]
+		"D":
+			return _D["dif"] * st["dif"] + _D["vel"] * st["vel"] + _D["agi"] * st["agi"] + _D["sal"] * st["sal"] + _D["tuf"] * st["tuf"] + _D["sca"] * st["sca"] + _D["res"] * st["res"] + _D["vis"] * st["vis"] + _D["pre"] * st["pre"]
+	push_error("Overall: ruolo sconosciuto: " + r)
+	return 0.0
 
 
 ## PWA: roleR = x.role || x.r || 'C'
 static func role_r(x: Dictionary) -> String:
-	var a: String = str(x.get("role", "")) if x.get("role") != null else ""
-	if not a.is_empty():
-		return a
-	var b: String = str(x.get("r", "")) if x.get("r") != null else ""
-	return b if not b.is_empty() else "C"
+	var a: Variant = x.get("role")
+	if a != null and str(a) != "":
+		return a if a is String else str(a)
+	var b: Variant = x.get("r")
+	if b != null and str(b) != "":
+		return b if b is String else str(b)
+	return "C"
 
 
 ## PWA: posOf = x.pos || (rate D >= rate del ruolo + 2 ? 'D' : ruolo). Ruolo in cui rende di piu'.

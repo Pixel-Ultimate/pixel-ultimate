@@ -10,13 +10,6 @@ const SP_KIND: Dictionary = {
 	"amb": {"n": "Ambizioso", "fix": 0.7, "rw": 2.4, "sh": -2},
 }
 
-## PWA: SP_KIND[k].d. Cosa significa ogni contratto (il testo della scelta).
-const SP_DESCR: Dictionary = {
-	"sic": "Più soldi a ogni partita, bonus piccolo per un obiettivo alla portata.",
-	"bal": "Soldi a partita nella media, bonus per l’obiettivo che la dirigenza si aspetta.",
-	"amb": "Meno soldi a ogni partita, bonus grosso se fai meglio del previsto.",
-}
-
 
 ## PWA: spBase(). Quota base a partita: peso economico del campionato e reputazione.
 static func sp_base(sv: StatoCarriera, ctx: ContestoCarriera) -> float:
