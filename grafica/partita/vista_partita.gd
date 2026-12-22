@@ -185,8 +185,8 @@ func _aggiorna_look() -> void:
 		return
 	# Prepara le sigle col resto della grafica, prima di disegnare campo o duelli.
 	if not solo_scenario:
-		_sigla_mia = IdentitaClub.sigla(g.my_name if Js.vero(g.my_name) else "Blu")
-		_sigla_avversaria = IdentitaClub.sigla(g.opp_name if Js.vero(g.opp_name) else "Rossi")
+		_sigla_mia = IdentitaClub.sigla(g.my_name if Js.vero(g.my_name) else Traduttore.tr_testo("Blu"))
+		_sigla_avversaria = IdentitaClub.sigla(g.opp_name if Js.vero(g.opp_name) else Traduttore.tr_testo("Rossi"))
 	_squadra_look = g.my_name
 	_avversaria_look = g.opp_name
 	_meteo_look = int(g.wx)

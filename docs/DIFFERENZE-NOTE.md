@@ -104,7 +104,7 @@ Nella PWA il livello storico di ogni club («blasone», `SV.hist[nome]`, 08-evol
 
 - **Dove avviene la traduzione**: `docs/ARCHITETTURA.md` e `docs/CONTRATTI.md` prevedono un `Testi.prepara()` (femminile → traduzione → moneta), che non esiste ancora. La traduzione passa dal `TranslationServer` di Godot (`servizi/lingua/traduzione_gioco.gd`), così ogni etichetta e pulsante è tradotto senza cambiare le schermate; le scritte dipinte nel campo passano da `Traduttore.campo`. Nello stesso punto ci sono ora il femminile (`nucleo/femminile.gd`; chi lo accende è la schermata, con `ContestoTesti.dichiara`) e la moneta (un carattere a colori, `assets/fonti/moneta.ttf`). I due documenti non sono stati aggiornati: **da confermare con il proprietario**.
 - **Difetto della PWA non riportato (moneta nelle altre lingue)**: in inglese, francese e tedesco la PWA mette la moneta prima di tradurre, e le frasi con «crediti» restano in tutto o in parte in italiano. L’app traduce prima (ordine di `docs/ARCHITETTURA.md`) e le frasi escono tradotte, con la parola «credits», «crédits»... al posto della moneta. Anche il femminile, nella PWA applicato prima della traduzione, nell’app vale solo in italiano. **Da far confermare al proprietario**.
-- **Scritte dell'app**: `dati/lingue/app.json` contiene le traduzioni delle scritte che la PWA non ha, preparate durante il porting e non ancora rilette da chi parla le lingue. I loro modelli che cominciano con un testo fisso o un numero vengono provati prima di quelli della PWA, gli altri dopo.
+- **Scritte dell'app**: `dati/lingue/app.json` contiene le traduzioni delle scritte che la PWA non ha, preparate durante il porting e rilette il 22/12/2026 (non da madrelingua). I loro modelli che cominciano con un testo fisso o un numero vengono provati prima di quelli della PWA, gli altri dopo.
 - **Righe fitte**: nelle altre lingue alcuni pulsanti hanno il carattere più piccolo (schermata principale, titolo) e qualche colonna è più stretta; in italiano non cambia nulla, salvo la terza colonna della Partita veloce (30 pixel in meno) e l'etichetta «Lingua» nelle Impostazioni.
 - **Diagnostica**: le schermate per le misure sul telefono restano in italiano.
 
@@ -118,7 +118,7 @@ Nella PWA il livello storico di ogni club («blasone», `SV.hist[nome]`, 08-evol
 
 ## Scritte non tradotte nelle finestre della carriera (01/12/2026)
 
-- **Difetto della PWA riportato**: il testo dell'esonero («I conti sono rimasti in rosso…») e la parola «contro» del cartello di presentazione non hanno una traduzione: nelle altre lingue restano in italiano anche sul web. L’app fa lo stesso; da tradurre con una modifica a parte.
+- **Difetto della PWA riportato**: il testo dell'esonero («I conti sono rimasti in rosso…») e la parola «contro» del cartello di presentazione non hanno una traduzione: nelle altre lingue restano in italiano anche sul web. Dal 22/12/2026 l’app li traduce.
 
 ## Impostazioni, «Comandi» (01/12/2026)
 
@@ -452,3 +452,18 @@ Per chi ha 80 o più la formula è identica: le differenze delle prime due righe
 ## Funzioni della PWA tolte perché mai usate (22/12/2026)
 
 `hasT`, `simInjuries`, `spTxt`, `adultPot`, `starsOf`, `teamMoodKey`, `utHeroSub` erano state portate ma nessuna parte del gioco le chiamava (alcune solo il loro test di parità). Se servissero, il riferimento è in `legacy-pwa/` e i valori campione restano in `tests/riferimenti/`. Tolti anche `Js.urshift`, `FiltroNomi.accettabile`, `SuiteMotore.numero_passi`/`nome_passo`, `Ombre16.PS_FAR`/`PS_NEAR` e `RiquadroAllenatore`.
+
+## Traduzioni rilette e spagnolo (22/12/2026)
+
+Solo testi: gioco, salvataggi e scritte italiane non cambiano (tranne i due casi in fondo). I dizionari della PWA (`dati/json/lingua_*.json`) restano com'erano; con `RegolePwa.solo_pwa` i test di parità usano ancora solo quelli e il traduttore originale.
+
+- **Correzioni** in `dati/lingue/en.json`, `fr.json`, `de.json`: ogni voce prende il posto di quella della PWA. Parole fisse uguali ovunque (per esempio francese «assists» e «blocks», tedesco «Blocks» e «reguläre Saison», inglese «Point 1» nella barra della partita e non «Goal 1»).
+- **Spagnolo**: la PWA non lo ha. `dati/lingue/es.json` contiene tutte le sue scritte, `app.json` ha una quarta colonna. Privacy, cancellazione e assistenza aprono le pagine spagnole del sito. I numeri d'ordine si scrivono «2.°» e non «2.º», perché nel carattere del gioco «º» è disegnato come una «o».
+- **Una frase alla volta** (`Traduttore._a_frasi`): un messaggio composto da più frasi, se il dizionario non lo conosce intero, si divide e si traduce frase per frase. Un modello non può più prendersi due frasi in un solo segnaposto.
+- **Modello tolto**: «G{0} di {1}» (giornata) trasformava ogni frase che comincia per G («Giocatori di…»). Nell'app vale solo con i numeri. Una traduzione vuota in `dati/lingue/<lingua>.json` toglie un modello della PWA.
+- **Francese**: lo spazio prima di «: ; ! ?» e dentro le virgolette è quello che non va a capo.
+- **Numeri d'ordine** (`Traduttore.ORDINALI`): «1st, 2nd, 3rd, 4th» in inglese (la PWA scriveva «place 1»), «1re place» e «1er» in francese, «1.er puesto» in spagnolo.
+- **Nomi «Blu» e «Rossi»**: nella partita veloce sono tradotti anche nel punteggio, nella pausa, a fine partita e dipinti nelle mete.
+- **Italiano corretto**: «Siete campionesse d'Italia!» nella lega Women e «Siete campioni d'Italia Mixed!» nel Mixed; «Resta 1 lavoro individuale» al singolare.
+- **Costo**: caricare una lingua richiede circa 3-8 ms in più, una volta sola; una scritta nuova costa come prima (circa 0,3 ms) e poi resta in memoria. In italiano nessuna differenza.
+- **Prove**: `test_scritte_rilette`, `test_sigle_dell_app` e `test_messaggi_composti` in `tests/parita/test_lingue.gd`, `test_messaggi_carriera`, `test_impaginazione` in cinque lingue.

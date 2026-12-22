@@ -2,7 +2,7 @@ extends Collaudo
 ## Le durate dette dal manuale (Tutorial, Guida, Primi passi) sono quelle vere del gioco: Durata.METE (5, 7 o 9 mete). Prima la prima lezione parlava di 11 e 15.
 
 ## Frasi che nominano durate che il gioco non offre piu' (11 e 15 mete, i nomi vecchi dei livelli).
-const VECCHIE: Array[String] = ["11 o 15", "Competitiva 11", "Lunga 15", "Arcade 7", "(11 mete", "(15 mete", "Arcade (7", "o Lunga (15)"]
+const VECCHIE: Array[String] = ["11 o 15", "su 11", "su 15", "Competitiva 11", "Lunga 15", "Arcade 7", "(11 mete", "(15 mete", "Arcade (7", "o Lunga (15)"]
 
 
 func area() -> String:

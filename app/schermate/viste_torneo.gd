@@ -40,7 +40,7 @@ static func info(col: Container, testo: String) -> void:
 
 ## PWA: usRow/usHead. «Squadra e forza», giocate, vinte, perse, differenza mete. `colori` ha il colore della zona per posizione (INK: nessuna zona).
 static func tabella(sv: StatoCarriera, nomi: Array, tab: Dictionary, colori: Array) -> Control:
-	var g: TabellaClassifica = TabellaClassifica.new(["Squadra e forza", Traduttore.sigla("G"), Traduttore.sigla("V"), Traduttore.sigla("S"), "Diff"])
+	var g: TabellaClassifica = TabellaClassifica.new(["Squadra e forza", Traduttore.sigla_giocate(), Traduttore.sigla("V"), Traduttore.sigla("S"), "Diff"])
 	for i in nomi.size():
 		var n: String = nomi[i]
 		var t: Dictionary = tab[n]
@@ -276,7 +276,7 @@ static func conference(sv: StatoCarriera, c: String) -> Control:
 	if not storie.is_empty():
 		titolo(col, "Dal campionato")
 		for x in storie.slice(0, 6):
-			col.add_child(riga_esito(str(x["txt"]), "S%d·G%d" % [int(x["s"]), int(x["r"])]))
+			col.add_child(riga_esito(str(x["txt"]), Traduttore.stagione_e_giornata(int(x["s"]), int(x["r"]))))
 	return col
 
 

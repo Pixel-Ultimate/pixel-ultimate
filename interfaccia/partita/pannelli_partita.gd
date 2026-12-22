@@ -136,7 +136,7 @@ func _riga(col: Container, bottoni: Array) -> HBoxContainer:
 
 func _punteggio() -> String:
 	var g: StatoPartita = _g()
-	return "%s %d – %d %s" % [str(g.my_name) if Js.vero(g.my_name) else "Blu", int(g.score[0]), int(g.score[1]), str(g.opp_name) if Js.vero(g.opp_name) else "Rossi"]
+	return "%s %d – %d %s" % [str(g.my_name) if Js.vero(g.my_name) else Traduttore.tr_testo("Blu"), int(g.score[0]), int(g.score[1]), str(g.opp_name) if Js.vero(g.opp_name) else Traduttore.tr_testo("Rossi")]
 
 
 # ---------------------------------------------------------------- pausa

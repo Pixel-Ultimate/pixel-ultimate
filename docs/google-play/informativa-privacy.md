@@ -4,7 +4,7 @@
 
 **Ultimo aggiornamento:** [data]
 
-Pixel Ultimate è un gioco di Ultimate Frisbee per Android e iOS, in italiano, inglese, francese e tedesco. Chi lo gestisce ("noi") è [nome o ragione sociale del titolare], contattabile a [indirizzo email di contatto].
+Pixel Ultimate è un gioco di Ultimate Frisbee per Android e iOS, in italiano, inglese, francese, tedesco e spagnolo. Chi lo gestisce ("noi") è [nome o ragione sociale del titolare], contattabile a [indirizzo email di contatto].
 
 ## In breve
 

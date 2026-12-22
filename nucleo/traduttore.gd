@@ -1,11 +1,18 @@
 class_name Traduttore
 extends RefCounted
 ## La traduzione dei testi: il gioco e' scritto in italiano, le altre lingue sostituiscono la scritta intera con quella del dizionario; le frasi con numeri o nomi sono modelli con {0}, {1}...
-## Se una scritta non c'e' resta l'italiano. Logica pura: i dizionari li carica il servizio (servizi/lingua/). PWA: 20-ui/30-lingua.js (lgTr, lgPats, lgC, lgSigla).
+## Una scritta di piu' frasi che il dizionario non conosce intera si traduce frase per frase. Se non c'e' resta l'italiano. Logica pura: i dizionari li carica il servizio (servizi/lingua/). PWA: 20-ui/30-lingua.js (lgTr, lgPats, lgC, lgSigla).
 
-const LINGUE: Array = [["it", "Italiano"], ["en", "English"], ["fr", "Français"], ["de", "Deutsch"]]
-const SIGLE: Dictionary = {"en": {"G": "MD", "V": "W", "S": "L"}, "fr": {"G": "J", "V": "V", "S": "D"}, "de": {"G": "ST", "V": "S", "S": "N"}}
+const LINGUE: Array = [["it", "Italiano"], ["en", "English"], ["fr", "Français"], ["de", "Deutsch"], ["es", "Español"]]
+const SIGLE: Dictionary = {"en": {"G": "MD", "V": "W", "S": "L"},
+		"fr": {"G": "J", "V": "V", "S": "D"}, "de": {"G": "ST", "V": "S", "S": "N"},
+		"es": {"G": "J", "V": "V", "S": "D"}}
 const MEMORIA_MAX: int = 4000
+const VIRGOLETTE: Dictionary = {"en": ["“", "”"], "fr": ["«\u00a0", "\u00a0»"], "de": ["„", "“"], "es": ["«", "»"]}
+## I numeri d'ordine: il dizionario scrive «{0}th place», «{0}e place», «{0}.° puesto»; con 1, 2 e 3 (e in spagnolo con 1 e 3 davanti al nome) la forma e' un'altra. In tedesco si scrive «Platz 1».
+const ORDINALI: Dictionary = {"en": [["(?<!1)1th\\b", "1st"], ["(?<!1)2th\\b", "2nd"], ["(?<!1)3th\\b", "3rd"]],
+		"fr": [["(?<!\\d)1e(?= (place|journée|saison)\\b)|(?<=\\bla )1e\\b", "1re"], ["(?<!\\d)1e\\b", "1er"]],
+		"es": [["(?<!1)([13])\\.° (?=puesto|partido)", "$1.er "]]}
 
 static var lingua: String = "it"
 static var _testi: Dictionary = {}
@@ -15,8 +22,11 @@ static var _memoria: Dictionary = {}
 static var _memoria_campo: Dictionary = {}
 static var _spazi: RegEx = null
 static var _lettere: RegEx = null
+static var _resto: RegEx = null
 static var _segnaposto: RegEx = null
 static var _numeri: RegEx = null
+static var _frasi: RegEx = null
+static var _ordinali: Dictionary[String, Array] = {}   # ORDINALI con le espressioni compilate
 
 
 ## Cambia lingua: `testi` {italiano: traduzione} e `modelli` [[italiano con {0}, traduzione]] (per l'italiano, vuoti).
@@ -34,8 +44,21 @@ static func _prepara_regex() -> void:
 		return
 	_spazi = RegEx.create_from_string("[\\s\\x{00A0}]+")
 	_lettere = RegEx.create_from_string("[A-Za-z\\x{00C0}-\\x{00FF}]{2,}")
+	_resto = RegEx.create_from_string("[.!?] \\{[#^=]?\\d+\\}$")
 	_segnaposto = RegEx.create_from_string("\\{([#^=]?)(\\d+)\\}")
 	_numeri = RegEx.create_from_string("[A-Z]{2,}")
+	# la fine di una frase: il punto dopo una parola (non dopo un'iniziale, «M. Rossi») o il segno delle gemme, e poi l'inizio di un'altra
+	var parola: String = "[\\w\\x{00C0}-\\x{00FF}]"
+	_frasi = RegEx.create_from_string("(?<=%s%s[.!?…]|[0-9%%°ª)»][.!?…]|%s[!?]|Serie [A-Z]\\.| ◆)[ \\x{00A0}]+(?!Liga\\b)(?=[A-Z\\x{00C0}-\\x{00DE}0-9+−«])" % [parola, parola, parola])
+
+	for codice: String in ORDINALI:
+		_ordinali[codice] = ORDINALI[codice].map(func(o: Array) -> Array: return [RegEx.create_from_string(o[0]), o[1]])
+
+
+static func _con_ordinali(s: String) -> String:
+	for o: Array in _ordinali.get(lingua, []):
+		s = (o[0] as RegEx).sub(s, o[1], true)
+	return s
 
 
 static func _letterale(s: String) -> String:
@@ -70,7 +93,7 @@ static func _modelli_pronti() -> Array:
 		if coda.length() > lit.length():
 			lit = coda
 		sorgente += _letterale(coda) + "$"
-		_preparati.append({"sorgente": sorgente, "rx": null, "n": numeri, "tipi": tipi, "to": str(coppia[1]), "lit": lit})
+		_preparati.append({"sorgente": sorgente, "rx": null, "n": numeri, "tipi": tipi, "to": str(coppia[1]), "lit": lit, "resto": _resto.search(modello) != null, "parole": _lettere.search(modello) != null})
 	return _preparati
 
 
@@ -109,13 +132,47 @@ static func _traduci(s: String) -> String:
 	var coda: String = s.substr(fine)
 	if _testi.has(t):
 		return testa + str(_testi[t]) + coda
+	var frasi: Array = [] if RegolePwa.solo_pwa else _frasi.search_all(t)   # la PWA non le divide: la' ogni pezzo e' un nodo per conto suo
+	var out: String = _da_modello(t, not frasi.is_empty())
+	if out == "" and not frasi.is_empty():
+		out = _a_frasi(t, frasi)
+		if out == "":
+			out = _da_modello(t, false)
+	if out == "" and not RegolePwa.solo_pwa and t.begins_with("«") and t.ends_with("»") and t.count("«") == 1:
+		var detto: String = t.substr(1, t.length() - 2)
+		var tradotto: String = tr_testo(detto)
+		if tradotto != detto:
+			var segni: Array = VIRGOLETTE.get(lingua, ["«", "»"])
+			out = segni[0] + tradotto + segni[1]
+	return testa + out + coda if out != "" else s
+
+
+## La scritta divisa in frasi, tradotte una per una: i messaggi della carriera sono pezzi attaccati («Giornata 3 di 13 conclusa: ... Prossima: ... Derby vinto: ...»). "" se non ne conosce nessuna.
+static func _a_frasi(t: String, tagli: Array) -> String:
+	var out: String = ""
+	var da: int = 0
+	var cambiata: bool = false
+	for i in tagli.size() + 1:
+		var fine: int = tagli[i].get_start() if i < tagli.size() else t.length()
+		var frase: String = t.substr(da, fine - da)
+		var tradotta: String = tr_testo(frase)
+		cambiata = cambiata or tradotta != frase
+		out += tradotta
+		if i < tagli.size():
+			out += tagli[i].get_string()
+			da = tagli[i].get_end()
+	return out if cambiata else ""
+
+
+## La traduzione dal primo modello che va bene, "" se non ce n'e'. `piu_frasi`: non vanno bene quelli che si prenderebbero piu' frasi in un pezzo solo.
+static func _da_modello(t: String, piu_frasi: bool) -> String:
 	for p in _modelli_pronti():
 		if p["lit"] != "" and not t.contains(p["lit"]):
 			continue
 		if p["rx"] == null:
 			p["rx"] = RegEx.create_from_string(p["sorgente"])
 		var m: RegExMatch = (p["rx"] as RegEx).search(t)
-		if m == null:
+		if m == null or (piu_frasi and _mangia_frasi(m, p["resto"])):
 			continue
 		var valori: Dictionary = {}
 		for i in (p["n"] as Array).size():
@@ -132,8 +189,21 @@ static func _traduci(s: String) -> String:
 			var k: int = int(h.get_string(2))
 			out += to.substr(da, h.get_start() - da) + (str(valori[k]) if valori.has(k) else h.get_string())
 			da = h.get_end()
-		return testa + out + to.substr(da) + coda
-	return s
+		out += to.substr(da)
+		if RegolePwa.solo_pwa:
+			return out
+		if out != t or p["parole"]:   # «{0} · {1}» con i due pezzi sconosciuti non traduce niente: si prova il modello dopo
+			return _con_ordinali(out)
+	return ""
+
+
+## Un pezzo variabile ha preso piu' frasi. Va bene solo l'ultimo, se il modello e' fatto apposta («Finale persa contro {0}. {1}», `resto`) o se il dizionario lo conosce intero; «Stagione {0}» si mangerebbe tutto il messaggio.
+static func _mangia_frasi(m: RegExMatch, resto: bool) -> bool:
+	var ultimo: int = m.get_group_count()
+	for i in range(1, ultimo + 1):
+		if _frasi.search(m.get_string(i)) != null and not (i == ultimo and (resto or esatto(m.get_string(i)))):
+			return true
+	return false
 
 
 static func _spazio(c: String) -> bool:
@@ -157,6 +227,21 @@ static func campo(s: String) -> String:
 		_memoria_campo.clear()
 	_memoria_campo[s] = v
 	return v
+
+
+## L'intestazione della colonna «giocate» nelle classifiche. In italiano e' la stessa G della giornata; nelle altre lingue no, e con sigla("G") la colonna diceva «MD» o «ST».
+static func sigla_giocate() -> String:
+	return str({"en": "GP", "fr": "J", "de": "Sp", "es": "PJ"}.get(lingua, "G"))
+
+
+## «S1·G3»: stagione e giornata in breve.
+static func stagione_e_giornata(stagione: int, giornata: int) -> String:
+	return "%s%d·%s%d" % [sigla_stagione(), stagione, sigla("G"), giornata]
+
+
+## La S di stagione (e non quella di sconfitta): cambia solo in spagnolo, «temporada».
+static func sigla_stagione() -> String:
+	return "T" if lingua == "es" else "S"
 
 
 ## PWA: lgSigla(k). Sigle di una lettera scritte da sole (G = giornata, V = vinta, S = sconfitta).

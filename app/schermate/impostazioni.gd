@@ -334,7 +334,7 @@ func _lingua(dove: VBoxContainer) -> void:
 	var r: HBoxContainer = HBoxContainer.new()
 	r.add_theme_constant_override("separation", 8)
 	dove.add_child(r)
-	var bandiere: Dictionary = {"it": "IT", "en": "UK", "fr": "FR", "de": "DE"}
+	var bandiere: Dictionary = {"it": "IT", "en": "UK", "fr": "FR", "de": "DE", "es": "ES"}
 	for l in Traduttore.LINGUE:
 		var codice: String = l[0]
 		var qui: bool = codice == str(_imp.ottieni("lingua"))

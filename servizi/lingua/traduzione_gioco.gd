@@ -9,6 +9,8 @@ const MONETA: String = ""
 static var _insufficienti: RegEx = null
 static var _crediti: RegEx = null
 static var _decimali: RegEx = null
+static var _due_punti: RegEx = null
+static var _segni_doppi: RegEx = null
 
 
 func _get_message(sorgente: StringName, _contesto: StringName) -> StringName:
@@ -16,16 +18,26 @@ func _get_message(sorgente: StringName, _contesto: StringName) -> StringName:
 	if Traduttore.lingua == "it":
 		# nelle altre lingue si parte dal testo del gioco: in traduzione il femminile non c'e'
 		return StringName(moneta(Femminile.adatta(s) if ContestoTesti.donne() else s))
-	return StringName(decimali(moneta(_traduci(fondi(s)))))   # «Fondi insufficienti» prima di tradurre: il dizionario conosce quella (come nella PWA)
+	return StringName(spazi_francesi(decimali(moneta(_traduci(fondi(s))))))   # «Fondi insufficienti» prima di tradurre: il dizionario conosce quella (come nella PWA)
 
 
-## Il gioco scrive i decimali con la virgola («3,5»): in francese e tedesco va bene, in inglese serve il punto. Gli elenchi hanno uno spazio dopo la virgola e non si toccano.
+## Il gioco scrive i decimali con la virgola («3,5»): in francese, tedesco e spagnolo va bene, in inglese serve il punto. Gli elenchi hanno uno spazio dopo la virgola e non si toccano.
 static func decimali(s: String) -> String:
 	if Traduttore.lingua != "en" or not s.contains(","):
 		return s
 	if _decimali == null:
 		_decimali = RegEx.create_from_string("(\\d),(\\d)")
 	return _decimali.sub(s, "$1.$2", true)
+
+
+## In francese «:», «;», «!», «?» e le virgolette vogliono uno spazio che non va mai a capo. Nei dizionari a volte e' uno spazio normale e nei messaggi composti («Demi-finale: Zero Gravity») manca.
+static func spazi_francesi(s: String) -> String:
+	if Traduttore.lingua != "fr":
+		return s
+	if _due_punti == null:
+		_due_punti = RegEx.create_from_string("(?<=[\\w%°)»\\x{00C0}-\\x{00FF}])(?=[:;] )")
+		_segni_doppi = RegEx.create_from_string(" (?=[:;!?»])|(?<=«) ")
+	return _segni_doppi.sub(_due_punti.sub(s, "\u00a0", true), "\u00a0", true)
 
 
 static func _traduci(s: String) -> String:

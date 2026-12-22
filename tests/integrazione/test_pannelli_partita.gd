@@ -210,10 +210,21 @@ func test_avvisi_e_guida() -> void:
 	ok("la guida distingue abbandono online e offline", guida.contains("prima della meta decisiva") and guida.contains("Offline il risultato non viene registrato") and guida.contains("<b>Eventi</b>") and not guida.contains("sconfitta a tavolino"))
 	ok("le lezioni non attribuiscono sconfitte offline", lezioni.contains("partite offline") and not lezioni.contains("sconfitta a tavolino"))
 	var lingua: String = Traduttore.lingua
-	for codice in ["en", "fr", "de"]:
+	for codice in ServizioLingua.COLONNE:
 		ServizioLingua.applica(codice)
 		var avviso: String = Traduttore.tr_testo("L’abbandono conta come sconfitta. Perderai 16 punti in classifica.")
 		ok("avviso e azioni distinti in " + codice, not avviso.contains("sconfitta") and avviso.contains("16") and Traduttore.tr_testo("Abbandona") != Traduttore.tr_testo("Annulla") and Traduttore.tr_testo("Riprova salvataggio") != "Riprova salvataggio", avviso)
+	ServizioLingua.applica(lingua)
+
+
+## In cima a un riquadro che scorre l'accento di una maiuscola usciva dalla riga e veniva tagliato («TACTICAS», «DEFAITE»).
+func test_accenti_nei_titoli() -> void:
+	var lingua: String = Traduttore.lingua
+	for caso in [["it", "Schemi", false], ["es", "Schemi", true], ["fr", "Sconfitta", true], ["de", "Sconfitta", false]]:
+		ServizioLingua.applica(caso[0])
+		var l: Label = TemaPixel.titolo_in_cima(caso[1], 20)
+		ok("%s: «%s» %s" % [caso[0], caso[1], "ha lo spazio per l'accento" if caso[2] else "resta com'era"], (l.get_theme_stylebox("normal").content_margin_top > 0.0) == caso[2])
+		l.free()
 	ServizioLingua.applica(lingua)
 
 

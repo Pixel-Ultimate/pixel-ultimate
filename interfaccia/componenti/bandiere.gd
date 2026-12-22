@@ -1,7 +1,7 @@
 class_name Bandiere
 extends RefCounted
 ## Le bandiere disegnate dietro le schede dei campionati, con il velo scuro che tiene leggibili le scritte bianche (PWA: 10-css/23-bandiere-campionati.css).
-## Gli id sono quelli dei campionati: le divisioni femminili e Mixed hanno la bandiera del loro paese.
+## Gli id sono quelli dei campionati: le divisioni femminili e Mixed hanno la bandiera del loro paese. «ES» serve solo alla scelta della lingua (nel gioco non c'e' un campionato spagnolo).
 
 const VELO: Color = Color(20 / 255.0, 30 / 255.0, 46 / 255.0, 0.6)
 const BIANCO: Color = Color("#f4f5f0")
@@ -31,6 +31,9 @@ static func disegna(ci: CanvasItem, r: Rect2, lega: String, velo: bool = true) -
 		var colori: Array = [Color("#111111"), Color("#dd0000"), Color("#ffce00")]
 		for i in 3:
 			ci.draw_rect(Rect2(r.position.x, r.position.y + banda * i, r.size.x, banda), colori[i])
+	elif p == "ES":   # la striscia gialla e' alta il doppio delle rosse
+		ci.draw_rect(r, Color("#aa151b"))
+		ci.draw_rect(Rect2(r.position.x, r.position.y + r.size.y * 0.25, r.size.x, r.size.y * 0.5), Color("#f1bf00"))
 	elif p == "US":
 		var striscia: float = r.size.y / 13.0
 		for i in 13:

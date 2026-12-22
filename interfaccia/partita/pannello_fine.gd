@@ -20,11 +20,11 @@ static func costruisci(p: PannelliPartita) -> void:
 		return
 	var largo: float = minf(520.0, p.get_viewport_rect().size.x - 28.0)
 	var col: VBoxContainer = p._apri("", "", largo)
-	var t: Label = TemaPixel.titolo(titolo, 20)
+	var t: Label = TemaPixel.titolo_in_cima(titolo, 20)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(t)
-	var mio: String = str(g.my_name) if Js.vero(g.my_name) else "Blu"
-	var loro: String = str(g.opp_name) if Js.vero(g.opp_name) else "Rossi"
+	var mio: String = str(g.my_name) if Js.vero(g.my_name) else Traduttore.tr_testo("Blu")
+	var loro: String = str(g.opp_name) if Js.vero(g.opp_name) else Traduttore.tr_testo("Rossi")
 	col.add_child(_tabellone(mio, loro, int(g.score[0]), int(g.score[1])))
 	var cont: Button = TemaPixel.pulsante("Continua", "go")
 	cont.pressed.connect(p.esci_dalla_partita.emit)
@@ -49,7 +49,7 @@ static func _carriera(p: PannelliPartita, g: StatoPartita, fin: Dictionary, tito
 	col.add_theme_constant_override("separation", 5)
 	var testa := HBoxContainer.new()
 	col.add_child(testa)
-	var esito := TemaPixel.titolo(titolo, 16)
+	var esito := TemaPixel.titolo_in_cima(titolo, 16)
 	esito.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	esito.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	testa.add_child(esito)

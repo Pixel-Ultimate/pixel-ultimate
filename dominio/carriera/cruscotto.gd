@@ -256,7 +256,7 @@ static func da_fare(sv: StatoCarriera) -> Array:
 	if scarichi.size() >= 2:
 		L.append(["warn", "%d giocatori scarichi: un recupero li rimette in forma" % scarichi.size(), "train"])
 	if AllenamentiCarriera.train_open(sv) and (not Js.vero(sv.d.get("tTeam")) or restano > 0):
-		L.append(["warn", "Allenamento della settimana da fare" if not Js.vero(sv.d.get("tTeam")) else "Restano %d lavori individuali" % restano, "train"])
+		L.append(["warn", "Allenamento della settimana da fare" if not Js.vero(sv.d.get("tTeam")) else ("Resta 1 lavoro individuale" if restano == 1 and not RegolePwa.solo_pwa else "Restano %d lavori individuali" % restano), "train"])
 	if Consigli.mercato_nuovo(sv):
 		L.append(["ok", "Il mercato si è rinnovato", "market"])
 	if posta > 0:

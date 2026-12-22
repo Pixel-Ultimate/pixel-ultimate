@@ -345,7 +345,7 @@ static func sviluppo(sv: StatoCarriera, p: Dictionary, indirizzo: Callable) -> A
 	if not notizie.is_empty():
 		var avvisi: VBoxContainer = _pannello(pagina, "Ultime notizie")
 		for a in notizie:
-			avvisi.add_child(RapportoGiocatore.riga("S%d·G%d %s" % [int(a.get("s", 0)), int(a.get("r", 0)), _t(Posta.al_short(a))], TemaPixel.MUTE))
+			avvisi.add_child(RapportoGiocatore.riga("%s %s" % [Traduttore.stagione_e_giornata(int(a.get("s", 0)), int(a.get("r", 0))), _t(Posta.al_short(a))], TemaPixel.MUTE))
 	return [pagina]
 
 
@@ -386,7 +386,7 @@ static func _premi(p: Dictionary) -> Array:
 		out.append(r)
 	var premi: Array = p.get("aw", []) if p.get("aw") is Array else []
 	if not premi.is_empty():
-		out.append(RapportoGiocatore.riga("%s: %s" % [_t("Premi"), ", ".join(premi.map(func(a: Dictionary) -> String: return "%s (S%d)" % [_t(str(a.get("k", ""))), int(a.get("s", 0))]))], TemaPixel.ACCENT))
+		out.append(RapportoGiocatore.riga("%s: %s" % [_t("Premi"), ", ".join(premi.map(func(a: Dictionary) -> String: return "%s (%s%d)" % [_t(str(a.get("k", ""))), Traduttore.sigla_stagione(), int(a.get("s", 0))]))], TemaPixel.ACCENT))
 	if out.is_empty():
 		out.append(TemaPixel.etichetta("Ancora nessun premio o titolo.", 16, TemaPixel.MUTE))
 	return out
@@ -406,7 +406,7 @@ static func _storico(p: Dictionary) -> Array:
 	var massimo: int = ora
 	for x in h:
 		var v: int = int(x[1])
-		r.add_child(TemaPixel.etichetta("S%d %d" % [int(x[0]), v], 16, TemaPixel.GOOD if v > prima else (TemaPixel.BAD_TESTO if v < prima else TemaPixel.INK)))
+		r.add_child(TemaPixel.etichetta("%s%d %d" % [Traduttore.sigla_stagione(), int(x[0]), v], 16, TemaPixel.GOOD if v > prima else (TemaPixel.BAD_TESTO if v < prima else TemaPixel.INK)))
 		massimo = maxi(massimo, v)
 		prima = v
 	r.add_child(TemaPixel.etichetta("ora %d" % ora, 16, TemaPixel.GOOD if ora > prima else (TemaPixel.BAD_TESTO if ora < prima else TemaPixel.ACCENT)))

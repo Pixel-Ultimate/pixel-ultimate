@@ -1,7 +1,7 @@
 extends Collaudo
 ## L'impaginazione di ogni schermata dell'app su cinque risoluzioni a schermo largo (telefono piccolo, telefono 16:9, telefono lungo, tablet 4:3, computer): ogni scena in `app/schermate/` e il titolo si disegnano in
 ## una finestra di quella misura e la loro misura minima ci sta (niente contenuti tagliati fuori dallo schermo; le liste lunghe stanno in aree che scorrono). Con i margini sicuri di un telefono con notch
-## (`Layout`) lo spazio utile cala: la prova ripete le misure col notch. Sullo schermo piu' piccolo si ripete anche in inglese, tedesco e francese (le ultime due hanno le scritte piu' lunghe); in italiano si provano anche le misure di telefoni e tablet veri (`RISOLUZIONI_DISPOSITIVI`). Le schermate nuove entrano da sole: il test cerca tutte le scene della cartella, quindi non c'e' un elenco da aggiornare.
+## (`Layout`) lo spazio utile cala: la prova ripete le misure col notch. Sullo schermo piu' piccolo si ripete anche nelle altre lingue (tedesco, francese e spagnolo hanno le scritte piu' lunghe); in italiano si provano anche le misure di telefoni e tablet veri (`RISOLUZIONI_DISPOSITIVI`). Le schermate nuove entrano da sole: il test cerca tutte le scene della cartella, quindi non c'e' un elenco da aggiornare.
 
 
 ## Misure di telefoni e tablet veri (in punti, orizzontale), in piu' a `Layout.RISOLUZIONI`: iPhone SE, iPhone 12/13 mini e 14/15, Pixel, iPhone Pro Max, iPad Air e Pro, schermo Full HD. Solo in italiano.
@@ -76,8 +76,8 @@ func test_impaginazione() -> void:
 	SchermataCarrieraAllenatore.apri_nuova("BFD La Fotta Offence", false)
 	var male: Array[String] = []
 	var provate: int = 0
-	# in italiano tutte le misure; in inglese, tedesco e francese (le scritte piu' lunghe) quelle dello schermo piu' piccolo e del piu' grande
-	for lingua in ["it", "en", "de", "fr"]:
+	# in italiano tutte le misure; nelle altre lingue (tedesco, francese e spagnolo hanno le scritte piu' lunghe) quelle dello schermo piu' piccolo e del piu' grande
+	for lingua in ["it", "en", "de", "fr", "es"]:
 		ServizioLingua.applica(lingua)
 		for notch in [false, true]:
 			Layout.forzati = {"left": 48, "top": 0, "right": 48, "bottom": 20} if notch else {}
@@ -116,7 +116,7 @@ func test_impaginazione() -> void:
 					await albero.process_frame
 	ServizioLingua.applica("it")
 	Layout.forzati = {}
-	ok("%d impaginazioni (scena x risoluzione x notch, anche in inglese, tedesco e francese, e sulle misure dei dispositivi veri): ogni schermata ci sta" % provate, male.is_empty(), "; ".join(male.slice(0, 8)) + (" … (%d in tutto)" % male.size() if male.size() > 8 else ""))
+	ok("%d impaginazioni (scena x risoluzione x notch, anche in inglese, tedesco, francese e spagnolo, e sulle misure dei dispositivi veri): ogni schermata ci sta" % provate, male.is_empty(), "; ".join(male.slice(0, 8)) + (" … (%d in tutto)" % male.size() if male.size() > 8 else ""))
 	CarrieraApp.chiudi()
 	for s in range(1, ArchivioCarriera.SLOT + 1):
 		ArchivioCarriera.elimina(s)

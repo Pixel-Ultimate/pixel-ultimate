@@ -1,9 +1,9 @@
 extends Collaudo
-## I messaggi che la Carriera scrive davvero (Posta, notizie di mercato, premi): in inglese, francese e tedesco nessuno deve restare in italiano, intero o a meta'.
+## I messaggi che la Carriera scrive davvero (Posta, notizie di mercato, premi): nelle altre lingue nessuno deve restare in italiano, intero o a meta'.
 ## Piu' il consiglio dell'analista prima del derby, che nasce aprendo la schermata Partita.
 
-const LINGUE: Array[String] = ["en", "fr", "de"]
-## Parole che in un messaggio tradotto non possono comparire (non stanno nei nomi dei club ne' dei giocatori del campione).
+const LINGUE: Array[String] = ServizioLingua.COLONNE
+## Parole che in un messaggio tradotto non possono comparire (non stanno nei nomi dei club ne' dei giocatori del campione). «Firma» e' anche spagnolo.
 const ITALIANO: String = "(?i)\\b(della|delle|degli|gli|che|sono|squadra|squadre|partita|partite|stagione|giornata|giocatori|mete|anni|lascia|lasciano|contro|dalla|nella|alla|crediti|rosa|firma|rivale|posto|posti|hanno|altri|senza|acquisti|scambi|svincolati|più)\\b"
 
 
@@ -29,9 +29,9 @@ func _raccogli(dove: Variant, in_qui: Dictionary) -> void:
 
 func _non_tradotti(testi: Dictionary) -> Array[String]:
 	var male: Array[String] = []
-	var italiano: RegEx = RegEx.create_from_string(ITALIANO)
 	var prima: String = Traduttore.lingua
 	for l in LINGUE:
+		var italiano: RegEx = RegEx.create_from_string(ITALIANO.replace("firma|", "") if l == "es" else ITALIANO)
 		ServizioLingua.applica(l)
 		for t: String in testi:
 			var suo: String = Traduttore.tr_testo(t)
@@ -90,7 +90,7 @@ func test_messaggi_tradotti() -> void:
 	var male: Array[String] = _non_tradotti(testi)
 	male.append_array(_nomi_tradotti("Conti: «%s» Grandi: «%s»" % Litigi.FRASI_CRITICO, ["Conti", "Grandi"]))
 	male.append_array(_nomi_tradotti("Coach Conti", ["Conti"]))
-	ok("%d messaggi della Carriera tradotti in tre lingue, con i nomi lasciati come sono" % testi.size(), male.is_empty(), "%d: %s" % [male.size(), " | ".join(male.slice(0, 4))])
+	ok("%d messaggi della Carriera tradotti in tutte le lingue, con i nomi lasciati come sono" % testi.size(), male.is_empty(), "%d: %s" % [male.size(), " | ".join(male.slice(0, 4))])
 
 
 func test_consiglio_dell_analista() -> void:

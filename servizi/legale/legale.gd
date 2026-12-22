@@ -11,9 +11,9 @@ const URL_SUPPORTO: String = SITO + "/support/index.html"
 const GIORNI_CANCELLAZIONE: int = 30
 
 
-## Le lingue del sito oltre all'inglese (indirizzo senza lingua): ci sono l'italiano (/it/) e lo spagnolo (/es/). Il gioco non ha lo spagnolo,
-## quindi solo l'italiano porta alla sua versione; inglese, francese e tedesco aprono la pagina inglese.
-const LINGUE_SITO: Array[String] = ["it"]
+## Le lingue del sito oltre all'inglese (indirizzo senza lingua): ci sono l'italiano (/it/) e lo spagnolo (/es/).
+## Francese e tedesco aprono la pagina inglese.
+const LINGUE_SITO: Array[String] = ["it", "es"]
 
 
 ## L'indirizzo di una pagina del sito nella lingua del gioco (`lingua` come «it» o «it_IT»). Gli indirizzi fuori dal sito restano come sono.

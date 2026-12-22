@@ -217,4 +217,4 @@ func draw_banner(g: StatoPartita, dt: float, pal: Dictionary, last_fl: Variant) 
 
 ## PWA: teamAbbr(n) = clubAbbr: la sigla del club.
 static func _abbr(nome: Variant, predefinito: String) -> String:
-	return IdentitaClub.sigla(nome if Js.vero(nome) else predefinito)
+	return IdentitaClub.sigla(nome if Js.vero(nome) else Traduttore.tr_testo(predefinito))

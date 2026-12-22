@@ -35,6 +35,7 @@ func test_pagine_nella_lingua_del_gioco() -> void:
 	uguale("in italiano si apre la pagina italiana", Legale.SITO + "/it/privacy/index.html", Legale.nella_lingua(Legale.URL_PRIVACY, "it"))
 	uguale("anche con la regione (it_IT)", Legale.SITO + "/it/delete-account/index.html", Legale.nella_lingua(Legale.URL_CANCELLAZIONE, "it_IT"))
 	uguale("assistenza in italiano", Legale.SITO + "/it/support/index.html", Legale.nella_lingua(Legale.URL_SUPPORTO, "it"))
+	uguale("in spagnolo si apre la pagina spagnola", Legale.SITO + "/es/privacy/index.html", Legale.nella_lingua(Legale.URL_PRIVACY, "es"))
 	for lingua in ["en", "fr", "de", ""]:
 		uguale("in «%s» si apre la pagina inglese (il sito non ha questa lingua)" % lingua, Legale.URL_PRIVACY, Legale.nella_lingua(Legale.URL_PRIVACY, lingua))
 	uguale("un indirizzo fuori dal sito non cambia", "https://creativecommons.org/licenses/by-sa/4.0/", Legale.nella_lingua("https://creativecommons.org/licenses/by-sa/4.0/", "it"))

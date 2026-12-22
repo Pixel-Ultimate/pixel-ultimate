@@ -61,7 +61,7 @@ func test_schermata() -> void:
 
 
 func test_traduzioni_complete() -> void:
-	for lingua in ["en", "fr", "de"]:
+	for lingua in ServizioLingua.COLONNE:
 		ServizioLingua.applica(lingua)
 		for sezione: Array in SchermataCrediti.SEZIONI:
 			var voci: Array = [sezione[0]] + sezione[1]
