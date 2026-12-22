@@ -274,9 +274,13 @@ func pull_tocco() -> bool:
 		pm["ph"] = 1
 		pm["t0"] = float(g.tick) + 0.2
 		pm["off"] = s.rng.intervallo(0.0, 2.0)
-		s.ganci.emetti("sfx", ["tick", 2 if pm["c"] > IaLanciatore.PULL_TH else 1])
+		var troppa: bool = pm["c"] > IaLanciatore.PULL_TH
+		if not RegolePwa.solo_pwa:   # nell'app la potenza e' troppa quando il disco, con questo vento, uscirebbe dal fondo
+			var fine: float = g.puller.x + s.ia_lanc.pull_volo(0, pm["c"], 0.0 if dir_of(0) > 0 else PI).x
+			troppa = fine < 0.0 or fine > Campo.FIELD_L
+		s.ganci.emetti("sfx", ["tick", 2 if troppa else 1])
 		s.ganci.emetti("vibe", [10])
-		if pm["c"] > IaLanciatore.PULL_TH:
+		if troppa:
 			s.ganci.emetti("sfx", ["warn"])
 		return true
 	var c: float = pm["c"]

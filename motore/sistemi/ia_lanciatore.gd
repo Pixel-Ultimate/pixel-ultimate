@@ -26,10 +26,16 @@ const PULL_SW: float = 0.42
 ## (k > 0) o dei ricevitori (k < 0) per PULL_EDGE_T secondi, thr punti in piu' (o in meno) ai lanci di chi riceve.
 const PULL_EDGE_T: float = 6.0
 const PULL_OOB_GAIN: float = 6.0
-## Solo nell'app (docs/DIFFERENZE-NOTE.md): il tempo in aria del pull per qualita' (brick, corto, buon pull, gran pull) e quanto conta la bravura di chi lo tira
-## (per punto di bravura sopra o sotto 60). Piu' tempo in aria = difensori piu' vicini quando il disco arriva: un buon pull da' un vantaggio vero.
-const PULL_ARIA: Array = [0.95, 1.0, 1.15, 1.3]
-const PULL_ARIA_BRAVURA: float = 0.002
+## Solo nell'app (docs/DIFFERENZE-NOTE.md, «Volo del pull»): l'errore sta nelle condizioni di lancio (velocita' in frazione, angoli in gradi), non nel punto d'arrivo.
+## [errore fisso, errore per punto di bravura sotto 100], moltiplicati per PULL_ERR_UMANO (e la difficolta') o PULL_ERR_IA. PULL_ERR_MAX: oltre questi scarti non si va.
+const PULL_ERR_VEL: Array = [0.009, 0.0006]
+const PULL_ERR_ANG: Array = [0.5, 0.035]
+const PULL_ERR_UMANO: Array = [2.3, 2.2]
+const PULL_ERR_IA: Array = [1.3, 1.3]
+const PULL_ERR_MAX: float = 2.2
+const PULL_AIM_APP: Array = [8.0, 0.35]   # l'IA mira a 8 m dentro la meta, 0,35 m in meno per ogni m/s di vento a favore
+const PULL_ARIA_BRAVURA: float = 0.002    # chi e' piu' bravo tiene il disco piu' in aria: per punto di bravura sopra o sotto 60
+const PULL_LATO_APP: float = 0.5          # il disco si raccoglie dove cade, fino a mezzo metro dalla linea laterale (PWA 3 m)
 const PULL_EDGE: Array = [{"stall": 0.0, "cut": 0.6, "k": -0.05, "thr": 6.0}, {"stall": 0.0, "cut": 0.8, "k": -0.03, "thr": 3.5}, {"stall": 1.5, "cut": 1.15, "k": 0.03, "thr": -3.0}, {"stall": 3.0, "cut": 1.7, "k": 0.07, "thr": -12.0}]
 
 
@@ -288,32 +294,81 @@ func pull_angle(team: int, ang: float) -> float:
 
 
 ## PWA: pullPlan(p,team,charge,ang). La distanza cresce con la carica fino alla tacca (78 m: dentro la meta avversaria); oltre il disco va ancora piu' lungo e il controllo cala.
-## Nell'app (non con solo_pwa) il vento e il meteo agiscono cosi': lo spostamento cresce col tempo di volo, il vento allarga l'errore un po' meno (PULL_WK_ERR),
-## pioggia e neve lo allargano come per i lanci (WX_SIG), e il vento contrario sposta in avanti la tacca (per compensarlo si carica di piu' senza entrare nella zona dove il controllo cala).
-## "hw": metri di vento contrario sul punto d'arrivo (0 se il vento aiuta o e' laterale): do_pull ne smorza l'errore di distanza in eccesso.
+## Solo per il confronto con la PWA: nell'app il disco vola davvero (pull_volo).
 func pull_plan(p: GiocatoreSim, team: int, charge: float, ang: float) -> Dictionary:
 	var c: float = clampf(charge, 0.0, 1.0)
 	var over: float = clampf((c - PULL_TH) / (1.0 - PULL_TH), 0.0, 1.0)
 	var w: Dictionary = g.wind
-	var dist: float = 20.0 + 58.0 * minf(c, PULL_TH) / PULL_TH + 7.0 * over
-	var a: float = pull_angle(team, ang)
 	var skill: float = pull_skill(p)
-	if RegolePwa.solo_pwa:
-		var wk: float = 1.0 + 0.15 * w["lv"]   # il vento sposta il punto d'arrivo e rende il pull un po' meno preciso
-		return {"c": c, "over": over, "dist": dist, "a": a, "wx": w["x"] * Vento.PULL_WK, "wy": w["y"] * Vento.PULL_WK, "hw": 0.0,
-			"sa": (0.6 + (100.0 - skill) * 0.06) * (1.0 + 2.2 * over * over) * wk * PULL_ERR * PI / 180.0,
-			"sd": (0.7 + (100.0 - skill) * 0.09) * (1.0 + 2.0 * over) * wk * PULL_ERR}
-	var volo: float = (1.8 + dist / 40.0) / PULL_SPEED   # secondi in aria, come in do_pull senza tempo_in_aria
-	var wf: float = clampf(volo / Vento.PULL_T_RIF, Vento.PULL_WF_MIN, Vento.PULL_WF_MAX)
-	var wx: float = w["x"] * Vento.PULL_WK * wf
-	var wy: float = w["y"] * Vento.PULL_WK * wf
-	var hw: float = maxf(0.0, -(wx * MathJs.cos(a) + wy * MathJs.sin(a)))
-	var th: float = minf(0.99, PULL_TH + hw * PULL_TH / 58.0)   # 58 m = la distanza che separa carica 0 e tacca: 1 m in piu' sposta la tacca di PULL_TH / 58
-	var over_err: float = clampf((c - th) / (1.0 - th), 0.0, 1.0)
-	var wk_err: float = (1.0 + Vento.PULL_WK_ERR * w["lv"]) * Vento.WX_SIG[int(g.wx)]
-	return {"c": c, "over": over, "dist": dist, "a": a, "wx": wx, "wy": wy, "hw": hw,
-		"sa": (0.6 + (100.0 - skill) * 0.06) * (1.0 + 2.2 * over_err * over_err) * wk_err * PULL_ERR * PI / 180.0,
-		"sd": (0.7 + (100.0 - skill) * 0.09) * (1.0 + 2.0 * over_err) * wk_err * PULL_ERR}
+	var wk: float = 1.0 + 0.15 * w["lv"]   # il vento sposta il punto d'arrivo e rende il pull un po' meno preciso
+	return {"c": c, "over": over, "dist": 20.0 + 58.0 * minf(c, PULL_TH) / PULL_TH + 7.0 * over, "a": pull_angle(team, ang),
+		"wx": w["x"] * Vento.PULL_WK, "wy": w["y"] * Vento.PULL_WK,
+		"sa": (0.6 + (100.0 - skill) * 0.06) * (1.0 + 2.2 * over * over) * wk * PULL_ERR * PI / 180.0,
+		"sd": (0.7 + (100.0 - skill) * 0.09) * (1.0 + 2.0 * over) * wk * PULL_ERR}
+
+
+## Solo nell'app: dove cade e quanto vola (secondi veri) il pull con questa carica e questa direzione, vento compreso e senza errore: (x, y, secondi) dal lanciatore.
+## `punti` (PackedVector3Array) riceve la traiettoria. La usano l'anteprima, le barre e la mira dell'IA.
+func pull_volo(team: int, carica: float, ang: float, punti: Variant = null) -> Vector3:
+	return VoloPull.vola(VoloPull.velocita(carica), pull_angle(team, ang), g.wind["x"], g.wind["y"], 0.0, 0.0, punti)
+
+
+## Un errore normale che non supera PULL_ERR_MAX volte la sua misura: nessuno sbaglia un pull di 40 metri.
+func _errore_pull() -> float:
+	var n: float = s.rng.normale()
+	while absf(n) > PULL_ERR_MAX:
+		n = s.rng.normale()
+	return n
+
+
+## Il pull della PWA: punto d'arrivo piu' errore, volo in linea retta.
+func _lancio_pwa(p: GiocatoreSim, pt: int, charge: float, ang: float, hum: Variant) -> Dictionary:
+	var hk: float = hum[0] if hum != null else 1.0
+	var hd: float = hum[1] if hum != null else 0.0
+	var ha: float = hum[2] * PI / 180.0 if hum != null else 0.0
+	var pp: Dictionary = pull_plan(p, pt, charge, ang)
+	var dist: float = pp["dist"] + s.rng.normale() * (pp["sd"] * hk + hd)
+	var a: float = pp["a"] + s.rng.normale() * (pp["sa"] * hk + ha)
+	var tx: float = p.x + MathJs.cos(a) * dist + pp["wx"]
+	var ty: float = p.y + MathJs.sin(a) * dist + pp["wy"]
+	var dl: float = MathJs.hypot(tx - p.x, ty - p.y)
+	return {"tx": tx, "ty": ty, "T": (1.8 + dl / 40.0) / PULL_SPEED, "H": clampf(dl * 0.16, 5.0, 12.0)}
+
+
+## Il pull dell'app: l'errore cambia velocita', direzione, salita e inclinazione, poi il disco vola nell'aria. La velocita' non supera quella di un braccio a tutta forza:
+## per questo contro un vento medio o forte il disco non puo' arrivare oltre il fondo.
+func _lancio_volo(p: GiocatoreSim, pt: int, charge: float, ang: float, hum: Variant) -> Dictionary:
+	var livello: float = hum[0] / PULL_HUM[0] if hum != null else 1.0
+	var k: Array = PULL_ERR_UMANO if hum != null else PULL_ERR_IA
+	var manca: float = 100.0 - pull_skill(p)
+	var meteo: float = Vento.WX_SIG[int(g.wx)] * livello
+	var ev: float = (PULL_ERR_VEL[0] + manca * PULL_ERR_VEL[1]) * k[0] * meteo
+	var ea: float = (PULL_ERR_ANG[0] + manca * PULL_ERR_ANG[1]) * k[1] * meteo * PI / 180.0
+	var v: float = minf(VoloPull.V_MAX, VoloPull.velocita(charge) * (1.0 + _errore_pull() * ev))
+	var a: float = pull_angle(pt, ang) + _errore_pull() * ea
+	var punti := PackedVector3Array()
+	var fine: Vector3 = VoloPull.vola(v, a, g.wind["x"], g.wind["y"], _errore_pull() * ea * 0.8, _errore_pull() * ea * 0.8, punti)
+	return {"tx": p.x + fine.x, "ty": p.y + fine.y, "T": fine.z / VoloPull.RITMO * (1.0 + (pull_skill(p) - 60.0) * PULL_ARIA_BRAVURA), "H": 0.0, "punti": punti, "durata": fine.z}
+
+
+## Il punto in cui il pull ha lasciato il campo.
+func _uscita_pull(p: GiocatoreSim, l: Dictionary) -> Dictionary:
+	if l.has("punti"):   # l'ultimo punto della traiettoria sopra il campo
+		var punti: PackedVector3Array = l["punti"]
+		for i in range(punti.size() - 1, 0, -1):
+			var q: Dictionary = {"x": p.x + punti[i].x, "y": p.y + punti[i].y}
+			if s.prese.in_field(q):
+				return q
+		return {"x": p.x, "y": p.y}
+	var lo: float = 0.0
+	var hi: float = 1.0
+	for i in 16:
+		var m: float = (lo + hi) / 2.0
+		if s.prese.in_field({"x": lerpf(p.x, l["tx"], m), "y": lerpf(p.y, l["ty"], m)}):
+			lo = m
+		else:
+			hi = m
+	return {"x": lerpf(p.x, l["tx"], lo), "y": lerpf(p.y, l["ty"], lo)}
 
 
 ## PWA: pullQuality(oob,spot,rec,h). 3 gran pull, 2 buon pull, 1 corto, 0 brick (fuori o cortissimo). h: pull di chi gioca (zona verde piu' stretta).
@@ -334,41 +389,25 @@ func pull_quality(oob: bool, spot: Dictionary, rec: int, h: bool) -> int:
 
 ## PWA: doPull(charge,ang,hum). hum = PULL_HUM per il pull di chi gioca; senza (null), solo l'errore della bravura (IA, prove).
 func do_pull(charge: float, ang: float, hum: Variant = null) -> void:
-	var hk: float = hum[0] if hum != null else 1.0
-	var hd: float = hum[1] if hum != null else 0.0
-	var ha: float = hum[2] * PI / 180.0 if hum != null else 0.0
 	var pt: int = int(g.pull_team)
 	var p: GiocatoreSim = g.puller
 	var rec: int = g.poss
-	var pp: Dictionary = pull_plan(p, pt, charge, ang)
-	var err_d: float = s.rng.normale() * (pp["sd"] * hk + hd)
-	if err_d > 0.0 and pp["hw"] > 0.0:
-		err_d /= 1.0 + Vento.PULL_CONTRO * pp["hw"]   # col vento contrario il disco non va oltre il previsto
-	var dist: float = pp["dist"] + err_d
-	var a: float = pp["a"] + s.rng.normale() * (pp["sa"] * hk + ha)
-	var tx: float = p.x + MathJs.cos(a) * dist + pp["wx"]
-	var ty: float = p.y + MathJs.sin(a) * dist + pp["wy"]
-	var dl: float = MathJs.hypot(tx - p.x, ty - p.y)
+	var l: Dictionary = _lancio_pwa(p, pt, charge, ang, hum) if RegolePwa.solo_pwa else _lancio_volo(p, pt, charge, ang, hum)
+	var tx: float = l["tx"]
+	var ty: float = l["ty"]
 	var oob: bool = tx < 0.0 or tx > FIELD_L or ty < 0.0 or ty > FIELD_W
 	var spot: Dictionary
 	var dr: float = dir_of(rec)
 	var hx: float = EZ if dr > 0.0 else FIELD_L - EZ
 	var bk: bool = false
 	if oob:   # pull fuori senza che nessuno lo tocchi: chi riceve sceglie il brick (al centro, a 18 m dalla sua linea di meta) o il punto della zona centrale piu' vicino a dove e' uscito
-		var lo: float = 0.0
-		var hi: float = 1.0
-		for i in 16:
-			var m: float = (lo + hi) / 2.0
-			if s.prese.in_field({"x": lerpf(p.x, tx, m), "y": lerpf(p.y, ty, m)}):
-				lo = m
-			else:
-				hi = m
-		var ex: Dictionary = s.prese.out_restart({"x": lerpf(p.x, tx, lo), "y": lerpf(p.y, ty, lo)})
+		var ex: Dictionary = s.prese.out_restart(_uscita_pull(p, l))
 		var br: Dictionary = {"x": hx + dr * 18.0, "y": MID}
 		bk = (ex["x"] - br["x"]) * dr < PULL_OOB_GAIN
 		spot = br if bk else ex
 	else:
-		spot = {"x": clampf(tx, 1.0, FIELD_L - 1.0), "y": clampf(ty, 3.0, FIELD_W - 3.0)}   # il pull si prende dove cade, anche dentro la meta
+		var lato: float = 3.0 if RegolePwa.solo_pwa else PULL_LATO_APP
+		spot = {"x": clampf(tx, 1.0, FIELD_L - 1.0), "y": clampf(ty, lato, FIELD_W - lato)}   # il pull si prende dove cade, anche dentro la meta
 	var atk: Array = t[rec]
 	for q in atk + t[pt]:
 		q.fl = null
@@ -378,9 +417,11 @@ func do_pull(charge: float, ang: float, hum: Variant = null) -> void:
 	var catcher: GiocatoreSim = ord[0]
 	catcher.fl = {"x": spot["x"], "y": spot["y"]}
 	var q: int = pull_quality(oob, spot, rec, hum != null)
-	var aria: float = 1.0 if RegolePwa.solo_pwa else tempo_in_aria(q, p)
-	g.pull = {"thrower": p, "sx": p.x, "sy": p.y, "tx": tx, "ty": ty, "t": 0.0, "T": (1.8 + dl / 40.0) / PULL_SPEED * aria, "H": clampf(dl * 0.16, 5.0, 12.0) * aria, "team": pt, "oob": oob, "bk": bk,
+	g.pull = {"thrower": p, "sx": p.x, "sy": p.y, "tx": tx, "ty": ty, "t": 0.0, "T": l["T"], "H": l["H"], "team": pt, "oob": oob, "bk": bk,
 		"landed": false, "spot": spot, "catcher": catcher, "lt": 0.0, "q": q}
+	if l.has("punti"):
+		g.pull["punti"] = l["punti"]
+		g.pull["durata"] = l["durata"]
 	g.ref = {"x": spot["x"], "y": spot["y"]}
 	g.puller = null
 	g.mode = "play"
@@ -389,13 +430,11 @@ func do_pull(charge: float, ang: float, hum: Variant = null) -> void:
 	s.ganci.emetti("sfx", ["pull"])
 
 
-## Solo nell'app: quanto il pull resta in aria rispetto alla PWA, per la sua qualita' e la bravura di chi lo tira.
-func tempo_in_aria(q: int, p: GiocatoreSim) -> float:
-	return float(PULL_ARIA[clampi(q, 0, PULL_ARIA.size() - 1)]) * (1.0 + (pull_skill(p) - 60.0) * PULL_ARIA_BRAVURA)
-
-
 ## PWA: aiPull(). L'IA mira al centro della zona verde e al centro del campo, ma sbaglia come sbaglierebbe una persona.
 func ai_pull() -> void:
+	if not RegolePwa.solo_pwa:
+		_ai_pull_volo()
+		return
 	var p: GiocatoreSim = g.puller
 	var d: float = dir_of(int(g.pull_team))
 	var w: Dictionary = g.wind
@@ -406,3 +445,31 @@ func ai_pull() -> void:
 	var arg1: float = clampf(c0 + s.rng.normale() * (0.06 + (100.0 - ps) * 0.0021), 0.35, 0.99)
 	var arg2: float = (0.0 if d > 0.0 else PI) + rel0 + s.rng.normale() * (0.08 + (100.0 - p.s.lan) * 0.0023)
 	do_pull(arg1, arg2)
+
+
+## Solo nell'app: l'IA cerca la carica e la direzione che portano il disco dove vuole, leggendo il vento tanto meglio quanto e' brava. Poi sbaglia come una persona.
+func _ai_pull_volo() -> void:
+	var p: GiocatoreSim = g.puller
+	var pt: int = int(g.pull_team)
+	var d: float = dir_of(pt)
+	var ps: float = pull_skill(p)
+	var legge: float = clampf(0.55 + ps * 0.004, 0.6, 0.95)
+	var wx: float = g.wind["x"] * legge
+	var wy: float = g.wind["y"] * legge
+	var fwd: float = 0.0 if d > 0.0 else PI
+	var meta: float = FIELD_L - EZ if d > 0.0 else EZ
+	var serve: float = absf(meta - p.x) + PULL_AIM_APP[0] - PULL_AIM_APP[1] * clampf(wx * d, 0.0, 6.5)
+	var lo: float = 0.45
+	var hi: float = 1.0
+	var c: float = 0.8
+	var rel: float = 0.0
+	for i in 6:   # la distanza cresce sempre con la carica: sei dimezzamenti bastano (meno di un metro)
+		c = (lo + hi) / 2.0
+		var f: Vector3 = VoloPull.vola(VoloPull.velocita(c), fwd + rel, wx, wy)
+		rel -= MathJs.atan2(f.y, f.x * d) * d * 0.8   # toglie la deriva laterale un po' per volta
+		if f.x * d < serve:
+			lo = c
+		else:
+			hi = c
+	var carica: float = clampf(c + s.rng.normale() * (0.035 + (100.0 - ps) * 0.0016), 0.35, 1.0)
+	do_pull(carica, fwd + rel + s.rng.normale() * (0.05 + (100.0 - p.s.lan) * 0.0018))
