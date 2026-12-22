@@ -153,6 +153,9 @@ static func _aggiungi_club(n: Variant) -> void:
 		var age: int = int(o.get("age", 0)) if int(o.get("age", 0)) != 0 else 24
 		var c: Dictionary = {"n": o["n"], "full": full, "label": o["label"] if Js.vero(o.get("label")) else o["n"], "sur": o.get("sur"), "gen": false, "r": r, "age": age, "tl": 99, "tf": 99, "tv": 99,
 				"s": (o["s"] as Dictionary).duplicate(), "trait": o.get("trait"), "pos": o.get("pos"), "up": 0, "cl": n, "f": Js.vero(o.get("f"))}
+		if not RegolePwa.solo_pwa and n == Italia.FOTTA_DEFENSE and full == Italia.CRISAFULLI:
+			c["s"] = StatisticheDaOverall.ut_stats("D", 98, Rng.da_testo("utcat|" + full))
+			c["trait"] = Tratti.trait_for(full, c["s"], r)
 		c["ovr"] = Overall.ovr(c)
 		if not RegolePwa.solo_pwa:   # differenza voluta (docs/DIFFERENZE-NOTE.md); le prove di parita' la spengono
 			_alza_al_minimo(c)

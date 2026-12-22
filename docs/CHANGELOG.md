@@ -5,6 +5,8 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Liam Crisafulli** entra nella rosa di BFD La Fotta Defense con Overall 88. In Ultimate Team la sua carta Leggenda ha Overall 98.
+
 - **Il pull vola davvero nell'aria.** Il vento frena, spinge o curva il disco durante il volo. Contro un vento medio o forte il pull non può più uscire dal fondo, con qualsiasi giocatore, difficoltà e meteo. Con il vento forte a favore si rischia di più, ma si resta quasi sempre in campo. L'arco dell'anteprima è il volo vero e la zona rossa della potenza c'è solo quando il disco uscirebbe. L'avversaria tiene conto del vento. Il disco si raccoglie dove cade; se esce lo si vede cadere fuori, poi si riparte dal segno. Chi è più bravo tiene ancora il pull più in aria.
 - **Nuova animazione del titolo.** Il giocatore prende il disco in tuffo, si rialza e lancia di rovescio. Il disco torna sotto il logo. I pulsanti sono subito attivi e con «Riduci animazioni» si vede direttamente il finale.
 - **Difesa Torneo.** Anticipa dura 0,30 s, corregge leggermente la direzione in base a Difesa e Scatto e intercetta con 22 cm di portata in più. Il cerchio del tuffo compare solo a ridosso del contatto previsto.
