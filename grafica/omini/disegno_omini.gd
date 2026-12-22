@@ -879,32 +879,6 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			if Js.vero(q.fake): (nodi[q] as NodoOmino).queue_free(); nodi.erase(q); an.erase(q)
 
 
-## Puntatore sopra il nome. Le righe centrali del triangolo bianco lasciano visibile il campo.
-func _triangolo_difesa(g: StatoPartita, q: GiocatoreSim, attivo: bool, appena_cambiato: bool) -> void:
-	if q == null or not _visibili.has(q):
-		return
-	var pos: Vector2 = movimento.posizione(q)
-	var x: int = cam.sxw(pos.x)
-	var costume: int = AspettoSkin.altezza(uni[q.t].get("skin", "")) if not uni.is_empty() else 0
-	var punta: int = cam.syw(pos.y) - _ri(PH * EroiAspetto.scala(g, q)) - costume - EroiAspetto.sopra(g, q) - (4 if dv_attivo(g, q) else 0) - 12
-	var r: int = 9 if appena_cambiato else (7 if attivo else 8)
-	var y: int = maxi(1, punta - r)
-	var colore: String = "#ffe338" if attivo else "#ffffff"
-	for i in range(r + 1):
-		var w := r - i
-		if not attivo and i >= 3 and w >= 3:
-			p.px(x - w, y + i, 3, 1, Pittore.OUT)
-			p.px(x + w - 2, y + i, 3, 1, Pittore.OUT)
-		else:
-			p.px(x - w, y + i, 2 * w + 1, 1, Pittore.OUT)
-		if i > 0 and w >= 2:
-			if attivo or i == 1:
-				p.px(x - w + 1, y + i, 2 * w - 1, 1, colore)
-			else:
-				p.px(x - w + 1, y + i, 1, 1, colore)
-				p.px(x + w - 1, y + i, 1, 1, colore)
-
-
 ## La fine di drawPlayers: i nomi di chi conta e l'etichetta dello stall sopra chi ha il disco (sopra tutti i giocatori).
 func disegna_nomi(s: MatchSim, _ing: Dictionary) -> void:
 	var g: StatoPartita = s.g
@@ -916,8 +890,8 @@ func disegna_nomi(s: MatchSim, _ing: Dictionary) -> void:
 		var pos: Vector2 = movimento.posizione(q)
 		p.ptext(q.name, cam.sxw(pos.x), cam.syw(pos.y) - _ri(PH * EroiAspetto.scala(g, q)) - sopra_costume - 10 - (4 if dv_attivo(g, q) else 0) - EroiAspetto.sopra(g, q), {"letterale": true, "f": "t", "c": pal["gold"] if oro else ("#ffffff" if q.t == 0 else "#ffd9d9")})
 	if _guidato != null:
-		_triangolo_difesa(g, _prossimo, false, false)
-		_triangolo_difesa(g, _guidato, true, s.ia_def.cambio_recente())
+		TriangoliDifesa.disegna(self, g, _prossimo, false, false)
+		TriangoliDifesa.disegna(self, g, _guidato, true, s.ia_def.cambio_recente())
 	# etichetta della situazione sopra chi ha il disco (stall da 6 e ultimo lancio)
 	var hh: GiocatoreSim = g.holder
 	if hh != null and g.flight == null and g.mode == "play":
