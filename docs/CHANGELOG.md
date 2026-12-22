@@ -5,6 +5,8 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Cambia in Eventi.** Il triangolo giallo pieno indica il difensore controllato e si ingrandisce brevemente al cambio. Il triangolo bianco vuoto mostra il prossimo difensore. Le stelle delle serie restano visibili sul prato.
+
 - **Eventi** sostituisce Torneo nel menu. Gli amministratori possono giocare incontri singoli con le opzioni di Partita veloce e la difesa Anticipa. I vecchi tabelloni restano salvati.
 
 - **Nuova animazione del titolo.** Il giocatore prende il disco in tuffo, si rialza e lancia di rovescio. Il disco torna sotto il logo. I pulsanti sono subito attivi e con «Riduci animazioni» si vede direttamente il finale.

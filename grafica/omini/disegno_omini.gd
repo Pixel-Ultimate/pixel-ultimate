@@ -24,6 +24,8 @@ var disc_scr: Vector2 = Vector2(-99, -99)
 var contenitore: Node2D
 var nodi: Dictionary = {}
 var _nomi: Array = []
+var _guidato: GiocatoreSim
+var _prossimo: GiocatoreSim
 var _visibili: Dictionary = {}
 var _registro: RegistroDisegno = RegistroDisegno.new()
 var _pittore_posa: Pittore = Pittore.new(_registro)
@@ -190,12 +192,7 @@ func _disegna_posa(q: GiocatoreSim, x: int, y: int, dvp: float, ddir: int, ghost
 		p.pring(x, y, 9 + pu, 3, pal["gold"], 1)
 	elif tipo_anello == 3 or tipo_anello == 4:
 		p.pring(x, y, 9, 3, "#ff8a5c" if tipo_anello == 4 else "#ffffff", 1, 2)   # arancione: marca in anticipo
-	if tipo_anello == 5:
-		p.parrow(x, y - PH - 14, 1, Pittore.OUT, 6)
-		p.parrow(x, y - PH - 13, 1, "#ffda41", 4)
 	if (an & 8) != 0:   # il difensore che stai guidando
-		if tipo_anello == 6:
-			p.pring(x, y, 13, 6, "#66efff", 2)
 		var pc: int = 1 if (an & 16) != 0 else 0
 		p.pring(x, y, 10 + pc, 4, Pittore.OUT, 3)
 		p.pring(x, y, 10 + pc, 4, pal["sky"], 1)
@@ -715,9 +712,8 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			ap["arm_t0"] = 0.5
 	_nomi.clear()
 	_visibili.clear()
-	var prossimo: GiocatoreSim = null
-	if in_difesa and g.opt.get("difesa_torneo", false) and g.ctrl != null and not s.ia_def.recupero_anticipo():
-		prossimo = s.ia_def.prossimo_difensore()
+	_guidato = g.ctrl if in_difesa and g.opt.get("difesa_torneo", false) and not in_replay else null
+	_prossimo = s.ia_def.prossimo_difensore() if _guidato != null and not s.ia_def.recupero_anticipo() else null
 	var profondita: int = 0
 	for q in tutti:
 		var a: Dictionary = _a(q)
@@ -792,12 +788,10 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			an = 1 + (1 if sin(_tick * 6.0) > 0.0 else 0)
 		elif q == g.marker and g.holder != null:
 			an = 3 + int(g.dmode[q.t])
-		if q == g.ctrl and in_difesa:
-			if g.opt.get("difesa_torneo", false) and s.ia_def.cambio_recente():
-				an = 6
+		if q == _guidato or q == _prossimo:
+			an = 0   # I triangoli sono disegnati sopra i nomi, fuori dalla cache delle pose.
+		elif q == g.ctrl and in_difesa and not g.opt.get("difesa_torneo", false):
 			an |= 8 | (16 if sin(_tick * 8.0) > 0.0 else 0)
-		elif q == prossimo:
-			an = 5
 		var en: int = 0
 		if g.mode == "play" and g.in_match and not dva and not ghost:
 			if q.t == 0 and q.st < 62.0:
@@ -885,6 +879,32 @@ func disegna_giocatori(s: MatchSim, dt: float, look: Dictionary, ing: Dictionary
 			if Js.vero(q.fake): (nodi[q] as NodoOmino).queue_free(); nodi.erase(q); an.erase(q)
 
 
+## Puntatore sopra il nome. Le righe centrali del triangolo bianco lasciano visibile il campo.
+func _triangolo_difesa(g: StatoPartita, q: GiocatoreSim, attivo: bool, appena_cambiato: bool) -> void:
+	if q == null or not _visibili.has(q):
+		return
+	var pos: Vector2 = movimento.posizione(q)
+	var x: int = cam.sxw(pos.x)
+	var costume: int = AspettoSkin.altezza(uni[q.t].get("skin", "")) if not uni.is_empty() else 0
+	var punta: int = cam.syw(pos.y) - _ri(PH * EroiAspetto.scala(g, q)) - costume - EroiAspetto.sopra(g, q) - (4 if dv_attivo(g, q) else 0) - 12
+	var r: int = 9 if appena_cambiato else (7 if attivo else 8)
+	var y: int = maxi(1, punta - r)
+	var colore: String = "#ffe338" if attivo else "#ffffff"
+	for i in range(r + 1):
+		var w := r - i
+		if not attivo and i >= 3 and w >= 3:
+			p.px(x - w, y + i, 3, 1, Pittore.OUT)
+			p.px(x + w - 2, y + i, 3, 1, Pittore.OUT)
+		else:
+			p.px(x - w, y + i, 2 * w + 1, 1, Pittore.OUT)
+		if i > 0 and w >= 2:
+			if attivo or i == 1:
+				p.px(x - w + 1, y + i, 2 * w - 1, 1, colore)
+			else:
+				p.px(x - w + 1, y + i, 1, 1, colore)
+				p.px(x + w - 1, y + i, 1, 1, colore)
+
+
 ## La fine di drawPlayers: i nomi di chi conta e l'etichetta dello stall sopra chi ha il disco (sopra tutti i giocatori).
 func disegna_nomi(s: MatchSim, _ing: Dictionary) -> void:
 	var g: StatoPartita = s.g
@@ -895,6 +915,9 @@ func disegna_nomi(s: MatchSim, _ing: Dictionary) -> void:
 		var sopra_costume: int = AspettoSkin.altezza(uni[q.t].get("skin", "")) if not uni.is_empty() else 0
 		var pos: Vector2 = movimento.posizione(q)
 		p.ptext(q.name, cam.sxw(pos.x), cam.syw(pos.y) - _ri(PH * EroiAspetto.scala(g, q)) - sopra_costume - 10 - (4 if dv_attivo(g, q) else 0) - EroiAspetto.sopra(g, q), {"letterale": true, "f": "t", "c": pal["gold"] if oro else ("#ffffff" if q.t == 0 else "#ffd9d9")})
+	if _guidato != null:
+		_triangolo_difesa(g, _prossimo, false, false)
+		_triangolo_difesa(g, _guidato, true, s.ia_def.cambio_recente())
 	# etichetta della situazione sopra chi ha il disco (stall da 6 e ultimo lancio)
 	var hh: GiocatoreSim = g.holder
 	if hh != null and g.flight == null and g.mode == "play":

@@ -188,7 +188,7 @@ static func _tabella() -> Dictionary:
 		_sostituisci(t["tutorial"])
 		_sostituisci(t["guida"])
 		_sostituisci(t["passi"])
-		t["guida"][2]["v"].append({"x": "<b>Difesa in Eventi</b>. Punta con il joystick e tocca le frecce blu per scattare. Sul cerchio del tuffo tocca di nuovo sul verde. Il cerchio rosso indica Handblock. Le frecce opposte selezionano il difensore indicato in giallo. Tieni premuto per marcare il lanciatore."})
+		t["guida"][2]["v"].append({"x": "<b>Difesa in Eventi</b>. Punta con il joystick e tocca le frecce blu per scattare. Sul cerchio del tuffo tocca di nuovo sul verde. Il cerchio rosso indica Handblock. Il triangolo giallo indica chi controlli. Tocca le frecce opposte per passare al difensore con il triangolo bianco. Tieni premuto per marcare il lanciatore."})
 		t["guida"][5]["v"].append(LEGENDA_CARRIERA)
 		t["guida"][5]["v"].append(GUIDA_MIXED)
 		t["tutorial"][4]["les"].append(LEZIONE_MIXED)
