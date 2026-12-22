@@ -20,13 +20,6 @@ func mean9(o: Variant) -> float:
 	return ovr_x(o)
 
 
-static func contiene(lista: Array, o: Variant) -> bool:
-	for x in lista:
-		if is_same(x, o):
-			return true
-	return false
-
-
 ## PWA: loadOpp(p,o,sub). Mette in campo (al posto di p) la voce o della rosa avversaria; sub: entra a partita in corso (pavimento, energia).
 func load_opp(p: GiocatoreSim, o: Dictionary, sub: bool) -> void:
 	var full: String = o["full"] if (o.get("full") != null and o["full"] != "") else o["n"]
@@ -46,7 +39,7 @@ func load_opp(p: GiocatoreSim, o: Dictionary, sub: bool) -> void:
 		p.tratto = tr if tr != "" else null   # niente tratto = null, come in JavaScript
 	var dp: float = 0.0
 	var ln: Variant = s.opp.get("ln")
-	if sub and ln != null and contiene(ln["dbl"], o):
+	if sub and ln != null and Js.contiene(ln["dbl"], o):
 		dp = DBL_PEN   # in entrambe le linee (21-due-linee.js): non riposa mai
 	for k in Campo.KEYS:
 		if sub:
@@ -112,7 +105,7 @@ static func two_lines(lista: Array) -> Dictionary:
 	var lo: Array = Potenza.best_seven(lista)
 	var rest: Array = []
 	for o in lista:
-		if not contiene(lo, o):
+		if not Js.contiene(lo, o):
 			rest.append(o)
 	var ld: Array = Potenza.best_seven(rest)
 	var dbl: Array = []
@@ -210,22 +203,7 @@ func migliori_attaccanti() -> Array:
 
 ## PWA: pickSeven(list,p=>p.role,meanOf) per i giocatori in campo: i migliori 3 handler e i migliori 4 cutter (se ne mancano, i migliori rimasti).
 func pick_seven(lista: Array, valore: Callable) -> Array:
-	var by_m: Callable = func(a: GiocatoreSim, b: GiocatoreSim) -> float: return valore.call(b) - valore.call(a)
-	var hs: Array = []
-	var cs: Array = []
-	for p in lista:
-		if p.role == "H":
-			hs.append(p)
-		elif p.role == "C":
-			cs.append(p)
-	var pick: Array = Js.ordina_stabile(hs, by_m).slice(0, 3) + Js.ordina_stabile(cs, by_m).slice(0, 4)
-	if pick.size() < 7:
-		var resto: Array = []
-		for p in lista:
-			if not pick.has(p):
-				resto.append(p)
-		pick = pick + Js.ordina_stabile(resto, by_m).slice(0, 7 - pick.size())
-	return pick
+	return Potenza.pick_seven(lista, func(p: GiocatoreSim) -> String: return p.role, valore)
 
 
 ## Solo app (Mixed). Quanti uomini in campo nella meta in corso, con il rapporto a turni (ABBA): 4 uomini nella prima meta,
@@ -275,7 +253,7 @@ func opp_rapporto() -> void:
 	var uscenti: Array = Js.ordina_stabile(dentro.filter(func(q: GiocatoreSim) -> bool: return Js.vero(q.ro.get("f")) == esce_donna), func(a: GiocatoreSim, b: GiocatoreSim) -> float: return mean9(a.ro) - mean9(b.ro))
 	for k in absi(di_troppo):
 		var in_campo: Array = t[1].map(func(q: GiocatoreSim) -> Variant: return q.ro)
-		var cand: Array = lista.filter(func(o: Dictionary) -> bool: return Js.vero(o.get("f")) != esce_donna and not contiene(in_campo, o))
+		var cand: Array = lista.filter(func(o: Dictionary) -> bool: return Js.vero(o.get("f")) != esce_donna and not Js.contiene(in_campo, o))
 		if cand.is_empty():
 			break
 		cand = Js.ordina_stabile(cand, func(a: Dictionary, b: Dictionary) -> float:

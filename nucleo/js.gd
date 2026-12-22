@@ -92,6 +92,22 @@ static func ordina_stabile(lista: Array, confronta: Callable) -> Array:
 	return a
 
 
+## Array.indexOf sugli oggetti: il posto di `o` cercato per identita' (lo stesso oggetto, non uno con lo stesso contenuto), -1 se non c'e'.
+static func indice(lista: Array, o: Variant) -> int:
+	for i in lista.size():
+		if is_same(lista[i], o):
+			return i
+	return -1
+
+
+## Array.includes sugli oggetti, per identita'. `Array.has` di Godot confronta il contenuto: due giocatori con la stessa scheda sembrerebbero lo stesso.
+static func contiene(lista: Array, o: Variant) -> bool:
+	for x in lista:
+		if is_same(x, o):
+			return true
+	return false
+
+
 ## Array.prototype.sort di V8 per le liste corte (meno di 64 elementi: ordinamento a inserzione binaria dopo il riconoscimento della prima sequenza). Serve quando il comparatore
 ## e' CASUALE (`sort(()=>Math.random()-0.5)`): il risultato dipende da QUALI confronti si fanno e in che ordine, quindi un ordinamento diverso (come ordina_stabile) darebbe un altro mescolamento.
 ## Con un comparatore normale i due danno lo stesso risultato. `confronta(a, b)` ritorna un numero come in JavaScript.
@@ -233,18 +249,40 @@ static func vero(x: Variant) -> bool:
 
 ## Dopo la lettura JSON i numeri sono tutti decimali: i valori con parte intera esatta tornano `int` (campi come punteggi, contatori, identificativi).
 ## Da usare sui contenuti fatti di interi; un decimale vero con valore intero (5.0) diventa 5: in quei casi si converte il campo a mano.
-static func interi(v: Variant) -> Variant:
-	if v is Dictionary:
-		var d: Dictionary = {}
-		for k in v:
-			d[k] = interi(v[k])
+## Ritorna una copia; con `in_sede` cambia direttamente il contenuto ricevuto (solo per chi lo ha appena letto ed e' l'unico ad averlo).
+## I contenitori si copiano in blocco e si toccano solo i decimali e i contenitori interni: una carriera ha decine di migliaia di valori e si converte a ogni
+## salvataggio e a ogni lettura, una chiamata per ciascuno costava piu' della scrittura su disco.
+static func interi(v: Variant, in_sede: bool = false) -> Variant:
+	var tipo: int = typeof(v)
+	if tipo == TYPE_DICTIONARY:
+		var d: Dictionary = v
+		if not in_sede:
+			d = {}
+			d.merge(v)   # una copia senza tipi dichiarati: un Dictionary[String, float] rifiuterebbe gli interi
+		for k: Variant in d:
+			var x: Variant = d[k]
+			var t: int = typeof(x)
+			if t == TYPE_FLOAT:
+				if x == floorf(x) and absf(x) < 9007199254740992.0:   # falso anche per NaN e infiniti
+					d[k] = int(x)
+			elif t == TYPE_DICTIONARY or t == TYPE_ARRAY:
+				d[k] = interi(x, in_sede)
 		return d
-	if v is Array:
-		var a: Array = []
-		for x in v:
-			a.append(interi(x))
+	if tipo == TYPE_ARRAY:
+		var a: Array = v
+		if not in_sede:
+			a = []
+			a.assign(v)
+		for i in a.size():
+			var x: Variant = a[i]
+			var t: int = typeof(x)
+			if t == TYPE_FLOAT:
+				if x == floorf(x) and absf(x) < 9007199254740992.0:
+					a[i] = int(x)
+			elif t == TYPE_DICTIONARY or t == TYPE_ARRAY:
+				a[i] = interi(x, in_sede)
 		return a
-	if v is float and is_finite(v) and v == floorf(v) and absf(v) < 9007199254740992.0:
+	if tipo == TYPE_FLOAT and v == floorf(v) and absf(v) < 9007199254740992.0:
 		return int(v)
 	return v
 
@@ -270,39 +308,26 @@ const _BASI: Dictionary = {"àáâãäåāăą": "a", "çćĉċč": "c", "ďđ":
 	"òóôõöøōŏő": "o", "ŕŗř": "r", "śŝşšș": "s", "ţťŧț": "t", "ùúûüũūŭůűų": "u", "ŵ": "w", "ýÿŷ": "y", "źżž": "z"}
 
 
+static var _base_di: Dictionary = {}   # lettera accentata minuscola -> lettera base (da _BASI, al primo uso)
+
+
 ## Toglie gli accenti dalle lettere latine piu' comuni (nomi europei): «Ünïcode» -> «Unicode», «ß» -> «ss».
 static func senza_accenti(s: String) -> String:
+	if s.to_utf8_buffer().size() == s.length():   # solo caratteri ASCII, quasi tutti i nomi: niente da togliere
+		return s
+	if _base_di.is_empty():
+		var basi: Dictionary = {"ß": "ss", "æ": "ae", "œ": "oe"}
+		for chiavi: String in _BASI:
+			for c in chiavi:
+				basi[c] = _BASI[chiavi]
+		_base_di = basi   # in un colpo solo: la legge anche il calcolo della nuova stagione, fuori dal thread principale
 	var out: String = ""
 	for c in s:
 		var lc: String = c.to_lower()
-		var base: String = lc
-		if lc == "ß":
-			base = "ss"
-		elif lc == "æ":
-			base = "ae"
-		elif lc == "œ":
-			base = "oe"
-		else:
-			for chiavi in _BASI:
-				if (chiavi as String).contains(lc):
-					base = _BASI[chiavi]
-					break
+		var base: String = _base_di.get(lc, lc)
 		out += base if c == lc else base.to_upper()
 	return out
 
 
 static func _chiave_primaria(s: String) -> String:
-	var out: String = ""
-	for c in senza_accenti(s).to_lower():
-		match c:
-			" ":
-				out += "\u0001"
-			"-":
-				out += "\u0002"
-			"'", "’":
-				out += "\u0003"
-			".":
-				out += "\u0004"
-			_:
-				out += c
-	return out
+	return senza_accenti(s).to_lower().replace(" ", "\u0001").replace("-", "\u0002").replace("'", "\u0003").replace("’", "\u0003").replace(".", "\u0004")

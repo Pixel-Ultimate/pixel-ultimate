@@ -245,7 +245,7 @@ func finestra(titolo: String, testo: String, larghezza: float = 460.0) -> VBoxCo
 
 
 func _limita(scorri: ScrollContainer, col: Control) -> void:
-	if is_instance_valid(scorri) and is_instance_valid(col):
+	if is_inside_tree() and is_instance_valid(scorri) and is_instance_valid(col):   # chiamata rinviata: nel frattempo si puo' essere usciti dalla schermata
 		scorri.custom_minimum_size.y = minf(col.get_combined_minimum_size().y, get_viewport_rect().size.y - 40.0)
 
 
@@ -339,3 +339,32 @@ func conferma(titolo: String, testo: String, etichetta_ok: String, pericolo: boo
 		azione.call())
 	r.add_child(ok)
 	col.add_child(r)
+
+
+## Il titolo di una sezione nelle schermate di testo (Privacy, Crediti, Morale e affiatamento): una fascia scura con la barra dorata a sinistra, cosi' si distingue dal testo sotto.
+## La misura predefinita e' piu' piccola che nella Guida: «Regole per il nome online» deve stare anche a 667 px, in tedesco compreso.
+func titolo_sezione(testo: String, misura: int = 20, a_capo: bool = true) -> PanelContainer:
+	var p: PanelContainer = PanelContainer.new()
+	var stile: StyleBoxFlat = StyleBoxFlat.new()
+	stile.bg_color = Color("#1a2640")
+	stile.border_color = TemaPixel.ACCENT
+	stile.border_width_left = 6
+	stile.content_margin_left = 12
+	stile.content_margin_right = 10
+	stile.content_margin_top = 3
+	stile.content_margin_bottom = 3
+	p.add_theme_stylebox_override("panel", stile)
+	var l: Label = TemaPixel.etichetta(testo, misura, TemaPixel.ACCENT, true)
+	if a_capo:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	p.add_child(l)
+	return p
+
+
+## Apre una pagina del sito nel browser; se il telefono non ci riesce lo dice, e il testo della schermata resta quello che vale.
+func apri_pagina(url: String) -> void:
+	if not Legale.apri(url):
+		var col: VBoxContainer = finestra("Non riesco ad aprire la pagina", "Il telefono non ha aperto il browser. Riprova più tardi: il testo di questa schermata è quello che vale.")
+		var chiudi: Button = TemaPixel.pulsante("Chiudi", "go")
+		chiudi.pressed.connect(chiudi_finestra)
+		col.add_child(chiudi)

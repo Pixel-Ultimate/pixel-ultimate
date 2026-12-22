@@ -150,13 +150,6 @@ func place_teams(rec: int) -> void:
 	assign_marks()
 
 
-func _in(lista: Array, o: Variant) -> bool:
-	for x in lista:
-		if is_same(x, o):
-			return true
-	return false
-
-
 ## PWA: restPlayers(). Tra una meta e l'altra si recupera: in panchina molto di piu'. Gli avversari ruotano i giocatori stanchi.
 func rest_players() -> void:
 	var on: Dictionary = {}
@@ -171,18 +164,18 @@ func rest_players() -> void:
 			on_o.append(q.ro)
 	var lista: Array = s.opp["list"]
 	for o in lista:
-		if not _in(on_o, o):
+		if not Js.contiene(on_o, o):
 			o["st"] = minf(100.0, (100.0 if o.get("st") == null else o["st"]) + Movimento.REST_BENCH + 0.2 * o["s"]["res"])
 	for q in t[1]:
 		q.st = minf(100.0, q.st + Movimento.REST_FIELD + 0.1 * q.s.res)
 		if q.ro != null:
 			q.ro["st"] = q.st
 	for q in t[1]:
-		if q.st >= 52.0 or q.ro == null or not _in(on_o, q.ro):
+		if q.st >= 52.0 or q.ro == null or not Js.contiene(on_o, q.ro):
 			continue
 		var cand: Array = []
 		for o in lista:
-			if not _in(on_o, o) and (o["st"] if o.get("st") != null else 0.0) >= 75.0:
+			if not Js.contiene(on_o, o) and (o["st"] if o.get("st") != null else 0.0) >= 75.0:
 				cand.append(o)
 		var rl: String = q.role
 		cand = Js.ordina_stabile(cand, func(a: Dictionary, b: Dictionary) -> float:

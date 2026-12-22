@@ -112,7 +112,7 @@ func _apri_grande(titolo: String, sottotitolo: String) -> VBoxContainer:
 
 ## L'altezza del riquadro e' quella del contenuto, ma mai piu' dello schermo (meno un margine).
 func _limita_altezza(scorri: ScrollContainer, col: Control) -> void:
-	if is_instance_valid(scorri) and is_instance_valid(col):
+	if is_inside_tree() and is_instance_valid(scorri) and is_instance_valid(col):   # chiamata rinviata: nel frattempo si puo' essere usciti dalla schermata
 		scorri.custom_minimum_size.y = minf(col.get_combined_minimum_size().y, get_viewport_rect().size.y - 40.0)
 
 

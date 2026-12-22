@@ -32,8 +32,7 @@ func indietro_android() -> bool:
 		return true
 	var home: String = BarreCarriera.scena("home")
 	if scene_file_path == home:
-		CarrieraApp.chiudi()
-		Navigazione.apri("res://app/main.tscn")
+		Navigazione.apri("res://app/main.tscn", CarrieraApp.chiudi)   # vedi _menu
 	else:
 		Navigazione.apri(home)
 	return true
@@ -153,8 +152,8 @@ func _menu() -> void:
 					script_impostazioni.set("ritorno", ritorno)
 					script_impostazioni.set("dalla_carriera", true)
 					script_impostazioni.set("scheda", "car"))], ["Menu principale", "esci", func() -> void:
-				CarrieraApp.chiudi()
-				Navigazione.apri("res://app/main.tscn")]]:
+				# la carriera si chiude quando il titolo prende il posto di questa schermata: finche' si carica, i pulsanti qui sono ancora toccabili
+				Navigazione.apri("res://app/main.tscn", CarrieraApp.chiudi)]]:
 		var b: Button = TemaPixel.pulsante(voce[0], "sec")
 		b.custom_minimum_size = Vector2(0, 40)
 		b.add_theme_font_size_override("font_size", 16)

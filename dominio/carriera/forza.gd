@@ -266,7 +266,7 @@ static func forza_avversaria(rosa: Array) -> float:
 	var linee: Dictionary = RoseSim.two_lines(rosa)
 	var valori: Array = []
 	for p: Dictionary in linee["lo"] + linee["ld"]:
-		valori.append(Potenza.mean9(p) - (RoseSim.DBL_PEN if RoseSim.contiene(linee["dbl"], p) else 0.0))
+		valori.append(Potenza.mean9(p) - (RoseSim.DBL_PEN if Js.contiene(linee["dbl"], p) else 0.0))
 	return Potenza.forza_linee(valori)
 
 
