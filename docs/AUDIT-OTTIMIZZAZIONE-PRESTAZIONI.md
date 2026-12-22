@@ -33,6 +33,7 @@ Confronta `4a9ccbe` (base, la `main` dopo il volo del pull) con le modifiche del
 | Operazione | Prima | Dopo | Variazione |
 | --- | --- | --- | --- |
 | Un passo del motore (12 partite automatiche) | 394–558 µs | 288–414 µs | da −25% a −30% |
+| Prova di parità «Equilibrio degli schemi» (centinaia di partite, un'esecuzione, i due processi insieme e con la stessa pausa in mezzo) | 1510 s | 1165 s | almeno −23% |
 | Carriera: simula una partita, media di tre carriere | 35 / 68 / 49 ms | 21–25 / 41–46 / 27–30 ms | circa −35% |
 | Carriera: nuova stagione, media | 873 / 864 / 1370 ms | 583–658 / 556–647 / 914–1008 ms | circa −30% |
 | Carriera: turno dell'EUCF, media | 246–261 ms | 99–124 ms | circa −55% |
