@@ -465,5 +465,5 @@ Solo testi: gioco, salvataggi e scritte italiane non cambiano (tranne i due casi
 - **Numeri d'ordine** (`Traduttore.ORDINALI`): «1st, 2nd, 3rd, 4th» in inglese (la PWA scriveva «place 1»), «1re place» e «1er» in francese, «1.er puesto» in spagnolo.
 - **Nomi «Blu» e «Rossi»**: nella partita veloce sono tradotti anche nel punteggio, nella pausa, a fine partita e dipinti nelle mete.
 - **Italiano corretto**: «Siete campionesse d'Italia!» nella lega Women e «Siete campioni d'Italia Mixed!» nel Mixed; «Resta 1 lavoro individuale» al singolare.
-- **Costo**: caricare una lingua richiede circa 3-8 ms in più, una volta sola; una scritta nuova costa come prima (circa 0,3 ms) e poi resta in memoria. In italiano nessuna differenza.
+- **Costo**: caricare una lingua richiede tra 0 e 10 ms in più (misura prima/dopo su un server Linux: inglese 36-38 ms prima, 38-49 dopo), una volta sola; una scritta nuova costa come prima (circa 0,3 ms) e poi resta in memoria. In italiano nessuna differenza.
 - **Prove**: `test_scritte_rilette`, `test_sigle_dell_app` e `test_messaggi_composti` in `tests/parita/test_lingue.gd`, `test_messaggi_carriera`, `test_impaginazione` in cinque lingue.
