@@ -413,7 +413,7 @@ Richiesta del proprietario: il vento deve agire sul volo, senza dominare la part
 - **Volo** (`motore/sistemi/volo_pull.gd`): portanza e resistenza sulla velocità relativa all'aria, passo di 1/30 s, un solo calcolo al rilascio. `g.pull` porta la traiettoria (`punti`) e la durata vera (`durata`); `update_disc` la percorre. `T` è la durata vista in partita: durata vera / `RITMO`, più lunga per i più bravi (`PULL_ARIA_BRAVURA`). La resistenza è più bassa di quella di un disco vero, altrimenti i pull sarebbero corti per questo campo; il disco sente metà del vento (`VENTO`).
 - **Errore**: cambia velocità, direzione, salita e inclinazione del lancio (`PULL_ERR_*`), non il punto d'arrivo. È troncato a 2,2 volte la sua misura e la velocità non supera `V_MAX`, quella di un braccio a tutta forza. Non c'è alcun limite sulla distanza.
 - **Mai lungo controvento**: a potenza massima e con ogni combinazione degli errori più grandi (abilità 20, Estrema, neve) il punto più lontano è 96,8 m con vento medio contrario, 92,1 m con vento forte, 98,9 m con vento medio a 45°. Il fondo è a 100 m. Cambiando `V_MAX`, `VENTO`, `SALITA` o `MUSO` va rifatta la prova `test_contro_vento_forte_nessun_errore_porta_lungo`.
-- **Di lato invece si può uscire**, anche controvento, se la direzione è sbagliata. Abilità 75, direzione a metà barra: 15% in calma, 35% col vento forte contrario.
+- **Di lato invece si può uscire**, anche controvento, se la direzione è sbagliata. Abilità 75, direzione a metà barra: 15-20% in calma, circa 35% col vento forte contrario.
 - **Pull di chi gioca**, abilità 75, Medio, mira a 9 m dentro la meta, tocchi fuori tempo di 30 ms:
 
 | Vento | Lunghi prima | Lunghi ora | In meta ora |
