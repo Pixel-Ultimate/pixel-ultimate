@@ -5,6 +5,8 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Liam Crisafulli** entra nella rosa di BFD La Fotta Defense con Overall 88. In Ultimate Team la sua carta Leggenda ha Overall 98.
+
 - **Gioco più veloce, stesso risultato.** Il motore della partita fa il 25–30% di lavoro in meno per ogni passo. In Carriera si simula, si salva e si carica più in fretta (caricamento circa −70%, salvataggio −40%, nuova stagione −30%); il sorteggio del torneo a 16 e l'apertura dei pacchetti sono quasi immediati. Partite, carriere, pacchetti e salvataggi sono identici a prima, bit per bit. Misure e verifiche in `docs/AUDIT-OTTIMIZZAZIONE-PRESTAZIONI.md` (quinto passaggio).
 - **Carriera: uscendo verso il menu principale un tocco in più non dà errori.** La carriera si chiudeva prima che il titolo fosse pronto: toccando «Simula» o «Calendario» in quell'attimo mancavano i dati. Ora si chiude al cambio di schermata.
 - **Il pull vola davvero nell'aria.** Il vento frena, spinge o curva il disco durante il volo. Contro un vento medio o forte il pull non può più uscire dal fondo, con qualsiasi giocatore, difficoltà e meteo. Con il vento forte a favore si rischia di più, ma si resta quasi sempre in campo. L'arco dell'anteprima è il volo vero e la zona rossa della potenza c'è solo quando il disco uscirebbe. L'avversaria tiene conto del vento. Il disco si raccoglie dove cade; se esce lo si vede cadere fuori, poi si riparte dal segno. Chi è più bravo tiene ancora il pull più in aria.

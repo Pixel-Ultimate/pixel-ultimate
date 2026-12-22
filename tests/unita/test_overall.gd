@@ -169,6 +169,12 @@ func test_rose_esistenti() -> void:
 		RegolePwa.solo_pwa = false
 		n += attuale.size()
 		var controllata: Array = attuale.duplicate(true)
+		if nome == "BFD La Fotta Defense":
+			# L'app aggiunge Liam in fondo. Il confronto con la PWA resta completo per i compagni.
+			var aggiunto: Dictionary = controllata.back() if not controllata.is_empty() else {}
+			if controllata.size() == riferimento.size() + 1 and aggiunto.get("full") == "Crisafulli Liam":
+				uguale("Liam Crisafulli nella rosa aggiuntiva", 88, Overall.ovr(aggiunto))
+				controllata.pop_back()
 		if controllata.size() == riferimento.size():
 			for i: int in controllata.size():
 				var scheda: Dictionary = controllata[i]
