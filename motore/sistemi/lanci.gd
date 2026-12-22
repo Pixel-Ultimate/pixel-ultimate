@@ -13,6 +13,7 @@ const CALL_GRACE: float = 0.45   # se il mirino esce dalla zona per un attimo la
 const ZONE_LANE_K: float = 2.0   # la zona chiude le linee di passaggio: i difensori leggono il lancio basso
 const ZONE_LANE_W: float = 2.8
 const HB_AI: Array = [0.01, 0.05, 0.12]   # il marcatore avversario non tocca: valori fissi
+const PULL_FUORI_T: float = 0.4   # solo app: secondi in cui il pull uscito resta dove e' caduto, prima di ripartire dal segno
 const HB_K: float = 0.85   # handblock un po' piu' rari: tutte le probabilita' (tue e avversarie) valgono l'85% delle tabelle
 
 ## Tipi di lancio. v = velocita' media (m/s), sig = dispersione, hb = handblock del marcatore, lane = intercetto lungo la linea, curve = curvatura laterale,
@@ -616,15 +617,22 @@ func update_disc(dt: float) -> void:
 		if not pu.get("landed", false):
 			pu["t"] += dt
 			var u: float = minf(1.0, pu["t"] / pu["T"])
-			d["x"] = lerpf(pu["sx"], pu["tx"], u)
-			d["y"] = lerpf(pu["sy"], pu["ty"], u)
-			d["z"] = lerpf(1.2, 0.2, u) + 4.0 * pu["H"] * u * (1.0 - u)
+			if pu.has("punti"):   # app: la traiettoria vera, calcolata al rilascio (VoloPull)
+				var qui: Vector3 = VoloPull.punto(pu["punti"], pu["durata"], pu["durata"] * u)
+				d["x"] = pu["sx"] + qui.x
+				d["y"] = pu["sy"] + qui.y
+				d["z"] = qui.z
+			else:
+				d["x"] = lerpf(pu["sx"], pu["tx"], u)
+				d["y"] = lerpf(pu["sy"], pu["ty"], u)
+				d["z"] = lerpf(1.2, 0.2, u) + 4.0 * pu["H"] * u * (1.0 - u)
 			if pu["t"] >= pu["T"]:
 				pu["landed"] = true
 				pu["lt"] = 0.0
 				d["z"] = 0.0
-				d["x"] = pu["spot"]["x"]
-				d["y"] = pu["spot"]["y"]
+				var fuori_app: bool = pu["oob"] and pu.has("punti")   # app: il disco fuori si vede cadere dov'e' uscito, poi va al segno
+				d["x"] = pu["tx"] if fuori_app else pu["spot"]["x"]
+				d["y"] = pu["ty"] if fuori_app else pu["spot"]["y"]
 				# la qualita' (pullQuality, ia_lanciatore.gd) decide anche che cosa succede alla presa
 				if pu["oob"]:
 					s.ganci.emetti("toast", ["Pull fuori! Si riparte dal brick" if pu["bk"] else "Pull fuori! Si riparte da dove è uscito", g.poss])
@@ -636,6 +644,11 @@ func update_disc(dt: float) -> void:
 					s.ganci.emetti("toast", ["Pull corto: via libera all’attacco" if pu["q"] == 1 else "Pull cortissimo: attacco libero", g.poss])
 		else:
 			pu["lt"] += dt
+			if pu["oob"] and pu.has("punti"):
+				if pu["lt"] < PULL_FUORI_T:
+					return
+				d["x"] = pu["spot"]["x"]
+				d["y"] = pu["spot"]["y"]
 			# chi e' piu' vicino al disco (della squadra che riceve) lo prende: al volo se e' a portata nel momento in cui atterra, altrimenti
 			# cammina fino al disco a terra e lo raccoglie li'. Nessun teletrasporto.
 			var rc: Array = []
