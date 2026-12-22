@@ -1,13 +1,15 @@
 # Firebase App Distribution
 
-Questo flusso consegna le build Android ai tester. Firebase App Distribution e il Realtime Database usato dal gioco hanno credenziali e permessi distinti.
+Questo flusso consegna le APK ai soli collaboratori interni. I tester ufficiali ricevono gli aggiornamenti tramite Google Play. Firebase App Distribution e il Realtime Database usato dal gioco hanno credenziali e permessi distinti.
 
 Una modifica Android verificata su `main` avanza automaticamente `testing` e avvia **Android · build e distribuzione (testing)**. Anche un push o un avvio manuale su `testing` produce l’APK. Se la distribuzione è attiva e configurata, il job Firebase carica lo stesso APK nel gruppo con le note di versione. L'IPA demo ShipThis viene conservata negli artefatti GitHub. [Flussi e configurazione](MOBILE_CI.md)
 
 ## Cosa deve fare il proprietario (una volta sola)
 
+Prima di cambiare le variabili disattiva `MOBILE_FIREBASE_ENABLED` e attendi la fine delle esecuzioni precedenti. Verifica che `testing` contenga il controllo sul gruppo. Aggiorna il gruppo prima di cambiare `FIREBASE_ANDROID_APP_ID`. Riattiva la distribuzione solo dopo la verifica dei destinatari. Non rilanciare vecchie esecuzioni. Non modificare `APP_ID_ANDROID` o le chiavi di firma.
+
 1. **Registrare le app** nel progetto Firebase esistente (Impostazioni progetto › Le tue app): un'app Android con il package effettivo. Da lì si legge `FIREBASE_ANDROID_APP_ID` (formato `1:123456789:android:abcdef...`).
-2. **App Distribution › Tester e gruppi**: crea un gruppo (per esempio `sviluppatori`) con i tre sviluppatori. L'**alias** del gruppo è `FIREBASE_TESTER_GROUP`.
+2. In **App Distribution → Tester e gruppi** del progetto `pixel-ultimate-test`, crea il gruppo con alias `android-interni`. Aggiungi solo i collaboratori interni autorizzati. Verifica che nessun tester ufficiale di Google Play sia incluso. Il workflow controlla l’alias, non gli iscritti. Il gruppo precedente `tester-android` e le liste Play rimangono invariati.
 3. **Accesso da GitHub con Workload Identity Federation** (consigliato: nessuna chiave salvata). Con `gcloud`, sostituendo `PROGETTO_ID` e `NUMERO_PROGETTO`:
 
    ```bash
@@ -32,7 +34,7 @@ Una modifica Android verificata su `main` avanza automaticamente `testing` e avv
    | `FIREBASE_PROJECT_ID` | variabile | identificativo del progetto Firebase |
    | `FIREBASE_ANDROID_APP_ID` | variabile | dalle impostazioni dell'app Android (punto 1) |
    | `MOBILE_FIREBASE_ENABLED` | variabile | `true` per autorizzare la distribuzione automatica da `testing` |
-   | `FIREBASE_TESTER_GROUP` | variabile | alias del gruppo (punto 2) |
+   | `FIREBASE_TESTER_GROUP` | variabile | `android-interni` (punto 2) |
    | `GCP_WORKLOAD_IDENTITY_PROVIDER` | variabile | `projects/NUMERO_PROGETTO/locations/global/workloadIdentityPools/github/providers/repo-github` |
    | `GCP_SERVICE_ACCOUNT` | variabile | `github-distribuzione@PROGETTO_ID.iam.gserviceaccount.com` |
    | `FIREBASE_SERVICE_ACCOUNT_JSON` | secret | **solo se non si usa la federazione**: chiave JSON dell'account di servizio (riserva) |
