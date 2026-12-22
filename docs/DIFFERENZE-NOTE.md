@@ -423,6 +423,7 @@ Richiesta del proprietario: il vento deve agire sul volo, senza dominare la part
 | Forte in coda | 16,6% | 9,1% | 67% |
 | Forte di lato | 15,1% | 1,7% | 83% |
 
+- **Effetto sulla partita** (32 partite IA contro IA, forza 62, vento forte, stessi semi): palloni persi per punto da 2,08 a 2,31. Ci sono meno brick, quindi chi riceve parte più spesso dal fondo.
 - **Anteprima e barre** (`MiraDisegno`): arco e zone colorate usano lo stesso volo. I punti d'arrivo delle barre si calcolano una volta e si rifanno solo se cambiano lanciatore, vento o carica. Costo del calcolo per fotogramma, in un container Linux: da 1.170 a 180 µs. Il pull dell'IA costa circa 0,7 ms in più, una volta per meta.
 - **IA** (`_ai_pull_volo`): cerca carica e direzione con lo stesso volo, leggendo dal 63% al 95% del vento secondo la bravura.
 - **Atterraggio**: il disco resta dove cade, fino a mezzo metro dalla linea laterale (prima 3 m). Se esce resta visibile fuori per 0,4 s (`PULL_FUORI_T`), poi va al segno.

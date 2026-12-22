@@ -7,7 +7,7 @@ extends RefCounted
 
 const PASSO: float = 1.0 / 30.0   # secondi tra due punti della traiettoria
 const T_MAX: float = 12.0         # sicurezza: nessun pull vero dura tanto
-const G: float = 9.81
+const GRAVITA: float = 9.81
 const QUOTA: float = 1.1          # altezza della mano al rilascio (m)
 const K: float = 0.195            # 1/2 x densita' dell'aria x area / massa di un disco da 175 g
 const CL0: float = 0.15           # portanza e resistenza in funzione dell'angolo d'attacco: la resistenza e' piu' bassa del vero,
@@ -65,7 +65,7 @@ static func vola(v: float, ang: float, vx_a: float, vy_a: float, ds: float = 0.0
 		var fd: float = K * (CD0 + CDA * da * da) * u
 		vx += (fl * lx - fd * ux) * PASSO
 		vy += (fl * ly - fd * uy) * PASSO
-		vz += (fl * lz - fd * vz - G) * PASSO
+		vz += (fl * lz - fd * vz - GRAVITA) * PASSO
 		var dz: float = vz * PASSO
 		if z + dz <= 0.0:   # l'ultimo tratto si ferma a terra, non un passo sotto
 			var q: float = z / maxf(0.000001, -dz)
