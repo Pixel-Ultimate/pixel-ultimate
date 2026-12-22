@@ -488,3 +488,29 @@ func test_rosa_e_decisioni() -> void:
 	for s in range(1, ArchivioCarriera.SLOT + 1):
 		ArchivioCarriera.elimina(s)
 	ArchivioCarriera.cartella = ArchivioCarriera.CARTELLA
+
+
+## Blocchi visti su iPad (build 302) mentre l'app si chiudeva: Godot 4.7.2 va in errore se una lambda è l'ultima a tenere vivo il suo script, o se un thread usa gli script mentre li smonta.
+func test_chiusura_dell_app() -> void:
+	ArchivioCarriera.cartella = "user://prova_chiusura_app/"
+	ArchivioCarriera.elimina(1)
+	CarrieraApp.nuova("Mooncatchers", 1)
+	var contesto: ContestoCarriera = CarrieraApp.ctx
+	var anonime: Array[String] = []
+	for p: Dictionary in contesto.get_property_list():
+		if p["type"] == TYPE_CALLABLE and (contesto.get(p["name"]) as Callable).is_custom():
+			anonime.append(p["name"])
+	ok("i ganci della carriera sono metodi, non lambda", anonime.is_empty(), ", ".join(anonime))
+	ok("i ganci dell'app sono collegati", contesto.salva.is_valid() and contesto.riconoscimento.is_valid() and contesto.stadio_oro.is_valid())
+	uguale("il gancio dello Stadio d'Oro risponde come prima", Premi.stadio_acceso(PremiApp.stato()), contesto.stadio_oro.call())
+	# si chiude mentre la nuova stagione si calcola: `chiudi` (da Navigazione all'uscita) aspetta il thread
+	CarrieraApp.nuova_stagione(albero)
+	var compito: int = CarrieraApp._compito_stagione
+	ok("la nuova stagione si calcola in un thread", compito >= 0)
+	CarrieraApp.chiudi()
+	uguale("dopo la chiusura il calcolo è finito", -1, CarrieraApp._compito_stagione)
+	for i in 5:
+		await albero.process_frame
+	ok("chi aspettava la stagione riprende senza riaprire la carriera", not CarrieraApp.attiva() and contesto.salva.is_valid())
+	ArchivioCarriera.elimina(1)
+	ArchivioCarriera.cartella = ArchivioCarriera.CARTELLA

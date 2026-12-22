@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **iPhone e iPad: niente più blocchi alla chiusura dell'app.** Con una carriera aperta la build 302 andava in errore mentre iOS la chiudeva (due segnalazioni da TestFlight). La causa è un difetto di Godot 4.7.2 con le funzioni anonime: i ganci della carriera ora sono metodi normali. Corretto anche lo stesso blocco se si chiude l'app mentre si calcola la nuova stagione: ora si aspetta la fine del calcolo.
 - **APK di prova conservati 7 giorni.** Negli «Artifacts» di GitHub l'APK di prova ora scade dopo 7 giorni invece di 30, per occupare meno spazio. AAB per Google Play e APK di rilascio restano 30. L'invio a Firebase e a Play non cambia, perché prende il file nella stessa esecuzione.
 - **Gioco più veloce, stesso risultato.** Il motore della partita fa il 25–30% di lavoro in meno per ogni passo. In Carriera si simula, si salva e si carica più in fretta (caricamento circa −70%, salvataggio −40%, nuova stagione −30%); il sorteggio del torneo a 16 e l'apertura dei pacchetti sono quasi immediati. Partite, carriere, pacchetti e salvataggi sono identici a prima, bit per bit. Misure e verifiche in `docs/AUDIT-OTTIMIZZAZIONE-PRESTAZIONI.md` (quinto passaggio).
 - **Carriera: uscendo verso il menu principale un tocco in più non dà errori.** La carriera si chiudeva prima che il titolo fosse pronto: toccando «Simula» o «Calendario» in quell'attimo mancavano i dati. Ora si chiude al cambio di schermata.
