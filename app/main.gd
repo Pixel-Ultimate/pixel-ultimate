@@ -252,7 +252,8 @@ func _costruisci() -> void:
 	_voce(griglia, "coppa", "Carriera", "Scegli lo slot e la squadra", func() -> void: Navigazione.apri("res://app/schermate/carriera_slot.tscn"))
 	_voce(griglia, "disco", "Partita veloce", "Scegli le squadre e vai in campo", func() -> void: Navigazione.apri("res://app/schermate/partita_veloce.tscn"))
 	_voce(griglia, "carte", "Ultimate Team", "Apri pacchetti e vinci il torneo", func() -> void: Navigazione.apri("res://app/schermate/ut_modalita.tscn"))
-	_voce(griglia, "torneo", "Torneo", "Crea il tuo torneo", func() -> void: Navigazione.apri("res://app/schermate/torneo.tscn"))
+	if UtAmministrazione.disponibile() and not UtAmministrazione.new(UtApp.online).codice().is_empty():
+		_voce(griglia, "lucchetto", "Eventi", "Solo amministratori", func() -> void: Navigazione.apri("res://app/schermate/torneo.tscn"))
 	# in fondo la versione e i crediti
 	var piede: HBoxContainer = HBoxContainer.new()
 	_versione = TemaPixel.etichetta("Versione " + Build.descrizione(), 13 if utile.x < 550 else 14, TemaPixel.MUTE)

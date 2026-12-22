@@ -204,8 +204,12 @@ func _crea_partita() -> void:
 		if _campione_veloce:
 			_seme_profilazione = int(ProjectSettings.get_setting("diagnostica/seme", 2026))
 			sim.rng = Rng.new(_seme_profilazione)
+		var eventi: bool = veloce.get("eventi", false)
+		if eventi:
+			g.opt["difesa_torneo"] = true
+			g.opt["def"] = 1
 		sim.prep.avvia_veloce(veloce["a"], veloce["b"], veloce["rosa_a"], veloce["rosa_b"], int(veloce["d"]), int(veloce["len"]), int(veloce["s"]), Mondo.club_mixed(str(veloce["a"])))
-		g.match_label = "Partita veloce"
+		g.match_label = "Eventi" if eventi else "Partita veloce"
 		g.auto = false
 	else:
 		sim.prep.prepara_test(GenerazioneRose.make_roster(64, "prova-A"), GenerazioneRose.make_roster(62, "prova-B"), {"rec": 0, "lvl": 1})
