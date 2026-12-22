@@ -37,11 +37,6 @@ static func fans_season(sv: StatoCarriera, rank: int, nsr: String, sr: String) -
 	sv.d["fans"] = clampf(fans_of(sv) + d, 0.0, 100.0)
 
 
-## PWA: starsOf(ovr). Da mezza a cinque stelle.
-static func stars_of(ovr: float) -> float:
-	return Js.arrotonda(clampf((ovr - 36.0) / 12.0, 0.5, 5.0) * 2.0) / 2.0
-
-
 ## PWA: moodKey(p). L'umore di un giocatore: g contento, o cosi' cosi', s deluso, a arrabbiato.
 static func mood_key(sv: StatoCarriera, p: Dictionary) -> String:
 	var m: int = int(p.get("mood", 0))
@@ -52,11 +47,6 @@ static func mood_key(sv: StatoCarriera, p: Dictionary) -> String:
 	if int(p.get("idle", 0)) >= 3 or sv.mor < 40.0:
 		return "o"
 	return "g"
-
-
-## PWA: teamMoodKey(). L'umore della squadra.
-static func team_mood_key(sv: StatoCarriera) -> String:
-	return "g" if sv.mor >= 70.0 else ("o" if sv.mor >= 45.0 else ("s" if sv.mor >= 25.0 else "a"))
 
 
 ## PWA: motAssign(m,R). Assegna la motivazione a un giocatore del mercato (m: {star, from, kind}); R e' un Callable che restituisce un numero in [0,1).

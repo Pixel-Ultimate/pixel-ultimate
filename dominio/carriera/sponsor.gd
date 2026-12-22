@@ -123,11 +123,3 @@ static func sp_default(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		return
 	var R: Rng = Rng.new(Js.hash_str("%s|spn|%d" % [Js.stringa(sv.d.get("seed")), sv.season]))
 	sv.d["sp"] = {"y": sv.season, "off": null, "k": "bal", "name": SP_NAMES[int(floorf(R.prossimo() * SP_NAMES.size()))], "fix": quota_lega(sv, ctx) + maxi(2, int(Js.arrotonda(sp_base(sv, ctx))))}
-
-
-## PWA: spTxt().
-static func sp_txt(sv: StatoCarriera) -> String:
-	var sp: Variant = sv.d.get("sp")
-	if sp is Dictionary and sp.get("k"):
-		return "%s · %s" % [sp["name"], str(SP_KIND[sp["k"]]["n"]).to_lower()]
-	return "Da scegliere"

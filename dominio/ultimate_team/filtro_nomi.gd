@@ -66,10 +66,6 @@ static func motivo(nome: String) -> String:
 	return ""
 
 
-static func accettabile(nome: String) -> bool:
-	return motivo(nome) == ""
-
-
 ## Quante cifre ci sono nel nome: un numero di telefono ne ha molte, una squadra «Team 7» una.
 static func _cifre(t: String) -> int:
 	var n: int = 0

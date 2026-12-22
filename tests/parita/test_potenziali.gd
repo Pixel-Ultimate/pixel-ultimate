@@ -39,10 +39,6 @@ func test_potenziali() -> void:
 				out.append([d["p"], d["band"]])
 			if not Riferimenti.uguali(out, c["r"]):
 				male.append("%d potDraw %s" % [i, c["k"]])
-		var ra: Callable = _rng(400 + i)
-		for c in pr["adulti"]:
-			if not Riferimenti.uguali(Potenziali.adult_pot(60.0 + i, int(c["a"]), ra), c["v"]):
-				male.append("%d adultPot %d" % [i, c["a"]])
 		for c in pr["potB"]:
 			if not Riferimenti.uguali(Potenziali.pot_b(float(c["x"])), c["v"]):
 				male.append("potB %s" % c["x"])

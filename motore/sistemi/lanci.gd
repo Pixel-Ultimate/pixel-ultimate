@@ -14,6 +14,12 @@ const ZONE_LANE_K: float = 2.0   # la zona chiude le linee di passaggio: i difen
 const ZONE_LANE_W: float = 2.8
 const HB_AI: Array = [0.01, 0.05, 0.12]   # il marcatore avversario non tocca: valori fissi
 const PULL_FUORI_T: float = 0.4   # solo app: secondi in cui il pull uscito resta dove e' caduto, prima di ripartire dal segno
+## Solo app: oltre i 30 m chi ha poco Sparo sbaglia di più la misura. Da LUNGO_SPARO in su la precisione resta quella della PWA; sotto, la dispersione cresce
+## fino a +LUNGO_ERR (Sparo più basso di LUNGO_SCALA punti, disco LUNGO_RAMPA metri oltre lo sparo), senza scalini.
+const LUNGO_SPARO: float = 80.0
+const LUNGO_SCALA: float = 25.0
+const LUNGO_RAMPA: float = 6.0
+const LUNGO_ERR: float = 0.7
 const HB_K: float = 0.85   # handblock un po' piu' rari: tutte le probabilita' (tue e avversarie) valgono l'85% delle tabelle
 
 ## Tipi di lancio. v = velocita' media (m/s), sig = dispersione, hb = handblock del marcatore, lane = intercetto lungo la linea, curve = curvatura laterale,
@@ -113,6 +119,13 @@ func sigma_of(skill: float, dist: float) -> float:
 	return (100.0 - skill) / 100.0 * (0.8 + dist * 0.14)
 
 
+## Solo app: quanto si allarga la dispersione di un lancio lungo per chi ha poco Sparo (1 = come la PWA). La leggono anche il cerchio della mira e la stima dell'IA.
+static func lungo_k(spa: float, dist: float) -> float:
+	if RegolePwa.solo_pwa:
+		return 1.0
+	return 1.0 + LUNGO_ERR * clampf((LUNGO_SPARO - spa) / LUNGO_SCALA, 0.0, 1.0) * clampf((dist - SPARO_D) / LUNGO_RAMPA, 0.0, 1.0)
+
+
 ## PWA: planThrow(th,ax,ay,style,exec). Progetto del lancio: tipo, lato del rilascio, dispersione, tempo. Lo usano il lancio vero, l'anteprima della mira e le scelte dell'IA.
 func plan_throw(th: GiocatoreSim, ax: float, ay: float, style: Variant = 0, exec: float = 0.0) -> Dictionary:
 	var stile: int = 1 if ((style is bool and style) or ((style is int or style is float) and style != 0)) else 0   # 0 piatto, 1 alto
@@ -160,6 +173,7 @@ func plan_throw(th: GiocatoreSim, ax: float, ay: float, style: Variant = 0, exec
 	var comf: float = s.gittata.throw_comf(th) + (wn["along"] * Vento.WIND_RANGE if wn != null else 0.0)
 	if dist > comf:
 		k *= 1.0 + 0.09 * (dist - comf)   # gittata comoda: oltre la distanza che il lanciatore regge la precisione crolla
+	k *= lungo_k(th.s.spa, dist)
 	if wn != null:
 		k *= wn["k"]
 	if hw != 0.0:

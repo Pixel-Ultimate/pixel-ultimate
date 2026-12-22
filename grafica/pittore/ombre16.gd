@@ -5,8 +5,6 @@ extends RefCounted
 ## sotto le parti che stanno sopra, contorno nel tono piu' scuro del colore che tocca invece del nero pieno. Un rettangolo e' [x, y, w, h, colore, fl, gruppo]:
 ## fl&3 = profondita' (0 normale, 1 lontano = un tono piu' scuro, 2 vicino = un tono piu' chiaro), fl&4 = piatto (colore esatto, senza ombre).
 
-const PS_FAR: int = 1
-const PS_NEAR: int = 2
 const PS_FLAT: int = 4
 
 static var _rampe: Dictionary = {}

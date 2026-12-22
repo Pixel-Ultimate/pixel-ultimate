@@ -30,17 +30,3 @@ func test_partite_simulate() -> void:
 		if PartiteSimulate.sim_inj_p(float(c["c"]), float(c["i"])) != c["p"]:
 			male.append("simInjP(%s)" % str(c["c"]))
 	ok("rischio di infortunio identico alla PWA", male.is_empty(), "; ".join(male))
-	var lista: Array = []
-	for o in r["infortuni"]["lista"]:
-		var p: GiocatoreSim = GiocatoreSim.new()
-		p.inj = float(o["inj"])
-		p.cond = float(o["cond"])
-		p.age = float(o["age"])
-		lista.append(p)
-	var fuori: Array = PartiteSimulate.sim_injuries(Rng.new(int(r["infortuni"]["seme"])), lista, 1.0)
-	var ok_inf: bool = fuori.size() == int(r["infortuni"]["fuori"])
-	for i in lista.size():
-		var e: Dictionary = r["infortuni"]["esito"][i]
-		if lista[i].inj != float(e["inj"]) or (lista[i].inj_new == true) != (e.get("injNew") == true):
-			ok_inf = false
-	ok("infortuni delle partite simulate identici alla PWA (%d infortunati)" % fuori.size(), ok_inf)

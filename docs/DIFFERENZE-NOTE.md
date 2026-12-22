@@ -429,3 +429,26 @@ Richiesta del proprietario: il vento deve agire sul volo, senza dominare la part
 - **IA** (`_ai_pull_volo`): cerca carica e direzione con lo stesso volo, leggendo dal 63% al 95% del vento secondo la bravura.
 - **Atterraggio**: il disco resta dove cade, fino a mezzo metro dalla linea laterale (prima 3 m). Se esce resta visibile fuori per 0,4 s (`PULL_FUORI_T`), poi va al segno.
 - **Prove**: `tests/unita/test_pull_tuffo_meteo.gd`, `tests/unita/test_pull_app.gd`. I vecchi controlli su `hw`, `sd` e `PULL_ARIA` descrivevano la regola sostituita.
+
+## Lanci lunghi (22/12/2026)
+
+Richiesta del proprietario: i lanci lunghi riuscivano troppo spesso anche a chi non li sa fare, ma un buon giocatore deve restare molto preciso e sbagliare poco. Solo app: con `RegolePwa.solo_pwa` la dispersione resta quella della PWA.
+
+- **Regola** (`Lanci.lungo_k`, usata da `plan_throw`): da 30 m in su la dispersione si moltiplica per un valore fra 1 e 1,7. Dipende da quanto manca a Sparo 80 (il massimo a 55 o meno) e da quanto si superano i 30 m (il massimo da 36 m). Da Sparo 80 in su vale sempre 1. Mira, stima dell'IA e lancio vero leggono lo stesso progetto.
+- **Lanci da 30 m in su riusciti**, IA contro IA, forza delle squadre 62, 70, 78 e 86, Medio (36 partite prima, 48 dopo; margine circa ±4 punti, ±6 sotto Sparo 60):
+
+| Sparo di chi lancia | Prima | Ora |
+|---|---|---|
+| 85 o più | 87% | 84% |
+| 75-84 | 80% | 84% |
+| 60-74 | 79% | 69% |
+| sotto 60 | 77% | 59% |
+
+Per chi ha 80 o più la formula è identica: le differenze delle prime due righe sono il caso del campione. Mete per partita: 9,9 prima, 9,8 ora.
+- **Provate e scartate**: +100% e +200% partendo da Sparo 85 (sotto 60 riusciva il 43% e il 29%) e +100% partendo da 80 (39%): troppo severe.
+- **Partite simulate** (`Forza`, `PossessoRapido`): non cambiano, usano già Sparo e Difesa in una formula loro.
+- **Prove**: `tests/unita/test_lanci_lunghi.gd`.
+
+## Funzioni della PWA tolte perché mai usate (22/12/2026)
+
+`hasT`, `simInjuries`, `spTxt`, `adultPot`, `starsOf`, `teamMoodKey`, `utHeroSub` erano state portate ma nessuna parte del gioco le chiamava (alcune solo il loro test di parità). Se servissero, il riferimento è in `legacy-pwa/` e i valori campione restano in `tests/riferimenti/`. Tolti anche `Js.urshift`, `FiltroNomi.accettabile`, `SuiteMotore.numero_passi`/`nome_passo`, `Ombre16.PS_FAR`/`PS_NEAR` e `RiquadroAllenatore`.

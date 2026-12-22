@@ -86,11 +86,11 @@ func test_obiettivi() -> void:
 		if choose != af["choose"] or not Riferimenti.uguali(sv.d["sp"], af["sp"]) or not Riferimenti.uguali(sv.d["obj"], af["obj"]) or not Riferimenti.uguali(sv.d["news"], af["news"]):
 			male.append(q + "spChoose")
 		var pay2: Array = [[true, false], [true, true], [false, true], [false, false]].map(func(x: Array) -> int: return Sponsor.sp_payout(sv, x[0], x[1]))
-		if not Riferimenti.uguali(pay2, pr["pay2"]) or Sponsor.sp_txt(sv) != pr["sptx"]:
+		if not Riferimenti.uguali(pay2, pr["pay2"]):
 			male.append(q + "dopo la scelta")
 		sv.d.erase("sp")
 		Sponsor.sp_default(sv, ctx)
-		if not Riferimenti.uguali(sv.d["sp"], pr["def"]) or Sponsor.sp_txt(sv) != pr["sptx2"]:
+		if not Riferimenti.uguali(sv.d["sp"], pr["def"]):
 			male.append(q + "spDefault")
 		var ob: Dictionary = (sv.d["obj"] as Dictionary).duplicate(true)
 		ob["rel"] = 1

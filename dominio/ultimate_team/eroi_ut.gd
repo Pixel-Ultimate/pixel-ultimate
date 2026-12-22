@@ -151,13 +151,6 @@ static func ut_hero_auto(ut: Dictionary, rng: Rng) -> void:
 			col[ut["sel"][j]]["hk"] = cp[j]["hero"]
 
 
-## PWA: utHeroSub(). La riga di riepilogo («2 in campo su 3 · 5 trovati su 9»).
-static func ut_hero_sub(ut: Dictionary) -> String:
-	ut_hero_fix(ut)
-	var n: int = (ut["col"] as Array).filter(func(c: Dictionary) -> bool: return Js.vero(c.get("hk"))).size()
-	return "%d in campo su %d · %d trovati su %d" % [n, Superpoteri.HERO_N, (ut["hc"] as Dictionary).size(), Superpoteri.HERO_K.size()]
-
-
 ## PWA: utHeroBotRoster(). Nessun altro giocatore online: una squadra del computer della tua forza, con tre eroi a caso di livello che cresce con i tuoi punti. `seme` = «uhbot|punti|ora».
 static func ut_hero_bot_roster(ut: Dictionary, punti: int, punti_iniziali: int, seme: String, rng: Rng) -> Array:
 	var ros: Array = CarteUt.ut_opp_roster(clampf(float(UltimateTeam.power(ut)), 40.0, 95.0), seme)

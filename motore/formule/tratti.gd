@@ -43,11 +43,6 @@ static func trait_for(nome: String, st: Dictionary, ruolo: String) -> String:
 	return migliore[0] if migliore[1] >= 2 else ""
 
 
-## PWA: hasT
-static func has_t(p: Dictionary, t: String) -> bool:
-	return not p.is_empty() and p.get("trait", "") == t
-
-
 ## PWA: devOf. Velocita' di crescita individuale: da 0,70 (lenta) a 1,40 (rapida).
 static func dev_of(nome: String) -> float:
 	return 0.7 + float(Js.hash_str("dev|" + nome) % 71) / 100

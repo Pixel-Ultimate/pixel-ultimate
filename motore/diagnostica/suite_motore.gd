@@ -25,14 +25,6 @@ func _init(n_partite: int = 6, seme: int = 2026) -> void:
 		["Salto da fermo o in corsa nella scena laterale", _p_salto], ["Equipaggiamento di Ultimate Team", Callable()], ["Superpoteri: i nove eroi e le combo", _p_superpoteri]]
 
 
-func numero_passi() -> int:
-	return _passi.size()
-
-
-func nome_passo(i: int) -> String:
-	return _passi[i][0]
-
-
 ## Il passo i e' portato? (quelli di Ultimate Team arrivano con la tappa indicata in RINVIATI)
 func portato(i: int) -> bool:
 	return (_passi[i][1] as Callable).is_valid()

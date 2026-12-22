@@ -18,11 +18,6 @@ static func uint32(x: int) -> int:
 	return x & 0xFFFFFFFF
 
 
-## Scorrimento senza segno a destra (x>>>n).
-static func urshift(x: int, n: int) -> int:
-	return (x & 0xFFFFFFFF) >> n
-
-
 ## Math.imul: prodotto a 32 bit con segno. Si moltiplica a pezzi di 16 bit per non superare i 64 bit.
 static func imul(a: int, b: int) -> int:
 	var ah: int = (a >> 16) & 0xFFFF
