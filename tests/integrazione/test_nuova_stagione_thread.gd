@@ -58,6 +58,22 @@ func test_thread_uguale_al_thread_principale() -> void:
 		ok("%s: il salvataggio dopo il thread riesce" % nome, CarrieraApp.errore_salvataggio == OK)
 
 
+## L'app si chiude mentre la stagione si calcola: `chiudi` (da Navigazione all'uscita) aspetta il thread, altrimenti Godot smonterebbe gli script mentre lui li usa.
+func test_chiusura_durante_il_calcolo() -> void:
+	var a: Array = _fine_stagione("New York PoNY", 21)
+	CarrieraApp.chiudi()
+	CarrieraApp.sv = a[0]
+	CarrieraApp.ctx = a[1]
+	CarrieraApp.nuova_stagione(albero)
+	ok("il calcolo è in corso", CarrieraApp._compito_stagione >= 0)
+	CarrieraApp.chiudi()
+	ok("dopo la chiusura il calcolo è finito", CarrieraApp._compito_stagione == -1 and (a[0] as StatoCarriera).season == 2)
+	for i in 5:
+		await albero.process_frame
+	ok("chi aspettava la stagione riprende senza riaprire la carriera", not CarrieraApp.attiva())
+	ok("il velo d'attesa si chiude lo stesso", albero.root.get_node_or_null("velo_attesa") == null or (albero.root.get_node("velo_attesa") as Node).is_queued_for_deletion())
+
+
 func test_pulizia() -> void:
 	CarrieraApp.chiudi()
 	for s in range(1, ArchivioCarriera.SLOT + 1):

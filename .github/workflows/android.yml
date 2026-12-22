@@ -284,5 +284,6 @@ jobs:
         with:
           name: ${{ env.TIPO == 'play' && 'aab-play' || format('apk-{0}', env.TIPO) }}
           path: build/${{ env.FILE }}
-          retention-days: 30
+          # gli APK di prova sono tanti (~60 MB l'uno) e occupano spazio di Actions: bastano 7 giorni, AAB e APK di rilascio restano 30
+          retention-days: ${{ env.TIPO == 'prova' && 7 || 30 }}
           if-no-files-found: error

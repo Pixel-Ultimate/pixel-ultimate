@@ -42,7 +42,7 @@ Il testo base64 si incolla in **Settings › Secrets and variables › Actions �
 
 ## Costruire dalla CI
 
-**Actions › Build Android › Run workflow**: `prova` (firma di debug) o `release` (firma di release). L'APK resta 30 giorni tra gli «Artifacts» del lavoro. Il workflow controlla l'APK prima di consegnarlo: firma valida, version code, identificativo e orientamento orizzontale.
+**Actions › Build Android › Run workflow**: `prova` (firma di debug) o `release` (firma di release). L'APK resta tra gli «Artifacts» del lavoro 7 giorni (`prova`) o 30 (`release`). Il workflow controlla l'APK prima di consegnarlo: firma valida, version code, identificativo e orientamento orizzontale.
 Sulle pull request il workflow parte da solo **solo** se cambiano esportazione, progetto o strumenti di build. Se manca un valore per la `release`, il lavoro si ferma e scrive nel riepilogo **esattamente** quali.
 
 ## AAB per il test interno di Google Play

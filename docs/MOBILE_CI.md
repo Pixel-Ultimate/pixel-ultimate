@@ -4,7 +4,7 @@ Pixel Ultimate usa il progetto Godot in radice, con i preset `Android` e `iOS` i
 
 | Workflow GitHub Actions | Avvio | Risultato |
 |---|---|---|
-| **Android · build e distribuzione (testing)** | Dopo la verifica su `main` se cambia il gioco Android. Supporta anche il push o l’avvio manuale su `testing` | APK in `apk-prova` per 30 giorni. Firebase è un passaggio facoltativo dopo l'upload dell'artefatto. |
+| **Android · build e distribuzione (testing)** | Dopo la verifica su `main` se cambia il gioco Android. Supporta anche il push o l’avvio manuale su `testing` | APK in `apk-prova` per 7 giorni. Firebase è un passaggio facoltativo dopo l'upload dell'artefatto. |
 | **iOS manuale · ShipThis (consuma un utilizzo)** | **Run workflow**, seleziona un ramo e spunta la conferma | Un utilizzo ShipThis per un'IPA demo in `ios-ipa-demo` per 30 giorni. |
 | **iOS manuale · Xcode / firma Apple** | **Run workflow** esplicito, su macOS GitHub | Progetto Xcode compilato senza firma, oppure IPA ad hoc con le credenziali Apple del proprietario. |
 

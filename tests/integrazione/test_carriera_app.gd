@@ -488,3 +488,21 @@ func test_rosa_e_decisioni() -> void:
 	for s in range(1, ArchivioCarriera.SLOT + 1):
 		ArchivioCarriera.elimina(s)
 	ArchivioCarriera.cartella = ArchivioCarriera.CARTELLA
+
+
+## Blocchi visti su iPad (build 302) mentre l'app si chiudeva: Godot 4.7.2 va in errore se una lambda è l'ultima a tenere vivo il suo script. L'altro caso (chiusura durante la nuova stagione) è in test_nuova_stagione_thread.gd.
+func test_ganci_senza_lambda() -> void:
+	ArchivioCarriera.cartella = "user://prova_chiusura_app/"
+	ArchivioCarriera.elimina(1)
+	CarrieraApp.nuova("Mooncatchers", 1)
+	var contesto: ContestoCarriera = CarrieraApp.ctx
+	var anonime: Array[String] = []
+	for p: Dictionary in contesto.get_property_list():
+		if p["type"] == TYPE_CALLABLE and (contesto.get(p["name"]) as Callable).is_custom():
+			anonime.append(p["name"])
+	ok("i ganci della carriera sono metodi, non lambda", anonime.is_empty(), ", ".join(anonime))
+	ok("i ganci dell'app sono collegati", contesto.salva.is_valid() and contesto.riconoscimento.is_valid() and contesto.stadio_oro.is_valid())
+	uguale("il gancio dello Stadio d'Oro risponde come prima", Premi.stadio_acceso(PremiApp.stato()), contesto.stadio_oro.call())
+	CarrieraApp.chiudi()
+	ArchivioCarriera.elimina(1)
+	ArchivioCarriera.cartella = ArchivioCarriera.CARTELLA

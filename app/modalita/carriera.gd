@@ -10,6 +10,7 @@ static var slot: int = 0
 static var errore_salvataggio: Error = OK
 ## L'ultimo messaggio da mostrare nella schermata principale (risultato della partita, avvisi).
 static var messaggio: String = ""
+static var _compito_stagione: int = -1   # il calcolo della nuova stagione in corso nel thread (-1 = nessuno)
 static var stampa: Variant = null   # il contesto della conferenza stampa dopo l'ultima partita giocata (PWA: pressNext)
 
 
@@ -20,12 +21,21 @@ static func _seme() -> int:
 static func _nuovo_contesto() -> ContestoCarriera:
 	var c: ContestoCarriera = ContestoCarriera.new(_seme())
 	c.salva = Callable(CarrieraApp, "salva")
-	c.riconoscimento = func(comp: String) -> void: RiconoscimentiApp.carriera(CarrieraApp.sv, comp)   # i badge del menu iniziale
-	c.stadio_oro = func() -> bool: return Premi.stadio_acceso(PremiApp.stato())   # lo Stadio d'Oro dei sostenitori
+	# Metodi e non funzioni anonime: una lambda rimasta per ultima a tenere vivo il suo script fa andare in errore Godot 4.7.2 mentre l'app si chiude (visto su iPad)
+	c.riconoscimento = Callable(CarrieraApp, "_riconoscimento")   # i badge del menu iniziale
+	c.stadio_oro = Callable(CarrieraApp, "_stadio_oro")   # lo Stadio d'Oro dei sostenitori
 	Mercato.collega(c)   # il mercato del giocatore e la ricerca all'estero
 	Eucf.collega(c)   # il campo dell'EUCF e il blocco della nuova stagione
 	LegaIncrociata.collega(c)   # offerte di lavoro e scambi con le altre leghe
 	return c
+
+
+static func _riconoscimento(comp: String) -> void:
+	RiconoscimentiApp.carriera(sv, comp)
+
+
+static func _stadio_oro() -> bool:
+	return Premi.stadio_acceso(PremiApp.stato())
 
 
 static func attiva() -> bool:
@@ -63,9 +73,10 @@ static func nuova_stagione(albero: SceneTree) -> bool:
 	var stato: StatoCarriera = sv
 	var contesto: ContestoCarriera = ctx
 	var compito: int = WorkerThreadPool.add_task(func() -> void: esito[0] = GiroStagione.new_season(stato, contesto), false, "nuova stagione")
-	while not WorkerThreadPool.is_task_completed(compito):
+	_compito_stagione = compito
+	while _compito_stagione == compito and not WorkerThreadPool.is_task_completed(compito):
 		await albero.process_frame
-	WorkerThreadPool.wait_for_task_completion(compito)
+	_attendi_stagione()
 	contesto.salva = gancio_salva
 	contesto.riconoscimento = gancio_ric
 	contesto.stadio_oro = gancio_oro
@@ -157,8 +168,16 @@ static func _descrizione_build() -> String:
 	return str(b.descrizione()) if b != null else ""
 
 
+## Se l'app si chiude mentre la nuova stagione si calcola, il thread deve finire prima che Godot smonti gli script (altrimenti l'app va in errore).
+static func _attendi_stagione() -> void:
+	if _compito_stagione >= 0:
+		WorkerThreadPool.wait_for_task_completion(_compito_stagione)
+		_compito_stagione = -1
+
+
 ## Torna al titolo: la carriera non resta in memoria.
 static func chiudi() -> void:
+	_attendi_stagione()
 	sv = null
 	ctx = null
 	slot = 0
