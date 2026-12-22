@@ -236,6 +236,33 @@ func test_tasto_indietro_android() -> void:
 	ok("dal Tutorial Indietro torna al titolo", await _attendi("res://app/main.tscn"))
 
 
+## Uscendo dalla Carriera la schermata resta toccabile finche' il titolo si carica: la carriera deve restare aperta fino al cambio, altrimenti un tocco in quell'attimo trovava dati mancanti.
+func test_uscita_dalla_carriera() -> void:
+	const HOME: String = "res://app/schermate/carriera_home.tscn"
+	primi_passi_gia_fatti()
+	ReteApp.collegata = true
+	ArchivioCarriera.cartella = "user://prova_uscita_carriera/"
+	for modo: String in ["menu", "indietro"]:
+		ArchivioCarriera.elimina(1)
+		CarrieraApp.nuova("Mooncatchers", 1)
+		Navigazione.apri(HOME)
+		ok("si apre la Carriera (%s)" % modo, await _attendi(HOME))
+		var home: GuscioCarriera = albero.current_scene as GuscioCarriera
+		if home.finestra_aperta():
+			home.chiudi_finestra()
+		if modo == "menu":
+			home._menu()
+			var esci: Array = home.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Menu principale")
+			(esci[0] as Button).pressed.emit()
+		else:
+			Navigazione._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+		ok("finche' si vede la Carriera i dati ci sono (%s)" % modo, albero.current_scene != home or CarrieraApp.attiva())
+		ok("si arriva al titolo (%s)" % modo, await _attendi("res://app/main.tscn"))
+		ok("sul titolo la carriera non e' piu' in memoria (%s)" % modo, not CarrieraApp.attiva())
+	ArchivioCarriera.elimina(1)
+	ArchivioCarriera.cartella = ArchivioCarriera.CARTELLA
+
+
 func test_clic_dei_menu() -> void:
 	var b: Button = Button.new()
 	albero.root.add_child(b)
