@@ -60,6 +60,13 @@ func entra(c: String) -> Dictionary:
 
 ## Verifica il codice memorizzato prima di abilitare gli acquisti amministratore.
 func verifica_negozio() -> bool:
+	return await verifica_accesso()
+
+
+## Confronta il codice salvato con le regole del server anche quando si apre Eventi.
+func verifica_accesso() -> bool:
+	if not disponibile():
+		return false
 	var c: String = codice()
 	if c.is_empty():
 		return false
@@ -67,7 +74,7 @@ func verifica_negozio() -> bool:
 	if online.p.is_empty():
 		online.usa_profilo(false)
 	var e: Dictionary = await online.sessione_admin(c)
-	return e["ok"] and codice() == c
+	return disponibile() and e["ok"] and codice() == c
 
 
 ## PWA: «admReset». Chiude la stagione in corso per tutti e ne apre una nuova. {ok, nuova, chiusa}
