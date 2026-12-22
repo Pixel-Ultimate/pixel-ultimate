@@ -60,7 +60,7 @@ static func crea(sv: StatoCarriera, _ridisegna: Callable) -> VBoxContainer:
 	pastiglie.add_theme_constant_override("v_separation", 6)
 	col.add_child(pastiglie)
 	if Js.vero(nx.get("rank")):
-		pastiglie.add_child(_pastiglia("Conference" if usa else "Classifica", "%d°" % int(nx["rank"]), TemaPixel.INK))
+		pastiglie.add_child(_pastiglia("Conference" if usa else "Classifica", Traduttore.posto(int(nx["rank"])), TemaPixel.INK))
 	if Js.vero(nx.get("qual")):
 		pastiglie.add_child(_pastiglia("Qualificazione", "EUCF", TemaPixel.GOOD))
 	if nx.get("prize") != null:

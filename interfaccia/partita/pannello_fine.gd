@@ -39,7 +39,7 @@ static func costruisci(p: PannelliPartita) -> void:
 		col.add_child(_statistiche(g, mio, loro))
 	_dettagli(p, col, g, migliori)
 	if fin.get("hurt") is Array and not (fin["hurt"] as Array).is_empty():
-		col.add_child(_testo("Infortuni: " + ", ".join((fin["hurt"] as Array).map(func(h: Dictionary) -> String: return "%s (%d %s di stop)" % [h["name"], h["inj"], "partite" if h["inj"] > 1 else "partita"])) + ".", 18, TemaPixel.BAD))
+		col.add_child(_testo(_infortuni(fin["hurt"]), 18, TemaPixel.BAD))
 
 
 
@@ -99,7 +99,13 @@ static func _carriera(p: PannelliPartita, g: StatoPartita, fin: Dictionary, tito
 	_dettagli(p, pagine[1], g, migliori, pagine[2])
 	_crescita(pagine[2], fin)
 	if fin.get("hurt") is Array and not fin["hurt"].is_empty():
-		pagine[2].add_child(_testo("Infortuni: " + ", ".join(fin["hurt"].map(func(h: Dictionary) -> String: return "%s (%d %s di stop)" % [h["name"], h["inj"], "partite" if h["inj"] > 1 else "partita"])) + ".", 18, TemaPixel.BAD))
+		pagine[2].add_child(_testo(_infortuni(fin["hurt"]), 18, TemaPixel.BAD))
+
+
+## «Infortuni: Rossi (2 partite di stop), Bianchi (1 partita di stop).» Ogni nome si traduce da solo: in una frase sola il secondo resterebbe in italiano.
+static func _infortuni(feriti: Array) -> String:
+	return "Infortuni: " + ", ".join(feriti.map(func(h: Dictionary) -> String:
+		return Traduttore.tr_testo("%s (%d %s di stop)" % [h["name"], h["inj"], "partite" if h["inj"] > 1 else "partita"]))) + "."
 
 
 static func _testo(testo: String, misura: int, colore: Color) -> Label:
@@ -322,6 +328,6 @@ static func _crescita(col: VBoxContainer, fin: Dictionary) -> void:
 	for c in fin["grow"]:
 		if not per_giocatore.has(c["name"]):
 			per_giocatore[c["name"]] = []
-		per_giocatore[c["name"]].append("%s %d→%d" % [Overall.LBL.get(c["k"], c["k"]), int(c["from"]), int(c["to"])])
+		per_giocatore[c["name"]].append("%s %d→%d" % [Traduttore.tr_testo(Overall.LBL.get(c["k"], c["k"])), int(c["from"]), int(c["to"])])
 	for nome in per_giocatore:
 		col.add_child(_testo("%s: %s" % [nome, ", ".join(per_giocatore[nome])], 18, Color("#f4f4f4")))

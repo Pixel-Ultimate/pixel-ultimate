@@ -71,7 +71,7 @@ static func linea(sv: StatoCarriera, chiave: String, nome: String) -> PanelConta
 	for pezzo in pezzi:
 		r.add_child(_scritta(pezzo, 16, colore))
 	if not avvisi.is_empty():
-		r.add_child(_scritta(" · ".join(avvisi), 14, Color("#ff9a8a") if colore == TemaPixel.BAD else RiquadriCasa.ARANCIO))
+		r.add_child(_scritta(" · ".join(avvisi.map(Traduttore.tr_testo)), 14, Color("#ff9a8a") if colore == TemaPixel.BAD else RiquadriCasa.ARANCIO))
 	return p_linea
 
 

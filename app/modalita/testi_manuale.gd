@@ -70,6 +70,17 @@ const PARAGRAFI_NUOVI: Dictionary = {
 		"Alla prima visita di ogni sezione un fumetto la spiega (si spegne da Impostazioni › Generali › Suggerimenti).",
 	"«Solo chi posso prendere» nasconde chi costa troppo, chiede più reputazione o non ha posto in rosa; «Ordina per» cambia l’ordine.":
 		"«Solo disponibili» nasconde chi costa troppo, chiede più reputazione o non ha posto in rosa; «Ordina per» cambia l’ordine.",
+	# Queste righe parlavano del gioco nel browser (rotazione, schermo intero, «Aggiungi a Home»): nell’app non ci sono.
+	"Sul telefono si gioca in orizzontale: se lo tieni in verticale il gioco si gira da solo.":
+		"Il gioco resta sempre in orizzontale: puoi girare il telefono da un lato o dall’altro.",
+	"<b>Telefono e schermo</b>: il campo si gioca in orizzontale; in verticale il gioco si gira da solo (si spegne da Impostazioni › Schermo e audio). Per averlo come app: iPhone, Safari › Condividi › Aggiungi a Home; Android, menu › Aggiungi a schermata Home.":
+		"<b>Telefono e schermo</b>: si gioca sempre in orizzontale. Se giri il telefono dall’altro lato, l’immagine si raddrizza da sola.",
+	"<b>Dimensione dell’interfaccia</b>: menu e pulsanti si adattano allo schermo. In Impostazioni › Schermo e audio scegli la dimensione (da «Più piccola» a «Molto più grande») e, a parte, quella dei pulsanti di gioco.":
+		"<b>Dimensione dell’interfaccia</b>: menu e pulsanti si adattano allo schermo. In Impostazioni › Schermo e audio scegli la dimensione (da «Più piccola» a «Molto più grande»). Quella dei pulsanti di gioco si sceglie in Impostazioni › Comandi.",
+	"<i>Schermo e audio</i>: interfaccia, colonna della carriera, audio, rotazione, schermo intero.":
+		"<i>Schermo e audio</i>: fluidità, dettaglio di pioggia e neve, interfaccia, colonna della carriera, musica, effetti sonori, movimento e vibrazione.",
+	"<b>Pausa e sospensione</b>: il tasto «II» in alto a destra ferma la partita (si ferma da sola se cambi app). Da lì regoli audio, salti e tuffi, difesa e schermo intero, apri la guida o abbandoni.":
+		"<b>Pausa e sospensione</b>: il tasto «II» in alto a destra ferma la partita (si ferma da sola se cambi app). Da lì regoli musica, effetti sonori, salti e tuffi e difesa, apri le impostazioni o la guida, oppure abbandoni.",
 	"I Primi passi si aprono nella tua prima partita. Puoi fare le prove al tuo ritmo.":
 		"Apri la <b>Guida passo passo</b> in alto nella Guida per leggere le lezioni.",
 	"<b>Touch e mouse</b>: per lanciare trascina il dito all’indietro e rilascia; per chiamare un compagno toccalo; in difesa usa i pulsanti rossi in basso.":

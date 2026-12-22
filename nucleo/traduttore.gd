@@ -10,9 +10,11 @@ const SIGLE: Dictionary = {"en": {"G": "MD", "V": "W", "S": "L"},
 const MEMORIA_MAX: int = 4000
 const VIRGOLETTE: Dictionary = {"en": ["“", "”"], "fr": ["«\u00a0", "\u00a0»"], "de": ["„", "“"], "es": ["«", "»"]}
 ## I numeri d'ordine: il dizionario scrive «{0}th place», «{0}e place», «{0}.° puesto»; con 1, 2 e 3 (e in spagnolo con 1 e 3 davanti al nome) la forma e' un'altra. In tedesco si scrive «Platz 1».
-const ORDINALI: Dictionary = {"en": [["(?<!1)1th\\b", "1st"], ["(?<!1)2th\\b", "2nd"], ["(?<!1)3th\\b", "3rd"]],
-		"fr": [["(?<!\\d)1e(?= (place|journée|saison)\\b)|(?<=\\bla )1e\\b", "1re"], ["(?<!\\d)1e\\b", "1er"]],
-		"es": [["(?<!1)([13])\\.° (?=puesto|partido)", "$1.er "]]}
+## In italiano «assist» non cambia al plurale: «1 assists» torna al singolare qui, una volta per tutti i messaggi. In spagnolo «y» davanti a un nome che comincia per I diventa «e» («Ugo Verdi e Ivo Neri»).
+const ORDINALI: Dictionary = {"en": [["(?<!1)1th\\b", "1st"], ["(?<!1)2th\\b", "2nd"], ["(?<!1)3th\\b", "3rd"], ["(?<![\\d.,])1 assists\\b", "1 assist"]],
+		"fr": [["(?<!\\d)1e(?= (place|journée|saison)\\b)|(?<=\\bla )1e\\b", "1re"], ["(?<!\\d)1e\\b", "1er"], ["(?<![\\d.,])1 assists\\b", "1 assist"]],
+		"de": [["(?<![\\d.,])1 Assists\\b", "1 Assist"]],
+		"es": [["(?<!1)([13])\\.° (?=puesto|partido)", "$1.er "], ["(?<![\\d.,])1 asistencias\\b", "1 asistencia"], [" y (?=(?:[IÍ]|Hi)(?![aeo]))", " e "]]}
 
 static var lingua: String = "it"
 static var _testi: Dictionary = {}
@@ -47,10 +49,11 @@ static func _prepara_regex() -> void:
 	_resto = RegEx.create_from_string("[.!?] \\{[#^=]?\\d+\\}$")
 	_segnaposto = RegEx.create_from_string("\\{([#^=]?)(\\d+)\\}")
 	_numeri = RegEx.create_from_string("[A-Z]{2,}")
-	# la fine di una frase: il punto dopo una parola (non dopo un'iniziale, «M. Rossi») o il segno delle gemme, e poi l'inizio di un'altra
+	# la fine di una frase: il punto dopo una parola (non dopo un'iniziale, «M. Rossi») o il segno delle gemme, e poi l'inizio di un'altra.
+	# Certe squadre finiscono con un punto o un'iniziale («shame.», «Rhino Slam!», «SMASH'D»): dopo il nome un risultato («7–4») non apre una frase, le frasi fisse della giornata si'
 	var parola: String = "[\\w\\x{00C0}-\\x{00FF}]"
-	_frasi = RegEx.create_from_string("(?<=%s%s[.!?…]|[0-9%%°ª)»][.!?…]|%s[!?]|Serie [A-Z]\\.| ◆)[ \\x{00A0}]+(?!Liga\\b)(?=[A-Z\\x{00C0}-\\x{00DE}0-9+−«])" % [parola, parola, parola])
-
+	_frasi = RegEx.create_from_string("(?<=%s%s[.!?…]|[0-9%%°ª)»][.!?…]|%s[!?]|Serie [A-Z]\\.| ◆)[ \\x{00A0}]+(?!Liga\\b|\\d+–\\d)(?=[A-Z\\x{00C0}-\\x{00DE}0-9+−«])" % [parola, parola, parola]
+		+ "|(?<=[.!?])[ \\x{00A0}]+(?=Derby (?:vinto|perso)\\b|Prossima: |Ranking nazionale: )")
 	for codice: String in ORDINALI:
 		_ordinali[codice] = ORDINALI[codice].map(func(o: Array) -> Array: return [RegEx.create_from_string(o[0]), o[1]])
 
@@ -144,7 +147,17 @@ static func _traduci(s: String) -> String:
 		if tradotto != detto:
 			var segni: Array = VIRGOLETTE.get(lingua, ["«", "»"])
 			out = segni[0] + tradotto + segni[1]
+	if out == "" and not RegolePwa.solo_pwa:
+		out = tr_testo(t.trim_suffix(".")) + "." if t.ends_with(".") and esatto(t.trim_suffix(".")) else _titolo_e_testo(t)   # il codice aggiunge il punto a una voce che il dizionario ha senza
 	return testa + out + coda if out != "" else s
+
+
+## «Torneo amichevole: Bel torneo: gruppo più unito, gambe più pesanti.»: gli imprevisti finiscono nelle notizie come titolo, due punti ed esito, che il dizionario conosce uno per uno. "" se il titolo non e' suo.
+static func _titolo_e_testo(t: String) -> String:
+	var due_punti: int = t.find(": ")
+	if due_punti <= 0 or not esatto(t.left(due_punti)):
+		return ""
+	return "%s: %s" % [tr_testo(t.left(due_punti)), tr_testo(t.substr(due_punti + 2))]
 
 
 ## La scritta divisa in frasi, tradotte una per una: i messaggi della carriera sono pezzi attaccati («Giornata 3 di 13 conclusa: ... Prossima: ... Derby vinto: ...»). "" se non ne conosce nessuna.
@@ -232,6 +245,12 @@ static func campo(s: String) -> String:
 ## L'intestazione della colonna «giocate» nelle classifiche. In italiano e' la stessa G della giornata; nelle altre lingue no, e con sigla("G") la colonna diceva «MD» o «ST».
 static func sigla_giocate() -> String:
 	return str({"en": "GP", "fr": "J", "de": "Sp", "es": "PJ"}.get(lingua, "G"))
+
+
+## Un numero d'ordine scritto da solo («3°»): «3rd» in inglese, «3e» in francese, «3.» in tedesco, «3.°» in spagnolo.
+static func posto(n: int) -> String:
+	_prepara_regex()
+	return _con_ordinali(str(n) + str({"en": "th", "fr": "e", "de": ".", "es": ".°"}.get(lingua, "°")))
 
 
 ## «S1·G3»: stagione e giornata in breve.

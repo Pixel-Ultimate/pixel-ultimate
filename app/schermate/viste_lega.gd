@@ -516,7 +516,7 @@ static func fasi_finali(sv: StatoCarriera) -> Control:
 		if Js.vero(lv.get("order")):
 			var posti: Array = []
 			for i in (lv["order"] as Array).size():
-				posti.append("%d° %s" % [base + i, lv["order"][i]])
+				posti.append("%s %s" % [Traduttore.posto(base + i), lv["order"][i]])
 			VisteTorneo.nota(col, "Classifica: " + " · ".join(posti))
 	return col
 

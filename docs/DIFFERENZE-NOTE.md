@@ -455,15 +455,22 @@ Per chi ha 80 o più la formula è identica: le differenze delle prime due righe
 
 ## Traduzioni rilette e spagnolo (22/12/2026)
 
-Solo testi: gioco, salvataggi e scritte italiane non cambiano (tranne i due casi in fondo). I dizionari della PWA (`dati/json/lingua_*.json`) restano com'erano; con `RegolePwa.solo_pwa` i test di parità usano ancora solo quelli e il traduttore originale.
+Solo testi: gioco, salvataggi e scritte italiane non cambiano (tranne i casi in fondo). I dizionari della PWA (`dati/json/lingua_*.json`) restano com'erano; con `RegolePwa.solo_pwa` i test di parità usano ancora solo quelli e il traduttore originale.
 
 - **Correzioni** in `dati/lingue/en.json`, `fr.json`, `de.json`: ogni voce prende il posto di quella della PWA. Parole fisse uguali ovunque (per esempio francese «assists» e «blocks», tedesco «Blocks» e «reguläre Saison», inglese «Point 1» nella barra della partita e non «Goal 1»).
 - **Spagnolo**: la PWA non lo ha. `dati/lingue/es.json` contiene tutte le sue scritte, `app.json` ha una quarta colonna. Privacy, cancellazione e assistenza aprono le pagine spagnole del sito. I numeri d'ordine si scrivono «2.°» e non «2.º», perché nel carattere del gioco «º» è disegnato come una «o».
 - **Una frase alla volta** (`Traduttore._a_frasi`): un messaggio composto da più frasi, se il dizionario non lo conosce intero, si divide e si traduce frase per frase. Un modello non può più prendersi due frasi in un solo segnaposto.
 - **Modello tolto**: «G{0} di {1}» (giornata) trasformava ogni frase che comincia per G («Giocatori di…»). Nell'app vale solo con i numeri. Una traduzione vuota in `dati/lingue/<lingua>.json` toglie un modello della PWA.
 - **Francese**: lo spazio prima di «: ; ! ?» e dentro le virgolette è quello che non va a capo.
-- **Numeri d'ordine** (`Traduttore.ORDINALI`): «1st, 2nd, 3rd, 4th» in inglese (la PWA scriveva «place 1»), «1re place» e «1er» in francese, «1.er puesto» in spagnolo.
+- **Numeri d'ordine** (`Traduttore.ORDINALI`): «1st, 2nd, 3rd, 4th» in inglese (la PWA scriveva «place 1»), «1re place» e «1er» in francese, «1.er puesto» in spagnolo. `Traduttore.posto(n)` vale per il numero scritto da solo. Lì si sistema anche «1 assists» (in italiano «assist» non cambia al plurale).
+- **Elenchi composti nel codice** (infortuni e crescita a fine partita, bonus dell'equipaggiamento, mesi dei badge, avvisi della linea, obiettivi delle Sfide): ogni voce si traduce da sola prima di unirle; nella PWA dalla seconda in poi restavano in italiano.
+- **Titoli corti delle notizie** (`Posta.al_short`): la PWA accorciava la frase italiana e il dizionario non la riconosceva più. Nelle altre lingue si accorcia la frase già tradotta; in italiano il risultato è identico.
+- **Imprevisti nelle notizie** («Titolo: esito»): titolo ed esito si traducono separatamente (`Traduttore._titolo_e_testo`).
+- **Frasi a cui il codice aggiunge il punto** (descrizioni di staff e strutture): se il dizionario ha la voce senza punto, si traduce quella e il punto si rimette in fondo.
+- **Squadre con un punto o un'iniziale in fondo al nome** («shame.», «Rhino Slam!», «SMASH'D»): il risultato resta nella sua frase e la frase dopo si traduce.
 - **Nomi «Blu» e «Rossi»**: nella partita veloce sono tradotti anche nel punteggio, nella pausa, a fine partita e dipinti nelle mete.
-- **Italiano corretto**: «Siete campionesse d'Italia!» nella lega Women e «Siete campioni d'Italia Mixed!» nel Mixed; «Resta 1 lavoro individuale» al singolare.
+- **Italiano corretto**: «Siete campionesse d'Italia!» nella lega Women e «Siete campioni d'Italia Mixed!» nel Mixed; «Resta 1 lavoro individuale» al singolare; «dopo 1 partita, 1 meta» nei messaggi di ritiro (la PWA scriveva «1 partite, 1 mete») e «1 giovane migliorato» nei premi delle strutture.
+- **Guida corretta anche in italiano** (`TestiManuale.PARAGRAFI_NUOVI`): otto righe della PWA dicevano cose non vere nell'app. Il filtro del Mercato si chiama «Solo disponibili»; i Suggerimenti stanno in Impostazioni › Generali; la dimensione dei pulsanti di gioco in Impostazioni › Comandi; non ci sono rotazione, schermo intero né «Aggiungi a Home».
+- **«Classifica»** da sola è la tabella del campionato: «Standings» in inglese, «Tabelle» in tedesco. In Ultimate Team il pulsante usa in quelle due lingue la voce «Classifica online» («Online ranking», «Online-Rangliste»).
 - **Costo**: caricare una lingua richiede tra 0 e 10 ms in più (misura prima/dopo su un server Linux: inglese 36-38 ms prima, 38-49 dopo), una volta sola; una scritta nuova costa come prima (circa 0,3 ms) e poi resta in memoria. In italiano nessuna differenza.
 - **Prove**: `test_scritte_rilette`, `test_sigle_dell_app` e `test_messaggi_composti` in `tests/parita/test_lingue.gd`, `test_messaggi_carriera`, `test_impaginazione` in cinque lingue.

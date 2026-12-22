@@ -317,6 +317,9 @@ static func retire_own(sv: StatoCarriera) -> void:
 					"lk": p.get("look"), "t": int(p.get("t", 0)), "nk": p.get("nick") if p.get("nick") else "", "gn": 1 if (p.get("gen") or p.get("f")) else 0, "fe": 1 if p.get("f") else 0, "md": AzioniGiocatore.medals_of(p).slice(0, 4)})
 			sv.d["hof"] = h
 			sv.rep = clampf(sv.rep + 1.0, 0.0, 100.0)
-		var det: String = (" dopo %d partite, %d mete e %d assist con la squadra" % [c["mp"], c["g"], c["a"]]) if (c is Dictionary and c.get("mp")) else ""
+		var det: String = ""
+		if c is Dictionary and c.get("mp"):
+			var una: bool = int(c["mp"]) == 1 and not RegolePwa.solo_pwa   # nella PWA «1 partite, 1 mete»
+			det = " dopo %d %s, %d %s e %d assist con la squadra" % [c["mp"], "partita" if una else "partite", c["g"], "meta" if int(c["g"]) == 1 and not RegolePwa.solo_pwa else "mete", c["a"]]
 		Notizie.alert_add(sv, "bye", "%s si è ritirat%s a %d anni%s%s" % [Notizie.pname(p), Notizie.oa(p), p["age"], det, ": entra nella Hall of Fame." if hof else "."])
 	leave_squad(sv, gone.map(func(p: Dictionary) -> String: return p["full"]))

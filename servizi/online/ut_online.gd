@@ -696,7 +696,7 @@ func registra(ut: Dictionary, win: bool, mete: int) -> String:
 	elif dv1 > dv0:
 		m += " Retrocesso in %s." % ClassificaUt.uto_div_name(dv1)
 	if not (ob["done"] as Array).is_empty():
-		m += " Obiettivo completato: %s (+%d gettoni)." % [", ".join(ob["done"]), int(ob["coins"])]
+		m += " Obiettivo completato: %s (+%d gettoni)." % [", ".join((ob["done"] as Array).map(Traduttore.tr_testo)), int(ob["coins"])]
 	if not grown.is_empty():
 		m += " %s giocando." % ((str(grown[0]) + " è cresciuto") if grown.size() == 1 else "%d carte sono cresciute" % grown.size())
 	msg = m

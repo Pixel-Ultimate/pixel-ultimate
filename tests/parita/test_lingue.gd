@@ -86,8 +86,23 @@ func test_messaggi_composti() -> void:
 		["dal 3° posto previsto al 11°", {"en": "from the expected 3rd place to 11th", "fr": "de la 3e place prévue à la 11e", "es": "del 3.er puesto previsto al 11.°"}],
 		["Ranking nazionale: 22°.", {"en": "National ranking: 22nd.", "fr": "Ranking national\u00a0: 22e."}],
 		["«Che serata, mister… ho ancora la musica nelle orecchie.»", {"en": "“What a night, coach… I still have the music in my ears.”"}],
+		# squadre con un punto o un'iniziale in fondo al nome: il risultato resta con la sua frase e la frase dopo si traduce
+		["Interregionale 7 di 7 vinta contro Portland Rhino Slam! 7–3. Prossima: Boston DiG.", {"en": "Interregional 7 of 7 won against Portland Rhino Slam! 7–3. Next: Boston DiG."}],
+		["Quarti di finale: SMASH'D. Derby perso: morale in calo.", {"es": "Cuartos de final: SMASH'D. Derbi perdido:", "fr": "Quarts de finale\u00a0: SMASH'D. Derby perdu"}],
+		["Gironi conclusi: 10° posto. Lower pool · partita 1 di 3: SOLENT Blue.", {"de": "Gruppenphase beendet: Platz 10. Lower pool · Spiel 1 von 3: SOLENT Blue."}],
+		# imprevisti: titolo ed esito
+		["Partita straordinaria: Premio pagato: −4 crediti, spogliatoio contento.", {"en": "Extraordinary match: Bonus paid: −4"}],
+		["Scudetto + semifinale all’EUCF", {}],
+		["Marco Nones si è ritirato a 52 anni dopo 1 partita, 1 meta e 1 assist con la squadra.", {"en": "Marco Nones has retired at 52 after 1 match, 1 goal and 1 assist for the team.", "es": "Marco Nones se ha retirado a los 52 años tras 1 partido, 1 gol y 1 asistencia con"}],
+		["Ugo Rossi è il nuovo analista tattico (livello 3).", {"fr": "Ugo Rossi est le nouvel analyste tactique"}],
+		["Premi di mantenimento delle strutture: ritiro estivo (1 giovane migliorato, 92% della stagione); prevenzione degli infortuni (1 infortunio dimezzato).", {"en": "Facility upkeep rewards: summer camp (1 young player improved, 92% of the season); injury prevention (1 injury halved)."}],
+		["Ada Verdi si sente ascoltata: umore migliore.", {"es": "Ada Verdi se siente escuchada:"}],
+		["Ugo Verdi e Ivo Neri hanno fatto pace dopo il tuo intervento.", {"es": "Ugo Verdi e Ivo Neri han hecho las paces"}],
+		["I giocatori perdono meno condizione in allenamento.", {"de": "Spieler verlieren im Training weniger Fitness."}],   # il codice aggiunge il punto
+		["Verde: Nationals diretti · Giallo: Play-in (gare secche, chi vince va ai Nationals) · Rosso: eliminate. A parità di vittorie contano gli scontri diretti, poi la differenza mete.", {"es": "Verde: Nationals directos"}],
+		["Pacchetto equipaggiamento platino", {"de": "Platin-Ausrüstungspack", "es": "Sobre de equipamiento de platino"}],
 	]
-	var italiano: RegEx = RegEx.create_from_string("(?i)\\b(conclus\\w|prossima|persa|vinta|posto|anni|altri|ritirano|sfuma|passa|boa|ultima|orecchie|rovinato|meta)\\b")
+	var italiano: RegEx = RegEx.create_from_string("(?i)\\b(conclus\\w|prossima|persa|vinta|posto|anni|altri|ritirano|sfuma|passa|boa|ultima|orecchie|rovinato|meta|straordinaria|pagato|perso|semifinale all|ritirato|partita|nuovo|migliorato|infortunio|ascoltata|hanno|equipaggiamento|giocatori|diretti|vince)\\b")
 	for codice in ServizioLingua.COLONNE:
 		ServizioLingua.applica(codice)
 		for caso in CASI:
@@ -100,10 +115,25 @@ func test_messaggi_composti() -> void:
 
 ## Le classifiche hanno una colonna «giocate» e le notizie una sigla «stagione·giornata»: in italiano usano le stesse lettere della PWA, nelle altre lingue no.
 func test_sigle_dell_app() -> void:
+	var italiano: RegEx = RegEx.create_from_string("(?i)\\b(infortunat\\w|rinnova|stagioni|estate|operazioni|estiva|affaticati|propone|scambio|colpi)\\b")
+	const NOTIZIE: Array = [
+		{"k": "inj", "txt": "Giulio Lodi si è infortunato in modo serio: 7 partite di stop."},
+		{"k": "ok", "txt": "Giulio Lodi rinnova per 2 stagioni: stipendio da 14 a 15 a stagione."},
+		{"k": "mkt", "txt": "Mercato d’estate: 12 operazioni tra le altre squadre (12 acquisti). I colpi più grandi:"},
+	]
+	uguale("titoli corti in italiano", ["Giulio Lodi si è infortunato in modo serio", "Giulio Lodi rinnova per 2 stagioni", "Mercato d’estate: 12 operazioni tra le altre squadre"], NOTIZIE.map(func(a: Dictionary) -> String: return Posta.al_short(a)))
+	for codice in ServizioLingua.COLONNE:
+		ServizioLingua.applica(codice)
+		for a: Dictionary in NOTIZIE:
+			var corto: String = Posta.al_short(a)
+			ok("%s: titolo corto di «%s»" % [codice, a["txt"]], italiano.search(corto) == null and not corto.ends_with(".") and not corto.contains("("), corto)
 	for caso in [["it", "G", "S2·G3"], ["en", "GP", "S2·MD3"], ["fr", "J", "S2·J3"], ["de", "Sp", "S2·ST3"], ["es", "PJ", "T2·J3"]]:
 		ServizioLingua.applica(caso[0])
 		uguale("%s: colonna delle partite giocate" % caso[0], caso[1], Traduttore.sigla_giocate())
 		uguale("%s: stagione e giornata" % caso[0], caso[2], Traduttore.stagione_e_giornata(2, 3))
+	for caso in [["it", "1° 2° 3° 11° 22°"], ["en", "1st 2nd 3rd 11th 22nd"], ["fr", "1er 2e 3e 11e 22e"], ["de", "1. 2. 3. 11. 22."], ["es", "1.° 2.° 3.° 11.° 22.°"]]:
+		ServizioLingua.applica(caso[0])
+		uguale("%s: numeri d'ordine da soli" % caso[0], caso[1], " ".join([1, 2, 3, 11, 22].map(Traduttore.posto)))
 	ServizioLingua.applica("it")
 
 
