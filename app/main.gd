@@ -289,7 +289,25 @@ func _pulsante_riconoscimenti() -> Button:
 	coppa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(coppa)
 	b.pressed.connect(func() -> void: Navigazione.apri("res://app/schermate/riconoscimenti.tscn"))
+	_segna_riconoscimenti.call_deferred(b)
 	return b
+
+
+## PWA: ricBtn. Il quadratino d'oro nell'angolo se c'e' un riconoscimento non ancora visto. Si legge dopo aver costruito il titolo, cosi' non ne ritarda la comparsa.
+func _segna_riconoscimenti(b: Button) -> void:
+	var registro: Dictionary = RegistroRiconoscimenti.carica()
+	if not Riconoscimenti.ha_novita(registro) and not Premi.novita(RegistroPremi.carica(), registro):   # PremiApp.stato(), senza compilare Ultimate Team
+		return
+	var punto: Panel = Panel.new()
+	punto.name = "novita"
+	punto.add_theme_stylebox_override("panel", TemaPixel.riquadro(TemaPixel.ACCENT, Color.BLACK, 2))
+	punto.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	punto.offset_left = -10
+	punto.offset_right = 4
+	punto.offset_top = -4
+	punto.offset_bottom = 10
+	punto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(punto)
 
 
 ## Il riquadro di «Altro» (PWA: tMenu, 31-menu-altro.js): si chiude toccando una voce o fuori.

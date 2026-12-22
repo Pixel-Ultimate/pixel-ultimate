@@ -86,7 +86,7 @@ Indice: [Repository e CI](#repository-e-ci) · [Motore e stato](#motore-e-stato)
 ## Online
 
 - Stesso progetto Firebase e **stessi percorsi e formati** della PWA (`ut/players`, `ut/teams`, `ut/seasons`, `ut/meta`, `ut/ctl`, `ut/admins`, `ut/gifts`, `ut/stats`, `uh/…`): PWA e app condividono la classifica.
-- Un campo nuovo delle squadre online va anche nelle regole (`legacy-pwa/docs/firebase-rules.json` finché non viene spostato in `docs/firebase/`), che chi possiede il progetto Firebase deve ripubblicare. Non si modificano le regole senza aver studiato tutti i sistemi che ne dipendono.
+- Un campo nuovo delle squadre online va anche nelle regole (`firebase/database.rules.json`), che chi possiede il progetto Firebase deve ripubblicare. Non si modificano le regole senza aver studiato tutti i sistemi che ne dipendono.
 - Richieste HTTPS asincrone con tempo massimo, nuovi tentativi, rinnovo del token, risposte malformate come errore pulito; senza rete il resto del gioco funziona e i risultati restano in coda.
 - Mai credenziali di servizio né la frase dell'amministratore nel codice. Indirizzo del database e chiave API web sono pubblici per natura.
 
@@ -102,6 +102,7 @@ Indice: [Repository e CI](#repository-e-ci) · [Motore e stato](#motore-e-stato)
 - Finché la destinazione si carica, la schermata di partenza è ancora toccabile: ciò che lei usa (per esempio la carriera aperta) si azzera nel callback di `Navigazione.apri()`, mai prima della chiamata.
 - **Chiusura dell'app**: un oggetto tenuto da una variabile statica non conserva funzioni anonime create in un altro script (Godot 4.7.2 va in errore mentre smonta gli script, su iOS è un blocco): si usa `Callable(Classe, "metodo")`. Un lavoro in `WorkerThreadPool` si aspetta prima dell'uscita, da `Navigazione._exit_tree()`.
 - `Js` e `MathJs` (nucleo) usano un buffer statico di lavoro: **non sono sicure tra thread**. Un calcolo lungo in un thread (cambio stagione, calcoli pronti) non deve girare mentre un altro thread, o la partita sul thread principale, usa le stesse funzioni; per cambiare questo vincolo ogni thread deve avere il suo buffer.
+- **Codice eseguito da più processori insieme** (`WorkerThreadPool.add_group_task`; oggi solo gli omini delle scene, `AtletiInParallelo` → `Atleta.rasterizza`): in tutto ciò che chiama, ogni operazione (`+`, `<`, `==`, `not`…) ha operandi con il tipo dichiarato. Un numero letto da un `Array` o da un `Dictionary` passa prima in una variabile tipizzata. La prima volta che esegue un'operazione senza tipo, Godot 4.7 scrive nel codice della funzione quale versione usare: se due processori ci arrivano insieme l'app si ferma (segnale 11, visto su iPhone). Prova: `tests/unita/test_gara_omini.gd`.
 - Le liste progressive e le preparazioni dell’interfaccia condividono il budget di `Navigazione.lavori`. Ogni passo deve essere breve e il proprietario annulla il lavoro quando esce dall’albero. La mappa `Precocita` si calcola su una copia privata dei dati e viene pubblicata sul thread principale solo quando è completa e corrisponde alla revisione corrente. Vedi [Misure della preparazione delle partite](PRESTAZIONI-ACCESSO-PARTITE.md).
 
 ## Grafica e audio

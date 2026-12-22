@@ -149,7 +149,7 @@ func _schede_competizioni(sv: StatoCarriera) -> Control:
 		if not v[2]:
 			# il lucchetto segue il nome: qui la traduzione si fa a mano, o il disegno attaccato non la farebbe trovare
 			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-			b.text = tr(str(v[1])) + "  🔒"
+			b.text = tr(str(v[1])) + "  " + Caratteri.LUCCHETTO
 		r.add_child(b)
 	return r
 

@@ -17,7 +17,7 @@ const CONTRACTS=['SAVE_V','squadData','setSquad','newPlayer','loadSave','persist
   // Godot (docs/PIANO-MIGRAZIONE-GODOT.md, sezione 3.3): stato, ganci e versioni dei formati
   'SALVATAGGIO_V','DATI_V','StatoPartita','GiocatoreSim','GanciPartita','StatoCarriera','StatoUT','MatchSim','GestoreSalvataggi'];
 // file interi che fanno da contratto: se uno cambia, chi lavora in un'altra area li deve rileggere anche senza conflitti
-const CONTRACT_FILES=[/^project\.godot$/,/^export_presets\.cfg$/,/^\.godot-version$/,/^tests\/aree\.json$/,/^dati\/json\/manifest\.json$/,/^\.github\/workflows\/verifica\.yml$/,/^legacy-pwa\/docs\/firebase-rules\.json$/,/^docs\/firebase\/firebase-rules\.json$/];
+const CONTRACT_FILES=[/^project\.godot$/,/^export_presets\.cfg$/,/^\.godot-version$/,/^tests\/aree\.json$/,/^dati\/json\/manifest\.json$/,/^\.github\/workflows\/verifica\.yml$/,/^legacy-pwa\/docs\/firebase-rules\.json$/,/^firebase\/database\.rules\.json$/];
 const cache={};
 function lines(rev,file){const k=rev+':'+file;if(!(k in cache)){const t=git('show',k);cache[k]=t===null?null:t.split('\n');}return cache[k];}
 function symbolsOf(rev,file){   // [{name,from,to}] sulle righe (1-based) di quella versione del file

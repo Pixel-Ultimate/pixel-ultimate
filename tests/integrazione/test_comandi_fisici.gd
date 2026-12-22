@@ -155,15 +155,18 @@ func test_scheda_tastiera() -> void:
 	var dove: String = imp.percorso
 	imp.percorso = "user://prova_tastiera.json"
 	SchermataImpostazioni.scheda = "ctl"
+	SchermataImpostazioni.prova_fisici = 0
 	var s: Control = (load("res://app/schermate/impostazioni.tscn") as PackedScene).instantiate()
 	albero.root.add_child(s)
 	await albero.process_frame
-	ok("la scheda mobile non propone comandi fisici", s.find_child("carica_velocita_3", true, false) == null and s.find_child("prova_carica", true, false) == null)
-	imp.imposta("carica_velocita", 3)
-	imp.imposta("carica_rallentamento", 0)
-	ok("le scelte restano salvate", int(imp.ottieni("carica_velocita")) == 3 and int(imp.ottieni("carica_rallentamento")) == 0)
-	var prova: ProvaCarica = ProvaCarica.new(imp)
-	s.add_child(prova)
+	ok("col solo tocco la scheda non propone comandi fisici", s.find_child("carica_velocita_3", true, false) == null and s.find_child("prova_carica", true, false) == null)
+	SchermataImpostazioni.prova_fisici = 1
+	s._mostra()
+	for scelta in ["carica_velocita_3", "carica_rallentamento_0"]:
+		(s.find_child(scelta, true, false) as Button).pressed.emit()
+		await albero.process_frame
+	ok("con tastiera o controller le due scelte ci sono e restano salvate", int(imp.ottieni("carica_velocita")) == 3 and int(imp.ottieni("carica_rallentamento")) == 0)
+	var prova: ProvaCarica = s.find_child("prova_carica", true, false) as ProvaCarica
 	prova.avvia()
 	await albero.create_timer(0.2).timeout
 	ok("tenendo premuto il cerchio la distanza cresce", prova.premuta() and prova._d > 1.0 and prova._metri.text.ends_with(" m"), prova._metri.text)
@@ -172,6 +175,7 @@ func test_scheda_tastiera() -> void:
 	s.queue_free()
 	await albero.process_frame
 	SchermataImpostazioni.scheda = "game"
+	SchermataImpostazioni.prova_fisici = -1
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://prova_tastiera.json"))
 	imp.percorso = dove
 	imp.valori = prima

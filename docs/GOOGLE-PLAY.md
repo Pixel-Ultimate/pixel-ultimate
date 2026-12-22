@@ -129,6 +129,6 @@ Le risposte consigliate sono in [google-play/sicurezza-dati.md](google-play/sicu
 ## Da ricontrollare a ogni cambiamento
 
 - Un SDK nuovo (pubblicità, statistiche, acquisti) cambia il modulo «Sicurezza dei dati» e l'informativa.
-- Un campo nuovo nei dati online va anche in `docs/firebase-rules.json` e nell'informativa.
+- Un campo nuovo nei dati online va anche in `firebase/database.rules.json` e nell'informativa.
 - Un permesso Android nuovo va giustificato in Play Console.
 - Il livello API di destinazione sale ogni anno (31 agosto): oggi 36.

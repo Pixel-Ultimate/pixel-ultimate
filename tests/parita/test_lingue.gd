@@ -35,6 +35,10 @@ func test_aggancio_a_godot() -> void:
 	ok("anche le scritte di piu' righe", str(l.tr("Impostazioni\nIndietro")) == "Settings\nBack", str(l.tr("Impostazioni\nIndietro")))
 	ServizioLingua.applica("it")
 	ok("tornando all'italiano la scritta resta l'originale", str(l.tr("Impostazioni")) == "Impostazioni" and Traduttore.tr_testo("Impostazioni") == "Impostazioni")
+	for caso in [["en", "3.5"], ["fr", "3,5"], ["de", "3,5"], ["it", "3,5"]]:
+		ServizioLingua.applica(caso[0])
+		var scritto: String = str(l.tr("Affiatamento +3,5."))
+		ok("%s: i decimali come si scrivono in quella lingua" % caso[0], scritto.contains(caso[1]) and str(l.tr("Rossi, 2, 3")) == "Rossi, 2, 3", scritto)
 	ServizioLingua.applica("xx")
 	ok("una lingua sconosciuta vale l'italiano", Traduttore.lingua == "it")
 	l.free()

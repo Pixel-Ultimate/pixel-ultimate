@@ -59,6 +59,7 @@ func _init(d: Dictionary, volto: Control) -> void:
 	nome.autowrap_mode = TextServer.AUTOWRAP_OFF
 	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nome.clip_text = true
+	TemaPixel.fai_entrare(nome, 11)
 	v.add_child(nome)
 	var stato: Label = TemaPixel.etichetta(str(d["sotto"]) if d["infortunato"] else "%d%%" % roundi(d["energia"]), 14, inchiostro)
 	stato.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

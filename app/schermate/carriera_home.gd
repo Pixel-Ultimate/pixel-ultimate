@@ -29,9 +29,11 @@ func _mostra() -> void:
 	if CarrieraApp.errore_salvataggio != OK:
 		errore_archivio(salva_e_continua.bind(CarrieraApp.salva, _mostra))
 		return
-	# Come nella PWA, all’arrivo controlla la nuova sessione prima di mostrare le attività.
-	if m != null and not Sospensione.valida(sv) and AllenamentiCarriera.auto_train(sv, CarrieraApp.ctx) != "":
-		if CarrieraApp.salva() != OK:
+	# Come nella PWA, all’arrivo l'analista scrive il consiglio per il derby e si controlla la nuova sessione, prima di mostrare le attività.
+	if m != null and not Sospensione.valida(sv):
+		var posta: bool = Tattica.staff_scout_mail(sv, m)
+		var allenata: bool = AllenamentiCarriera.auto_train(sv, CarrieraApp.ctx) != ""
+		if (posta or allenata) and CarrieraApp.salva() != OK:
 			errore_archivio(salva_e_continua.bind(CarrieraApp.salva, _mostra))
 			return
 	svuota()

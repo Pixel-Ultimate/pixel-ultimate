@@ -239,9 +239,11 @@ static func vero(x: Variant) -> bool:
 		TYPE_BOOL:
 			return x
 		TYPE_INT:
-			return x != 0
+			var intero: int = x   # con il tipo dichiarato: la chiama anche il disegno su piu' processori (docs/CONTRATTI.md)
+			return intero != 0
 		TYPE_FLOAT:
-			return x != 0.0 and not is_nan(x)
+			var decimale: float = x
+			return decimale != 0.0 and not is_nan(decimale)
 		TYPE_STRING, TYPE_STRING_NAME:
 			return not String(x).is_empty()
 	return true

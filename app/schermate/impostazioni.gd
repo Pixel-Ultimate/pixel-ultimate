@@ -22,6 +22,8 @@ static var ritorno: String = "res://app/main.tscn"
 static var scheda: String = "game"
 ## Aperte dal menu della carriera: c'e' la scheda «Carriera». Chi le apre da li' lo scrive qui; uscendo torna falso.
 static var dalla_carriera: bool = false
+## Nelle prove: 1 = tastiera o controller collegati, 0 = solo tocco, -1 = si chiede al dispositivo.
+static var prova_fisici: int = -1
 
 var _imp: Node
 var _col: VBoxContainer
@@ -241,6 +243,32 @@ func _comandi(blocchi: HBoxContainer) -> void:
 		add_child(editor))
 	sposta.add_child(vai)
 	nota(sposta, "Posizione predefinita" if (_imp.ottieni("posizioni") as Dictionary).is_empty() else "Posizione personalizzata")
+	if comandi_fisici():
+		# negli schermi stretti due colonne non entrano (in tedesco soprattutto): il riquadro va sotto gli altri
+		_tastiera(blocco(blocchi if get_viewport_rect().size.x >= LARGHEZZA_CINQUE_SCELTE else dove, "Tastiera e controller", 1.0))
+
+
+## C'e' un controller o una tastiera vera? Su telefono e tablet si chiede al sistema; sul computer la tastiera c'e' sempre.
+static func comandi_fisici() -> bool:
+	if prova_fisici >= 0:
+		return prova_fisici == 1
+	return not Input.get_connected_joypads().is_empty() or DisplayServer.has_hardware_keyboard()
+
+
+func _tastiera(dove: VBoxContainer) -> void:
+	dove.add_child(TemaPixel.etichetta("Velocità di carica", 18, TemaPixel.INTESTAZIONE))
+	nota(dove, "Regola la velocità all’inizio della carica.")
+	_scelte(dove, "carica_velocita", ["Molto lento", "Lento", "Veloce", "Molto veloce"], 2)
+	dove.add_child(TemaPixel.etichetta("Rallentamento", 18, TemaPixel.INTESTAZIONE))
+	nota(dove, "Regola quanto rallenta sulle distanze lunghe.")
+	_scelte(dove, "carica_rallentamento", ["Minimo", "Basso", "Alto", "Massimo"], 2)
+	var prova: ProvaCarica = ProvaCarica.new(_imp)
+	prova.name = "prova_carica"
+	dove.add_child(prova)
+	var premi: Label = TemaPixel.etichetta("Tieni premuto", 16, TemaPixel.MUTE)
+	premi.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dove.add_child(premi)
+	nota(dove, anteprima_carica(int(_imp.ottieni("carica_velocita")), int(_imp.ottieni("carica_rallentamento"))))
 
 
 

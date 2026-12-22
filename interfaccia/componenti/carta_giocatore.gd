@@ -69,6 +69,7 @@ static func identita(d: Dictionary, volto: Control, sobria: bool = false) -> Pan
 	nome.clip_text = true
 	nome.autowrap_mode = TextServer.AUTOWRAP_OFF
 	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	TemaPixel.fai_entrare(nome, 13)
 	col.add_child(nome)
 	var ruolo: String = Traduttore.tr_testo(str(Overall.POS_NAME.get(pos, pos)))
 	if int(d.get("eta", 0)) > 0:

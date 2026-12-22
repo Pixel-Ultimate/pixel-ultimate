@@ -52,6 +52,16 @@ static func series_stats(sv: StatoCarriera, sr: String) -> Array:
 	return out
 
 
+## Solo app: «1 meta» e «1 difesa» al singolare (nella PWA «1 mete, 1 difese»).
+static func _quanti(n: int, uno: String, molti: String) -> String:
+	return "%d %s" % [n, uno if n == 1 and not RegolePwa.solo_pwa else molti]
+
+
+## Mete, assist e difese di un giocatore in una riga.
+static func numeri(x: Dictionary) -> String:
+	return "%s, %d assist, %s" % [_quanti(x["g"], "meta", "mete"), x["a"], _quanti(x["b"], "difesa", "difese")]
+
+
 ## PWA: seasonAwards(rank,order). A fine stagione: premi del campionato, squadra ideale, MVP della tua squadra, record, bacheca, storia.
 static func season_awards(sv: StatoCarriera, ctx: ContestoCarriera, rank: int, order: Variant) -> void:
 	var mvp: Variant = null
@@ -93,19 +103,19 @@ static func season_awards(sv: StatoCarriera, ctx: ContestoCarriera, rank: int, o
 				voce_aw["full"] = x["full"]
 			aw.append(voce_aw)
 	var x: Variant = top.call(val)
-	add.call(AW_LIST[0], x, ("%d mete, %d assist, %d difese" % [x["g"], x["a"], x["b"]]) if x != null else "")
+	add.call(AW_LIST[0], x, numeri(x) if x != null else "")
 	var mv: Variant = x
 	var no_mv: Callable = func(q: Dictionary) -> bool: return mv == null or not is_same(q, mv)
 	x = top.call(func(q: Dictionary) -> float: return float(q["g"] + q["a"]), no_mv)
 	add.call(AW_LIST[1], x, ("%d tra mete e assist" % (x["g"] + x["a"])) if x != null else "")
 	x = top.call(func(q: Dictionary) -> float: return float(q["b"] * 3 + (4 if q["pos"] == "D" else 0)), no_mv)
-	add.call(AW_LIST[2], x, ("%d difese" % x["b"]) if x != null else "")
+	add.call(AW_LIST[2], x, _quanti(x["b"], "difesa", "difese") if x != null else "")
 	x = top.call(func(q: Dictionary) -> float: return float(q["g"]))
-	add.call(AW_LIST[3], x, ("%d mete" % x["g"]) if x != null else "")
+	add.call(AW_LIST[3], x, _quanti(x["g"], "meta", "mete") if x != null else "")
 	x = top.call(func(q: Dictionary) -> float: return float(q["a"]))
 	add.call(AW_LIST[4], x, ("%d assist" % x["a"]) if x != null else "")
 	x = top.call(val, func(q: Dictionary) -> bool: return q["age"] <= 21)
-	add.call(AW_LIST[5], x, ("%d anni: %d mete, %d assist, %d difese" % [x["age"], x["g"], x["a"], x["b"]]) if x != null else "")
+	add.call(AW_LIST[5], x, ("%d anni: %s" % [x["age"], numeri(x)]) if x != null else "")
 	# allenatore dell'anno: la squadra che ha superato di piu' le attese di inizio stagione
 	var eo: Array = sv.d.get("expOrd", []) if (sv.d.get("expOrd") is Array and sv.d["expOrd"].size() == n) else Js.ordina_stabile(names.duplicate(), func(a: String, b: String) -> float: return Forza.team_pow(sv, b) - Forza.team_pow(sv, a))
 	var cos: Array = Js.ordina_stabile(names.duplicate(), func(a: String, b: String) -> float:
@@ -169,7 +179,7 @@ static func season_awards(sv: StatoCarriera, ctx: ContestoCarriera, rank: int, o
 				champs[sr] = order[sr][0]
 	var hist: Array = sv.d.get("hist", [])
 	var voce: Dictionary = {"season": sv.season, "sr": sv.sr, "rank": rank, "n": n, "w": t.get("w", 0), "l": t.get("l", 0), "mvp": (mvp.get("label") if mvp.get("label") else mvp.get("name")) if mvp != null else "",
-			"mvpS": ("%d mete, %d assist, %d difese" % [mvp["car"]["ss"]["g"], mvp["car"]["ss"]["a"], mvp["car"]["ss"]["b"]]) if (mvp != null and mvp.get("car") is Dictionary) else "",
+			"mvpS": numeri(mvp["car"]["ss"]) if (mvp != null and mvp.get("car") is Dictionary) else "",
 			"obj": (bool(nxt.get("objOk", false)) if nxt is Dictionary else false) if sv.d.get("obj") else false, "short": nxt["short"] if nxt is Dictionary else "", "aw": aw, "best7": best7, "champs": champs}
 	if nxt is Dictionary and nxt.get("po") is Dictionary:
 		voce["po"] = {"kind": nxt["po"]["kind"], "fin": nxt["po"]["fin"], "win": nxt["po"]["win"]}

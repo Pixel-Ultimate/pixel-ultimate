@@ -291,7 +291,7 @@ static func _dettagli(p: PannelliPartita, col: VBoxContainer, g: StatoPartita, m
 	var tenute: int = attacco.filter(func(x: Dictionary) -> bool: return int(x["by"]) == 0).size()
 	var rotture: int = difesa.filter(func(x: Dictionary) -> bool: return int(x["by"]) == 0).size()
 	var quota: Callable = func(a: int, b: int) -> String: return " (%d%%)" % int(Js.arrotonda(float(a) / float(b) * 100.0)) if b > 0 else ""
-	box.add_child(_testo("In attacco (ricevi il pull): %d mete su %d%s" % [tenute, attacco.size(), quota.call(tenute, attacco.size())], 18, TemaPixel.INK))
+	box.add_child(_testo("In attacco (ricevi il pull): %d %s su %d%s" % [tenute, "meta" if tenute == 1 else "mete", attacco.size(), quota.call(tenute, attacco.size())], 18, TemaPixel.INK))
 	box.add_child(_testo("In difesa (tiri il pull): %d break su %d%s" % [rotture, difesa.size(), quota.call(rotture, difesa.size())], 18, TemaPixel.INK))
 	for s in [[g.sch_r, Tattica.ATT_NAME, "Schemi d’attacco (mete su possessi)"], [g.def_r, Tattica.DEF_NAME, "Difese (mete subite su possessi avversari)"]]:
 		var usati: Array = (s[0] as Dictionary).keys().filter(func(k: Variant) -> bool: return Js.vero(s[0][k][0]))

@@ -225,9 +225,7 @@ func _seduta(sv: StatoCarriera, col: VBoxContainer, singolo: bool, aperto: bool,
 	col.add_child(stima)
 	var dati: VBoxContainer = stima.get_child(0)
 	if _scelta != "rec":
-		var quanti := "%.1f" % f.pts
-		if Traduttore.lingua != "en":
-			quanti = quanti.replace(".", ",")
+		var quanti := ("%.1f" % f.pts).replace(".", ",")
 		dati.add_child(PezziAllenamento.testo(Traduttore.tr_testo("Punti attributo stimati in totale") + "  +" + quanti, 17, TemaPixel.GOOD))
 	var effetto := Traduttore.tr_testo("Variazione media condizione") + "  %+d" % roundi(f.cond)
 	if not singolo and _scelta in ["rec", "tat"]:

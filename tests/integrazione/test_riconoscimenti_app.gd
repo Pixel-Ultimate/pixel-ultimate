@@ -39,6 +39,7 @@ func test_dal_titolo_vinto_alla_schermata() -> void:
 	await albero.process_frame
 	var pulsante: Button = titolo.find_child("riconoscimenti", true, false) as Button
 	ok("la coppa dei Riconoscimenti è visibile senza testo", pulsante != null and pulsante.tooltip_text == "Riconoscimenti" and pulsante.text.is_empty() and pulsante.get_child_count() > 0 and pulsante.get_child(0) is IconaSezione)
+	ok("con un badge non ancora visto sul pulsante c'e' il segnale di novita'", pulsante.find_child("novita", true, false) != null)
 	titolo.queue_free()
 	await albero.process_frame
 	var s: SchermataRiconoscimenti = (load("res://app/schermate/riconoscimenti.tscn") as PackedScene).instantiate() as SchermataRiconoscimenti
@@ -75,6 +76,12 @@ func test_dal_titolo_vinto_alla_schermata() -> void:
 	s.queue_free()
 	await albero.process_frame
 	ok("chiusa la schermata i badge non sono piu' nuovi", not Riconoscimenti.ha_novita(RegistroRiconoscimenti.carica()))
+	titolo = (load("res://app/main.tscn") as PackedScene).instantiate() as Control
+	albero.root.add_child(titolo)
+	await albero.process_frame
+	ok("e sul titolo il segnale di novita' sparisce", titolo.find_child("novita", true, false) == null)
+	titolo.queue_free()
+	await albero.process_frame
 	ok("il badge del mese di Sfide online entra nel registro una volta", RiconoscimentiApp.mese(2, "2026-10", "Pino") and not RiconoscimentiApp.mese(1, "2026-10", "Pino"))
 	CarrieraApp.chiudi()
 	ArchivioCarriera.elimina(1)
