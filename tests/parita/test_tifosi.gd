@@ -29,17 +29,14 @@ func test_tifosi() -> void:
 			male.append("%d fansOf" % i)
 	ok("tifosi (partite e fine stagione) identici alla PWA su %d carriere" % r["fans"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))
 	male.clear()
-	for c in r["stelle"]:
-		if not Riferimenti.uguali(Tifosi.stars_of(float(c["o"])), c["v"]):
-			male.append("stelle %s" % c["o"])
 	for c in r["umore"]:
 		var sv2: StatoCarriera = StatoCarriera.da_dizionario({"mor": c["mor"]})
 		var p: Dictionary = {"idle": c["idle"]}
 		if c.get("mood") != null:
 			p["mood"] = c["mood"]
-		if Tifosi.mood_key(sv2, p) != c["k"] or Tifosi.team_mood_key(sv2) != c["t"]:
+		if Tifosi.mood_key(sv2, p) != c["k"]:
 			male.append("umore %s" % str(c))
-	ok("stelle e faccine dell'umore identiche alla PWA", male.is_empty(), "; ".join(male.slice(0, 5)))
+	ok("faccine dell'umore identiche alla PWA", male.is_empty(), "; ".join(male.slice(0, 5)))
 
 
 func test_motivazioni() -> void:

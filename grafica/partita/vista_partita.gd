@@ -709,7 +709,7 @@ var _conta_v: int = 0
 ## Disegna una volta, fuori dallo schermo, tutti i caratteri dei quattro font a pixel: la prima volta che un carattere compare Godot ne prepara
 ## l'immagine, e farlo in mezzo alla partita causava i fotogrammi lenti dei primi secondi.
 func _scalda_font(tela: CanvasItem) -> void:
-	var testo: String = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzàèéìòùÀÈÉ0123456789 -–:.,!?+%/·'()▸"
+	var testo: String = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzàèéìòùÀÈÉ0123456789 -–:.,!?+%/·'()"
 	for f in ["t", "p", "P", "B"]:
 		tela.draw_string(Pittore.font(f), Vector2(-5000, -5000), testo, HORIZONTAL_ALIGNMENT_LEFT, -1, Pittore.FONT_PX[f], Color.WHITE)
 

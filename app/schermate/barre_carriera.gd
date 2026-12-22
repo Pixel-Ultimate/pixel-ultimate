@@ -157,6 +157,7 @@ static func colonna(sv: StatoCarriera, attiva: String, vai: Callable) -> Control
 		nome.autowrap_mode = TextServer.AUTOWRAP_OFF
 		nome.clip_text = true
 		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		TemaPixel.fai_entrare(nome, 12)
 		dentro.add_child(nome)
 		b.add_child(dentro)
 		var segno: Array = segnalino(sv, x[0])

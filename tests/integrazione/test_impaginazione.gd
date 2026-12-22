@@ -16,6 +16,16 @@ func livello() -> String:
 	return "pr"
 
 
+## Un pulsante che va a capo una lettera per riga (era successo a «Privacy e regole»: sta in un'area che scorre, quindi la misura minima della schermata non se ne accorge).
+func _pulsanti_a_colonna(radice: Control) -> Array[String]:
+	var out: Array[String] = []
+	for n: Node in radice.find_children("*", "Button", true, false):
+		var b: Button = n as Button
+		if b.is_visible_in_tree() and b.text.length() > 12 and b.size.y > 3.0 * b.size.x:
+			out.append("«%s» %dx%d" % [b.text.left(30), int(b.size.x), int(b.size.y)])
+	return out
+
+
 ## Le scene da provare: tutte quelle di app/schermate e il titolo.
 func _scene() -> Array[String]:
 	var out: Array[String] = ["res://app/main.tscn"]
@@ -99,6 +109,8 @@ func test_impaginazione() -> void:
 						var alto: float = utile.y if lingua == "it" and ris.x >= 800 and storica else float(ris.y)
 						if minimo.x > largo or minimo.y > alto:
 							male.append("%s a %dx%d%s (%s): serve almeno %dx%d" % [percorso.get_file(), ris.x, ris.y, " col notch" if notch else "", lingua, int(minimo.x), int(minimo.y)])
+						for colonna in _pulsanti_a_colonna(radice):
+							male.append("%s a %dx%d (%s): pulsante a una lettera per riga: %s" % [percorso.get_file(), ris.x, ris.y, lingua, colonna])
 					provate += 1
 					vp.queue_free()
 					await albero.process_frame

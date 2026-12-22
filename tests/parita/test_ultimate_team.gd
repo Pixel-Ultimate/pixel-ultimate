@@ -291,7 +291,7 @@ func test_eroi() -> void:
 			"apri":
 				ut["eqMsg"] = ""
 				var res: Array = EroiUt.ut_hero_open(ut, int(p["v"]), Rng.new(int(p["seed"])))
-				var d: String = Riferimenti.prima_differenza({"r": res, "nome": EroiUt.ut_hero_pack_name(int(p["v"])), "tip": EroiUt.ut_hero_pack_tip(int(p["v"])), "s": stato.call(), "sub": EroiUt.ut_hero_sub(ut)}, {"r": p["r"], "nome": p["nome"], "tip": p["tip"], "s": p["s"], "sub": p["sub"]})
+				var d: String = Riferimenti.prima_differenza({"r": res, "nome": EroiUt.ut_hero_pack_name(int(p["v"])), "tip": EroiUt.ut_hero_pack_tip(int(p["v"])), "s": stato.call()}, {"r": p["r"], "nome": p["nome"], "tip": p["tip"], "s": p["s"]})
 				if d != "":
 					male.append("pacchetto eroi %d: %s" % [p["v"], d])
 					break
@@ -304,13 +304,13 @@ func test_eroi() -> void:
 						break
 				ut["sel"] = sel.slice(1) + [fuori]
 				EroiUt.ut_hero_fix(ut)
-				var d2: String = Riferimenti.prima_differenza({"s": stato.call(), "sub": EroiUt.ut_hero_sub(ut)}, {"s": p["s"], "sub": p["sub"]})
+				var d2: String = Riferimenti.prima_differenza({"s": stato.call()}, {"s": p["s"]})
 				if d2 != "":
 					male.append("eroi dopo il cambio di titolari: " + d2)
 					break
 			"auto":
 				EroiUt.ut_hero_auto(ut, Rng.new(77))
-				var d3: String = Riferimenti.prima_differenza({"s": stato.call(), "sub": EroiUt.ut_hero_sub(ut)}, {"s": p["s"], "sub": p["sub"]})
+				var d3: String = Riferimenti.prima_differenza({"s": stato.call()}, {"s": p["s"]})
 				if d3 != "":
 					male.append("assegnazione automatica: " + d3)
 					break

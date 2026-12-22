@@ -20,10 +20,10 @@ func test_offese_fermate() -> void:
 func test_nomi_riservati() -> void:
 	for nome in ["Admin", "Moderatore", "Pixel Ultimate", "PixelUltimate", "Staff Ufficiale", "P1x3l Ultimate"]:
 		uguale("riservato: %s" % nome, FiltroNomi.MOTIVO_RISERVATO, FiltroNomi.motivo(nome))
-	ok("«Admiral» non e' «admin»", FiltroNomi.accettabile("Admiral"))
+	ok("«Admiral» non e' «admin»", FiltroNomi.motivo("Admiral") == "")
 
 
 func test_indirizzi_e_contatti() -> void:
 	for nome in ["www.sito.it", "ciao@posta", "http://x", "chiamami 3331234567", "squadra.com"]:
 		uguale("contatto fermato: %s" % nome, FiltroNomi.MOTIVO_CONTATTO, FiltroNomi.motivo(nome))
-	ok("poche cifre vanno bene", FiltroNomi.accettabile("Squadra 12"))
+	ok("poche cifre vanno bene", FiltroNomi.motivo("Squadra 12") == "")

@@ -15,7 +15,7 @@ Come si porta il codice della PWA (`legacy-pwa/src/`) in Godot **senza cambiare 
 |---|---|---|---|
 | 1 | `a / b` tra interi dà un decimale | dichiara `float`, scrivi `1.0` | in GDScript `3/2 == 1` |
 | 2 | `Math.round(x)` | `Js.arrotonda(x)` | `round()` di Godot manda -2.5 a -3, JavaScript a -2 |
-| 3 | `x\|0`, `>>>`, `Math.imul` | `Js.int32`, `Js.urshift`, `Js.imul` | gli interi di GDScript sono a 64 bit |
+| 3 | `x\|0`, `>>>`, `Math.imul` | `Js.int32`, `Js.uint32`, `Js.imul` | gli interi di GDScript sono a 64 bit |
 | 4 | `hashStr` | `Js.hash_str` | lavora sulle unità UTF-16, come `charCodeAt` |
 | 5 | `Math.random`, `mulberry32` | un `Rng` passato (`prossimo`, `intervallo`, `scegli`, `normale`) | stesse estrazioni nello stesso ordine; mai `randf()` |
 | 6 | `Array.sort(cmp)` | `Js.ordina_stabile(lista, cmp)` | `sort_custom` non è stabile: a parità l'ordine cambierebbe |

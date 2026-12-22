@@ -34,21 +34,6 @@ static func sim_inj_p(cond: float, inj: Variant = null) -> float:
 	return (0.0018 + 0.028 * clampf((55.0 - cond) / 30.0, 0.0, 1.0)) * (1.0 if inj == null else float(inj))
 
 
-## PWA: simInjuries(list,inj). Gli infortuni di una partita simulata (stessa durata di checkInjuries). list: GiocatoreSim.
-static func sim_injuries(rng: Rng, lista: Array, inj: Variant = null) -> Array:
-	var out: Array = []
-	for p in lista:
-		if p.inj != 0.0 or rng.prossimo() >= sim_inj_p(p.cond, inj):
-			continue
-		if rng.prossimo() < 0.1 + (0.07 if p.age >= 32.0 else 0.0):
-			p.inj = 5.0 + floorf(rng.prossimo() * 4.0)
-		else:
-			p.inj = 1.0 + floorf(rng.prossimo() * 3.0)
-		p.inj_new = true
-		out.append(p)
-	return out
-
-
 ## PWA: matchWinP(p,tgt). Probabilita' di vincere la partita (ai tgt punti) data quella di vincere un punto.
 static func match_win_p(p: float, tgt: int = 0) -> float:
 	var n: int = tgt if tgt != 0 else Campo.MATCH_TARGET

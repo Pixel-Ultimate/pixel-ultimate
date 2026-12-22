@@ -66,16 +66,15 @@ func _pagine(colonna: VBoxContainer) -> void:
 	var riga: HFlowContainer = HFlowContainer.new()
 	riga.add_theme_constant_override("h_separation", 8)
 	riga.add_theme_constant_override("v_separation", 8)
-	var informativa: Button = TemaPixel.pulsante("Informativa completa sul sito", "sec")
-	informativa.name = "apri_informativa"
-	informativa.pressed.connect(apri_pagina.bind(Legale.URL_PRIVACY))
-	riga.add_child(informativa)
-	var cancellazione: Button = TemaPixel.pulsante("Chiedi la cancellazione sul sito", "sec")
-	cancellazione.name = "apri_cancellazione"
-	cancellazione.pressed.connect(apri_pagina.bind(Legale.URL_CANCELLAZIONE))
-	riga.add_child(cancellazione)
-	var assistenza: Button = TemaPixel.pulsante("Assistenza sul sito", "sec")   # la pagina di supporto chiesta dagli store: domande, problemi, contatto
-	assistenza.name = "apri_assistenza"
-	assistenza.pressed.connect(apri_pagina.bind(Legale.URL_SUPPORTO))
-	riga.add_child(assistenza)
+	var voci: Array = [
+		["apri_informativa", "Informativa completa sul sito", Legale.URL_PRIVACY],
+		["apri_cancellazione", "Chiedi la cancellazione sul sito", Legale.URL_CANCELLAZIONE],
+		["apri_assistenza", "Assistenza sul sito", Legale.URL_SUPPORTO],   # la pagina di supporto chiesta dagli store: domande, problemi, contatto
+	]
+	for v: Array in voci:
+		var b: Button = TemaPixel.pulsante(str(v[1]), "sec")
+		b.name = str(v[0])
+		b.autowrap_mode = TextServer.AUTOWRAP_OFF   # ognuno su una riga: se non c'e' posto e' la fila ad andare a capo
+		b.pressed.connect(apri_pagina.bind(str(v[2])))
+		riga.add_child(b)
 	colonna.add_child(riga)

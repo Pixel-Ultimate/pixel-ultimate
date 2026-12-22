@@ -9,7 +9,7 @@ extends RefCounted
 const OUT: String = "#161a2b"   # PAL.out: il contorno quasi nero
 const OUT8: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]
 ## Font a pixel della PWA (PFONT): t = Tiny5 8 px (etichette), p = Press Start 2P 8 px (testo), P = 16 px (titoli), B = 32 px (titoloni).
-const FONT_FILE: Dictionary = {"t": "res://assets/fonti/tiny5.woff2", "p": "res://assets/fonti/press_start_2p.woff2", "P": "res://assets/fonti/press_start_2p.woff2", "B": "res://assets/fonti/press_start_2p.woff2"}
+const FONT_FILE: Dictionary = {"t": Caratteri.CAMPO, "p": Caratteri.NUMERI, "P": Caratteri.NUMERI, "B": Caratteri.NUMERI}
 const FONT_PX: Dictionary = {"t": 8, "p": 8, "P": 16, "B": 32}
 
 static var _colori: Dictionary = {}
@@ -60,12 +60,7 @@ static func colore(css: String) -> Color:
 ## Il font a pixel di una sigla di PFONT, senza antialiasing.
 static func font(f: String) -> FontFile:
 	if not _font.has(f):
-		var ff: FontFile = load(FONT_FILE[f])
-		ff.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-		ff.hinting = TextServer.HINTING_NONE
-		ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-		ff.generate_mipmaps = false
-		_font[f] = ff
+		_font[f] = Caratteri.carica(FONT_FILE[f])
 	return _font[f]
 
 

@@ -1,7 +1,7 @@
 # Mappa del porting: dove è finita ogni funzione della PWA
 
 Generata da `node tools/mappa-porting.js` (non si modifica a mano). Si legge dai commenti `## PWA: nomeFunzione(...)` in testa a ogni funzione portata.
-Funzioni portate finora: **320**. Per cercarne una: `node tools/mappa-porting.js planThrow`.
+Funzioni portate finora: **318**. Per cercarne una: `node tools/mappa-porting.js planThrow`.
 
 | Funzione della PWA | File JavaScript | Godot |
 |---|---|---|
@@ -107,7 +107,6 @@ Funzioni portate finora: **320**. Per cercarne una: `node tools/mappa-porting.js
 | `halfAt` | `17-durata.js` | `motore/sistemi/durata.gd` · `half_at` |
 | `halfTime` | `10-punto-update.js` | `motore/sistemi/punto.gd` · `half_time` |
 | `handblock` | `07-lanci.js` | `motore/sistemi/lanci.gd` · `handblock` |
-| `hasT` | `TRAITS, traitFor, hasT, devOf (10-sim/02-overall-tratti.js` | `motore/formule/tratti.gd` · `has_t` |
 | `hbColor` | `07-lanci.js` | `motore/sistemi/lanci.gd` · `hb_color` |
 | `hbCurve` | `07-lanci.js` | `motore/sistemi/lanci.gd` · `hb_curve` |
 | `hbDur` | `07-lanci.js` | `motore/sistemi/lanci.gd` · `hb_dur` |
@@ -263,7 +262,6 @@ Funzioni portate finora: **320**. Per cercarne una: `node tools/mappa-porting.js
 | `shortSur` | `01-nucleo.js` | `motore/sistemi/preparazione.gd` · `short_sur` |
 | `sigmaOf` | `07-lanci.js` | `motore/sistemi/lanci.gd` · `sigma_of` |
 | `simInjP` | `13-partite-simulate.js` | `motore/formule/partite_simulate.gd` · `sim_inj_p` |
-| `simInjuries` | `13-partite-simulate.js` | `motore/formule/partite_simulate.gd` · `sim_injuries` |
 | `simMatch` | `13-partite-simulate.js` | `motore/formule/partite_simulate.gd` · `sim_match` |
 | `simParts` | `10-sim/11-progressione.js` | `motore/formule/progressione.gd` · `sim_parts` |
 | `simPointP` | `13-partite-simulate.js` | `motore/formule/partite_simulate.gd` · `sim_point_p` |

@@ -21,7 +21,7 @@ La schermata del gioco è Impostazioni › Generali › Privacy › **Autori e l
 |---|---|---|---|---|
 | **Stemma Tsunami** (adattamento da «Logo_tsunami.png» di Régis Brouard, Wikimedia Commons) | `dati/json/stemmi.json` (disegno a pixel generato) | CC BY-SA 4.0 | Autore, fonte, licenza e modifiche (testo e anelli tolti, onda e giocatore semplificati, ridisegnato a pixel) nella schermata Autori e licenze, con i pulsanti per la licenza e per l'originale | CORRETTO E VERIFICATO (test). **ShareAlike**: l'adattamento resta CC BY-SA 4.0; gli altri stemmi non sono un'opera derivata. Un legale può confermare che l'inserimento dello stemma nel gioco non estenda la licenza al resto: finora si è scelto di indicarlo esplicitamente nel testo |
 | **Godot Engine** | motore dell'app | MIT, più componenti di terze parti | Testo della licenza e dei componenti letti dal motore (`Engine.get_license_text()`, `get_license_info()`, `get_copyright_info()`) nella stessa schermata | CORRETTO E VERIFICATO (test) |
-| **Press Start 2P**, **Jersey 10**, **Tiny5** | `assets/fonti/*.woff2` | SIL Open Font License 1.1 | Copyright dei progetti e testi OFL (`assets/fonti/OFL-*.txt`) nella stessa schermata; i file `OFL-*.txt` ora entrano nel pacchetto (`include_filter` di Android e iOS) | CORRETTO E VERIFICATO (test sul filtro; pacchetto non esportato qui) |
+| **Press Start 2P**, **Jersey 10**, **Tiny5** | `assets/fonti/*.woff2` (i file `*_ext.woff2` sono la parte «latin-ext» degli stessi caratteri, per ą, ř, š…) | SIL Open Font License 1.1 | Copyright dei progetti e testi OFL (`assets/fonti/OFL-*.txt`) nella stessa schermata; i file `OFL-*.txt` ora entrano nel pacchetto (`include_filter` di Android e iOS) | CORRETTO E VERIFICATO (test sul filtro; pacchetto non esportato qui) |
 
 Il filtro di esportazione prima non includeva i `.txt` delle licenze: senza di essi la licenza OFL (che chiede di accompagnare il carattere) non viaggiava con l'app.
 
@@ -31,6 +31,7 @@ Il filtro di esportazione prima non includeva i `.txt` delle licenze: senza di e
 |---|---|---|
 | Musiche ed effetti (`assets/audio/`) | Generati da `tools/audio/rendi-audio.js`; il manifest dice di non modificarli a mano | CONFORME (nessuna fonte esterna nel repository) |
 | Simbolo della moneta (`assets/fonti/moneta.ttf`) | Generato da `tools/grafica/genera-moneta.py` | CONFORME |
+| Simboli (★, ▲, ✓, →, lucchetto…: `assets/fonti/simboli.ttf`, `simboli_numeri.ttf`) | Disegnati a pixel da `tools/grafica/genera-simboli.py` | CONFORME |
 | Icona, schermata di avvio, ritratti a pixel (`assets/immagini/`, `dati/json/ritratti.json`), costumi (`skin_ut`) | Disegnati o generati dal progetto (`tools/grafica/`) | CONFORME salvo conferma degli autori del progetto |
 | Sponsor del gioco (`dati/json/sponsor.json`: 14 nomi, marchi a pixel, 8 insegne locali) | Nomi e marchi **inventati** per il gioco | CONFORME; **DA VERIFICARE** che nessun nome coincida con un marchio reale registrato (azione del proprietario, prima del rilascio) |
 

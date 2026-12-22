@@ -1,7 +1,7 @@
 # Pixel Ultimate
 
-Gioco arcade 2D di Ultimate Frisbee in stile retro, in italiano: carriera con squadre e giocatori veri, partita veloce, torneo, Ultimate Team,
-tutorial e sfide online. È in corso la migrazione da PWA a **applicazione nativa Android e iOS sviluppata con Godot 4**.
+Gioco arcade 2D di Ultimate Frisbee in stile retro, in italiano: carriera con squadre e giocatori veri, partita veloce, Ultimate Team, tutorial
+e sfide online. È in corso la migrazione da PWA a **applicazione nativa Android e iOS sviluppata con Godot 4**.
 
 ## Dove siamo
 

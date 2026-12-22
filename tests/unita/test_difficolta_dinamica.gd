@@ -29,8 +29,6 @@ func test_livelli_interi_identici_alle_fisse() -> void:
 			male.append("morale %d" % i)
 		if Difficolta.plus(l) != float(Punto.DIFF_PLUS[i]):
 			male.append("DIFF_PLUS %d" % i)
-		if not is_equal_approx(Difficolta.sim_svantaggio(l), float(Punto.DIFF_PLUS[i]) - float(PartiteSimulate.SIM_DIFF[i])) or Difficolta.sim_pendenza(l) != 1.0:
-			male.append("simulate %d" % i)   # a Estrema in giu' le simulate sono quelle delle difficolta' fisse
 		var riga: Dictionary = Difficolta.riga_ai(l)
 		for k in Punto.DIFF_AI[i]:
 			if riga[k] != float(Punto.DIFF_AI[i][k]):
@@ -61,9 +59,6 @@ func test_interpolazione_e_tetto() -> void:
 		and Difficolta.scala(Stacco.CINE_DK, 5.0, Difficolta.CINE_DK_TETTO) < float(Stacco.CINE_DK[3]))
 	ok("pull e morale oltre Estrema restano quelli di Estrema", Difficolta.scala(ComandiGiocatore.PM_SPD_APP, 6.0) == float(ComandiGiocatore.PM_SPD_APP[3])
 		and Difficolta.scala(MoralePartita.PIU, 8.0) == float(MoralePartita.PIU[3]))
-	ok("oltre Estrema lo svantaggio delle simulate scende da 9,9 a 7,4 e la pendenza da 1 a 0,72", is_equal_approx(Difficolta.sim_svantaggio(3.0), 9.9) and is_equal_approx(Difficolta.sim_svantaggio(Difficolta.TETTO), 7.4)
-		and is_equal_approx(Difficolta.sim_pendenza(3.0), 1.0) and is_equal_approx(Difficolta.sim_pendenza(Difficolta.TETTO), 0.72) and Difficolta.sim_svantaggio(5.0) < 9.9 and Difficolta.sim_svantaggio(5.0) > 7.4)
-	ok("fino a Estrema le simulate seguono la Dinamica: fra Medio e Difficile lo svantaggio sta fra 3,5 e 6,7", Difficolta.sim_svantaggio(1.5) > 3.5 and Difficolta.sim_svantaggio(1.5) < 6.7)
 	var g: StatoPartita = StatoPartita.new()
 	Difficolta.applica(g, 7.0)
 	ok("il rischio dei possessi rapidi si ferma a Estrema +1", Difficolta.rischio(g) == Difficolta.RISCHIO_MAX)
@@ -134,18 +129,23 @@ func test_car_diff() -> void:
 	ok("nelle prove di parita' la Dinamica non esiste: vale Facile", pwa["ai"] == 0 and not pwa.has("dyn") and float(pwa["plus"]) == 0.0, str(pwa))
 
 
-## Una squadra molto piu' forte non deve ritrovarsi con poche possibilita' in una partita simulata, nemmeno a Estrema +5: chi e' al vertice da anni difficilmente ha +10 sulle altre.
-## A Estrema +5, in una partita a 7 punti: con +8 di forza si vince il 55% (+-3), con +10 il 75% (+-3), con +15 il 95% (+-3). A Estrema (livello 3) valgono le fisse: 26%, 51%, 96%.
+## Le partite simulate della Carriera passano da Forza.scarto_rapido (docs/DIFFERENZE-NOTE.md, «Partite rapide del proprio club»): qui si provano le probabilita' che ne escono davvero,
+## in una partita a 7 mete. A Estrema: 32% alla pari, 73% con +10 di forza. A Estrema +5: 8%, 23% con +5, 36% con +10, 47% con +15.
 func test_simulate_non_diventano_impossibili() -> void:
-	var chance: Callable = func(forza_in_piu: float, livello: float) -> float: return PartiteSimulate.match_win_p(PartiteSimulate.sim_point_p(Difficolta.sim_scarto(forza_in_piu, livello)), 7)
-	for voce in [[8.0, 0.55], [10.0, 0.75], [15.0, 0.95]]:
-		var c: float = chance.call(voce[0], Difficolta.TETTO)
-		ok("a Estrema +5 con +%d di forza si vince circa il %d%% delle partite a 7 punti" % [voce[0], voce[1] * 100.0], absf(c - voce[1]) < 0.03, str(c))
-	ok("anche con soli +5 resta una possibilita' vera (oltre il 20%)", chance.call(5.0, Difficolta.TETTO) > 0.2, str(chance.call(5.0, Difficolta.TETTO)))
-	var fissa: Callable = func(forza_in_piu: float) -> float: return PartiteSimulate.match_win_p(PartiteSimulate.sim_point_p(forza_in_piu - float(Punto.DIFF_PLUS[3]) + float(PartiteSimulate.SIM_DIFF[3])), 7)
+	var chance: Callable = func(forza_in_piu: float, dyn: int) -> float:
+		var cd: Dictionary = Forza.car_diff(_carriera({"diff": "dyn", "dynP": dyn}))
+		return PartiteSimulate.match_win_p(PartiteSimulate.sim_point_p(Forza.scarto_rapido(forza_in_piu, cd)), 7)
+	for voce in [[9, 0.0, 0.32], [9, 10.0, 0.73], [Forza.DYN_MAX, 0.0, 0.08], [Forza.DYN_MAX, 5.0, 0.23], [Forza.DYN_MAX, 10.0, 0.36], [Forza.DYN_MAX, 15.0, 0.47]]:
+		var c: float = chance.call(voce[1], voce[0])
+		ok("Dinamica a %d tacche con +%d di forza: si vince circa il %d%% delle simulate" % [voce[0], voce[1], roundi(voce[2] * 100.0)], absf(c - voce[2]) < 0.02, str(c))
+	var scende: bool = true
+	for t in Forza.DYN_MAX:
+		scende = scende and chance.call(8.0, t + 1) < chance.call(8.0, t)
+	ok("a ogni tacca vincere una simulata diventa un po' piu' difficile, senza salti", scende)
 	var uguali: bool = true
 	for d in [-10.0, 0.0, 8.0, 10.0, 15.0]:
-		uguali = uguali and is_equal_approx(chance.call(d, 3.0), fissa.call(d))
+		var fissa: float = PartiteSimulate.match_win_p(PartiteSimulate.sim_point_p(Forza.scarto_rapido(d, Forza.car_diff(_carriera({"diff": "xtr"})))), 7)
+		uguali = uguali and is_equal_approx(chance.call(d, 9), fissa)
 	ok("a Estrema le simulate in Dinamica sono identiche a quelle di Estrema fissa", uguali)
 	var cd: Dictionary = Forza.car_diff(_carriera({"diff": "dyn", "dynP": Forza.DYN_MAX}))
 	ok("nelle partite giocate, invece, le avversarie restano a +12", is_equal_approx(float(cd["plus"]), 12.0))

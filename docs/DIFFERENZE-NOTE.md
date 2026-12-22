@@ -296,7 +296,7 @@ Prove: `tests/unita/test_morale_litigi.gd`, `tests/unita/test_mercato_giovani.gd
 Novità dell'app, decisa dal proprietario; la PWA non la ha. Progetto e scelte in `docs/PROPOSTA-DIFFICOLTA-DINAMICA.md`, regole di Retro Bowl studiate in `docs/STUDIO-DIFFICOLTA-RETRO-BOWL.md`. Con `RegolePwa.solo_pwa` non esiste (vale Facile).
 
 - **Contatore** (`Forza.dyn_*`, campo `dynP` della carriera, da 0 a 24): 3 tacche per livello (0 Facile, 3 Medio, 6 Difficile, 9 Estrema, fino a 24 = Estrema +5). Una carriera nuova parte da Medio; chi passa alla Dinamica la prima volta parte dal livello della difficoltà fissa che aveva. Dopo ogni partita di carriera, anche simulata: +1 vittoria, +2 con uno scarto di almeno metà dei punti della durata (per eccesso), −1 sconfitta, −2 con lo stesso scarto. Conta la difficoltà con cui la partita è cominciata; il livello resta fisso per tutta la partita, anche sospesa.
-- **Leve** (`motore/formule/difficolta.gd`): a un livello intero da Facile a Estrema ogni valore è quello della difficoltà fissa (prova `test_dinamica_motore.gd`: stessa partita estrazione per estrazione). Fra due livelli si interpolano bonus delle avversarie (`DIFF_PLUS`), IA (`DIFF_AI`, riga calcolata all'avvio in `g.ai_dyn`), barra di stacco (`CINE_DK`), velocità del pull (`PM_SPD_APP`), morale in partita (`PIU`/`MENO`), rischio dei possessi rapidi e partite simulate (`SIM_DIFF`). Oltre Estrema salgono solo le avversarie delle partite giocate: +1,2 a tutte le statistiche per livello (+12 a Estrema +5, sempre al massimo 99), IA verso `DIFF_AI_OLTRE`, barra di stacco fino a 0,5. Pull, morale, allenamenti (`n`), affiatamento e litigi restano quelli di Estrema; aiuti e traiettorie seguono il livello intero.
+- **Leve** (`motore/formule/difficolta.gd`): a un livello intero da Facile a Estrema ogni valore è quello della difficoltà fissa (prova `test_dinamica_motore.gd`: stessa partita estrazione per estrazione). Fra due livelli si interpolano bonus delle avversarie (`DIFF_PLUS`), IA (`DIFF_AI`, riga calcolata all'avvio in `g.ai_dyn`), barra di stacco (`CINE_DK`), velocità del pull (`PM_SPD_APP`), morale in partita (`PIU`/`MENO`), rischio dei possessi rapidi e partite simulate (`Forza.scarto_rapido`). Oltre Estrema salgono solo le avversarie delle partite giocate: +1,2 a tutte le statistiche per livello (+12 a Estrema +5, sempre al massimo 99), IA verso `DIFF_AI_OLTRE`, barra di stacco fino a 0,5. Pull, morale, allenamenti (`n`), affiatamento e litigi restano quelli di Estrema; aiuti e traiettorie seguono il livello intero.
 - **Partite simulate**. La Carriera usa ora la curva descritta nella sezione «Economia e simulazioni della Carriera». Restano identici i gradini interi delle difficoltà fisse e della Dinamica.
 - **Riconoscimenti**: per ora la Dinamica non ne dà. In `diffMin` vale come la più bassa di tutte: una stagione in cui l'hai usata (dopo la prima giornata) resta senza riconoscimenti.
 
@@ -343,7 +343,7 @@ Solo app, spenti con `RegolePwa.solo_pwa` dove toccano formule o dati. Prove: `t
 
 ## Economia e simulazioni della Carriera (15/12/2026)
 
-- **Partite rapide del proprio club**. `Forza.scarto_rapido` vale anche per le probabilità del bilancio. Il divario di forza, comprese le correzioni di formazione, tattica e forma, pesa 0,30 per i primi sei punti e 0,12 per i successivi, fino a ±4,2. A questo si aggiunge una sola correzione per difficoltà (+0,85, −0,35, −1,60, −2,80). In Dinamica si interpola fino a −4,20 al gradino 8. Nella massima serie e nei campionati a divisione unica, su sette mete a parità effettiva, si ottengono circa 61%, 45%, 29% e 17%. Nelle divisioni con promozioni a Difficile il correttivo aumenta di 0,90 e la probabilità sale a circa 41%. In Dinamica il vantaggio aggiuntivo sfuma a zero verso Medio ed Estrema. Il pronostico conserva le ipotesi sulle condizioni future. La partita in campo, le sfide fra club del computer e gli altri modi mantengono le loro regole.
+- **Partite rapide del proprio club**. `Forza.scarto_rapido` vale anche per le probabilità del bilancio. Il divario di forza, comprese le correzioni di formazione, tattica e forma, pesa 0,30 per i primi sei punti e 0,12 per i successivi, fino a ±4,2. A questo si aggiunge una sola correzione per difficoltà (+0,85, −0,22, −0,95, −1,355). In Dinamica si interpola fino a −4,20 al gradino 8. Nella massima serie e nei campionati a divisione unica, su sette mete a parità effettiva, si ottengono circa 61%, 47%, 37% e 32%; a Estrema +5 circa 8% alla pari e 36% con dieci punti di forza in più. Nelle divisioni con promozioni a Difficile il correttivo aumenta di 0,90 e la probabilità sale a circa 41%. In Dinamica il vantaggio aggiuntivo sfuma a zero verso Medio ed Estrema. Il pronostico conserva le ipotesi sulle condizioni future. La partita in campo, le sfide fra club del computer e gli altri modi mantengono le loro regole.
 - **Mercato**. Nelle serie che ammettono la promozione il limite minimo è la mediana inferiore dei livelli iniziali delle rivali, arrotondata per difetto, meno uno, più un punto per livello del Centro sportivo e del Vivaio. Altrove il limite di reputazione è almeno il primo quartile dei livelli iniziali degli altri club iscritti alla serie, arrotondato per difetto, meno un punto. Per una lega USA si prendono tutte le conference. Si usa il bacino già salvato per il potenziale. Se manca il riferimento resta la formula di reputazione. Restano prezzo, motivazione, vincoli e salari.
 - **Sponsor**. Alle tre offerte e al contratto equilibrato di chi subentra si somma una quota fissa per incontro. Si parte dal costo medio per gara delle rose rivali da 16 usato da `eco_k`. Si prende il 56% del costo che eccede 10, fino a 17 crediti, e si moltiplica per la quota di sostegno legata ai tifosi, `clamp((120 − tifosi) / 70, 0.35, 1)`. Si arrotonda una sola volta. Gli acquisti del giocatore non gonfiano la quota. L’offerta già salvata dura fino alla scadenza.
 - **Strutture**. Il listino di base diventa 45, 60, 80, 120 e 170. Nessun aumento per i primi tre livelli. Si conservano i moltiplicatori per serie, il costo di manutenzione e i valori storici che determinano gli affitti.
@@ -429,3 +429,26 @@ Richiesta del proprietario: il vento deve agire sul volo, senza dominare la part
 - **IA** (`_ai_pull_volo`): cerca carica e direzione con lo stesso volo, leggendo dal 63% al 95% del vento secondo la bravura.
 - **Atterraggio**: il disco resta dove cade, fino a mezzo metro dalla linea laterale (prima 3 m). Se esce resta visibile fuori per 0,4 s (`PULL_FUORI_T`), poi va al segno.
 - **Prove**: `tests/unita/test_pull_tuffo_meteo.gd`, `tests/unita/test_pull_app.gd`. I vecchi controlli su `hw`, `sd` e `PULL_ARIA` descrivevano la regola sostituita.
+
+## Lanci lunghi (22/12/2026)
+
+Richiesta del proprietario: i lanci lunghi riuscivano troppo spesso anche a chi non li sa fare, ma un buon giocatore deve restare molto preciso e sbagliare poco. Solo app: con `RegolePwa.solo_pwa` la dispersione resta quella della PWA.
+
+- **Regola** (`Lanci.lungo_k`, usata da `plan_throw`): da 30 m in su la dispersione si moltiplica per un valore fra 1 e 1,7. Dipende da quanto manca a Sparo 80 (il massimo a 55 o meno) e da quanto si superano i 30 m (il massimo da 36 m). Da Sparo 80 in su vale sempre 1. Mira, stima dell'IA e lancio vero leggono lo stesso progetto.
+- **Lanci da 30 m in su riusciti**, IA contro IA, forza delle squadre 62, 70, 78 e 86, Medio (36 partite prima, 48 dopo; margine circa ±4 punti, ±6 sotto Sparo 60):
+
+| Sparo di chi lancia | Prima | Ora |
+|---|---|---|
+| 85 o più | 87% | 84% |
+| 75-84 | 80% | 84% |
+| 60-74 | 79% | 69% |
+| sotto 60 | 77% | 59% |
+
+Per chi ha 80 o più la formula è identica: le differenze delle prime due righe sono il caso del campione. Mete per partita: 9,9 prima, 9,8 ora.
+- **Provate e scartate**: +100% e +200% partendo da Sparo 85 (sotto 60 riusciva il 43% e il 29%) e +100% partendo da 80 (39%): troppo severe.
+- **Partite simulate** (`Forza`, `PossessoRapido`): non cambiano, usano già Sparo e Difesa in una formula loro.
+- **Prove**: `tests/unita/test_lanci_lunghi.gd`.
+
+## Funzioni della PWA tolte perché mai usate (22/12/2026)
+
+`hasT`, `simInjuries`, `spTxt`, `adultPot`, `starsOf`, `teamMoodKey`, `utHeroSub` erano state portate ma nessuna parte del gioco le chiamava (alcune solo il loro test di parità). Se servissero, il riferimento è in `legacy-pwa/` e i valori campione restano in `tests/riferimenti/`. Tolti anche `Js.urshift`, `FiltroNomi.accettabile`, `SuiteMotore.numero_passi`/`nome_passo`, `Ombre16.PS_FAR`/`PS_NEAR` e `RiquadroAllenatore`.

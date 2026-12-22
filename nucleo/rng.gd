@@ -21,7 +21,7 @@ func imposta_stato(valore: int) -> void:
 
 
 ## Il numero successivo in [0, 1): come chiamare la funzione restituita da mulberry32(seme) (o Math.random nei test della PWA).
-## Le stesse operazioni di mulberry32 (Js.int32, Js.imul, Js.urshift) scritte qui sui 32 bit senza segno: il generatore si
+## Le stesse operazioni di mulberry32 (Js.int32, Js.imul, `>>>`) scritte qui sui 32 bit senza segno: il generatore si
 ## chiama centinaia di migliaia di volte nella preparazione delle rose e in ogni partita, e in GDScript le sei chiamate annidate
 ## costavano più del calcolo. Somme, scorrimenti, xor e prodotti modulo 2^32 danno gli stessi bit della versione con segno;
 ## i prodotti si fanno a pezzi di 16 bit come Js.imul, così non superano mai i 64 bit.

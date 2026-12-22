@@ -176,7 +176,7 @@ Con `RegolePwa.solo_pwa` (test di parità) la Dinamica non esiste e non cambia n
 1. **Effetto elastico.** Più vinci, più è dura: chi domina può sentirsi «punito».
    - Le mitigazioni sono già nella proposta: passi piccoli, livello visibile, tetto a +5, scelta libera di tornare a una difficoltà fissa.
 2. **Perdere apposta** per abbassare il livello. Costa classifica, soldi e morale: rischio basso, nessuna contromisura per ora.
-3. **Partite simulate troppo dure oltre Estrema.** Risolto (14/12/2026): contano, a Estrema sono identiche a Estrema fissa e oltre diventano un po' più morbide (`Difficolta.SIM_SVANTAGGIO_TETTO` e `SIM_PENDENZA_TETTO`). Se servono più o meno morbide si cambiano quei due numeri.
+3. **Partite simulate troppo dure oltre Estrema.** Superato dal ribilanciamento del 15 e 16/12/2026: tutte le simulate della Carriera usano `Forza.scarto_rapido`. A Estrema sono identiche a Estrema fissa; oltre la curva scende fino a `Forza.SIM_TETTO`. A Estrema +5, in una gara a 7 mete, si vince l'8% alla pari, il 23% con +5 di forza, il 36% con +10 e il 47% con +15. Se servono più morbide si alza quel solo numero.
 4. **Velocità del contatore.** +1/+2/−1/−2, 3 tacche per livello e la soglia di metà delle mete sono decisi; si ritoccano solo se le prove di gioco lo chiedono.
 5. **Parità.** È una funzione nuova, solo Godot: va in una pull request a parte. Non cambia nulla delle difficoltà fisse, e i test di parità lo verificano.
 

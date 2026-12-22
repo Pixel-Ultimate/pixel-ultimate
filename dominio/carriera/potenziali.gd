@@ -84,11 +84,6 @@ static func pot_b(P: float) -> float:
 	return 90.0 + (b - 90.0) / 0.45 if b > 90.0 else b
 
 
-## PWA: adultPot(l0,age,R). Adulto del mercato: livello l0, potenziale con il margine dell'eta'.
-static func adult_pot(l0: float, age: int, R: Callable) -> float:
-	return pot_b(l0 + 1.5 + maxf(0.0, RoseVere.real_gap(age, R.call())))
-
-
 ## PWA: potDraw(kind,ref,R,viv). Ritorna {p, band}: il potenziale estratto e la fascia.
 static func pot_draw(kind: String, ref: float, R: Callable, viv: float = 0.0) -> Dictionary:
 	var B: Array = POT_BANDS["prov" if kind == "prov" else "mkt"]

@@ -18,11 +18,6 @@ static func uint32(x: int) -> int:
 	return x & 0xFFFFFFFF
 
 
-## Scorrimento senza segno a destra (x>>>n).
-static func urshift(x: int, n: int) -> int:
-	return (x & 0xFFFFFFFF) >> n
-
-
 ## Math.imul: prodotto a 32 bit con segno. Si moltiplica a pezzi di 16 bit per non superare i 64 bit.
 static func imul(a: int, b: int) -> int:
 	var ah: int = (a >> 16) & 0xFFFF
@@ -239,9 +234,11 @@ static func vero(x: Variant) -> bool:
 		TYPE_BOOL:
 			return x
 		TYPE_INT:
-			return x != 0
+			var intero: int = x   # con il tipo dichiarato: la chiama anche il disegno su piu' processori (docs/CONTRATTI.md)
+			return intero != 0
 		TYPE_FLOAT:
-			return x != 0.0 and not is_nan(x)
+			var decimale: float = x
+			return decimale != 0.0 and not is_nan(decimale)
 		TYPE_STRING, TYPE_STRING_NAME:
 			return not String(x).is_empty()
 	return true

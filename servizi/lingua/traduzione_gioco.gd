@@ -8,6 +8,7 @@ const MONETA: String = ""
 
 static var _insufficienti: RegEx = null
 static var _crediti: RegEx = null
+static var _decimali: RegEx = null
 
 
 func _get_message(sorgente: StringName, _contesto: StringName) -> StringName:
@@ -15,7 +16,16 @@ func _get_message(sorgente: StringName, _contesto: StringName) -> StringName:
 	if Traduttore.lingua == "it":
 		# nelle altre lingue si parte dal testo del gioco: in traduzione il femminile non c'e'
 		return StringName(moneta(Femminile.adatta(s) if ContestoTesti.donne() else s))
-	return StringName(moneta(_traduci(fondi(s))))   # «Fondi insufficienti» prima di tradurre: il dizionario conosce quella (come nella PWA)
+	return StringName(decimali(moneta(_traduci(fondi(s)))))   # «Fondi insufficienti» prima di tradurre: il dizionario conosce quella (come nella PWA)
+
+
+## Il gioco scrive i decimali con la virgola («3,5»): in francese e tedesco va bene, in inglese serve il punto. Gli elenchi hanno uno spazio dopo la virgola e non si toccano.
+static func decimali(s: String) -> String:
+	if Traduttore.lingua != "en" or not s.contains(","):
+		return s
+	if _decimali == null:
+		_decimali = RegEx.create_from_string("(\\d),(\\d)")
+	return _decimali.sub(s, "$1.$2", true)
 
 
 static func _traduci(s: String) -> String:

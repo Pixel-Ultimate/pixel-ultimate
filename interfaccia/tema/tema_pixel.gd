@@ -21,13 +21,13 @@ const BAD: Color = Color("#ff6b70")
 const BAD_TESTO: Color = Color("#ffa3a6")
 const SCRIM: Color = Color(22 / 255.0, 31 / 255.0, 45 / 255.0, 0.78)
 
-const FONT_TESTO: String = "res://assets/fonti/jersey10.woff2"
-const FONT_NUMERI: String = "res://assets/fonti/press_start_2p.woff2"
-## Il font a colori della moneta: lo genera tools/grafica/genera-moneta.py dai pixel della PWA.
-const FONT_MONETA: String = "res://assets/fonti/moneta.ttf"
+const FONT_TESTO: String = Caratteri.TESTO
+const FONT_NUMERI: String = Caratteri.NUMERI
 
 ## Pixel in piu' tra le lettere del testo (vedi font()).
 const SPAZIO_LETTERE: int = 1
+## Un pulsante che va a capo non ha una larghezza sua: in una fila (HBox, HFlow) si stringeva a una lettera per riga, alto centinaia di punti, e allungava anche i vicini.
+const LARGHEZZA_MINIMA_A_CAPO: float = 160.0
 
 static var _font: Dictionary = {}
 static var _stili_pulsante: Dictionary[String, Dictionary] = {}
@@ -37,12 +37,7 @@ static var _stili_pulsante: Dictionary[String, Dictionary] = {}
 ## la «i» e la «l» toccavano la lettera vicina.
 static func font(file: String) -> Font:
 	if not _font.has(file):
-		var f: FontFile = load(file)
-		f.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-		f.hinting = TextServer.HINTING_NONE
-		f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-		if file != FONT_MONETA:
-			f.fallbacks = [font(FONT_MONETA)]   # la moneta al posto di «crediti» (il carattere TraduzioneGioco.MONETA)
+		var f: FontFile = Caratteri.carica(file)
 		if file == FONT_TESTO:
 			var v: FontVariation = FontVariation.new()
 			v.base_font = f
@@ -150,6 +145,7 @@ static func pulsante(testo: String, tipo: String = "hud") -> Button:
 	b.text = testo
 	if Traduttore.tr_testo(testo).length() > 30:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # un testo lungo va a capo invece di allargare il pulsante oltre lo schermo
+		b.custom_minimum_size.x = LARGHEZZA_MINIMA_A_CAPO
 	stile_pulsante(b, tipo)
 	return b
 
@@ -174,6 +170,19 @@ static func intestazione(testo: String, dimensione: int = 20) -> Label:
 static func stringi_se_tradotto(b: Button, dimensione: int = 18) -> void:
 	if Traduttore.lingua != "it":
 		b.add_theme_font_size_override("font_size", dimensione)
+
+
+## Una scritta su una riga sola che non entra (un cognome doppio, una parola tradotta) si rimpicciolisce quanto basta, non oltre `minima`; se non basta restano i puntini.
+static func fai_entrare(l: Label, minima: int) -> void:
+	var piena: int = l.get_theme_font_size("font_size")
+	l.resized.connect(func() -> void:
+		var carattere: Font = l.get_theme_font("font")
+		var testo: String = l.atr(l.text)
+		var misura: int = piena
+		while misura > minima and carattere.get_string_size(testo, HORIZONTAL_ALIGNMENT_LEFT, -1, misura).x > l.size.x:
+			misura -= 1
+		if misura != l.get_theme_font_size("font_size"):
+			l.add_theme_font_size_override("font_size", misura))
 
 
 static func fascia_riepilogo(contenuto: Control) -> PanelContainer:
@@ -222,4 +231,5 @@ static func velo() -> ColorRect:
 ## Svuota font e stili statici alla chiusura dell'app.
 static func chiudi() -> void:
 	_font.clear()
+	Caratteri.chiudi()
 	_stili_pulsante.clear()

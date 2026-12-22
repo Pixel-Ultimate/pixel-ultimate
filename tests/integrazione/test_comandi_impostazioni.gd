@@ -241,3 +241,32 @@ func test_frequenza_adattiva() -> void:
 	adattatore.free()
 	imp.free()
 	uguale("il menu recupera il limite di partenza", menu, Engine.max_fps)
+
+
+## Con tastiera o controller la scheda ha un riquadro in piu': deve stare nello schermo anche nelle lingue con le parole lunghe.
+func test_tastiera_su_schermi_stretti() -> void:
+	var lingua: String = Traduttore.lingua
+	var scheda: String = SchermataImpostazioni.scheda
+	SchermataImpostazioni.scheda = "ctl"
+	SchermataImpostazioni.prova_fisici = 1
+	for codice in ["it", "fr", "de"]:
+		ServizioLingua.applica(codice)
+		for misura in [Vector2i(667, 375), Vector2i(844, 390)]:
+			var vp := SubViewport.new()
+			vp.size = misura
+			albero.root.add_child(vp)
+			var pagina: Control = load("res://app/schermate/impostazioni.tscn").instantiate()
+			vp.add_child(pagina)
+			for i in 4:
+				await albero.process_frame
+			var prova: Control = pagina.find_child("prova_carica", true, false)
+			var serve: float = 0.0
+			for c in pagina.get_children():
+				if c is Control:
+					serve = maxf(serve, (c as Control).get_combined_minimum_size().x)
+			ok("Comandi con tastiera a %dx%d (%s)" % [misura.x, misura.y, codice], prova != null and serve <= misura.x, "serve %d" % serve)
+			vp.queue_free()
+			await albero.process_frame
+	SchermataImpostazioni.prova_fisici = -1
+	SchermataImpostazioni.scheda = scheda
+	ServizioLingua.applica(lingua)

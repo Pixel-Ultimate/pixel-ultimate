@@ -244,9 +244,10 @@ static func richiesta_aperta(sv: StatoCarriera, p: Dictionary) -> bool:
 	return false
 
 
+## I primi cinque nomi e quanti altri; con sei si scrivono tutti, cosi' non compare mai «e altri 1».
 static func _nomi(lista: Array) -> String:
 	var nomi: Array = lista.map(func(p: Dictionary) -> String: return Notizie.pname(p))
-	return ", ".join(nomi.slice(0, 5)) + (" e altri %d" % (nomi.size() - 5) if nomi.size() > 5 else "")
+	return ", ".join(nomi) if nomi.size() <= 6 else ", ".join(nomi.slice(0, 5)) + " e altri %d" % (nomi.size() - 5)
 
 
 ## Inizio stagione e ultime partite: chi e' in scadenza, con un avviso importante.

@@ -12,7 +12,7 @@
 - [ ] Stato e ganci del motore (`StatoPartita`, `GanciPartita`, `GiocatoreSim`)
 - [ ] Statistiche e pesi dell'Overall (`KEYS`, `ROLE_W`) o altre costanti di bilanciamento
 - [ ] Formato dei dati (`dati/json/`, `DATI_V`)
-- [ ] Firebase (percorsi, formato dei dati online, `docs/firebase-rules.json`)
+- [ ] Firebase (percorsi, formato dei dati online, `firebase/database.rules.json`)
 - [ ] `project.godot`, autoload, mappa degli input, `export_presets.cfg`
 - [ ] Schermate o navigazione (elenco delle schermate, scene condivise, tema)
 - [ ] Workflow o strumenti di CI (`.github/workflows/`, `tools/`)
