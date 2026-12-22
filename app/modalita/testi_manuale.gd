@@ -139,7 +139,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"Ogni meta comincia con il pull. Lo tiri con due tocchi (o Spazio):":
 		"Ogni meta comincia con il pull. Lo tiri con due tocchi:",
 	"<b>Pull</b>: si tira con due tocchi (o Spazio).":
-		"<b>Pull</b>: si tira con due tocchi.",
+		"<b>Pull</b>: si tira con due tocchi. Il vento sposta il disco in volo: controvento serve più potenza, con il vento alle spalle meno. L’arco e i colori delle barre ne tengono già conto.",
 	"In Carriera, prima del campionato, scegli la divisione: maschile o femminile. Nella partita veloce la scelta Maschile / Femminile in alto mostra solo le squadre di quella divisione.":
 		"In Carriera, prima del campionato, scegli la divisione: maschile, femminile o <b>Mixed</b>. In Partita veloce ed Eventi la stessa scelta mostra solo le squadre di quella divisione. Nel Mixed in campo vanno 4 giocatori di un genere e 3 dell’altro, a turni, e si cambia solo con lo stesso genere.",
 }

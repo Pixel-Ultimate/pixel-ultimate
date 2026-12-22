@@ -965,7 +965,7 @@ func disegna_disco(s: MatchSim) -> void:
 	var disco := movimento.disco(g)
 	var f: Variant = g.flight if g.flight != null else (g.pull if (g.pull != null and not g.pull["landed"]) else null)
 	var hi_f: bool = f != null and (Js.vero(f.get("high")) or is_same(f, g.pull))
-	var quota: float = disco.z * (1.7 if hi_f else 1.0) if f != null else 0.0
+	var quota: float = disco.z * ((MovimentoVisivo.QUOTA_PULL if f.has("punti") else 1.7) if hi_f else 1.0) if f != null else 0.0
 	if f != null:
 		var tx: int = cam.sxw(f["tx"])
 		var ty: int = cam.syw(f["ty"])
@@ -975,6 +975,8 @@ func disegna_disco(s: MatchSim) -> void:
 			for i in range(1, 24, 2):
 				var pp: Dictionary = s.lanci.flight_at(f, i / 24.0)
 				p.px(cam.sxw(pp["x"]), cam.syw(pp["y"]), 2, 1, "rgba(255,255,255,.55)")
+		elif f.has("punti"):   # il pull nell'app: a terra, il percorso vero spostato dal vento
+			movimento.disegna_percorso(p, cam, f)
 		else:
 			p.pline(cam.sxw(f["sx"]), cam.syw(f["sy"]), tx, ty, "rgba(255,255,255,.55)", 1, 3)
 		p.pring(tx, ty, 7 + pu, 4, Pittore.OUT, 3)

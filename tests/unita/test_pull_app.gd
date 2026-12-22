@@ -1,5 +1,5 @@
 extends Collaudo
-## Il pull nell'app (docs/DIFFERENZE-NOTE.md): un buon pull resta piu' in aria (difensori piu' vicini all'arrivo), conta la bravura di chi lo tira e,
+## Il pull nell'app (docs/DIFFERENZE-NOTE.md): un buon pull, piu' lungo, resta piu' in aria (difensori piu' vicini all'arrivo), conta la bravura di chi lo tira e,
 ## per chi gioca, salendo di difficolta' le barre corrono di piu' e l'errore cresce. Nelle prove di parita' tutto resta come nella PWA.
 
 
@@ -18,18 +18,29 @@ func _sessione() -> SessioneMotore:
 	return SessioneMotore.new(sim)
 
 
+## Secondi in aria, in media, di un pull con questa carica tirato da un giocatore con questa bravura.
+func _in_aria(sim: MatchSim, carica: float, bravura: float) -> float:
+	var somma: float = 0.0
+	sim.rng = Rng.new(41)
+	for i in 60:
+		sim.schier.place_teams(1)
+		sim.g.puller.s["spa"] = bravura
+		sim.g.puller.s["lan"] = bravura
+		sim.ia_lanc.do_pull(carica, 0.0 if sim.punto.dir_of(int(sim.g.pull_team)) > 0.0 else PI)
+		somma += float(sim.g.pull["T"])
+	return somma / 60.0
+
+
 func test_tempo_in_aria() -> void:
-	var sim: MatchSim = MatchSim.new()
-	var p: GiocatoreSim = GiocatoreSim.new()
-	p.s = {"spa": 60.0, "lan": 60.0}
-	var aria: Array = range(4).map(func(q: int) -> float: return sim.ia_lanc.tempo_in_aria(q, p))
-	ok("piu' e' buono il pull, piu' resta in aria", aria[0] < aria[1] and aria[1] < aria[2] and aria[2] < aria[3], str(aria))
-	ok("un brick resta meno in aria di oggi, un gran pull il 30% in piu'", aria[0] < 1.0 and is_equal_approx(aria[3], 1.3), str(aria))
-	var forte: GiocatoreSim = GiocatoreSim.new()
-	forte.s = {"spa": 95.0, "lan": 90.0}
-	var debole: GiocatoreSim = GiocatoreSim.new()
-	debole.s = {"spa": 30.0, "lan": 35.0}
-	ok("chi e' piu' bravo tiene il pull piu' in aria", sim.ia_lanc.tempo_in_aria(2, forte) > sim.ia_lanc.tempo_in_aria(2, p) and sim.ia_lanc.tempo_in_aria(2, debole) < sim.ia_lanc.tempo_in_aria(2, p))
+	var sim: MatchSim = _sessione().sim
+	sim.vento.set_wind(0.0, 0.0)
+	var corto: float = _in_aria(sim, 0.45, 60.0)
+	var buono: float = _in_aria(sim, 0.8, 60.0)
+	ok("un buon pull resta in aria piu' di uno corto", buono > corto * 1.15, "%.2f s contro %.2f s" % [buono, corto])
+	ok("la durata tiene il ritmo della partita", buono > 3.2 and buono < 4.4, "%.2f s" % buono)
+	var debole: float = _in_aria(sim, 0.8, 35.0)
+	var forte: float = _in_aria(sim, 0.8, 95.0)
+	ok("chi e' piu' bravo tiene il pull piu' in aria", forte > buono and buono > debole, "%.2f, %.2f, %.2f s" % [debole, buono, forte])
 	sim.chiudi()
 
 

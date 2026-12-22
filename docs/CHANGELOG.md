@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Il pull vola davvero nell'aria.** Il vento frena, spinge o curva il disco durante il volo. Contro un vento medio o forte il pull non può più uscire dal fondo, con qualsiasi giocatore, difficoltà e meteo. Con il vento forte a favore si rischia di più, ma si resta quasi sempre in campo. L'arco dell'anteprima è il volo vero e la zona rossa della potenza c'è solo quando il disco uscirebbe. L'avversaria tiene conto del vento. Il disco si raccoglie dove cade; se esce lo si vede cadere fuori, poi si riparte dal segno. Chi è più bravo tiene ancora il pull più in aria.
 - **Cambia in Eventi.** Il triangolo giallo pieno indica il difensore controllato e si ingrandisce brevemente al cambio. Il triangolo bianco vuoto mostra il prossimo difensore. Le stelle delle serie restano visibili sul prato.
 
 - **Eventi** sostituisce Torneo nel menu. Gli amministratori possono giocare incontri singoli con le opzioni di Partita veloce e la difesa Anticipa. I vecchi tabelloni restano salvati.

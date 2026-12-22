@@ -6,6 +6,7 @@ extends RefCounted
 # Oltre questi spostamenti in un singolo passo si tratta di un riposizionamento.
 const SALTO_ATLETA_M2: float = 1.0
 const SALTO_DISCO_M2: float = 4.0
+const QUOTA_PULL: float = 2.3   # solo app: quanto si alza sullo schermo il pull rispetto alla quota vera (gli altri lanci alti 1,7), per leggerne l'arco
 const DURATA_SCIA: float = 11.0 / 60.0
 
 var scia: Array[Dictionary] = []
@@ -76,6 +77,13 @@ func campiona_scia(volo: Variant, punto: Vector3, tempo: float) -> void:
 	if not scia.is_empty() and scia.back().t == tempo:
 		scia.pop_back()
 	scia.append({"p": punto, "t": tempo})
+
+
+## Il percorso del pull a terra, curvato dal vento: un punto ogni cinque della traiettoria.
+func disegna_percorso(p: Pittore, cam: CameraPartita, pull: Dictionary) -> void:
+	var punti: PackedVector3Array = pull["punti"]
+	for i in range(1, punti.size(), 5):
+		p.px(cam.sxw(pull["sx"] + punti[i].x), cam.syw(pull["sy"] + punti[i].y), 2, 1, "rgba(255,255,255,.55)")
 
 
 func disegna_scia(p: Pittore, cam: CameraPartita, volo: Variant, punto: Vector3, tempo: float) -> void:

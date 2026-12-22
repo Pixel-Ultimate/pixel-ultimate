@@ -8,6 +8,7 @@ extends RefCounted
 
 const PM_COL: Array = ["#3b4263", "gold", "green", "red"]
 const PM_N: int = 42
+const PULL_CAMPIONI: int = 14   # voli calcolati per colorare una barra: tra uno e l'altro si interpola
 
 var p: Pittore
 var cam: CameraPartita
@@ -16,6 +17,9 @@ var pal: Dictionary = {}
 var aim_kind: String = "backhand"
 var aim_f: float = 0.0
 var aim_tgt: GiocatoreSim = null
+var _pull_chiave: Array = [null, null]   # per barra (potenza, direzione): lanciatore, vento e carica con cui sono stati calcolati i suoi punti d'arrivo
+var _pull_arrivi: Array = [PackedVector2Array(), PackedVector2Array()]
+var _pull_punti := PackedVector3Array()   # la traiettoria dell'anteprima, riusata a ogni fotogramma
 var pxs: float = 2.0   # pixel logici per pixel di gioco (PXS/DPR della PWA): le misure dei pulsanti in basso sono in pixel logici
 
 
@@ -353,8 +357,12 @@ func draw_hb(s: MatchSim) -> void:
 				p.pline(da.x, da.y, punta.x, punta.y, colore, spessore)
 
 
-## PWA: pullLand(p,c,a). Dove cadrebbe il pull con questa potenza e questo angolo (vento compreso, senza l'errore casuale).
-static func pull_land(s: MatchSim, q: GiocatoreSim, c: float, a: float) -> Vector2:
+## PWA: pullLand(p,c,a). Dove cadrebbe il pull con questa potenza e questo angolo (vento compreso, senza l'errore casuale). Nell'app e' il volo vero:
+## `punti`, se c'e', ne riceve la traiettoria.
+static func pull_land(s: MatchSim, q: GiocatoreSim, c: float, a: float, punti: Variant = null) -> Vector2:
+	if not RegolePwa.solo_pwa:
+		var f: Vector3 = s.ia_lanc.pull_volo(0, c, a, punti)
+		return Vector2(q.x + f.x, q.y + f.y)
 	var pl: Dictionary = s.ia_lanc.pull_plan(q, 0, c, a)
 	return Vector2(q.x + cos(pl["a"]) * pl["dist"] + pl["wx"], q.y + sin(pl["a"]) * pl["dist"] + pl["wy"])
 
@@ -365,6 +373,24 @@ static func pull_kind(s: MatchSim, l: Vector2, mg: float) -> int:
 		return 3
 	var dep: float = l.x - (Campo.FIELD_L - Campo.EZ) if s.g.dir[0] > 0 else Campo.EZ - l.x
 	return 2 if dep >= IaLanciatore.PULL_HQ[0] else (1 if dep >= -10.0 else 0)
+
+
+## Punto d'arrivo per la posizione u (0..1) di una barra. Un volo costa troppo per rifarlo per ogni casella e fotogramma: i campioni si calcolano una volta
+## e si rifanno solo se cambiano lanciatore, vento o carica fermata.
+func _arrivo_barra(s: MatchSim, q: GiocatoreSim, quale: int, carica: float, fwd: float, u: float) -> Vector2:
+	var w: Dictionary = s.g.wind
+	var chiave: Array = [q, q.x, q.y, w["x"], w["y"], carica, fwd]
+	if _pull_chiave[quale] != chiave:
+		_pull_chiave[quale] = chiave
+		var nuovi := PackedVector2Array()
+		for i in PULL_CAMPIONI + 1:
+			var ui: float = i / float(PULL_CAMPIONI)
+			nuovi.append(pull_land(s, q, ui, fwd) if quale == 0 else pull_land(s, q, carica, fwd + (ui * 2.0 - 1.0) * IaLanciatore.PULL_SW))
+		_pull_arrivi[quale] = nuovi
+	var arrivi: PackedVector2Array = _pull_arrivi[quale]
+	var k: float = clampf(u, 0.0, 1.0) * PULL_CAMPIONI
+	var i0: int = mini(int(k), PULL_CAMPIONI - 1)
+	return arrivi[i0].lerp(arrivi[i0 + 1], k - i0)
 
 
 ## PWA: drawPull(). Il pull a tempo: arco verso il punto d'arrivo, che pull sarebbe, e le due barre (potenza, poi direzione).
@@ -379,7 +405,8 @@ func draw_pull(s: MatchSim, comandi: ComandiGiocatore) -> void:
 	var v: float = comandi.pm_val()
 	var c: float = pm["c"] if pm["ph"] != 0 else v
 	var a: float = fwd + (v * IaLanciatore.PULL_SW if pm["ph"] != 0 else 0.0)
-	var l: Vector2 = pull_land(s, q, c, a)
+	_pull_punti.clear()
+	var l: Vector2 = pull_land(s, q, c, a, _pull_punti)
 	var kd: int = pull_kind(s, l, 0.0)
 	var out: bool = kd == 3
 	var col: String = _c("red") if out else (_c("green") if kd == 2 else "#ffffff")
@@ -395,6 +422,11 @@ func draw_pull(s: MatchSim, comandi: ComandiGiocatore) -> void:
 		var u: float = (i + flow) / n
 		var x: int = _ri(lerpf(cx, ex, u))
 		var y: int = _ri(lerpf(cy, ey, u) - arc * 4.0 * u * (1.0 - u))
+		if not _pull_punti.is_empty():   # app: i punti stanno dove passera' il disco, quota compresa (come DisegnoOmini.disegna_disco)
+			var k: float = u * (_pull_punti.size() - 1)
+			var t: Vector3 = _pull_punti[int(k)].lerp(_pull_punti[mini(int(k) + 1, _pull_punti.size() - 1)], k - int(k))
+			x = cam.sxw(q.x + t.x)
+			y = cam.syw(q.y + t.y) - _ri(t.z * MovimentoVisivo.QUOTA_PULL * cam.s * 0.5)
 		p.px(x - 2, y - 2, 4, 4, Pittore.OUT)
 		p.px(x - 1, y - 1, 2, 2, col)
 	p.pring(ex, ey, 7, 5, Pittore.OUT, 3)
@@ -409,13 +441,14 @@ func draw_pull(s: MatchSim, comandi: ComandiGiocatore) -> void:
 	var hb: int = 7
 	var y1: int = cam.vh - _ri(60.0 / pxs) - hb
 	var y0: int = y1 - 17
-	_barra(x0, wb, hb, y0, "POTENZA", func(u: float) -> int: return 3 if u > IaLanciatore.PULL_TH else pull_kind(s, pull_land(s, q, u, fwd), 0.0), c, pm["ph"] == 0, q.s.spa)
+	_barra(x0, wb, hb, y0, "POTENZA", func(u: float) -> int: return 3 if (RegolePwa.solo_pwa and u > IaLanciatore.PULL_TH) else pull_kind(s, _arrivo_barra(s, q, 0, 0.0, fwd, u), 0.0), c, pm["ph"] == 0, q.s.spa)
 	if pm["ph"] != 0:
 		var kind_dir: Callable = func(u: float) -> int:
-			var k1: int = pull_kind(s, pull_land(s, q, pm["c"], fwd + (u * 2.0 - 1.0) * IaLanciatore.PULL_SW), 0.0)
+			var arrivo: Vector2 = _arrivo_barra(s, q, 1, pm["c"], fwd, u)
+			var k1: int = pull_kind(s, arrivo, 0.0)
 			if k1 == 3:
 				return 3
-			return 1 if pull_kind(s, pull_land(s, q, pm["c"], fwd + (u * 2.0 - 1.0) * IaLanciatore.PULL_SW), IaLanciatore.PULL_HQ[1]) == 3 else 2
+			return 1 if pull_kind(s, arrivo, IaLanciatore.PULL_HQ[1]) == 3 else 2
 		_barra(x0, wb, hb, y1, "DIREZIONE", kind_dir, (v + 1.0) / 2.0, true, q.s.lan)
 
 
