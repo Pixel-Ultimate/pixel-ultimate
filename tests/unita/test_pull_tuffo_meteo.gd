@@ -95,6 +95,28 @@ func test_contro_vento_forte_nessun_errore_porta_lungo() -> void:
 				ok("abilita' %d, vento %.1f m/s contrario, obliquo di %d gradi: il punto piu' lontano possibile e' in campo" % [abilita, v, int(rad_to_deg(obliquo))], peggio < 100.0, "%.1f m" % peggio)
 
 
+## Controvento non si esce dal fondo, ma di lato si': con la direzione a meta' barra il rischio c'e' ed e' piu' alto che in calma.
+func test_controvento_si_puo_uscire_di_lato() -> void:
+	var sim: MatchSim = _prepara()
+	var g: StatoPartita = sim.g
+	var di_lato: Callable = func(lv: float, carica: float) -> float:
+		sim.vento.set_wind(lv, _fwd(sim) + PI)
+		var fuori: int = 0
+		for i in 400:
+			sim.schier.place_teams(1)
+			g.puller.s["spa"] = 75
+			g.puller.s["lan"] = 75
+			sim.ia_lanc.do_pull(carica, _fwd(sim) + IaLanciatore.PULL_SW * (0.5 if i % 2 == 0 else -0.5), IaLanciatore.PULL_HUM)
+			if g.pull["ty"] < 0.0 or g.pull["ty"] > Campo.FIELD_W:
+				fuori += 1
+		return fuori / 400.0
+	var calma: float = di_lato.call(0.0, 0.77)
+	var contro: float = di_lato.call(3.0, 0.99)
+	ok("controvento forte, direzione a meta' barra: si puo' uscire di lato", contro > 0.15 and contro < 0.60, "%.0f%%" % (contro * 100.0))
+	ok("e il rischio di lato e' piu' alto che in calma", contro > calma, "%.0f%% contro %.0f%%" % [contro * 100.0, calma * 100.0])
+	sim.chiudi()
+
+
 func test_il_vento_sposta_il_pull_senza_dominarlo() -> void:
 	var sim: MatchSim = _prepara()
 	var pt: int = int(sim.g.pull_team)
