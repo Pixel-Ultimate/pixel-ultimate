@@ -45,15 +45,15 @@ Per aggiornare un secret usa **Update**. Ripristina la stessa chiave dal backup 
 ### Attivare Firebase App Distribution
 
 1. Registra un'app Android in Firebase con lo stesso package di `APP_ID_ANDROID`. Copia l'**App ID** dalla configurazione dell'app. Ha il formato `1:…:android:…`; il package name è il valore che hai usato per registrare l'app.
-2. In **App Distribution → Tester e gruppi**, crea il gruppo, copia il suo alias e aggiungi gli indirizzi dei tester. Dopo la prima distribuzione i tester accettano l'invito con lo stesso indirizzo e installano l'APK dal link Firebase.
+2. In **App Distribution → Tester e gruppi** del progetto `pixel-ultimate-test`, crea il gruppo con alias `android-interni`. Aggiungi solo i collaboratori interni autorizzati. Verifica che nessun tester ufficiale di Google Play sia incluso. Il workflow controlla l’alias, non gli iscritti. Il gruppo precedente `tester-android` e le liste Play rimangono invariati.
 3. Configura l'accesso a Google con Workload Identity Federation oppure con l'account di servizio. Imposta `MOBILE_FIREBASE_ENABLED=true` quando vuoi autorizzare il caricamento automatico da `testing`.
 
 | Nome | Dove | Valore |
 |---|---|---|
 | `MOBILE_FIREBASE_ENABLED` | Variable | `true` per attivare la distribuzione. Rimuovi la variabile per sospenderla. |
-| `FIREBASE_PROJECT_ID` | Variable | ID del progetto Firebase. |
+| `FIREBASE_PROJECT_ID` | Variable | `pixel-ultimate-test`. |
 | `FIREBASE_ANDROID_APP_ID` | Variable | App ID Android di Firebase. |
-| `FIREBASE_TESTER_GROUP` | Variable | Alias del gruppo di tester. |
+| `FIREBASE_TESTER_GROUP` | Variable | Solo `android-interni`. |
 | `GCP_WORKLOAD_IDENTITY_PROVIDER` | Variable | Nome completo del provider OIDC Google, se usi la federazione. |
 | `GCP_SERVICE_ACCOUNT` | Variable | Email dell'account di servizio a cui il provider concede l'accesso. |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | Secret | In alternativa alla federazione, chiave JSON completa di un account dedicato con il ruolo Firebase App Distribution Admin. |

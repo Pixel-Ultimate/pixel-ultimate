@@ -50,9 +50,9 @@ jobs:
           [[ "$GITHUB_REF" == refs/heads/testing ]] || motivi+=("ramo diverso da testing")
           [[ "$ABILITATA" == true ]] || motivi+=("MOBILE_FIREBASE_ENABLED non attiva")
           [[ "$FIRMA_STABILE" == true ]] || motivi+=("servono APP_ID_ANDROID e una chiave di test persistente")
-          [[ -n "$PROGETTO" ]] || motivi+=("manca FIREBASE_PROJECT_ID")
+          [[ "$PROGETTO" == pixel-ultimate-test ]] || motivi+=("FIREBASE_PROJECT_ID diverso dal progetto di prova")
           [[ -n "$APP" ]] || motivi+=("manca FIREBASE_ANDROID_APP_ID")
-          [[ -n "$GRUPPO" ]] || motivi+=("manca FIREBASE_TESTER_GROUP")
+          [[ "$GRUPPO" == android-interni ]] || motivi+=("FIREBASE_TESTER_GROUP deve indicare solo android-interni")
           if [[ -n "$WIF" ]]; then
             [[ -n "$WIF_SA" ]] || motivi+=("manca GCP_SERVICE_ACCOUNT per Workload Identity Federation")
           elif [[ -z "$SA_JSON" ]]; then
@@ -99,7 +99,7 @@ jobs:
           umask 077
           printf '%s' "$SA_JSON" > "$RUNNER_TEMP/firebase-sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
-      - name: Distribuisci l'APK al gruppo di tester
+      - name: Distribuisci l'APK al gruppo interno Android
         if: steps.configurazione.outputs.distribuisci == 'true'
         run: |
           npx --yes firebase-tools@15.35.0 appdistribution:distribute "dist/$FILE" \
