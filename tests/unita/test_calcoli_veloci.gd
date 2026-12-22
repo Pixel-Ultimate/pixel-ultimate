@@ -139,3 +139,29 @@ func test_accenti() -> void:
 		a.append(n)
 		a.sort_custom(func(x: String, y: String) -> bool: return Js.confronta_locale(x, y) < 0)
 		return a, []))
+
+
+## La carta di un pacchetto: la passata unica sul catalogo sceglie la stessa del metodo semplice (catalogo intero in ordine di distanza e poi di nome).
+func test_carta_del_pacchetto() -> void:
+	var rng: Rng = Rng.new(77)
+	var catalogo: Array = CarteUt.catalogo()
+	var prese: Dictionary = {}
+	var diverse: int = 0
+	for giro in 60:
+		var ruolo: String = ["H", "C", "D"][giro % 3]
+		var bersaglio: float = 40.0 + floorf(rng.prossimo() * 60.0)
+		var ordinate: Array = catalogo.filter(func(x: Dictionary) -> bool: return x["ps"] == ruolo and not prese.has(x["c"]["full"]))
+		ordinate = Js.ordina_stabile(ordinate, func(a: Dictionary, b: Dictionary) -> float:
+			var d: float = absf(float(a["ov"]) - bersaglio) - absf(float(b["ov"]) - bersaglio)
+			return d if d != 0.0 else (-1.0 if str(a["c"]["full"]) < str(b["c"]["full"]) else 1.0))
+		var seme: int = int(rng.prossimo() * 100000.0)
+		var atteso: String = ordinate[int(floorf(Rng.new(seme).prossimo() * float(mini(5, ordinate.size()))))]["c"]["full"]
+		var carta: Dictionary = CarteUt.real_pick(ruolo, bersaglio, Rng.new(seme), prese)
+		if carta["full"] != atteso:
+			diverse += 1
+		prese[atteso] = true
+	uguale("60 carte estratte: le stesse del metodo semplice", 0, diverse)
+	var tutte: Dictionary = {}
+	for x: Dictionary in catalogo:
+		tutte[x["c"]["full"]] = true
+	ok("se le hai già tutte non c'è nessuna carta vera", CarteUt.real_pick("H", 70.0, Rng.new(1), tutte) == null)

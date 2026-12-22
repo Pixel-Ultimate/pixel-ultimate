@@ -4,6 +4,89 @@ La [procedura di benchmark mobile](BENCHMARK-MOBILE.md) descrive il diario per l
 
 Il [confronto dei caricamenti di 11 schermate su Linux](CARICAMENTI-LINUX.md) riporta i risultati fino alla revisione `5941481`.
 
+## Quinto passaggio: motore, Carriera, salvataggi e affidabilità
+
+Confronta `4a9ccbe` (base, la `main` dopo il volo del pull) con le modifiche del ramo. Regola del passaggio: **stesso risultato bit per bit, meno lavoro**. Ambiente: Linux x86-64 a 4 core, binario editor di Godot 4.7.2, nessuna GPU (llvmpipe). Nessun telefono: contano i rapporti fra prima e dopo, non i millisecondi assoluti.
+
+### Dove andava il tempo
+
+- **Partita**: il motore ricalcolava distanze e posizioni per ogni coppia di giocatori; `MathJs.hypot` ed `exp` pagavano sempre il percorso generale.
+- **Carriera**: Overall e potenza scorrevano dizionari di pesi e ordinavano la rosa intera per trovarne i sette migliori; il mercato delle avversarie cercava i giocatori prima di guardare se il club poteva permetterseli.
+- **Torneo a 16**: il sorteggio provava le combinazioni dei gironi ricalcolando ogni volta tutte le somme.
+- **Pacchetti di Ultimate Team**: per ogni carta estratta si metteva in ordine tutto il catalogo (oltre 4.000 giocatori) per usarne cinque.
+- **Salvataggi**: lo stato della carriera veniva copiato più volte sia in scrittura sia in lettura.
+- Il disegno per fotogramma non ha mostrato lavoro inutile da togliere: non è stato toccato.
+
+### Interventi
+
+| Intervento | File |
+| --- | --- |
+| Percorsi rapidi per `hypot` ed `exp`; posizioni lette una volta in `separate`; prefiltro sulle distanze in `spread_from` e `away_from`; uscite anticipate in `move_to`, `ath_bonus`, `hero_slow` | `nucleo/math_js.gd`, `motore/sistemi/` |
+| `Overall.rate` con le somme scritte per esteso; `Potenza.pick_seven` senza ordinare tutta la rosa, usata anche dal motore | `motore/formule/`, `motore/sistemi/rose_sim.gd` |
+| Mercato delle avversarie: prima le condizioni economiche, poi la ricerca | `dominio/carriera/mercato_ia.gd` |
+| Sorteggio dei gironi con somme parziali e rami scartati appena superano il migliore | `dominio/campionati/torneo16.gd` |
+| `CarteUt.real_pick`: una passata che tiene i cinque più vicini | `dominio/ultimate_team/carte_ut.gd` |
+| Codifica e decodifica dei salvataggi senza copie inutili; `Js.interi` tocca solo i decimali | `servizi/salvataggi/salvataggi.gd`, `servizi/carriera/archivio_carriera.gd`, `nucleo/js.gd` |
+
+### Risultati misurati
+
+| Operazione | Prima | Dopo | Variazione |
+| --- | --- | --- | --- |
+| Un passo del motore (12 partite automatiche) | 394–558 µs | 288–414 µs | da −25% a −30% |
+| Carriera: simula una partita, media di tre carriere | 35 / 68 / 49 ms | 21–25 / 41–46 / 27–30 ms | circa −35% |
+| Carriera: nuova stagione, media | 873 / 864 / 1370 ms | 583–658 / 556–647 / 914–1008 ms | circa −30% |
+| Carriera: turno dell'EUCF, media | 246–261 ms | 99–124 ms | circa −55% |
+| Salvataggio di una carriera (1 / 5 stagioni) | 156–173 / 297–308 ms | 100–104 / 171 ms | circa −40% |
+| Caricamento di una carriera (1 / 5 stagioni) | 144–154 / 286–300 ms | 48 / 84–86 ms | circa −70% |
+| Sorteggio di un torneo a 16 | 132 ms | 7,8 ms | −94% |
+| Apertura di un pacchetto, media (massimo) | 57 (147) ms | 6,5 (16) ms | −89% |
+| Partita con la grafica su llvmpipe: motore per fotogramma | 621 µs | 553 µs | −11% |
+
+Apertura delle schermate con `misura-menu.gd` (finestra 844 × 390, processi prima e dopo in contemporanea su core distinti e scambiati a ogni replica): **nessun cambiamento dimostrato**. Tempo alla prima immagine, mediane:
+
+| Schermata | Prima apertura (prima → dopo) | Ritorno (prima → dopo) | Repliche |
+| --- | --- | --- | --- |
+| Partita veloce | 634 → 616 ms | 46 → 36 ms | 11 (ritorno: 15 aperture) |
+| Torneo | 1033 → 1036 ms | 45 → 44 ms | 5 |
+| Ultimate Team | 527 → 529 ms | 39 → 39 ms | 1 |
+| Carriera: Rosa | 785 → 785 ms | 53 → 58 ms | 3 |
+| Carriera: Mercato | 1021 → 962 ms | 70 → 65 ms | 3 |
+| Carriera: Campionato | 757 → 747 ms | 82 → 84 ms | 3 |
+
+Le prime aperture qui comprendono la compilazione degli script: nell'app esportata sono più brevi.
+
+### Come si è verificato che il gioco è lo stesso
+
+- 12 partite automatiche con semi, difficoltà e meteo diversi: impronta dello stato identica a ogni confronto.
+- Tre carriere simulate per più stagioni, con mercato, EUCF e nuova stagione: impronta finale identica.
+- Pacchetti, squadra e tornei di Ultimate Team con semi fissi: impronta identica.
+- Salvataggi: file identici salvo l'ora; quelli scritti prima si leggono con il codice nuovo e viceversa; troncati, alterati o vuoti si recuperano dalla copia.
+- `tests/unita/test_calcoli_veloci.gd` confronta ogni calcolo riscritto con la sua versione semplice.
+
+### Difetti trovati e corretti
+
+- **Uscita dalla Carriera**: «Menu principale» e Indietro azzeravano la carriera prima che il titolo fosse caricato. Un altro tocco in quell'attimo trovava dati mancanti. Ora la carriera si chiude nel callback di `Navigazione.apri`, al cambio di schermata.
+- **Pannelli e finestre**: il calcolo rinviato dell'altezza non parte più se nel frattempo si è usciti dalla schermata.
+- **La tua squadra**: un nodo restava orfano se la schermata si apriva senza una collezione.
+- **Test**: `tests/esegui.gd` aspetta gli autoload; lanciando un file da solo alcuni controlli fallivano per questo.
+
+I primi due sono usciti da una prova a tocchi casuali (circa 8.000 tocchi in 10 giri, con doppi tocchi, Indietro e uscite dall'app); dopo le correzioni nessun errore.
+
+### Non applicato, e perché
+
+| Proposta | Motivo |
+| --- | --- |
+| Togliere la rilettura di verifica dopo ogni salvataggio | Costa, ma protegge dai file scritti male: l'affidabilità vale di più |
+| Salvare la carriera in un thread | Lo stato cambia mentre si scrive: servirebbe una copia completa, e un'uscita dall'app nel mezzo sarebbe più rischiosa |
+| Spezzare le funzioni lunghe del motore | Seguono una per una quelle della PWA: dividerle renderebbe più difficile la parità senza un guadagno |
+| Pool di oggetti, C++ o GDExtension | Il profilo non mostra più un punto dominante |
+
+### Problemi residui
+
+- Nessuna misura su Android e iOS: procedura in fondo al documento.
+- La nuova stagione resta l'operazione più lunga (0,6–1 s su questa macchina); gira già in un thread con l'attesa a schermo.
+- Il primo fotogramma della partita resta il più lento, come nel quarto passaggio.
+
 ## Quarto passaggio: calcoli ripetuti, dati e partita
 
 Questa iterazione confronta `dc78c45` (base, la `main` dopo il terzo passaggio) con le modifiche del ramo, sulla **build esportata** (template release di Godot 4.7.2, `script_export_mode=2`) per il percorso dell'utente e sul binario editor per le microprove e la partita. Ambiente: Linux x86-64 a 4 core, Xvfb, Compatibility su Mesa llvmpipe, `LP_NUM_THREADS=2`, 844 × 390, audio Dummy. Telefoni Android e iPhone non sono stati usati: i valori assoluti di un telefono saranno diversi, i rapporti fra base e ramo sono la parte utile.
