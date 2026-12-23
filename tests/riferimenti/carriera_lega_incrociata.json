@@ -328,11 +328,11 @@
       "trade": {
        "club": "Gentle Open",
        "mine": "Ruscello Samuele",
-       "theirs": "Collantes Adrian",
+       "theirs": "Ongenaet Stern",
        "season": 3,
        "round": 0
       },
-      "alert": "Gentle Open (Belgio · N1) propone uno scambio: Adrian Collantes (30 anni, Overall 89, Handler) per Samuele Ruscello (Overall 91). L’offerta vale fino alla prossima partita."
+      "alert": "Gentle Open (Belgio · N1) propone uno scambio: Stern Ongenaet (18 anni, Overall 89, Cutter) per Samuele Ruscello (Overall 91). L’offerta vale fino alla prossima partita."
      },
      {
       "k": 3,
@@ -837,7 +837,7 @@
        "360 Milano": "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Zagra Giuseppe Giovanni Paolo|Alberga Giovanni|Renzi Michele|Valentini Andrea|Boschi Fabio|Capelli Alberto|Vianello Pietro|Cravotta Irwin|Porras Vivas Yubandry Orestes|Quaranta Stefano|Morales Rojas Simon Andres|Maleci Riccardo|Crespi Giulio|Gorini Lorenzo",
        "BFD Redbulls": "Rossi Leonardo|Mirella Manuel|Monti Riccardo|Rizzo Jacopo|Ghelli Mattia|Malaguti Nicolo'|Mirella Diego|Marchesini Riccardo|Giacanelli Ulisse|Caccese Alessio|Beghelli Andrea|Bortolai Simone|Cattabriga Davide|Cecchini Francesco|Baltieri Alessio|La Gala Carmen|Marsigli Leonardo|Bentivenga Giuseppe|Hasaballa Mohamed Sherif Aly|Corazza Riccardo|Rossi Francesco|Cassanelli Alberto|Checchi Marco",
        "UFO (A)": "Benedetti Marco|Vezzoli Marco|Battisti Cristiano|Martini Loris|Calzà Massimo|Filipovic Antonio|Cocci Dario|Eccher Tommaso|Bolzonello Luca|Corradini Michele|Milano Luca|Dejo Pazos Ricardo Jesus|Scartezzini Valerio Francesco|De Gregori Carlo|Degasperi Gianluca|Deavi Pietro",
-       "One Tribe Next Gen": "Valentini Tommaso|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Moroni Giulio|Sanna Mattia|Andreoli Carlo|Andreoli Samuele",
+       "One Tribe Next Gen": "Casali Jacopo|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Moroni Giulio|Sanna Mattia|Andreoli Carlo|Andreoli Samuele",
        "RAMS BLUE": "Ganzerli Pietro|Caselli Pietro|Guidetti Alberto|Ricci Andrea|Fiorentini Francesco|Levizzani Valerio|Malaguti Davide|Varini Mattia|Rebottini Francesco|Trombini Tommaso|Galavotti Samuele|Quattrini Francesco|Costanzini Michele|Barbolini Marco|Rovatti Alberto",
        "Donkey Divers (A)": "Micko Jakub|Mariani Gabriele|Matraxia Ethan|Mainardi Valerio|Lipari Filippo|Chioldin Tommaso|Mariani Filippo|Ciccone Jacopo|De Capitani Di Vimercate Federico|Rigoni Luca|Marangon Mattia|Negrini Alberto|Hartel Eduard King|Lanciotti Leonardo|Brambati Mattia|Montagnino Guido",
        "METACARPI": "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Bega Lorenzo|Borrelli Samuele|Albanese Paolo|Iorio Stefano|Massanova Antonio|Ghisi Leonardo|Battaglia Massimiliano|Verri Tommaso|Bega Alessio|Pellacani Mattia|Morandi Giacomo|Zannolfi Xavier",
@@ -853,12 +853,12 @@
        "DiscoBolo Rookies": "Isacco Leonardo|Perini Marco|Boriani Federico|Kehl Gabriel|Ottavi Tommaso|Panza Camillo|Vergnana Federico|Crespi Riccardo|Maglione Francesco|Federici Tommaso|Marchi Luca|Poli Giacomo|Leprotti Davide|Piretti Emanuele|Ventura Fabrizio|Marabini Riccardo|Ferraresi Ruben|Moroni Jacopo|Perca Emilian Lucian",
        "CUS BERGAMO": "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Bassi Paolo|Sergio Dario Domenico|Rota Davide|Quadri Manuel|Franzoni Luca|Temporin Andrea|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Pellegatta Matteo Luca Maria|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Carnicelli Serghei|Gasparini Marco|Morandi Tommaso",
        "Disc&Disc": "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Miscioscia Pietro|Zinetti Vincenzo|Lobaccaro Giuseppe|Oliva Federico|Cannillo Marco|Donato Matteo|Santoro Andrea|Menduni Giansergio|Paternostro Umberto",
-       "BFD NextGen": "Benassi Gabriele|Ventura Matteo|Colonna Simone|Sorrentino Federico|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca",
+       "BFD NextGen": "Benassi Gabriele|Ventura Matteo|Colonna Simone|Cappi Lorenzo|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca",
        "One Tribe U20": "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Rinaldi Federico|Brambati Daniele|Lojacono Alex|Sandri Daniele|Carboni Giovanni|Parisini Riccardo|Renzi Tommaso|Angelini Giacomo|Cenacchi Edoardo|Medri Alberto|Mori Marco|Gallucci Giulio Amstel|Petrella Nicolo",
        "CUS Padova Barbados": "Rovoletto Davide|Prins Daniel|Trivellato Alessandro|Pellizzari Giulio|Hu Alessandro|Von Wnuck Daniel|Garro Alcantara Marcelo Alessandro|Zanardi Stefano|Buri Marco|Ubaldini Fabio|Barcellan Vasco|Belluco Manuel|Sanguin Francesco|Schiavon Federico|Vukovic Nikola",
        "BID ROMA": "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Donini Giacomo|Paroli Leonardo|Abusuis Yari|Alsen Pashupatti|Cuario Joel|Vitiello Vittorio|Galiazzo Sebastiano|Muratori Ludovico|Trebbi Mattia|Germondari Davide|Battiston Federico",
        "Ultimate Frisbee Fano": "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Meloni Nicola|Baronciani Filippo|Oliva Enrico",
-       "CUS Padova Barbafighto": "Renzi Giacomo|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Capelli Simone|Carboni Stefano|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Tura Federico|Chinello Nicola|Bonetti Francesco|Rizzi Paolo|Renzi Simone|Marcato Leonardo|Misan Niko|Mansri Mohamed Ali",
+       "CUS Padova Barbafighto": "Buso Davide|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Fusari Gioele|Tassinato Mattia|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Tura Federico|Chinello Nicola|Gaeta Filippo|Beretta Marcello|Bonato Riccardo|Marcato Leonardo|Misan Niko|Mansri Mohamed Ali",
        "One Tribe U17": "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Testa Leonardo|Olivieri Diego|Capelli Francesco|Morandi Edoardo|Testa Francesco|Brambati Fabio|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Macri Enrico",
        "Grem": "Maioli Andrea|Caroli Stefano|Mastellari Alex|Battistini Maria|Munari Gian Marco|Manfroni Stefano|Foschi Roi|Spaccapanico Proietti Giada|Savioli Nicolo|Nanni Enrico|Berto Francesco|Antonini Stefano|Pesaresi Enea|Temeroli Chiara|Bondi Barbara|Benassi Matteo Carlo|Zoffoli Simone|Gobbi Angelica|Notarstefano Ivan|Vorabbi Sara|Ceccaroni Valentina|Sapucci Federico",
        "ExtraFut": "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Cabassa Luca|Barbagli Stefano|Compiano Umberto Amedeo|Ribaudo Silvia|Becherini Omar|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Battaggia Michele|Tomaello Andrea|Biasetton Matteo|Codato Gianluca|Conte Andrea|Bartolozzi Lorenzo|Carraro Andrea|Longo Elena|Mantovani Alberto|Rizzi Carlo|Rossetton Davide",
@@ -1078,7 +1078,7 @@
        "Armada Open": "Thijs Hugo|Moens Maxime|Bertholon François|Bastin Hugues|Vandenberge Justin|Walsh Kilian|Stencel Kuba|Lateur Lorenzo|Pereira Luca|Claes Matt|Mammerickx Quentin|Walsh Quentin|Gullentops Simon|Claes Tomy|Andrien Vadim|Stasse Arcady",
        "Eulchtimate Open 1": "Blondel Jonathan|Leroy Thibault|Souquière François|Dectot Basile|Plou Clément|Benmussa Etienne|Bloch Frédéric|Beauchemin Siméon|Le Cloirec Gildas|Lambert Wout W18|De Backer Bram H79|Michiels Tuur E12|Van Damme Matthias G42|Lambert Thomas L79|Claes Lars K72|Lambert Louis J99",
        "Freezzz Beezzz one": "Rogissart Lucca|Geernaert Tuur|Van Mullem Kamiel|Descan Corneel|Moyersoen Arthur|Weller Victor|Geernaert Arne|Vanhecke Stan|Van Quathem Tom|Smessaert August|Aurousseau Adrien|De Vlaemynck Raf|Proot Raven|Delanote Ewoud|Coppejans Stan|Willems Emile|Dumon William|Segers Bram|Delanote Broes|Wets Robbe",
-       "Gentle Open": "Cornelis Lucas|Decraene Lander|De Rieck Emiel|Collantes Adrian|Thijs Jens|Weghe Arthur Vande|Cornelis Victor|Fieuws Arthur|Bogaert Bram|Weghe Aaron Vande|Deforce Pierjan|Oosterlinck Wolf|Vlieghe Aäron|Moons Sebastiaan|Simoens Dante|Zwarts Benjamin|Thijs Maxime|Pannemans Wolf|Jordi Lorenz|Cottyn Broes|Vereecken Benjamin|Middernacht Mathias|Corthout Louis|Kindekens Kasper|Depotter Guiseppe|Boumalal Samir|Vandermoere Jelle|Vanlerberghe Maarten",
+       "Gentle Open": "Decraene Lander|Decraene Staf|De Rieck Emiel|Collantes Adrian|Ongenaet Stern|Weghe Arthur Vande|Vandamme Bono|Fieuws Arthur|Pisano Han|Weghe Aaron Vande|Deforce Pierjan|Oosterlinck Wolf|Vlieghe Aäron|Moons Sebastiaan|Simoens Dante|Zwarts Benjamin|Pannemans Leon|Pannemans Wolf|Jordi Lorenz|Cottyn Broes|Vereecken Benjamin|Middernacht Mathias|Corthout Louis|Kindekens Kasper|Depotter Guiseppe|Boumalal Samir|Vandermoere Jelle|Vanlerberghe Maarten",
        "Gentle Open Too": "De Clercq Stan|De Clercq Mats|Vertongen Boris|Jacobs Simon G92|Willems Tuur Z93|Claes Lars K72|Dubois Lucas I84|Renard Louis Y10|Mertens Simon K38|Renard Matthias P95|Dupont Victor T89|De Backer Noah X23|Maes Maxime Z59|Goossens Thomas P99|Willems Nathan X79|Mertens Jens A10",
        "Blackbirds Open 1": "Coenen Alexandre|Gerlache Alexandre|Caullet Gilles|Rochez Arthur|Decamp Emmanuel|Eertmans Jérome|Wala Quentin|Paulus Juan|Morel de Westgaver Quentin|Bouffard Alistair|Innocente Marco|Wehrheim Felix|Schoofs Victor|Magerat Alexandre|Gilleman Corentin|Brousmiche Simon",
        "Jetset Open 2": "De Rieck Arthur|Smets Sander|Van Handenhove Josse|Lacko Paul|Van Engeland Sam|Verhulst Wout|Scheldeman Elias|D'Anvers Jan-Pieter|Croonen Joost|Verpoorten Koen|Aerts Noury|Casas Ignacio Falcón|De Cock Philip|Kennes Robbe|Vandesompele Jorben|Van Noten Pieter",
@@ -1745,7 +1745,7 @@
        "360 Milano": "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Zagra Giuseppe Giovanni Paolo|Alberga Giovanni|Renzi Michele|Valentini Andrea|Boschi Fabio|Capelli Alberto|Vianello Pietro|Cravotta Irwin|Porras Vivas Yubandry Orestes|Quaranta Stefano|Morales Rojas Simon Andres|Maleci Riccardo|Crespi Giulio|Gorini Lorenzo",
        "BFD Redbulls": "Rossi Leonardo|Mirella Manuel|Monti Riccardo|Rizzo Jacopo|Ghelli Mattia|Malaguti Nicolo'|Mirella Diego|Marchesini Riccardo|Giacanelli Ulisse|Caccese Alessio|Beghelli Andrea|Bortolai Simone|Cattabriga Davide|Cecchini Francesco|Baltieri Alessio|La Gala Carmen|Marsigli Leonardo|Bentivenga Giuseppe|Hasaballa Mohamed Sherif Aly|Corazza Riccardo|Rossi Francesco|Cassanelli Alberto|Checchi Marco",
        "UFO (A)": "Benedetti Marco|Vezzoli Marco|Battisti Cristiano|Martini Loris|Calzà Massimo|Filipovic Antonio|Cocci Dario|Eccher Tommaso|Bolzonello Luca|Corradini Michele|Milano Luca|Dejo Pazos Ricardo Jesus|Scartezzini Valerio Francesco|De Gregori Carlo|Degasperi Gianluca|Deavi Pietro",
-       "One Tribe Next Gen": "Valentini Tommaso|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Moroni Giulio|Sanna Mattia|Andreoli Carlo|Andreoli Samuele",
+       "One Tribe Next Gen": "Casali Jacopo|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Moroni Giulio|Sanna Mattia|Andreoli Carlo|Andreoli Samuele",
        "RAMS BLUE": "Ganzerli Pietro|Caselli Pietro|Guidetti Alberto|Ricci Andrea|Fiorentini Francesco|Levizzani Valerio|Malaguti Davide|Varini Mattia|Rebottini Francesco|Trombini Tommaso|Galavotti Samuele|Quattrini Francesco|Costanzini Michele|Barbolini Marco|Rovatti Alberto",
        "Donkey Divers (A)": "Micko Jakub|Mariani Gabriele|Matraxia Ethan|Mainardi Valerio|Lipari Filippo|Chioldin Tommaso|Mariani Filippo|Ciccone Jacopo|De Capitani Di Vimercate Federico|Rigoni Luca|Marangon Mattia|Negrini Alberto|Hartel Eduard King|Lanciotti Leonardo|Brambati Mattia|Montagnino Guido",
        "METACARPI": "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Bega Lorenzo|Borrelli Samuele|Albanese Paolo|Iorio Stefano|Massanova Antonio|Ghisi Leonardo|Battaglia Massimiliano|Verri Tommaso|Bega Alessio|Pellacani Mattia|Morandi Giacomo|Zannolfi Xavier",
@@ -1761,12 +1761,12 @@
        "DiscoBolo Rookies": "Isacco Leonardo|Perini Marco|Boriani Federico|Kehl Gabriel|Ottavi Tommaso|Panza Camillo|Vergnana Federico|Crespi Riccardo|Maglione Francesco|Federici Tommaso|Marchi Luca|Poli Giacomo|Leprotti Davide|Piretti Emanuele|Ventura Fabrizio|Marabini Riccardo|Ferraresi Ruben|Moroni Jacopo|Perca Emilian Lucian",
        "CUS BERGAMO": "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Bassi Paolo|Sergio Dario Domenico|Rota Davide|Quadri Manuel|Franzoni Luca|Temporin Andrea|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Pellegatta Matteo Luca Maria|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Carnicelli Serghei|Gasparini Marco|Morandi Tommaso",
        "Disc&Disc": "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Miscioscia Pietro|Zinetti Vincenzo|Lobaccaro Giuseppe|Oliva Federico|Cannillo Marco|Donato Matteo|Santoro Andrea|Menduni Giansergio|Paternostro Umberto",
-       "BFD NextGen": "Benassi Gabriele|Ventura Matteo|Colonna Simone|Sorrentino Federico|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca",
+       "BFD NextGen": "Benassi Gabriele|Ventura Matteo|Colonna Simone|Cappi Lorenzo|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca",
        "One Tribe U20": "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Rinaldi Federico|Brambati Daniele|Lojacono Alex|Sandri Daniele|Carboni Giovanni|Parisini Riccardo|Renzi Tommaso|Angelini Giacomo|Cenacchi Edoardo|Medri Alberto|Mori Marco|Gallucci Giulio Amstel|Petrella Nicolo",
        "CUS Padova Barbados": "Rovoletto Davide|Prins Daniel|Trivellato Alessandro|Pellizzari Giulio|Hu Alessandro|Von Wnuck Daniel|Garro Alcantara Marcelo Alessandro|Zanardi Stefano|Buri Marco|Ubaldini Fabio|Barcellan Vasco|Belluco Manuel|Sanguin Francesco|Schiavon Federico|Vukovic Nikola",
        "BID ROMA": "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Donini Giacomo|Paroli Leonardo|Abusuis Yari|Alsen Pashupatti|Cuario Joel|Vitiello Vittorio|Galiazzo Sebastiano|Muratori Ludovico|Trebbi Mattia|Germondari Davide|Battiston Federico",
        "Ultimate Frisbee Fano": "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Meloni Nicola|Baronciani Filippo|Oliva Enrico",
-       "CUS Padova Barbafighto": "Renzi Giacomo|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Capelli Simone|Carboni Stefano|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Tura Federico|Chinello Nicola|Bonetti Francesco|Rizzi Paolo|Renzi Simone|Marcato Leonardo|Misan Niko|Mansri Mohamed Ali",
+       "CUS Padova Barbafighto": "Buso Davide|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Fusari Gioele|Tassinato Mattia|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Tura Federico|Chinello Nicola|Gaeta Filippo|Beretta Marcello|Bonato Riccardo|Marcato Leonardo|Misan Niko|Mansri Mohamed Ali",
        "One Tribe U17": "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Testa Leonardo|Olivieri Diego|Capelli Francesco|Morandi Edoardo|Testa Francesco|Brambati Fabio|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Macri Enrico",
        "Grem": "Maioli Andrea|Caroli Stefano|Mastellari Alex|Battistini Maria|Munari Gian Marco|Manfroni Stefano|Foschi Roi|Spaccapanico Proietti Giada|Savioli Nicolo|Nanni Enrico|Berto Francesco|Antonini Stefano|Pesaresi Enea|Temeroli Chiara|Bondi Barbara|Benassi Matteo Carlo|Zoffoli Simone|Gobbi Angelica|Notarstefano Ivan|Vorabbi Sara|Ceccaroni Valentina|Sapucci Federico",
        "ExtraFut": "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Cabassa Luca|Barbagli Stefano|Compiano Umberto Amedeo|Ribaudo Silvia|Becherini Omar|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Battaggia Michele|Tomaello Andrea|Biasetton Matteo|Codato Gianluca|Conte Andrea|Bartolozzi Lorenzo|Carraro Andrea|Longo Elena|Mantovani Alberto|Rizzi Carlo|Rossetton Davide",
@@ -2217,11 +2217,11 @@
       "trade": {
        "club": "Gentle Open",
        "mine": "Gade Max",
-       "theirs": "Thijs Jens",
+       "theirs": "Weghe Arthur Vande",
        "season": 3,
        "round": 0
       },
-      "alert": "Gentle Open (Belgio · N1) propone uno scambio: Jens Thijs (16 anni, Overall 89, Cutter) per Max Gade (Overall 85). L’offerta vale fino alla prossima partita."
+      "alert": "Gentle Open (Belgio · N1) propone uno scambio: Arthur Vande Weghe (29 anni, Overall 87, Cutter) per Max Gade (Overall 85). L’offerta vale fino alla prossima partita."
      },
      {
       "k": 9,
@@ -2921,7 +2921,7 @@
        "Armada Open": "Thijs Hugo|Moens Maxime|Bertholon François|Bastin Hugues|Vandenberge Justin|Walsh Kilian|Stencel Kuba|Lateur Lorenzo|Pereira Luca|Claes Matt|Mammerickx Quentin|Walsh Quentin|Gullentops Simon|Claes Tomy|Andrien Vadim|Stasse Arcady",
        "Eulchtimate Open 1": "Blondel Jonathan|Leroy Thibault|Souquière François|Dectot Basile|Plou Clément|Benmussa Etienne|Bloch Frédéric|Beauchemin Siméon|Le Cloirec Gildas|Lambert Wout W18|De Backer Bram H79|Michiels Tuur E12|Van Damme Matthias G42|Lambert Thomas L79|Claes Lars K72|Lambert Louis J99",
        "Freezzz Beezzz one": "Rogissart Lucca|Geernaert Tuur|Van Mullem Kamiel|Descan Corneel|Moyersoen Arthur|Weller Victor|Geernaert Arne|Vanhecke Stan|Van Quathem Tom|Smessaert August|Aurousseau Adrien|De Vlaemynck Raf|Proot Raven|Delanote Ewoud|Coppejans Stan|Willems Emile|Dumon William|Segers Bram|Delanote Broes|Wets Robbe",
-       "Gentle Open": "Cornelis Lucas|Decraene Lander|De Rieck Emiel|Collantes Adrian|Thijs Jens|Weghe Arthur Vande|Cornelis Victor|Fieuws Arthur|Bogaert Bram|Weghe Aaron Vande|Deforce Pierjan|Oosterlinck Wolf|Vlieghe Aäron|Moons Sebastiaan|Simoens Dante|Zwarts Benjamin|Thijs Maxime|Pannemans Wolf|Jordi Lorenz|Cottyn Broes|Vereecken Benjamin|Middernacht Mathias|Corthout Louis|Kindekens Kasper|Depotter Guiseppe|Boumalal Samir|Vandermoere Jelle|Vanlerberghe Maarten",
+       "Gentle Open": "Decraene Lander|Decraene Staf|De Rieck Emiel|Collantes Adrian|Ongenaet Stern|Weghe Arthur Vande|Vandamme Bono|Fieuws Arthur|Pisano Han|Weghe Aaron Vande|Deforce Pierjan|Oosterlinck Wolf|Vlieghe Aäron|Moons Sebastiaan|Simoens Dante|Zwarts Benjamin|Pannemans Leon|Pannemans Wolf|Jordi Lorenz|Cottyn Broes|Vereecken Benjamin|Middernacht Mathias|Corthout Louis|Kindekens Kasper|Depotter Guiseppe|Boumalal Samir|Vandermoere Jelle|Vanlerberghe Maarten",
        "Gentle Open Too": "De Clercq Stan|De Clercq Mats|Vertongen Boris|Jacobs Simon G92|Willems Tuur Z93|Claes Lars K72|Dubois Lucas I84|Renard Louis Y10|Mertens Simon K38|Renard Matthias P95|Dupont Victor T89|De Backer Noah X23|Maes Maxime Z59|Goossens Thomas P99|Willems Nathan X79|Mertens Jens A10",
        "Blackbirds Open 1": "Coenen Alexandre|Gerlache Alexandre|Caullet Gilles|Rochez Arthur|Decamp Emmanuel|Eertmans Jérome|Wala Quentin|Paulus Juan|Morel de Westgaver Quentin|Bouffard Alistair|Innocente Marco|Wehrheim Felix|Schoofs Victor|Magerat Alexandre|Gilleman Corentin|Brousmiche Simon",
        "Jetset Open 2": "De Rieck Arthur|Smets Sander|Van Handenhove Josse|Lacko Paul|Van Engeland Sam|Verhulst Wout|Scheldeman Elias|D'Anvers Jan-Pieter|Croonen Joost|Verpoorten Koen|Aerts Noury|Casas Ignacio Falcón|De Cock Philip|Kennes Robbe|Vandesompele Jorben|Van Noten Pieter",
@@ -5447,7 +5447,7 @@
        "360 Milano": "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Zagra Giuseppe Giovanni Paolo|Alberga Giovanni|Renzi Michele|Valentini Andrea|Boschi Fabio|Capelli Alberto|Vianello Pietro|Cravotta Irwin|Porras Vivas Yubandry Orestes|Quaranta Stefano|Morales Rojas Simon Andres|Maleci Riccardo|Crespi Giulio|Gorini Lorenzo",
        "BFD Redbulls": "Rossi Leonardo|Mirella Manuel|Monti Riccardo|Rizzo Jacopo|Ghelli Mattia|Malaguti Nicolo'|Mirella Diego|Marchesini Riccardo|Giacanelli Ulisse|Caccese Alessio|Beghelli Andrea|Bortolai Simone|Cattabriga Davide|Cecchini Francesco|Baltieri Alessio|La Gala Carmen|Marsigli Leonardo|Bentivenga Giuseppe|Hasaballa Mohamed Sherif Aly|Corazza Riccardo|Rossi Francesco|Cassanelli Alberto|Checchi Marco",
        "UFO (A)": "Benedetti Marco|Vezzoli Marco|Battisti Cristiano|Martini Loris|Calzà Massimo|Filipovic Antonio|Cocci Dario|Eccher Tommaso|Bolzonello Luca|Corradini Michele|Milano Luca|Dejo Pazos Ricardo Jesus|Scartezzini Valerio Francesco|De Gregori Carlo|Degasperi Gianluca|Deavi Pietro",
-       "One Tribe Next Gen": "Valentini Tommaso|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Moroni Giulio|Sanna Mattia|Andreoli Carlo|Andreoli Samuele",
+       "One Tribe Next Gen": "Casali Jacopo|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Moroni Giulio|Sanna Mattia|Andreoli Carlo|Andreoli Samuele",
        "RAMS BLUE": "Ganzerli Pietro|Caselli Pietro|Guidetti Alberto|Ricci Andrea|Fiorentini Francesco|Levizzani Valerio|Malaguti Davide|Varini Mattia|Rebottini Francesco|Trombini Tommaso|Galavotti Samuele|Quattrini Francesco|Costanzini Michele|Barbolini Marco|Rovatti Alberto",
        "Donkey Divers (A)": "Micko Jakub|Mariani Gabriele|Matraxia Ethan|Mainardi Valerio|Lipari Filippo|Chioldin Tommaso|Mariani Filippo|Ciccone Jacopo|De Capitani Di Vimercate Federico|Rigoni Luca|Marangon Mattia|Negrini Alberto|Hartel Eduard King|Lanciotti Leonardo|Brambati Mattia|Montagnino Guido",
        "METACARPI": "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Bega Lorenzo|Borrelli Samuele|Albanese Paolo|Iorio Stefano|Massanova Antonio|Ghisi Leonardo|Battaglia Massimiliano|Verri Tommaso|Bega Alessio|Pellacani Mattia|Morandi Giacomo|Zannolfi Xavier",
@@ -5463,12 +5463,12 @@
        "DiscoBolo Rookies": "Isacco Leonardo|Perini Marco|Boriani Federico|Kehl Gabriel|Ottavi Tommaso|Panza Camillo|Vergnana Federico|Crespi Riccardo|Maglione Francesco|Federici Tommaso|Marchi Luca|Poli Giacomo|Leprotti Davide|Piretti Emanuele|Ventura Fabrizio|Marabini Riccardo|Ferraresi Ruben|Moroni Jacopo|Perca Emilian Lucian",
        "CUS BERGAMO": "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Bassi Paolo|Sergio Dario Domenico|Rota Davide|Quadri Manuel|Franzoni Luca|Temporin Andrea|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Pellegatta Matteo Luca Maria|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Carnicelli Serghei|Gasparini Marco|Morandi Tommaso",
        "Disc&Disc": "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Miscioscia Pietro|Zinetti Vincenzo|Lobaccaro Giuseppe|Oliva Federico|Cannillo Marco|Donato Matteo|Santoro Andrea|Menduni Giansergio|Paternostro Umberto",
-       "BFD NextGen": "Benassi Gabriele|Ventura Matteo|Colonna Simone|Sorrentino Federico|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca",
+       "BFD NextGen": "Benassi Gabriele|Ventura Matteo|Colonna Simone|Cappi Lorenzo|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca",
        "One Tribe U20": "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Rinaldi Federico|Brambati Daniele|Lojacono Alex|Sandri Daniele|Carboni Giovanni|Parisini Riccardo|Renzi Tommaso|Angelini Giacomo|Cenacchi Edoardo|Medri Alberto|Mori Marco|Gallucci Giulio Amstel|Petrella Nicolo",
        "CUS Padova Barbados": "Rovoletto Davide|Prins Daniel|Trivellato Alessandro|Pellizzari Giulio|Hu Alessandro|Von Wnuck Daniel|Garro Alcantara Marcelo Alessandro|Zanardi Stefano|Buri Marco|Ubaldini Fabio|Barcellan Vasco|Belluco Manuel|Sanguin Francesco|Schiavon Federico|Vukovic Nikola",
        "BID ROMA": "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Donini Giacomo|Paroli Leonardo|Abusuis Yari|Alsen Pashupatti|Cuario Joel|Vitiello Vittorio|Galiazzo Sebastiano|Muratori Ludovico|Trebbi Mattia|Germondari Davide|Battiston Federico",
        "Ultimate Frisbee Fano": "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Meloni Nicola|Baronciani Filippo|Oliva Enrico",
-       "CUS Padova Barbafighto": "Renzi Giacomo|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Capelli Simone|Carboni Stefano|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Tura Federico|Chinello Nicola|Bonetti Francesco|Rizzi Paolo|Renzi Simone|Marcato Leonardo|Misan Niko|Mansri Mohamed Ali",
+       "CUS Padova Barbafighto": "Buso Davide|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Fusari Gioele|Tassinato Mattia|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Tura Federico|Chinello Nicola|Gaeta Filippo|Beretta Marcello|Bonato Riccardo|Marcato Leonardo|Misan Niko|Mansri Mohamed Ali",
        "One Tribe U17": "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Testa Leonardo|Olivieri Diego|Capelli Francesco|Morandi Edoardo|Testa Francesco|Brambati Fabio|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Macri Enrico",
        "Grem": "Maioli Andrea|Caroli Stefano|Mastellari Alex|Battistini Maria|Munari Gian Marco|Manfroni Stefano|Foschi Roi|Spaccapanico Proietti Giada|Savioli Nicolo|Nanni Enrico|Berto Francesco|Antonini Stefano|Pesaresi Enea|Temeroli Chiara|Bondi Barbara|Benassi Matteo Carlo|Zoffoli Simone|Gobbi Angelica|Notarstefano Ivan|Vorabbi Sara|Ceccaroni Valentina|Sapucci Federico",
        "ExtraFut": "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Cabassa Luca|Barbagli Stefano|Compiano Umberto Amedeo|Ribaudo Silvia|Becherini Omar|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Battaggia Michele|Tomaello Andrea|Biasetton Matteo|Codato Gianluca|Conte Andrea|Bartolozzi Lorenzo|Carraro Andrea|Longo Elena|Mantovani Alberto|Rizzi Carlo|Rossetton Davide",
@@ -5963,11 +5963,11 @@
       "trade": {
        "club": "CUS Padova Tane Malefiche",
        "mine": "Lin Sharon",
-       "theirs": "Moroni Matilde",
+       "theirs": "Bounous Sara",
        "season": 3,
        "round": 0
       },
-      "alert": "CUS Padova Tane Malefiche (Italia Women · Serie A) propone uno scambio: Matilde Moroni (17 anni, Overall 84, Handler) per Sharon Lin (Overall 87). L’offerta vale fino alla prossima partita."
+      "alert": "CUS Padova Tane Malefiche (Italia Women · Serie A) propone uno scambio: Sara Bounous (32 anni, Overall 85, Handler) per Sharon Lin (Overall 87). L’offerta vale fino alla prossima partita."
      },
      {
       "k": 13,
@@ -7538,11 +7538,11 @@
       "trade": {
        "club": "CUS Padova Tane Malefiche",
        "mine": "Kühn Mareike",
-       "theirs": "Moroni Silvia",
+       "theirs": "Salvemini Margherita",
        "season": 3,
        "round": 0
       },
-      "alert": "CUS Padova Tane Malefiche (Italia Women · Serie A) propone uno scambio: Silvia Moroni (17 anni, Overall 83, Cutter) per Mareike Kühn (Overall 85). L’offerta vale fino alla prossima partita."
+      "alert": "CUS Padova Tane Malefiche (Italia Women · Serie A) propone uno scambio: Margherita Salvemini (17 anni, Overall 83, Cutter) per Mareike Kühn (Overall 85). L’offerta vale fino alla prossima partita."
      },
      {
       "k": 11,
@@ -9114,11 +9114,11 @@
       "trade": {
        "club": "Gentle Open",
        "mine": "Karklins Arvids",
-       "theirs": "Decraene Lander",
+       "theirs": "De Rieck Emiel",
        "season": 3,
        "round": 1
       },
-      "alert": "Gentle Open (Belgio · N1) propone uno scambio: Lander Decraene (24 anni, Overall 90, Handler) per Arvids Karklins (Overall 93). L’offerta vale fino alla prossima partita."
+      "alert": "Gentle Open (Belgio · N1) propone uno scambio: Emiel De Rieck (29 anni, Overall 90, Handler) per Arvids Karklins (Overall 93). L’offerta vale fino alla prossima partita."
      },
      {
       "k": 4,
@@ -9625,7 +9625,7 @@
        "Armada Open": "Thijs Hugo|Moens Maxime|Bertholon François|Bastin Hugues|Vandenberge Justin|Walsh Kilian|Stencel Kuba|Lateur Lorenzo|Pereira Luca|Claes Matt|Mammerickx Quentin|Walsh Quentin|Gullentops Simon|Claes Tomy|Andrien Vadim|Stasse Arcady",
        "Eulchtimate Open 1": "Blondel Jonathan|Leroy Thibault|Souquière François|Dectot Basile|Plou Clément|Benmussa Etienne|Bloch Frédéric|Beauchemin Siméon|Le Cloirec Gildas|Claes Wout J85|De Smet Thomas O48|Van Damme Thomas X11|De Smet Wout B43|Dubois Thomas Y72|Dupont Nathan G94|De Backer Jules E50",
        "Freezzz Beezzz one": "Rogissart Lucca|Geernaert Tuur|Van Mullem Kamiel|Descan Corneel|Moyersoen Arthur|Weller Victor|Geernaert Arne|Vanhecke Stan|Van Quathem Tom|Smessaert August|Aurousseau Adrien|De Vlaemynck Raf|Proot Raven|Delanote Ewoud|Coppejans Stan|Willems Emile|Dumon William|Segers Bram|Delanote Broes|Wets Robbe",
-       "Gentle Open": "Cornelis Lucas|Decraene Lander|De Rieck Emiel|Thijs Jens|Collantes Adrian|Weghe Arthur Vande|Cornelis Victor|Fieuws Arthur|Bogaert Bram|Weghe Aaron Vande|Deforce Pierjan|Oosterlinck Wolf|Vlieghe Aäron|Simoens Dante|Zwarts Benjamin|Moons Sebastiaan|Thijs Maxime|Pannemans Wolf|Jordi Lorenz|Corthout Louis|Middernacht Mathias|Cottyn Broes|Vereecken Benjamin|Kindekens Kasper|Depotter Guiseppe|Vandermoere Jelle|Boumalal Samir|Vanlerberghe Maarten",
+       "Gentle Open": "Decraene Lander|De Rieck Emiel|Decraene Staf|Ongenaet Stern|Collantes Adrian|Weghe Arthur Vande|Fieuws Arthur|Vandamme Bono|Weghe Aaron Vande|Deforce Pierjan|Pisano Han|Oosterlinck Wolf|Vlieghe Aäron|Simoens Dante|Zwarts Benjamin|Moons Sebastiaan|Pannemans Leon|Pannemans Wolf|Jordi Lorenz|Corthout Louis|Middernacht Mathias|Cottyn Broes|Vereecken Benjamin|Kindekens Kasper|Depotter Guiseppe|Vandermoere Jelle|Boumalal Samir|Vanlerberghe Maarten",
        "Gentle Open Too": "De Clercq Stan|De Clercq Mats|Vertongen Boris|Dupont Noah A20|Michiels Thomas Q40|Vandenberghe Robbe N23|Van Damme Jens H25|Dubois Simon A40|Vandenberghe Bram V79|De Smet Arthur U46|Willems Simon N41|Dubois Louis I34|Janssens Hugo M60|Dubois Noah W92|Dubois Milan D91|Janssens Jules G52",
        "Blackbirds Open 1": "Coenen Alexandre|Gerlache Alexandre|Caullet Gilles|Rochez Arthur|Decamp Emmanuel|Eertmans Jérome|Wala Quentin|Paulus Juan|Morel de Westgaver Quentin|Bouffard Alistair|Innocente Marco|Wehrheim Felix|Schoofs Victor|Magerat Alexandre|Gilleman Corentin|Brousmiche Simon",
        "Jetset Open 2": "De Rieck Arthur|Smets Sander|Van Handenhove Josse|Lacko Paul|Van Engeland Sam|Verhulst Wout|Scheldeman Elias|D'Anvers Jan-Pieter|Croonen Joost|Verpoorten Koen|Aerts Noury|Casas Ignacio Falcón|De Cock Philip|Kennes Robbe|Vandesompele Jorben|Van Noten Pieter",

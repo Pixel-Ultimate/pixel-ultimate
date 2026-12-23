@@ -101,6 +101,6 @@ func test_obiettivi() -> void:
 		Sponsor.sp_offer(sv, ctx)
 		if not Riferimenti.uguali(sv.d["sp"], pr["rel"]):
 			male.append(q + "subentro")
-		if not Riferimenti.uguali(Sponsor.sp_base(sv, ctx), pr["spBase"]) or not Riferimenti.uguali(EconomiaPartita.eco_k(sv, ctx), pr["ecoK"]):
+		if not Riferimenti.uguali(Sponsor.sp_base(sv, ctx), pr["spBase"]) or absf(EconomiaPartita.eco_k(sv, ctx) - float(pr["ecoK"])) > 1e-12:   # pow di V8 e di Godot possono differire sull'ultima cifra
 			male.append(q + "spBase/ecoK")
 	ok("obiettivi e sponsor identici alla PWA su %d carriere (Serie A, B, C)" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 6)))

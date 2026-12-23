@@ -4274,7 +4274,7 @@
       "sur": "Cravotta",
       "r": "C",
       "age": 19,
-      "tl": 85,
+      "tl": 84,
       "tf": 93,
       "tv": 87,
       "s": {
@@ -5747,36 +5747,36 @@
     ],
     "One Tribe Next Gen": [
      {
-      "n": "Valentini",
-      "label": "Tommaso Valentini",
-      "full": "Valentini Tommaso",
-      "sur": "Valentini",
+      "n": "Casali",
+      "label": "Jacopo Casali",
+      "full": "Casali Jacopo",
+      "sur": "Casali",
       "r": "H",
       "age": 17,
-      "tl": 99,
+      "tl": 98,
       "tf": 92,
-      "tv": 99,
+      "tv": 97,
       "s": {
-       "lan": 82,
-       "buc": 83,
+       "lan": 83,
+       "buc": 80,
        "spa": 83,
-       "dif": 69,
-       "sal": 72,
-       "sca": 73,
-       "tuf": 75,
-       "vel": 73,
-       "vis": 80,
-       "res": 76,
-       "pre": 78,
-       "agi": 73
+       "dif": 71,
+       "sal": 75,
+       "sca": 72,
+       "tuf": 77,
+       "vel": 74,
+       "vis": 78,
+       "res": 74,
+       "pre": 77,
+       "agi": 76
       },
       "a": 30,
       "g": 5,
       "gen": false,
       "f": false,
       "tot": 35,
-      "trait": "break",
-      "dev": "f:3ff428f5c28f5c29"
+      "trait": "poser",
+      "dev": "f:3ff4000000000000"
      },
      {
       "n": "Mascagni",
@@ -5849,9 +5849,9 @@
       "sur": "Boschi",
       "r": "H",
       "age": 18,
-      "tl": 91,
+      "tl": 90,
       "tf": 83,
-      "tv": 91,
+      "tv": 90,
       "s": {
        "lan": 78,
        "buc": 84,
@@ -5881,7 +5881,7 @@
       "sur": "Mainardi",
       "r": "C",
       "age": 17,
-      "tl": 94,
+      "tl": 93,
       "tf": 99,
       "tv": 97,
       "s": {
@@ -6203,7 +6203,7 @@
       "age": 17,
       "tl": 82,
       "tf": 78,
-      "tv": 83,
+      "tv": 82,
       "s": {
        "lan": 73,
        "buc": 75,
@@ -7679,7 +7679,7 @@
       "sur": "Verri",
       "r": "C",
       "age": 19,
-      "tl": 83,
+      "tl": 82,
       "tf": 90,
       "tv": 86,
       "s": {
@@ -7808,7 +7808,7 @@
       "r": "C",
       "age": 18,
       "tl": 68,
-      "tf": 75,
+      "tf": 74,
       "tv": 70,
       "s": {
        "lan": 52,
@@ -12690,7 +12690,7 @@
       "r": "H",
       "age": 16,
       "tl": 78,
-      "tf": 66,
+      "tf": 67,
       "tv": 75,
       "s": {
        "lan": 66,
@@ -14229,7 +14229,7 @@
       "sur": "Valentini",
       "r": "C",
       "age": 17,
-      "tl": 63,
+      "tl": 62,
       "tf": 76,
       "tv": 68,
       "s": {
@@ -14879,12 +14879,12 @@
       "s": {
        "lan": 76,
        "buc": 70,
-       "spa": 72,
+       "spa": 71,
        "dif": 72,
        "sal": 72,
        "sca": 73,
        "tuf": 78,
-       "vel": 74,
+       "vel": 73,
        "vis": 74,
        "res": 78,
        "pre": 72,
@@ -14905,7 +14905,7 @@
       "sur": "Ventura",
       "r": "H",
       "age": 17,
-      "tl": 96,
+      "tl": 95,
       "tf": 82,
       "tv": 90,
       "s": {
@@ -14919,7 +14919,7 @@
        "vel": 59,
        "vis": 68,
        "res": 58,
-       "pre": 63,
+       "pre": 62,
        "agi": 59
       },
       "a": 20,
@@ -14938,8 +14938,8 @@
       "r": "C",
       "age": 19,
       "tl": 82,
-      "tf": 83,
-      "tv": 81,
+      "tf": 82,
+      "tv": 80,
       "s": {
        "lan": 68,
        "buc": 60,
@@ -14948,7 +14948,7 @@
        "sal": 62,
        "sca": 62,
        "tuf": 64,
-       "vel": 68,
+       "vel": 67,
        "vis": 66,
        "res": 65,
        "pre": 64,
@@ -14963,36 +14963,36 @@
       "dev": "f:3ff35c28f5c28f5c"
      },
      {
-      "n": "Sorrentino",
-      "label": "Federico Sorrentino",
-      "full": "Sorrentino Federico",
-      "sur": "Sorrentino",
+      "n": "Cappi",
+      "label": "Lorenzo Cappi",
+      "full": "Cappi Lorenzo",
+      "sur": "Cappi",
       "r": "C",
       "age": 17,
       "tl": 76,
-      "tf": 84,
-      "tv": 79,
+      "tf": 82,
+      "tv": 80,
       "s": {
-       "lan": 60,
-       "buc": 61,
-       "spa": 57,
+       "lan": 55,
+       "buc": 58,
+       "spa": 54,
        "dif": 66,
-       "sal": 67,
-       "sca": 69,
-       "tuf": 65,
-       "vel": 70,
-       "vis": 58,
-       "res": 65,
-       "pre": 62,
-       "agi": 64
+       "sal": 62,
+       "sca": 66,
+       "tuf": 69,
+       "vel": 69,
+       "vis": 59,
+       "res": 68,
+       "pre": 67,
+       "agi": 69
       },
       "a": 4,
       "g": 12,
       "gen": false,
       "f": false,
       "tot": 16,
-      "trait": "deep",
-      "dev": "f:3fea3d70a3d70a3d"
+      "trait": null,
+      "dev": "f:3feccccccccccccc"
      },
      {
       "n": "Rossi",
@@ -15003,16 +15003,16 @@
       "age": 19,
       "tl": 71,
       "tf": 73,
-      "tv": 71,
+      "tv": 70,
       "s": {
        "lan": 54,
        "buc": 59,
        "spa": 59,
        "dif": 63,
        "sal": 61,
-       "sca": 59,
+       "sca": 58,
        "tuf": 58,
-       "vel": 58,
+       "vel": 57,
        "vis": 63,
        "res": 57,
        "pre": 60,
@@ -15034,12 +15034,12 @@
       "r": "C",
       "age": 18,
       "tl": 71,
-      "tf": 69,
-      "tv": 72,
+      "tf": 68,
+      "tv": 71,
       "s": {
-       "lan": 59,
+       "lan": 58,
        "buc": 56,
-       "spa": 60,
+       "spa": 59,
        "dif": 60,
        "sal": 59,
        "sca": 57,
@@ -15065,8 +15065,8 @@
       "sur": "Zappa",
       "r": "C",
       "age": 17,
-      "tl": 71,
-      "tf": 80,
+      "tl": 70,
+      "tf": 79,
       "tv": 72,
       "s": {
        "lan": 57,
@@ -15078,7 +15078,7 @@
        "tuf": 58,
        "vel": 62,
        "vis": 54,
-       "res": 63,
+       "res": 62,
        "pre": 63,
        "agi": 62
       },
@@ -15098,8 +15098,8 @@
       "r": "H",
       "age": 16,
       "tl": 74,
-      "tf": 69,
-      "tv": 72,
+      "tf": 68,
+      "tv": 71,
       "s": {
        "lan": 63,
        "buc": 65,
@@ -15110,9 +15110,9 @@
        "tuf": 52,
        "vel": 58,
        "vis": 61,
-       "res": 52,
+       "res": 51,
        "pre": 54,
-       "agi": 54
+       "agi": 53
       },
       "a": 5,
       "g": 2,
@@ -15130,18 +15130,18 @@
       "r": "H",
       "age": 18,
       "tl": 74,
-      "tf": 65,
-      "tv": 70,
+      "tf": 64,
+      "tv": 69,
       "s": {
        "lan": 61,
-       "buc": 59,
+       "buc": 58,
        "spa": 60,
-       "dif": 57,
+       "dif": 56,
        "sal": 58,
        "sca": 57,
        "tuf": 51,
        "vel": 59,
-       "vis": 57,
+       "vis": 56,
        "res": 56,
        "pre": 54,
        "agi": 54
@@ -15161,7 +15161,7 @@
       "sur": "Bonetti",
       "r": "C",
       "age": 17,
-      "tl": 68,
+      "tl": 67,
       "tf": 75,
       "tv": 70,
       "s": {
@@ -15169,11 +15169,11 @@
        "buc": 54,
        "spa": 53,
        "dif": 63,
-       "sal": 57,
+       "sal": 56,
        "sca": 63,
        "tuf": 60,
        "vel": 63,
-       "vis": 53,
+       "vis": 52,
        "res": 62,
        "pre": 59,
        "agi": 60
@@ -15198,24 +15198,24 @@
       "tv": 61,
       "s": {
        "lan": 52,
-       "buc": 54,
+       "buc": 53,
        "spa": 52,
-       "dif": 58,
+       "dif": 57,
        "sal": 60,
-       "sca": 60,
+       "sca": 59,
        "tuf": 58,
        "vel": 57,
        "vis": 55,
-       "res": 61,
+       "res": 60,
        "pre": 58,
-       "agi": 55
+       "agi": 54
       },
       "a": 2,
       "g": 3,
       "gen": false,
       "f": false,
       "tot": 5,
-      "trait": null,
+      "trait": "deep",
       "dev": "f:3ff2e147ae147ae1"
      },
      {
@@ -15234,7 +15234,7 @@
        "spa": 46,
        "dif": 66,
        "sal": 66,
-       "sca": 63,
+       "sca": 62,
        "tuf": 64,
        "vel": 61,
        "vis": 51,
@@ -15264,8 +15264,8 @@
        "lan": 66,
        "buc": 64,
        "spa": 66,
-       "dif": 47,
-       "sal": 47,
+       "dif": 46,
+       "sal": 46,
        "sca": 50,
        "tuf": 49,
        "vel": 51,
@@ -15296,7 +15296,7 @@
        "lan": 52,
        "buc": 56,
        "spa": 58,
-       "dif": 55,
+       "dif": 54,
        "sal": 54,
        "sca": 54,
        "tuf": 51,
@@ -15322,7 +15322,7 @@
       "r": "H",
       "age": 17,
       "tl": 72,
-      "tf": 58,
+      "tf": 57,
       "tv": 67,
       "s": {
        "lan": 61,
@@ -15332,7 +15332,7 @@
        "sal": 50,
        "sca": 50,
        "tuf": 44,
-       "vel": 45,
+       "vel": 44,
        "vis": 56,
        "res": 48,
        "pre": 51,
@@ -15354,7 +15354,7 @@
       "r": "C",
       "age": 24,
       "tl": 60,
-      "tf": 60,
+      "tf": 59,
       "tv": 60,
       "s": {
        "lan": 57,
@@ -15362,7 +15362,7 @@
        "spa": 50,
        "dif": 55,
        "sal": 55,
-       "sca": 57,
+       "sca": 56,
        "tuf": 50,
        "vel": 54,
        "vis": 50,
@@ -15805,7 +15805,7 @@
       "age": 17,
       "tl": 62,
       "tf": 67,
-      "tv": 62,
+      "tv": 63,
       "s": {
        "lan": 49,
        "buc": 50,
@@ -15931,8 +15931,8 @@
       "sur": "Mori",
       "r": "C",
       "age": 17,
-      "tl": 61,
-      "tf": 63,
+      "tl": 60,
+      "tf": 62,
       "tv": 61,
       "s": {
        "lan": 54,
@@ -17501,36 +17501,36 @@
     ],
     "CUS Padova Barbafighto": [
      {
-      "n": "Renzi G.",
-      "label": "Giacomo Renzi",
-      "full": "Renzi Giacomo",
-      "sur": "Renzi",
+      "n": "Buso",
+      "label": "Davide Buso",
+      "full": "Buso Davide",
+      "sur": "Buso",
       "r": "H",
       "age": 17,
-      "tl": 84,
-      "tf": 78,
-      "tv": 85,
+      "tl": 94,
+      "tf": 84,
+      "tv": 91,
       "s": {
-       "lan": 65,
-       "buc": 67,
+       "lan": 66,
+       "buc": 64,
        "spa": 70,
-       "dif": 54,
-       "sal": 50,
-       "sca": 51,
-       "tuf": 48,
-       "vel": 54,
-       "vis": 67,
-       "res": 51,
-       "pre": 55,
-       "agi": 50
+       "dif": 51,
+       "sal": 53,
+       "sca": 49,
+       "tuf": 53,
+       "vel": 51,
+       "vis": 62,
+       "res": 52,
+       "pre": 59,
+       "agi": 56
       },
       "a": 45,
       "g": 8,
       "gen": false,
       "f": false,
       "tot": 53,
-      "trait": "break",
-      "dev": "f:3fe6b851eb851eb8"
+      "trait": "poser",
+      "dev": "f:3ff4000000000000"
      },
      {
       "n": "Zanon",
@@ -17571,7 +17571,7 @@
       "sur": "Roman Vazquez",
       "r": "C",
       "age": 18,
-      "tl": 61,
+      "tl": 62,
       "tf": 62,
       "tv": 62,
       "s": {
@@ -17635,9 +17635,9 @@
       "sur": "Fusetti",
       "r": "C",
       "age": 18,
-      "tl": 58,
-      "tf": 67,
-      "tv": 62,
+      "tl": 59,
+      "tf": 68,
+      "tv": 63,
       "s": {
        "lan": 42,
        "buc": 40,
@@ -17693,28 +17693,28 @@
       "dev": "f:3ff0a3d70a3d70a4"
      },
      {
-      "n": "Capelli",
-      "label": "Simone Capelli",
-      "full": "Capelli Simone",
-      "sur": "Capelli",
+      "n": "Fusari",
+      "label": "Gioele Fusari",
+      "full": "Fusari Gioele",
+      "sur": "Fusari",
       "r": "C",
       "age": 17,
       "tl": 53,
-      "tf": 60,
-      "tv": 58,
+      "tf": 58,
+      "tv": 56,
       "s": {
-       "lan": 37,
-       "buc": 42,
-       "spa": 44,
+       "lan": 41,
+       "buc": 43,
+       "spa": 43,
        "dif": 49,
        "sal": 46,
        "sca": 47,
-       "tuf": 50,
+       "tuf": 46,
        "vel": 43,
-       "vis": 46,
-       "res": 50,
-       "pre": 45,
-       "agi": 49
+       "vis": 39,
+       "res": 47,
+       "pre": 50,
+       "agi": 46
       },
       "a": 4,
       "g": 10,
@@ -17722,39 +17722,39 @@
       "f": false,
       "tot": 14,
       "trait": null,
-      "dev": "f:3fec28f5c28f5c28"
+      "dev": "f:3ff23d70a3d70a3d"
      },
      {
-      "n": "Carboni",
-      "label": "Stefano Carboni",
-      "full": "Carboni Stefano",
-      "sur": "Carboni",
+      "n": "Tassinato",
+      "label": "Mattia Tassinato",
+      "full": "Tassinato Mattia",
+      "sur": "Tassinato",
       "r": "C",
       "age": 16,
-      "tl": 60,
-      "tf": 73,
-      "tv": 64,
+      "tl": 58,
+      "tf": 71,
+      "tv": 61,
       "s": {
-       "lan": 34,
-       "buc": 33,
-       "spa": 32,
-       "dif": 51,
-       "sal": 46,
-       "sca": 51,
-       "tuf": 54,
-       "vel": 54,
-       "vis": 38,
-       "res": 52,
-       "pre": 51,
-       "agi": 50
+       "lan": 35,
+       "buc": 37,
+       "spa": 34,
+       "dif": 53,
+       "sal": 49,
+       "sca": 54,
+       "tuf": 48,
+       "vel": 47,
+       "vis": 39,
+       "res": 48,
+       "pre": 53,
+       "agi": 53
       },
       "a": 1,
       "g": 13,
       "gen": false,
       "f": false,
       "tot": 14,
-      "trait": null,
-      "dev": "f:3fe9eb851eb851eb"
+      "trait": "explosive",
+      "dev": "f:3fe70a3d70a3d70a"
      },
      {
       "n": "Scarso",
@@ -17827,9 +17827,9 @@
       "sur": "Lazzarin",
       "r": "C",
       "age": 19,
-      "tl": 51,
-      "tf": 65,
-      "tv": 55,
+      "tl": 52,
+      "tf": 66,
+      "tv": 56,
       "s": {
        "lan": 35,
        "buc": 30,
@@ -17917,28 +17917,28 @@
       "dev": "f:3fea8f5c28f5c28f"
      },
      {
-      "n": "Bonetti",
-      "label": "Francesco Bonetti",
-      "full": "Bonetti Francesco",
-      "sur": "Bonetti",
+      "n": "Gaeta",
+      "label": "Filippo Gaeta",
+      "full": "Gaeta Filippo",
+      "sur": "Gaeta",
       "r": "C",
       "age": 17,
-      "tl": 52,
-      "tf": 53,
-      "tv": 52,
+      "tl": 55,
+      "tf": 54,
+      "tv": 53,
       "s": {
-       "lan": 41,
-       "buc": 47,
+       "lan": 42,
+       "buc": 40,
        "spa": 45,
-       "dif": 44,
-       "sal": 44,
-       "sca": 41,
-       "tuf": 38,
+       "dif": 38,
+       "sal": 40,
+       "sca": 40,
+       "tuf": 42,
        "vel": 44,
-       "vis": 44,
-       "res": 41,
-       "pre": 39,
-       "agi": 38
+       "vis": 45,
+       "res": 39,
+       "pre": 45,
+       "agi": 40
       },
       "a": 6,
       "g": 5,
@@ -17946,31 +17946,31 @@
       "f": false,
       "tot": 11,
       "trait": null,
-      "dev": "f:3ff6666666666666"
+      "dev": "f:3ff0a3d70a3d70a4"
      },
      {
-      "n": "Rizzi",
-      "label": "Paolo Rizzi",
-      "full": "Rizzi Paolo",
-      "sur": "Rizzi",
+      "n": "Beretta",
+      "label": "Marcello Beretta",
+      "full": "Beretta Marcello",
+      "sur": "Beretta",
       "r": "C",
       "age": 17,
-      "tl": 46,
-      "tf": 53,
-      "tv": 51,
+      "tl": 53,
+      "tf": 58,
+      "tv": 52,
       "s": {
-       "lan": 37,
-       "buc": 40,
-       "spa": 40,
-       "dif": 44,
-       "sal": 44,
-       "sca": 47,
-       "tuf": 48,
-       "vel": 47,
-       "vis": 42,
-       "res": 43,
-       "pre": 44,
-       "agi": 41
+       "lan": 40,
+       "buc": 36,
+       "spa": 42,
+       "dif": 43,
+       "sal": 43,
+       "sca": 41,
+       "tuf": 47,
+       "vel": 46,
+       "vis": 39,
+       "res": 48,
+       "pre": 47,
+       "agi": 48
       },
       "a": 3,
       "g": 7,
@@ -17978,31 +17978,31 @@
       "f": false,
       "tot": 10,
       "trait": null,
-      "dev": "f:3ff35c28f5c28f5c"
+      "dev": "f:3ff28f5c28f5c28f"
      },
      {
-      "n": "Renzi S.",
-      "label": "Simone Renzi",
-      "full": "Renzi Simone",
-      "sur": "Renzi",
+      "n": "Bonato",
+      "label": "Riccardo Bonato",
+      "full": "Bonato Riccardo",
+      "sur": "Bonato",
       "r": "C",
       "age": 17,
-      "tl": 53,
-      "tf": 49,
-      "tv": 52,
+      "tl": 54,
+      "tf": 51,
+      "tv": 51,
       "s": {
-       "lan": 41,
-       "buc": 46,
-       "spa": 43,
-       "dif": 44,
-       "sal": 42,
-       "sca": 37,
-       "tuf": 40,
-       "vel": 41,
-       "vis": 44,
-       "res": 40,
-       "pre": 43,
-       "agi": 43
+       "lan": 46,
+       "buc": 39,
+       "spa": 45,
+       "dif": 40,
+       "sal": 37,
+       "sca": 42,
+       "tuf": 42,
+       "vel": 39,
+       "vis": 40,
+       "res": 38,
+       "pre": 38,
+       "agi": 37
       },
       "a": 5,
       "g": 4,
@@ -18010,7 +18010,7 @@
       "f": false,
       "tot": 9,
       "trait": null,
-      "dev": "f:3fed1eb851eb851e"
+      "dev": "f:3fe8f5c28f5c28f5"
      },
      {
       "n": "Marcato",
@@ -18020,7 +18020,7 @@
       "r": "C",
       "age": 18,
       "tl": 45,
-      "tf": 46,
+      "tf": 47,
       "tv": 46,
       "s": {
        "lan": 39,
@@ -20719,7 +20719,7 @@
       "age": 16,
       "tl": 66,
       "tf": 65,
-      "tv": 67,
+      "tv": 68,
       "s": {
        "lan": 50,
        "buc": 47,
@@ -21039,7 +21039,7 @@
       "age": 18,
       "tl": 46,
       "tf": 57,
-      "tv": 48,
+      "tv": 49,
       "s": {
        "lan": 36,
        "buc": 31,
@@ -21230,7 +21230,7 @@
       "r": "H",
       "age": 17,
       "tl": 48,
-      "tf": 47,
+      "tf": 46,
       "tv": 48,
       "s": {
        "lan": 37,
@@ -21939,7 +21939,7 @@
       "age": 17,
       "tl": 58,
       "tf": 65,
-      "tv": 61,
+      "tv": 62,
       "s": {
        "lan": 40,
        "buc": 39,
@@ -21970,7 +21970,7 @@
       "r": "H",
       "age": 16,
       "tl": 66,
-      "tf": 62,
+      "tf": 61,
       "tv": 62,
       "s": {
        "lan": 45,
@@ -22707,9 +22707,9 @@
       "sur": "Gori",
       "r": "C",
       "age": 16,
-      "tl": 67,
-      "tf": 68,
-      "tv": 68,
+      "tl": 68,
+      "tf": 69,
+      "tv": 69,
       "s": {
        "lan": 44,
        "buc": 49,
@@ -24025,7 +24025,7 @@
       "age": 19,
       "tl": 50,
       "tf": 50,
-      "tv": 50,
+      "tv": 49,
       "s": {
        "lan": 44,
        "buc": 42,
@@ -26958,7 +26958,7 @@
     "DiscoBolo Rookies": "f:4050e00000000000",
     "CUS BERGAMO": "f:4050933333333333",
     "Disc&Disc": "f:40506ccccccccccd",
-    "BFD NextGen": 65,
+    "BFD NextGen": "f:405039999999999a",
     "One Tribe U20": 64,
     "CUS Padova Barbados": "f:404f8ccccccccccd",
     "BID ROMA": "f:404ef33333333333",
@@ -27048,7 +27048,7 @@
       22,
       55,
       null,
-      "f:3ff083a83a83a860"
+      "f:3ff0db6db6db6dc0"
      ],
      [
       "buy",
@@ -27114,7 +27114,7 @@
       36,
       61,
       null,
-      "f:3ff3e9c3baf40120"
+      "f:3ff3c86953620300"
      ],
      [
       "buy",
@@ -27175,7 +27175,7 @@
       20,
       18371,
       389,
-      5360,
+      5359,
       "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Zagra Giuseppe Giovanni Paolo|Alberga Giovanni|Renzi Michele|Valentini Andrea|Boschi Fabio|Capelli Alberto|Cravotta Irwin|Quaranta Stefano|Maleci Riccardo|Crespi Giulio|Bobinec Jan|Bruno Mattia U96|Colombo Alberto T65|Pellegrini Filippo S34"
      ],
      "BFD Redbulls": [
@@ -27194,10 +27194,10 @@
      ],
      "One Tribe Next Gen": [
       19,
-      16756,
+      16760,
       332,
-      5044,
-      "Valentini Tommaso|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Moroni Giulio|Sanna Mattia|Andreoli Carlo|Andreoli Samuele|Moretti Francesco A38|Santoro Nicola B69|Mariani Pietro C10"
+      5037,
+      "Casali Jacopo|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Moroni Giulio|Sanna Mattia|Andreoli Carlo|Andreoli Samuele|Moretti Francesco A38|Santoro Nicola B69|Mariani Pietro C10"
      ],
      "RAMS BLUE": [
       18,
@@ -27217,7 +27217,7 @@
       20,
       16785,
       415,
-      4910,
+      4909,
       "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Bega Lorenzo|Borrelli Samuele|Albanese Paolo|Iorio Stefano|Massanova Antonio|Ghisi Leonardo|Battaglia Massimiliano|Verri Tommaso|Bega Alessio|Pellacani Mattia|Balduino Jacopo|Russo Fabio X75|Romano Giovanni Y16|Lombardi Samuele Z47"
      ],
      "AUT BeeFree": [
@@ -27280,7 +27280,7 @@
       20,
       14787,
       378,
-      4343,
+      4344,
       "Nanni Simone|Coccia Filippo|Sparacino Giacomo|Brambati Elia|Ridolfi Simone|Mainardi Alberto|Pederboni Luca|Valentini Cesare|Ruberto Giacomo|Metalli Tommaso|Benassi Giovanni|Gasparini Gabriele|Gori Antonio|Genghini Giacomo|Sanna Alessandro|Gessaroli Pietro|Suksriden Theeramet Ismainn|Brambati Stefano|Mainardi Luca|Calzà Massimo"
      ],
      "DiscoBolo Rookies": [
@@ -27294,7 +27294,7 @@
       20,
       14265,
       540,
-      4003,
+      4002,
       "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Bassi Paolo|Sergio Dario Domenico|Rota Davide|Quadri Manuel|Franzoni Luca|Temporin Andrea|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Gasparini Marco|Morandi Tommaso|Ferri Leonardo P23|Ferri Gabriele Q82|Prandi Matteo"
      ],
      "Disc&Disc": [
@@ -27306,16 +27306,16 @@
      ],
      "BFD NextGen": [
       17,
-      12115,
+      12079,
       324,
-      3665,
-      "Benassi Gabriele|Ventura Matteo|Colonna Simone|Sorrentino Federico|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca|Rinaldi Nicola A34"
+      3649,
+      "Benassi Gabriele|Ventura Matteo|Colonna Simone|Cappi Lorenzo|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca|Rinaldi Nicola A34"
      ],
      "One Tribe U20": [
       20,
       13745,
       367,
-      4125,
+      4124,
       "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Rinaldi Federico|Brambati Daniele|Lojacono Alex|Sandri Daniele|Carboni Giovanni|Parisini Riccardo|Renzi Tommaso|Angelini Giacomo|Cenacchi Edoardo|Medri Alberto|Mori Marco|Petrella Nicolo|Monti Diego G80"
      ],
      "CUS Padova Barbados": [
@@ -27341,23 +27341,23 @@
      ],
      "CUS Padova Barbafighto": [
       20,
-      11155,
+      11169,
       372,
-      3526,
-      "Renzi Giacomo|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Capelli Simone|Carboni Stefano|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Tura Federico|Chinello Nicola|Rizzi Paolo|Misan Niko|Mansri Mohamed Ali|Fabbri Mattia U18|Marino Elia V49|Fontana Antonio W80|Germondari Davide"
+      3558,
+      "Buso Davide|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Fusari Gioele|Tassinato Mattia|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Tura Federico|Chinello Nicola|Beretta Marcello|Misan Niko|Mansri Mohamed Ali|Fabbri Mattia U18|Marino Elia V49|Fontana Antonio W80|Germondari Davide"
      ],
      "One Tribe U17": [
       16,
-      8669,
+      8676,
       251,
-      2857,
-      "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Testa Leonardo|Olivieri Diego|Capelli Francesco|Testa Francesco|Brambati Fabio|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Macri Enrico|Gallo Nicola I54"
+      2866,
+      "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Testa Leonardo|Olivieri Diego|Capelli Francesco|Morandi Edoardo|Brambati Fabio|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Macri Enrico|Gallo Nicola I54"
      ],
      "Grem": [
       19,
-      9589,
+      9566,
       631,
-      2727,
+      2728,
       "Caroli Stefano|Mastellari Alex|Battistini Maria|Munari Gian Marco|Manfroni Stefano|Foschi Roi|Spaccapanico Proietti Giada|Savioli Nicolo|Nanni Enrico|Berto Francesco|Antonini Stefano|Pesaresi Enea|Temeroli Chiara|Benassi Matteo Carlo|Gobbi Angelica|Notarstefano Ivan|Ceccaroni Valentina|Fabbri Alberto C88|Pellegrini Mattia D29"
      ],
      "ExtraFut": [
@@ -27378,7 +27378,7 @@
       20,
       10516,
       424,
-      3216,
+      3218,
       "Annunziata Marcello|Brambati Samuele|Quaranta Fabio|Barducci Matteo|Gardini Luca|Ugali Francesco|Flamini Francesco|Somaruga Sebastian|Capelli Daniele|Pagani Ian|Catacchini Lorenzo|Chiarello Antonio Carmine|Amelotti Federico|Massaccesi Nicolò|Isabella Mikael|Elestici Lorenzo|Rossi Enrico|Oliva Stefano|Ricci Elia J73|Ferri Gabriele I42"
      ],
      "Discover CUS Verona (C)": [
@@ -27397,10 +27397,10 @@
      ],
      "Donkey Divers (C)": [
       20,
-      10542,
+      10538,
       437,
-      3276,
-      "Benassi Luca|Maccalli Marco|Olivieri Francesco|Gori Riccardo|Zappa Marco|Gawish Ahmed|Amata Gabriele|Testa Marco|Boschi Luca|Paulon Gabriele|Ravasio Alice|Casarico Giorgio|Renzi Paolo|Ciccone Raffaele|Renzi Valerio|Morandi Edoardo|Giordano Davide A38|Bianco Luca B97|Maioli Andrea|Risaliti Simone"
+      3270,
+      "Benassi Luca|Maccalli Marco|Olivieri Francesco|Gori Riccardo|Zappa Marco|Gawish Ahmed|Amata Gabriele|Testa Marco|Boschi Luca|Paulon Gabriele|Ravasio Alice|Casarico Giorgio|Renzi Paolo|Ciccone Raffaele|Renzi Valerio|Testa Francesco|Giordano Davide A38|Bianco Luca B97|Maioli Andrea|Risaliti Simone"
      ],
      "UFO (C)": [
       20,
@@ -27413,7 +27413,7 @@
       17,
       8806,
       397,
-      2601,
+      2600,
       "Ramonda Federico|Zampa Edoardo|Apolloni Matteo|Mannucci Giovanni|Biglino Riccardo|Gobetti Nicola|Losano Federico|Gianre Andrea|Caiffa Alessandro|Zovatto Francesco|Tedeschi Cristian|Pisu Matteo|Nwainokpor Gabrail Chukwufumnaya|Pivi Andrea|Losana Ottavio|Coppola Simone V77|Mariani Simone U46"
      ],
      "De’Cavaliers": [
@@ -27567,14 +27567,14 @@
       "One Tribe U20"
      ],
      [
-      "Marcato Leonardo",
-      18,
+      "Bonato Riccardo",
+      17,
       2,
       "CUS Padova Barbafighto"
      ],
      [
-      "Renzi Simone",
-      17,
+      "Marcato Leonardo",
+      18,
       2,
       "CUS Padova Barbafighto"
      ],
@@ -27621,7 +27621,7 @@
       "Donkey Divers (C)"
      ],
      [
-      "Bonetti Francesco",
+      "Gaeta Filippo",
       17,
       2,
       "CUS Padova Barbafighto"
@@ -27679,22 +27679,44 @@
       "Girotto Alberto",
       null,
       "CUS Padova Barbastreji",
-      "360 Milano",
+      "UFO (A)",
       142,
       87,
       null,
-      "f:3fe52a6c405d9f00"
+      "f:3ff4e898231bcb80"
      ],
      [
       "buy",
-      "Donato Matteo",
+      "Balducci Pietro",
+      null,
+      "CUS Padova Barbastreji",
+      "360 Milano",
+      237,
+      84,
+      null,
+      "f:3fdc9dfd13046200"
+     ],
+     [
+      "buy",
+      "Miscioscia Pietro",
       null,
       "Disc&Disc",
       "Brigata Treseizero",
-      24,
-      56,
+      29,
+      58,
       null,
-      "f:3ff06c405d9f7380"
+      "f:3ff2e898231bcb60"
+     ],
+     [
+      "buy",
+      "Rizzo Jacopo",
+      null,
+      "Frasba dal Lac",
+      "CUS Padova Barbados",
+      89,
+      76,
+      null,
+      "f:3ff27ae147ae14c0"
      ],
      [
       "buy",
@@ -27709,69 +27731,69 @@
      ],
      [
       "buy",
+      "Sergio Dario Domenico",
+      null,
+      "CUS BERGAMO",
+      "CUS Padova Barbafighto",
+      33,
+      60,
+      null,
+      "f:3ff05c28f5c28fa0"
+     ],
+     [
+      "buy",
+      "Zinetti Vincenzo",
+      null,
+      "Ultimate Frisbee Fano",
+      "AUT Hive",
+      20,
+      54,
+      null,
+      "f:3fef8af8af8af900"
+     ],
+     [
+      "buy",
+      "Donato Matteo",
+      null,
+      "Disc&Disc",
+      "One Tribe U17",
+      24,
+      56,
+      null,
+      "f:3ff084d3d25bde20"
+     ],
+     [
+      "buy",
       "Germondari Davide",
       null,
       "CUS Padova Barbafighto",
-      "DiscoBolo NewGen",
-      31,
-      59,
-      null,
-      "f:3ff1ae5f60d75540"
-     ],
-     [
-      "buy",
-      "Bassi Paolo",
-      null,
-      "CUS BERGAMO",
       "Ultimate Frisbee Fano",
-      32,
-      59,
+      35,
+      60,
       null,
-      "f:3ff252366b14c5e0"
+      "f:3ff662e39eddc4e0"
      ],
      [
       "buy",
-      "Balducci Pietro",
+      "Nannetti Alexio",
       null,
-      "CUS Padova Barbastreji",
-      "UFO (A)",
-      237,
-      84,
+      "De’Cavaliers",
+      "DiscoBolo NewGen",
+      13,
+      50,
       null,
-      "f:3ff17ae147ae1480"
+      "f:3fda0d7552366b00"
      ],
      [
       "buy",
-      "Prandi Matteo",
+      "Cafiero Salvatore Andrea",
       null,
-      "CUS BERGAMO",
-      "CUS Padova Barbafighto",
-      66,
-      70,
+      "De’Cavaliers",
+      "DiscoBolo NewGen",
+      12,
+      49,
       null,
-      "f:3fff2d593bfa2600"
-     ],
-     [
-      "buy",
-      "Rizzo Jacopo",
-      null,
-      "Frasba dal Lac",
-      "CUS Padova Barbados",
-      89,
-      76,
-      null,
-      "f:3ff2a215a6791fc0"
-     ],
-     [
-      "buy",
-      "Lobaccaro Giuseppe",
-      null,
-      "Disc&Disc",
-      "AUT Hive",
-      22,
-      55,
-      null,
-      "f:3fee05442b4cf2c0"
+      "f:3fd3e640f36b6000"
      ],
      [
       "buy",
@@ -27783,28 +27805,6 @@
       80,
       null,
       "f:3fe496f783f32080"
-     ],
-     [
-      "buy",
-      "Zinetti Vincenzo",
-      null,
-      "Ultimate Frisbee Fano",
-      "One Tribe U17",
-      21,
-      54,
-      null,
-      "f:3fed281510ad33c0"
-     ],
-     [
-      "buy",
-      "Dominutti Giulio",
-      null,
-      "SBILF CUS Udine",
-      "One Tribe U17",
-      7,
-      45,
-      null,
-      "f:3fd36202ecfb9c80"
      ]
     ],
     "riep": {
@@ -27852,10 +27852,10 @@
      ],
      "360 Milano": [
       19,
-      18073,
-      380,
-      5172,
-      "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Zagra Giuseppe Giovanni Paolo|Alberga Giovanni|Capelli Alberto|Cravotta Irwin|Maleci Riccardo|Crespi Giulio|Bruno Mattia U96|Colombo Alberto T65|Pellegrini Filippo S34|Romano Tommaso V95|Fabbri Alessandro U64|Longo Antonio T33|Girotto Alberto"
+      18035,
+      377,
+      5158,
+      "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Zagra Giuseppe Giovanni Paolo|Alberga Giovanni|Capelli Alberto|Cravotta Irwin|Maleci Riccardo|Crespi Giulio|Bruno Mattia U96|Colombo Alberto T65|Pellegrini Filippo S34|Romano Tommaso V95|Fabbri Alessandro U64|Longo Antonio T33|Balducci Pietro"
      ],
      "BFD Redbulls": [
       20,
@@ -27866,17 +27866,17 @@
      ],
      "UFO (A)": [
       20,
-      17119,
-      433,
-      4967,
-      "Benedetti Marco|Battisti Cristiano|Martini Loris|Filipovic Antonio|Cocci Dario|Eccher Tommaso|Bolzonello Luca|Corradini Michele|Milano Luca|Dejo Pazos Ricardo Jesus|De Gregori Carlo|Degasperi Gianluca|Deavi Pietro|Grasso Federico L97|Giordano Jacopo M38|Marino Gabriele N69|Rossi Edoardo K98|Vitale Giulio L39|Mancini Cesare M70|Balducci Pietro"
+      17157,
+      436,
+      4980,
+      "Benedetti Marco|Battisti Cristiano|Martini Loris|Filipovic Antonio|Cocci Dario|Eccher Tommaso|Bolzonello Luca|Corradini Michele|Milano Luca|Dejo Pazos Ricardo Jesus|De Gregori Carlo|Degasperi Gianluca|Deavi Pietro|Grasso Federico L97|Giordano Jacopo M38|Marino Gabriele N69|Rossi Edoardo K98|Vitale Giulio L39|Mancini Cesare M70|Girotto Alberto"
      ],
      "One Tribe Next Gen": [
       20,
-      17637,
+      17646,
       350,
-      5335,
-      "Valentini Tommaso|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Moroni Giulio|Sanna Mattia|Andreoli Samuele|Moretti Francesco A38|Santoro Nicola B69|Mariani Pietro C10|Conti Alessandro Z39|Barbieri Simone A70"
+      5329,
+      "Casali Jacopo|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Moroni Giulio|Sanna Mattia|Andreoli Samuele|Moretti Francesco A38|Santoro Nicola B69|Mariani Pietro C10|Conti Alessandro Z39|Barbieri Simone A70"
      ],
      "RAMS BLUE": [
       20,
@@ -27896,7 +27896,7 @@
       20,
       17073,
       423,
-      5035,
+      5034,
       "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Bega Lorenzo|Borrelli Samuele|Albanese Paolo|Massanova Antonio|Ghisi Leonardo|Battaglia Massimiliano|Verri Tommaso|Bega Alessio|Balduino Jacopo|Russo Fabio X75|Romano Giovanni Y16|Lombardi Samuele Z47|Marino Giulio W76|Chelli Jacopo"
      ],
      "AUT BeeFree": [
@@ -27950,16 +27950,16 @@
      ],
      "VOLADORA": [
       20,
-      14858,
-      461,
-      4347,
-      "Galloni Gianpietro|Rossi Ermolani Gabriele|Zanoletti Tommaso|Gori Jacopo|Cortesi Tommaso|Comelli Rajesh|Pickthall Federico|Borrini Andrea|Testa Davide|Roncaglia Pietro|Ceresini Marcello|Bonetti Elia|Rinaldi Elia R71|Marino Mattia S12|Rossi Enrico T43|Angelini Giacomo|Assirelli Riccardo|Coppola Diego Q72|Romano Enrico R13|Bianchi Luca S44"
+      14852,
+      466,
+      4322,
+      "Galloni Gianpietro|Rossi Ermolani Gabriele|Zanoletti Tommaso|Gori Jacopo|Cortesi Tommaso|Comelli Rajesh|Pickthall Federico|Borrini Andrea|Testa Davide|Roncaglia Pietro|Ceresini Marcello|Bonetti Elia|Rinaldi Elia R71|Marino Mattia S12|Rossi Enrico T43|Medri Alberto|Assirelli Riccardo|Coppola Diego Q72|Romano Enrico R13|Bianchi Luca S44"
      ],
      "Cotarica J": [
       20,
       14955,
       375,
-      4425,
+      4426,
       "Nanni Simone|Coccia Filippo|Sparacino Giacomo|Brambati Elia|Ridolfi Simone|Mainardi Alberto|Pederboni Luca|Valentini Cesare|Ruberto Giacomo|Metalli Tommaso|Benassi Giovanni|Gasparini Gabriele|Gori Antonio|Genghini Giacomo|Sanna Alessandro|Suksriden Theeramet Ismainn|Brambati Stefano|Calzà Massimo|Moretti Simone E86|Lombardi Samuele F55"
      ],
      "DiscoBolo Rookies": [
@@ -27970,158 +27970,158 @@
       "Isacco Leonardo|Perini Marco|Boriani Federico|Kehl Gabriel|Ottavi Tommaso|Panza Camillo|Vergnana Federico|Crespi Riccardo|Maglione Francesco|Federici Tommaso|Marchi Luca|Poli Giacomo|Leprotti Davide|Piretti Emanuele|Ventura Fabrizio|Marabini Riccardo|Ferraresi Ruben|Moroni Jacopo|Gallo Paolo J49|Grasso Valerio I48"
      ],
      "CUS BERGAMO": [
-      18,
-      12561,
-      425,
-      3688,
-      "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Sergio Dario Domenico|Rota Davide|Franzoni Luca|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Gasparini Marco|Morandi Tommaso|Ferri Leonardo P23|Ferri Gabriele Q82|Longo Riccardo O22|Longo Davide P81"
+      19,
+      13356,
+      437,
+      3901,
+      "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Bassi Paolo|Rota Davide|Franzoni Luca|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Gasparini Marco|Morandi Tommaso|Ferri Leonardo P23|Ferri Gabriele Q82|Prandi Matteo|Longo Riccardo O22|Longo Davide P81"
      ],
      "Disc&Disc": [
       13,
-      9060,
-      347,
-      2605,
-      "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Miscioscia Pietro|Oliva Federico|Cannillo Marco|Santoro Andrea|Menduni Giansergio|Paternostro Umberto|Monti Cesare B61|Sala Davide C62"
+      8999,
+      346,
+      2598,
+      "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Lobaccaro Giuseppe|Oliva Federico|Cannillo Marco|Santoro Andrea|Menduni Giansergio|Paternostro Umberto|Monti Cesare B61|Sala Davide C62"
      ],
      "BFD NextGen": [
       18,
-      12959,
+      12933,
       341,
-      3885,
-      "Benassi Gabriele|Ventura Matteo|Colonna Simone|Sorrentino Federico|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca|Rinaldi Nicola A34|Ricci Michele B35"
+      3868,
+      "Benassi Gabriele|Ventura Matteo|Colonna Simone|Cappi Lorenzo|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca|Rinaldi Nicola A34|Ricci Michele B35"
      ],
      "One Tribe U20": [
       20,
-      13762,
-      366,
-      4098,
-      "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Rinaldi Federico|Brambati Daniele|Lojacono Alex|Sandri Daniele|Carboni Giovanni|Parisini Riccardo|Renzi Tommaso|Cenacchi Edoardo|Medri Alberto|Mori Marco|Petrella Nicolo|Monti Diego G80|Fontana Michele F81"
+      13801,
+      361,
+      4120,
+      "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Rinaldi Federico|Brambati Daniele|Lojacono Alex|Sandri Daniele|Carboni Giovanni|Parisini Riccardo|Renzi Tommaso|Angelini Giacomo|Cenacchi Edoardo|Mori Marco|Petrella Nicolo|Monti Diego G80|Fontana Michele F81"
      ],
      "CUS Padova Barbados": [
       20,
-      14727,
+      14735,
       470,
-      4115,
+      4116,
       "Rovoletto Davide|Prins Daniel|Trivellato Alessandro|Pellizzari Giulio|Hu Alessandro|Von Wnuck Daniel|Garro Alcantara Marcelo Alessandro|Buri Marco|Ubaldini Fabio|Barcellan Vasco|Sanguin Francesco|Schiavon Federico|De Luca Paolo P79|Sala Michele Q20|Fontana Fabio R51|Pellegri Daniele|Giordano Davide O80|Greco Filippo P21|Caruso Gabriele Q52|Rizzo Jacopo"
      ],
      "BID ROMA": [
-      19,
-      13241,
-      496,
-      3541,
-      "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Donini Giacomo|Paroli Leonardo|Abusuis Yari|Cuario Joel|Galiazzo Sebastiano|Muratori Ludovico|Trebbi Mattia|Bianchi Daniele V53|Santoro Valerio U84|Barbieri Francesco T25|Leonardi Andrea|Bianco Edoardo W54|Greco Mattia V85|Gallo Daniele U26"
+      20,
+      13917,
+      533,
+      3700,
+      "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Donini Giacomo|Paroli Leonardo|Alsen Pashupatti|Cuario Joel|Galiazzo Sebastiano|Muratori Ludovico|Trebbi Mattia|Battiston Federico|Bianchi Daniele V53|Santoro Valerio U84|Barbieri Francesco T25|Leonardi Andrea|Bianco Edoardo W54|Greco Mattia V85|Gallo Daniele U26"
      ],
      "Ultimate Frisbee Fano": [
       18,
-      10043,
-      355,
-      3164,
-      "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Meloni Nicola|Baronciani Filippo|Oliva Enrico|Vitale Luca K66|Barbieri Niccolò L67|Bassi Paolo"
+      9962,
+      353,
+      3174,
+      "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Meloni Nicola|Baronciani Filippo|Oliva Enrico|Vitale Luca K66|Barbieri Niccolò L67|Germondari Davide"
      ],
      "CUS Padova Barbafighto": [
-      20,
-      11421,
-      370,
-      3585,
-      "Renzi Giacomo|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Capelli Simone|Carboni Stefano|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Chinello Nicola|Rizzi Paolo|Misan Niko|Mansri Mohamed Ali|Fabbri Mattia U18|Marino Elia V49|Fontana Antonio W80|Greco Gabriele T19|Prandi Matteo"
+      19,
+      10911,
+      373,
+      3468,
+      "Buso Davide|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Fusari Gioele|Tassinato Mattia|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Chinello Nicola|Beretta Marcello|Misan Niko|Fabbri Mattia U18|Marino Elia V49|Fontana Antonio W80|Greco Gabriele T19|Sergio Dario Domenico"
      ],
      "One Tribe U17": [
-      17,
-      9376,
-      307,
-      3031,
-      "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Capelli Francesco|Testa Francesco|Brambati Fabio|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Macri Enrico|Gallo Nicola I54|Serra Nicola H53|Zinetti Vincenzo|Dominutti Giulio"
+      16,
+      8895,
+      266,
+      2931,
+      "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Testa Leonardo|Olivieri Diego|Capelli Francesco|Morandi Edoardo|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Gallo Nicola I54|Serra Nicola H53|Donato Matteo"
      ],
      "Grem": [
       19,
-      9502,
-      590,
-      2734,
+      9520,
+      588,
+      2768,
       "Caroli Stefano|Mastellari Alex|Battistini Maria|Munari Gian Marco|Manfroni Stefano|Foschi Roi|Spaccapanico Proietti Giada|Savioli Nicolo|Nanni Enrico|Berto Francesco|Antonini Stefano|Temeroli Chiara|Gobbi Angelica|Notarstefano Ivan|Ceccaroni Valentina|Fabbri Alberto C88|Pellegrini Mattia D29|Longo Lorenzo B89|Leone Nicola C30"
      ],
      "ExtraFut": [
       18,
-      9107,
-      562,
-      2688,
-      "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Compiano Umberto Amedeo|Ribaudo Silvia|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Battaggia Michele|Tomaello Andrea|Codato Gianluca|Conte Andrea|Bartolozzi Lorenzo|Rossetton Davide|Pellegrini Fabio P89"
+      9555,
+      554,
+      2730,
+      "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Ribaudo Silvia|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Battaggia Michele|Tomaello Andrea|Biasetton Matteo|Codato Gianluca|Conte Andrea|Bartolozzi Lorenzo|Rossetton Davide|Pellegrini Fabio P89"
      ],
      "NoMad Goose": [
       16,
-      8036,
+      8298,
       440,
-      2404,
+      2401,
       "Bidogia Leonardo|De Vecchi Giacomo|Cortesi Jossy|Rossi Francesco|Montella Ivan|Finco Leonardo|Devivo Anna|Moroni Filippo|Salvador Elisabetta|Rocco Federico|Marson Sara|Bertoldero Anna|Finotto Gloria|Bianco Leonardo H13|Ben Grotheer|Coppola Alessandro G12"
      ],
      "DiscoBolo NewGen": [
       20,
-      11096,
-      430,
-      3276,
-      "Annunziata Marcello|Brambati Samuele|Quaranta Fabio|Barducci Matteo|Gardini Luca|Ugali Francesco|Flamini Francesco|Somaruga Sebastian|Capelli Daniele|Pagani Ian|Catacchini Lorenzo|Chiarello Antonio Carmine|Amelotti Federico|Massaccesi Nicolò|Isabella Mikael|Rossi Enrico|Ricci Elia J73|Ferri Gabriele I42|Ricci Jacopo K72|Germondari Davide"
+      10868,
+      448,
+      3260,
+      "Annunziata Marcello|Brambati Samuele|Quaranta Fabio|Barducci Matteo|Gardini Luca|Ugali Francesco|Somaruga Sebastian|Capelli Daniele|Pagani Ian|Catacchini Lorenzo|Amelotti Federico|Massaccesi Nicolò|Isabella Mikael|Rossi Enrico|Ricci Elia J73|Ferri Gabriele I42|Ricci Jacopo K72|Marino Raffaele J41|Nannetti Alexio|Cafiero Salvatore Andrea"
      ],
      "Discover CUS Verona (C)": [
       18,
-      9187,
-      528,
-      2645,
+      9250,
+      531,
+      2663,
       "Cevoli Gianmarco|Perini Elena|Pertile Gianmarco|Liboni Andrea|Napier Matthew|Rubert Matteo|Drew Alexander Anthony|Rossi Gabriele|Dalla Quercia Carlo|Pari Morgan|Scanzi Francesca|Alianiello Alessandro|Placchi Lucia|De Caro Silvia|Masocco Francesca|Marino Luca M42|Cabassa Luca|Mariani Riccardo N41"
      ],
      "Brigata Treseizero": [
       20,
-      10689,
-      456,
-      3305,
-      "Brugnoli Pietro|Valentini Marco|Benassi Samuele|Farah Mohamed|Benassi Raffaele|Valentini Michele|Bersanetti Andrea|Tomasina Jacopo|Schiavon Emanuele Luca|Lampugnani Giovanni|Notaro Stefano|Predelli Michele|Colella Matteo|Gori Giacomo|Ventura Diego|Guzzi Pietro|Spagnol Riccardo|Bianchi Francesco M12|Costa Stefano L43|Donato Matteo"
+      10780,
+      476,
+      3297,
+      "Brugnoli Pietro|Valentini Marco|Benassi Samuele|Farah Mohamed|Benassi Raffaele|Valentini Michele|Vianello Francesco|Bersanetti Andrea|Tomasina Jacopo|Schiavon Emanuele Luca|Lampugnani Giovanni|Notaro Stefano|Predelli Michele|Gori Giacomo|Ventura Diego|Guzzi Pietro|Spagnol Riccardo|Bianchi Francesco M12|Costa Stefano L43|Miscioscia Pietro"
      ],
      "Donkey Divers (C)": [
       20,
-      10522,
-      418,
-      3292,
-      "Benassi Luca|Maccalli Marco|Olivieri Francesco|Gori Riccardo|Zappa Marco|Gawish Ahmed|Amata Gabriele|Testa Marco|Boschi Luca|Ravasio Alice|Renzi Paolo|Ciccone Raffaele|Renzi Valerio|Morandi Edoardo|Giordano Davide A38|Bianco Luca B97|Maioli Andrea|Risaliti Simone|Lombardi Diego Z37|Ricci Federico A96"
+      10699,
+      415,
+      3319,
+      "Benassi Luca|Maccalli Marco|Olivieri Francesco|Gori Riccardo|Zappa Marco|Gawish Ahmed|Amata Gabriele|Testa Marco|Boschi Luca|Ravasio Alice|Renzi Paolo|Ciccone Raffaele|Renzi Valerio|Testa Francesco|Giordano Davide A38|Bianco Luca B97|Maioli Andrea|Risaliti Simone|Lombardi Diego Z37|Ricci Federico A96"
      ],
      "UFO (C)": [
       20,
-      10322,
-      492,
-      3198,
+      10337,
+      491,
+      3239,
       "Gasperi Davide|Gruber David|Gasparini Niccolò|Degasperi Tommaso|Valentini Enrico|Zappa Francesco|Vecchione Andrea|Rizzi Davide|Boschi Federico|Boscarato Andrea|Carlin Federico|Piccinini Tommaso|Cappellato Ludovico|Peraboni Simone|Andreoli Francesco|Fabbri Edoardo V99|Moretti Luca W40|Iuliano Nando|Marchetti Cesare U10|Romano Pietro V41"
      ],
      "AUT Hive": [
       20,
-      10677,
-      462,
-      3095,
-      "Ramonda Federico|Zampa Edoardo|Apolloni Matteo|Mannucci Giovanni|Biglino Riccardo|Gobetti Nicola|Losano Federico|Gianre Andrea|Caiffa Alessandro|Zovatto Francesco|Tedeschi Cristian|Pisu Matteo|Nwainokpor Gabrail Chukwufumnaya|Pivi Andrea|Losana Ottavio|Coppola Simone V77|Mariani Simone U46|Bianchi Luca W76|Serra Emanuele V45|Lobaccaro Giuseppe"
+      10310,
+      469,
+      3108,
+      "Ramonda Federico|Zampa Edoardo|Apolloni Matteo|Mannucci Giovanni|Biglino Riccardo|Gobetti Nicola|Losano Federico|Gianre Andrea|Caiffa Alessandro|Zovatto Francesco|Tedeschi Cristian|Pisu Matteo|Nwainokpor Gabrail Chukwufumnaya|Pivi Andrea|Losana Ottavio|Coppola Simone V77|Mariani Simone U46|Bianchi Luca W76|Serra Emanuele V45|Zinetti Vincenzo"
      ],
      "De’Cavaliers": [
-      20,
-      10682,
-      534,
-      3074,
-      "Jurissevich Alberto|Nannetti Alexio|Cafiero Salvatore Andrea|Dué Samuele|Passaglia Fabrizio|Buzzega Giovanni|Uras Fabrizio|Lazzerini Riccardo|Madonna Antonio|Cancellotti Filippo|Spina Federica|Sagliocco Massimo|Vinotto Chiara|Costa Edoardo Z35|Coppola Federico Y66|Esposito Nicola X97|Testa Leonardo|Serra Michele A36|Rossi Giulio Z67|Barbieri Alberto Y98"
+      18,
+      9675,
+      457,
+      2800,
+      "Jurissevich Alberto|Dué Samuele|Passaglia Fabrizio|Buzzega Giovanni|Uras Fabrizio|Lazzerini Riccardo|Madonna Antonio|Cancellotti Filippo|Spina Federica|Sagliocco Massimo|Vinotto Chiara|Costa Edoardo Z35|Coppola Federico Y66|Esposito Nicola X97|Macri Enrico|Serra Michele A36|Rossi Giulio Z67|Barbieri Alberto Y98"
      ],
      "RAMS WHITE": [
       19,
-      9545,
-      405,
-      3139,
+      9314,
+      408,
+      3111,
       "Paladini Martino|Annovi Matteo|Pasculli Filippo|Macri Raffaele|Paone Lorenzo|Cortesi Fabio|Severi Davide|Ziti Kamal|Iacconi Marco|Bisi Simone|Gibertini Samuele|Malagoli Giorgio|Nardin Luca|Longo Filippo T61|Rinaldi Fabio U92|Bianchi Federico V33|Lombardi Nicola S62|Romano Enrico T93|Rinaldi Nicola U34"
      ],
      "One Tribe Wise": [
       18,
-      9107,
+      9376,
       760,
-      2552,
+      2553,
       "Stellino Diego|D'addato Federico|Pedini Tommaso|Bernardoni Michele|Di Vietro Enrico|Barbieri Andrea|Eusebi Lorenzo|Bocchio Gabriele|Regazzoni Sofia|Morroia Fabrizio|Poltock Jan Edmund|Celino Marco|Bonzagni Marco|Vernali Luca|Barbieri Fabio|Vorabbi Sara|Esposito Nicola H21|Romano Davide I22"
      ],
      "SBILF CUS Udine": [
-      19,
-      9406,
-      457,
-      2866,
-      "Campagna Francesco|Peloso Fabio|Calligaro Nicola|Campagna Federica|Samassa Tommaso|Abbondo Christian|Martino Giorgio|Casini Tommaso|Negri Yetl Wanadi|Previt Anna|Corte Francesca|Borsatti Leonardo|Giglio Luca|Mattei Alessandro|Grasso Tommaso B17|Marino Pietro C76|Leone Carlo D45|Rossi Valerio A16|Serra Daniele B75"
+      20,
+      9967,
+      490,
+      2997,
+      "Campagna Francesco|Peloso Fabio|Calligaro Nicola|Campagna Federica|Dominutti Giulio|Samassa Tommaso|Abbondo Christian|Martino Giorgio|Casini Tommaso|Negri Yetl Wanadi|Previt Anna|Corte Francesca|Borsatti Leonardo|Giglio Luca|Mattei Alessandro|Grasso Tommaso B17|Marino Pietro C76|Leone Carlo D45|Rossi Valerio A16|Serra Daniele B75"
      ]
     },
     "fa": [
@@ -28384,8 +28384,8 @@
       "act": "",
       "data": {
        "mv": [
-        "Acquisto · Alberto Girotto (Handler, 87, 33 anni) da CUS Padova Barbastreji a 360 Milano per 142 crediti (tua serie)",
-        "Acquisto · Pietro Balducci (Cutter, 84, 30 anni) da CUS Padova Barbastreji a UFO (A) per 237 crediti (tua serie)",
+        "Acquisto · Alberto Girotto (Handler, 87, 33 anni) da CUS Padova Barbastreji a UFO (A) per 142 crediti (tua serie)",
+        "Acquisto · Pietro Balducci (Cutter, 84, 30 anni) da CUS Padova Barbastreji a 360 Milano per 237 crediti (tua serie)",
         "Acquisto · Jan Bobinec (Cutter, 82, 32 anni) da 360 Milano a Frisbaobab per 117 crediti (tua serie)",
         "Acquisto · Jacopo Chelli (Handler, 80, 33 anni) da DiscoBolo a METACARPI per 106 crediti (tua serie)"
        ]
@@ -28409,455 +28409,472 @@
     "rid": [
      [
       "buy",
-      "Leonardi Andrea",
+      "Girotto Alberto",
       null,
-      "BID ROMA",
-      "Disc&Disc",
-      58,
-      68,
+      "UFO (A)",
+      "Cotarica Grandes",
+      133,
+      85,
       null,
-      "f:3ff095810624dd60"
-     ],
-     [
-      "buy",
-      "Zinetti Vincenzo",
-      null,
-      "One Tribe U17",
-      "Grem",
-      14,
-      50,
-      null,
-      "f:3fe7b9c869536200"
-     ],
-     [
-      "buy",
-      "Passaglia Fabrizio",
-      null,
-      "De’Cavaliers",
-      "Grem",
-      8,
-      47,
-      null,
-      "f:3fdb1bcb564eff00"
+      "f:3fd43126e978d600"
      ],
      [
       "buy",
       "Germondari Davide",
       null,
-      "DiscoBolo NewGen",
-      "One Tribe U17",
-      24,
-      55,
-      null,
-      "f:3fecdad7eaef52c0"
-     ],
-     [
-      "buy",
-      "Girotto Alberto",
-      null,
-      "360 Milano",
-      "One Tribe Next Gen",
-      126,
-      84,
-      null,
-      "f:3fe7bcb564efe900"
-     ],
-     [
-      "buy",
-      "Gialdini Tommaso",
-      null,
-      "DiscoBolo",
-      "UFO (A)",
-      212,
-      82,
-      null,
-      "f:3fe9807058f11480"
-     ],
-     [
-      "buy",
-      "Nannetti Alexio",
-      null,
+      "Ultimate Frisbee Fano",
       "De’Cavaliers",
-      "Donkey Divers (C)",
-      10,
-      48,
+      26,
+      57,
       null,
-      "f:3fd344c118de5a80"
-     ],
-     [
-      "buy",
-      "Cuario Joel",
-      null,
-      "BID ROMA",
-      "CUS Padova Barbafighto",
-      32,
-      59,
-      null,
-      "f:3feddea5986e01c0"
-     ],
-     [
-      "buy",
-      "Pompizii Alberto",
-      null,
-      "Cotarica Grandes",
-      "METACARPI",
-      203,
-      80,
-      null,
-      "f:3fe32def07e64080"
-     ],
-     [
-      "buy",
-      "Levizzani Valerio",
-      null,
-      "RAMS BLUE",
-      "One Tribe U20",
-      78,
-      73,
-      null,
-      "f:3ff277a9661b8080"
-     ],
-     [
-      "buy",
-      "Martini Francesco",
-      null,
-      "CUS Padova Barbastreji",
-      "Frisbaobab",
-      111,
-      80,
-      null,
-      "f:3fecb851eb851f00"
+      "f:3fef04f94556e500"
      ],
      [
       "buy",
       "Chelli Jacopo",
       null,
       "METACARPI",
-      "Frisbaobab",
+      "CUS Padova Barbados",
+      92,
+      77,
+      null,
+      "f:3ff3269e92def0c0"
+     ],
+     [
+      "buy",
+      "Bianchi Giacomo F59",
+      null,
+      "One Tribe",
+      "CUS Padova Barbastreji",
+      290,
+      83,
+      null,
+      "f:3fe3b22d0e560400"
+     ],
+     [
+      "buy",
+      "Ricci Emanuele F91",
+      null,
+      "One Tribe",
+      "RAMS BLUE",
+      285,
+      83,
+      null,
+      "f:3fe8eaa46cd62a00"
+     ],
+     [
+      "buy",
+      "Prandi Matteo",
+      null,
+      "CUS BERGAMO",
+      "One Tribe U20",
+      62,
+      69,
+      null,
+      "f:3fecf8af8af8af40"
+     ],
+     [
+      "buy",
+      "Zinetti Vincenzo",
+      null,
+      "AUT Hive",
+      "Grem",
+      13,
+      50,
+      null,
+      "f:3fe94718488ec680"
+     ],
+     [
+      "buy",
+      "Sergio Dario Domenico",
+      null,
+      "CUS Padova Barbafighto",
+      "DiscoBolo NewGen",
+      25,
+      56,
+      null,
+      "f:3fecb3a38c2447c0"
+     ],
+     [
+      "buy",
+      "Balducci Pietro",
+      null,
+      "360 Milano",
+      "One Tribe Next Gen",
+      205,
+      80,
+      null,
+      "f:3fe2366b14c5c700"
+     ],
+     [
+      "buy",
+      "Menduni Giansergio",
+      null,
+      "Disc&Disc",
+      "One Tribe U17",
+      23,
+      55,
+      null,
+      "f:3fed4843e066fc00"
+     ],
+     [
+      "buy",
+      "Martini Francesco",
+      null,
+      "CUS Padova Barbastreji",
+      "METACARPI",
       108,
       80,
       null,
-      "f:3feb0dc0382c7800"
+      "f:3fe77ced91687300"
+     ],
+     [
+      "buy",
+      "Gentilucci Riccardo",
+      null,
+      "DiscoBolo",
+      "Frisbaobab",
+      206,
+      80,
+      null,
+      "f:3feaa3d70a3d7080"
+     ],
+     [
+      "buy",
+      "Lobaccaro Giuseppe",
+      null,
+      "Disc&Disc",
+      "SBILF CUS Udine",
+      23,
+      55,
+      null,
+      "f:3ff1940a885699e0"
      ]
     ],
     "riep": {
      "BFD La Fotta Defense": [
       17,
-      17636,
+      17200,
       413,
-      4667,
+      4643,
       "Zanni Riccardo|Trombetti Edoardo|Vandelli Giacomo|Bavia Giorgio|Zanni Tommaso|Poltock Joshua|Mancinelli Matteo|Coppi Fabio|Cantu Ivan|Giarrusso Guido|Algisi Gabriele|Cristofolini Tobia|Romano Francisco|Fontana Emanuele W64|Colombo Lorenzo P51|Mancini Nicola V65|Monti Matteo U66"
      ],
      "DiscoBolo": [
       19,
-      17941,
-      427,
-      5033,
-      "Bortolotti Giovanni|Nanetti Giacomo|Palombarini Jacopo|Gentilucci Riccardo|Piscaglia Giacomo|Fontana Filippo|Dibetto Rimondini Matteo|Baldassini Matteo|Sanzani Matteo|Vinella Luca|Sironi Matteo|Paterlini Antonio|Sironi Lorenzo|Mancini Samuele J57|Bianco Riccardo K26|Villa Alberto L85|Leone Federico I56|Grasso Riccardo H55|Marino Simone J83"
+      17540,
+      428,
+      5064,
+      "Bortolotti Giovanni|Nanetti Giacomo|Palombarini Jacopo|Gialdini Tommaso|Fontana Filippo|Dibetto Rimondini Matteo|Baldassini Matteo|Sanzani Matteo|Vinella Luca|Sironi Matteo|Paterlini Antonio|Sironi Lorenzo|Mancini Samuele J57|Bianco Riccardo K26|Villa Alberto L85|Di Grazia Pablo Lorenzo|Leone Federico I56|Ricci Emanuele I24|Marino Simone J83"
      ],
      "Cotarica Runners": [
-      18,
-      17889,
-      382,
-      5033,
-      "Ruscello Samuele|Fabbri Edoardo|Paradisi Matteo|Fantini Andrea|Pivi Niccolò|Martelli Michele|Olivieri Michael|Fabbrini Federico|Santarini Gianluca|Ravagli Pietro|Vici Stefano|Semprini Cesari Tommaso|Sala Tommaso Y76|Monti Federico Z45|Grasso Diego X75|Russo Alberto Y44|Santoro Enrico W74|Caruso Cesare X43"
+      19,
+      18820,
+      398,
+      5312,
+      "Ruscello Samuele|Fabbri Edoardo|Paradisi Matteo|Fantini Andrea|Bulgarelli Andrea|Pivi Niccolò|Olivieri Michael|Fabbrini Federico|Castellani Francesco|Santarini Gianluca|Ravagli Pietro|Vici Stefano|Semprini Cesari Tommaso|Sala Tommaso Y76|Monti Federico Z45|Grasso Diego X75|Russo Alberto Y44|Santoro Enrico W74|Caruso Cesare X43"
      ],
      "One Tribe": [
-      20,
-      19652,
-      434,
-      5430,
-      "Brini Mattia|Marchesini Alessio|Zocca Pietro|Baraldi Federico|Davoli Iacopo|Sarais Andrea|Ciciriello Lorenzo|Sangiorgi Andrea|Panariello Stefano|Boni Beniamino|Fogli Federico|Baraldi Emiliano|Montanari Andrea|Casali Niccolò|Galeone Christian|Bruni Manuel|Vlieghe Aaron|Bianchi Giacomo F59|Ricci Emanuele F91|Ferri Gabriele D61"
+      18,
+      17554,
+      408,
+      4913,
+      "Brini Mattia|Zocca Pietro|Baraldi Federico|Davoli Iacopo|Sarais Andrea|Ciciriello Lorenzo|Sangiorgi Andrea|Panariello Stefano|Boni Beniamino|Baraldi Emiliano|Montanari Andrea|Casali Niccolò|Galeone Christian|Bruni Manuel|Vlieghe Aaron|Martelli Michele|Ferri Gabriele D61|Longo Diego E92"
      ],
      "Cotarica Grandes": [
-      15,
-      14977,
-      356,
-      4068,
-      "Turci Lorenzo|Festa Giacomo|Puppi Pietro|Mazzola Nicolò|Benzi Arturo|Merlini Nicola|Bellofiore Nicolò|Zavattini Nicolò|Contini Luca|Sbrighi Francesco|Pari Alessandro|Diotallevi Stefano|Farruggio Giuseppe|Grasso Niccolò O52|Conti Fabio N53"
+      17,
+      17096,
+      415,
+      4612,
+      "Turci Lorenzo|Festa Giacomo|Puppi Pietro|Mazzola Nicolò|Benzi Arturo|Merlini Nicola|Pompizii Alberto|Bellofiore Nicolò|Zavattini Nicolò|Contini Luca|Sbrighi Francesco|Pari Alessandro|Diotallevi Stefano|Farruggio Giuseppe|Grasso Niccolò O52|Conti Fabio N53|Girotto Alberto"
      ],
      "CUS Padova Barbastreji": [
-      18,
-      16165,
-      409,
-      4495,
-      "Spiritigliozzi Alessandro|Palmeri Roberto|Marchi Niccolò|Fumagalli Alessandro|Pavan Stefano|Cazzani Marco|Rampin Simone|Mascetti Fabrizio|Conti Pietro|Palmeri Davide|Belloni Emilio|Isola Matteo|Munaretti Riccardo|Mazzo Carlo|Ragusa Marco|Lombardi Lorenzo S86|Fontana Valerio T87|Pellegrini Andrea U88"
+      19,
+      17110,
+      429,
+      4799,
+      "Spiritigliozzi Alessandro|Palmeri Roberto|Marchi Niccolò|Fumagalli Alessandro|Pavan Stefano|Cazzani Marco|Rampin Simone|Mascetti Fabrizio|Conti Pietro|Palmeri Davide|Belloni Emilio|Isola Matteo|Munaretti Riccardo|Mazzo Carlo|Ragusa Marco|Lombardi Lorenzo S86|Fontana Valerio T87|Pellegrini Andrea U88|Bianchi Giacomo F59"
      ],
      "360 Milano": [
       19,
-      18080,
-      369,
-      5184,
-      "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Zagra Giuseppe Giovanni Paolo|Alberga Giovanni|Capelli Alberto|Cravotta Irwin|Bruno Mattia U96|Pellegrini Filippo S34|Romano Tommaso V95|Fabbri Alessandro U64|Longo Antonio T33|Bulgarelli Andrea|Castellani Francesco|Greco Simone W94|Serra Emanuele V63"
+      17862,
+      360,
+      5167,
+      "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Zagra Giuseppe Giovanni Paolo|Alberga Giovanni|Capelli Alberto|Cravotta Irwin|Bruno Mattia U96|Colombo Alberto T65|Pellegrini Filippo S34|Romano Tommaso V95|Fabbri Alessandro U64|Longo Antonio T33|Greco Simone W94|Serra Emanuele V63|Bianchi Giulio U32"
      ],
      "BFD Redbulls": [
       20,
-      17475,
-      446,
-      5000,
-      "Rossi Leonardo|Mirella Manuel|Monti Riccardo|Ghelli Mattia|Malaguti Nicolo'|Mirella Diego|Marchesini Riccardo|Giacanelli Ulisse|Caccese Alessio|Beghelli Andrea|Bortolai Simone|Cattabriga Davide|Cecchini Francesco|Bentivenga Giuseppe|Rossi Francesco|Cassanelli Alberto|Romano Francesco Z43|Pellegrini Fabio Y74|Martinelli Antonio A44|Giordano Andrea Z75"
+      17331,
+      447,
+      5054,
+      "Rossi Leonardo|Mirella Manuel|Monti Riccardo|Ghelli Mattia|Malaguti Nicolo'|Mirella Diego|Marchesini Riccardo|Giacanelli Ulisse|Caccese Alessio|Beghelli Andrea|Bortolai Simone|Cattabriga Davide|Cecchini Francesco|Baltieri Alessio|Rossi Francesco|Cassanelli Alberto|Romano Francesco Z43|Pellegrini Fabio Y74|Fogli Federico|Martinelli Antonio A44"
      ],
      "UFO (A)": [
-      20,
-      17293,
-      426,
-      5132,
-      "Benedetti Marco|Battisti Cristiano|Martini Loris|Filipovic Antonio|Cocci Dario|Bolzonello Luca|Corradini Michele|Milano Luca|Dejo Pazos Ricardo Jesus|Degasperi Gianluca|Grasso Federico L97|Giordano Jacopo M38|Marino Gabriele N69|Rossi Edoardo K98|Vitale Giulio L39|Mancini Cesare M70|Balducci Pietro|Rossi Raffaele J99|Santoro Edoardo K40|Gialdini Tommaso"
+      19,
+      16309,
+      391,
+      4782,
+      "Benedetti Marco|Battisti Cristiano|Martini Loris|Filipovic Antonio|Cocci Dario|Eccher Tommaso|Bolzonello Luca|Corradini Michele|Milano Luca|Dejo Pazos Ricardo Jesus|Degasperi Gianluca|Grasso Federico L97|Giordano Jacopo M38|Marino Gabriele N69|Rossi Edoardo K98|Vitale Giulio L39|Mancini Cesare M70|Rossi Raffaele J99|Santoro Edoardo K40"
      ],
      "One Tribe Next Gen": [
       20,
-      17952,
-      366,
-      5412,
-      "Valentini Tommaso|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Andreoli Samuele|Moretti Francesco A38|Santoro Nicola B69|Mariani Pietro C10|Conti Alessandro Z39|Barbieri Simone A70|Fontana Federico Z71|Girotto Alberto"
+      17542,
+      362,
+      5388,
+      "Casali Jacopo|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Andreoli Samuele|Moretti Francesco A38|Santoro Nicola B69|Mariani Pietro C10|Conti Alessandro Z39|Barbieri Simone A70|Martinelli Nicola Y40|Balducci Pietro"
      ],
      "RAMS BLUE": [
-      19,
-      16235,
-      387,
-      4771,
-      "Ganzerli Pietro|Caselli Pietro|Guidetti Alberto|Ricci Andrea|Fiorentini Francesco|Malaguti Davide|Varini Mattia|Trombini Tommaso|Galavotti Samuele|Quattrini Francesco|Costanzini Michele|Gallo Valerio I16|Martinelli Pietro H75|Villa Leonardo G44|Marino Alberto J15|Sala Nicola I74|Barbieri Emanuele H43|Caruso Samuele K14|Mariani Matteo J73"
+      20,
+      17749,
+      415,
+      5033,
+      "Ganzerli Pietro|Caselli Pietro|Guidetti Alberto|Ricci Andrea|Fiorentini Francesco|Levizzani Valerio|Malaguti Davide|Varini Mattia|Trombini Tommaso|Galavotti Samuele|Costanzini Michele|Gallo Valerio I16|Martinelli Pietro H75|Villa Leonardo G44|Marino Alberto J15|Sala Nicola I74|Barbieri Emanuele H43|Caruso Samuele K14|Mariani Matteo J73|Ricci Emanuele F91"
      ],
      "Donkey Divers (A)": [
       20,
-      17659,
-      391,
-      5099,
+      18214,
+      394,
+      5107,
       "Micko Jakub|Mariani Gabriele|Matraxia Ethan|Mainardi Valerio|Lipari Filippo|Chioldin Tommaso|Mariani Filippo|De Capitani Di Vimercate Federico|Rigoni Luca|Marangon Mattia|Hartel Eduard King|Lanciotti Leonardo|Barbieri Tommaso Q56|Rinaldi Giulio R87|Romano Filippo S28|Mancini Samuele P57|Longo Elia Q88|Conti Michele R29|Serra Cesare O58|Lombardi Jacopo P89"
      ],
      "METACARPI": [
-      19,
-      16419,
-      403,
-      4815,
-      "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Bega Lorenzo|Borrelli Samuele|Albanese Paolo|Ghisi Leonardo|Verri Tommaso|Bega Alessio|Balduino Jacopo|Lombardi Samuele Z47|Marino Giulio W76|Baltieri Alessio|Pellegrini Niccolò V77|Caruso Michele W18|Pompizii Alberto"
+      20,
+      16861,
+      424,
+      5076,
+      "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Bega Lorenzo|Borrelli Samuele|Albanese Paolo|Massanova Antonio|Ghisi Leonardo|Battaglia Massimiliano|Verri Tommaso|Bega Alessio|Balduino Jacopo|Russo Fabio X75|Lombardi Samuele Z47|Marino Giulio W76|Caruso Michele W18|Martini Francesco"
      ],
      "AUT BeeFree": [
       20,
-      16662,
-      518,
-      4802,
-      "Grazzini Michele|Predelli Davide|Vagliviello Massimo|Bardelli Giovanni|Bolotaolo Genrick Jones|Beltramo Matteo|Magagnotti Simone|De Nicola Alfredo|Viaro Andrea|Schubert Emanuele|Oropeza Moretti Sebastian Ernesto|Polimeni Francesco Alberto|Pagano Andrea|Rulfo Matteo|Consani Tommaso|De Luca Francesco J59|Dellavedova Marco|Santoro Nicola K58|Colombo Alberto T65|De Luca Alberto L57"
+      16925,
+      525,
+      4747,
+      "Grazzini Michele|Predelli Davide|Vagliviello Massimo|Bardelli Giovanni|Bolotaolo Genrick Jones|Beltramo Matteo|Magagnotti Simone|De Nicola Alfredo|Viaro Andrea|Schubert Emanuele|Oropeza Moretti Sebastian Ernesto|Polimeni Francesco Alberto|Pagano Andrea|Rulfo Matteo|Consani Tommaso|De Luca Francesco J59|Dellavedova Marco|Santoro Nicola K58|Piscaglia Giacomo|De Luca Alberto L57"
      ],
      "BFD Zero51": [
       17,
-      13664,
-      453,
-      3945,
+      13888,
+      452,
+      3942,
       "D'arpino Simone|Morri Davide|Ramini Davide|Hu Lizheng|Prodi Giacomo|Coppi Luca|Harwood Vincent|Gnudi Michele|Mariotti Emanuele|Rocco Pietro|Gilli Giacomo|Giunchi Roberto|Tamis Atarberk|Ricci Diego R63|Tabacelea Costantino Roberto|Serra Giacomo S64|Ferri Luca T65"
      ],
      "Canieporci": [
       20,
-      16684,
-      469,
-      4587,
-      "Sorgente Rocco|Sgubbi Stefano|Quartieri Fabio|Quartieri Mirco|Longobardi Simone|Dal Pozzo Filippo|Grandi Matteo|Campagnoni Michele|Merlini Francesco|Compatangelo Andrea|Cicognani Fuad|Ciccone Michele|Farina Tommaso|Grazioso Alessandro|Grassi Matteo Semir|Bolzoni Gabriele|Valentini Andrea|Gallo Giovanni J59|Ricci Mattia N43|Santoro Giulio I60"
+      16828,
+      489,
+      4500,
+      "Sorgente Rocco|Sgubbi Stefano|Quartieri Fabio|Quartieri Mirco|Longobardi Simone|Dal Pozzo Filippo|Grandi Matteo|Campagnoni Michele|Limone Gianpiero|Merlini Francesco|Compatangelo Andrea|Cicognani Fuad|Ciccone Michele|Farina Tommaso|Grazioso Alessandro|Grassi Matteo Semir|Bolzoni Gabriele|Valentini Andrea|Gallo Giovanni J59|Santoro Giulio I60"
      ],
      "Frisbaobab": [
       20,
-      17050,
-      525,
-      4528,
-      "Mcgraw Taylor|Hernandez Nicotra Marco Elias|Tedesco Davide|Mason Tevin|Pajola Jacopo|Bolcato Fabio|Giacomello Marco|Geremia Luigi|Balbo Giacomo|Pesavento Mattia|Bedin Luca|Peronato Pietro|Conti Gabriele F61|Barbieri Antonio G30|Bobinec Jan|Di Grazia Pablo Lorenzo|Coppola Francesco E60|Leone Pietro F29|Martini Francesco|Chelli Jacopo"
+      16899,
+      518,
+      4465,
+      "Mcgraw Taylor|Hernandez Nicotra Marco Elias|Tedesco Davide|Mason Tevin|Pajola Jacopo|Bolcato Fabio|Giacomello Marco|Geremia Luigi|Balbo Giacomo|Pesavento Mattia|Besoli Samuele|Chiumento Tommaso|Bedin Luca|Peronato Pietro|Conti Gabriele F61|Barbieri Antonio G30|Bobinec Jan|Coppola Francesco E60|Leone Pietro F29|Gentilucci Riccardo"
      ],
      "KISS - Ultimate Cremona": [
       20,
-      15762,
-      437,
-      4493,
+      15464,
+      441,
+      4476,
       "Conti Carlo|Marcotti Giacomo|Manta Federico|Zuzi Jacopo|Mazza Riccardo|Toscani Niccolò|Ruggeri Davide|Galli Paolo|Mbokop Franck Leonel|Zanoni Tommaso|Ferranti Tommaso|Cotticelli Samuele|Buffa Mattia|Sala Matteo O50|Pellegrini Niccolò P19|Vezzoli Marco|Lombardi Tommaso N49|Grasso Stefano O18|Lombardi Andrea M48|Ricci Raffaele N17"
      ],
      "Frasba dal Lac": [
       20,
-      15675,
-      414,
-      4576,
-      "Scribanti Ruben|Tonelli Martino|Iacono Andrea|De Salvo Filippo|Venzi Gabriele Mauro|Faverio Federico|Saetti Lorenzo|Botta Davide|Maccagnan Elia|Seguin Martino|Russo Mattia M12|Lombardi Michele L71|Moretti Giovanni O42|Esposito Fabio N11|Gallo Raffaele M70|Sanguin Francesco|Russo Fabio X75|Mancini Raffaele P41|Leone Simone O10|Mariani Federico N69"
+      15834,
+      411,
+      4545,
+      "Scribanti Ruben|Tonelli Martino|Iacono Andrea|De Salvo Filippo|Venzi Gabriele Mauro|Faverio Federico|Zhou Federico|Saetti Lorenzo|Botta Davide|Maccagnan Elia|Seguin Martino|Ricci Mattia N43|Russo Mattia M12|Lombardi Michele L71|Moretti Giovanni O42|Esposito Fabio N11|Gallo Raffaele M70|Mancini Raffaele P41|Leone Simone O10|Mariani Federico N69"
      ],
      "DISCOVER-CUS VERONA (B)": [
-      20,
-      15974,
-      445,
-      4466,
-      "Perazzoli Gabriele|Bolognani Lorenzo|Valentini Giovanni|Salvan Antonio|Framba Davide|Iori Davide|Lodi Giulio|Parisi Marco|Pizzoli Davide|Caneo Filippo|Rizzato Manuel|Serra Diego A44|Rinaldi Pietro Z75|Barbieri Samuele Y16|Barbieri Antonio B45|Santoro Marco A76|Russo Simone Z17|Costa Matteo C46|Coppola Nicola B77|Giordano Elia A18"
+      19,
+      14958,
+      424,
+      4267,
+      "Perazzoli Gabriele|Bolognani Lorenzo|Valentini Giovanni|Salvan Antonio|Framba Davide|Iori Davide|Lodi Giulio|Parisi Marco|Pizzoli Davide|Caneo Filippo|Rizzato Manuel|Serra Diego A44|Rinaldi Pietro Z75|Barbieri Samuele Y16|Santoro Marco A76|Russo Simone Z17|Costa Matteo C46|Coppola Nicola B77|Giordano Elia A18"
      ],
      "VOLADORA": [
       20,
-      15274,
-      450,
-      4350,
-      "Galloni Gianpietro|Rossi Ermolani Gabriele|Zanoletti Tommaso|Gori Jacopo|Cortesi Tommaso|Comelli Rajesh|Pickthall Federico|Borrini Andrea|Testa Davide|Roncaglia Pietro|Ceresini Marcello|Bonetti Elia|Rinaldi Elia R71|Marino Mattia S12|Rossi Enrico T43|Coppola Diego Q72|Romano Enrico R13|Bianchi Luca S44|De Luca Matteo P73|Rossi Lorenzo Q14"
+      15305,
+      451,
+      4415,
+      "Galloni Gianpietro|Rossi Ermolani Gabriele|Zanoletti Tommaso|Gori Jacopo|Cortesi Tommaso|Comelli Rajesh|Pickthall Federico|Testa Davide|Roncaglia Pietro|Ceresini Marcello|Rinaldi Elia R71|Marino Mattia S12|Rossi Enrico T43|Assirelli Riccardo|Coppola Diego Q72|Romano Enrico R13|Bianchi Luca S44|De Luca Matteo P73|Rossi Lorenzo Q14|Gallo Jacopo R45"
      ],
      "Cotarica J": [
       20,
-      15038,
-      381,
-      4473,
+      14975,
+      378,
+      4470,
       "Nanni Simone|Coccia Filippo|Sparacino Giacomo|Brambati Elia|Ridolfi Simone|Mainardi Alberto|Pederboni Luca|Valentini Cesare|Ruberto Giacomo|Metalli Tommaso|Benassi Giovanni|Gori Antonio|Genghini Giacomo|Suksriden Theeramet Ismainn|Brambati Stefano|Calzà Massimo|Moretti Simone E86|Lombardi Samuele F55|Moretti Francesco D85|Ferrari Michele E54"
      ],
      "DiscoBolo Rookies": [
       20,
-      14418,
-      459,
-      4119,
-      "Isacco Leonardo|Perini Marco|Boriani Federico|Kehl Gabriel|Ottavi Tommaso|Panza Camillo|Vergnana Federico|Crespi Riccardo|Federici Tommaso|Marchi Luca|Poli Giacomo|Leprotti Davide|Piretti Emanuele|Ventura Fabrizio|Marabini Riccardo|Ferraresi Ruben|Gallo Paolo J49|Grasso Valerio I48|Assirelli Riccardo|Lombardi Alessandro H47"
+      14510,
+      458,
+      4097,
+      "Isacco Leonardo|Perini Marco|Boriani Federico|Kehl Gabriel|Ottavi Tommaso|Panza Camillo|Vergnana Federico|Crespi Riccardo|Maglione Francesco|Federici Tommaso|Marchi Luca|Poli Giacomo|Leprotti Davide|Piretti Emanuele|Ventura Fabrizio|Marabini Riccardo|Ferraresi Ruben|Gallo Paolo J49|Grasso Valerio I48|Lombardi Alessandro H47"
      ],
      "CUS BERGAMO": [
       19,
-      13188,
-      411,
-      3893,
-      "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Rota Davide|Franzoni Luca|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Gasparini Marco|Morandi Tommaso|Ferri Leonardo P23|Ferri Gabriele Q82|Longo Riccardo O22|Longo Davide P81|Monti Matteo N21|Santoro Luca O80"
+      13282,
+      419,
+      3895,
+      "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Bassi Paolo|Rota Davide|Franzoni Luca|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Gasparini Marco|Ferri Leonardo P23|Ferri Gabriele Q82|Longo Riccardo O22|Longo Davide P81|Monti Matteo N21|Santoro Luca O80"
      ],
      "Disc&Disc": [
-      15,
-      10684,
-      384,
-      3097,
-      "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Miscioscia Pietro|Oliva Federico|Cannillo Marco|Santoro Andrea|Menduni Giansergio|Monti Cesare B61|Sala Davide C62|Fabbri Alberto D63|Costa Fabio C94|Leonardi Andrea"
+      12,
+      8272,
+      286,
+      2529,
+      "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Oliva Federico|Cannillo Marco|Santoro Andrea|Monti Cesare B61|Sala Davide C62|Fabbri Alberto D63|Costa Fabio C94"
      ],
      "BFD NextGen": [
       19,
-      13687,
-      360,
-      4120,
-      "Benassi Gabriele|Ventura Matteo|Colonna Simone|Sorrentino Federico|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca|Rinaldi Nicola A34|Ricci Michele B35|Santoro Edoardo C36"
+      13531,
+      357,
+      4133,
+      "Benassi Gabriele|Ventura Matteo|Colonna Simone|Cappi Lorenzo|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca|Rinaldi Nicola A34|Ricci Michele B35|Santoro Edoardo C36"
      ],
      "One Tribe U20": [
       20,
-      14332,
-      381,
-      4192,
-      "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Rinaldi Federico|Brambati Daniele|Sandri Daniele|Carboni Giovanni|Parisini Riccardo|Renzi Tommaso|Cenacchi Edoardo|Medri Alberto|Monti Diego G80|Fontana Michele F81|Santoro Valerio U84|Greco Nicola E82|Levizzani Valerio"
+      13899,
+      374,
+      4186,
+      "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Rinaldi Federico|Brambati Daniele|Lojacono Alex|Sandri Daniele|Carboni Giovanni|Parisini Riccardo|Renzi Tommaso|Angelini Giacomo|Cenacchi Edoardo|Monti Diego G80|Fontana Michele F81|Greco Nicola E82|Prandi Matteo"
      ],
      "CUS Padova Barbados": [
       20,
-      14868,
-      456,
-      4308,
-      "Rovoletto Davide|Prins Daniel|Trivellato Alessandro|Pellizzari Giulio|Hu Alessandro|Von Wnuck Daniel|Garro Alcantara Marcelo Alessandro|Buri Marco|Ubaldini Fabio|Barcellan Vasco|De Luca Paolo P79|Fontana Fabio R51|Pellegri Daniele|Giordano Davide O80|Greco Filippo P21|Caruso Gabriele Q52|Rizzo Jacopo|Costa Diego N81|Monti Edoardo O22|Esposito Giovanni P53"
+      14960,
+      480,
+      4316,
+      "Rovoletto Davide|Prins Daniel|Trivellato Alessandro|Pellizzari Giulio|Hu Alessandro|Von Wnuck Daniel|Garro Alcantara Marcelo Alessandro|Buri Marco|Ubaldini Fabio|Sanguin Francesco|De Luca Paolo P79|Fontana Fabio R51|Pellegri Daniele|Giordano Davide O80|Greco Filippo P21|Caruso Gabriele Q52|Rizzo Jacopo|Borrini Andrea|Costa Diego N81|Chelli Jacopo"
      ],
      "BID ROMA": [
-      18,
-      12778,
-      418,
-      3529,
-      "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Donini Giacomo|Paroli Leonardo|Galiazzo Sebastiano|Muratori Ludovico|Trebbi Mattia|Bianchi Daniele V53|Barbieri Francesco T25|Bianco Edoardo W54|Greco Mattia V85|Gallo Daniele U26|Conti Nicola X55|Esposito Jacopo W86|Marino Mattia V27"
+      20,
+      14087,
+      497,
+      3783,
+      "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Donini Giacomo|Paroli Leonardo|Alsen Pashupatti|Cuario Joel|Muratori Ludovico|Trebbi Mattia|Bianchi Daniele V53|Santoro Valerio U84|Barbieri Francesco T25|Leonardi Andrea|Greco Mattia V85|Gallo Daniele U26|Conti Nicola X55|Esposito Jacopo W86|Marino Mattia V27"
      ],
      "Ultimate Frisbee Fano": [
-      19,
-      10373,
-      371,
-      3343,
-      "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Meloni Nicola|Baronciani Filippo|Oliva Enrico|Vitale Luca K66|Barbieri Niccolò L67|Bassi Paolo|Marchetti Cesare M68"
+      18,
+      9749,
+      341,
+      3206,
+      "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Meloni Nicola|Baronciani Filippo|Oliva Enrico|Vitale Luca K66|Barbieri Niccolò L67|Marchetti Cesare M68"
      ],
      "CUS Padova Barbafighto": [
-      20,
-      11833,
-      391,
-      3629,
-      "Renzi Giacomo|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Capelli Simone|Carboni Stefano|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Rizzi Paolo|Fabbri Mattia U18|Marino Elia V49|Fontana Antonio W80|Greco Gabriele T19|Prandi Matteo|Martinelli Tommaso S20|Gallo Mattia T51|Cuario Joel"
+      19,
+      10900,
+      338,
+      3470,
+      "Buso Davide|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Fusari Gioele|Tassinato Mattia|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Chinello Nicola|Beretta Marcello|Misan Niko|Fabbri Mattia U18|Marino Elia V49|Fontana Antonio W80|Greco Gabriele T19|Bianco Edoardo W54"
      ],
      "One Tribe U17": [
       18,
-      9833,
-      320,
-      3159,
-      "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Capelli Francesco|Testa Francesco|Brambati Fabio|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Macri Enrico|Gallo Nicola I54|Serra Nicola H53|Dominutti Giulio|Ricci Enrico G52|Germondari Davide"
+      10105,
+      318,
+      3280,
+      "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Testa Leonardo|Olivieri Diego|Capelli Francesco|Morandi Edoardo|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Gallo Nicola I54|Serra Nicola H53|Donato Matteo|Ricci Enrico G52|Menduni Giansergio"
      ],
      "Grem": [
-      20,
-      10022,
-      623,
-      2945,
-      "Caroli Stefano|Mastellari Alex|Battistini Maria|Munari Gian Marco|Manfroni Stefano|Foschi Roi|Spaccapanico Proietti Giada|Savioli Nicolo|Nanni Enrico|Berto Francesco|Antonini Stefano|Gobbi Angelica|Ceccaroni Valentina|Fabbri Alberto C88|Pellegrini Mattia D29|Longo Lorenzo B89|Leone Nicola C30|Mancini Francesco A90|Zinetti Vincenzo|Passaglia Fabrizio"
+      19,
+      9408,
+      528,
+      2893,
+      "Caroli Stefano|Mastellari Alex|Battistini Maria|Munari Gian Marco|Manfroni Stefano|Foschi Roi|Savioli Nicolo|Nanni Enrico|Antonini Stefano|Temeroli Chiara|Gobbi Angelica|Ceccaroni Valentina|Fabbri Alberto C88|Pellegrini Mattia D29|Longo Lorenzo B89|Leone Nicola C30|Mancini Francesco A90|Villa Edoardo B31|Zinetti Vincenzo"
      ],
      "ExtraFut": [
-      19,
-      9587,
-      555,
-      2841,
-      "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Ribaudo Silvia|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Battaggia Michele|Tomaello Andrea|Codato Gianluca|Conte Andrea|Bartolozzi Lorenzo|Rossetton Davide|Pellegrini Fabio P89|Rocco Federico|Villa Nicola O90"
+      17,
+      8939,
+      501,
+      2664,
+      "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Ribaudo Silvia|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Battaggia Michele|Tomaello Andrea|Codato Gianluca|Conte Andrea|Rossetton Davide|Pellegrini Fabio P89|Villa Nicola O90"
      ],
      "NoMad Goose": [
       14,
-      7287,
-      373,
-      2151,
-      "Bidogia Leonardo|De Vecchi Giacomo|Cortesi Jossy|Rossi Francesco|Montella Ivan|Moroni Filippo|Salvador Elisabetta|Marson Sara|Bertoldero Anna|Finotto Gloria|Bianco Leonardo H13|Ben Grotheer|Coppola Alessandro G12|Ricci Filippo F11"
+      7507,
+      367,
+      2198,
+      "Bidogia Leonardo|De Vecchi Giacomo|Cortesi Jossy|Rossi Francesco|Montella Ivan|Moroni Filippo|Salvador Elisabetta|Rocco Federico|Marson Sara|Finotto Gloria|Bianco Leonardo H13|Ben Grotheer|Coppola Alessandro G12|Ricci Filippo F11"
      ],
      "DiscoBolo NewGen": [
-      19,
-      10406,
-      392,
-      3198,
-      "Annunziata Marcello|Brambati Samuele|Quaranta Fabio|Barducci Matteo|Gardini Luca|Ugali Francesco|Flamini Francesco|Somaruga Sebastian|Capelli Daniele|Catacchini Lorenzo|Amelotti Federico|Massaccesi Nicolò|Isabella Mikael|Rossi Enrico|Ricci Elia J73|Ferri Gabriele I42|Ricci Jacopo K72|Villa Francesco L71|Villa Stefano K40"
+      20,
+      10946,
+      465,
+      3349,
+      "Annunziata Marcello|Brambati Samuele|Quaranta Fabio|Barducci Matteo|Gardini Luca|Ugali Francesco|Somaruga Sebastian|Capelli Daniele|Amelotti Federico|Massaccesi Nicolò|Isabella Mikael|Rossi Enrico|Ricci Elia J73|Ferri Gabriele I42|Ricci Jacopo K72|Nannetti Alexio|Cafiero Salvatore Andrea|Villa Francesco L71|Villa Stefano K40|Sergio Dario Domenico"
      ],
      "Discover CUS Verona (C)": [
       19,
-      9376,
-      546,
-      2811,
-      "Cevoli Gianmarco|Perini Elena|Pertile Gianmarco|Liboni Andrea|Napier Matthew|Rubert Matteo|Drew Alexander Anthony|Rossi Gabriele|Dalla Quercia Carlo|Pari Morgan|Scanzi Francesca|Alianiello Alessandro|Placchi Lucia|De Caro Silvia|Masocco Francesca|Marino Luca M42|Cabassa Luca|Mariani Riccardo N41|Ricci Mattia O40"
+      9356,
+      533,
+      2817,
+      "Cevoli Gianmarco|Perini Elena|Pertile Gianmarco|Liboni Andrea|Napier Matthew|Drew Alexander Anthony|Rossi Gabriele|Dalla Quercia Carlo|Pari Morgan|Scanzi Francesca|Alianiello Alessandro|Placchi Lucia|De Caro Silvia|Masocco Francesca|Marino Luca M42|Cabassa Luca|Mariani Riccardo N41|Bertoldero Anna|Ricci Mattia O40"
      ],
      "Brigata Treseizero": [
       20,
-      11000,
-      435,
-      3339,
-      "Brugnoli Pietro|Valentini Marco|Benassi Samuele|Farah Mohamed|Benassi Raffaele|Valentini Michele|Bersanetti Andrea|Tomasina Jacopo|Lampugnani Giovanni|Notaro Stefano|Predelli Michele|Gori Giacomo|Ventura Diego|Guzzi Pietro|Spagnol Riccardo|Bianchi Francesco M12|Costa Stefano L43|Donato Matteo|Russo Tommaso N13|Martinelli Leonardo M44"
+      10803,
+      449,
+      3347,
+      "Brugnoli Pietro|Valentini Marco|Benassi Samuele|Farah Mohamed|Benassi Raffaele|Valentini Michele|Bersanetti Andrea|Tomasina Jacopo|Schiavon Emanuele Luca|Lampugnani Giovanni|Notaro Stefano|Predelli Michele|Gori Giacomo|Guzzi Pietro|Spagnol Riccardo|Bianchi Francesco M12|Costa Stefano L43|Miscioscia Pietro|Russo Tommaso N13|Martinelli Leonardo M44"
      ],
      "Donkey Divers (C)": [
       20,
-      10577,
-      415,
-      3360,
-      "Benassi Luca|Maccalli Marco|Olivieri Francesco|Gori Riccardo|Zappa Marco|Gawish Ahmed|Amata Gabriele|Testa Marco|Boschi Luca|Renzi Paolo|Ciccone Raffaele|Morandi Edoardo|Giordano Davide A38|Bianco Luca B97|Maioli Andrea|Lombardi Diego Z37|Ricci Federico A96|Russo Andrea Y36|Rinaldi Mattia Z95|Nannetti Alexio"
+      10682,
+      387,
+      3377,
+      "Benassi Luca|Maccalli Marco|Olivieri Francesco|Gori Riccardo|Zappa Marco|Gawish Ahmed|Amata Gabriele|Testa Marco|Boschi Luca|Renzi Paolo|Ciccone Raffaele|Renzi Valerio|Testa Francesco|Giordano Davide A38|Bianco Luca B97|Maioli Andrea|Lombardi Diego Z37|Ricci Federico A96|Russo Andrea Y36|Rinaldi Mattia Z95"
      ],
      "UFO (C)": [
       20,
-      10550,
-      457,
-      3241,
-      "Gasperi Davide|Gruber David|Gasparini Niccolò|Degasperi Tommaso|Zappa Francesco|Vecchione Andrea|Rizzi Davide|Boschi Federico|Boscarato Andrea|Carlin Federico|Piccinini Tommaso|Cappellato Ludovico|Andreoli Francesco|Fabbri Edoardo V99|Moretti Luca W40|Iuliano Nando|Marchetti Cesare U10|Romano Pietro V41|Colombo Davide T11|Serra Tommaso U42"
+      10436,
+      483,
+      3265,
+      "Gasperi Davide|Gruber David|Gasparini Niccolò|Degasperi Tommaso|Valentini Enrico|Zappa Francesco|Vecchione Andrea|Rizzi Davide|Boschi Federico|Boscarato Andrea|Carlin Federico|Piccinini Tommaso|Andreoli Francesco|Fabbri Edoardo V99|Moretti Luca W40|Iuliano Nando|Marchetti Cesare U10|Romano Pietro V41|Paone Lorenzo|Colombo Davide T11"
      ],
      "AUT Hive": [
-      20,
-      10473,
-      449,
-      3189,
-      "Ramonda Federico|Zampa Edoardo|Apolloni Matteo|Mannucci Giovanni|Biglino Riccardo|Gobetti Nicola|Losano Federico|Gianre Andrea|Caiffa Alessandro|Zovatto Francesco|Tedeschi Cristian|Nwainokpor Gabrail Chukwufumnaya|Losana Ottavio|Coppola Simone V77|Mariani Simone U46|Bianchi Luca W76|Serra Emanuele V45|Lobaccaro Giuseppe|Grasso Pietro X75|Martinelli Francesco W44"
+      19,
+      9619,
+      421,
+      2899,
+      "Ramonda Federico|Zampa Edoardo|Apolloni Matteo|Mannucci Giovanni|Biglino Riccardo|Gobetti Nicola|Losano Federico|Gianre Andrea|Caiffa Alessandro|Zovatto Francesco|Tedeschi Cristian|Pisu Matteo|Nwainokpor Gabrail Chukwufumnaya|Losana Ottavio|Coppola Simone V77|Mariani Simone U46|Serra Emanuele V45|Grasso Pietro X75|Martinelli Francesco W44"
      ],
      "De’Cavaliers": [
-      18,
-      9447,
-      437,
-      2792,
-      "Jurissevich Alberto|Cafiero Salvatore Andrea|Dué Samuele|Buzzega Giovanni|Uras Fabrizio|Cancellotti Filippo|Spina Federica|Sagliocco Massimo|Vinotto Chiara|Costa Edoardo Z35|Coppola Federico Y66|Esposito Nicola X97|Testa Leonardo|Serra Michele A36|Rossi Giulio Z67|Barbieri Alberto Y98|Sala Matteo B37|Costa Michele A68"
+      19,
+      10362,
+      449,
+      2989,
+      "Jurissevich Alberto|Dué Samuele|Passaglia Fabrizio|Buzzega Giovanni|Madonna Antonio|Cancellotti Filippo|Sagliocco Massimo|Vinotto Chiara|Costa Edoardo Z35|Coppola Federico Y66|Esposito Nicola X97|Macri Enrico|Serra Michele A36|Rossi Giulio Z67|Barbieri Alberto Y98|Sala Matteo B37|Costa Michele A68|Costa Stefano Z99|Germondari Davide"
      ],
      "RAMS WHITE": [
       20,
-      10420,
-      407,
-      3361,
-      "Paladini Martino|Annovi Matteo|Pasculli Filippo|Macri Raffaele|Paone Lorenzo|Cortesi Fabio|Severi Davide|Ziti Kamal|Iacconi Marco|Gibertini Samuele|Nardin Luca|Longo Filippo T61|Rinaldi Fabio U92|Bianchi Federico V33|Lombardi Nicola S62|Romano Enrico T93|Rinaldi Nicola U34|Pellegrini Davide R63|Fabbri Jacopo S94|Villa Antonio T35"
+      9794,
+      420,
+      3306,
+      "Paladini Martino|Annovi Matteo|Pasculli Filippo|Macri Raffaele|Cortesi Fabio|Severi Davide|Ziti Kamal|Iacconi Marco|Bisi Simone|Gibertini Samuele|Malagoli Giorgio|Nardin Luca|Longo Filippo T61|Rinaldi Fabio U92|Bianchi Federico V33|Lombardi Nicola S62|Romano Enrico T93|Pellegrini Davide R63|Fabbri Jacopo S94|Villa Antonio T35"
      ],
      "One Tribe Wise": [
-      18,
-      9009,
-      710,
-      2580,
-      "Stellino Diego|D'addato Federico|Pedini Tommaso|Bernardoni Michele|Di Vietro Enrico|Eusebi Lorenzo|Bocchio Gabriele|Regazzoni Sofia|Morroia Fabrizio|Poltock Jan Edmund|Celino Marco|Bonzagni Marco|Barbieri Fabio|Vorabbi Sara|Esposito Nicola H21|Romano Davide I22|Devivo Anna|Esposito Alberto J23"
+      17,
+      8735,
+      663,
+      2434,
+      "Stellino Diego|D'addato Federico|Pedini Tommaso|Bernardoni Michele|Di Vietro Enrico|Eusebi Lorenzo|Bocchio Gabriele|Regazzoni Sofia|Morroia Fabrizio|Celino Marco|Bonzagni Marco|Vernali Luca|Barbieri Fabio|Vorabbi Sara|Esposito Nicola H21|Romano Davide I22|Esposito Alberto J23"
      ],
      "SBILF CUS Udine": [
       20,
-      9911,
-      463,
-      3065,
-      "Campagna Francesco|Peloso Fabio|Calligaro Nicola|Campagna Federica|Samassa Tommaso|Abbondo Christian|Martino Giorgio|Casini Tommaso|Negri Yetl Wanadi|Previt Anna|Corte Francesca|Borsatti Leonardo|Grasso Tommaso B17|Marino Pietro C76|Leone Carlo D45|Rossi Valerio A16|Serra Daniele B75|Conti Lorenzo Z15|Ricci Edoardo A74|Caruso Raffaele B43"
+      10324,
+      506,
+      3075,
+      "Campagna Francesco|Peloso Fabio|Calligaro Nicola|Campagna Federica|Dominutti Giulio|Samassa Tommaso|Abbondo Christian|Martino Giorgio|Casini Tommaso|Negri Yetl Wanadi|Corte Francesca|Borsatti Leonardo|Grasso Tommaso B17|Marino Pietro C76|Leone Carlo D45|Rossi Valerio A16|Serra Daniele B75|Spaccapanico Proietti Giada|Rinaldi Nicola U34|Lobaccaro Giuseppe"
      ]
     },
     "fa": [
+     [
+      "Marchesini Alessio",
+      19,
+      4,
+      "One Tribe"
+     ],
      [
       "Barbieri Filippo E60",
       19,
@@ -28868,12 +28885,6 @@
       "Poggi Stefano",
       28,
       2,
-      "One Tribe"
-     ],
-     [
-      "Longo Diego E92",
-      17,
-      4,
       "One Tribe"
      ],
      [
@@ -28913,15 +28924,15 @@
       "360 Milano"
      ],
      [
-      "Ricci Emanuele I24",
-      17,
-      4,
-      "DiscoBolo"
-     ],
-     [
       "Mine Bruno",
       32,
       2,
+      "DiscoBolo"
+     ],
+     [
+      "Grasso Riccardo H55",
+      17,
+      4,
       "DiscoBolo"
      ],
      [
@@ -28937,12 +28948,6 @@
       "360 Milano"
      ],
      [
-      "Martinelli Nicola Y40",
-      16,
-      4,
-      "One Tribe Next Gen"
-     ],
-     [
       "Sanna Mattia",
       17,
       4,
@@ -28955,22 +28960,16 @@
       "One Tribe Next Gen"
      ],
      [
-      "Massanova Antonio",
-      21,
-      4,
-      "METACARPI"
-     ],
-     [
-      "Battaglia Massimiliano",
-      19,
-      4,
-      "METACARPI"
-     ],
-     [
       "Quaranta Stefano",
       17,
       3,
       "360 Milano"
+     ],
+     [
+      "Quattrini Francesco",
+      25,
+      4,
+      "RAMS BLUE"
      ],
      [
       "Andreoli Carlo",
@@ -28979,10 +28978,10 @@
       "One Tribe Next Gen"
      ],
      [
-      "Eccher Tommaso",
-      27,
+      "Pellegrini Niccolò V77",
+      17,
       4,
-      "UFO (A)"
+      "METACARPI"
      ],
      [
       "Ciccone Jacopo",
@@ -29019,6 +29018,18 @@
       21,
       4,
       "UFO (A)"
+     ],
+     [
+      "Bentivenga Giuseppe",
+      25,
+      4,
+      "BFD Redbulls"
+     ],
+     [
+      "Barbieri Antonio B45",
+      17,
+      4,
+      "One Tribe Next Gen"
      ],
      [
       "Rebottini Francesco",
@@ -29087,23 +29098,28 @@
       "RAMS BLUE"
      ],
      [
-      "Besoli Samuele",
-      27,
-      4,
-      "Frisbaobab"
-     ],
-     [
       "Rosignoli Andrea",
       24,
       4,
       "AUT BeeFree"
+     ],
+     [
+      "Borgna Francesco",
+      28,
+      3,
+      "Canieporci"
      ]
     ],
     "news": [
      {
       "s": 4,
       "r": 1,
-      "txt": "Mercato d’estate: 12 operazioni tra le altre squadre (12 acquisti). I colpi più grandi:"
+      "txt": "Mercato d’estate: 13 operazioni tra le altre squadre (13 acquisti). I colpi più grandi:"
+     },
+     {
+      "s": 4,
+      "r": 1,
+      "txt": "Le rivali vi inseguono: BFD La Fotta Defense, Cotarica Grandes, Cotarica Runners investono sul mercato per accorciare il distacco."
      }
     ],
     "alerts": [
@@ -29112,15 +29128,15 @@
       "s": 4,
       "r": 1,
       "k": "mkt",
-      "txt": "Mercato d’estate: 12 operazioni tra le altre squadre (12 acquisti). I colpi più grandi:",
+      "txt": "Mercato d’estate: 13 operazioni tra le altre squadre (13 acquisti). I colpi più grandi:",
       "full": "",
       "act": "",
       "data": {
        "mv": [
-        "Acquisto · Alberto Girotto (Handler, 84, 33 anni) da 360 Milano a One Tribe Next Gen per 126 crediti (tua serie)",
-        "Acquisto · Tommaso Gialdini (Handler, 82, 30 anni) da DiscoBolo a UFO (A) per 212 crediti (tua serie)",
-        "Acquisto · Alberto Pompizii (Handler, 80, 28 anni) da Cotarica Grandes a METACARPI per 203 crediti (tua serie)",
-        "Acquisto · Francesco Martini (Handler, 80, 31 anni) da CUS Padova Barbastreji a Frisbaobab per 111 crediti (tua serie)"
+        "Acquisto · Alberto Girotto (Handler, 85, 33 anni) da UFO (A) a Cotarica Grandes per 133 crediti (tua serie)",
+        "Acquisto · Giacomo Bianchi (Handler, 83, 18 anni) da One Tribe a CUS Padova Barbastreji per 290 crediti (tua serie)",
+        "Acquisto · Emanuele Ricci (Cutter, 83, 18 anni) da One Tribe a RAMS BLUE per 285 crediti (tua serie)",
+        "Acquisto · Pietro Balducci (Cutter, 80, 30 anni) da 360 Milano a One Tribe Next Gen per 205 crediti (tua serie)"
        ]
       },
       "seen": 0,
@@ -29142,465 +29158,459 @@
     "rid": [
      [
       "buy",
-      "Cuario Joel",
+      "Baraldi Emiliano",
       null,
-      "CUS Padova Barbafighto",
-      "Donkey Divers (C)",
-      24,
-      56,
-      null,
-      "f:3fecc405d9f73940"
-     ],
-     [
-      "buy",
-      "Girotto Alberto",
-      null,
-      "One Tribe Next Gen",
-      "Frisbaobab",
-      127,
+      "One Tribe",
+      "CUS Padova Barbastreji",
+      240,
       84,
       null,
-      "f:3ff294556e4ca740"
+      "f:3fdc3a83a83a8400"
      ],
      [
       "buy",
       "Germondari Davide",
       null,
-      "One Tribe U17",
+      "De’Cavaliers",
       "ExtraFut",
-      17,
-      52,
+      22,
+      55,
       null,
-      "f:3fe91eb851eb8580"
+      "f:3ff070eebd004b00"
      ],
      [
       "buy",
-      "Paradisi Matteo",
+      "Brini Mattia",
       null,
-      "Cotarica Runners",
+      "One Tribe",
       "Donkey Divers (A)",
-      270,
-      84,
+      246,
+      83,
       null,
-      "f:3fe3d38775e80200"
+      "f:3fdaa3413e515700"
      ],
      [
       "buy",
-      "Semprini Cesari Tommaso",
+      "Balducci Pietro",
       null,
-      "Cotarica Runners",
-      "Canieporci",
-      207,
+      "One Tribe Next Gen",
+      "RAMS BLUE",
+      208,
       81,
       null,
-      "f:3fe7171cf6ee2700"
+      "f:3fd60ea0ea0ea000"
      ],
      [
       "buy",
       "Rizzo Jacopo",
       null,
       "CUS Padova Barbados",
+      "One Tribe U20",
+      63,
+      69,
+      null,
+      "f:3feb2940a8856980"
+     ],
+     [
+      "buy",
+      "Sergio Dario Domenico",
+      null,
+      "DiscoBolo NewGen",
+      "Donkey Divers (C)",
+      20,
+      54,
+      null,
+      "f:3feadc994eb3a3c0"
+     ],
+     [
+      "buy",
+      "Salvan Antonio",
+      null,
+      "DISCOVER-CUS VERONA (B)",
       "Disc&Disc",
-      72,
-      71,
-      null,
-      "f:3ff1ce8e30911dc0"
-     ],
-     [
-      "buy",
-      "Zinetti Vincenzo",
-      null,
-      "Grem",
-      "NoMad Goose",
-      13,
-      50,
-      null,
-      "f:3fe3699e47f8fa80"
-     ],
-     [
-      "buy",
-      "Barbiero Luca",
-      null,
-      "CUS Padova Barbafighto",
-      "RAMS WHITE",
-      26,
       49,
+      65,
       null,
-      "f:3fd65f60d7552380"
+      "f:3fe85699e47f8fc0"
      ],
      [
       "buy",
-      "Marchetti Emanuele V31",
+      "Lobaccaro Giuseppe",
       null,
-      "360 Milano",
-      "CUS Padova Barbastreji",
-      291,
-      81,
+      "SBILF CUS Udine",
+      "One Tribe Wise",
+      18,
+      53,
       null,
-      "f:3fdca502a215a700"
+      "f:3fe95d548d9ac580"
      ],
      [
       "buy",
-      "Monti Riccardo",
+      "Martini Francesco",
       null,
-      "BFD Redbulls",
-      "VOLADORA",
-      151,
-      74,
+      "METACARPI",
+      "Frasba dal Lac",
+      108,
+      80,
       null,
-      "f:3fe6a759d1c61200"
+      "f:3ff13bfa2608c740"
      ],
      [
       "buy",
-      "Notaro Stefano",
+      "Cannillo Marco",
       null,
-      "Brigata Treseizero",
+      "Disc&Disc",
+      "Ultimate Frisbee Fano",
+      22,
+      55,
+      null,
+      "f:3fe8e7b77139a2c0"
+     ],
+     [
+      "buy",
+      "Amelotti Federico",
+      null,
+      "DiscoBolo NewGen",
       "Grem",
-      23,
+      22,
       47,
       null,
-      "f:3fe05ff6a3413e80"
+      "f:3fdc27ca2ab72680"
      ],
      [
       "buy",
-      "Bedin Luca",
+      "Cuario Joel",
       null,
-      "Frisbaobab",
-      "One Tribe U20",
-      59,
-      68,
+      "BID ROMA",
+      "CUS Padova Barbafighto",
+      33,
+      60,
       null,
-      "f:3fe542ffb51a0980"
+      "f:3fef9eddc4e68bc0"
      ]
     ],
     "riep": {
      "BFD La Fotta Defense": [
       17,
-      17980,
-      397,
-      4709,
-      "Zanni Riccardo|Trombetti Edoardo|Vandelli Giacomo|Bavia Giorgio|Zanni Tommaso|Poltock Joshua|Mancinelli Matteo|Coppi Fabio|Giarrusso Guido|Algisi Gabriele|Cristofolini Tobia|Romano Francisco|Fontana Emanuele W64|Colombo Lorenzo P51|Mancini Nicola V65|Monti Matteo U66|Sala Niccolò T67"
+      17520,
+      411,
+      4628,
+      "Zanni Riccardo|Trombetti Edoardo|Vandelli Giacomo|Zanni Tommaso|Poltock Joshua|Mancinelli Matteo|Coppi Fabio|Cantu Ivan|Giarrusso Guido|Algisi Gabriele|Cristofolini Tobia|Romano Francisco|Fontana Emanuele W64|Colombo Lorenzo P51|Mancini Nicola V65|Monti Matteo U66|Sala Niccolò T67"
      ],
      "DiscoBolo": [
       20,
-      19383,
-      444,
-      5345,
-      "Bortolotti Giovanni|Nanetti Giacomo|Palombarini Jacopo|Gentilucci Riccardo|Piscaglia Giacomo|Fontana Filippo|Dibetto Rimondini Matteo|Baldassini Matteo|Sanzani Matteo|Vinella Luca|Sironi Matteo|Paterlini Antonio|Sironi Lorenzo|Mancini Samuele J57|Bianco Riccardo K26|Villa Alberto L85|Leone Federico I56|Marino Simone J83|Romano Paolo G54|Villa Stefano H23"
+      18893,
+      446,
+      5351,
+      "Bortolotti Giovanni|Nanetti Giacomo|Palombarini Jacopo|Gialdini Tommaso|Fontana Filippo|Dibetto Rimondini Matteo|Baldassini Matteo|Sanzani Matteo|Vinella Luca|Sironi Matteo|Paterlini Antonio|Sironi Lorenzo|Mancini Samuele J57|Bianco Riccardo K26|Villa Alberto L85|Di Grazia Pablo Lorenzo|Leone Federico I56|Ricci Emanuele I24|Marino Simone J83|Zagra Giuseppe Giovanni Paolo"
      ],
      "Cotarica Runners": [
-      18,
-      18151,
-      365,
-      5059,
-      "Ruscello Samuele|Fabbri Edoardo|Fantini Andrea|Pivi Niccolò|Martelli Michele|Olivieri Michael|Fabbrini Federico|Santarini Gianluca|Ravagli Pietro|Vici Stefano|Sala Tommaso Y76|Monti Federico Z45|Grasso Diego X75|Russo Alberto Y44|Santoro Enrico W74|Caruso Cesare X43|Ferri Davide V73|Costa Alberto W42"
+      20,
+      19980,
+      418,
+      5598,
+      "Ruscello Samuele|Fabbri Edoardo|Paradisi Matteo|Fantini Andrea|Bulgarelli Andrea|Pivi Niccolò|Olivieri Michael|Fabbrini Federico|Castellani Francesco|Santarini Gianluca|Ravagli Pietro|Vici Stefano|Semprini Cesari Tommaso|Sala Tommaso Y76|Monti Federico Z45|Grasso Diego X75|Russo Alberto Y44|Santoro Enrico W74|Ferri Davide V73|Costa Alberto W42"
      ],
      "One Tribe": [
-      20,
-      20285,
-      431,
-      5437,
-      "Brini Mattia|Zocca Pietro|Baraldi Federico|Davoli Iacopo|Sarais Andrea|Ciciriello Lorenzo|Sangiorgi Andrea|Panariello Stefano|Boni Beniamino|Fogli Federico|Baraldi Emiliano|Montanari Andrea|Galeone Christian|Bruni Manuel|Vlieghe Aaron|Bianchi Giacomo F59|Ricci Emanuele F91|Ferri Gabriele D61|Coppola Diego C62|Lombardi Gabriele D93"
+      18,
+      17726,
+      392,
+      4912,
+      "Zocca Pietro|Baraldi Federico|Davoli Iacopo|Sarais Andrea|Ciciriello Lorenzo|Sangiorgi Andrea|Panariello Stefano|Boni Beniamino|Montanari Andrea|Casali Niccolò|Galeone Christian|Bruni Manuel|Vlieghe Aaron|Martelli Michele|Ferri Gabriele D61|Coppola Diego C62|Lombardi Gabriele D93|Grasso Elia E34"
      ],
      "Cotarica Grandes": [
-      16,
-      16490,
-      372,
-      4352,
-      "Turci Lorenzo|Festa Giacomo|Puppi Pietro|Mazzola Nicolò|Benzi Arturo|Merlini Nicola|Bellofiore Nicolò|Zavattini Nicolò|Contini Luca|Sbrighi Francesco|Pari Alessandro|Diotallevi Stefano|Farruggio Giuseppe|Grasso Niccolò O52|Conti Fabio N53|Vitale Mattia M54"
+      18,
+      18506,
+      433,
+      4914,
+      "Turci Lorenzo|Festa Giacomo|Puppi Pietro|Mazzola Nicolò|Benzi Arturo|Merlini Nicola|Pompizii Alberto|Bellofiore Nicolò|Zavattini Nicolò|Contini Luca|Sbrighi Francesco|Pari Alessandro|Diotallevi Stefano|Farruggio Giuseppe|Grasso Niccolò O52|Conti Fabio N53|Girotto Alberto|Vitale Mattia M54"
      ],
      "CUS Padova Barbastreji": [
-      19,
-      17738,
-      421,
-      4794,
-      "Spiritigliozzi Alessandro|Palmeri Roberto|Marchi Niccolò|Fumagalli Alessandro|Pavan Stefano|Cazzani Marco|Rampin Simone|Mascetti Fabrizio|Conti Pietro|Palmeri Davide|Belloni Emilio|Munaretti Riccardo|Mazzo Carlo|Ragusa Marco|Lombardi Lorenzo S86|Fontana Valerio T87|Pellegrini Andrea U88|Conti Andrea V89|Marchetti Emanuele V31"
+      20,
+      18773,
+      456,
+      5138,
+      "Spiritigliozzi Alessandro|Palmeri Roberto|Marchi Niccolò|Fumagalli Alessandro|Pavan Stefano|Cazzani Marco|Rampin Simone|Mascetti Fabrizio|Palmeri Davide|Isola Matteo|Munaretti Riccardo|Mazzo Carlo|Ragusa Marco|Lombardi Lorenzo S86|Fontana Valerio T87|Pellegrini Andrea U88|Bianchi Giacomo F59|Balduino Jacopo|Conti Andrea V89|Baraldi Emiliano"
      ],
      "360 Milano": [
-      19,
-      18742,
-      363,
-      5187,
-      "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Zagra Giuseppe Giovanni Paolo|Alberga Giovanni|Capelli Alberto|Cravotta Irwin|Pellegrini Filippo S34|Romano Tommaso V95|Longo Antonio T33|Bulgarelli Andrea|Castellani Francesco|Greco Simone W94|Serra Emanuele V63|Conti Matteo X93|Ferri Francesco W62"
+      20,
+      19331,
+      378,
+      5415,
+      "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Alberga Giovanni|Capelli Alberto|Cravotta Irwin|Bruno Mattia U96|Colombo Alberto T65|Pellegrini Filippo S34|Romano Tommaso V95|Fabbri Alessandro U64|Longo Antonio T33|Greco Simone W94|Serra Emanuele V63|Bianchi Giulio U32|Conti Matteo X93|Marchetti Emanuele V31"
      ],
      "BFD Redbulls": [
-      19,
-      17217,
-      400,
-      4836,
-      "Rossi Leonardo|Mirella Manuel|Ghelli Mattia|Malaguti Nicolo'|Mirella Diego|Marchesini Riccardo|Giacanelli Ulisse|Caccese Alessio|Beghelli Andrea|Bortolai Simone|Cattabriga Davide|Cecchini Francesco|Cassanelli Alberto|Romano Francesco Z43|Pellegrini Fabio Y74|Martinelli Antonio A44|Giordano Andrea Z75|Esposito Paolo B45|Moretti Luca A76"
+      20,
+      18016,
+      436,
+      5090,
+      "Rossi Leonardo|Mirella Manuel|Monti Riccardo|Ghelli Mattia|Malaguti Nicolo'|Mirella Diego|Marchesini Riccardo|Giacanelli Ulisse|Caccese Alessio|Beghelli Andrea|Bortolai Simone|Cecchini Francesco|Baltieri Alessio|Cassanelli Alberto|Romano Francesco Z43|Pellegrini Fabio Y74|Fogli Federico|Martinelli Antonio A44|Esposito Paolo B45|Moretti Luca A76"
      ],
      "UFO (A)": [
       20,
-      17219,
-      427,
-      5144,
-      "Benedetti Marco|Battisti Cristiano|Martini Loris|Filipovic Antonio|Cocci Dario|Bolzonello Luca|Corradini Michele|Milano Luca|Degasperi Gianluca|Grasso Federico L97|Giordano Jacopo M38|Marino Gabriele N69|Rossi Edoardo K98|Vitale Giulio L39|Mancini Cesare M70|Balducci Pietro|Rossi Raffaele J99|Santoro Edoardo K40|Gialdini Tommaso|Costa Leonardo I10"
+      17800,
+      398,
+      5110,
+      "Benedetti Marco|Battisti Cristiano|Martini Loris|Filipovic Antonio|Cocci Dario|Bolzonello Luca|Corradini Michele|Milano Luca|Dejo Pazos Ricardo Jesus|Degasperi Gianluca|Grasso Federico L97|Giordano Jacopo M38|Marino Gabriele N69|Rossi Edoardo K98|Vitale Giulio L39|Mancini Cesare M70|Rossi Raffaele J99|Santoro Edoardo K40|Marchetti Samuele J41|Lombardi Elia K72"
      ],
      "One Tribe Next Gen": [
       19,
-      17387,
-      333,
-      5149,
-      "Valentini Tommaso|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Sorrentino Nicola|Benassi Enrico|Quaranta Marco|Andreoli Samuele|Moretti Francesco A38|Santoro Nicola B69|Mariani Pietro C10|Conti Alessandro Z39|Barbieri Simone A70|Fontana Federico Z71|Romano Francesco X41|Barbieri Emanuele Y72"
+      16781,
+      332,
+      5085,
+      "Casali Jacopo|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Andreoli Samuele|Moretti Francesco A38|Santoro Nicola B69|Mariani Pietro C10|Barbieri Simone A70|Martinelli Nicola Y40|Romano Francesco X41"
      ],
      "RAMS BLUE": [
       20,
-      17537,
-      391,
-      5138,
-      "Ganzerli Pietro|Caselli Pietro|Guidetti Alberto|Ricci Andrea|Fiorentini Francesco|Varini Mattia|Trombini Tommaso|Galavotti Samuele|Costanzini Michele|Gallo Valerio I16|Martinelli Pietro H75|Villa Leonardo G44|Marino Alberto J15|Sala Nicola I74|Barbieri Emanuele H43|Caruso Samuele K14|Mariani Matteo J73|Marchetti Davide L13|Romano Federico K72|Mancini Carlo J41"
+      18494,
+      420,
+      5203,
+      "Ganzerli Pietro|Caselli Pietro|Guidetti Alberto|Ricci Andrea|Fiorentini Francesco|Levizzani Valerio|Malaguti Davide|Trombini Tommaso|Costanzini Michele|Gallo Valerio I16|Villa Leonardo G44|Marino Alberto J15|Sala Nicola I74|Barbieri Emanuele H43|Caruso Samuele K14|Mariani Matteo J73|Ricci Emanuele F91|Marchetti Davide L13|Romano Federico K72|Balducci Pietro"
      ],
      "Donkey Divers (A)": [
       20,
-      18538,
-      390,
-      5185,
-      "Micko Jakub|Mariani Gabriele|Matraxia Ethan|Mainardi Valerio|Lipari Filippo|Chioldin Tommaso|Mariani Filippo|De Capitani Di Vimercate Federico|Rigoni Luca|Lanciotti Leonardo|Barbieri Tommaso Q56|Rinaldi Giulio R87|Romano Filippo S28|Longo Elia Q88|Conti Michele R29|Serra Cesare O58|Lombardi Jacopo P89|Caruso Emanuele N59|Giordano Pietro O90|Paradisi Matteo"
+      19141,
+      395,
+      5219,
+      "Micko Jakub|Mariani Gabriele|Matraxia Ethan|Mainardi Valerio|Lipari Filippo|Chioldin Tommaso|Mariani Filippo|De Capitani Di Vimercate Federico|Rigoni Luca|Barbieri Tommaso Q56|Rinaldi Giulio R87|Romano Filippo S28|Mancini Samuele P57|Longo Elia Q88|Conti Michele R29|Serra Cesare O58|Lombardi Jacopo P89|Caruso Emanuele N59|Giordano Pietro O90|Brini Mattia"
      ],
      "METACARPI": [
-      20,
-      17585,
-      411,
-      5083,
-      "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Bega Lorenzo|Borrelli Samuele|Albanese Paolo|Ghisi Leonardo|Verri Tommaso|Bega Alessio|Balduino Jacopo|Lombardi Samuele Z47|Marino Giulio W76|Pellegrini Niccolò V77|Caruso Michele W18|Pompizii Alberto|Marino Carlo U78|Ferrari Antonio V19"
+      19,
+      16297,
+      387,
+      4802,
+      "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Bega Lorenzo|Borrelli Samuele|Albanese Paolo|Massanova Antonio|Ghisi Leonardo|Battaglia Massimiliano|Verri Tommaso|Bega Alessio|Russo Fabio X75|Lombardi Samuele Z47|Marino Giulio W76|Caruso Michele W18|Marino Carlo U78"
      ],
      "AUT BeeFree": [
       20,
-      16917,
-      493,
-      4866,
-      "Grazzini Michele|Predelli Davide|Vagliviello Massimo|Bardelli Giovanni|Bolotaolo Genrick Jones|Beltramo Matteo|Magagnotti Simone|De Nicola Alfredo|Viaro Andrea|Schubert Emanuele|Oropeza Moretti Sebastian Ernesto|Polimeni Francesco Alberto|Rulfo Matteo|Consani Tommaso|De Luca Francesco J59|Dellavedova Marco|Santoro Nicola K58|Colombo Alberto T65|De Luca Alberto L57|Villa Giovanni M56"
+      17770,
+      511,
+      4898,
+      "Grazzini Michele|Predelli Davide|Vagliviello Massimo|Bardelli Giovanni|Bolotaolo Genrick Jones|Beltramo Matteo|Magagnotti Simone|De Nicola Alfredo|Viaro Andrea|Schubert Emanuele|Polimeni Francesco Alberto|Pagano Andrea|Rulfo Matteo|De Luca Francesco J59|Dellavedova Marco|Santoro Nicola K58|Piscaglia Giacomo|De Luca Alberto L57|Bavia Giorgio|Villa Giovanni M56"
      ],
      "BFD Zero51": [
-      17,
-      14099,
-      447,
-      3941,
-      "D'arpino Simone|Morri Davide|Ramini Davide|Hu Lizheng|Prodi Giacomo|Harwood Vincent|Gnudi Michele|Mariotti Emanuele|Gilli Giacomo|Giunchi Roberto|Tamis Atarberk|Ricci Diego R63|Tabacelea Costantino Roberto|Serra Giacomo S64|Ferri Luca T65|Paroli Leonardo|Barbieri Antonio U66"
+      18,
+      15275,
+      470,
+      4194,
+      "D'arpino Simone|Morri Davide|Ramini Davide|Hu Lizheng|Prodi Giacomo|Coppi Luca|Harwood Vincent|Gnudi Michele|Mariotti Emanuele|Rocco Pietro|Gilli Giacomo|Giunchi Roberto|Tamis Atarberk|Ricci Diego R63|Tabacelea Costantino Roberto|Serra Giacomo S64|Ferri Luca T65|Barbieri Antonio U66"
      ],
      "Canieporci": [
       20,
-      17093,
-      458,
-      4702,
-      "Sorgente Rocco|Sgubbi Stefano|Quartieri Fabio|Quartieri Mirco|Longobardi Simone|Dal Pozzo Filippo|Grandi Matteo|Campagnoni Michele|Merlini Francesco|Compatangelo Andrea|Ciccone Michele|Farina Tommaso|Grazioso Alessandro|Grassi Matteo Semir|Valentini Andrea|Gallo Giovanni J59|Ricci Mattia N43|Santoro Giulio I60|Longo Lorenzo H61|Semprini Cesari Tommaso"
+      17298,
+      465,
+      4567,
+      "Sorgente Rocco|Sgubbi Stefano|Quartieri Fabio|Quartieri Mirco|Longobardi Simone|Dal Pozzo Filippo|Grandi Matteo|Campagnoni Michele|Merlini Francesco|Compatangelo Andrea|Cicognani Fuad|Ciccone Michele|Farina Tommaso|Grazioso Alessandro|Grassi Matteo Semir|Bolzoni Gabriele|Valentini Andrea|Gallo Giovanni J59|Santoro Giulio I60|Longo Lorenzo H61"
      ],
      "Frisbaobab": [
-      19,
-      16296,
-      470,
-      4495,
-      "Mcgraw Taylor|Tedesco Davide|Pajola Jacopo|Bolcato Fabio|Giacomello Marco|Balbo Giacomo|Pesavento Mattia|Peronato Pietro|Conti Gabriele F61|Barbieri Antonio G30|Bobinec Jan|Di Grazia Pablo Lorenzo|Coppola Francesco E60|Leone Pietro F29|Martini Francesco|Chelli Jacopo|Bianco Niccolò D59|Greco Paolo E28|Girotto Alberto"
+      20,
+      16945,
+      465,
+      4686,
+      "Mcgraw Taylor|Tedesco Davide|Mason Tevin|Bolcato Fabio|Giacomello Marco|Geremia Luigi|Balbo Giacomo|Pesavento Mattia|Bedin Luca|Peronato Pietro|Conti Gabriele F61|Barbieri Antonio G30|Bobinec Jan|Coppola Francesco E60|Leone Pietro F29|Gentilucci Riccardo|Longo Diego E92|Caruso Cesare X43|Bianco Niccolò D59|Greco Paolo E28"
      ],
      "KISS - Ultimate Cremona": [
       20,
-      16256,
-      440,
-      4568,
-      "Conti Carlo|Marcotti Giacomo|Manta Federico|Zuzi Jacopo|Mazza Riccardo|Toscani Niccolò|Ruggeri Davide|Mbokop Franck Leonel|Zanoni Tommaso|Ferranti Tommaso|Buffa Mattia|Sala Matteo O50|Pellegrini Niccolò P19|Vezzoli Marco|Lombardi Tommaso N49|Grasso Stefano O18|Lombardi Andrea M48|Ricci Raffaele N17|Geremia Luigi|Rocco Pietro"
+      15744,
+      426,
+      4503,
+      "Conti Carlo|Marcotti Giacomo|Manta Federico|Zuzi Jacopo|Mazza Riccardo|Toscani Niccolò|Ruggeri Davide|Mbokop Franck Leonel|Zanoni Tommaso|Ferranti Tommaso|Buffa Mattia|Sala Matteo O50|Pellegrini Niccolò P19|Vezzoli Marco|Lombardi Tommaso N49|Grasso Stefano O18|Lombardi Andrea M48|Ricci Raffaele N17|De Luca Cesare L47|Bianco Tommaso M16"
      ],
      "Frasba dal Lac": [
       20,
-      15563,
-      404,
-      4612,
-      "Scribanti Ruben|Tonelli Martino|Iacono Andrea|De Salvo Filippo|Venzi Gabriele Mauro|Faverio Federico|Botta Davide|Maccagnan Elia|Russo Mattia M12|Lombardi Michele L71|Moretti Giovanni O42|Esposito Fabio N11|Gallo Raffaele M70|Sanguin Francesco|Russo Fabio X75|Mancini Raffaele P41|Leone Simone O10|Mariani Federico N69|Gallo Giovanni Q40|Leone Francesco P99"
+      16216,
+      405,
+      4650,
+      "Scribanti Ruben|Tonelli Martino|Iacono Andrea|De Salvo Filippo|Venzi Gabriele Mauro|Faverio Federico|Botta Davide|Maccagnan Elia|Ricci Mattia N43|Russo Mattia M12|Lombardi Michele L71|Moretti Giovanni O42|Esposito Fabio N11|Gallo Raffaele M70|Mancini Raffaele P41|Leone Simone O10|Mariani Federico N69|Gallo Giovanni Q40|Leone Francesco P99|Martini Francesco"
      ],
      "DISCOVER-CUS VERONA (B)": [
-      20,
-      16071,
-      435,
-      4551,
-      "Perazzoli Gabriele|Bolognani Lorenzo|Valentini Giovanni|Salvan Antonio|Framba Davide|Iori Davide|Lodi Giulio|Parisi Marco|Caneo Filippo|Serra Diego A44|Rinaldi Pietro Z75|Barbieri Samuele Y16|Barbieri Antonio B45|Santoro Marco A76|Russo Simone Z17|Costa Matteo C46|Coppola Nicola B77|Giordano Elia A18|Rossi Edoardo D47|Bianchi Antonio C78"
+      19,
+      15111,
+      395,
+      4380,
+      "Perazzoli Gabriele|Bolognani Lorenzo|Valentini Giovanni|Framba Davide|Iori Davide|Lodi Giulio|Parisi Marco|Caneo Filippo|Serra Diego A44|Rinaldi Pietro Z75|Barbieri Samuele Y16|Santoro Marco A76|Russo Simone Z17|Costa Matteo C46|Coppola Nicola B77|Giordano Elia A18|Rossi Edoardo D47|Bianchi Antonio C78|Romano Tommaso B19"
      ],
      "VOLADORA": [
       20,
-      15668,
-      464,
-      4431,
-      "Galloni Gianpietro|Rossi Ermolani Gabriele|Zanoletti Tommaso|Gori Jacopo|Cortesi Tommaso|Comelli Rajesh|Pickthall Federico|Borrini Andrea|Testa Davide|Roncaglia Pietro|Ceresini Marcello|Marino Mattia S12|Rossi Enrico T43|Coppola Diego Q72|Romano Enrico R13|Bianchi Luca S44|De Luca Matteo P73|Bruno Michele O74|Bruno Davide P15|Monti Riccardo"
+      15123,
+      437,
+      4494,
+      "Galloni Gianpietro|Rossi Ermolani Gabriele|Zanoletti Tommaso|Gori Jacopo|Cortesi Tommaso|Comelli Rajesh|Pickthall Federico|Testa Davide|Ceresini Marcello|Marino Mattia S12|Rossi Enrico T43|Assirelli Riccardo|Coppola Diego Q72|Romano Enrico R13|Bianchi Luca S44|De Luca Matteo P73|Rossi Lorenzo Q14|Gallo Jacopo R45|Bruno Michele O74|Bruno Davide P15"
      ],
      "Cotarica J": [
       20,
-      15057,
-      383,
-      4516,
-      "Nanni Simone|Coccia Filippo|Sparacino Giacomo|Brambati Elia|Ridolfi Simone|Mainardi Alberto|Pederboni Luca|Valentini Cesare|Ruberto Giacomo|Metalli Tommaso|Benassi Giovanni|Genghini Giacomo|Brambati Stefano|Calzà Massimo|Moretti Simone E86|Lombardi Samuele F55|Moretti Francesco D85|Ferrari Michele E54|Isola Matteo|Martinelli Diego C84"
+      15066,
+      393,
+      4497,
+      "Nanni Simone|Coccia Filippo|Sparacino Giacomo|Brambati Elia|Ridolfi Simone|Mainardi Alberto|Pederboni Luca|Valentini Cesare|Ruberto Giacomo|Benassi Giovanni|Genghini Giacomo|Suksriden Theeramet Ismainn|Brambati Stefano|Calzà Massimo|Moretti Simone E86|Lombardi Samuele F55|Moretti Francesco D85|Ferrari Michele E54|Consani Tommaso|Pajola Jacopo"
      ],
      "DiscoBolo Rookies": [
       20,
-      14197,
-      444,
-      4177,
-      "Isacco Leonardo|Perini Marco|Boriani Federico|Kehl Gabriel|Panza Camillo|Vergnana Federico|Crespi Riccardo|Federici Tommaso|Marchi Luca|Poli Giacomo|Leprotti Davide|Piretti Emanuele|Ventura Fabrizio|Ferraresi Ruben|Gallo Paolo J49|Grasso Valerio I48|Assirelli Riccardo|Lombardi Alessandro H47|Cenacchi Edoardo|Pellegrini Niccolò G46"
+      14628,
+      448,
+      4154,
+      "Isacco Leonardo|Perini Marco|Boriani Federico|Kehl Gabriel|Ottavi Tommaso|Panza Camillo|Vergnana Federico|Crespi Riccardo|Federici Tommaso|Marchi Luca|Poli Giacomo|Leprotti Davide|Piretti Emanuele|Ventura Fabrizio|Marabini Riccardo|Ferraresi Ruben|Gallo Paolo J49|Grasso Valerio I48|Lombardi Alessandro H47|Pellegrini Niccolò G46"
      ],
      "CUS BERGAMO": [
       20,
-      13771,
-      428,
-      4121,
-      "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Rota Davide|Franzoni Luca|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Gasparini Marco|Morandi Tommaso|Ferri Leonardo P23|Ferri Gabriele Q82|Longo Riccardo O22|Longo Davide P81|Monti Matteo N21|Santoro Luca O80|Leone Enrico N79"
+      14135,
+      435,
+      4151,
+      "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Bassi Paolo|Rota Davide|Franzoni Luca|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Gasparini Marco|Ferri Leonardo P23|Ferri Gabriele Q82|Longo Riccardo O22|Longo Davide P81|Monti Matteo N21|Santoro Luca O80|Caruso Jacopo M20"
      ],
      "Disc&Disc": [
-      17,
-      12336,
-      435,
-      3536,
-      "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Miscioscia Pietro|Oliva Federico|Cannillo Marco|Santoro Andrea|Menduni Giansergio|Monti Cesare B61|Sala Davide C62|Fabbri Alberto D63|Costa Fabio C94|Leonardi Andrea|Lombardi Gabriele E64|Rizzo Jacopo"
+      14,
+      9750,
+      320,
+      2980,
+      "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Oliva Federico|Santoro Andrea|Monti Cesare B61|Sala Davide C62|Fabbri Alberto D63|Costa Fabio C94|Lombardi Gabriele E64|Santoro Paolo D95|Salvan Antonio"
      ],
      "BFD NextGen": [
       20,
-      14456,
-      386,
-      4368,
-      "Benassi Gabriele|Ventura Matteo|Colonna Simone|Sorrentino Federico|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Bonetti Andrea|Rinaldi Nicola A34|Ricci Michele B35|Santoro Edoardo C36|Coppi Luca|Marabini Riccardo|Serra Michele D37"
+      14410,
+      376,
+      4358,
+      "Benassi Gabriele|Ventura Matteo|Colonna Simone|Cappi Lorenzo|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Bruni Luca|Rinaldi Nicola A34|Ricci Michele B35|Santoro Edoardo C36|Serra Michele D37"
      ],
      "One Tribe U20": [
       20,
-      14358,
-      389,
-      4226,
-      "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Rinaldi Federico|Brambati Daniele|Sandri Daniele|Carboni Giovanni|Renzi Tommaso|Medri Alberto|Monti Diego G80|Fontana Michele F81|Santoro Valerio U84|Greco Nicola E82|Levizzani Valerio|Ferrari Federico D83|Bedin Luca"
+      13942,
+      380,
+      4270,
+      "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Brambati Daniele|Sandri Daniele|Carboni Giovanni|Parisini Riccardo|Renzi Tommaso|Angelini Giacomo|Cenacchi Edoardo|Monti Diego G80|Fontana Michele F81|Greco Nicola E82|Prandi Matteo|Ferrari Federico D83|Rizzo Jacopo"
      ],
      "CUS Padova Barbados": [
       19,
-      14187,
-      396,
-      4164,
-      "Rovoletto Davide|Prins Daniel|Trivellato Alessandro|Pellizzari Giulio|Hu Alessandro|Von Wnuck Daniel|Garro Alcantara Marcelo Alessandro|Buri Marco|De Luca Paolo P79|Fontana Fabio R51|Giordano Davide O80|Greco Filippo P21|Caruso Gabriele Q52|Costa Diego N81|Monti Edoardo O22|Esposito Giovanni P53|Colombo Paolo M82|Rossi Niccolò N23|Marino Nicola O54"
+      14051,
+      435,
+      4145,
+      "Rovoletto Davide|Prins Daniel|Trivellato Alessandro|Pellizzari Giulio|Hu Alessandro|Von Wnuck Daniel|Garro Alcantara Marcelo Alessandro|Sanguin Francesco|De Luca Paolo P79|Fontana Fabio R51|Pellegri Daniele|Giordano Davide O80|Greco Filippo P21|Caruso Gabriele Q52|Borrini Andrea|Costa Diego N81|Chelli Jacopo|Colombo Paolo M82|Rossi Niccolò N23"
      ],
      "BID ROMA": [
-      20,
-      14537,
-      440,
-      4072,
-      "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Donini Giacomo|Galiazzo Sebastiano|Muratori Ludovico|Trebbi Mattia|Bianchi Daniele V53|Barbieri Francesco T25|Bianco Edoardo W54|Greco Mattia V85|Gallo Daniele U26|Conti Nicola X55|Esposito Jacopo W86|Marino Mattia V27|Romano Daniele Y56|Martinelli Luca X87|Colombo Jacopo W28"
+      19,
+      13797,
+      410,
+      3863,
+      "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Donini Giacomo|Muratori Ludovico|Bianchi Daniele V53|Santoro Valerio U84|Barbieri Francesco T25|Leonardi Andrea|Greco Mattia V85|Gallo Daniele U26|Conti Nicola X55|Esposito Jacopo W86|Marino Mattia V27|Romano Daniele Y56|Martinelli Luca X87|Colombo Jacopo W28"
      ],
      "Ultimate Frisbee Fano": [
-      19,
-      10625,
-      368,
-      3371,
-      "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Meloni Nicola|Oliva Enrico|Vitale Luca K66|Barbieri Niccolò L67|Bassi Paolo|Marchetti Cesare M68|Sala Luca N69"
+      20,
+      10958,
+      417,
+      3573,
+      "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Meloni Nicola|Baronciani Filippo|Vitale Luca K66|Barbieri Niccolò L67|Marchetti Cesare M68|Maioli Andrea|Sala Luca N69|Cannillo Marco"
      ],
      "CUS Padova Barbafighto": [
-      18,
-      10563,
-      330,
-      3428,
-      "Renzi Giacomo|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Capelli Simone|Carboni Stefano|Lazzarin Gabriele|Fabbri Mattia U18|Marino Elia V49|Fontana Antonio W80|Greco Gabriele T19|Prandi Matteo|Martinelli Tommaso S20|Gallo Mattia T51|Bianco Mattia R21|Giordano Cesare S52"
+      20,
+      11695,
+      375,
+      3736,
+      "Buso Davide|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Fusari Gioele|Tassinato Mattia|Scarso Daniele|Barbiero Luca|Lazzarin Gabriele|Fabbri Mattia U18|Marino Elia V49|Fontana Antonio W80|Greco Gabriele T19|Bianco Edoardo W54|Bianco Mattia R21|Giordano Cesare S52|Coppola Emanuele T83|Cuario Joel"
      ],
      "One Tribe U17": [
       18,
-      9686,
-      306,
-      3173,
-      "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Capelli Francesco|Testa Francesco|Brambati Fabio|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Macri Enrico|Gallo Nicola I54|Serra Nicola H53|Dominutti Giulio|Ricci Enrico G52|Romano Simone F51"
+      10139,
+      321,
+      3262,
+      "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Testa Leonardo|Olivieri Diego|Capelli Francesco|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Gallo Nicola I54|Serra Nicola H53|Donato Matteo|Ricci Enrico G52|Menduni Giansergio|Romano Simone F51"
      ],
      "Grem": [
       20,
       9947,
-      575,
-      2898,
-      "Caroli Stefano|Mastellari Alex|Munari Gian Marco|Manfroni Stefano|Spaccapanico Proietti Giada|Savioli Nicolo|Nanni Enrico|Berto Francesco|Antonini Stefano|Gobbi Angelica|Ceccaroni Valentina|Fabbri Alberto C88|Pellegrini Mattia D29|Longo Lorenzo B89|Leone Nicola C30|Mancini Francesco A90|Passaglia Fabrizio|Serra Daniele Z91|Mariani Paolo A32|Notaro Stefano"
+      511,
+      3105,
+      "Caroli Stefano|Mastellari Alex|Manfroni Stefano|Foschi Roi|Savioli Nicolo|Nanni Enrico|Antonini Stefano|Temeroli Chiara|Gobbi Angelica|Ceccaroni Valentina|Fabbri Alberto C88|Pellegrini Mattia D29|Longo Lorenzo B89|Leone Nicola C30|Mancini Francesco A90|Zinetti Vincenzo|Morandi Edoardo|Serra Daniele Z91|Mariani Paolo A32|Amelotti Federico"
      ],
      "ExtraFut": [
       19,
-      9942,
-      517,
-      2952,
-      "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Ribaudo Silvia|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Battaggia Michele|Tomaello Andrea|Codato Gianluca|Conte Andrea|Pellegrini Fabio P89|Rocco Federico|Villa Nicola O90|Bruno Carlo N91|Germondari Davide"
+      10044,
+      549,
+      3034,
+      "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Ribaudo Silvia|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Battaggia Michele|Tomaello Andrea|Codato Gianluca|Conte Andrea|Rossetton Davide|Pellegrini Fabio P89|Villa Nicola O90|Bruno Carlo N91|Germondari Davide"
      ],
      "NoMad Goose": [
-      16,
-      8644,
-      424,
-      2514,
-      "Bidogia Leonardo|De Vecchi Giacomo|Cortesi Jossy|Rossi Francesco|Montella Ivan|Moroni Filippo|Salvador Elisabetta|Marson Sara|Bertoldero Anna|Finotto Gloria|Bianco Leonardo H13|Ben Grotheer|Coppola Alessandro G12|Ricci Filippo F11|Moretti Raffaele E10|Zinetti Vincenzo"
+      15,
+      7723,
+      384,
+      2390,
+      "Bidogia Leonardo|De Vecchi Giacomo|Cortesi Jossy|Rossi Francesco|Montella Ivan|Moroni Filippo|Salvador Elisabetta|Rocco Federico|Marson Sara|Finotto Gloria|Bianco Leonardo H13|Ben Grotheer|Coppola Alessandro G12|Ricci Filippo F11|Moretti Raffaele E10"
      ],
      "DiscoBolo NewGen": [
-      20,
-      10949,
-      394,
-      3413,
-      "Annunziata Marcello|Brambati Samuele|Quaranta Fabio|Barducci Matteo|Gardini Luca|Ugali Francesco|Flamini Francesco|Somaruga Sebastian|Capelli Daniele|Catacchini Lorenzo|Amelotti Federico|Rossi Enrico|Ricci Elia J73|Ferri Gabriele I42|Ricci Jacopo K72|Villa Francesco L71|Villa Stefano K40|Caruso Antonio M70|Russo Jacopo L39|Ricci Edoardo K98"
+      18,
+      9908,
+      356,
+      3041,
+      "Annunziata Marcello|Brambati Samuele|Quaranta Fabio|Barducci Matteo|Gardini Luca|Ugali Francesco|Somaruga Sebastian|Capelli Daniele|Massaccesi Nicolò|Ricci Elia J73|Ferri Gabriele I42|Ricci Jacopo K72|Cafiero Salvatore Andrea|Villa Francesco L71|Villa Stefano K40|Caruso Antonio M70|Russo Jacopo L39|Ricci Edoardo K98"
      ],
      "Discover CUS Verona (C)": [
       19,
-      9633,
-      522,
-      2837,
-      "Cevoli Gianmarco|Perini Elena|Pertile Gianmarco|Liboni Andrea|Napier Matthew|Rubert Matteo|Rossi Gabriele|Dalla Quercia Carlo|Pari Morgan|Scanzi Francesca|Alianiello Alessandro|Placchi Lucia|De Caro Silvia|Masocco Francesca|Marino Luca M42|Cabassa Luca|Mariani Riccardo N41|Ricci Mattia O40|Serra Fabio P39"
+      9634,
+      509,
+      2855,
+      "Cevoli Gianmarco|Perini Elena|Pertile Gianmarco|Liboni Andrea|Napier Matthew|Rossi Gabriele|Dalla Quercia Carlo|Pari Morgan|Scanzi Francesca|Alianiello Alessandro|Placchi Lucia|De Caro Silvia|Masocco Francesca|Marino Luca M42|Cabassa Luca|Mariani Riccardo N41|Bertoldero Anna|Ricci Mattia O40|Serra Fabio P39"
      ],
      "Brigata Treseizero": [
-      19,
-      10499,
-      381,
-      3233,
-      "Brugnoli Pietro|Valentini Marco|Benassi Samuele|Farah Mohamed|Benassi Raffaele|Valentini Michele|Bersanetti Andrea|Tomasina Jacopo|Predelli Michele|Gori Giacomo|Ventura Diego|Spagnol Riccardo|Bianchi Francesco M12|Costa Stefano L43|Donato Matteo|Russo Tommaso N13|Martinelli Leonardo M44|Colombo Luca O14|Romano Giovanni N45"
+      20,
+      10606,
+      434,
+      3340,
+      "Brugnoli Pietro|Valentini Marco|Benassi Samuele|Farah Mohamed|Benassi Raffaele|Valentini Michele|Bersanetti Andrea|Tomasina Jacopo|Notaro Stefano|Predelli Michele|Gori Giacomo|Guzzi Pietro|Spagnol Riccardo|Bianchi Francesco M12|Costa Stefano L43|Miscioscia Pietro|Russo Tommaso N13|Martinelli Leonardo M44|Colombo Luca O14|Romano Giovanni N45"
      ],
      "Donkey Divers (C)": [
       20,
-      10806,
-      424,
-      3346,
-      "Benassi Luca|Maccalli Marco|Olivieri Francesco|Gori Riccardo|Zappa Marco|Gawish Ahmed|Amata Gabriele|Testa Marco|Boschi Luca|Renzi Paolo|Morandi Edoardo|Giordano Davide A38|Bianco Luca B97|Lombardi Diego Z37|Ricci Federico A96|Russo Andrea Y36|Nannetti Alexio|Villa Emanuele X35|Serra Enrico Y94|Cuario Joel"
+      10678,
+      388,
+      3436,
+      "Benassi Luca|Maccalli Marco|Olivieri Francesco|Gori Riccardo|Zappa Marco|Gawish Ahmed|Testa Marco|Renzi Paolo|Ciccone Raffaele|Renzi Valerio|Testa Francesco|Giordano Davide A38|Bianco Luca B97|Lombardi Diego Z37|Ricci Federico A96|Russo Andrea Y36|Rinaldi Mattia Z95|Villa Emanuele X35|Serra Enrico Y94|Sergio Dario Domenico"
      ],
      "UFO (C)": [
       20,
-      10498,
-      420,
-      3286,
-      "Gasperi Davide|Gruber David|Gasparini Niccolò|Degasperi Tommaso|Zappa Francesco|Rizzi Davide|Boschi Federico|Boscarato Andrea|Carlin Federico|Piccinini Tommaso|Andreoli Francesco|Fabbri Edoardo V99|Moretti Luca W40|Iuliano Nando|Marchetti Cesare U10|Romano Pietro V41|Colombo Davide T11|Serra Tommaso U42|Ferrari Tommaso S12|Mancini Mattia T43"
+      10394,
+      447,
+      3321,
+      "Gasperi Davide|Gruber David|Gasparini Niccolò|Degasperi Tommaso|Zappa Francesco|Vecchione Andrea|Rizzi Davide|Boschi Federico|Boscarato Andrea|Carlin Federico|Piccinini Tommaso|Andreoli Francesco|Fabbri Edoardo V99|Moretti Luca W40|Iuliano Nando|Marchetti Cesare U10|Romano Pietro V41|Colombo Davide T11|Ferrari Tommaso S12|Mancini Mattia T43"
      ],
      "AUT Hive": [
       20,
-      10802,
-      437,
-      3221,
-      "Ramonda Federico|Zampa Edoardo|Apolloni Matteo|Biglino Riccardo|Gobetti Nicola|Losano Federico|Caiffa Alessandro|Zovatto Francesco|Tedeschi Cristian|Nwainokpor Gabrail Chukwufumnaya|Losana Ottavio|Coppola Simone V77|Mariani Simone U46|Bianchi Luca W76|Serra Emanuele V45|Lobaccaro Giuseppe|Grasso Pietro X75|Martinelli Francesco W44|Mancini Diego Y74|Marino Andrea X43"
+      10242,
+      440,
+      3053,
+      "Ramonda Federico|Zampa Edoardo|Apolloni Matteo|Mannucci Giovanni|Biglino Riccardo|Gobetti Nicola|Losano Federico|Gianre Andrea|Caiffa Alessandro|Zovatto Francesco|Tedeschi Cristian|Pisu Matteo|Nwainokpor Gabrail Chukwufumnaya|Losana Ottavio|Coppola Simone V77|Mariani Simone U46|Serra Emanuele V45|Grasso Pietro X75|Mancini Diego Y74|Marino Andrea X43"
      ],
      "De’Cavaliers": [
-      20,
-      10361,
-      472,
-      3093,
-      "Jurissevich Alberto|Cafiero Salvatore Andrea|Dué Samuele|Buzzega Giovanni|Uras Fabrizio|Cancellotti Filippo|Spina Federica|Sagliocco Massimo|Vinotto Chiara|Costa Edoardo Z35|Coppola Federico Y66|Esposito Nicola X97|Testa Leonardo|Serra Michele A36|Rossi Giulio Z67|Barbieri Alberto Y98|Sala Matteo B37|Costa Michele A68|Colombo Leonardo C38|Coppola Daniele A10"
+      19,
+      10339,
+      437,
+      3078,
+      "Jurissevich Alberto|Dué Samuele|Passaglia Fabrizio|Buzzega Giovanni|Cancellotti Filippo|Sagliocco Massimo|Vinotto Chiara|Costa Edoardo Z35|Coppola Federico Y66|Esposito Nicola X97|Macri Enrico|Serra Michele A36|Barbieri Alberto Y98|Sala Matteo B37|Costa Michele A68|Costa Stefano Z99|Beretta Marcello|Colombo Leonardo C38|Leone Samuele B69"
      ],
      "RAMS WHITE": [
       20,
-      10699,
-      384,
-      3454,
-      "Paladini Martino|Annovi Matteo|Pasculli Filippo|Macri Raffaele|Paone Lorenzo|Severi Davide|Ziti Kamal|Gibertini Samuele|Longo Filippo T61|Rinaldi Fabio U92|Bianchi Federico V33|Lombardi Nicola S62|Romano Enrico T93|Rinaldi Nicola U34|Pellegrini Davide R63|Fabbri Jacopo S94|Villa Antonio T35|Rinaldi Daniele Q64|Barbieri Daniele R95|Barbiero Luca"
+      9843,
+      421,
+      3312,
+      "Paladini Martino|Annovi Matteo|Pasculli Filippo|Macri Raffaele|Cortesi Fabio|Severi Davide|Ziti Kamal|Iacconi Marco|Gibertini Samuele|Nardin Luca|Longo Filippo T61|Rinaldi Fabio U92|Bianchi Federico V33|Lombardi Nicola S62|Romano Enrico T93|Pellegrini Davide R63|Fabbri Jacopo S94|Villa Antonio T35|Isabella Mikael|Amata Gabriele"
      ],
      "One Tribe Wise": [
-      19,
-      9434,
-      693,
-      2741,
-      "Stellino Diego|D'addato Federico|Pedini Tommaso|Bernardoni Michele|Di Vietro Enrico|Eusebi Lorenzo|Bocchio Gabriele|Regazzoni Sofia|Morroia Fabrizio|Celino Marco|Bonzagni Marco|Barbieri Fabio|Vorabbi Sara|Esposito Nicola H21|Romano Davide I22|Devivo Anna|Esposito Alberto J23|Samassa Tommaso|Moretti Alessandro K24"
+      18,
+      9476,
+      664,
+      2669,
+      "Stellino Diego|D'addato Federico|Pedini Tommaso|Bernardoni Michele|Di Vietro Enrico|Eusebi Lorenzo|Bocchio Gabriele|Regazzoni Sofia|Morroia Fabrizio|Celino Marco|Bonzagni Marco|Barbieri Fabio|Vorabbi Sara|Esposito Nicola H21|Romano Davide I22|Esposito Alberto J23|Moretti Alessandro K24|Lobaccaro Giuseppe"
      ],
      "SBILF CUS Udine": [
-      20,
-      10121,
-      450,
-      3097,
-      "Campagna Francesco|Peloso Fabio|Calligaro Nicola|Campagna Federica|Martino Giorgio|Casini Tommaso|Negri Yetl Wanadi|Corte Francesca|Borsatti Leonardo|Grasso Tommaso B17|Marino Pietro C76|Leone Carlo D45|Rossi Valerio A16|Serra Daniele B75|Conti Lorenzo Z15|Ricci Edoardo A74|Caruso Raffaele B43|Baronciani Filippo|Foschi Roi|Romano Niccolò Y14"
+      19,
+      9654,
+      448,
+      3003,
+      "Campagna Francesco|Peloso Fabio|Calligaro Nicola|Campagna Federica|Dominutti Giulio|Samassa Tommaso|Abbondo Christian|Casini Tommaso|Negri Yetl Wanadi|Borsatti Leonardo|Grasso Tommaso B17|Marino Pietro C76|Leone Carlo D45|Rossi Valerio A16|Serra Daniele B75|Spaccapanico Proietti Giada|Rinaldi Nicola U34|Romano Niccolò Y14|Rinaldi Giulio Z73"
      ]
     },
     "fa": [
      [
       "Marchesini Alessio",
       19,
-      5,
-      "One Tribe"
-     ],
-     [
-      "Casali Niccolò",
-      20,
-      5,
+      4,
       "One Tribe"
      ],
      [
@@ -29616,34 +29626,10 @@
       "One Tribe"
      ],
      [
-      "Longo Diego E92",
-      17,
-      4,
-      "One Tribe"
-     ],
-     [
       "Colombo Federico G90",
       17,
       2,
       "One Tribe"
-     ],
-     [
-      "Fabbri Alessandro U64",
-      19,
-      5,
-      "360 Milano"
-     ],
-     [
-      "Mariani Carlo I82",
-      16,
-      5,
-      "DiscoBolo"
-     ],
-     [
-      "Grasso Riccardo H55",
-      16,
-      5,
-      "DiscoBolo"
      ],
      [
       "Petracca Antonio",
@@ -29658,16 +29644,16 @@
       "One Tribe"
      ],
      [
-      "Bruno Mattia U96",
-      19,
-      5,
-      "360 Milano"
-     ],
-     [
       "Ghermandi Emanuele",
       25,
       3,
       "DiscoBolo"
+     ],
+     [
+      "Ferri Francesco W62",
+      19,
+      5,
+      "360 Milano"
      ],
      [
       "Maleci Riccardo",
@@ -29682,22 +29668,22 @@
       "360 Milano"
      ],
      [
-      "Ricci Emanuele I24",
-      17,
-      4,
-      "DiscoBolo"
-     ],
-     [
       "Mine Bruno",
       32,
       2,
       "DiscoBolo"
      ],
      [
-      "Reani Martino",
-      19,
+      "Villa Stefano H23",
+      16,
       5,
-      "One Tribe Next Gen"
+      "DiscoBolo"
+     ],
+     [
+      "Grasso Riccardo H55",
+      17,
+      4,
+      "DiscoBolo"
      ],
      [
       "Renzi Michele",
@@ -29706,10 +29692,10 @@
       "360 Milano"
      ],
      [
-      "Violi Lorenzo",
+      "Romano Paolo G54",
       18,
       5,
-      "One Tribe Next Gen"
+      "DiscoBolo"
      ],
      [
       "Boschi Fabio",
@@ -29718,16 +29704,28 @@
       "360 Milano"
      ],
      [
-      "Mancini Samuele P57",
-      16,
+      "Conti Alessandro Z39",
+      18,
+      5,
+      "One Tribe Next Gen"
+     ],
+     [
+      "Barbieri Emanuele Y72",
+      17,
+      5,
+      "One Tribe Next Gen"
+     ],
+     [
+      "Lanciotti Leonardo",
+      18,
       5,
       "Donkey Divers (A)"
      ],
      [
-      "Martinelli Nicola Y40",
+      "Martinelli Pietro H75",
       16,
-      4,
-      "One Tribe Next Gen"
+      5,
+      "RAMS BLUE"
      ],
      [
       "Hartel Eduard King",
@@ -29736,26 +29734,20 @@
       "Donkey Divers (A)"
      ],
      [
+      "Varini Mattia",
+      25,
+      5,
+      "RAMS BLUE"
+     ],
+     [
       "Sanna Mattia",
       17,
       4,
       "One Tribe Next Gen"
      ],
      [
-      "Baltieri Alessio",
-      25,
-      5,
-      "METACARPI"
-     ],
-     [
-      "Malaguti Davide",
-      23,
-      5,
-      "RAMS BLUE"
-     ],
-     [
-      "Quattrini Francesco",
-      25,
+      "Galavotti Samuele",
+      20,
       5,
       "RAMS BLUE"
      ],
@@ -29766,22 +29758,16 @@
       "One Tribe Next Gen"
      ],
      [
-      "Dejo Pazos Ricardo Jesus",
-      18,
+      "Marangon Mattia",
+      20,
       5,
-      "UFO (A)"
+      "Donkey Divers (A)"
      ],
      [
-      "Massanova Antonio",
-      21,
-      4,
-      "METACARPI"
-     ],
-     [
-      "Battaglia Massimiliano",
-      19,
-      4,
-      "METACARPI"
+      "Belloni Emilio",
+      22,
+      5,
+      "CUS Padova Barbastreji"
      ],
      [
       "Quaranta Stefano",
@@ -29790,22 +29776,28 @@
       "360 Milano"
      ],
      [
-      "Marangon Mattia",
-      20,
-      5,
-      "Donkey Divers (A)"
+      "Quattrini Francesco",
+      25,
+      4,
+      "RAMS BLUE"
      ],
      [
-      "Marchetti Samuele J41",
-      17,
+      "Costa Leonardo I10",
+      18,
       5,
       "UFO (A)"
      ],
      [
-      "Rossi Francesco",
-      26,
+      "Eccher Tommaso",
+      27,
       5,
-      "BFD Redbulls"
+      "UFO (A)"
+     ],
+     [
+      "Conti Pietro",
+      21,
+      5,
+      "CUS Padova Barbastreji"
      ],
      [
       "Andreoli Carlo",
@@ -29814,10 +29806,22 @@
       "One Tribe Next Gen"
      ],
      [
-      "Eccher Tommaso",
-      27,
+      "Rossi Francesco",
+      26,
+      5,
+      "BFD Redbulls"
+     ],
+     [
+      "Cattabriga Davide",
+      20,
+      5,
+      "BFD Redbulls"
+     ],
+     [
+      "Pellegrini Niccolò V77",
+      17,
       4,
-      "UFO (A)"
+      "METACARPI"
      ],
      [
       "Ciccone Jacopo",
@@ -29830,6 +29834,18 @@
       18,
       2,
       "360 Milano"
+     ],
+     [
+      "Romano Giovanni Y16",
+      16,
+      4,
+      "METACARPI"
+     ],
+     [
+      "Iorio Stefano",
+      22,
+      3,
+      "METACARPI"
      ]
     ],
     "news": [
@@ -29850,10 +29866,10 @@
       "act": "",
       "data": {
        "mv": [
-        "Acquisto · Alberto Girotto (Handler, 84, 33 anni) da One Tribe Next Gen a Frisbaobab per 127 crediti (tua serie)",
-        "Acquisto · Matteo Paradisi (Handler, 84, 23 anni) da Cotarica Runners a Donkey Divers (A) per 270 crediti (tua serie)",
-        "Acquisto · Tommaso Semprini Cesari (Cutter, 81, 28 anni) da Cotarica Runners a Canieporci per 207 crediti (tua serie)",
-        "Acquisto · Emanuele Marchetti (Cutter, 81, 17 anni) da 360 Milano a CUS Padova Barbastreji per 291 crediti (tua serie)"
+        "Acquisto · Emiliano Baraldi (Cutter, 84, 26 anni) da One Tribe a CUS Padova Barbastreji per 240 crediti (tua serie)",
+        "Acquisto · Mattia Brini (Handler, 83, 24 anni) da One Tribe a Donkey Divers (A) per 246 crediti (tua serie)",
+        "Acquisto · Pietro Balducci (Cutter, 81, 30 anni) da One Tribe Next Gen a RAMS BLUE per 208 crediti (tua serie)",
+        "Acquisto · Francesco Martini (Handler, 80, 31 anni) da METACARPI a Frasba dal Lac per 108 crediti (tua serie)"
        ]
       },
       "seen": 0,
@@ -29875,422 +29891,427 @@
     "rid": [
      [
       "buy",
-      "Contini Luca",
+      "Lombardi Gabriele D93",
       null,
-      "Cotarica Grandes",
+      "One Tribe",
       "CUS Padova Barbastreji",
-      115,
+      286,
       82,
       null,
-      "f:3fd65986e01c1700"
+      "f:3fd63413e5155c00"
      ],
      [
       "buy",
-      "Cuario Joel",
+      "Bidogia Leonardo",
       null,
-      "Donkey Divers (C)",
+      "NoMad Goose",
       "De’Cavaliers",
-      16,
-      52,
+      18,
+      53,
       null,
-      "f:3fe317b2c2da4240"
+      "f:3fe37c57c57c5740"
      ],
      [
       "buy",
-      "Filipovic Antonio",
+      "Martini Francesco",
       null,
-      "UFO (A)",
+      "Frasba dal Lac",
       "DISCOVER-CUS VERONA (B)",
-      144,
-      73,
+      96,
+      77,
       null,
-      "f:3fe05a1cac083100"
+      "f:3fea53ace8e30900"
      ],
      [
       "buy",
-      "Menduni Giansergio",
+      "Bassi Paolo",
       null,
-      "Disc&Disc",
-      "Brigata Treseizero",
-      25,
-      56,
+      "CUS BERGAMO",
+      "DiscoBolo NewGen",
+      34,
+      60,
       null,
-      "f:3fe80e0b1e228600"
+      "f:3ff06b14c5c73dc0"
      ],
      [
       "buy",
-      "Gialdini Tommaso",
-      null,
-      "UFO (A)",
-      "AUT BeeFree",
-      208,
-      81,
-      null,
-      "f:3fe5e76c8b439580"
-     ],
-     [
-      "buy",
-      "Barbieri Niccolò L67",
+      "Cannillo Marco",
       null,
       "Ultimate Frisbee Fano",
-      "One Tribe U17",
-      29,
-      49,
+      "AUT Hive",
+      14,
+      50,
       null,
-      "f:3fd53171cf6ee280"
+      "f:3fe1dce434a9b0c0"
      ],
      [
       "buy",
-      "Longobardi Simone",
+      "Vlieghe Aaron",
       null,
-      "Canieporci",
+      "One Tribe",
+      "AUT BeeFree",
+      242,
+      82,
+      null,
+      "f:3fe542ffb51a0980"
+     ],
+     [
+      "buy",
+      "Prandi Matteo",
+      null,
+      "One Tribe U20",
+      "One Tribe U17",
+      41,
+      62,
+      null,
+      "f:3ff2a3d70a3d70a0"
+     ],
+     [
+      "buy",
+      "Chelli Jacopo",
+      null,
+      "CUS Padova Barbados",
       "BID ROMA",
-      74,
-      72,
+      66,
+      70,
       null,
-      "f:3fee21f0337e1880"
+      "f:3fe5c61223b19700"
      ]
     ],
     "riep": {
      "BFD La Fotta Defense": [
-      18,
-      19230,
-      416,
-      5000,
-      "Zanni Riccardo|Trombetti Edoardo|Vandelli Giacomo|Bavia Giorgio|Zanni Tommaso|Poltock Joshua|Mancinelli Matteo|Coppi Fabio|Giarrusso Guido|Algisi Gabriele|Cristofolini Tobia|Romano Francisco|Fontana Emanuele W64|Colombo Lorenzo P51|Mancini Nicola V65|Monti Matteo U66|Sala Niccolò T67|Caruso Samuele S68"
+      16,
+      16733,
+      373,
+      4420,
+      "Zanni Riccardo|Trombetti Edoardo|Vandelli Giacomo|Zanni Tommaso|Poltock Joshua|Mancinelli Matteo|Coppi Fabio|Cantu Ivan|Algisi Gabriele|Cristofolini Tobia|Romano Francisco|Fontana Emanuele W64|Mancini Nicola V65|Monti Matteo U66|Sala Niccolò T67|Caruso Samuele S68"
      ],
      "DiscoBolo": [
       20,
-      19406,
-      431,
-      5417,
-      "Bortolotti Giovanni|Nanetti Giacomo|Palombarini Jacopo|Gentilucci Riccardo|Piscaglia Giacomo|Fontana Filippo|Dibetto Rimondini Matteo|Baldassini Matteo|Sanzani Matteo|Vinella Luca|Sironi Matteo|Sironi Lorenzo|Mancini Samuele J57|Bianco Riccardo K26|Villa Alberto L85|Leone Federico I56|Romano Paolo G54|Villa Stefano H23|Monti Jacopo F53|Bianco Cesare G22"
+      18998,
+      450,
+      5314,
+      "Bortolotti Giovanni|Nanetti Giacomo|Palombarini Jacopo|Gialdini Tommaso|Fontana Filippo|Dibetto Rimondini Matteo|Baldassini Matteo|Sanzani Matteo|Vinella Luca|Sironi Matteo|Paterlini Antonio|Sironi Lorenzo|Mancini Samuele J57|Bianco Riccardo K26|Villa Alberto L85|Di Grazia Pablo Lorenzo|Leone Federico I56|Ricci Emanuele I24|Colombo Lorenzo P51|Monti Jacopo F53"
      ],
      "Cotarica Runners": [
       20,
-      20645,
-      400,
-      5583,
-      "Ruscello Samuele|Fabbri Edoardo|Fantini Andrea|Pivi Niccolò|Martelli Michele|Olivieri Michael|Fabbrini Federico|Santarini Gianluca|Ravagli Pietro|Vici Stefano|Sala Tommaso Y76|Monti Federico Z45|Grasso Diego X75|Russo Alberto Y44|Santoro Enrico W74|Caruso Cesare X43|Ferri Davide V73|Costa Alberto W42|Mariani Paolo U72|Sala Emanuele V41"
+      20362,
+      406,
+      5620,
+      "Ruscello Samuele|Fabbri Edoardo|Paradisi Matteo|Fantini Andrea|Bulgarelli Andrea|Pivi Niccolò|Olivieri Michael|Fabbrini Federico|Castellani Francesco|Santarini Gianluca|Ravagli Pietro|Vici Stefano|Sala Tommaso Y76|Monti Federico Z45|Grasso Diego X75|Russo Alberto Y44|Santoro Enrico W74|Costa Alberto W42|Ferri Gabriele D61|Mariani Paolo U72"
      ],
      "One Tribe": [
-      20,
-      20970,
-      416,
-      5529,
-      "Brini Mattia|Zocca Pietro|Baraldi Federico|Davoli Iacopo|Sarais Andrea|Ciciriello Lorenzo|Sangiorgi Andrea|Panariello Stefano|Boni Beniamino|Fogli Federico|Baraldi Emiliano|Bruni Manuel|Vlieghe Aaron|Bianchi Giacomo F59|Ricci Emanuele F91|Coppola Diego C62|Lombardi Gabriele D93|Villa Stefano B63|Fabbri Enrico C94|Fontana Antonio D35"
+      18,
+      17926,
+      388,
+      4916,
+      "Zocca Pietro|Baraldi Federico|Davoli Iacopo|Sarais Andrea|Ciciriello Lorenzo|Sangiorgi Andrea|Panariello Stefano|Boni Beniamino|Montanari Andrea|Casali Niccolò|Galeone Christian|Bruni Manuel|Martelli Michele|Coppola Diego C62|Grasso Elia E34|Villa Stefano B63|Fabbri Enrico C94|Fontana Antonio D35"
      ],
      "Cotarica Grandes": [
-      16,
-      16811,
-      360,
-      4418,
-      "Turci Lorenzo|Festa Giacomo|Puppi Pietro|Mazzola Nicolò|Benzi Arturo|Merlini Nicola|Bellofiore Nicolò|Zavattini Nicolò|Sbrighi Francesco|Pari Alessandro|Diotallevi Stefano|Farruggio Giuseppe|Grasso Niccolò O52|Conti Fabio N53|Vitale Mattia M54|Fontana Davide L55"
+      18,
+      18579,
+      419,
+      4922,
+      "Turci Lorenzo|Festa Giacomo|Puppi Pietro|Mazzola Nicolò|Benzi Arturo|Merlini Nicola|Pompizii Alberto|Bellofiore Nicolò|Zavattini Nicolò|Contini Luca|Sbrighi Francesco|Pari Alessandro|Diotallevi Stefano|Farruggio Giuseppe|Grasso Niccolò O52|Conti Fabio N53|Vitale Mattia M54|Fontana Davide L55"
      ],
      "CUS Padova Barbastreji": [
       20,
-      19144,
-      450,
-      5120,
-      "Spiritigliozzi Alessandro|Palmeri Roberto|Marchi Niccolò|Fumagalli Alessandro|Pavan Stefano|Cazzani Marco|Rampin Simone|Mascetti Fabrizio|Palmeri Davide|Belloni Emilio|Munaretti Riccardo|Mazzo Carlo|Ragusa Marco|Lombardi Lorenzo S86|Fontana Valerio T87|Pellegrini Andrea U88|Conti Andrea V89|Marchetti Emanuele V31|De Luca Tommaso W90|Contini Luca"
+      18763,
+      445,
+      5180,
+      "Spiritigliozzi Alessandro|Palmeri Roberto|Marchi Niccolò|Fumagalli Alessandro|Pavan Stefano|Cazzani Marco|Rampin Simone|Mascetti Fabrizio|Palmeri Davide|Munaretti Riccardo|Mazzo Carlo|Ragusa Marco|Lombardi Lorenzo S86|Fontana Valerio T87|Pellegrini Andrea U88|Bianchi Giacomo F59|Conti Andrea V89|Baraldi Emiliano|De Luca Tommaso W90|Lombardi Gabriele D93"
      ],
      "360 Milano": [
       20,
-      20167,
-      377,
-      5483,
-      "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Zagra Giuseppe Giovanni Paolo|Capelli Alberto|Pellegrini Filippo S34|Romano Tommaso V95|Longo Antonio T33|Bulgarelli Andrea|Castellani Francesco|Greco Simone W94|Serra Emanuele V63|Conti Matteo X93|Ferri Francesco W62|Fabbri Alessandro Y92|Romano Tommaso X61|Vitale Edoardo W30"
+      19258,
+      378,
+      5433,
+      "Guzzi Giacomo|Andreotti Pietro|Piludu Riccardo|De Cristofaro Enea|Negozio Giacomo|Cavaletti Andrea|Alberga Giovanni|Capelli Alberto|Cravotta Irwin|Colombo Alberto T65|Pellegrini Filippo S34|Romano Tommaso V95|Fabbri Alessandro U64|Longo Antonio T33|Greco Simone W94|Bianchi Giulio U32|Conti Matteo X93|Marchetti Emanuele V31|Fabbri Alessandro Y92|Romano Tommaso X61"
      ],
      "BFD Redbulls": [
       20,
-      17982,
-      416,
-      5114,
-      "Rossi Leonardo|Mirella Manuel|Ghelli Mattia|Malaguti Nicolo'|Mirella Diego|Marchesini Riccardo|Giacanelli Ulisse|Caccese Alessio|Beghelli Andrea|Bortolai Simone|Cecchini Francesco|Cassanelli Alberto|Romano Francesco Z43|Pellegrini Fabio Y74|Martinelli Antonio A44|Giordano Andrea Z75|Esposito Paolo B45|Moretti Luca A76|Leone Niccolò C46|Greco Andrea B77"
+      17874,
+      423,
+      5157,
+      "Rossi Leonardo|Mirella Manuel|Monti Riccardo|Ghelli Mattia|Malaguti Nicolo'|Mirella Diego|Marchesini Riccardo|Giacanelli Ulisse|Caccese Alessio|Beghelli Andrea|Cecchini Francesco|Cassanelli Alberto|Romano Francesco Z43|Pellegrini Fabio Y74|Fogli Federico|Martinelli Antonio A44|Esposito Paolo B45|Moretti Luca A76|Leone Niccolò C46|Greco Andrea B77"
      ],
      "UFO (A)": [
-      18,
-      15601,
-      359,
-      4675,
-      "Benedetti Marco|Battisti Cristiano|Martini Loris|Cocci Dario|Bolzonello Luca|Corradini Michele|Degasperi Gianluca|Grasso Federico L97|Giordano Jacopo M38|Marino Gabriele N69|Rossi Edoardo K98|Vitale Giulio L39|Mancini Cesare M70|Balducci Pietro|Rossi Raffaele J99|Santoro Edoardo K40|Costa Leonardo I10|De Luca Niccolò H11"
+      20,
+      18551,
+      398,
+      5193,
+      "Benedetti Marco|Battisti Cristiano|Martini Loris|Filipovic Antonio|Cocci Dario|Bolzonello Luca|Corradini Michele|Milano Luca|Degasperi Gianluca|Grasso Federico L97|Giordano Jacopo M38|Marino Gabriele N69|Rossi Edoardo K98|Vitale Giulio L39|Mancini Cesare M70|Rossi Raffaele J99|Santoro Edoardo K40|Lombardi Elia K72|De Luca Niccolò H11|Greco Gabriele I42"
      ],
      "One Tribe Next Gen": [
       20,
-      18770,
-      347,
-      5478,
-      "Valentini Tommaso|Mascagni Giulio|Crespi Federico|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Sorrentino Nicola|Benassi Enrico|Quaranta Marco|Andreoli Samuele|Moretti Francesco A38|Santoro Nicola B69|Mariani Pietro C10|Conti Alessandro Z39|Barbieri Simone A70|Fontana Federico Z71|Romano Francesco X41|Ferri Gabriele D61|Pellegrini Valerio X73|Ferrari Riccardo Y14"
+      17695,
+      351,
+      5349,
+      "Casali Jacopo|Mascagni Giulio|Crespi Federico|Boschi Marco|Mainardi Leonardo|Renzi Jacopo|Morandi Leonardo|Reani Martino|Sorrentino Nicola|Violi Lorenzo|Benassi Enrico|Quaranta Marco|Andreoli Samuele|Moretti Francesco A38|Santoro Nicola B69|Mariani Pietro C10|Barbieri Simone A70|Martinelli Nicola Y40|Romano Francesco X41|Ferrari Riccardo Y14"
      ],
      "RAMS BLUE": [
       20,
-      17833,
-      372,
-      5176,
-      "Ganzerli Pietro|Caselli Pietro|Guidetti Alberto|Fiorentini Francesco|Varini Mattia|Trombini Tommaso|Gallo Valerio I16|Martinelli Pietro H75|Villa Leonardo G44|Marino Alberto J15|Sala Nicola I74|Barbieri Emanuele H43|Caruso Samuele K14|Mariani Matteo J73|Marchetti Davide L13|Romano Federico K72|Mancini Carlo J41|Russo Matteo M12|Romano Cesare L71|Caruso Michele K40"
+      18953,
+      422,
+      5242,
+      "Ganzerli Pietro|Caselli Pietro|Guidetti Alberto|Ricci Andrea|Fiorentini Francesco|Levizzani Valerio|Malaguti Davide|Costanzini Michele|Gallo Valerio I16|Villa Leonardo G44|Marino Alberto J15|Sala Nicola I74|Barbieri Emanuele H43|Mariani Matteo J73|Ricci Emanuele F91|Marchetti Davide L13|Balducci Pietro|Russo Matteo M12|Romano Cesare L71|Caruso Michele K40"
      ],
      "Donkey Divers (A)": [
       20,
-      18856,
+      19635,
       392,
-      5232,
-      "Micko Jakub|Mariani Gabriele|Matraxia Ethan|Mainardi Valerio|Lipari Filippo|Chioldin Tommaso|De Capitani Di Vimercate Federico|Rigoni Luca|Barbieri Tommaso Q56|Rinaldi Giulio R87|Romano Filippo S28|Longo Elia Q88|Conti Michele R29|Serra Cesare O58|Lombardi Jacopo P89|Caruso Emanuele N59|Giordano Pietro O90|Paradisi Matteo|Greco Marco M60|Pellegrini Antonio N91"
+      5318,
+      "Micko Jakub|Mariani Gabriele|Matraxia Ethan|Mainardi Valerio|Lipari Filippo|Chioldin Tommaso|De Capitani Di Vimercate Federico|Rigoni Luca|Barbieri Tommaso Q56|Rinaldi Giulio R87|Mancini Samuele P57|Longo Elia Q88|Conti Michele R29|Serra Cesare O58|Lombardi Jacopo P89|Caruso Emanuele N59|Giordano Pietro O90|Brini Mattia|Greco Marco M60|Pellegrini Antonio N91"
      ],
      "METACARPI": [
       20,
-      17401,
-      415,
-      5082,
-      "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Bega Lorenzo|Albanese Paolo|Ghisi Leonardo|Verri Tommaso|Bega Alessio|Balduino Jacopo|Lombardi Samuele Z47|Marino Giulio W76|Pellegrini Niccolò V77|Caruso Michele W18|Pompizii Alberto|Marino Carlo U78|Costanzini Michele|Sala Daniele T79"
+      17275,
+      404,
+      5017,
+      "Forghieri Riccardo|Bassoli Samuele|Forghieri Mattia|De Finis Giuseppe|Panizza Daniele|Spigato Giovanni|Borrelli Samuele|Albanese Paolo|Massanova Antonio|Ghisi Leonardo|Battaglia Massimiliano|Verri Tommaso|Bega Alessio|Russo Fabio X75|Lombardi Samuele Z47|Marino Giulio W76|Caruso Michele W18|Marino Carlo U78|Sala Daniele T79|Sala Antonio V51"
      ],
      "AUT BeeFree": [
       20,
-      17528,
-      484,
-      4946,
-      "Grazzini Michele|Predelli Davide|Vagliviello Massimo|Bardelli Giovanni|Bolotaolo Genrick Jones|Beltramo Matteo|Magagnotti Simone|De Nicola Alfredo|Viaro Andrea|Schubert Emanuele|Polimeni Francesco Alberto|Consani Tommaso|De Luca Francesco J59|Dellavedova Marco|Santoro Nicola K58|Colombo Alberto T65|De Luca Alberto L57|Villa Giovanni M56|Valentini Giovanni|Gialdini Tommaso"
+      18061,
+      472,
+      5000,
+      "Grazzini Michele|Predelli Davide|Vagliviello Massimo|Bardelli Giovanni|Bolotaolo Genrick Jones|Beltramo Matteo|Magagnotti Simone|De Nicola Alfredo|Viaro Andrea|Schubert Emanuele|Polimeni Francesco Alberto|De Luca Francesco J59|Dellavedova Marco|Santoro Nicola K58|Piscaglia Giacomo|De Luca Alberto L57|Bavia Giorgio|Villa Giovanni M56|Costa Jacopo N55|Vlieghe Aaron"
      ],
      "BFD Zero51": [
-      19,
-      15486,
-      483,
-      4358,
-      "D'arpino Simone|Morri Davide|Ramini Davide|Hu Lizheng|Prodi Giacomo|Harwood Vincent|Gnudi Michele|Mariotti Emanuele|Gilli Giacomo|Giunchi Roberto|Tamis Atarberk|Ricci Diego R63|Tabacelea Costantino Roberto|Serra Giacomo S64|Ferri Luca T65|Paroli Leonardo|Barbieri Antonio U66|Santoro Valerio U84|Giordano Samuele V67"
+      18,
+      15235,
+      443,
+      4208,
+      "D'arpino Simone|Ramini Davide|Hu Lizheng|Prodi Giacomo|Coppi Luca|Harwood Vincent|Gnudi Michele|Mariotti Emanuele|Rocco Pietro|Gilli Giacomo|Giunchi Roberto|Tamis Atarberk|Ricci Diego R63|Tabacelea Costantino Roberto|Serra Giacomo S64|Ferri Luca T65|Barbieri Antonio U66|Giordano Samuele V67"
      ],
      "Canieporci": [
-      19,
-      16174,
-      411,
-      4537,
-      "Sorgente Rocco|Sgubbi Stefano|Quartieri Fabio|Quartieri Mirco|Dal Pozzo Filippo|Grandi Matteo|Campagnoni Michele|Merlini Francesco|Ciccone Michele|Farina Tommaso|Grazioso Alessandro|Grassi Matteo Semir|Valentini Andrea|Gallo Giovanni J59|Ricci Mattia N43|Santoro Giulio I60|Longo Lorenzo H61|Semprini Cesari Tommaso|Gallo Alessandro G62"
+      20,
+      17751,
+      451,
+      4688,
+      "Sorgente Rocco|Sgubbi Stefano|Quartieri Fabio|Quartieri Mirco|Longobardi Simone|Dal Pozzo Filippo|Grandi Matteo|Campagnoni Michele|Merlini Francesco|Compatangelo Andrea|Cicognani Fuad|Ciccone Michele|Farina Tommaso|Grazioso Alessandro|Grassi Matteo Semir|Valentini Andrea|Gallo Giovanni J59|Santoro Giulio I60|Longo Lorenzo H61|Gallo Alessandro G62"
      ],
      "Frisbaobab": [
       20,
-      16866,
-      481,
-      4772,
-      "Mcgraw Taylor|Tedesco Davide|Pajola Jacopo|Bolcato Fabio|Giacomello Marco|Pesavento Mattia|Peronato Pietro|Conti Gabriele F61|Barbieri Antonio G30|Bobinec Jan|Di Grazia Pablo Lorenzo|Coppola Francesco E60|Leone Pietro F29|Martini Francesco|Chelli Jacopo|Bianco Niccolò D59|Greco Paolo E28|Girotto Alberto|Martinelli Simone C58|Marino Diego D27"
+      16728,
+      444,
+      4770,
+      "Mcgraw Taylor|Tedesco Davide|Bolcato Fabio|Giacomello Marco|Geremia Luigi|Pesavento Mattia|Bedin Luca|Peronato Pietro|Conti Gabriele F61|Barbieri Antonio G30|Bobinec Jan|Coppola Francesco E60|Leone Pietro F29|Gentilucci Riccardo|Longo Diego E92|Caruso Cesare X43|Bianco Niccolò D59|Greco Paolo E28|Martinelli Simone C58|Marino Diego D27"
      ],
      "KISS - Ultimate Cremona": [
       20,
-      16575,
-      427,
-      4659,
-      "Conti Carlo|Marcotti Giacomo|Manta Federico|Zuzi Jacopo|Mazza Riccardo|Ruggeri Davide|Mbokop Franck Leonel|Zanoni Tommaso|Ferranti Tommaso|Sala Matteo O50|Pellegrini Niccolò P19|Vezzoli Marco|Lombardi Tommaso N49|Grasso Stefano O18|Lombardi Andrea M48|Ricci Raffaele N17|Geremia Luigi|Rocco Pietro|Martinelli Emanuele K46|Colombo Enrico L15"
+      15869,
+      411,
+      4587,
+      "Conti Carlo|Marcotti Giacomo|Manta Federico|Zuzi Jacopo|Mazza Riccardo|Ruggeri Davide|Mbokop Franck Leonel|Zanoni Tommaso|Buffa Mattia|Sala Matteo O50|Pellegrini Niccolò P19|Vezzoli Marco|Lombardi Tommaso N49|Grasso Stefano O18|Lombardi Andrea M48|Ricci Raffaele N17|De Luca Cesare L47|Bianco Tommaso M16|Martinelli Emanuele K46|Colombo Enrico L15"
      ],
      "Frasba dal Lac": [
-      20,
-      15878,
-      394,
-      4615,
-      "Tonelli Martino|Iacono Andrea|De Salvo Filippo|Venzi Gabriele Mauro|Faverio Federico|Botta Davide|Maccagnan Elia|Russo Mattia M12|Lombardi Michele L71|Moretti Giovanni O42|Esposito Fabio N11|Gallo Raffaele M70|Sanguin Francesco|Russo Fabio X75|Mancini Raffaele P41|Leone Simone O10|Mariani Federico N69|Gallo Giovanni Q40|Leone Francesco P99|Russo Niccolò Q98"
+      19,
+      15233,
+      353,
+      4505,
+      "Scribanti Ruben|Tonelli Martino|Iacono Andrea|De Salvo Filippo|Venzi Gabriele Mauro|Faverio Federico|Ricci Mattia N43|Russo Mattia M12|Lombardi Michele L71|Moretti Giovanni O42|Esposito Fabio N11|Gallo Raffaele M70|Mancini Raffaele P41|Leone Simone O10|Mariani Federico N69|Gallo Giovanni Q40|Leone Francesco P99|Colombo Federico R39|Russo Niccolò Q98"
      ],
      "DISCOVER-CUS VERONA (B)": [
       20,
-      16141,
-      404,
-      4707,
-      "Perazzoli Gabriele|Bolognani Lorenzo|Framba Davide|Parisi Marco|Caneo Filippo|Serra Diego A44|Rinaldi Pietro Z75|Barbieri Samuele Y16|Barbieri Antonio B45|Santoro Marco A76|Russo Simone Z17|Coppola Nicola B77|Giordano Elia A18|Rossi Edoardo D47|Bianchi Antonio C78|Boschi Marco|Moretti Emanuele E48|Bruno Valerio D79|Ricci Tommaso C20|Filipovic Antonio"
+      16127,
+      410,
+      4729,
+      "Perazzoli Gabriele|Bolognani Lorenzo|Valentini Giovanni|Framba Davide|Parisi Marco|Caneo Filippo|Serra Diego A44|Rinaldi Pietro Z75|Barbieri Samuele Y16|Santoro Marco A76|Russo Simone Z17|Coppola Nicola B77|Giordano Elia A18|Rossi Edoardo D47|Bianchi Antonio C78|Romano Tommaso B19|Romano Federico K72|Moretti Emanuele E48|Bruno Valerio D79|Martini Francesco"
      ],
      "VOLADORA": [
       20,
-      15380,
-      442,
-      4461,
-      "Galloni Gianpietro|Rossi Ermolani Gabriele|Zanoletti Tommaso|Gori Jacopo|Comelli Rajesh|Pickthall Federico|Borrini Andrea|Testa Davide|Roncaglia Pietro|Ceresini Marcello|Marino Mattia S12|Rossi Enrico T43|Coppola Diego Q72|Romano Enrico R13|Bianchi Luca S44|De Luca Matteo P73|Bruno Michele O74|Bruno Davide P15|Monti Riccardo|Russo Carlo O16"
+      15119,
+      428,
+      4403,
+      "Galloni Gianpietro|Rossi Ermolani Gabriele|Zanoletti Tommaso|Gori Jacopo|Cortesi Tommaso|Comelli Rajesh|Pickthall Federico|Testa Davide|Ceresini Marcello|Marino Mattia S12|Coppola Diego Q72|Romano Enrico R13|Bianchi Luca S44|De Luca Matteo P73|Rossi Lorenzo Q14|Gallo Jacopo R45|Bruno Michele O74|Villa Lorenzo N75|Russo Carlo O16|Sala Federico P47"
      ],
      "Cotarica J": [
       20,
-      15190,
-      369,
-      4581,
-      "Nanni Simone|Coccia Filippo|Sparacino Giacomo|Brambati Elia|Ridolfi Simone|Pederboni Luca|Valentini Cesare|Ruberto Giacomo|Benassi Giovanni|Genghini Giacomo|Brambati Stefano|Moretti Simone E86|Lombardi Samuele F55|Moretti Francesco D85|Ferrari Michele E54|Isola Matteo|Martinelli Diego C84|Marchetti Tommaso B83|Rossi Riccardo C52|Ferri Simone D21"
+      15131,
+      376,
+      4595,
+      "Nanni Simone|Coccia Filippo|Sparacino Giacomo|Brambati Elia|Ridolfi Simone|Pederboni Luca|Valentini Cesare|Ruberto Giacomo|Benassi Giovanni|Genghini Giacomo|Suksriden Theeramet Ismainn|Moretti Simone E86|Lombardi Samuele F55|Moretti Francesco D85|Ferrari Michele E54|Consani Tommaso|Pajola Jacopo|Rossi Enrico T43|Marchetti Tommaso B83|Rossi Riccardo C52"
      ],
      "DiscoBolo Rookies": [
       20,
-      14245,
-      438,
-      4238,
-      "Isacco Leonardo|Perini Marco|Boriani Federico|Kehl Gabriel|Panza Camillo|Vergnana Federico|Crespi Riccardo|Federici Tommaso|Marchi Luca|Poli Giacomo|Leprotti Davide|Ventura Fabrizio|Ferraresi Ruben|Gallo Paolo J49|Grasso Valerio I48|Assirelli Riccardo|Lombardi Alessandro H47|Cenacchi Edoardo|Pellegrini Niccolò G46|Russo Luca F45"
+      14503,
+      440,
+      4189,
+      "Isacco Leonardo|Perini Marco|Boriani Federico|Kehl Gabriel|Ottavi Tommaso|Panza Camillo|Vergnana Federico|Crespi Riccardo|Federici Tommaso|Marchi Luca|Poli Giacomo|Leprotti Davide|Piretti Emanuele|Ventura Fabrizio|Ferraresi Ruben|Gallo Paolo J49|Grasso Valerio I48|Lombardi Alessandro H47|Pellegrini Niccolò G46|Russo Luca F45"
      ],
      "CUS BERGAMO": [
-      20,
-      13568,
-      423,
-      4135,
-      "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Rota Davide|Franzoni Luca|Boscali Alessandro|Siviglia Alessandro Pasquale|Nani Giancarlo|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Gasparini Marco|Ferri Leonardo P23|Ferri Gabriele Q82|Longo Riccardo O22|Longo Davide P81|Monti Matteo N21|Santoro Luca O80|Leone Enrico N79|Bruno Giulio L19"
+      19,
+      13638,
+      420,
+      4023,
+      "Malpicci Andrea|Tacchi Enrico|Ceriani Mitia|Rota Davide|Franzoni Luca|Boscali Alessandro|Siviglia Alessandro Pasquale|Valentini Carlo|Suardi Raffaele|Zappa Enrico|Ferri Leonardo P23|Ferri Gabriele Q82|Longo Riccardo O22|Longo Davide P81|Monti Matteo N21|Santoro Luca O80|Caruso Jacopo M20|Assirelli Riccardo|Toscani Niccolò"
      ],
      "Disc&Disc": [
-      16,
-      11435,
-      401,
-      3382,
-      "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Miscioscia Pietro|Cannillo Marco|Santoro Andrea|Monti Cesare B61|Sala Davide C62|Fabbri Alberto D63|Costa Fabio C94|Leonardi Andrea|Lombardi Gabriele E64|Rizzo Jacopo|Marchetti Gabriele F65"
+      15,
+      10528,
+      337,
+      3155,
+      "Grosso Simone|Altobello Giulio|Bandini Marco|Tandoi Daniele|Olivieri Antonio|Oliva Federico|Santoro Andrea|Monti Cesare B61|Sala Davide C62|Fabbri Alberto D63|Costa Fabio C94|Lombardi Gabriele E64|Santoro Paolo D95|Salvan Antonio|Marchetti Gabriele F65"
      ],
      "BFD NextGen": [
       20,
-      14568,
-      385,
-      4415,
-      "Benassi Gabriele|Ventura Matteo|Colonna Simone|Sorrentino Federico|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rinaldi Nicola A34|Ricci Michele B35|Santoro Edoardo C36|Coppi Luca|Marabini Riccardo|Serra Michele D37|Rinaldi Pietro E38"
+      14340,
+      368,
+      4376,
+      "Benassi Gabriele|Ventura Matteo|Colonna Simone|Cappi Lorenzo|Rossi Jacopo|Salomone Francesco|Zappa Luca|Benassi Pietro|Napodano Simone|Bonetti Valerio|Bellucci Davide|Cristiani Stefano|Benghi Elena|Rizzi Fabio|Bonetti Andrea|Rinaldi Nicola A34|Ricci Michele B35|Santoro Edoardo C36|Serra Michele D37|Rinaldi Pietro E38"
      ],
      "One Tribe U20": [
-      20,
-      14575,
-      390,
-      4277,
-      "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Rinaldi Federico|Brambati Daniele|Sandri Daniele|Carboni Giovanni|Renzi Tommaso|Medri Alberto|Monti Diego G80|Fontana Michele F81|Greco Nicola E82|Levizzani Valerio|Ferrari Federico D83|Bedin Luca|Grasso Valerio C84"
+      19,
+      13194,
+      347,
+      4086,
+      "Benassi Andrea|Amerighi Andrea|Moroni Alberto|Vimercati Diego|Mainardi Michele|Macri Emanuele|Benassi Mattia|Brambati Daniele|Sandri Daniele|Carboni Giovanni|Parisini Riccardo|Renzi Tommaso|Angelini Giacomo|Monti Diego G80|Fontana Michele F81|Greco Nicola E82|Ferrari Federico D83|Rizzo Jacopo|Grasso Valerio C84"
      ],
      "CUS Padova Barbados": [
-      20,
-      14913,
+      19,
+      13834,
       405,
-      4427,
-      "Rovoletto Davide|Prins Daniel|Trivellato Alessandro|Pellizzari Giulio|Hu Alessandro|Von Wnuck Daniel|Garro Alcantara Marcelo Alessandro|De Luca Paolo P79|Fontana Fabio R51|Giordano Davide O80|Greco Filippo P21|Caruso Gabriele Q52|Costa Diego N81|Monti Edoardo O22|Esposito Giovanni P53|Colombo Paolo M82|Rossi Niccolò N23|Marino Nicola O54|Rossi Tommaso L83|Rinaldi Alessandro M24"
+      4184,
+      "Rovoletto Davide|Prins Daniel|Trivellato Alessandro|Pellizzari Giulio|Hu Alessandro|Von Wnuck Daniel|Garro Alcantara Marcelo Alessandro|Sanguin Francesco|De Luca Paolo P79|Fontana Fabio R51|Giordano Davide O80|Greco Filippo P21|Caruso Gabriele Q52|Borrini Andrea|Costa Diego N81|Colombo Paolo M82|Rossi Niccolò N23|Rossi Tommaso L83|De Luca Giovanni N55"
      ],
      "BID ROMA": [
       20,
-      14764,
-      417,
-      4285,
-      "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Donini Giacomo|Bianchi Daniele V53|Barbieri Francesco T25|Bianco Edoardo W54|Greco Mattia V85|Gallo Daniele U26|Conti Nicola X55|Esposito Jacopo W86|Marino Mattia V27|Romano Daniele Y56|Martinelli Luca X87|Colombo Jacopo W28|Monti Raffaele Z57|Martinelli Andrea Y88|Longobardi Simone"
+      14830,
+      430,
+      4184,
+      "Liscai Dario|Rapposelli Emanuele|Paesano Emanuele|Ranuschio Marco|Taddia Edoardo|Bianchi Daniele V53|Barbieri Francesco T25|Leonardi Andrea|Greco Mattia V85|Gallo Daniele U26|Conti Nicola X55|Esposito Jacopo W86|Marino Mattia V27|Romano Daniele Y56|Martinelli Luca X87|Colombo Jacopo W28|Monti Raffaele Z57|Martinelli Andrea Y88|Rinaldi Matteo X29|Chelli Jacopo"
      ],
      "Ultimate Frisbee Fano": [
-      18,
-      10256,
-      349,
-      3234,
-      "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Oliva Enrico|Vitale Luca K66|Bassi Paolo|Marchetti Cesare M68|Sala Luca N69|Fontana Nicola O70"
+      19,
+      10168,
+      364,
+      3404,
+      "Baronciani Andrea|Mariani Tommaso|Boschi Gabriele|Bonifazi Matteo|Fiordarancio Davide|Patregnani Giovanni|Olivieri Niccolò|Angelini Antonio|Roberto Andrea|Testa Jacopo|Quaranta Leonardo|Morandi Francesco|Meloni Nicola|Baronciani Filippo|Vitale Luca K66|Barbieri Niccolò L67|Marchetti Cesare M68|Sala Luca N69|Fontana Nicola O70"
      ],
      "CUS Padova Barbafighto": [
       20,
-      11958,
-      362,
-      3758,
-      "Renzi Giacomo|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Carboni Stefano|Lazzarin Gabriele|Fabbri Mattia U18|Marino Elia V49|Fontana Antonio W80|Greco Gabriele T19|Prandi Matteo|Martinelli Tommaso S20|Gallo Mattia T51|Bianco Mattia R21|Giordano Cesare S52|Lombardi Giovanni Q22|Rossi Marco R53|Esposito Giacomo S84"
+      11730,
+      375,
+      3745,
+      "Buso Davide|Zanon Pietro|Roman Vazquez Gael|Tridello Pietro|Fusetti Alberto|Basso Beniamino|Fusari Gioele|Tassinato Mattia|Scarso Daniele|Lazzarin Gabriele|Fabbri Mattia U18|Marino Elia V49|Fontana Antonio W80|Bianco Edoardo W54|Bianco Mattia R21|Giordano Cesare S52|Cuario Joel|Lombardi Giovanni Q22|Rossi Marco R53|Esposito Giacomo S84"
      ],
      "One Tribe U17": [
       20,
-      10630,
-      343,
-      3513,
-      "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Capelli Francesco|Testa Francesco|Brambati Fabio|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Macri Enrico|Gallo Nicola I54|Serra Nicola H53|Dominutti Giulio|Ricci Enrico G52|Romano Simone F51|Monti Filippo E50|Barbieri Niccolò L67"
+      11501,
+      369,
+      3662,
+      "Brambati Gabriele|Valentini Francesco|Benassi Alessandro|Carboni Gabriele|Gori Enrico|Sanna Alberto|Testa Leonardo|Olivieri Diego|Capelli Francesco|Morandi Jacopo|Volta Riccardo|Olivieri Matteo|Gallo Nicola I54|Serra Nicola H53|Donato Matteo|Ricci Enrico G52|Menduni Giansergio|Romano Simone F51|Monti Filippo E50|Prandi Matteo"
      ],
      "Grem": [
       20,
-      10179,
-      559,
-      2890,
-      "Caroli Stefano|Mastellari Alex|Munari Gian Marco|Manfroni Stefano|Spaccapanico Proietti Giada|Savioli Nicolo|Nanni Enrico|Berto Francesco|Antonini Stefano|Gobbi Angelica|Fabbri Alberto C88|Pellegrini Mattia D29|Longo Lorenzo B89|Leone Nicola C30|Mancini Francesco A90|Passaglia Fabrizio|Serra Daniele Z91|Notaro Stefano|Esposito Giulio Y92|Monti Lorenzo Z33"
+      9692,
+      489,
+      3139,
+      "Caroli Stefano|Mastellari Alex|Manfroni Stefano|Foschi Roi|Savioli Nicolo|Nanni Enrico|Gobbi Angelica|Ceccaroni Valentina|Fabbri Alberto C88|Pellegrini Mattia D29|Longo Lorenzo B89|Leone Nicola C30|Mancini Francesco A90|Zinetti Vincenzo|Morandi Edoardo|Serra Daniele Z91|Mariani Paolo A32|Amelotti Federico|Esposito Giulio Y92|Monti Lorenzo Z33"
      ],
      "ExtraFut": [
       20,
-      10490,
-      535,
-      3107,
-      "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Ribaudo Silvia|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Battaggia Michele|Tomaello Andrea|Codato Gianluca|Conte Andrea|Pellegrini Fabio P89|Rocco Federico|Villa Nicola O90|Bruno Carlo N91|Germondari Davide|Ferri Riccardo M92"
+      10721,
+      558,
+      3195,
+      "Liana Samuele|La China Pablo|Benozzi Federico|Diciolla Valerio|Logi Luca|Soldati Emiliano|Ribaudo Silvia|Cernigliaro Francesco|Tagliapietra Simone|Bottari Bruno|Tomaello Andrea|Codato Gianluca|Conte Andrea|Pellegrini Fabio P89|Villa Nicola O90|Bruno Carlo N91|Germondari Davide|Gawish Ahmed|Di Vietro Enrico|Testa Francesco"
      ],
      "NoMad Goose": [
-      17,
-      9357,
-      442,
-      2679,
-      "Bidogia Leonardo|De Vecchi Giacomo|Cortesi Jossy|Rossi Francesco|Montella Ivan|Moroni Filippo|Salvador Elisabetta|Marson Sara|Bertoldero Anna|Finotto Gloria|Bianco Leonardo H13|Ben Grotheer|Coppola Alessandro G12|Ricci Filippo F11|Moretti Raffaele E10|Zinetti Vincenzo|Sala Francesco D99"
+      15,
+      7470,
+      366,
+      2387,
+      "De Vecchi Giacomo|Cortesi Jossy|Rossi Francesco|Montella Ivan|Moroni Filippo|Salvador Elisabetta|Rocco Federico|Marson Sara|Finotto Gloria|Bianco Leonardo H13|Ben Grotheer|Coppola Alessandro G12|Ricci Filippo F11|Moretti Raffaele E10|Sala Francesco D99"
      ],
      "DiscoBolo NewGen": [
       20,
-      10975,
-      375,
-      3471,
-      "Annunziata Marcello|Brambati Samuele|Quaranta Fabio|Barducci Matteo|Ugali Francesco|Flamini Francesco|Somaruga Sebastian|Capelli Daniele|Catacchini Lorenzo|Amelotti Federico|Ricci Elia J73|Ferri Gabriele I42|Ricci Jacopo K72|Villa Francesco L71|Villa Stefano K40|Caruso Antonio M70|Russo Jacopo L39|Ricci Edoardo K98|Colombo Antonio N69|Marino Tommaso M38"
+      11560,
+      391,
+      3437,
+      "Annunziata Marcello|Brambati Samuele|Quaranta Fabio|Barducci Matteo|Gardini Luca|Ugali Francesco|Somaruga Sebastian|Capelli Daniele|Ricci Elia J73|Ferri Gabriele I42|Ricci Jacopo K72|Cafiero Salvatore Andrea|Villa Francesco L71|Villa Stefano K40|Caruso Antonio M70|Russo Jacopo L39|Ricci Edoardo K98|Colombo Antonio N69|Costa Giovanni L97|Bassi Paolo"
      ],
      "Discover CUS Verona (C)": [
-      19,
-      9617,
-      494,
-      2866,
-      "Cevoli Gianmarco|Perini Elena|Pertile Gianmarco|Liboni Andrea|Napier Matthew|Rossi Gabriele|Dalla Quercia Carlo|Pari Morgan|Scanzi Francesca|Alianiello Alessandro|Placchi Lucia|De Caro Silvia|Masocco Francesca|Marino Luca M42|Cabassa Luca|Mariani Riccardo N41|Ricci Mattia O40|Serra Fabio P39|Conti Federico Q38"
+      20,
+      10077,
+      527,
+      3016,
+      "Cevoli Gianmarco|Perini Elena|Pertile Gianmarco|Liboni Andrea|Napier Matthew|Rossi Gabriele|Dalla Quercia Carlo|Pari Morgan|Scanzi Francesca|Alianiello Alessandro|Placchi Lucia|De Caro Silvia|Masocco Francesca|Marino Luca M42|Cabassa Luca|Mariani Riccardo N41|Bertoldero Anna|Ricci Mattia O40|Serra Fabio P39|Conti Federico Q38"
      ],
      "Brigata Treseizero": [
       20,
-      11307,
-      390,
-      3439,
-      "Brugnoli Pietro|Valentini Marco|Benassi Samuele|Farah Mohamed|Benassi Raffaele|Valentini Michele|Bersanetti Andrea|Gori Giacomo|Ventura Diego|Spagnol Riccardo|Bianchi Francesco M12|Costa Stefano L43|Donato Matteo|Russo Tommaso N13|Martinelli Leonardo M44|Colombo Luca O14|Romano Giovanni N45|Marchetti Mattia P15|Sala Samuele O46|Menduni Giansergio"
+      10770,
+      377,
+      3369,
+      "Brugnoli Pietro|Valentini Marco|Benassi Samuele|Farah Mohamed|Benassi Raffaele|Valentini Michele|Bersanetti Andrea|Notaro Stefano|Predelli Michele|Gori Giacomo|Spagnol Riccardo|Bianchi Francesco M12|Costa Stefano L43|Miscioscia Pietro|Russo Tommaso N13|Martinelli Leonardo M44|Colombo Luca O14|Romano Giovanni N45|Marchetti Mattia P15|Sala Samuele O46"
      ],
      "Donkey Divers (C)": [
-      19,
-      10138,
-      387,
-      3229,
-      "Benassi Luca|Maccalli Marco|Olivieri Francesco|Gori Riccardo|Zappa Marco|Gawish Ahmed|Amata Gabriele|Boschi Luca|Renzi Paolo|Morandi Edoardo|Giordano Davide A38|Bianco Luca B97|Lombardi Diego Z37|Ricci Federico A96|Russo Andrea Y36|Nannetti Alexio|Villa Emanuele X35|De Luca Tommaso W34|Lombardi Jacopo X93"
+      20,
+      10681,
+      383,
+      3552,
+      "Benassi Luca|Maccalli Marco|Olivieri Francesco|Gori Riccardo|Zappa Marco|Testa Marco|Renzi Paolo|Ciccone Raffaele|Renzi Valerio|Giordano Davide A38|Bianco Luca B97|Lombardi Diego Z37|Ricci Federico A96|Russo Andrea Y36|Rinaldi Mattia Z95|Villa Emanuele X35|Serra Enrico Y94|Sergio Dario Domenico|De Luca Tommaso W34|Lombardi Jacopo X93"
      ],
      "UFO (C)": [
       20,
-      10640,
-      420,
-      3330,
-      "Gasperi Davide|Gruber David|Gasparini Niccolò|Degasperi Tommaso|Zappa Francesco|Rizzi Davide|Boschi Federico|Boscarato Andrea|Carlin Federico|Piccinini Tommaso|Andreoli Francesco|Moretti Luca W40|Iuliano Nando|Marchetti Cesare U10|Romano Pietro V41|Colombo Davide T11|Serra Tommaso U42|Mancini Mattia T43|Ricci Cesare R13|Moretti Riccardo S44"
+      10527,
+      416,
+      3335,
+      "Gasperi Davide|Gruber David|Gasparini Niccolò|Degasperi Tommaso|Zappa Francesco|Rizzi Davide|Boscarato Andrea|Carlin Federico|Piccinini Tommaso|Andreoli Francesco|Fabbri Edoardo V99|Moretti Luca W40|Iuliano Nando|Marchetti Cesare U10|Romano Pietro V41|Colombo Davide T11|Ferrari Tommaso S12|Mancini Mattia T43|Ricci Cesare R13|Moretti Riccardo S44"
      ],
      "AUT Hive": [
       20,
-      10866,
-      430,
-      3219,
-      "Ramonda Federico|Zampa Edoardo|Apolloni Matteo|Gobetti Nicola|Losano Federico|Caiffa Alessandro|Zovatto Francesco|Tedeschi Cristian|Nwainokpor Gabrail Chukwufumnaya|Losana Ottavio|Coppola Simone V77|Mariani Simone U46|Bianchi Luca W76|Serra Emanuele V45|Lobaccaro Giuseppe|Grasso Pietro X75|Martinelli Francesco W44|Mancini Diego Y74|Marino Andrea X43|Meloni Nicola"
+      10346,
+      442,
+      3098,
+      "Ramonda Federico|Zampa Edoardo|Apolloni Matteo|Mannucci Giovanni|Biglino Riccardo|Gobetti Nicola|Losano Federico|Gianre Andrea|Zovatto Francesco|Tedeschi Cristian|Pisu Matteo|Nwainokpor Gabrail Chukwufumnaya|Losana Ottavio|Coppola Simone V77|Mariani Simone U46|Serra Emanuele V45|Mancini Diego Y74|Marino Andrea X43|Grasso Pietro Y42|Cannillo Marco"
      ],
      "De’Cavaliers": [
       20,
-      10592,
-      478,
-      3106,
-      "Jurissevich Alberto|Cafiero Salvatore Andrea|Dué Samuele|Buzzega Giovanni|Cancellotti Filippo|Spina Federica|Sagliocco Massimo|Vinotto Chiara|Costa Edoardo Z35|Coppola Federico Y66|Testa Leonardo|Serra Michele A36|Rossi Giulio Z67|Barbieri Alberto Y98|Sala Matteo B37|Costa Michele A68|Colombo Leonardo C38|Santoro Federico D39|Caruso Niccolò C70|Cuario Joel"
+      10972,
+      414,
+      3328,
+      "Jurissevich Alberto|Dué Samuele|Buzzega Giovanni|Cancellotti Filippo|Vinotto Chiara|Costa Edoardo Z35|Coppola Federico Y66|Esposito Nicola X97|Macri Enrico|Serra Michele A36|Barbieri Alberto Y98|Sala Matteo B37|Costa Michele A68|Beretta Marcello|Colombo Leonardo C38|Leone Samuele B69|Santoro Federico D39|Caruso Niccolò C70|Marino Davide B11|Bidogia Leonardo"
      ],
      "RAMS WHITE": [
       20,
-      10935,
-      363,
-      3480,
-      "Paladini Martino|Annovi Matteo|Pasculli Filippo|Macri Raffaele|Ziti Kamal|Gibertini Samuele|Longo Filippo T61|Rinaldi Fabio U92|Bianchi Federico V33|Lombardi Nicola S62|Romano Enrico T93|Rinaldi Nicola U34|Pellegrini Davide R63|Fabbri Jacopo S94|Villa Antonio T35|Rinaldi Daniele Q64|Barbieri Daniele R95|Barbiero Luca|Colombo Gabriele P65|Grasso Nicola Q96"
+      9844,
+      394,
+      3401,
+      "Paladini Martino|Annovi Matteo|Pasculli Filippo|Macri Raffaele|Cortesi Fabio|Ziti Kamal|Iacconi Marco|Gibertini Samuele|Nardin Luca|Longo Filippo T61|Rinaldi Fabio U92|Bianchi Federico V33|Romano Enrico T93|Pellegrini Davide R63|Fabbri Jacopo S94|Villa Antonio T35|Isabella Mikael|Colombo Gabriele P65|Grasso Nicola Q96|Ferri Diego R37"
      ],
      "One Tribe Wise": [
-      19,
-      9271,
-      672,
-      2791,
-      "Stellino Diego|D'addato Federico|Pedini Tommaso|Bernardoni Michele|Di Vietro Enrico|Eusebi Lorenzo|Bocchio Gabriele|Regazzoni Sofia|Morroia Fabrizio|Celino Marco|Bonzagni Marco|Vorabbi Sara|Esposito Nicola H21|Romano Davide I22|Esposito Alberto J23|Samassa Tommaso|Moretti Alessandro K24|Testa Marco|Colombo Cesare L25"
+      16,
+      8465,
+      519,
+      2393,
+      "Stellino Diego|D'addato Federico|Pedini Tommaso|Eusebi Lorenzo|Bocchio Gabriele|Regazzoni Sofia|Celino Marco|Bonzagni Marco|Barbieri Fabio|Vorabbi Sara|Esposito Nicola H21|Romano Davide I22|Esposito Alberto J23|Moretti Alessandro K24|Lobaccaro Giuseppe|Colombo Cesare L25"
      ],
      "SBILF CUS Udine": [
       20,
-      9972,
-      441,
-      3183,
-      "Campagna Francesco|Peloso Fabio|Calligaro Nicola|Campagna Federica|Martino Giorgio|Casini Tommaso|Negri Yetl Wanadi|Borsatti Leonardo|Grasso Tommaso B17|Marino Pietro C76|Leone Carlo D45|Rossi Valerio A16|Conti Lorenzo Z15|Ricci Edoardo A74|Caruso Raffaele B43|Baronciani Filippo|Foschi Roi|Romano Niccolò Y14|Mariani Lorenzo X13|Bruno Davide Y72"
+      10218,
+      446,
+      3198,
+      "Campagna Francesco|Peloso Fabio|Calligaro Nicola|Campagna Federica|Dominutti Giulio|Samassa Tommaso|Casini Tommaso|Borsatti Leonardo|Grasso Tommaso B17|Marino Pietro C76|Leone Carlo D45|Rossi Valerio A16|Serra Daniele B75|Spaccapanico Proietti Giada|Rinaldi Nicola U34|Romano Niccolò Y14|Rinaldi Giulio Z73|Mariani Lorenzo X13|Bruno Davide Y72|De Luca Lorenzo Z41"
      ]
     },
     "fa": [
      [
-      "Montanari Andrea",
-      25,
+      "Ferri Davide V73",
+      18,
       6,
-      "One Tribe"
+      "Cotarica Runners"
      ],
      [
-      "Galeone Christian",
-      26,
+      "Semprini Cesari Tommaso",
+      28,
       6,
-      "One Tribe"
+      "Cotarica Runners"
      ],
      [
       "Marchesini Alessio",
       19,
-      5,
-      "One Tribe"
-     ],
-     [
-      "Casali Niccolò",
-      20,
-      5,
+      4,
       "One Tribe"
      ],
      [
@@ -30306,58 +30327,16 @@
       "One Tribe"
      ],
      [
-      "Cravotta Irwin",
-      19,
-      6,
-      "360 Milano"
-     ],
-     [
-      "Longo Diego E92",
-      17,
-      4,
-      "One Tribe"
-     ],
-     [
-      "Alberga Giovanni",
-      18,
-      6,
-      "360 Milano"
-     ],
-     [
-      "Marino Simone J83",
-      18,
-      6,
-      "DiscoBolo"
-     ],
-     [
-      "Paterlini Antonio",
-      31,
-      6,
-      "DiscoBolo"
-     ],
-     [
       "Colombo Federico G90",
       17,
       2,
       "One Tribe"
      ],
      [
-      "Fabbri Alessandro U64",
-      19,
-      5,
+      "Serra Emanuele V63",
+      16,
+      6,
       "360 Milano"
-     ],
-     [
-      "Mariani Carlo I82",
-      16,
-      5,
-      "DiscoBolo"
-     ],
-     [
-      "Grasso Riccardo H55",
-      16,
-      5,
-      "DiscoBolo"
      ],
      [
       "Petracca Antonio",
@@ -30366,21 +30345,39 @@
       "DiscoBolo"
      ],
      [
+      "Zagra Giuseppe Giovanni Paolo",
+      18,
+      6,
+      "DiscoBolo"
+     ],
+     [
+      "Bruno Mattia U96",
+      19,
+      6,
+      "360 Milano"
+     ],
+     [
       "Bruno Cesare G32",
       17,
       3,
       "One Tribe"
      ],
      [
-      "Bruno Mattia U96",
+      "Ghermandi Emanuele",
+      25,
+      3,
+      "DiscoBolo"
+     ],
+     [
+      "Ferri Francesco W62",
       19,
       5,
       "360 Milano"
      ],
      [
-      "Ghermandi Emanuele",
-      25,
-      3,
+      "Marino Simone J83",
+      16,
+      6,
       "DiscoBolo"
      ],
      [
@@ -30396,34 +30393,28 @@
       "360 Milano"
      ],
      [
-      "Ricci Emanuele I24",
-      17,
-      4,
-      "DiscoBolo"
-     ],
-     [
-      "Barbieri Emanuele Y72",
-      19,
-      6,
-      "One Tribe Next Gen"
-     ],
-     [
       "Mine Bruno",
       32,
       2,
       "DiscoBolo"
      ],
      [
-      "Greco Fabio W42",
-      17,
-      6,
-      "One Tribe Next Gen"
+      "Villa Stefano H23",
+      16,
+      5,
+      "DiscoBolo"
      ],
      [
-      "Reani Martino",
+      "Grasso Riccardo H55",
+      17,
+      4,
+      "DiscoBolo"
+     ],
+     [
+      "Romano Filippo S28",
       19,
-      5,
-      "One Tribe Next Gen"
+      6,
+      "Donkey Divers (A)"
      ],
      [
       "Renzi Michele",
@@ -30432,10 +30423,16 @@
       "360 Milano"
      ],
      [
-      "Violi Lorenzo",
+      "Romano Paolo G54",
       18,
       5,
-      "One Tribe Next Gen"
+      "DiscoBolo"
+     ],
+     [
+      "Caruso Samuele K14",
+      18,
+      6,
+      "RAMS BLUE"
      ],
      [
       "Boschi Fabio",
@@ -30444,34 +30441,40 @@
       "360 Milano"
      ],
      [
-      "Lanciotti Leonardo",
-      18,
-      6,
-      "Donkey Divers (A)"
-     ],
-     [
       "Mariani Filippo",
       18,
       6,
       "Donkey Divers (A)"
      ],
      [
-      "Mancini Samuele P57",
-      16,
+      "Conti Alessandro Z39",
+      18,
+      5,
+      "One Tribe Next Gen"
+     ],
+     [
+      "Trombini Tommaso",
+      18,
+      6,
+      "RAMS BLUE"
+     ],
+     [
+      "Barbieri Emanuele Y72",
+      17,
+      5,
+      "One Tribe Next Gen"
+     ],
+     [
+      "Lanciotti Leonardo",
+      18,
       5,
       "Donkey Divers (A)"
      ],
      [
-      "Martinelli Nicola Y40",
+      "Martinelli Pietro H75",
       16,
-      4,
-      "One Tribe Next Gen"
-     ],
-     [
-      "Ferrari Antonio V19",
-      16,
-      6,
-      "METACARPI"
+      5,
+      "RAMS BLUE"
      ],
      [
       "Hartel Eduard King",
@@ -30480,16 +30483,16 @@
       "Donkey Divers (A)"
      ],
      [
-      "Borrelli Samuele",
-      22,
-      6,
-      "METACARPI"
+      "Varini Mattia",
+      25,
+      5,
+      "RAMS BLUE"
      ],
      [
-      "Ricci Andrea",
-      29,
+      "Pellegrini Valerio X73",
+      18,
       6,
-      "RAMS BLUE"
+      "One Tribe Next Gen"
      ],
      [
       "Sanna Mattia",
@@ -30498,23 +30501,47 @@
       "One Tribe Next Gen"
      ],
      [
+      "Baltieri Alessio",
+      25,
+      6,
+      "BFD Redbulls"
+     ],
+     [
       "Galavotti Samuele",
       20,
-      6,
+      5,
       "RAMS BLUE"
      ],
      [
-      "Baltieri Alessio",
+      "Bortolai Simone",
       25,
-      5,
+      6,
+      "BFD Redbulls"
+     ],
+     [
+      "Bega Lorenzo",
+      19,
+      6,
       "METACARPI"
+     ],
+     [
+      "Isola Matteo",
+      21,
+      6,
+      "CUS Padova Barbastreji"
+     ],
+     [
+      "Dejo Pazos Ricardo Jesus",
+      18,
+      6,
+      "UFO (A)"
      ]
     ],
     "news": [
      {
       "s": 6,
       "r": 1,
-      "txt": "Mercato d’estate: 7 operazioni tra le altre squadre (7 acquisti). I colpi più grandi:"
+      "txt": "Mercato d’estate: 8 operazioni tra le altre squadre (8 acquisti). I colpi più grandi:"
      }
     ],
     "alerts": [
@@ -30523,15 +30550,15 @@
       "s": 6,
       "r": 1,
       "k": "mkt",
-      "txt": "Mercato d’estate: 7 operazioni tra le altre squadre (7 acquisti). I colpi più grandi:",
+      "txt": "Mercato d’estate: 8 operazioni tra le altre squadre (8 acquisti). I colpi più grandi:",
       "full": "",
       "act": "",
       "data": {
        "mv": [
-        "Acquisto · Luca Contini (Handler, 82, 31 anni) da Cotarica Grandes a CUS Padova Barbastreji per 115 crediti (tua serie)",
-        "Acquisto · Tommaso Gialdini (Handler, 81, 30 anni) da UFO (A) a AUT BeeFree per 208 crediti (tua serie)",
-        "Acquisto · Antonio Filipovic (Handler, 73, 29 anni) da UFO (A) a DISCOVER-CUS VERONA (B) per 144 crediti (tua serie)",
-        "Acquisto · Simone Longobardi (Cutter, 72, 31 anni) da Canieporci a BID ROMA per 74 crediti"
+        "Acquisto · Gabriele Lombardi (Cutter, 82, 17 anni) da One Tribe a CUS Padova Barbastreji per 286 crediti (tua serie)",
+        "Acquisto · Aaron Vlieghe (Cutter, 82, 23 anni) da One Tribe a AUT BeeFree per 242 crediti (tua serie)",
+        "Acquisto · Francesco Martini (Handler, 77, 31 anni) da Frasba dal Lac a DISCOVER-CUS VERONA (B) per 96 crediti",
+        "Acquisto · Jacopo Chelli (Handler, 70, 33 anni) da CUS Padova Barbados a BID ROMA per 66 crediti"
        ]
       },
       "seen": 0,

@@ -3857,23 +3857,23 @@
      {
       "r": "H",
       "s": {
-       "lan": 82,
-       "buc": 83,
+       "lan": 83,
+       "buc": 80,
        "spa": 83,
-       "dif": 69,
-       "sal": 72,
-       "sca": 73,
-       "tuf": 75,
-       "vel": 73,
-       "vis": 80,
-       "res": 76,
-       "pre": 78,
-       "agi": 73
+       "dif": 71,
+       "sal": 75,
+       "sca": 72,
+       "tuf": 77,
+       "vel": 74,
+       "vis": 78,
+       "res": 74,
+       "pre": 77,
+       "agi": 76
       },
       "age": 17,
-      "label": "Tommaso Valentini",
-      "n": "Valentini",
-      "full": "Valentini Tommaso"
+      "label": "Jacopo Casali",
+      "n": "Casali",
+      "full": "Casali Jacopo"
      },
      {
       "r": "H",
@@ -10164,7 +10164,7 @@
     },
     "opp": "BFD La Fotta Defense",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 621,
@@ -10177,7 +10177,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -10607,7 +10607,7 @@
     },
     "opp": "CUS Padova Barbastreji",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 677,
@@ -10620,7 +10620,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -11023,7 +11023,7 @@
     },
     "opp": "RAMS BLUE",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 732,
@@ -11036,7 +11036,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -11431,7 +11431,7 @@
     },
     "opp": "BFD La Fotta Defense",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 787,
@@ -11444,7 +11444,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -11885,7 +11885,7 @@
     },
     "opp": "CUS Padova Barbastreji",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 842,
@@ -11898,7 +11898,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -12287,7 +12287,7 @@
     },
     "opp": "RAMS BLUE",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 898,
@@ -12300,7 +12300,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -12734,7 +12734,7 @@
     },
     "opp": "BFD La Fotta Defense",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 2,
      "stadCap": 621,
@@ -12747,7 +12747,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -13179,7 +13179,7 @@
     },
     "opp": "CUS Padova Barbastreji",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 677,
@@ -13192,7 +13192,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -13626,7 +13626,7 @@
     },
     "opp": "RAMS BLUE",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 732,
@@ -13639,7 +13639,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -14045,7 +14045,7 @@
     },
     "opp": "BFD La Fotta Defense",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 787,
@@ -14058,7 +14058,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -14483,7 +14483,7 @@
     },
     "opp": "CUS Padova Barbastreji",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "N",
      "phaseImp": 2,
      "stadCap": 842,
@@ -14496,7 +14496,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -14916,7 +14916,7 @@
     },
     "opp": "RAMS BLUE",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 898,
@@ -14929,7 +14929,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -15345,7 +15345,7 @@
     },
     "opp": "BFD La Fotta Defense",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 621,
@@ -15358,7 +15358,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -15806,7 +15806,7 @@
     },
     "opp": "CUS Padova Barbastreji",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "N",
      "phaseImp": "f:4004000000000000",
      "stadCap": 677,
@@ -15819,7 +15819,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -16248,7 +16248,7 @@
     },
     "opp": "RAMS BLUE",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "H",
      "phaseImp": 1,
      "stadCap": 732,
@@ -16261,7 +16261,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -16656,7 +16656,7 @@
     },
     "opp": "BFD La Fotta Defense",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "A",
      "phaseImp": 1,
      "stadCap": 787,
@@ -16669,7 +16669,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -17109,7 +17109,7 @@
     },
     "opp": "CUS Padova Barbastreji",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "A",
      "phaseImp": 1,
      "stadCap": 842,
@@ -17122,7 +17122,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -17530,7 +17530,7 @@
     },
     "opp": "RAMS BLUE",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "A",
      "phaseImp": 1,
      "stadCap": 898,
@@ -17543,7 +17543,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -17926,7 +17926,7 @@
     },
     "opp": "BFD La Fotta Defense",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "A",
      "phaseImp": 1,
      "stadCap": 621,
@@ -17939,7 +17939,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -18387,7 +18387,7 @@
     },
     "opp": "CUS Padova Barbastreji",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "A",
      "phaseImp": 1,
      "stadCap": 677,
@@ -18400,7 +18400,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -18822,7 +18822,7 @@
     },
     "opp": "RAMS BLUE",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "N",
      "phaseImp": "f:4004000000000000",
      "stadCap": 732,
@@ -18835,7 +18835,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -19267,7 +19267,7 @@
     },
     "opp": "BFD La Fotta Defense",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "N",
      "phaseImp": 2,
      "stadCap": 787,
@@ -19280,7 +19280,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",
@@ -19702,7 +19702,7 @@
     },
     "opp": "CUS Padova Barbastreji",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "A",
      "phaseImp": 1,
      "stadCap": 842,
@@ -19715,7 +19715,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "H",
       "A",
@@ -20141,7 +20141,7 @@
     },
     "opp": "RAMS BLUE",
     "out": {
-     "ecoK": "f:3ffe81edbf180334",
+     "ecoK": "f:3ffe81da3d25c102",
      "venueOf": "A",
      "phaseImp": 1,
      "stadCap": 898,
@@ -20154,7 +20154,7 @@
       0,
       0
      ],
-     "tix": "f:3fb8bea2514fbf47",
+     "tix": "f:3fb8be9a6802e853",
      "venueAlt": [
       "A",
       "H",

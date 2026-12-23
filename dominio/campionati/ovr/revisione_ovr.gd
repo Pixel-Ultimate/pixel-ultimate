@@ -11,7 +11,7 @@ const TARGET_TORNEI: Dictionary = {
 	"Boston Brute Squad": {"levke walczak": 96},
 	"Boston DiG": {"decraene tobe": 96},
 	"Chicago Machine": {"elliot hawkins": 94},
-	"Clapham Ultimate": {"foord justin": 93, "connor mchale": 91, "reynolds thomas": 91},
+	"Clapham Ultimate": {"foord justin": 93, "connor mchale": 91, "hill sam": 91},
 	"Freezgo Women": {"bornot eva": 92},
 	"M.U.C.": {"hornschemeyer torben": 94, "denis holzer": 93, "aaron wolf": 90, "fabian maierhofer": 82},
 	"Monkey Women": {"alice collet": 85},

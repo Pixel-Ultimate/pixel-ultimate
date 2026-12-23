@@ -5,6 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Rose: alcuni nomi veri e età corrette.** Chi può comparire con nome e cognome veri torna con il suo nome; per gli altri minorenni resta il nome inventato. Corrette le età di alcuni giocatori del Belgio e del Regno Unito. Le carriere già iniziate si aggiornano da sole.
 - **Carriera: il mondo va avanti.** Ogni tanto si affaccia un giovane già forte, anche in Serie B e C e, più di rado, nel tuo vivaio. Non tutti sbocciano, ma dopo vent'anni ci sono ancora fuoriclasse da battere. I campionati non li vince quasi sempre la stessa squadra. Le squadre straniere cambiano giocatori con gli anni e chi cambia lega a carriera avanzata non trova più una lega di anziani.
 - **Carriera: soldi e scelte.** Se la cassa è piena e la squadra è ferma da due stagioni, la dirigenza chiede di più e una parte dei tifosi resta a casa finché non investi (a Facile la metà). Prima di assumere, comprare o rinnovare un avviso dice fra quante partite andresti in rosso.
 - **Carriera: avvisi della panchina più ordinati.** Chi vuole più spazio nella stessa giornata sta in un messaggio solo, con i nomi. Frasi più varie.

@@ -3965,7 +3965,7 @@
          "mine": false
         },
         {
-         "name": "Matilde Moroni",
+         "name": "Rebecca Rampazzo",
          "team": "CUS Padova Tane Malefiche",
          "pos": "H",
          "mine": false
@@ -4373,7 +4373,7 @@
        ],
        "BFD Cheetahs": [
         20,
-        17885,
+        17890,
         520
        ],
        "Tequila Junior": [
@@ -4383,7 +4383,7 @@
        ],
        "CUS Padova Tane Malefiche": [
         19,
-        17162,
+        17143,
         444
        ],
        "Donkey Ladies": [
@@ -6464,9 +6464,9 @@
        "v": "H",
        "opp": "DiscoBolo Women",
        "win": true,
-       "att": 514,
+       "att": 513,
        "cap": 627,
-       "dem": 514,
+       "dem": 513,
        "full": false,
        "gate": 50,
        "rent": 0,
@@ -11458,7 +11458,7 @@
        ],
        "BFD Cheetahs": [
         20,
-        17567,
+        17575,
         498
        ],
        "Tequila Junior": [
@@ -11468,7 +11468,7 @@
        ],
        "CUS Padova Tane Malefiche": [
         18,
-        16573,
+        16572,
         420
        ],
        "Donkey Ladies": [

@@ -1,15 +1,17 @@
 class_name Identita
 extends RefCounted
 ## I nomi inventati al posto di quelli delle persone reali sotto i 18 anni (dati/json/identita.json, generato da tools/dati/identita.js: nel file non c'e' nessun nome vero).
+## Chi ha il consenso (o non e' minorenne) tiene il nome vero; «ritorni» (nome inventato -> vero) serve per i salvataggi fatti con la versione 1.
 ## Cambiano solo nome e cognome. Statistiche, eta' stimate, tratto, potenziale e aspetto si estraggono con un seme fatto dal nome: per chi ha un nome inventato
 ## si usa un testo equivalente (stessa lunghezza e stesso Js.hash_str di prima), cosi' ogni estrazione resta identica.
 ## Regola: ogni `hash_str`/`da_testo` che contiene il nome di un giocatore passa da `seme()`.
 
 ## La versione dei nomi: un salvataggio senza questo numero (campo `nomi_v`) si controlla una volta, quando si apre.
-const NOMI_V: int = 1
+const NOMI_V: int = 2
 
 static var _semi: Dictionary = {}
 static var _nuovi: Dictionary = {}
+static var _ritorni: Dictionary = {}
 ## La chiave dipende solo dal testo e dalle tabelle fisse dei dati, e le rose la chiedono per gli stessi nomi decine di migliaia
 ## di volte (catalogo di Ultimate Team, forze dei club, carriera): si calcola una volta per nome. I nomi sono quelli dei dati,
 ## quindi l'elenco resta limitato.
@@ -21,6 +23,7 @@ static func _carica() -> void:
 	var t: Dictionary = Dati.tabella("identita")
 	_semi = t["semi"]
 	_nuovi = t["nuovi"]
+	_ritorni = t["ritorni"]
 
 
 ## Il testo da mettere in un seme al posto di `nome` (che puo' essere «Cognome Nome», «Nome Cognome», «CognomeNome» o la chiave ordinata).
@@ -58,7 +61,8 @@ static func _piano(s: String) -> String:
 static func nuovo(nome: String) -> Array:
 	if _nuovi.is_empty():
 		_carica()
-	return _nuovi.get(chiave(nome).sha256_text().substr(0, 20), [])
+	var impronta: String = chiave(nome).sha256_text().substr(0, 20)
+	return _nuovi.get(impronta, _ritorni.get(impronta, []))
 
 
 ## Il nome completo inventato, nello stesso ordine del testo di partenza («Cognome Nome» o «Nome Cognome»); lo stesso testo se non c'e' niente da cambiare.

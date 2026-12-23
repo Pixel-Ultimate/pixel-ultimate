@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* I nomi inventati al posto di quelli delle persone reali sotto i 18 anni (età di gioco nel 2026). Cambiano SOLO nome e cognome: età, ruolo, Overall,
+/* I nomi inventati al posto di quelli delle persone reali sotto i 18 anni (età di gioco nel 2026). Chi ha dato il consenso al nome vero NON va nell'elenco di `crea`. Cambiano SOLO nome e cognome: età, ruolo, Overall,
    statistiche, aspetto e potenziale restano identici, perché ogni estrazione casuale legata al nome usa un «seme equivalente» (vedi dati/identita.gd).
 
    dati/json/identita.json non contiene nessun nome vero:
@@ -20,6 +20,8 @@ const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(Math.imul(h,31)+s.charCodeA
 let _t=null;
 const tabella=()=>_t||(_t=fs.existsSync(FILE)?JSON.parse(fs.readFileSync(FILE,'utf8')).dati:{nuovi:{},semi:{}});
 const _memo=new Map();
+// solo app: eta' confermate a mano (chiave: parole del nome in ordine alfabetico, eta' nel 2026), usate dall'esportazione dei dati e dalla parita'
+const ETA_CONFERMATE={'han pisano':18,'ongenaet stern':18,'bono vandamme':19,'leon pannemans':19,'decraene staf':20,'hill sam':20};
 // [cognome, nome] inventati se il testo e' il nome completo di una persona da sostituire, altrimenti null
 function trova(testo){
   if(_memo.has(testo))return _memo.get(testo);
@@ -109,7 +111,7 @@ function sorgente(html){
   out.push(html.slice(da));
   const nuovo=out.join(''),RE=/function hashStr\((\w+)\)\{/g,n=(nuovo.match(RE)||[]).length;
   if(!cambi||n!==1)throw new Error('identita: sorgente della PWA non riconosciuto ('+cambi+' nomi, '+n+' hashStr)');
-  return nuovo.replace(RE,(m,v)=>`const SEMI_NOMI=${JSON.stringify(tabella().semi)};${m}if(typeof ${v}==='string'&&${v}.length>7)${v}=${v}.split('|').map(q=>SEMI_NOMI[q]||q).join('|');`);
+  return nuovo.replace('const ROSTER_AGE_INT_2026={','$&'+JSON.stringify(ETA_CONFERMATE).slice(1,-1)+',').replace(RE,(m,v)=>`const SEMI_NOMI=${JSON.stringify(tabella().semi)};${m}if(typeof ${v}==='string'&&${v}.length>7)${v}=${v}.split('|').map(q=>SEMI_NOMI[q]||q).join('|');`);
 }
 
 /* ---- creazione ---- */
@@ -156,10 +158,10 @@ function crea(elenco){
     for(const [a,b] of [[s+' '+n,sur+' '+nm],[n+' '+s,nm+' '+sur],[s+n,sur+nm],[chiave(s+' '+n),chiave(sur+' '+nm)]])if(!semi[a])semi[a]=gemello(b,a);
   }
   const ord=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]));
-  fs.writeFileSync(FILE,JSON.stringify({origine:{generato_da:'tools/dati/identita.js'},dati:{nuovi:ord(nuovi),semi:ord(semi)}})+'\n');
+  fs.writeFileSync(FILE,JSON.stringify({origine:{generato_da:'tools/dati/identita.js'},dati:{nuovi:ord(nuovi),semi:ord(semi),ritorni:tabella().ritorni||{}}})+'\n');
   console.log('persone:',Object.keys(nuovi).length,'semi:',Object.keys(semi).length);
 }
-module.exports={rinomina,sorgente,trova,chiave,impronta,inTesto,tabella,FILE};
+module.exports={ETA_CONFERMATE,rinomina,sorgente,trova,chiave,impronta,inTesto,tabella,FILE};
 if(require.main===module){
   const [cmd,...arg]=process.argv.slice(2);
   if(cmd==='crea')crea(JSON.parse(fs.readFileSync(arg[0],'utf8')));

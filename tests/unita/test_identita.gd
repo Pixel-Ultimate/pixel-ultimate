@@ -9,7 +9,7 @@ func area() -> String:
 
 func test_semi_equivalenti() -> void:
 	var semi: Dictionary = Dati.tabella("identita")["semi"]
-	ok("la tabella c'e'", semi.size() >= 4 * 300)
+	ok("la tabella c'e'", semi.size() >= 4 * 250)
 	var lunghezze: bool = true
 	for nome: String in semi:
 		lunghezze = lunghezze and not nome.is_empty() and str(semi[nome]).length() > 3 and semi[nome] != nome
@@ -59,6 +59,18 @@ func test_salvataggio_vecchio() -> void:
 	uguale("partita sospesa", "Verdi Elio", d["susp"]["my"][0]["f"])
 	uguale("avvisi", "Elio Verdi (16 anni) gioca poco.", d["alerts"][0]["txt"])
 	Identita._nuovi.erase(impronta)
+
+
+func test_ritorno_al_nome_vero() -> void:
+	Identita.nuovo("Rossi Mario")   # carica la tabella
+	var ritorni: Dictionary = Dati.tabella("identita")["ritorni"]
+	ok("ci sono i ritorni", not ritorni.is_empty())
+	var impronta: String = Identita.chiave("Finto Inventato").sha256_text().substr(0, 20)
+	Identita._ritorni[impronta] = ["Vero", "Elio", "finto inventato".sha256_text().substr(0, 8)]
+	var d: Dictionary = {"squad": [{"full": "Finto Inventato", "sur": "Finto", "age": 16}]}
+	Identita.aggiorna(d)
+	uguale("il nome inventato torna vero", {"full": "Vero Elio", "sur": "Vero", "age": 16}, d["squad"][0])
+	Identita._ritorni.erase(impronta)
 
 
 func test_si_fa_una_volta_sola() -> void:

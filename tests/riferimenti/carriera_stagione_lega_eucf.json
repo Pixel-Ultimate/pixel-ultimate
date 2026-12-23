@@ -12812,7 +12812,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con SMOG Open: sfidarla vale di più."
        ],
        "nAlerts": 4,
@@ -12838,6 +12838,13 @@
         [
          0,
          100,
+         20,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
          33,
          0,
          0
@@ -12846,13 +12853,6 @@
          0,
          100,
          40,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
-         17,
          0,
          0
         ],
@@ -13044,8 +13044,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -13260,7 +13260,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con SMOG Open: sfidarla vale di più."
        ],
        "nAlerts": 5,
@@ -13286,21 +13286,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          1
         ],
         [
          0,
          100,
-         40,
+         33,
          0,
          0
         ],
         [
          0,
          100,
-         17,
+         40,
          0,
          0
         ],
@@ -13492,8 +13492,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -13708,7 +13708,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con SMOG Open: sfidarla vale di più."
        ],
        "nAlerts": 5,
@@ -13734,21 +13734,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          2
         ],
         [
          0,
          100,
-         40,
+         33,
          0,
          0
         ],
         [
          0,
          100,
-         17,
+         40,
          0,
          0
         ],
@@ -13940,8 +13940,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -14157,7 +14157,7 @@
        "news": [
         "Traguardo raggiunto: Stadio pieno. Premio 25 crediti.",
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 6,
        "alerts": [
@@ -14182,6 +14182,13 @@
         [
          0,
          100,
+         20,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
          33,
          0,
          0
@@ -14190,13 +14197,6 @@
          0,
          100,
          40,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
-         17,
          0,
          0
         ],
@@ -14388,8 +14388,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -14605,7 +14605,7 @@
        "news": [
         "Traguardo raggiunto: Stadio pieno. Premio 25 crediti.",
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 6,
        "alerts": [
@@ -14630,6 +14630,13 @@
         [
          0,
          100,
+         20,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
          33,
          0,
          0
@@ -14638,13 +14645,6 @@
          0,
          100,
          40,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
-         17,
          0,
          0
         ],
@@ -14836,8 +14836,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -15053,7 +15053,7 @@
        "news": [
         "Traguardo raggiunto: Stadio pieno. Premio 25 crediti.",
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 9,
        "alerts": [
@@ -15078,21 +15078,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          1
         ],
         [
          0,
          100,
-         40,
+         33,
          0,
          0
         ],
         [
          0,
          100,
-         17,
+         40,
          0,
          0
         ],
@@ -15284,8 +15284,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -15501,7 +15501,7 @@
        "news": [
         "Traguardo raggiunto: Stadio pieno. Premio 25 crediti.",
         "Inizia la carriera con Clapham Ultimate in Regno Unito · Nationals. In panchina: Pietro Leone.",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Conrad Wilson vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 93. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 9,
        "alerts": [
@@ -15526,21 +15526,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          0
         ],
         [
          0,
          100,
-         40,
+         33,
          0,
          1
         ],
         [
          0,
          100,
-         17,
+         40,
          0,
          0
         ],
@@ -15732,8 +15732,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -15974,6 +15974,13 @@
         [
          0,
          100,
+         20,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
          33,
          0,
          0
@@ -15982,13 +15989,6 @@
          0,
          100,
          40,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
-         17,
          0,
          0
         ],
@@ -16180,8 +16180,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -16422,21 +16422,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          1
         ],
         [
          2,
          100,
-         40,
+         33,
          0,
          0
         ],
         [
          0,
          100,
-         17,
+         40,
          0,
          1
         ],
@@ -16628,8 +16628,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -16877,21 +16877,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          2
         ],
         [
          1,
          100,
-         40,
+         33,
          0,
          0
         ],
         [
          0,
          100,
-         17,
+         40,
          0,
          0
         ],
@@ -17083,8 +17083,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -17312,7 +17312,7 @@
        "nAlerts": 19,
        "alerts": [
         "Henry Brooking si è infortunato in modo serio: 6 partite di stop.",
-        "Justin Foord è guarito ed è di nuovo disponibile."
+        "Connor McHale è guarito ed è di nuovo disponibile."
        ],
        "sq": [
         [
@@ -17332,21 +17332,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          3
         ],
         [
          0,
          100,
-         40,
+         33,
          0,
          1
         ],
         [
          0,
          100,
-         17,
+         40,
          0,
          1
         ],
@@ -17538,8 +17538,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -17787,21 +17787,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          4
         ],
         [
          0,
          100,
-         40,
+         33,
          0,
          2
         ],
         [
          0,
          100,
-         17,
+         40,
          0,
          2
         ],
@@ -17993,8 +17993,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -18235,21 +18235,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          0
         ],
         [
          0,
          100,
-         40,
+         33,
          0,
          3
         ],
         [
          1,
          100,
-         17,
+         40,
          0,
          0
         ],
@@ -18464,8 +18464,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "eu",
@@ -18758,7 +18758,7 @@
         "Wall City": "f:4097573e6e14e800",
         "BORA": "f:4095348891792000",
         "Bad Skid": "f:4094b0fcf3c4e800",
-        "Clapham Ultimate": "f:40994cbe2be2be2d",
+        "Clapham Ultimate": "f:40994d0d2a6c4060",
         "Chevron Action Flash": "f:4097eb3277f44c12",
         "Bristol Open": "f:409672f4bc6a7efb",
         "Cotarica Runners": "f:4097e39d8142bccd"
@@ -18877,7 +18877,7 @@
        "win": false,
        "att": 0,
        "cap": 0,
-       "dem": 850,
+       "dem": 851,
        "full": false,
        "gate": 41,
        "rent": 0,
@@ -19009,6 +19009,13 @@
         [
          0,
          98,
+         20,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
          33,
          0,
          0
@@ -19017,13 +19024,6 @@
          0,
          100,
          40,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
-         17,
          0,
          0
         ],
@@ -19238,8 +19238,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -19480,6 +19480,13 @@
         [
          0,
          100,
+         20,
+         0,
+         1
+        ],
+        [
+         0,
+         100,
          33,
          0,
          1
@@ -19488,13 +19495,6 @@
          0,
          100,
          40,
-         0,
-         1
-        ],
-        [
-         0,
-         100,
-         17,
          0,
          1
         ],
@@ -19709,8 +19709,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -19951,21 +19951,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          0
         ],
         [
          1,
          100,
-         40,
+         33,
          0,
          1
         ],
         [
          0,
          100,
-         17,
+         40,
          0,
          2
         ],
@@ -20180,8 +20180,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:405627c57c57c57d"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056280bb3ee721c"
      },
      {
       "op": "risultato",
@@ -20422,21 +20422,21 @@
         [
          0,
          100,
-         33,
+         20,
          0,
          1
         ],
         [
          0,
          100,
-         40,
+         33,
          0,
          0
         ],
         [
          0,
          100,
-         17,
+         40,
          0,
          0
         ],
@@ -20651,8 +20651,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405627c57c57c57d",
-      "sqp": "f:40562700e0b1e229"
+      "sqp0": "f:4056280bb3ee721c",
+      "sqp": "f:4056274718488ec8"
      },
      {
       "op": "risultato",
@@ -20893,6 +20893,13 @@
         [
          0,
          100,
+         20,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
          33,
          0,
          0
@@ -20901,13 +20908,6 @@
          0,
          100,
          40,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
-         17,
          0,
          0
         ],
@@ -21122,8 +21122,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:40562700e0b1e229",
-      "sqp": "f:405625d1c61223b2"
+      "sqp0": "f:4056274718488ec8",
+      "sqp": "f:40562617fda8d050"
      },
      {
       "op": "risultato",
@@ -21364,6 +21364,13 @@
         [
          0,
          100,
+         20,
+         0,
+         1
+        ],
+        [
+         0,
+         100,
          33,
          0,
          1
@@ -21372,13 +21379,6 @@
          0,
          100,
          40,
-         0,
-         1
-        ],
-        [
-         0,
-         100,
-         17,
          0,
          1
         ],
@@ -21593,8 +21593,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405625d1c61223b2",
-      "sqp": "f:405625a421f0337e"
+      "sqp0": "f:40562617fda8d050",
+      "sqp": "f:405625ea5986e01c"
      },
      {
       "op": "fine",
@@ -21872,8 +21872,8 @@
        "res": 0,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Thomas Reynolds (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -21899,6 +21899,13 @@
         [
          0,
          100,
+         21,
+         0,
+         1
+        ],
+        [
+         0,
+         100,
          34,
          0,
          1
@@ -21907,13 +21914,6 @@
          0,
          100,
          41,
-         0,
-         1
-        ],
-        [
-         0,
-         100,
-         18,
          0,
          1
         ],
@@ -22201,6 +22201,26 @@
         "sk": 1
        },
        {
+        "full": "Hill Sam",
+        "age": 21,
+        "s": {
+         "lan": 91,
+         "buc": 87,
+         "spa": 88,
+         "dif": 89,
+         "sal": 89,
+         "sca": 94,
+         "tuf": 95,
+         "vel": 95,
+         "vis": 87,
+         "res": 93,
+         "pre": 92,
+         "agi": 89
+        },
+        "tl": 99,
+        "sk": 1
+       },
+       {
         "full": "McHale Connor",
         "age": 34,
         "s": {
@@ -22209,8 +22229,8 @@
          "spa": 91,
          "dif": 89,
          "sal": 85,
-         "sca": 87,
-         "tuf": 85,
+         "sca": 88,
+         "tuf": 84,
          "vel": 85,
          "vis": 90,
          "res": 83,
@@ -22227,38 +22247,18 @@
          "lan": 84,
          "buc": 89,
          "spa": 88,
-         "dif": 91,
-         "sal": 86,
+         "dif": 90,
+         "sal": 87,
          "sca": 89,
-         "tuf": 88,
+         "tuf": 89,
          "vel": 86,
          "vis": 90,
-         "res": 86,
-         "pre": 90,
-         "agi": 89
+         "res": 87,
+         "pre": 89,
+         "agi": 88
         },
         "tl": 96,
         "sk": 3
-       },
-       {
-        "full": "Reynolds Thomas",
-        "age": 18,
-        "s": {
-         "lan": 88,
-         "buc": 84,
-         "spa": 82,
-         "dif": 92,
-         "sal": 86,
-         "sca": 94,
-         "tuf": 91,
-         "vel": 91,
-         "vis": 86,
-         "res": 95,
-         "pre": 88,
-         "agi": 94
-        },
-        "tl": 99,
-        "sk": 1
        },
        {
         "full": "Awcock Josh",
@@ -22996,8 +22996,8 @@
        "res": 1,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Thomas Reynolds (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -23023,21 +23023,21 @@
         [
          0,
          100,
-         34,
+         21,
          0,
          0
         ],
         [
          0,
          100,
-         41,
+         34,
          0,
          2
         ],
         [
          0,
          100,
-         18,
+         41,
          0,
          0
         ],
@@ -23231,8 +23231,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405611f28aadc995",
-      "sqp": "f:405611f28aadc995"
+      "sqp0": "f:4056120095cbec1b",
+      "sqp": "f:4056120095cbec1b"
      },
      {
       "op": "risultato",
@@ -23443,8 +23443,8 @@
        "res": 2,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Thomas Reynolds (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -23470,6 +23470,13 @@
         [
          0,
          100,
+         21,
+         0,
+         0
+        ],
+        [
+         0,
+         100,
          34,
          0,
          0
@@ -23478,13 +23485,6 @@
          0,
          100,
          41,
-         0,
-         0
-        ],
-        [
-         0,
-         100,
-         18,
          0,
          0
         ],
@@ -23678,8 +23678,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405611f28aadc995",
-      "sqp": "f:405611f28aadc995"
+      "sqp0": "f:4056120095cbec1b",
+      "sqp": "f:4056120095cbec1b"
      },
      {
       "op": "risultato",
@@ -23890,8 +23890,8 @@
        "res": 3,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Thomas Reynolds (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -23917,21 +23917,21 @@
         [
          0,
          100,
-         34,
+         21,
          0,
          0
         ],
         [
          0,
          100,
-         41,
+         34,
          0,
          1
         ],
         [
          0,
          100,
-         18,
+         41,
          0,
          0
         ],
@@ -24125,8 +24125,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405611f28aadc995",
-      "sqp": "f:405611f28aadc995"
+      "sqp0": "f:4056120095cbec1b",
+      "sqp": "f:4056120095cbec1b"
      },
      {
       "op": "risultato",
@@ -24337,8 +24337,8 @@
        "res": 4,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Thomas Reynolds (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -24364,21 +24364,21 @@
         [
          0,
          100,
-         34,
+         21,
          0,
          0
         ],
         [
          0,
          100,
-         41,
+         34,
          0,
          2
         ],
         [
          0,
          100,
-         18,
+         41,
          0,
          1
         ],
@@ -24572,8 +24572,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405611f28aadc995",
-      "sqp": "f:405611f28aadc995"
+      "sqp0": "f:4056120095cbec1b",
+      "sqp": "f:4056120095cbec1b"
      },
      {
       "op": "risultato",
@@ -24784,8 +24784,8 @@
        "res": 5,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Thomas Reynolds (Overall 91, +1).",
-        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Thomas Reynolds vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Sam Hill (Overall 91, +1).",
+        "Obiettivi personali di questa stagione: Joshua Briggs vuole segnare almeno 4 mete; Sam Hill vuole arrivare a Overall 94. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
@@ -24811,21 +24811,21 @@
         [
          0,
          100,
-         34,
+         21,
          0,
          1
         ],
         [
          0,
          100,
-         41,
+         34,
          0,
          0
         ],
         [
          0,
          100,
-         18,
+         41,
          0,
          2
         ],
@@ -25019,8 +25019,8 @@
        },
        "lg": {}
       },
-      "sqp0": "f:405611f28aadc995",
-      "sqp": "f:405611f28aadc995"
+      "sqp0": "f:4056120095cbec1b",
+      "sqp": "f:4056120095cbec1b"
      }
     ]
    },
@@ -30000,7 +30000,7 @@
        "rk": {
         "BFD Shout": "f:4099926721a54d89",
         "Tequila Boom Boom": "f:40989eaecfb9c86a",
-        "CUS Padova Tane Malefiche": "f:4096c36e721a54d9",
+        "CUS Padova Tane Malefiche": "f:4096c32608c6f2d7",
         "Mooncup Astra": "f:40983f5968b66c7b",
         "Mooncup Nova": "f:4097a9ac5e2502e1",
         "Wuf.": "f:409785009ad2ec7b",
@@ -32767,9 +32767,9 @@
         },
         {
          "k": "Attaccante dell’anno",
-         "name": "Marta Degli Stefani",
-         "team": "CUS Padova Tane Malefiche",
-         "txt": "20 tra mete e assist",
+         "name": "Lucrezia Grossi",
+         "team": "Tequila Boom Boom",
+         "txt": "17 tra mete e assist",
          "mine": false
         },
         {
@@ -32781,9 +32781,9 @@
         },
         {
          "k": "Capocannoniere",
-         "name": "Marta Degli Stefani",
+         "name": "Chiara Varotto",
          "team": "CUS Padova Tane Malefiche",
-         "txt": "14 mete",
+         "txt": "10 mete",
          "mine": false
         },
         {
@@ -32822,15 +32822,9 @@
          "mine": false
         },
         {
-         "name": "Matilde Moroni",
+         "name": "Rebecca Rampazzo",
          "team": "CUS Padova Tane Malefiche",
          "pos": "H",
-         "mine": false
-        },
-        {
-         "name": "Marta Degli Stefani",
-         "team": "CUS Padova Tane Malefiche",
-         "pos": "C",
          "mine": false
         },
         {
@@ -32846,8 +32840,14 @@
          "mine": false
         },
         {
-         "name": "Silvia Moroni",
+         "name": "Marta Degli Stefani",
          "team": "CUS Padova Tane Malefiche",
+         "pos": "C",
+         "mine": false
+        },
+        {
+         "name": "Gaia Sdruscia",
+         "team": "BFD Cheetahs",
          "pos": "C",
          "mine": false
         }
@@ -33232,7 +33232,7 @@
        ],
        "BFD Cheetahs": [
         20,
-        17703,
+        17706,
         494
        ],
        "Tequila Junior": [
@@ -33242,7 +33242,7 @@
        ],
        "CUS Padova Tane Malefiche": [
         20,
-        17889,
+        17878,
         488
        ],
        "Donkey Ladies": [

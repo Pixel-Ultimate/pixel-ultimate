@@ -3857,23 +3857,23 @@
      {
       "r": "H",
       "s": {
-       "lan": 82,
-       "buc": 83,
+       "lan": 83,
+       "buc": 80,
        "spa": 83,
-       "dif": 69,
-       "sal": 72,
-       "sca": 73,
-       "tuf": 75,
-       "vel": 73,
-       "vis": 80,
-       "res": 76,
-       "pre": 78,
-       "agi": 73
+       "dif": 71,
+       "sal": 75,
+       "sca": 72,
+       "tuf": 77,
+       "vel": 74,
+       "vis": 78,
+       "res": 74,
+       "pre": 77,
+       "agi": 76
       },
       "age": 17,
-      "label": "Tommaso Valentini",
-      "n": "Valentini",
-      "full": "Valentini Tommaso"
+      "label": "Jacopo Casali",
+      "n": "Casali",
+      "full": "Casali Jacopo"
      },
      {
       "r": "H",
@@ -12144,7 +12144,7 @@
       "age": 17,
       "pos": "C",
       "g": 3,
-      "a": 4,
+      "a": 3,
       "b": 7,
       "mine": false
      },
@@ -12153,8 +12153,8 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 7,
-      "a": 2,
+      "g": 8,
+      "a": 3,
       "b": 10,
       "mine": false
      },
@@ -12164,7 +12164,7 @@
       "age": 17,
       "pos": "C",
       "g": 3,
-      "a": 3,
+      "a": 2,
       "b": 12,
       "mine": false
      },
@@ -12173,8 +12173,8 @@
       "team": "One Tribe Next Gen",
       "age": 18,
       "pos": "H",
-      "g": 3,
-      "a": 2,
+      "g": 2,
+      "a": 1,
       "b": 9,
       "mine": false
      },
@@ -12183,8 +12183,8 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 2,
-      "a": 1,
+      "g": 3,
+      "a": 2,
       "b": 9,
       "mine": false
      },
@@ -12193,9 +12193,19 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 5,
-      "a": 2,
+      "g": 6,
+      "a": 3,
       "b": 7,
+      "mine": false
+     },
+     {
+      "name": "Jacopo Casali",
+      "team": "One Tribe Next Gen",
+      "age": 17,
+      "pos": "H",
+      "g": 2,
+      "a": 9,
+      "b": 10,
       "mine": false
      },
      {
@@ -12203,19 +12213,9 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 5,
-      "a": 2,
-      "b": 11,
-      "mine": false
-     },
-     {
-      "name": "Tommaso Valentini",
-      "team": "One Tribe Next Gen",
-      "age": 17,
-      "pos": "H",
-      "g": 2,
-      "a": 7,
-      "b": 6,
+      "g": 3,
+      "a": 0,
+      "b": 7,
       "mine": false
      },
      {
@@ -17267,7 +17267,7 @@
       "mine": false
      },
      {
-      "name": "Tommaso Valentini",
+      "name": "Jacopo Casali",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -20351,7 +20351,7 @@
       "age": 17,
       "pos": "C",
       "g": 11,
-      "a": 7,
+      "a": 6,
       "b": 16,
       "mine": false
      },
@@ -20360,8 +20360,8 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 9,
-      "a": 6,
+      "g": 11,
+      "a": 7,
       "b": 17,
       "mine": false
      },
@@ -20371,7 +20371,7 @@
       "age": 18,
       "pos": "H",
       "g": 2,
-      "a": 11,
+      "a": 9,
       "b": 7,
       "mine": false
      },
@@ -20380,9 +20380,9 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 8,
-      "a": 2,
-      "b": 16,
+      "g": 9,
+      "a": 1,
+      "b": 18,
       "mine": false
      },
      {
@@ -20390,9 +20390,19 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 8,
-      "a": 5,
-      "b": 19,
+      "g": 7,
+      "a": 4,
+      "b": 17,
+      "mine": false
+     },
+     {
+      "name": "Jacopo Casali",
+      "team": "One Tribe Next Gen",
+      "age": 17,
+      "pos": "H",
+      "g": 3,
+      "a": 10,
+      "b": 13,
       "mine": false
      },
      {
@@ -20400,18 +20410,8 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 8,
-      "a": 4,
-      "b": 13,
-      "mine": false
-     },
-     {
-      "name": "Tommaso Valentini",
-      "team": "One Tribe Next Gen",
-      "age": 17,
-      "pos": "H",
-      "g": 0,
-      "a": 4,
+      "g": 3,
+      "a": 2,
       "b": 5,
       "mine": false
      },
@@ -20420,7 +20420,7 @@
       "team": "One Tribe Next Gen",
       "age": 18,
       "pos": "H",
-      "g": 1,
+      "g": 0,
       "a": 4,
       "b": 5,
       "mine": false
@@ -20430,8 +20430,8 @@
       "team": "One Tribe Next Gen",
       "age": 19,
       "pos": "H",
-      "g": 0,
-      "a": 3,
+      "g": 1,
+      "a": 4,
       "b": 4,
       "mine": false
      },
@@ -20441,7 +20441,7 @@
       "age": 17,
       "pos": "H",
       "g": 0,
-      "a": 6,
+      "a": 5,
       "b": 5,
       "mine": false
      },
@@ -25385,7 +25385,7 @@
       "mine": false
      },
      {
-      "name": "Tommaso Valentini",
+      "name": "Jacopo Casali",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -28478,7 +28478,7 @@
       "age": 17,
       "pos": "C",
       "g": 8,
-      "a": 7,
+      "a": 5,
       "b": 8,
       "mine": false
      },
@@ -28487,8 +28487,8 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 18,
-      "a": 3,
+      "g": 20,
+      "a": 4,
       "b": 13,
       "mine": false
      },
@@ -28498,7 +28498,7 @@
       "age": 17,
       "pos": "C",
       "g": 11,
-      "a": 8,
+      "a": 7,
       "b": 7,
       "mine": false
      },
@@ -28507,8 +28507,8 @@
       "team": "One Tribe Next Gen",
       "age": 18,
       "pos": "H",
-      "g": 6,
-      "a": 14,
+      "g": 7,
+      "a": 13,
       "b": 6,
       "mine": false
      },
@@ -28518,7 +28518,7 @@
       "age": 17,
       "pos": "C",
       "g": 8,
-      "a": 7,
+      "a": 5,
       "b": 9,
       "mine": false
      },
@@ -28527,9 +28527,19 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 12,
-      "a": 3,
-      "b": 8,
+      "g": 15,
+      "a": 6,
+      "b": 9,
+      "mine": false
+     },
+     {
+      "name": "Jacopo Casali",
+      "team": "One Tribe Next Gen",
+      "age": 17,
+      "pos": "H",
+      "g": 7,
+      "a": 19,
+      "b": 7,
       "mine": false
      },
      {
@@ -28537,19 +28547,9 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 17,
-      "a": 7,
-      "b": 10,
-      "mine": false
-     },
-     {
-      "name": "Tommaso Valentini",
-      "team": "One Tribe Next Gen",
-      "age": 17,
-      "pos": "H",
-      "g": 2,
-      "a": 11,
-      "b": 1,
+      "g": 6,
+      "a": 1,
+      "b": 3,
       "mine": false
      },
      {
@@ -29169,9 +29169,9 @@
        },
        {
         "k": "Capocannoniere",
-        "name": "Alessandro Spiritigliozzi",
-        "team": "CUS Padova Barbastreji",
-        "txt": "18 mete",
+        "name": "Enrico Benassi",
+        "team": "One Tribe Next Gen",
+        "txt": "20 mete",
         "mine": false
        },
        {
@@ -29185,7 +29185,7 @@
         "k": "Rivelazione dell’anno",
         "name": "Enrico Benassi",
         "team": "One Tribe Next Gen",
-        "txt": "17 anni: 18 mete, 3 assist, 13 difese",
+        "txt": "17 anni: 20 mete, 4 assist, 13 difese",
         "mine": false
        },
        {
@@ -29210,8 +29210,8 @@
         "mine": false
        },
        {
-        "name": "Matteo Paradisi",
-        "team": "Cotarica Runners",
+        "name": "Jacopo Casali",
+        "team": "One Tribe Next Gen",
         "pos": "H",
         "mine": false
        },
@@ -29222,14 +29222,14 @@
         "mine": false
        },
        {
-        "name": "Simone D'arpino",
-        "team": "BFD Zero51",
+        "name": "Enrico Benassi",
+        "team": "One Tribe Next Gen",
         "pos": "C",
         "mine": false
        },
        {
-        "name": "Enrico Benassi",
-        "team": "One Tribe Next Gen",
+        "name": "Simone D'arpino",
+        "team": "BFD Zero51",
         "pos": "C",
         "mine": false
        },
@@ -33419,7 +33419,7 @@
       "mine": false
      },
      {
-      "name": "Tommaso Valentini",
+      "name": "Jacopo Casali",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -36637,8 +36637,8 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 8,
-      "a": 4,
+      "g": 9,
+      "a": 5,
       "b": 12,
       "mine": false
      },
@@ -36647,8 +36647,8 @@
       "team": "One Tribe Next Gen",
       "age": 18,
       "pos": "H",
-      "g": 1,
-      "a": 10,
+      "g": 2,
+      "a": 7,
       "b": 6,
       "mine": false
      },
@@ -36657,9 +36657,9 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 6,
-      "a": 2,
-      "b": 13,
+      "g": 7,
+      "a": 1,
+      "b": 15,
       "mine": false
      },
      {
@@ -36667,9 +36667,19 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 7,
-      "a": 5,
-      "b": 19,
+      "g": 6,
+      "a": 4,
+      "b": 17,
+      "mine": false
+     },
+     {
+      "name": "Jacopo Casali",
+      "team": "One Tribe Next Gen",
+      "age": 17,
+      "pos": "H",
+      "g": 2,
+      "a": 10,
+      "b": 15,
       "mine": false
      },
      {
@@ -36677,18 +36687,8 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 7,
-      "a": 4,
-      "b": 15,
-      "mine": false
-     },
-     {
-      "name": "Tommaso Valentini",
-      "team": "One Tribe Next Gen",
-      "age": 17,
-      "pos": "H",
-      "g": 0,
-      "a": 3,
+      "g": 3,
+      "a": 1,
       "b": 5,
       "mine": false
      },
@@ -36697,7 +36697,7 @@
       "team": "One Tribe Next Gen",
       "age": 18,
       "pos": "H",
-      "g": 1,
+      "g": 0,
       "a": 2,
       "b": 4,
       "mine": false
@@ -36707,8 +36707,8 @@
       "team": "One Tribe Next Gen",
       "age": 19,
       "pos": "H",
-      "g": 0,
-      "a": 3,
+      "g": 1,
+      "a": 4,
       "b": 4,
       "mine": false
      },
@@ -36718,7 +36718,7 @@
       "age": 17,
       "pos": "H",
       "g": 0,
-      "a": 5,
+      "a": 4,
       "b": 5,
       "mine": false
      },
@@ -41710,7 +41710,7 @@
       "mine": false
      },
      {
-      "name": "Tommaso Valentini",
+      "name": "Jacopo Casali",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -44768,7 +44768,7 @@
       "age": 17,
       "pos": "C",
       "g": 6,
-      "a": 7,
+      "a": 5,
       "b": 9,
       "mine": false
      },
@@ -44777,8 +44777,8 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 15,
-      "a": 3,
+      "g": 17,
+      "a": 4,
       "b": 8,
       "mine": false
      },
@@ -44797,8 +44797,8 @@
       "team": "One Tribe Next Gen",
       "age": 18,
       "pos": "H",
-      "g": 5,
-      "a": 12,
+      "g": 6,
+      "a": 9,
       "b": 8,
       "mine": false
      },
@@ -44807,8 +44807,8 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 6,
-      "a": 4,
+      "g": 5,
+      "a": 5,
       "b": 9,
       "mine": false
      },
@@ -44817,9 +44817,19 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 10,
-      "a": 3,
-      "b": 9,
+      "g": 13,
+      "a": 5,
+      "b": 10,
+      "mine": false
+     },
+     {
+      "name": "Jacopo Casali",
+      "team": "One Tribe Next Gen",
+      "age": 17,
+      "pos": "H",
+      "g": 5,
+      "a": 16,
+      "b": 6,
       "mine": false
      },
      {
@@ -44827,19 +44837,9 @@
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
-      "g": 12,
-      "a": 6,
-      "b": 9,
-      "mine": false
-     },
-     {
-      "name": "Tommaso Valentini",
-      "team": "One Tribe Next Gen",
-      "age": 17,
-      "pos": "H",
-      "g": 2,
-      "a": 9,
-      "b": 5,
+      "g": 4,
+      "a": 0,
+      "b": 7,
       "mine": false
      },
      {
@@ -44848,7 +44848,7 @@
       "age": 18,
       "pos": "H",
       "g": 0,
-      "a": 10,
+      "a": 11,
       "b": 7,
       "mine": false
      },
@@ -44858,7 +44858,7 @@
       "age": 19,
       "pos": "H",
       "g": 2,
-      "a": 5,
+      "a": 4,
       "b": 5,
       "mine": false
      },
