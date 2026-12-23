@@ -3857,23 +3857,23 @@
      {
       "r": "H",
       "s": {
-       "lan": 82,
-       "buc": 83,
+       "lan": 83,
+       "buc": 80,
        "spa": 83,
-       "dif": 69,
-       "sal": 72,
-       "sca": 73,
-       "tuf": 75,
-       "vel": 73,
-       "vis": 80,
-       "res": 76,
-       "pre": 78,
-       "agi": 73
+       "dif": 71,
+       "sal": 75,
+       "sca": 72,
+       "tuf": 77,
+       "vel": 74,
+       "vis": 78,
+       "res": 74,
+       "pre": 77,
+       "agi": 76
       },
       "age": 17,
-      "label": "Tommaso Valentini",
-      "n": "Valentini",
-      "full": "Valentini Tommaso"
+      "label": "Jacopo Casali",
+      "n": "Casali",
+      "full": "Casali Jacopo"
      },
      {
       "r": "H",
@@ -10509,7 +10509,7 @@
      "prize": 25,
      "obj": 0,
      "now": 369,
-     "winP": "f:3fed6960d73aa637",
+     "winP": "f:3fed696051cb03cf",
      "rank": 12,
      "end": 135,
      "after": 160
@@ -10533,7 +10533,7 @@
       "prize": 25,
       "obj": 0,
       "now": 369,
-      "winP": "f:3fed6960d73aa637",
+      "winP": "f:3fed696051cb03cf",
       "rank": 12,
       "end": 135,
       "after": 160
@@ -10937,7 +10937,7 @@
      "prize": 40,
      "obj": 0,
      "now": 260,
-     "winP": "f:3fe352242667e6ba",
+     "winP": "f:3fe351ef3245b1a6",
      "rank": 9,
      "end": 101,
      "after": 141
@@ -10961,7 +10961,7 @@
       "prize": 40,
       "obj": 0,
       "now": 260,
-      "winP": "f:3fe42a4c9573fa29",
+      "winP": "f:3fe42a1b290fc89e",
       "rank": 9,
       "end": 115,
       "after": 155
@@ -11371,7 +11371,7 @@
      "prize": 59,
      "obj": 32,
      "now": 49,
-     "winP": "f:3fde093b3dcfdca1",
+     "winP": "f:3fde08147d61f4a6",
      "rank": 5,
      "end": -191,
      "after": -100
@@ -11395,7 +11395,7 @@
       "prize": 59,
       "obj": 32,
       "now": 49,
-      "winP": "f:3fe1463ca5854494",
+      "winP": "f:3fe145bcebbc0ab9",
       "rank": 5,
       "end": -188,
       "after": -97
@@ -11843,7 +11843,7 @@
      "prize": 15,
      "obj": 0,
      "now": 119,
-     "winP": "f:3fda95a7f26b1485",
+     "winP": "f:3fda94266138572d",
      "rank": 14,
      "end": 73,
      "after": 88
@@ -11867,7 +11867,7 @@
       "prize": 15,
       "obj": 0,
       "now": 119,
-      "winP": "f:3fe103727e1c8af3",
+      "winP": "f:3fe102d844083f36",
       "rank": 14,
       "end": 71,
       "after": 86
@@ -12266,7 +12266,7 @@
      "prize": 25,
      "obj": 0,
      "now": 265,
-     "winP": "f:3feb0c94de80eb33",
+     "winP": "f:3feb0c93518c483d",
      "rank": 12,
      "end": 149,
      "after": 174
@@ -12290,7 +12290,7 @@
       "prize": 25,
       "obj": 0,
       "now": 265,
-      "winP": "f:3fec5e68a57decc2",
+      "winP": "f:3fec5e6782641feb",
       "rank": 12,
       "end": 109,
       "after": 134
@@ -12700,7 +12700,7 @@
      "prize": 35,
      "obj": 0,
      "now": 101,
-     "winP": "f:3fdddf0e3903327a",
+     "winP": "f:3fddde8d16d87ecd",
      "rank": 10,
      "end": 84,
      "after": 119
@@ -12724,7 +12724,7 @@
       "prize": 35,
       "obj": 0,
       "now": 101,
-      "winP": "f:3fe48a3132d38725",
+      "winP": "f:3fe48a06276ff5ec",
       "rank": 10,
       "end": 63,
       "after": 98
@@ -13158,7 +13158,7 @@
       "prize": 30,
       "obj": 0,
       "now": 331,
-      "winP": "f:3fde44660d19ffc2",
+      "winP": "f:3fde42e475bed1cf",
       "rank": 11,
       "end": 50,
       "after": 80
@@ -13617,7 +13617,7 @@
       "prize": 54,
       "obj": 0,
       "now": -69,
-      "winP": "f:3fda2e0181d14543",
+      "winP": "f:3fda2c17c9bd10c5",
       "rank": 6,
       "end": -32,
       "after": 22
@@ -14046,7 +14046,7 @@
       "prize": 64,
       "obj": 38,
       "now": 171,
-      "winP": "f:3fe8e693c5abc02b",
+      "winP": "f:3fe8e68c67465b24",
       "rank": 4,
       "end": 261,
       "after": 363
@@ -14474,7 +14474,7 @@
       "prize": 10,
       "obj": 0,
       "now": 89,
-      "winP": "f:3fe9c39dbf071d4f",
+      "winP": "f:3fe9c399247933b5",
       "rank": 15,
       "end": 37,
       "after": 47
@@ -15361,7 +15361,7 @@
       "prize": 5,
       "obj": 0,
       "now": -165,
-      "winP": "f:3fd971b0127ae6eb",
+      "winP": "f:3fd96fcc3670b415",
       "rank": 16,
       "end": 118,
       "after": 123
@@ -16212,7 +16212,7 @@
       "prize": 30,
       "obj": 0,
       "now": 209,
-      "winP": "f:3fe3bcf25699f8c5",
+      "winP": "f:3fe3bcb8da972cbd",
       "rank": 11,
       "end": 265,
       "after": 295

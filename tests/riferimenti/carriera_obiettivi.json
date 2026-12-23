@@ -3857,23 +3857,23 @@
      {
       "r": "H",
       "s": {
-       "lan": 82,
-       "buc": 83,
+       "lan": 83,
+       "buc": 80,
        "spa": 83,
-       "dif": 69,
-       "sal": 72,
-       "sca": 73,
-       "tuf": 75,
-       "vel": 73,
-       "vis": 80,
-       "res": 76,
-       "pre": 78,
-       "agi": 73
+       "dif": 71,
+       "sal": 75,
+       "sca": 72,
+       "tuf": 77,
+       "vel": 74,
+       "vis": 78,
+       "res": 74,
+       "pre": 77,
+       "agi": 76
       },
       "age": 17,
-      "label": "Tommaso Valentini",
-      "n": "Valentini",
-      "full": "Valentini Tommaso"
+      "label": "Jacopo Casali",
+      "n": "Casali",
+      "full": "Casali Jacopo"
      },
      {
       "r": "H",
@@ -10685,8 +10685,8 @@
      "name": "",
      "fix": 16
     },
-    "spBase": "f:402fcf251477f20e",
-    "ecoK": "f:3ffe5de2a2826455"
+    "spBase": "f:402fcf0faec69865",
+    "ecoK": "f:3ffe5dce35355772"
    },
    {
     "i": 1,
@@ -12360,8 +12360,8 @@
      "name": "",
      "fix": 11
     },
-    "spBase": "f:4026c8b8dc2e6523",
-    "ecoK": "f:3ffe7af9044f30d2"
+    "spBase": "f:4026c8a94eff2c69",
+    "ecoK": "f:3ffe7ae4364f6039"
    },
    {
     "i": 4,
@@ -14033,8 +14033,8 @@
      "name": "",
      "fix": 11
     },
-    "spBase": "f:4025200580d282ae",
-    "ecoK": "f:3ffe65536dd854e4"
+    "spBase": "f:40251ff73d92b999",
+    "ecoK": "f:3ffe653ee83fc6e6"
    },
    {
     "i": 7,
@@ -15712,8 +15712,8 @@
      "name": "",
      "fix": 17
     },
-    "spBase": "f:40310d63e772943a",
-    "ecoK": "f:3ffe61fa69a2873e"
+    "spBase": "f:40310d58689379f4",
+    "ecoK": "f:3ffe61e5ee36164b"
    },
    {
     "i": 10,
@@ -17391,8 +17391,8 @@
      "name": "",
      "fix": 16
     },
-    "spBase": "f:403004b978489f2a",
-    "ecoK": "f:3ffe5de2a2826455"
+    "spBase": "f:403004aeb1d3d154",
+    "ecoK": "f:3ffe5dce35355772"
    },
    {
     "i": 13,
@@ -19064,8 +19064,8 @@
      "name": "",
      "fix": 13
     },
-    "spBase": "f:402a368e79774dd3",
-    "ecoK": "f:3ffe7af9044f30d2"
+    "spBase": "f:402a367c951b4da2",
+    "ecoK": "f:3ffe7ae4364f6039"
    },
    {
     "i": 16,

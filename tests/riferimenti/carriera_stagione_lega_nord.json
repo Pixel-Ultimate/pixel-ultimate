@@ -2405,7 +2405,7 @@
        "win": false,
        "att": 0,
        "cap": 0,
-       "dem": 594,
+       "dem": 593,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -6548,14 +6548,14 @@
          "k": "MVP del campionato",
          "name": "Adrian Collantes",
          "team": "Gentle Open",
-         "txt": "8 mete, 18 assist, 10 difese",
+         "txt": "9 mete, 18 assist, 10 difese",
          "mine": false
         },
         {
          "k": "Attaccante dell’anno",
          "name": "Lander Decraene",
          "team": "Gentle Open",
-         "txt": "25 tra mete e assist",
+         "txt": "24 tra mete e assist",
          "mine": false
         },
         {
@@ -6567,16 +6567,16 @@
         },
         {
          "k": "Capocannoniere",
-         "name": "Arthur Vande Weghe",
+         "name": "Arthur Fieuws",
          "team": "Gentle Open",
-         "txt": "18 mete",
+         "txt": "17 mete",
          "mine": false
         },
         {
          "k": "Re degli assist",
          "name": "Lander Decraene",
          "team": "Gentle Open",
-         "txt": "23 assist",
+         "txt": "22 assist",
          "mine": false
         },
         {
@@ -6626,14 +6626,14 @@
          "mine": false
         },
         {
-         "name": "Jens Thijs",
+         "name": "Stern Ongenaet",
          "team": "Gentle Open",
          "pos": "C",
          "mine": false
         },
         {
-         "name": "Arthur Vande Weghe",
-         "team": "Gentle Open",
+         "name": "Bobby Clements",
+         "team": "Jetset Open",
          "pos": "C",
          "mine": false
         }
@@ -6780,7 +6780,7 @@
         "Freezzz Beezzz one": [
          3,
          7,
-         0
+         1
         ],
         "Jetset Open": [
          3,
@@ -6790,41 +6790,41 @@
         "Gentle Open Too": [
          3,
          7,
-         0
+         1
         ],
         "Eulchtimate Open 1": [
          3,
          7,
-         4
+         1
         ],
         "Armada Open": [
          3,
          7,
-         2
+         3
         ],
         "Jetset Open 2": [
-         0,
-         6,
-         7
-        ],
-        "Blackbirds Open 1": [
          3,
          7,
          6
         ],
-        "Les Hiboux Glorieux": [
-         0,
-         2,
-         7
-        ],
         "Helgtre Open": [
          0,
-         4,
+         6,
          7
         ],
         "Diabolic Heaven Open 1": [
          0,
+         3,
+         7
+        ],
+        "Blackbirds Open 1": [
          0,
+         1,
+         7
+        ],
+        "Les Hiboux Glorieux": [
+         0,
+         1,
          7
         ],
         "Freezzz Beezzz HIVE": [
@@ -6832,12 +6832,12 @@
          0,
          7
         ],
-        "Éclipse Solaire": [
+        "Gentle Rockets": [
          0,
-         0,
+         1,
          7
         ],
-        "Gentle Rockets": [
+        "Éclipse Solaire": [
          0,
          0,
          7
@@ -6848,12 +6848,12 @@
        "news": [
         "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Gregoire Peterkenne (Overall 82, +2), Benjamin Jonkers (Overall 90, +1), Jérôme Deridder (Overall 85, +1).",
         "Obiettivi personali di questa stagione: Daan De Marrée vuole segnare almeno 4 mete; Arvids Karklins vuole servire almeno 5 assist; Jérôme Deridder vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
-        "Mercato d’estate: 9 operazioni tra le altre squadre (9 acquisti). I colpi più grandi:"
+        "Mercato d’estate: 11 operazioni tra le altre squadre (11 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 60,
        "alerts": [
         "Thomas Edmonds (33 anni) comincia a pensare al ritiro: se gioca poco o cala, potrebbe smettere già a fine stagione.",
-        "Reph Jonkers (36 anni, Overall 88) ha annunciato che questa sarà la sua ultima stagione."
+        "Matthieu Muller (31 anni, Overall 83) ha annunciato che questa sarà la sua ultima stagione."
        ],
        "sq": [
         [
@@ -7094,218 +7094,218 @@
        ],
        "Eulchtimate Open 1": [
         20,
-        15856,
+        15857,
         564
        ],
        "Freezzz Beezzz one": [
         20,
-        19073,
-        456
+        19175,
+        461
        ],
        "Gentle Open": [
-        20,
-        20218,
-        475
+        19,
+        19169,
+        469
        ],
        "Gentle Open Too": [
         17,
-        14478,
+        14480,
         435
        ],
        "Blackbirds Open 1": [
         16,
-        12157,
-        435
+        11784,
+        434
        ],
        "Jetset Open 2": [
         17,
-        13276,
-        448
+        13088,
+        447
        ],
        "Diabolic Heaven Open 1": [
-        18,
-        12790,
-        500
+        19,
+        13905,
+        531
        ],
        "Flying Rabbits Katch-up": [
-        17,
-        11970,
-        458
+        16,
+        11185,
+        423
        ],
        "Antwerp Ultimate Open": [
         18,
-        12785,
-        479
+        12591,
+        480
        ],
        "Helgtre Open": [
         17,
-        12446,
+        13004,
         446
        ],
        "Les Hiboux Glorieux": [
         17,
-        12387,
-        500
+        12382,
+        499
        ],
        "Freezzz Beezzz HIVE": [
-        18,
-        12457,
-        473
+        17,
+        12122,
+        442
        ],
        "Gentle Rockets": [
         18,
-        12058,
-        492
+        12159,
+        493
        ],
        "XL Open 1": [
         17,
-        11170,
-        439
+        11508,
+        438
        ],
        "Disco Duro": [
         17,
-        11111,
+        11043,
         502
        ],
        "KUFC": [
-        18,
-        11939,
-        461
+        17,
+        10766,
+        430
        ],
        "Éclipse Solaire": [
         20,
-        13275,
-        517
+        13061,
+        516
        ],
        "Oufti-Ké-Rêve": [
         17,
-        11678,
+        11620,
         503
        ],
        "VOS Open": [
-        16,
-        10685,
-        444
+        17,
+        11181,
+        474
        ],
        "Flywin open 1": [
-        20,
-        12872,
-        541
+        19,
+        11897,
+        505
        ],
        "Blackbirds Open 2": [
         20,
-        12179,
-        544
+        12699,
+        543
        ],
        "Stoemps Burrata": [
         18,
-        11366,
-        485
+        11418,
+        484
        ],
        "Zero Gravity": [
         15,
-        9548,
+        9585,
         399
        ],
        "Flywin open 2": [
         17,
-        10081,
-        476
+        9778,
+        474
        ],
        "Ultimate Delux O": [
-        17,
-        11331,
-        480
+        18,
+        11511,
+        514
        ],
        "Les Chouettes Glorieuses": [
-        18,
-        11614,
-        503
+        17,
+        10703,
+        470
        ],
        "Red Nuts": [
         17,
-        10083,
-        440
+        9990,
+        444
        ],
        "Freespect": [
         19,
-        11001,
-        515
+        10989,
+        516
        ],
        "Mighty DUCs": [
-        20,
-        11889,
-        535
+        19,
+        11071,
+        503
        ],
        "XL Open 2": [
         17,
-        9266,
-        468
+        9270,
+        466
        ],
        "White Foxes Open": [
         17,
-        9816,
-        467
+        9902,
+        465
        ],
        "Helgtre Knallers": [
         20,
-        10901,
-        558
+        11060,
+        567
        ],
        "Jetset Propellers": [
         15,
-        9187,
-        419
+        8789,
+        420
        ],
        "Diabolic Heaven Open 2": [
         18,
-        10110,
-        483
+        9916,
+        480
        ],
        "Lievegem Frisbee Team": [
         18,
-        9841,
-        472
+        9849,
+        471
        ],
        "Eulchtimate Open 2": [
         16,
-        8381,
-        416
+        8663,
+        415
        ],
        "Area 51": [
         20,
-        9972,
+        10407,
         578
        ],
        "Frisco Duro": [
-        18,
-        9686,
-        469
+        19,
+        10808,
+        501
        ],
        "PUF": [
-        19,
-        9754,
-        514
+        20,
+        10795,
+        550
        ],
        "Stoemps Antipasti": [
         17,
-        8083,
+        7890,
         462
        ],
        "Éclipse Lunaire": [
-        18,
-        10218,
-        499
+        19,
+        10749,
+        530
        ],
        "Cerfs de Bure": [
         18,
-        9743,
-        486
+        9057,
+        485
        ],
        "Jetset Zeppelins": [
         18,
-        8621,
-        500
+        8481,
+        501
        ]
       },
       "sq": [
@@ -7860,13 +7860,13 @@
         "Eulchtimate Open 1",
         "Armada Open",
         "Jetset Open 2",
-        "Blackbirds Open 1",
-        "Les Hiboux Glorieux",
         "Helgtre Open",
         "Diabolic Heaven Open 1",
+        "Blackbirds Open 1",
+        "Les Hiboux Glorieux",
         "Freezzz Beezzz HIVE",
-        "Éclipse Solaire",
-        "Gentle Rockets"
+        "Gentle Rockets",
+        "Éclipse Solaire"
        ]
       },
       "obj": {
@@ -7886,7 +7886,7 @@
           "tgt": 4,
           "exp": 2,
           "txt": "Prime 4 in classifica",
-          "reward": 85
+          "reward": 84
          }
         },
         {
@@ -7908,7 +7908,7 @@
           "tgt": 1,
           "exp": 2,
           "txt": "Titolo del Belgio",
-          "reward": 425,
+          "reward": 423,
           "title": 1
          }
         }
@@ -7931,13 +7931,13 @@
            "Eulchtimate Open 1",
            "Armada Open",
            "Jetset Open 2",
-           "Blackbirds Open 1",
-           "Les Hiboux Glorieux",
            "Helgtre Open",
            "Diabolic Heaven Open 1",
+           "Blackbirds Open 1",
+           "Les Hiboux Glorieux",
            "Freezzz Beezzz HIVE",
-           "Éclipse Solaire",
-           "Gentle Rockets"
+           "Gentle Rockets",
+           "Éclipse Solaire"
           ]
          ]
         }
@@ -7950,19 +7950,19 @@
            "Antwerp Ultimate Open",
            "Flying Rabbits Katch-up",
            "Oufti-Ké-Rêve",
-           "KUFC",
-           "Ultimate Delux O",
+           "XL Open 1",
+           "Blackbirds Open 2",
            "VOS Open",
            "Disco Duro",
-           "Les Chouettes Glorieuses",
-           "Flywin open 1",
-           "XL Open 1",
+           "Ultimate Delux O",
            "Stoemps Burrata",
+           "KUFC",
+           "Les Chouettes Glorieuses",
            "Zero Gravity",
-           "Blackbirds Open 2",
-           "Jetset Propellers",
+           "Flywin open 1",
+           "Red Nuts",
            "Mighty DUCs",
-           "Red Nuts"
+           "Jetset Propellers"
           ]
          ]
         }
@@ -7972,19 +7972,19 @@
          "id": "",
          "pools": [
           [
-           "Flywin open 2",
            "Freespect",
            "White Foxes Open",
-           "Éclipse Lunaire",
-           "Diabolic Heaven Open 2",
-           "Lievegem Frisbee Team",
-           "Helgtre Knallers",
-           "XL Open 2",
-           "Cerfs de Bure",
            "Frisco Duro",
+           "Flywin open 2",
+           "Éclipse Lunaire",
+           "Helgtre Knallers",
            "PUF",
-           "Eulchtimate Open 2",
+           "Lievegem Frisbee Team",
+           "Diabolic Heaven Open 2",
+           "XL Open 2",
            "Area 51",
+           "Eulchtimate Open 2",
+           "Cerfs de Bure",
            "Jetset Zeppelins",
            "Stoemps Antipasti"
           ]
@@ -8089,15 +8089,15 @@
         0
        ]
       },
-      "prima": "Gentle Rockets",
+      "prima": "Éclipse Solaire",
       "label": "Giornata 2 di 15",
       "mm": {
        "v": "A",
-       "opp": "Gentle Rockets",
+       "opp": "Éclipse Solaire",
        "win": true,
        "att": 0,
        "cap": 0,
-       "dem": 554,
+       "dem": 553,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -8112,11 +8112,11 @@
       },
       "lm": {
        "v": "A",
-       "opp": "Gentle Rockets",
+       "opp": "Éclipse Solaire",
        "win": true,
        "att": 0,
        "cap": 0,
-       "dem": 536,
+       "dem": 535,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -8129,7 +8129,7 @@
        "stf": 0,
        "net": -43
       },
-      "msg": "Giornata 2 di 15 conclusa: 7° nel girone. Prossima: Éclipse Solaire.",
+      "msg": "Giornata 2 di 15 conclusa: 7° nel girone. Prossima: Gentle Rockets.",
       "s": {
        "season": 2,
        "round": 2,
@@ -8156,7 +8156,7 @@
         "Freezzz Beezzz one": [
          6,
          14,
-         0
+         1
         ],
         "Jetset Open": [
          6,
@@ -8166,41 +8166,41 @@
         "Gentle Open Too": [
          6,
          14,
-         1
+         2
         ],
         "Eulchtimate Open 1": [
          6,
          14,
-         7
+         5
         ],
         "Armada Open": [
          6,
          14,
-         4
+         5
         ],
         "Jetset Open 2": [
-         0,
-         8,
-         14
-        ],
-        "Blackbirds Open 1": [
          3,
-         10,
+         9,
          13
-        ],
-        "Les Hiboux Glorieux": [
-         0,
-         3,
-         14
         ],
         "Helgtre Open": [
          0,
-         6,
+         10,
          14
         ],
         "Diabolic Heaven Open 1": [
          0,
+         4,
+         14
+        ],
+        "Blackbirds Open 1": [
          0,
+         3,
+         14
+        ],
+        "Les Hiboux Glorieux": [
+         0,
+         1,
          14
         ],
         "Freezzz Beezzz HIVE": [
@@ -8208,12 +8208,12 @@
          0,
          14
         ],
-        "Éclipse Solaire": [
+        "Gentle Rockets": [
          0,
-         0,
+         1,
          7
         ],
-        "Gentle Rockets": [
+        "Éclipse Solaire": [
          0,
          3,
          14
@@ -8556,15 +8556,15 @@
         0
        ]
       },
-      "prima": "Éclipse Solaire",
+      "prima": "Gentle Rockets",
       "label": "Giornata 3 di 15",
       "mm": {
        "v": "H",
-       "opp": "Éclipse Solaire",
+       "opp": "Gentle Rockets",
        "win": true,
-       "att": 592,
-       "cap": 624,
-       "dem": 592,
+       "att": 591,
+       "cap": 623,
+       "dem": 591,
        "full": false,
        "gate": 57,
        "rent": 0,
@@ -8579,10 +8579,10 @@
       },
       "lm": {
        "v": "H",
-       "opp": "Éclipse Solaire",
+       "opp": "Gentle Rockets",
        "win": true,
        "att": 615,
-       "cap": 624,
+       "cap": 623,
        "dem": 615,
        "full": false,
        "gate": 60,
@@ -8623,7 +8623,7 @@
         "Freezzz Beezzz one": [
          9,
          21,
-         0
+         1
         ],
         "Jetset Open": [
          9,
@@ -8633,56 +8633,56 @@
         "Gentle Open Too": [
          9,
          21,
-         4
+         3
         ],
         "Eulchtimate Open 1": [
-         6,
-         15,
-         14
-        ],
-        "Armada Open": [
          9,
          21,
-         5
+         7
+        ],
+        "Armada Open": [
+         6,
+         16,
+         12
         ],
         "Jetset Open 2": [
-         0,
-         11,
-         21
-        ],
-        "Blackbirds Open 1": [
          3,
          10,
          20
         ],
-        "Les Hiboux Glorieux": [
-         0,
-         3,
-         21
-        ],
         "Helgtre Open": [
          0,
-         6,
+         10,
          21
         ],
         "Diabolic Heaven Open 1": [
          0,
+         4,
+         21
+        ],
+        "Blackbirds Open 1": [
          0,
+         3,
+         21
+        ],
+        "Les Hiboux Glorieux": [
+         0,
+         1,
          14
         ],
         "Freezzz Beezzz HIVE": [
          3,
          7,
-         15
-        ],
-        "Éclipse Solaire": [
-         0,
-         0,
          14
         ],
         "Gentle Rockets": [
          0,
-         4,
+         1,
+         14
+        ],
+        "Éclipse Solaire": [
+         0,
+         3,
          21
         ]
        },
@@ -9031,7 +9031,7 @@
        "win": true,
        "att": 0,
        "cap": 0,
-       "dem": 675,
+       "dem": 674,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -9050,7 +9050,7 @@
        "win": true,
        "att": 0,
        "cap": 0,
-       "dem": 673,
+       "dem": 672,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -9063,7 +9063,7 @@
        "stf": 0,
        "net": -43
       },
-      "msg": "Giornata 4 di 15 conclusa: 5° nel girone. Prossima: Diabolic Heaven Open 1.",
+      "msg": "Giornata 4 di 15 conclusa: 6° nel girone. Prossima: Les Hiboux Glorieux.",
       "s": {
        "season": 2,
        "round": 4,
@@ -9090,7 +9090,7 @@
         "Freezzz Beezzz one": [
          12,
          28,
-         0
+         1
         ],
         "Jetset Open": [
          12,
@@ -9098,58 +9098,58 @@
          2
         ],
         "Gentle Open Too": [
-         12,
-         28,
+         9,
+         26,
          10
         ],
         "Eulchtimate Open 1": [
-         6,
-         21,
-         21
-        ],
-        "Armada Open": [
-         9,
-         21,
+         12,
+         28,
          12
         ],
-        "Jetset Open 2": [
-         0,
-         11,
-         28
+        "Armada Open": [
+         6,
+         16,
+         19
         ],
-        "Blackbirds Open 1": [
+        "Jetset Open 2": [
          3,
          10,
          27
         ],
-        "Les Hiboux Glorieux": [
-         0,
-         3,
-         21
-        ],
         "Helgtre Open": [
-         3,
-         13,
-         21
+         0,
+         10,
+         28
         ],
         "Diabolic Heaven Open 1": [
+         0,
+         4,
+         21
+        ],
+        "Blackbirds Open 1": [
          3,
-         7,
-         20
+         10,
+         24
+        ],
+        "Les Hiboux Glorieux": [
+         3,
+         8,
+         17
         ],
         "Freezzz Beezzz HIVE": [
          3,
          12,
-         22
-        ],
-        "Éclipse Solaire": [
-         0,
-         6,
          21
         ],
         "Gentle Rockets": [
          0,
          4,
+         21
+        ],
+        "Éclipse Solaire": [
+         0,
+         6,
          28
         ]
        },
@@ -9490,17 +9490,17 @@
         0
        ]
       },
-      "prima": "Diabolic Heaven Open 1",
+      "prima": "Les Hiboux Glorieux",
       "label": "Giornata 5 di 15",
       "mm": {
        "v": "H",
-       "opp": "Diabolic Heaven Open 1",
+       "opp": "Les Hiboux Glorieux",
        "win": true,
-       "att": 624,
-       "cap": 624,
-       "dem": 734,
+       "att": 623,
+       "cap": 623,
+       "dem": 733,
        "full": true,
-       "gate": 61,
+       "gate": 60,
        "rent": 0,
        "spon": 14,
        "wb": 8,
@@ -9509,17 +9509,17 @@
        "wage": 61,
        "up": 0,
        "stf": 0,
-       "net": 22
+       "net": 21
       },
       "lm": {
        "v": "H",
-       "opp": "Diabolic Heaven Open 1",
+       "opp": "Les Hiboux Glorieux",
        "win": true,
-       "att": 624,
-       "cap": 624,
-       "dem": 740,
+       "att": 623,
+       "cap": 623,
+       "dem": 738,
        "full": true,
-       "gate": 61,
+       "gate": 60,
        "rent": 0,
        "spon": 14,
        "wb": 8,
@@ -9528,15 +9528,15 @@
        "wage": 61,
        "up": 0,
        "stf": 0,
-       "net": 22
+       "net": 21
       },
-      "msg": "Giornata 5 di 15 conclusa: 4° nel girone. Prossima: Helgtre Open.",
+      "msg": "Giornata 5 di 15 conclusa: 4° nel girone. Prossima: Blackbirds Open 1.",
       "s": {
        "season": 2,
        "round": 5,
        "event": "camp",
        "done": false,
-       "cash": 37,
+       "cash": 36,
        "mor": "f:4055ceea0ca100ba",
        "chem": "f:404c19999999999a",
        "rep": "f:404c400000000000",
@@ -9552,12 +9552,12 @@
         "Gentle Open": [
          15,
          35,
-         0
+         1
         ],
         "Freezzz Beezzz one": [
          15,
          35,
-         0
+         1
         ],
         "Jetset Open": [
          15,
@@ -9565,58 +9565,58 @@
          5
         ],
         "Gentle Open Too": [
-         12,
-         31,
+         9,
+         29,
          17
         ],
         "Eulchtimate Open 1": [
-         6,
-         21,
-         28
-        ],
-        "Armada Open": [
-         9,
-         21,
+         12,
+         28,
          19
         ],
+        "Armada Open": [
+         6,
+         17,
+         26
+        ],
         "Jetset Open 2": [
-         0,
+         3,
+         10,
+         27
+        ],
+        "Helgtre Open": [
+         3,
+         17,
+         32
+        ],
+        "Diabolic Heaven Open 1": [
+         3,
          11,
-         28
+         23
         ],
         "Blackbirds Open 1": [
          6,
          17,
-         31
+         28
         ],
         "Les Hiboux Glorieux": [
          3,
-         10,
+         8,
          24
-        ],
-        "Helgtre Open": [
-         6,
-         20,
-         25
-        ],
-        "Diabolic Heaven Open 1": [
-         3,
-         7,
-         27
         ],
         "Freezzz Beezzz HIVE": [
          3,
          16,
-         29
-        ],
-        "Éclipse Solaire": [
-         0,
-         9,
          28
         ],
         "Gentle Rockets": [
          0,
-         8,
+         6,
+         28
+        ],
+        "Éclipse Solaire": [
+         0,
+         10,
          35
         ]
        },
@@ -9957,15 +9957,15 @@
         0
        ]
       },
-      "prima": "Helgtre Open",
+      "prima": "Blackbirds Open 1",
       "label": "Giornata 6 di 15",
       "mm": {
        "v": "A",
-       "opp": "Helgtre Open",
+       "opp": "Blackbirds Open 1",
        "win": true,
        "att": 0,
        "cap": 0,
-       "dem": 767,
+       "dem": 766,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -9980,11 +9980,11 @@
       },
       "lm": {
        "v": "A",
-       "opp": "Helgtre Open",
+       "opp": "Blackbirds Open 1",
        "win": true,
        "att": 0,
        "cap": 0,
-       "dem": 702,
+       "dem": 701,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -9997,13 +9997,13 @@
        "stf": 0,
        "net": -43
       },
-      "msg": "Giornata 6 di 15 conclusa: 4° nel girone. Prossima: Les Hiboux Glorieux.",
+      "msg": "Giornata 6 di 15 conclusa: 4° nel girone. Prossima: Diabolic Heaven Open 1.",
       "s": {
        "season": 2,
        "round": 6,
        "event": "camp",
        "done": false,
-       "cash": -6,
+       "cash": -7,
        "mor": "f:4055e09f71c41a41",
        "chem": "f:404c59999999999a",
        "rep": "f:404c400000000000",
@@ -10019,71 +10019,71 @@
         "Gentle Open": [
          18,
          42,
-         0
+         1
         ],
         "Freezzz Beezzz one": [
          18,
          42,
-         4
+         6
         ],
         "Jetset Open": [
          15,
-         39,
+         40,
          12
         ],
         "Gentle Open Too": [
-         12,
-         31,
+         9,
+         29,
          24
         ],
         "Eulchtimate Open 1": [
-         6,
-         21,
-         28
-        ],
-        "Armada Open": [
          12,
          28,
-         20
+         19
         ],
-        "Jetset Open 2": [
-         3,
-         18,
-         28
-        ],
-        "Blackbirds Open 1": [
+        "Armada Open": [
          9,
          24,
-         33
+         26
         ],
-        "Les Hiboux Glorieux": [
+        "Jetset Open 2": [
          6,
          17,
-         28
+         30
         ],
         "Helgtre Open": [
          6,
-         25,
-         32
+         24,
+         38
         ],
         "Diabolic Heaven Open 1": [
+         6,
+         18,
+         27
+        ],
+        "Blackbirds Open 1": [
+         6,
+         22,
+         35
+        ],
+        "Les Hiboux Glorieux": [
          3,
-         11,
-         34
+         12,
+         31
         ],
         "Freezzz Beezzz HIVE": [
          3,
-         18,
-         36
-        ],
-        "Éclipse Solaire": [
-         0,
-         9,
+         22,
          35
         ],
         "Gentle Rockets": [
          0,
          9,
+         35
+        ],
+        "Éclipse Solaire": [
+         0,
+         10,
          42
         ]
        },
@@ -16111,17 +16111,12 @@
        "played": 14,
        "sgp": 0,
        "tab": {
+        "Jetset Propellers": [
+         0,
+         0,
+         0
+        ],
         "Diabolic Heaven Open 2": [
-         0,
-         0,
-         0
-        ],
-        "Freespect": [
-         0,
-         0,
-         0
-        ],
-        "White Foxes Open": [
          0,
          0,
          0
@@ -16131,32 +16126,7 @@
          0,
          0
         ],
-        "Jetset Propellers": [
-         0,
-         0,
-         0
-        ],
-        "Cerfs de Bure": [
-         0,
-         0,
-         0
-        ],
-        "Frisco Duro": [
-         0,
-         0,
-         0
-        ],
-        "Éclipse Lunaire": [
-         0,
-         0,
-         0
-        ],
-        "PUF": [
-         0,
-         0,
-         0
-        ],
-        "Area 51": [
+        "White Foxes Open": [
          0,
          0,
          0
@@ -16171,7 +16141,37 @@
          0,
          0
         ],
+        "Freespect": [
+         0,
+         0,
+         0
+        ],
+        "Frisco Duro": [
+         0,
+         0,
+         0
+        ],
+        "Area 51": [
+         0,
+         0,
+         0
+        ],
+        "Éclipse Lunaire": [
+         0,
+         0,
+         0
+        ],
         "Eulchtimate Open 2": [
+         0,
+         0,
+         0
+        ],
+        "Cerfs de Bure": [
+         0,
+         0,
+         0
+        ],
+        "PUF": [
          0,
          0,
          0
@@ -16379,228 +16379,228 @@
       "riep": {
        "Mooncatchers": [
         19,
-        18997,
+        19050,
         495
        ],
        "Jetset Open": [
-        20,
-        18939,
-        536
+        18,
+        17048,
+        469
        ],
        "Armada Open": [
-        18,
-        14667,
-        441
+        19,
+        15627,
+        472
        ],
        "Eulchtimate Open 1": [
-        19,
-        14785,
-        513
+        17,
+        12613,
+        443
        ],
        "Freezzz Beezzz one": [
         20,
-        19641,
-        475
+        19858,
+        492
        ],
        "Gentle Open": [
         18,
-        17708,
-        414
+        17697,
+        425
        ],
        "Gentle Open Too": [
-        19,
-        16533,
-        460
+        20,
+        17169,
+        489
        ],
        "Blackbirds Open 1": [
-        17,
-        12277,
-        463
+        16,
+        11613,
+        434
        ],
        "Jetset Open 2": [
-        14,
-        10570,
-        362
+        16,
+        12133,
+        421
        ],
        "Diabolic Heaven Open 1": [
-        19,
-        13472,
-        528
+        16,
+        11973,
+        439
        ],
        "Flying Rabbits Katch-up": [
-        16,
-        10969,
-        423
+        17,
+        11882,
+        459
        ],
        "Antwerp Ultimate Open": [
         17,
-        12043,
-        449
+        11587,
+        451
        ],
        "Helgtre Open": [
         19,
-        14273,
-        506
+        13789,
+        505
        ],
        "Les Hiboux Glorieux": [
-        17,
-        12073,
-        499
+        16,
+        11633,
+        466
        ],
        "Freezzz Beezzz HIVE": [
-        18,
-        12425,
-        470
+        19,
+        13130,
+        500
        ],
        "Gentle Rockets": [
         19,
-        13055,
-        520
+        13222,
+        526
        ],
        "XL Open 1": [
         18,
-        11823,
-        464
+        11784,
+        471
        ],
        "Disco Duro": [
         17,
-        11054,
-        503
+        10566,
+        501
        ],
        "KUFC": [
-        17,
-        11226,
-        432
+        18,
+        12123,
+        464
        ],
        "Éclipse Solaire": [
         20,
-        13392,
-        522
+        13460,
+        513
        ],
        "Oufti-Ké-Rêve": [
-        17,
-        12058,
-        503
+        15,
+        10456,
+        442
        ],
        "VOS Open": [
-        16,
-        10647,
-        446
+        17,
+        11893,
+        480
        ],
        "Flywin open 1": [
-        19,
-        12057,
-        511
+        20,
+        12529,
+        541
        ],
        "Blackbirds Open 2": [
         20,
-        12248,
-        556
+        12517,
+        550
        ],
        "Stoemps Burrata": [
-        19,
-        12339,
-        525
+        18,
+        11670,
+        492
        ],
        "Zero Gravity": [
         17,
-        10898,
-        468
+        10313,
+        466
        ],
        "Flywin open 2": [
-        16,
-        9275,
-        447
+        18,
+        10300,
+        513
        ],
        "Ultimate Delux O": [
         17,
-        10975,
-        486
+        10871,
+        487
        ],
        "Les Chouettes Glorieuses": [
-        16,
-        9667,
-        439
+        18,
+        11364,
+        500
        ],
        "Red Nuts": [
-        19,
-        11650,
-        508
+        20,
+        11737,
+        530
        ],
        "Freespect": [
-        18,
-        10565,
-        488
+        19,
+        10572,
+        513
        ],
        "Mighty DUCs": [
-        20,
-        12021,
-        528
+        18,
+        10472,
+        480
        ],
        "XL Open 2": [
-        18,
-        9938,
-        494
+        16,
+        8581,
+        434
        ],
        "White Foxes Open": [
-        17,
-        9967,
-        474
+        15,
+        8835,
+        408
        ],
        "Helgtre Knallers": [
-        18,
-        9516,
-        492
+        19,
+        10432,
+        525
        ],
        "Jetset Propellers": [
-        16,
-        9361,
-        455
+        17,
+        10292,
+        481
        ],
        "Diabolic Heaven Open 2": [
-        18,
-        10606,
-        486
+        17,
+        9907,
+        453
        ],
        "Lievegem Frisbee Team": [
-        18,
-        9563,
-        472
+        19,
+        10653,
+        501
        ],
        "Eulchtimate Open 2": [
-        16,
-        8430,
-        427
+        17,
+        8876,
+        459
        ],
        "Frisco Duro": [
         18,
-        9896,
-        479
+        9907,
+        476
        ],
        "PUF": [
         20,
-        10603,
-        562
+        9982,
+        548
        ],
        "Stoemps Antipasti": [
-        19,
-        9294,
-        520
+        18,
+        8853,
+        493
        ],
        "Éclipse Lunaire": [
-        18,
-        9896,
-        482
+        16,
+        8560,
+        422
        ],
        "Cerfs de Bure": [
         19,
-        10443,
-        520
+        9850,
+        507
        ],
        "Jetset Zeppelins": [
-        16,
-        7684,
-        439
+        17,
+        8205,
+        476
        ]
       },
       "sq": [
@@ -17007,19 +17007,19 @@
       ],
       "mem": {
        "BE.N3": [
-        "Diabolic Heaven Open 2",
-        "Freespect",
-        "White Foxes Open",
-        "Flywin open 2",
         "Jetset Propellers",
-        "Cerfs de Bure",
-        "Frisco Duro",
-        "Éclipse Lunaire",
-        "PUF",
-        "Area 51",
+        "Diabolic Heaven Open 2",
+        "Flywin open 2",
+        "White Foxes Open",
         "Lievegem Frisbee Team",
         "Helgtre Knallers",
+        "Freespect",
+        "Frisco Duro",
+        "Area 51",
+        "Éclipse Lunaire",
         "Eulchtimate Open 2",
+        "Cerfs de Bure",
+        "PUF",
         "Stoemps Antipasti",
         "Jetset Zeppelins"
        ]
@@ -17063,7 +17063,7 @@
           "tgt": 6,
           "exp": 9,
           "txt": "Prime 6 in classifica",
-          "reward": 179
+          "reward": 178
          }
         }
        ],
@@ -17083,15 +17083,15 @@
            "Jetset Open",
            "Gentle Open Too",
            "Armada Open",
-           "Eulchtimate Open 1",
-           "Helgtre Open",
            "Jetset Open 2",
-           "Oufti-Ké-Rêve",
-           "Blackbirds Open 1",
            "Diabolic Heaven Open 1",
+           "Helgtre Open",
+           "Eulchtimate Open 1",
            "Les Hiboux Glorieux",
+           "Blackbirds Open 1",
            "Freezzz Beezzz HIVE",
-           "Éclipse Solaire"
+           "Éclipse Solaire",
+           "Oufti-Ké-Rêve"
           ]
          ]
         }
@@ -17102,20 +17102,20 @@
          "pools": [
           [
            "Gentle Rockets",
-           "Antwerp Ultimate Open",
-           "Flying Rabbits Katch-up",
            "VOS Open",
+           "Flying Rabbits Katch-up",
            "KUFC",
+           "Antwerp Ultimate Open",
            "Stoemps Burrata",
-           "Disco Duro",
            "XL Open 1",
-           "Zero Gravity",
+           "Blackbirds Open 2",
+           "Les Chouettes Glorieuses",
            "Ultimate Delux O",
            "Flywin open 1",
-           "Blackbirds Open 2",
+           "Disco Duro",
+           "Zero Gravity",
            "Red Nuts",
            "Mighty DUCs",
-           "Les Chouettes Glorieuses",
            "XL Open 2"
           ]
          ]
@@ -17126,19 +17126,19 @@
          "id": "",
          "pools": [
           [
-           "Diabolic Heaven Open 2",
-           "Freespect",
-           "White Foxes Open",
-           "Flywin open 2",
            "Jetset Propellers",
-           "Cerfs de Bure",
-           "Frisco Duro",
-           "Éclipse Lunaire",
-           "PUF",
-           "Area 51",
+           "Diabolic Heaven Open 2",
+           "Flywin open 2",
+           "White Foxes Open",
            "Lievegem Frisbee Team",
            "Helgtre Knallers",
+           "Freespect",
+           "Frisco Duro",
+           "Area 51",
+           "Éclipse Lunaire",
            "Eulchtimate Open 2",
+           "Cerfs de Bure",
+           "PUF",
            "Stoemps Antipasti",
            "Jetset Zeppelins"
           ]
@@ -17262,7 +17262,7 @@
        "stf": 0,
        "net": -2
       },
-      "msg": "Giornata 1 di 15 conclusa: 10° nel girone. Prossima: Jetset Propellers.",
+      "msg": "Giornata 1 di 15 conclusa: 10° nel girone. Prossima: Helgtre Knallers.",
       "s": {
        "season": 2,
        "round": 1,
@@ -17276,55 +17276,25 @@
        "played": 15,
        "sgp": 1,
        "tab": {
-        "Diabolic Heaven Open 2": [
+        "Jetset Propellers": [
          0,
          0,
          0
         ],
-        "Freespect": [
+        "Diabolic Heaven Open 2": [
          3,
          7,
          2
         ],
-        "White Foxes Open": [
-         3,
-         7,
-         4
-        ],
         "Flywin open 2": [
          3,
          7,
-         1
-        ],
-        "Jetset Propellers": [
-         3,
-         7,
-         3
-        ],
-        "Cerfs de Bure": [
-         0,
-         3,
-         7
-        ],
-        "Frisco Duro": [
-         3,
-         7,
          4
         ],
-        "Éclipse Lunaire": [
+        "White Foxes Open": [
          3,
          7,
-         5
-        ],
-        "PUF": [
-         0,
-         5,
-         7
-        ],
-        "Area 51": [
-         0,
-         4,
-         7
+         1
         ],
         "Lievegem Frisbee Team": [
          3,
@@ -17336,7 +17306,37 @@
          3,
          7
         ],
+        "Freespect": [
+         0,
+         6,
+         7
+        ],
+        "Frisco Duro": [
+         3,
+         7,
+         4
+        ],
+        "Area 51": [
+         0,
+         4,
+         7
+        ],
+        "Éclipse Lunaire": [
+         3,
+         7,
+         6
+        ],
         "Eulchtimate Open 2": [
+         3,
+         7,
+         3
+        ],
+        "Cerfs de Bure": [
+         0,
+         3,
+         7
+        ],
+        "PUF": [
          0,
          1,
          7
@@ -17619,53 +17619,53 @@
         0
        ]
       },
-      "prima": "Jetset Propellers",
+      "prima": "Helgtre Knallers",
       "label": "Giornata 2 di 15",
       "mm": {
        "v": "H",
-       "opp": "Jetset Propellers",
+       "opp": "Helgtre Knallers",
        "win": true,
-       "att": 190,
-       "cap": 458,
-       "dem": 190,
-       "full": false,
-       "gate": 14,
-       "rent": 0,
-       "spon": 6,
-       "wb": 6,
-       "wbTag": "impresa",
-       "trv": 0,
-       "wage": 6,
-       "up": 0,
-       "stf": 0,
-       "net": 20
-      },
-      "lm": {
-       "v": "H",
-       "opp": "Jetset Propellers",
-       "win": true,
-       "att": 188,
-       "cap": 458,
-       "dem": 188,
+       "att": 184,
+       "cap": 457,
+       "dem": 184,
        "full": false,
        "gate": 13,
        "rent": 0,
        "spon": 6,
-       "wb": 6,
-       "wbTag": "impresa",
+       "wb": 5,
+       "wbTag": "",
        "trv": 0,
        "wage": 6,
        "up": 0,
        "stf": 0,
-       "net": 19
+       "net": 18
       },
-      "msg": "Giornata 2 di 15 conclusa: 6° nel girone. Prossima: White Foxes Open.",
+      "lm": {
+       "v": "H",
+       "opp": "Helgtre Knallers",
+       "win": true,
+       "att": 183,
+       "cap": 457,
+       "dem": 183,
+       "full": false,
+       "gate": 13,
+       "rent": 0,
+       "spon": 6,
+       "wb": 5,
+       "wbTag": "",
+       "trv": 0,
+       "wage": 6,
+       "up": 0,
+       "stf": 0,
+       "net": 18
+      },
+      "msg": "Giornata 2 di 15 conclusa: 9° nel girone. Prossima: White Foxes Open.",
       "s": {
        "season": 2,
        "round": 2,
        "event": "camp",
        "done": false,
-       "cash": 271,
+       "cash": 270,
        "mor": "f:404dc2f2a6183591",
        "chem": "f:404b99999999999a",
        "rep": "f:4037800000000000",
@@ -17673,67 +17673,67 @@
        "played": 16,
        "sgp": 2,
        "tab": {
-        "Diabolic Heaven Open 2": [
+        "Jetset Propellers": [
          3,
          7,
          1
         ],
-        "Freespect": [
+        "Diabolic Heaven Open 2": [
          6,
          14,
          2
-        ],
-        "White Foxes Open": [
-         6,
-         14,
-         4
         ],
         "Flywin open 2": [
          6,
          14,
          4
         ],
-        "Jetset Propellers": [
-         3,
-         10,
-         10
-        ],
-        "Cerfs de Bure": [
-         0,
-         9,
-         14
-        ],
-        "Frisco Duro": [
+        "White Foxes Open": [
          6,
          14,
-         10
+         4
         ],
-        "Éclipse Lunaire": [
+        "Lievegem Frisbee Team": [
+         6,
+         14,
+         9
+        ],
+        "Helgtre Knallers": [
+         0,
+         6,
+         14
+        ],
+        "Freespect": [
          3,
          13,
-         12
-        ],
-        "PUF": [
-         3,
-         12,
          13
+        ],
+        "Frisco Duro": [
+         3,
+         13,
+         11
         ],
         "Area 51": [
          3,
          11,
          10
         ],
-        "Lievegem Frisbee Team": [
+        "Éclipse Lunaire": [
+         3,
+         13,
+         13
+        ],
+        "Eulchtimate Open 2": [
          3,
          10,
          10
         ],
-        "Helgtre Knallers": [
+        "Cerfs de Bure": [
          0,
          3,
          14
         ],
-        "Eulchtimate Open 2": [
+        "PUF": [
          0,
          1,
          14
@@ -18024,7 +18024,7 @@
        "win": false,
        "att": 0,
        "cap": 0,
-       "dem": 231,
+       "dem": 229,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -18043,7 +18043,7 @@
        "win": false,
        "att": 0,
        "cap": 0,
-       "dem": 235,
+       "dem": 233,
        "full": false,
        "gate": 0,
        "rent": 0,
@@ -18056,13 +18056,13 @@
        "stf": 0,
        "net": -2
       },
-      "msg": "Giornata 4 di 15 conclusa: 10° nel girone. Prossima: Stoemps Antipasti.",
+      "msg": "Giornata 3 di 15 conclusa: 8° nel girone. Prossima: Diabolic Heaven Open 2.",
       "s": {
        "season": 2,
-       "round": 4,
+       "round": 3,
        "event": "camp",
        "done": false,
-       "cash": 269,
+       "cash": 268,
        "mor": "f:404b490d957c3036",
        "chem": "f:404bd9999999999a",
        "rep": "f:4037800000000000",
@@ -18070,80 +18070,80 @@
        "played": 17,
        "sgp": 3,
        "tab": {
+        "Jetset Propellers": [
+         6,
+         14,
+         1
+        ],
         "Diabolic Heaven Open 2": [
          9,
          21,
-         8
-        ],
-        "Freespect": [
-         12,
-         28,
-         8
-        ],
-        "White Foxes Open": [
-         12,
-         28,
-         16
+         5
         ],
         "Flywin open 2": [
-         12,
-         28,
-         12
-        ],
-        "Jetset Propellers": [
          9,
-         24,
-         14
+         21,
+         6
         ],
-        "Cerfs de Bure": [
-         3,
-         18,
-         27
+        "White Foxes Open": [
+         9,
+         21,
+         10
+        ],
+        "Lievegem Frisbee Team": [
+         9,
+         21,
+         10
+        ],
+        "Helgtre Knallers": [
+         0,
+         12,
+         21
+        ],
+        "Freespect": [
+         6,
+         20,
+         19
         ],
         "Frisco Duro": [
-         6,
-         24,
-         24
-        ],
-        "Éclipse Lunaire": [
          3,
-         21,
-         26
-        ],
-        "PUF": [
-         3,
-         21,
-         27
+         14,
+         18
         ],
         "Area 51": [
          3,
          17,
          17
         ],
-        "Lievegem Frisbee Team": [
-         6,
-         18,
-         22
-        ],
-        "Helgtre Knallers": [
+        "Éclipse Lunaire": [
          3,
-         10,
-         15
+         15,
+         20
         ],
         "Eulchtimate Open 2": [
+         3,
+         13,
+         17
+        ],
+        "Cerfs de Bure": [
          0,
-         7,
-         28
+         3,
+         14
+        ],
+        "PUF": [
+         0,
+         5,
+         21
         ],
         "Stoemps Antipasti": [
          0,
-         7,
-         21
+         4,
+         14
         ],
         "Jetset Zeppelins": [
          3,
-         15,
-         22
+         10,
+         18
         ]
        },
        "res": 3,
@@ -18413,53 +18413,53 @@
         0
        ]
       },
-      "prima": "Stoemps Antipasti",
-      "label": "Giornata 5 di 15",
+      "prima": "Diabolic Heaven Open 2",
+      "label": "Giornata 4 di 15",
       "mm": {
-       "v": "A",
-       "opp": "Stoemps Antipasti",
+       "v": "H",
+       "opp": "Diabolic Heaven Open 2",
        "win": true,
-       "att": 0,
-       "cap": 0,
-       "dem": 185,
+       "att": 204,
+       "cap": 457,
+       "dem": 204,
        "full": false,
-       "gate": 0,
+       "gate": 15,
        "rent": 0,
        "spon": 6,
-       "wb": 4,
-       "wbTag": "",
-       "trv": 2,
+       "wb": 6,
+       "wbTag": "impresa",
+       "trv": 0,
        "wage": 6,
        "up": 0,
        "stf": 0,
-       "net": 2
+       "net": 21
       },
       "lm": {
-       "v": "A",
-       "opp": "Stoemps Antipasti",
+       "v": "H",
+       "opp": "Diabolic Heaven Open 2",
        "win": true,
-       "att": 0,
-       "cap": 0,
-       "dem": 181,
+       "att": 199,
+       "cap": 457,
+       "dem": 199,
        "full": false,
-       "gate": 0,
+       "gate": 14,
        "rent": 0,
        "spon": 6,
-       "wb": 4,
-       "wbTag": "",
-       "trv": 2,
+       "wb": 6,
+       "wbTag": "impresa",
+       "trv": 0,
        "wage": 6,
        "up": 0,
        "stf": 0,
-       "net": 2
+       "net": 20
       },
-      "msg": "Giornata 5 di 15 conclusa: 8° nel girone. Prossima: Helgtre Knallers.",
+      "msg": "Giornata 4 di 15 conclusa: 6° nel girone. Prossima: Jetset Zeppelins.",
       "s": {
        "season": 2,
-       "round": 5,
+       "round": 4,
        "event": "camp",
        "done": false,
-       "cash": 271,
+       "cash": 288,
        "mor": "f:404e8e8c39bc91ca",
        "chem": "f:404c19999999999a",
        "rep": "f:4037800000000000",
@@ -18467,80 +18467,80 @@
        "played": 18,
        "sgp": 4,
        "tab": {
+        "Jetset Propellers": [
+         9,
+         21,
+         4
+        ],
         "Diabolic Heaven Open 2": [
          9,
-         27,
-         15
-        ],
-        "Freespect": [
-         15,
-         35,
-         9
-        ],
-        "White Foxes Open": [
-         15,
-         35,
-         22
+         26,
+         12
         ],
         "Flywin open 2": [
          12,
-         33,
-         19
+         28,
+         12
         ],
-        "Jetset Propellers": [
+        "White Foxes Open": [
          12,
-         31,
-         19
+         28,
+         13
         ],
-        "Cerfs de Bure": [
+        "Lievegem Frisbee Team": [
+         9,
+         26,
+         17
+        ],
+        "Helgtre Knallers": [
          3,
-         24,
-         34
-        ],
-        "Frisco Duro": [
-         6,
-         25,
-         31
-        ],
-        "Éclipse Lunaire": [
-         3,
-         21,
+         19,
          26
         ],
-        "PUF": [
+        "Freespect": [
          6,
-         28,
-         27
+         23,
+         26
+        ],
+        "Frisco Duro": [
+         3,
+         20,
+         25
         ],
         "Area 51": [
          6,
          24,
          22
         ],
-        "Lievegem Frisbee Team": [
-         9,
-         25,
-         27
-        ],
-        "Helgtre Knallers": [
-         6,
-         17,
-         21
+        "Éclipse Lunaire": [
+         3,
+         15,
+         20
         ],
         "Eulchtimate Open 2": [
+         6,
+         20,
+         18
+        ],
+        "Cerfs de Bure": [
+         3,
+         10,
+         18
+        ],
+        "PUF": [
          0,
-         12,
-         35
+         8,
+         28
         ],
         "Stoemps Antipasti": [
          0,
-         12,
-         28
+         8,
+         21
         ],
         "Jetset Zeppelins": [
          3,
-         15,
-         29
+         11,
+         25
         ]
        },
        "res": 4,
@@ -18810,53 +18810,53 @@
         0
        ]
       },
-      "prima": "Helgtre Knallers",
-      "label": "Giornata 6 di 15",
+      "prima": "Jetset Zeppelins",
+      "label": "Giornata 5 di 15",
       "mm": {
-       "v": "H",
-       "opp": "Helgtre Knallers",
+       "v": "A",
+       "opp": "Jetset Zeppelins",
        "win": false,
-       "att": 233,
-       "cap": 458,
-       "dem": 233,
+       "att": 0,
+       "cap": 0,
+       "dem": 219,
        "full": false,
-       "gate": 17,
+       "gate": 0,
        "rent": 0,
        "spon": 6,
        "wb": 0,
        "wbTag": "",
-       "trv": 0,
+       "trv": 2,
        "wage": 6,
        "up": 0,
        "stf": 0,
-       "net": 17
+       "net": -2
       },
       "lm": {
-       "v": "H",
-       "opp": "Helgtre Knallers",
+       "v": "A",
+       "opp": "Jetset Zeppelins",
        "win": false,
-       "att": 243,
-       "cap": 458,
-       "dem": 243,
+       "att": 0,
+       "cap": 0,
+       "dem": 229,
        "full": false,
-       "gate": 17,
+       "gate": 0,
        "rent": 0,
        "spon": 6,
        "wb": 0,
        "wbTag": "",
-       "trv": 0,
+       "trv": 2,
        "wage": 6,
        "up": 0,
        "stf": 0,
-       "net": 17
+       "net": -2
       },
-      "msg": "Giornata 6 di 15 conclusa: 9° nel girone. Prossima: Diabolic Heaven Open 2.",
+      "msg": "Giornata 5 di 15 conclusa: 8° nel girone. Prossima: PUF.",
       "s": {
        "season": 2,
-       "round": 6,
+       "round": 5,
        "event": "camp",
        "done": false,
-       "cash": 288,
+       "cash": 286,
        "mor": "f:404c004b00c35003",
        "chem": "f:404c59999999999a",
        "rep": "f:4037800000000000",
@@ -18864,80 +18864,80 @@
        "played": 19,
        "sgp": 5,
        "tab": {
+        "Jetset Propellers": [
+         12,
+         28,
+         5
+        ],
         "Diabolic Heaven Open 2": [
          12,
-         34,
-         16
+         33,
+         17
         ],
-        "Freespect": [
-         18,
-         42,
+        "Flywin open 2": [
+         15,
+         35,
          14
         ],
         "White Foxes Open": [
-         18,
-         42,
-         27
-        ],
-        "Flywin open 2": [
          12,
-         38,
-         26
+         34,
+         20
         ],
-        "Jetset Propellers": [
+        "Lievegem Frisbee Team": [
          12,
-         36,
-         26
+         33,
+         23
         ],
-        "Cerfs de Bure": [
+        "Helgtre Knallers": [
          3,
-         24,
-         34
-        ],
-        "Frisco Duro": [
-         9,
-         32,
-         34
-        ],
-        "Éclipse Lunaire": [
-         3,
-         26,
+         21,
          33
         ],
-        "PUF": [
+        "Freespect": [
          6,
-         32,
-         34
+         28,
+         33
+        ],
+        "Frisco Duro": [
+         3,
+         20,
+         25
         ],
         "Area 51": [
          6,
          28,
          29
         ],
-        "Lievegem Frisbee Team": [
-         9,
-         26,
-         34
-        ],
-        "Helgtre Knallers": [
-         9,
-         24,
-         25
-        ],
-        "Eulchtimate Open 2": [
+        "Éclipse Lunaire": [
          3,
          19,
-         39
+         27
+        ],
+        "Eulchtimate Open 2": [
+         9,
+         27,
+         22
+        ],
+        "Cerfs de Bure": [
+         3,
+         11,
+         25
+        ],
+        "PUF": [
+         0,
+         12,
+         35
         ],
         "Stoemps Antipasti": [
          3,
-         19,
-         33
+         15,
+         25
         ],
         "Jetset Zeppelins": [
-         3,
+         6,
          18,
-         36
+         29
         ]
        },
        "res": 5,

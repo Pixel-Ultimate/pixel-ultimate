@@ -2153,7 +2153,7 @@
         "360 Milano": "f:4054466666666666",
         "BFD Redbulls": "f:4054266666666666",
         "UFO (A)": "f:4053d9999999999a",
-        "One Tribe Next Gen": "f:4053e00000000000",
+        "One Tribe Next Gen": "f:4053d9999999999a",
         "RAMS BLUE": "f:40538ccccccccccd",
         "Donkey Divers (A)": "f:4053866666666666",
         "METACARPI": "f:40530ccccccccccd",
@@ -2169,12 +2169,12 @@
         "DiscoBolo Rookies": "f:4050e00000000000",
         "CUS BERGAMO": "f:4050accccccccccd",
         "Disc&Disc": "f:4050666666666666",
-        "BFD NextGen": 65,
+        "BFD NextGen": "f:4050333333333333",
         "One Tribe U20": 64,
         "CUS Padova Barbados": 63,
         "BID ROMA": "f:404f19999999999a",
         "Ultimate Frisbee Fano": "f:404ab33333333333",
-        "CUS Padova Barbafighto": "f:4049733333333333",
+        "CUS Padova Barbafighto": "f:404999999999999a",
         "One Tribe U17": "f:404a733333333333",
         "Grem": 50,
         "ExtraFut": "f:4048cccccccccccd",
@@ -5195,7 +5195,7 @@
         "360 Milano": "f:4054466666666666",
         "BFD Redbulls": "f:4054266666666666",
         "UFO (A)": "f:4053d9999999999a",
-        "One Tribe Next Gen": "f:4053e00000000000",
+        "One Tribe Next Gen": "f:4053d9999999999a",
         "RAMS BLUE": "f:40538ccccccccccd",
         "Donkey Divers (A)": "f:4053866666666666",
         "METACARPI": "f:40530ccccccccccd",
@@ -5211,12 +5211,12 @@
         "DiscoBolo Rookies": "f:4050e00000000000",
         "CUS BERGAMO": "f:4050accccccccccd",
         "Disc&Disc": "f:4050666666666666",
-        "BFD NextGen": 65,
+        "BFD NextGen": "f:4050333333333333",
         "One Tribe U20": 64,
         "CUS Padova Barbados": 63,
         "BID ROMA": "f:404f19999999999a",
         "Ultimate Frisbee Fano": "f:404ab33333333333",
-        "CUS Padova Barbafighto": "f:4049733333333333",
+        "CUS Padova Barbafighto": "f:404999999999999a",
         "One Tribe U17": "f:404a733333333333",
         "Grem": 50,
         "ExtraFut": "f:4048cccccccccccd",
@@ -8259,7 +8259,7 @@
           "age": 18,
           "tl": 90,
           "tf": 94,
-          "tv": 91,
+          "tv": 90,
           "s": {
            "lan": 71,
            "buc": 75,
@@ -10088,7 +10088,7 @@
           "r": "C",
           "age": 18,
           "tl": 83,
-          "tf": 92,
+          "tf": 91,
           "tv": 86,
           "s": {
            "lan": 69,
@@ -10457,9 +10457,9 @@
           "sur": "Crespi",
           "r": "C",
           "age": 17,
-          "tl": 85,
+          "tl": 84,
           "tf": 90,
-          "tv": 89,
+          "tv": 88,
           "s": {
            "lan": 68,
            "buc": 67,
@@ -11907,28 +11907,28 @@
         ],
         "One Tribe Next Gen": [
          {
-          "n": "Valentini",
-          "label": "Tommaso Valentini",
-          "full": "Valentini Tommaso",
-          "sur": "Valentini",
+          "n": "Casali",
+          "label": "Jacopo Casali",
+          "full": "Casali Jacopo",
+          "sur": "Casali",
           "r": "H",
           "age": 17,
-          "tl": 96,
+          "tl": 97,
           "tf": 92,
-          "tv": 92,
+          "tv": 96,
           "s": {
-           "lan": 79,
-           "buc": 86,
-           "spa": 83,
-           "dif": 77,
-           "sal": 74,
-           "sca": 74,
-           "tuf": 76,
-           "vel": 73,
-           "vis": 79,
-           "res": 71,
-           "pre": 73,
-           "agi": 73
+           "lan": 83,
+           "buc": 84,
+           "spa": 78,
+           "dif": 74,
+           "sal": 69,
+           "sca": 69,
+           "tuf": 72,
+           "vel": 76,
+           "vis": 84,
+           "res": 74,
+           "pre": 75,
+           "agi": 71
           },
           "a": 30,
           "g": 5,
@@ -11936,12 +11936,12 @@
           "f": false,
           "tot": 35,
           "trait": "break",
-          "dev": "f:3ff428f5c28f5c29",
+          "dev": "f:3ff4000000000000",
           "ss": {
            "mp": 3,
            "g": 0,
-           "a": 2,
-           "b": 1
+           "a": 0,
+           "b": 2
           }
          },
          {
@@ -11953,7 +11953,7 @@
           "age": 18,
           "tl": 98,
           "tf": 92,
-          "tv": 96,
+          "tv": 95,
           "s": {
            "lan": 79,
            "buc": 84,
@@ -12092,8 +12092,8 @@
           "ss": {
            "mp": 3,
            "g": 0,
-           "a": 0,
-           "b": 2
+           "a": 1,
+           "b": 3
           }
          },
          {
@@ -12105,7 +12105,7 @@
           "age": 17,
           "tl": 88,
           "tf": 82,
-          "tv": 83,
+          "tv": 84,
           "s": {
            "lan": 78,
            "buc": 78,
@@ -12135,7 +12135,7 @@
           "sur": "Morandi",
           "r": "C",
           "age": 17,
-          "tl": 94,
+          "tl": 95,
           "tf": 99,
           "tv": 99,
           "s": {
@@ -12238,8 +12238,8 @@
           "ss": {
            "mp": 3,
            "g": 0,
-           "a": 0,
-           "b": 3
+           "a": 1,
+           "b": 1
           }
          },
          {
@@ -12319,7 +12319,7 @@
           "sur": "Quaranta",
           "r": "C",
           "age": 17,
-          "tl": 83,
+          "tl": 84,
           "tf": 90,
           "tv": 87,
           "s": {
@@ -20175,7 +20175,7 @@
           "sur": "Piretti",
           "r": "C",
           "age": 22,
-          "tl": 61,
+          "tl": 62,
           "tf": 62,
           "tv": 62,
           "s": {
@@ -21235,7 +21235,7 @@
           "sur": "Oliva",
           "r": "C",
           "age": 17,
-          "tl": 68,
+          "tl": 69,
           "tf": 71,
           "tv": 71,
           "s": {
@@ -21434,15 +21434,15 @@
           "tv": 99,
           "s": {
            "lan": 69,
-           "buc": 71,
+           "buc": 70,
            "spa": 72,
            "dif": 77,
-           "sal": 78,
+           "sal": 77,
            "sca": 75,
-           "tuf": 78,
+           "tuf": 77,
            "vel": 75,
-           "vis": 77,
-           "res": 75,
+           "vis": 76,
+           "res": 74,
            "pre": 71,
            "agi": 78
           },
@@ -21461,11 +21461,11 @@
           "sur": "Ventura",
           "r": "H",
           "age": 17,
-          "tl": 92,
+          "tl": 91,
           "tf": 77,
           "tv": 85,
           "s": {
-           "lan": 70,
+           "lan": 69,
            "buc": 74,
            "spa": 74,
            "dif": 60,
@@ -21474,9 +21474,9 @@
            "tuf": 61,
            "vel": 65,
            "vis": 71,
-           "res": 62,
+           "res": 61,
            "pre": 61,
-           "agi": 63
+           "agi": 62
           },
           "a": 20,
           "g": 3,
@@ -21493,11 +21493,11 @@
           "sur": "Colonna",
           "r": "H",
           "age": 19,
-          "tl": 78,
+          "tl": 77,
           "tf": 79,
           "tv": 78,
           "s": {
-           "lan": 68,
+           "lan": 67,
            "buc": 66,
            "spa": 63,
            "dif": 62,
@@ -21506,7 +21506,7 @@
            "tuf": 64,
            "vel": 66,
            "vis": 67,
-           "res": 66,
+           "res": 65,
            "pre": 66,
            "agi": 65
           },
@@ -21519,36 +21519,36 @@
           "dev": "f:3ff35c28f5c28f5c"
          },
          {
-          "n": "Sorrentino",
-          "label": "Federico Sorrentino",
-          "full": "Sorrentino Federico",
-          "sur": "Sorrentino",
+          "n": "Cappi",
+          "label": "Lorenzo Cappi",
+          "full": "Cappi Lorenzo",
+          "sur": "Cappi",
           "r": "C",
           "age": 17,
-          "tl": 79,
-          "tf": 85,
-          "tv": 82,
+          "tl": 75,
+          "tf": 80,
+          "tv": 75,
           "s": {
-           "lan": 54,
-           "buc": 59,
-           "spa": 58,
-           "dif": 69,
-           "sal": 63,
-           "sca": 65,
-           "tuf": 63,
-           "vel": 63,
-           "vis": 60,
-           "res": 69,
-           "pre": 64,
-           "agi": 68
+           "lan": 60,
+           "buc": 57,
+           "spa": 59,
+           "dif": 67,
+           "sal": 67,
+           "sca": 68,
+           "tuf": 68,
+           "vel": 66,
+           "vis": 62,
+           "res": 63,
+           "pre": 69,
+           "agi": 66
           },
           "a": 4,
           "g": 12,
           "gen": false,
           "f": false,
           "tot": 16,
-          "trait": "lock",
-          "dev": "f:3fea3d70a3d70a3d"
+          "trait": null,
+          "dev": "f:3feccccccccccccc"
          },
          {
           "n": "Rossi",
@@ -21559,20 +21559,20 @@
           "age": 19,
           "tl": 72,
           "tf": 75,
-          "tv": 72,
+          "tv": 71,
           "s": {
            "lan": 57,
            "buc": 58,
            "spa": 54,
            "dif": 60,
            "sal": 61,
-           "sca": 63,
+           "sca": 62,
            "tuf": 61,
            "vel": 57,
            "vis": 58,
            "res": 59,
            "pre": 64,
-           "agi": 60
+           "agi": 59
           },
           "a": 4,
           "g": 6,
@@ -21590,8 +21590,8 @@
           "r": "C",
           "age": 18,
           "tl": 70,
-          "tf": 70,
-          "tv": 69,
+          "tf": 69,
+          "tv": 68,
           "s": {
            "lan": 57,
            "buc": 61,
@@ -21600,8 +21600,8 @@
            "sal": 58,
            "sca": 58,
            "tuf": 59,
-           "vel": 60,
-           "vis": 61,
+           "vel": 59,
+           "vis": 60,
            "res": 56,
            "pre": 57,
            "agi": 61
@@ -21622,7 +21622,7 @@
           "r": "C",
           "age": 17,
           "tl": 68,
-          "tf": 79,
+          "tf": 78,
           "tv": 72,
           "s": {
            "lan": 52,
@@ -21630,13 +21630,13 @@
            "spa": 55,
            "dif": 60,
            "sal": 59,
-           "sca": 61,
-           "tuf": 63,
+           "sca": 60,
+           "tuf": 62,
            "vel": 63,
            "vis": 56,
-           "res": 58,
+           "res": 57,
            "pre": 62,
-           "agi": 63
+           "agi": 62
           },
           "a": 2,
           "g": 5,
@@ -21654,10 +21654,10 @@
           "r": "H",
           "age": 16,
           "tl": 73,
-          "tf": 70,
+          "tf": 69,
           "tv": 72,
           "s": {
-           "lan": 61,
+           "lan": 60,
            "buc": 62,
            "spa": 65,
            "dif": 52,
@@ -21685,21 +21685,21 @@
           "sur": "Napodano",
           "r": "H",
           "age": 18,
-          "tl": 74,
+          "tl": 73,
           "tf": 65,
           "tv": 72,
           "s": {
            "lan": 59,
            "buc": 64,
            "spa": 64,
-           "dif": 53,
+           "dif": 52,
            "sal": 51,
            "sca": 57,
            "tuf": 56,
            "vel": 51,
            "vis": 57,
-           "res": 57,
-           "pre": 57,
+           "res": 56,
+           "pre": 56,
            "agi": 56
           },
           "a": 5,
@@ -21717,20 +21717,20 @@
           "sur": "Bonetti",
           "r": "C",
           "age": 17,
-          "tl": 64,
+          "tl": 63,
           "tf": 70,
-          "tv": 70,
+          "tv": 69,
           "s": {
            "lan": 57,
            "buc": 54,
            "spa": 54,
            "dif": 58,
            "sal": 56,
-           "sca": 63,
+           "sca": 62,
            "tuf": 63,
            "vel": 60,
            "vis": 53,
-           "res": 58,
+           "res": 57,
            "pre": 59,
            "agi": 56
           },
@@ -21749,7 +21749,7 @@
           "sur": "Bellucci",
           "r": "C",
           "age": 21,
-          "tl": 62,
+          "tl": 61,
           "tf": 66,
           "tv": 63,
           "s": {
@@ -21758,20 +21758,20 @@
            "spa": 54,
            "dif": 58,
            "sal": 62,
-           "sca": 56,
+           "sca": 55,
            "tuf": 58,
-           "vel": 56,
+           "vel": 55,
            "vis": 56,
-           "res": 61,
+           "res": 60,
            "pre": 54,
-           "agi": 55
+           "agi": 54
           },
           "a": 2,
           "g": 3,
           "gen": false,
           "f": false,
           "tot": 5,
-          "trait": "deep",
+          "trait": "sky",
           "dev": "f:3ff2e147ae147ae1"
          },
          {
@@ -21793,7 +21793,7 @@
            "sca": 59,
            "tuf": 58,
            "vel": 60,
-           "vis": 55,
+           "vis": 54,
            "res": 63,
            "pre": 66,
            "agi": 62
@@ -21815,15 +21815,15 @@
           "age": 27,
           "tl": 68,
           "tf": 53,
-          "tv": 63,
+          "tv": 62,
           "s": {
-           "lan": 63,
+           "lan": 62,
            "buc": 68,
            "spa": 66,
            "dif": 51,
            "sal": 48,
            "sca": 47,
-           "tuf": 47,
+           "tuf": 46,
            "vel": 44,
            "vis": 62,
            "res": 45,
@@ -21849,12 +21849,12 @@
           "tf": 61,
           "tv": 59,
           "s": {
-           "lan": 57,
+           "lan": 56,
            "buc": 54,
            "spa": 55,
            "dif": 58,
-           "sal": 53,
-           "sca": 54,
+           "sal": 52,
+           "sca": 53,
            "tuf": 55,
            "vel": 56,
            "vis": 52,
@@ -21878,15 +21878,15 @@
           "r": "H",
           "age": 17,
           "tl": 75,
-          "tf": 56,
+          "tf": 55,
           "tv": 69,
           "s": {
-           "lan": 66,
+           "lan": 65,
            "buc": 66,
            "spa": 66,
            "dif": 51,
            "sal": 51,
-           "sca": 46,
+           "sca": 45,
            "tuf": 52,
            "vel": 51,
            "vis": 54,
@@ -22135,7 +22135,7 @@
           "sur": "Benassi",
           "r": "C",
           "age": 17,
-          "tl": 67,
+          "tl": 68,
           "tf": 76,
           "tv": 72,
           "s": {
@@ -22393,7 +22393,7 @@
           "age": 17,
           "tl": 62,
           "tf": 75,
-          "tv": 66,
+          "tv": 65,
           "s": {
            "lan": 43,
            "buc": 44,
@@ -23967,7 +23967,7 @@
           "age": 18,
           "tl": 52,
           "tf": 52,
-          "tv": 54,
+          "tv": 53,
           "s": {
            "lan": 47,
            "buc": 46,
@@ -24057,28 +24057,28 @@
         ],
         "CUS Padova Barbafighto": [
          {
-          "n": "Renzi G.",
-          "label": "Giacomo Renzi",
-          "full": "Renzi Giacomo",
-          "sur": "Renzi",
+          "n": "Buso",
+          "label": "Davide Buso",
+          "full": "Buso Davide",
+          "sur": "Buso",
           "r": "H",
           "age": 17,
-          "tl": 92,
-          "tf": 84,
-          "tv": 90,
+          "tl": 86,
+          "tf": 79,
+          "tv": 85,
           "s": {
-           "lan": 68,
+           "lan": 69,
            "buc": 65,
-           "spa": 66,
-           "dif": 55,
-           "sal": 49,
-           "sca": 52,
-           "tuf": 52,
-           "vel": 52,
-           "vis": 61,
-           "res": 54,
-           "pre": 53,
-           "agi": 57
+           "spa": 70,
+           "dif": 53,
+           "sal": 48,
+           "sca": 49,
+           "tuf": 50,
+           "vel": 49,
+           "vis": 62,
+           "res": 50,
+           "pre": 56,
+           "agi": 56
           },
           "a": 45,
           "g": 8,
@@ -24086,7 +24086,7 @@
           "f": false,
           "tot": 53,
           "trait": "poser",
-          "dev": "f:3fe6b851eb851eb8"
+          "dev": "f:3ff4000000000000"
          },
          {
           "n": "Zanon",
@@ -24127,7 +24127,7 @@
           "sur": "Roman Vazquez",
           "r": "C",
           "age": 18,
-          "tl": 60,
+          "tl": 61,
           "tf": 62,
           "tv": 61,
           "s": {
@@ -24193,7 +24193,7 @@
           "age": 18,
           "tl": 60,
           "tf": 67,
-          "tv": 61,
+          "tv": 62,
           "s": {
            "lan": 46,
            "buc": 45,
@@ -24225,7 +24225,7 @@
           "age": 19,
           "tl": 55,
           "tf": 56,
-          "tv": 56,
+          "tv": 57,
           "s": {
            "lan": 43,
            "buc": 49,
@@ -24249,28 +24249,28 @@
           "dev": "f:3ff0a3d70a3d70a4"
          },
          {
-          "n": "Capelli",
-          "label": "Simone Capelli",
-          "full": "Capelli Simone",
-          "sur": "Capelli",
+          "n": "Fusari",
+          "label": "Gioele Fusari",
+          "full": "Fusari Gioele",
+          "sur": "Fusari",
           "r": "C",
           "age": 17,
-          "tl": 53,
-          "tf": 58,
-          "tv": 53,
+          "tl": 54,
+          "tf": 63,
+          "tv": 56,
           "s": {
-           "lan": 37,
-           "buc": 38,
+           "lan": 43,
+           "buc": 41,
            "spa": 38,
-           "dif": 48,
-           "sal": 47,
+           "dif": 45,
+           "sal": 49,
            "sca": 50,
-           "tuf": 47,
-           "vel": 49,
-           "vis": 41,
-           "res": 48,
-           "pre": 49,
-           "agi": 46
+           "tuf": 50,
+           "vel": 48,
+           "vis": 44,
+           "res": 45,
+           "pre": 47,
+           "agi": 45
           },
           "a": 4,
           "g": 10,
@@ -24278,39 +24278,39 @@
           "f": false,
           "tot": 14,
           "trait": null,
-          "dev": "f:3fec28f5c28f5c28"
+          "dev": "f:3ff23d70a3d70a3d"
          },
          {
-          "n": "Carboni",
-          "label": "Stefano Carboni",
-          "full": "Carboni Stefano",
-          "sur": "Carboni",
+          "n": "Tassinato",
+          "label": "Mattia Tassinato",
+          "full": "Tassinato Mattia",
+          "sur": "Tassinato",
           "r": "C",
           "age": 16,
-          "tl": 54,
-          "tf": 69,
-          "tv": 61,
+          "tl": 55,
+          "tf": 67,
+          "tv": 58,
           "s": {
-           "lan": 37,
-           "buc": 34,
-           "spa": 35,
-           "dif": 46,
-           "sal": 48,
-           "sca": 50,
-           "tuf": 47,
-           "vel": 48,
-           "vis": 40,
-           "res": 52,
+           "lan": 40,
+           "buc": 36,
+           "spa": 39,
+           "dif": 51,
+           "sal": 50,
+           "sca": 53,
+           "tuf": 53,
+           "vel": 47,
+           "vis": 43,
+           "res": 47,
            "pre": 48,
-           "agi": 51
+           "agi": 53
           },
           "a": 1,
           "g": 13,
           "gen": false,
           "f": false,
           "tot": 14,
-          "trait": null,
-          "dev": "f:3fe9eb851eb851eb"
+          "trait": "explosive",
+          "dev": "f:3fe70a3d70a3d70a"
          },
          {
           "n": "Scarso",
@@ -24384,7 +24384,7 @@
           "r": "C",
           "age": 19,
           "tl": 46,
-          "tf": 63,
+          "tf": 64,
           "tv": 53,
           "s": {
            "lan": 37,
@@ -24415,7 +24415,7 @@
           "sur": "Tura",
           "r": "H",
           "age": 18,
-          "tl": 55,
+          "tl": 56,
           "tf": 55,
           "tv": 55,
           "s": {
@@ -24473,28 +24473,28 @@
           "dev": "f:3fea8f5c28f5c28f"
          },
          {
-          "n": "Bonetti",
-          "label": "Francesco Bonetti",
-          "full": "Bonetti Francesco",
-          "sur": "Bonetti",
+          "n": "Gaeta",
+          "label": "Filippo Gaeta",
+          "full": "Gaeta Filippo",
+          "sur": "Gaeta",
           "r": "C",
           "age": 17,
-          "tl": 54,
-          "tf": 54,
-          "tv": 56,
+          "tl": 57,
+          "tf": 56,
+          "tv": 53,
           "s": {
-           "lan": 45,
-           "buc": 46,
-           "spa": 46,
-           "dif": 39,
-           "sal": 43,
-           "sca": 38,
+           "lan": 43,
+           "buc": 40,
+           "spa": 43,
+           "dif": 40,
+           "sal": 42,
+           "sca": 40,
            "tuf": 45,
-           "vel": 44,
-           "vis": 42,
-           "res": 38,
+           "vel": 38,
+           "vis": 40,
+           "res": 43,
            "pre": 40,
-           "agi": 40
+           "agi": 38
           },
           "a": 6,
           "g": 5,
@@ -24502,31 +24502,31 @@
           "f": false,
           "tot": 11,
           "trait": null,
-          "dev": "f:3ff6666666666666"
+          "dev": "f:3ff0a3d70a3d70a4"
          },
          {
-          "n": "Rizzi",
-          "label": "Paolo Rizzi",
-          "full": "Rizzi Paolo",
-          "sur": "Rizzi",
+          "n": "Beretta",
+          "label": "Marcello Beretta",
+          "full": "Beretta Marcello",
+          "sur": "Beretta",
           "r": "C",
           "age": 17,
-          "tl": 46,
-          "tf": 54,
-          "tv": 50,
+          "tl": 47,
+          "tf": 56,
+          "tv": 52,
           "s": {
-           "lan": 36,
-           "buc": 40,
-           "spa": 38,
-           "dif": 42,
-           "sal": 47,
-           "sca": 48,
+           "lan": 41,
+           "buc": 42,
+           "spa": 36,
+           "dif": 43,
+           "sal": 42,
+           "sca": 47,
            "tuf": 42,
-           "vel": 47,
-           "vis": 42,
-           "res": 43,
-           "pre": 43,
-           "agi": 47
+           "vel": 48,
+           "vis": 41,
+           "res": 47,
+           "pre": 48,
+           "agi": 42
           },
           "a": 3,
           "g": 7,
@@ -24534,31 +24534,31 @@
           "f": false,
           "tot": 10,
           "trait": null,
-          "dev": "f:3ff35c28f5c28f5c"
+          "dev": "f:3ff28f5c28f5c28f"
          },
          {
-          "n": "Renzi S.",
-          "label": "Simone Renzi",
-          "full": "Renzi Simone",
-          "sur": "Renzi",
-          "r": "H",
+          "n": "Bonato",
+          "label": "Riccardo Bonato",
+          "full": "Bonato Riccardo",
+          "sur": "Bonato",
+          "r": "C",
           "age": 17,
-          "tl": 49,
-          "tf": 46,
-          "tv": 48,
+          "tl": 53,
+          "tf": 53,
+          "tv": 55,
           "s": {
            "lan": 41,
-           "buc": 46,
-           "spa": 43,
-           "dif": 38,
-           "sal": 40,
-           "sca": 41,
-           "tuf": 38,
-           "vel": 41,
-           "vis": 39,
+           "buc": 45,
+           "spa": 39,
+           "dif": 41,
+           "sal": 38,
+           "sca": 40,
+           "tuf": 37,
+           "vel": 42,
+           "vis": 45,
            "res": 42,
-           "pre": 40,
-           "agi": 38
+           "pre": 43,
+           "agi": 43
           },
           "a": 5,
           "g": 4,
@@ -24566,7 +24566,7 @@
           "f": false,
           "tot": 9,
           "trait": null,
-          "dev": "f:3fed1eb851eb851e"
+          "dev": "f:3fe8f5c28f5c28f5"
          },
          {
           "n": "Marcato",
@@ -24769,9 +24769,9 @@
           "sur": "Carboni",
           "r": "C",
           "age": 15,
-          "tl": 72,
+          "tl": 73,
           "tf": 79,
-          "tv": 76,
+          "tv": 77,
           "s": {
            "lan": 51,
            "buc": 47,
@@ -27754,7 +27754,7 @@
           "r": "C",
           "age": 17,
           "tl": 45,
-          "tf": 56,
+          "tf": 55,
           "tv": 45,
           "s": {
            "lan": 28,
@@ -27787,7 +27787,7 @@
           "age": 17,
           "tl": 45,
           "tf": 46,
-          "tv": 46,
+          "tv": 45,
           "s": {
            "lan": 40,
            "buc": 34,
@@ -29263,7 +29263,7 @@
           "sur": "Gori",
           "r": "H",
           "age": 16,
-          "tl": 68,
+          "tl": 69,
           "tf": 70,
           "tv": 68,
           "s": {
@@ -29296,7 +29296,7 @@
           "r": "H",
           "age": 16,
           "tl": 72,
-          "tf": 59,
+          "tf": 60,
           "tv": 68,
           "s": {
            "lan": 51,
@@ -29969,7 +29969,7 @@
           "sur": "Rizzi",
           "r": "C",
           "age": 16,
-          "tl": 53,
+          "tl": 52,
           "tf": 61,
           "tv": 54,
           "s": {
@@ -31159,7 +31159,7 @@
           "age": 18,
           "tl": 54,
           "tf": 50,
-          "tv": 51,
+          "tv": 52,
           "s": {
            "lan": 45,
            "buc": 46,
@@ -35082,7 +35082,7 @@
         "360 Milano": "f:4054466666666666",
         "BFD Redbulls": "f:4054266666666666",
         "UFO (A)": "f:4053d9999999999a",
-        "One Tribe Next Gen": "f:4053e00000000000",
+        "One Tribe Next Gen": "f:4053d9999999999a",
         "RAMS BLUE": "f:40538ccccccccccd",
         "Donkey Divers (A)": "f:4053866666666666",
         "METACARPI": "f:40530ccccccccccd",
@@ -35098,12 +35098,12 @@
         "DiscoBolo Rookies": "f:4050e00000000000",
         "CUS BERGAMO": "f:4050accccccccccd",
         "Disc&Disc": "f:4050666666666666",
-        "BFD NextGen": 65,
+        "BFD NextGen": "f:4050333333333333",
         "One Tribe U20": 64,
         "CUS Padova Barbados": 63,
         "BID ROMA": "f:404f19999999999a",
         "Ultimate Frisbee Fano": "f:404ab33333333333",
-        "CUS Padova Barbafighto": "f:4049733333333333",
+        "CUS Padova Barbafighto": "f:404999999999999a",
         "One Tribe U17": "f:404a733333333333",
         "Grem": 50,
         "ExtraFut": "f:4048cccccccccccd",
@@ -38129,7 +38129,7 @@
         "CUS Padova Barbados": "f:404f666666666666",
         "BID ROMA": "f:404f0ccccccccccd",
         "Ultimate Frisbee Fano": 53,
-        "CUS Padova Barbafighto": "f:4049666666666666",
+        "CUS Padova Barbafighto": 51,
         "One Tribe U17": "f:404af33333333333",
         "Grem": "f:4048cccccccccccd",
         "ExtraFut": "f:4048b33333333333",
@@ -38542,7 +38542,7 @@
          "age": 18,
          "tl": 87,
          "tf": 92,
-         "tv": 89,
+         "tv": 88,
          "s": {
           "lan": 64,
           "buc": 69,
@@ -38838,7 +38838,7 @@
          "age": 19,
          "tl": 86,
          "tf": 90,
-         "tv": 86,
+         "tv": 85,
          "s": {
           "lan": 65,
           "buc": 66,
@@ -41422,7 +41422,7 @@
         "CUS Padova Barbados": "f:404f666666666666",
         "BID ROMA": "f:404f0ccccccccccd",
         "Ultimate Frisbee Fano": 53,
-        "CUS Padova Barbafighto": "f:4049666666666666",
+        "CUS Padova Barbafighto": 51,
         "One Tribe U17": "f:404af33333333333",
         "Grem": "f:4048cccccccccccd",
         "ExtraFut": "f:4048b33333333333",
@@ -41852,7 +41852,7 @@
          "age": 18,
          "tl": 87,
          "tf": 92,
-         "tv": 89,
+         "tv": 88,
          "s": {
           "lan": 64,
           "buc": 69,
@@ -42148,7 +42148,7 @@
          "age": 19,
          "tl": 86,
          "tf": 90,
-         "tv": 86,
+         "tv": 85,
          "s": {
           "lan": 65,
           "buc": 66,
@@ -48139,36 +48139,36 @@
         ],
         "One Tribe Next Gen": [
          {
-          "n": "Valentini",
-          "label": "Tommaso Valentini",
-          "full": "Valentini Tommaso",
-          "sur": "Valentini",
+          "n": "Casali",
+          "label": "Jacopo Casali",
+          "full": "Casali Jacopo",
+          "sur": "Casali",
           "r": "H",
           "age": 17,
-          "tl": 97,
-          "tf": 92,
+          "tl": 96,
+          "tf": 89,
           "tv": 96,
           "s": {
-           "lan": 78,
-           "buc": 85,
+           "lan": 84,
+           "buc": 79,
            "spa": 84,
-           "dif": 74,
-           "sal": 73,
-           "sca": 76,
-           "tuf": 76,
-           "vel": 74,
-           "vis": 81,
-           "res": 73,
-           "pre": 74,
-           "agi": 74
+           "dif": 75,
+           "sal": 71,
+           "sca": 74,
+           "tuf": 72,
+           "vel": 71,
+           "vis": 80,
+           "res": 69,
+           "pre": 75,
+           "agi": 73
           },
           "a": 30,
           "g": 5,
           "gen": false,
           "f": false,
           "tot": 35,
-          "trait": "break",
-          "dev": "f:3ff428f5c28f5c29",
+          "trait": "poser",
+          "dev": "f:3ff4000000000000",
           "ss": {
            "mp": 3,
            "g": 0,
@@ -48367,7 +48367,7 @@
           "sur": "Morandi",
           "r": "C",
           "age": 17,
-          "tl": 95,
+          "tl": 96,
           "tf": 99,
           "tv": 99,
           "s": {
@@ -48443,7 +48443,7 @@
           "sur": "Sorrentino",
           "r": "C",
           "age": 17,
-          "tl": 91,
+          "tl": 90,
           "tf": 95,
           "tv": 91,
           "s": {
@@ -49539,7 +49539,7 @@
           "sur": "Ciccone",
           "r": "H",
           "age": 17,
-          "tl": 79,
+          "tl": 78,
           "tf": 74,
           "tv": 78,
           "s": {
@@ -50361,7 +50361,7 @@
           "sur": "Bega",
           "r": "C",
           "age": 18,
-          "tl": 84,
+          "tl": 83,
           "tf": 88,
           "tv": 85,
           "s": {
@@ -55383,7 +55383,7 @@
           "age": 19,
           "tl": 72,
           "tf": 83,
-          "tv": 77,
+          "tv": 76,
           "s": {
            "lan": 61,
            "buc": 60,
@@ -55479,7 +55479,7 @@
           "age": 16,
           "tl": 83,
           "tf": 70,
-          "tv": 76,
+          "tv": 77,
           "s": {
            "lan": 69,
            "buc": 69,
@@ -56407,13 +56407,13 @@
           "sur": "Piretti",
           "r": "C",
           "age": 22,
-          "tl": 59,
+          "tl": 60,
           "tf": 63,
           "tv": 60,
           "s": {
            "lan": 52,
            "buc": 52,
-           "spa": 56,
+           "spa": 57,
            "dif": 55,
            "sal": 56,
            "sca": 59,
@@ -57469,7 +57469,7 @@
           "age": 17,
           "tl": 70,
           "tf": 73,
-          "tv": 68,
+          "tv": 69,
           "s": {
            "lan": 61,
            "buc": 59,
@@ -57668,12 +57668,12 @@
            "lan": 77,
            "buc": 72,
            "spa": 71,
-           "dif": 75,
+           "dif": 74,
            "sal": 72,
            "sca": 73,
            "tuf": 78,
-           "vel": 74,
-           "vis": 76,
+           "vel": 73,
+           "vis": 75,
            "res": 76,
            "pre": 77,
            "agi": 78
@@ -57695,7 +57695,7 @@
           "age": 17,
           "tl": 90,
           "tf": 76,
-          "tv": 85,
+          "tv": 84,
           "s": {
            "lan": 76,
            "buc": 73,
@@ -57703,7 +57703,7 @@
            "dif": 62,
            "sal": 62,
            "sca": 63,
-           "tuf": 66,
+           "tuf": 65,
            "vel": 58,
            "vis": 65,
            "res": 58,
@@ -57725,9 +57725,9 @@
           "sur": "Colonna",
           "r": "C",
           "age": 19,
-          "tl": 82,
+          "tl": 81,
           "tf": 85,
-          "tv": 84,
+          "tv": 83,
           "s": {
            "lan": 66,
            "buc": 63,
@@ -57751,36 +57751,36 @@
           "dev": "f:3ff35c28f5c28f5c"
          },
          {
-          "n": "Sorrentino",
-          "label": "Federico Sorrentino",
-          "full": "Sorrentino Federico",
-          "sur": "Sorrentino",
+          "n": "Cappi",
+          "label": "Lorenzo Cappi",
+          "full": "Cappi Lorenzo",
+          "sur": "Cappi",
           "r": "C",
           "age": 17,
-          "tl": 74,
-          "tf": 85,
-          "tv": 76,
+          "tl": 73,
+          "tf": 80,
+          "tv": 78,
           "s": {
-           "lan": 61,
-           "buc": 60,
-           "spa": 62,
-           "dif": 67,
-           "sal": 65,
+           "lan": 62,
+           "buc": 57,
+           "spa": 58,
+           "dif": 66,
+           "sal": 69,
            "sca": 68,
-           "tuf": 69,
+           "tuf": 66,
            "vel": 69,
-           "vis": 61,
+           "vis": 63,
            "res": 66,
-           "pre": 67,
-           "agi": 64
+           "pre": 63,
+           "agi": 69
           },
           "a": 4,
           "g": 12,
           "gen": false,
           "f": false,
           "tot": 16,
-          "trait": "deep",
-          "dev": "f:3fea3d70a3d70a3d"
+          "trait": null,
+          "dev": "f:3feccccccccccccc"
          },
          {
           "n": "Rossi",
@@ -57796,11 +57796,11 @@
            "lan": 61,
            "buc": 60,
            "spa": 59,
-           "dif": 62,
+           "dif": 61,
            "sal": 63,
            "sca": 57,
            "tuf": 58,
-           "vel": 63,
+           "vel": 62,
            "vis": 57,
            "res": 57,
            "pre": 63,
@@ -57821,9 +57821,9 @@
           "sur": "Salomone",
           "r": "H",
           "age": 18,
-          "tl": 69,
+          "tl": 68,
           "tf": 66,
-          "tv": 69,
+          "tv": 68,
           "s": {
            "lan": 62,
            "buc": 57,
@@ -57831,7 +57831,7 @@
            "dif": 58,
            "sal": 59,
            "sca": 58,
-           "tuf": 62,
+           "tuf": 61,
            "vel": 55,
            "vis": 58,
            "res": 59,
@@ -57853,7 +57853,7 @@
           "sur": "Zappa",
           "r": "C",
           "age": 17,
-          "tl": 71,
+          "tl": 70,
           "tf": 79,
           "tv": 76,
           "s": {
@@ -57886,11 +57886,11 @@
           "r": "H",
           "age": 16,
           "tl": 74,
-          "tf": 66,
+          "tf": 65,
           "tv": 71,
           "s": {
            "lan": 61,
-           "buc": 61,
+           "buc": 60,
            "spa": 63,
            "dif": 55,
            "sal": 59,
@@ -57921,17 +57921,17 @@
           "tf": 67,
           "tv": 70,
           "s": {
-           "lan": 63,
+           "lan": 62,
            "buc": 59,
            "spa": 64,
-           "dif": 53,
+           "dif": 52,
            "sal": 54,
-           "sca": 58,
+           "sca": 57,
            "tuf": 56,
            "vel": 57,
            "vis": 62,
            "res": 59,
-           "pre": 55,
+           "pre": 54,
            "agi": 58
           },
           "a": 5,
@@ -57939,7 +57939,7 @@
           "gen": false,
           "f": false,
           "tot": 7,
-          "trait": "poser",
+          "trait": "general",
           "dev": "f:3ff3d70a3d70a3d7"
          },
          {
@@ -57949,7 +57949,7 @@
           "sur": "Bonetti",
           "r": "C",
           "age": 17,
-          "tl": 66,
+          "tl": 65,
           "tf": 70,
           "tv": 70,
           "s": {
@@ -57958,7 +57958,7 @@
            "spa": 56,
            "dif": 58,
            "sal": 59,
-           "sca": 60,
+           "sca": 59,
            "tuf": 57,
            "vel": 60,
            "vis": 53,
@@ -58077,17 +58077,17 @@
           "sur": "Rizzi",
           "r": "C",
           "age": 21,
-          "tl": 60,
+          "tl": 59,
           "tf": 60,
           "tv": 60,
           "s": {
            "lan": 53,
            "buc": 58,
            "spa": 53,
-           "dif": 55,
+           "dif": 54,
            "sal": 57,
            "sca": 54,
-           "tuf": 56,
+           "tuf": 55,
            "vel": 59,
            "vis": 55,
            "res": 54,
@@ -58147,8 +58147,8 @@
           "s": {
            "lan": 56,
            "buc": 51,
-           "spa": 55,
-           "dif": 54,
+           "spa": 54,
+           "dif": 53,
            "sal": 57,
            "sca": 52,
            "tuf": 54,
@@ -60005,8 +60005,8 @@
           "sur": "Olivieri",
           "r": "H",
           "age": 16,
-          "tl": 65,
-          "tf": 63,
+          "tl": 64,
+          "tf": 62,
           "tv": 63,
           "s": {
            "lan": 46,
@@ -60289,36 +60289,36 @@
         ],
         "CUS Padova Barbafighto": [
          {
-          "n": "Renzi G.",
-          "label": "Giacomo Renzi",
-          "full": "Renzi Giacomo",
-          "sur": "Renzi",
+          "n": "Buso",
+          "label": "Davide Buso",
+          "full": "Buso Davide",
+          "sur": "Buso",
           "r": "H",
           "age": 17,
-          "tl": 84,
-          "tf": 78,
-          "tv": 82,
+          "tl": 93,
+          "tf": 87,
+          "tv": 90,
           "s": {
-           "lan": 65,
-           "buc": 65,
-           "spa": 65,
-           "dif": 56,
-           "sal": 50,
-           "sca": 49,
-           "tuf": 53,
-           "vel": 51,
-           "vis": 69,
-           "res": 56,
+           "lan": 63,
+           "buc": 67,
+           "spa": 70,
+           "dif": 54,
+           "sal": 56,
+           "sca": 48,
+           "tuf": 55,
+           "vel": 50,
+           "vis": 65,
+           "res": 54,
            "pre": 55,
-           "agi": 55
+           "agi": 53
           },
           "a": 45,
           "g": 8,
           "gen": false,
           "f": false,
           "tot": 53,
-          "trait": "general",
-          "dev": "f:3fe6b851eb851eb8"
+          "trait": "break",
+          "dev": "f:3ff4000000000000"
          },
          {
           "n": "Zanon",
@@ -60424,7 +60424,7 @@
           "r": "C",
           "age": 18,
           "tl": 58,
-          "tf": 64,
+          "tf": 65,
           "tv": 63,
           "s": {
            "lan": 44,
@@ -60456,7 +60456,7 @@
           "r": "C",
           "age": 19,
           "tl": 57,
-          "tf": 55,
+          "tf": 56,
           "tv": 56,
           "s": {
            "lan": 45,
@@ -60481,28 +60481,28 @@
           "dev": "f:3ff0a3d70a3d70a4"
          },
          {
-          "n": "Capelli",
-          "label": "Simone Capelli",
-          "full": "Capelli Simone",
-          "sur": "Capelli",
+          "n": "Fusari",
+          "label": "Gioele Fusari",
+          "full": "Fusari Gioele",
+          "sur": "Fusari",
           "r": "C",
           "age": 17,
-          "tl": 52,
-          "tf": 61,
-          "tv": 58,
+          "tl": 56,
+          "tf": 60,
+          "tv": 56,
           "s": {
-           "lan": 42,
-           "buc": 43,
-           "spa": 40,
+           "lan": 43,
+           "buc": 41,
+           "spa": 41,
            "dif": 44,
-           "sal": 50,
-           "sca": 48,
-           "tuf": 46,
-           "vel": 44,
-           "vis": 44,
-           "res": 47,
-           "pre": 45,
-           "agi": 47
+           "sal": 44,
+           "sca": 47,
+           "tuf": 45,
+           "vel": 45,
+           "vis": 41,
+           "res": 50,
+           "pre": 44,
+           "agi": 51
           },
           "a": 4,
           "g": 10,
@@ -60510,39 +60510,39 @@
           "f": false,
           "tot": 14,
           "trait": null,
-          "dev": "f:3fec28f5c28f5c28"
+          "dev": "f:3ff23d70a3d70a3d"
          },
          {
-          "n": "Carboni",
-          "label": "Stefano Carboni",
-          "full": "Carboni Stefano",
-          "sur": "Carboni",
+          "n": "Tassinato",
+          "label": "Mattia Tassinato",
+          "full": "Tassinato Mattia",
+          "sur": "Tassinato",
           "r": "C",
           "age": 16,
-          "tl": 60,
-          "tf": 71,
-          "tv": 66,
+          "tl": 54,
+          "tf": 70,
+          "tv": 61,
           "s": {
-           "lan": 34,
-           "buc": 37,
-           "spa": 32,
+           "lan": 33,
+           "buc": 40,
+           "spa": 35,
            "dif": 50,
-           "sal": 53,
-           "sca": 46,
-           "tuf": 48,
-           "vel": 48,
-           "vis": 39,
-           "res": 54,
-           "pre": 46,
-           "agi": 49
+           "sal": 50,
+           "sca": 51,
+           "tuf": 54,
+           "vel": 49,
+           "vis": 40,
+           "res": 49,
+           "pre": 51,
+           "agi": 52
           },
           "a": 1,
           "g": 13,
           "gen": false,
           "f": false,
           "tot": 14,
-          "trait": null,
-          "dev": "f:3fe9eb851eb851eb"
+          "trait": "deep",
+          "dev": "f:3fe70a3d70a3d70a"
          },
          {
           "n": "Scarso",
@@ -60585,7 +60585,7 @@
           "age": 19,
           "tl": 52,
           "tf": 54,
-          "tv": 51,
+          "tv": 52,
           "s": {
            "lan": 45,
            "buc": 41,
@@ -60616,7 +60616,7 @@
           "r": "C",
           "age": 19,
           "tl": 54,
-          "tf": 69,
+          "tf": 70,
           "tv": 57,
           "s": {
            "lan": 35,
@@ -60647,7 +60647,7 @@
           "sur": "Tura",
           "r": "C",
           "age": 18,
-          "tl": 53,
+          "tl": 54,
           "tf": 53,
           "tv": 54,
           "s": {
@@ -60705,28 +60705,28 @@
           "dev": "f:3fea8f5c28f5c28f"
          },
          {
-          "n": "Bonetti",
-          "label": "Francesco Bonetti",
-          "full": "Bonetti Francesco",
-          "sur": "Bonetti",
+          "n": "Gaeta",
+          "label": "Filippo Gaeta",
+          "full": "Gaeta Filippo",
+          "sur": "Gaeta",
           "r": "H",
           "age": 17,
           "tl": 55,
-          "tf": 53,
-          "tv": 55,
+          "tf": 55,
+          "tv": 56,
           "s": {
-           "lan": 45,
-           "buc": 45,
-           "spa": 43,
-           "dif": 40,
-           "sal": 41,
-           "sca": 40,
-           "tuf": 42,
-           "vel": 39,
-           "vis": 44,
-           "res": 42,
-           "pre": 40,
-           "agi": 45
+           "lan": 46,
+           "buc": 47,
+           "spa": 46,
+           "dif": 45,
+           "sal": 42,
+           "sca": 42,
+           "tuf": 39,
+           "vel": 44,
+           "vis": 39,
+           "res": 40,
+           "pre": 41,
+           "agi": 44
           },
           "a": 6,
           "g": 5,
@@ -60734,31 +60734,31 @@
           "f": false,
           "tot": 11,
           "trait": null,
-          "dev": "f:3ff6666666666666"
+          "dev": "f:3ff0a3d70a3d70a4"
          },
          {
-          "n": "Rizzi",
-          "label": "Paolo Rizzi",
-          "full": "Rizzi Paolo",
-          "sur": "Rizzi",
+          "n": "Beretta",
+          "label": "Marcello Beretta",
+          "full": "Beretta Marcello",
+          "sur": "Beretta",
           "r": "C",
           "age": 17,
           "tl": 49,
-          "tf": 55,
-          "tv": 51,
+          "tf": 56,
+          "tv": 53,
           "s": {
-           "lan": 35,
+           "lan": 36,
            "buc": 37,
            "spa": 40,
-           "dif": 44,
+           "dif": 42,
            "sal": 46,
-           "sca": 48,
-           "tuf": 47,
-           "vel": 43,
-           "vis": 39,
-           "res": 47,
-           "pre": 46,
-           "agi": 46
+           "sca": 47,
+           "tuf": 44,
+           "vel": 48,
+           "vis": 43,
+           "res": 48,
+           "pre": 47,
+           "agi": 45
           },
           "a": 3,
           "g": 7,
@@ -60766,31 +60766,31 @@
           "f": false,
           "tot": 10,
           "trait": null,
-          "dev": "f:3ff35c28f5c28f5c"
+          "dev": "f:3ff28f5c28f5c28f"
          },
          {
-          "n": "Renzi S.",
-          "label": "Simone Renzi",
-          "full": "Renzi Simone",
-          "sur": "Renzi",
-          "r": "C",
+          "n": "Bonato",
+          "label": "Riccardo Bonato",
+          "full": "Bonato Riccardo",
+          "sur": "Bonato",
+          "r": "H",
           "age": 17,
-          "tl": 53,
-          "tf": 50,
-          "tv": 52,
+          "tl": 54,
+          "tf": 51,
+          "tv": 53,
           "s": {
-           "lan": 44,
-           "buc": 43,
-           "spa": 40,
+           "lan": 40,
+           "buc": 44,
+           "spa": 38,
            "dif": 44,
-           "sal": 40,
-           "sca": 44,
-           "tuf": 42,
-           "vel": 39,
-           "vis": 43,
+           "sal": 42,
+           "sca": 42,
+           "tuf": 39,
+           "vel": 42,
+           "vis": 41,
            "res": 42,
-           "pre": 40,
-           "agi": 42
+           "pre": 44,
+           "agi": 44
           },
           "a": 5,
           "g": 4,
@@ -60798,7 +60798,7 @@
           "f": false,
           "tot": 9,
           "trait": null,
-          "dev": "f:3fed1eb851eb851e"
+          "dev": "f:3fe8f5c28f5c28f5"
          },
          {
           "n": "Marcato",
@@ -64725,7 +64725,7 @@
           "sur": "Benassi",
           "r": "C",
           "age": 17,
-          "tl": 56,
+          "tl": 57,
           "tf": 61,
           "tv": 58,
           "s": {
@@ -65143,7 +65143,7 @@
           "age": 16,
           "tl": 53,
           "tf": 49,
-          "tv": 49,
+          "tv": 48,
           "s": {
            "lan": 42,
            "buc": 44,
@@ -65496,7 +65496,7 @@
           "r": "H",
           "age": 16,
           "tl": 70,
-          "tf": 70,
+          "tf": 71,
           "tv": 70,
           "s": {
            "lan": 47,
@@ -65528,8 +65528,8 @@
           "r": "H",
           "age": 16,
           "tl": 72,
-          "tf": 61,
-          "tv": 68,
+          "tf": 62,
+          "tv": 69,
           "s": {
            "lan": 52,
            "buc": 51,
@@ -66203,7 +66203,7 @@
           "age": 16,
           "tl": 54,
           "tf": 63,
-          "tv": 60,
+          "tv": 59,
           "s": {
            "lan": 36,
            "buc": 36,
@@ -71370,7 +71370,7 @@
         "CUS Padova Barbados": "f:404f666666666666",
         "BID ROMA": "f:404f0ccccccccccd",
         "Ultimate Frisbee Fano": 53,
-        "CUS Padova Barbafighto": "f:4049666666666666",
+        "CUS Padova Barbafighto": 51,
         "One Tribe U17": "f:404af33333333333",
         "Grem": "f:4048cccccccccccd",
         "ExtraFut": "f:4048b33333333333",
@@ -71816,7 +71816,7 @@
          "age": 18,
          "tl": 87,
          "tf": 92,
-         "tv": 89,
+         "tv": 88,
          "s": {
           "lan": 64,
           "buc": 69,
@@ -72108,7 +72108,7 @@
          "age": 19,
          "tl": 86,
          "tf": 90,
-         "tv": 86,
+         "tv": 85,
          "s": {
           "lan": 65,
           "buc": 66,
@@ -74251,24 +74251,24 @@
            "pa": 29
           },
           "CUS Padova Barbafighto": {
-           "pts": 12,
-           "w": 4,
-           "l": 0,
-           "pf": 60,
-           "pa": 35
+           "pts": 9,
+           "w": 3,
+           "l": 1,
+           "pf": 59,
+           "pa": 39
           },
           "One Tribe U17": {
            "pts": 12,
            "w": 4,
            "l": 0,
            "pf": 60,
-           "pa": 31
+           "pa": 29
           },
           "Grem": {
            "pts": 9,
            "w": 3,
            "l": 1,
-           "pf": 58,
+           "pf": 57,
            "pa": 41
           },
           "ExtraFut": {
@@ -74304,7 +74304,7 @@
            "w": 3,
            "l": 1,
            "pf": 50,
-           "pa": 50
+           "pa": 49
           },
           "Donkey Divers (C)": {
            "pts": 3,
@@ -74317,22 +74317,22 @@
            "pts": 3,
            "w": 1,
            "l": 3,
-           "pf": 42,
+           "pf": 43,
            "pa": 58
           },
           "AUT Hive": {
            "pts": 6,
            "w": 2,
            "l": 2,
-           "pf": 51,
+           "pf": 49,
            "pa": 48
           },
           "De’Cavaliers": {
-           "pts": 3,
-           "w": 1,
-           "l": 3,
-           "pf": 45,
-           "pa": 51
+           "pts": 6,
+           "w": 2,
+           "l": 2,
+           "pf": 48,
+           "pa": 50
           },
           "RAMS WHITE": {
            "pts": 3,
@@ -74409,7 +74409,7 @@
          "streak": {
           "Ultimate Frisbee Fano": 4,
           "SBILF CUS Udine": 0,
-          "CUS Padova Barbafighto": 4,
+          "CUS Padova Barbafighto": 2,
           "One Tribe Wise": 0,
           "One Tribe U17": 4,
           "RAMS WHITE": 0,
@@ -74676,7 +74676,7 @@
         "CUS Padova Barbados": "f:404f733333333333",
         "BID ROMA": "f:404ee66666666666",
         "Ultimate Frisbee Fano": 53,
-        "CUS Padova Barbafighto": "f:404959999999999a",
+        "CUS Padova Barbafighto": "f:4049400000000000",
         "One Tribe U17": "f:404ab33333333333",
         "Grem": "f:4048cccccccccccd",
         "ExtraFut": "f:4049cccccccccccd",
@@ -77292,24 +77292,24 @@
            "pa": 35
           },
           "CUS Padova Barbafighto": {
-           "pts": 15,
-           "w": 5,
-           "l": 0,
-           "pf": 75,
-           "pa": 48
+           "pts": 12,
+           "w": 4,
+           "l": 1,
+           "pf": 74,
+           "pa": 52
           },
           "One Tribe U17": {
            "pts": 15,
            "w": 5,
            "l": 0,
            "pf": 75,
-           "pa": 43
+           "pa": 41
           },
           "Grem": {
            "pts": 9,
            "w": 3,
            "l": 2,
-           "pf": 67,
+           "pf": 66,
            "pa": 56
           },
           "ExtraFut": {
@@ -77345,7 +77345,7 @@
            "w": 4,
            "l": 1,
            "pf": 65,
-           "pa": 58
+           "pa": 57
           },
           "Donkey Divers (C)": {
            "pts": 6,
@@ -77358,22 +77358,22 @@
            "pts": 6,
            "w": 2,
            "l": 3,
-           "pf": 57,
+           "pf": 58,
            "pa": 72
           },
           "AUT Hive": {
            "pts": 6,
            "w": 2,
            "l": 3,
-           "pf": 57,
+           "pf": 55,
            "pa": 63
           },
           "De’Cavaliers": {
-           "pts": 3,
-           "w": 1,
-           "l": 4,
-           "pf": 59,
-           "pa": 66
+           "pts": 6,
+           "w": 2,
+           "l": 3,
+           "pf": 62,
+           "pa": 65
           },
           "RAMS WHITE": {
            "pts": 3,
@@ -77450,7 +77450,7 @@
          "streak": {
           "Ultimate Frisbee Fano": 5,
           "SBILF CUS Udine": 0,
-          "CUS Padova Barbafighto": 5,
+          "CUS Padova Barbafighto": 3,
           "One Tribe Wise": 0,
           "One Tribe U17": 5,
           "RAMS WHITE": 0,
@@ -77602,11 +77602,6 @@
          "s": 1,
          "r": 6,
          "txt": "One Tribe U17 è a cinque vittorie di fila in Serie C."
-        },
-        {
-         "s": 1,
-         "r": 6,
-         "txt": "CUS Padova Barbafighto è a cinque vittorie di fila in Serie C."
         },
         {
          "s": 1,
@@ -77773,7 +77768,7 @@
         "CUS Padova Barbados": "f:404f733333333333",
         "BID ROMA": "f:404ee66666666666",
         "Ultimate Frisbee Fano": 53,
-        "CUS Padova Barbafighto": "f:404959999999999a",
+        "CUS Padova Barbafighto": "f:4049400000000000",
         "One Tribe U17": "f:404ab33333333333",
         "Grem": "f:4048cccccccccccd",
         "ExtraFut": "f:4049cccccccccccd",
@@ -82585,7 +82580,7 @@
           "r": "C",
           "age": 20,
           "tl": 93,
-          "tf": 98,
+          "tf": 99,
           "tv": 98,
           "s": {
            "lan": 78,
@@ -84312,28 +84307,28 @@
         ],
         "One Tribe Next Gen": [
          {
-          "n": "Valentini",
-          "label": "Tommaso Valentini",
-          "full": "Valentini Tommaso",
-          "sur": "Valentini",
+          "n": "Casali",
+          "label": "Jacopo Casali",
+          "full": "Casali Jacopo",
+          "sur": "Casali",
           "r": "H",
           "age": 17,
-          "tl": 97,
-          "tf": 89,
-          "tv": 92,
+          "tl": 98,
+          "tf": 91,
+          "tv": 93,
           "s": {
            "lan": 85,
-           "buc": 82,
-           "spa": 82,
-           "dif": 72,
-           "sal": 70,
-           "sca": 72,
-           "tuf": 73,
-           "vel": 73,
-           "vis": 79,
-           "res": 70,
+           "buc": 79,
+           "spa": 79,
+           "dif": 75,
+           "sal": 71,
+           "sca": 73,
+           "tuf": 76,
+           "vel": 75,
+           "vis": 77,
+           "res": 76,
            "pre": 75,
-           "agi": 71
+           "agi": 74
           },
           "a": 30,
           "g": 5,
@@ -84341,7 +84336,7 @@
           "f": false,
           "tot": 35,
           "trait": "poser",
-          "dev": "f:3ff428f5c28f5c29"
+          "dev": "f:3ff4000000000000"
          },
          {
           "n": "Mascagni",
@@ -84576,7 +84571,7 @@
           "age": 17,
           "tl": 88,
           "tf": 96,
-          "tv": 90,
+          "tv": 89,
           "s": {
            "lan": 69,
            "buc": 74,
@@ -84734,8 +84729,8 @@
           "sur": "Sanna",
           "r": "C",
           "age": 17,
-          "tl": 78,
-          "tf": 85,
+          "tl": 77,
+          "tf": 84,
           "tv": 80,
           "s": {
            "lan": 61,
@@ -84767,8 +84762,8 @@
           "r": "H",
           "age": 17,
           "tl": 79,
-          "tf": 74,
-          "tv": 77,
+          "tf": 73,
+          "tv": 76,
           "s": {
            "lan": 72,
            "buc": 72,
@@ -91252,7 +91247,7 @@
           "age": 18,
           "tl": 72,
           "tf": 61,
-          "tv": 68,
+          "tv": 67,
           "s": {
            "lan": 67,
            "buc": 65,
@@ -91422,8 +91417,8 @@
           "sur": "Sanna",
           "r": "H",
           "age": 16,
-          "tl": 68,
-          "tf": 64,
+          "tl": 67,
+          "tf": 63,
           "tv": 65,
           "s": {
            "lan": 60,
@@ -93724,27 +93719,27 @@
           "ra": 37
          },
          {
-          "n": "Sorrentino",
-          "label": "Federico Sorrentino",
-          "full": "Sorrentino Federico",
-          "sur": "Sorrentino",
+          "n": "Cappi",
+          "label": "Lorenzo Cappi",
+          "full": "Cappi Lorenzo",
+          "sur": "Cappi",
           "r": "C",
           "age": 17,
-          "tl": 80,
-          "tf": 89,
-          "tv": 81,
+          "tl": 73,
+          "tf": 82,
+          "tv": 77,
           "s": {
-           "lan": 55,
-           "buc": 60,
-           "spa": 61,
-           "dif": 63,
-           "sal": 70,
-           "sca": 67,
-           "tuf": 69,
-           "vel": 69,
-           "vis": 65,
-           "res": 67,
-           "pre": 65,
+           "lan": 57,
+           "buc": 61,
+           "spa": 57,
+           "dif": 65,
+           "sal": 67,
+           "sca": 70,
+           "tuf": 70,
+           "vel": 67,
+           "vis": 59,
+           "res": 70,
+           "pre": 63,
            "agi": 63
           },
           "a": 4,
@@ -93752,15 +93747,15 @@
           "gen": false,
           "f": false,
           "tot": 16,
-          "trait": "deep",
-          "dev": "f:3fea3d70a3d70a3d",
+          "trait": null,
+          "dev": "f:3feccccccccccccc",
           "ss": {
            "mp": 3,
            "g": 4,
            "a": 1,
            "b": 3
           },
-          "ra": 36
+          "ra": 34
          },
          {
           "n": "Rossi",
@@ -93809,8 +93804,8 @@
           "r": "H",
           "age": 18,
           "tl": 70,
-          "tf": 69,
-          "tv": 69,
+          "tf": 68,
+          "tv": 68,
           "s": {
            "lan": 59,
            "buc": 58,
@@ -93847,7 +93842,7 @@
           "r": "C",
           "age": 17,
           "tl": 72,
-          "tf": 79,
+          "tf": 78,
           "tv": 74,
           "s": {
            "lan": 52,
@@ -93886,13 +93881,13 @@
           "r": "H",
           "age": 16,
           "tl": 74,
-          "tf": 67,
-          "tv": 73,
+          "tf": 66,
+          "tv": 72,
           "s": {
            "lan": 65,
            "buc": 60,
            "spa": 65,
-           "dif": 57,
+           "dif": 58,
            "sal": 52,
            "sca": 51,
            "tuf": 54,
@@ -93923,7 +93918,7 @@
           "sur": "Napodano",
           "r": "H",
           "age": 18,
-          "tl": 74,
+          "tl": 73,
           "tf": 69,
           "tv": 71,
           "s": {
@@ -93933,9 +93928,9 @@
            "dif": 54,
            "sal": 55,
            "sca": 57,
-           "tuf": 54,
+           "tuf": 55,
            "vel": 55,
-           "vis": 56,
+           "vis": 57,
            "res": 56,
            "pre": 56,
            "agi": 58
@@ -93956,7 +93951,7 @@
           "r": "C",
           "age": 17,
           "tl": 67,
-          "tf": 72,
+          "tf": 71,
           "tv": 70,
           "s": {
            "lan": 54,
@@ -94032,7 +94027,7 @@
           "r": "C",
           "age": 21,
           "tl": 54,
-          "tf": 70,
+          "tf": 71,
           "tv": 61,
           "s": {
            "lan": 43,
@@ -94072,9 +94067,9 @@
           "age": 27,
           "tl": 68,
           "tf": 50,
-          "tv": 60,
+          "tv": 61,
           "s": {
-           "lan": 66,
+           "lan": 67,
            "buc": 61,
            "spa": 62,
            "dif": 53,
@@ -94108,11 +94103,11 @@
           "s": {
            "lan": 56,
            "buc": 57,
-           "spa": 53,
+           "spa": 54,
            "dif": 54,
-           "sal": 52,
+           "sal": 53,
            "sca": 53,
-           "tuf": 57,
+           "tuf": 58,
            "vel": 56,
            "vis": 56,
            "res": 51,
@@ -96123,7 +96118,7 @@
           "age": 17,
           "tl": 73,
           "tf": 62,
-          "tv": 70,
+          "tv": 71,
           "s": {
            "lan": 56,
            "buc": 60,
@@ -96533,28 +96528,28 @@
         ],
         "CUS Padova Barbafighto": [
          {
-          "n": "Renzi G.",
-          "label": "Giacomo Renzi",
-          "full": "Renzi Giacomo",
-          "sur": "Renzi",
+          "n": "Buso",
+          "label": "Davide Buso",
+          "full": "Buso Davide",
+          "sur": "Buso",
           "r": "H",
           "age": 17,
-          "tl": 81,
-          "tf": 75,
-          "tv": 82,
+          "tl": 92,
+          "tf": 85,
+          "tv": 88,
           "s": {
-           "lan": 63,
-           "buc": 69,
-           "spa": 65,
-           "dif": 56,
-           "sal": 54,
-           "sca": 51,
-           "tuf": 56,
-           "vel": 53,
-           "vis": 65,
-           "res": 54,
-           "pre": 57,
-           "agi": 52
+           "lan": 64,
+           "buc": 66,
+           "spa": 68,
+           "dif": 54,
+           "sal": 53,
+           "sca": 52,
+           "tuf": 57,
+           "vel": 49,
+           "vis": 66,
+           "res": 53,
+           "pre": 58,
+           "agi": 53
           },
           "a": 45,
           "g": 8,
@@ -96562,7 +96557,7 @@
           "f": false,
           "tot": 53,
           "trait": "break",
-          "dev": "f:3fe6b851eb851eb8"
+          "dev": "f:3ff4000000000000"
          },
          {
           "n": "Zanon",
@@ -96667,7 +96662,7 @@
           "sur": "Fusetti",
           "r": "C",
           "age": 18,
-          "tl": 59,
+          "tl": 60,
           "tf": 67,
           "tv": 60,
           "s": {
@@ -96725,28 +96720,28 @@
           "dev": "f:3ff0a3d70a3d70a4"
          },
          {
-          "n": "Capelli",
-          "label": "Simone Capelli",
-          "full": "Capelli Simone",
-          "sur": "Capelli",
+          "n": "Fusari",
+          "label": "Gioele Fusari",
+          "full": "Fusari Gioele",
+          "sur": "Fusari",
           "r": "C",
           "age": 17,
-          "tl": 52,
-          "tf": 61,
-          "tv": 57,
+          "tl": 54,
+          "tf": 62,
+          "tv": 56,
           "s": {
-           "lan": 40,
-           "buc": 39,
-           "spa": 43,
-           "dif": 45,
-           "sal": 51,
-           "sca": 50,
+           "lan": 38,
+           "buc": 42,
+           "spa": 37,
+           "dif": 49,
+           "sal": 49,
+           "sca": 51,
            "tuf": 46,
-           "vel": 50,
-           "vis": 41,
-           "res": 50,
+           "vel": 45,
+           "vis": 47,
+           "res": 47,
            "pre": 50,
-           "agi": 43
+           "agi": 47
           },
           "a": 4,
           "g": 10,
@@ -96754,39 +96749,39 @@
           "f": false,
           "tot": 14,
           "trait": null,
-          "dev": "f:3fec28f5c28f5c28"
+          "dev": "f:3ff23d70a3d70a3d"
          },
          {
-          "n": "Carboni",
-          "label": "Stefano Carboni",
-          "full": "Carboni Stefano",
-          "sur": "Carboni",
+          "n": "Tassinato",
+          "label": "Mattia Tassinato",
+          "full": "Tassinato Mattia",
+          "sur": "Tassinato",
           "r": "C",
           "age": 16,
-          "tl": 55,
-          "tf": 69,
-          "tv": 60,
+          "tl": 52,
+          "tf": 64,
+          "tv": 57,
           "s": {
-           "lan": 37,
-           "buc": 39,
-           "spa": 40,
-           "dif": 52,
-           "sal": 52,
-           "sca": 50,
-           "tuf": 50,
-           "vel": 47,
-           "vis": 38,
-           "res": 49,
-           "pre": 54,
-           "agi": 47
+           "lan": 39,
+           "buc": 36,
+           "spa": 38,
+           "dif": 46,
+           "sal": 50,
+           "sca": 46,
+           "tuf": 48,
+           "vel": 52,
+           "vis": 44,
+           "res": 52,
+           "pre": 47,
+           "agi": 50
           },
           "a": 1,
           "g": 13,
           "gen": false,
           "f": false,
           "tot": 14,
-          "trait": null,
-          "dev": "f:3fe9eb851eb851eb"
+          "trait": "deep",
+          "dev": "f:3fe70a3d70a3d70a"
          },
          {
           "n": "Scarso",
@@ -96860,7 +96855,7 @@
           "r": "C",
           "age": 19,
           "tl": 46,
-          "tf": 63,
+          "tf": 64,
           "tv": 55,
           "s": {
            "lan": 32,
@@ -96891,7 +96886,7 @@
           "sur": "Tura",
           "r": "C",
           "age": 18,
-          "tl": 51,
+          "tl": 52,
           "tf": 51,
           "tv": 52,
           "s": {
@@ -96923,9 +96918,9 @@
           "sur": "Chinello",
           "r": "H",
           "age": 19,
-          "tl": 49,
-          "tf": 50,
-          "tv": 47,
+          "tl": 50,
+          "tf": 51,
+          "tv": 48,
           "s": {
            "lan": 41,
            "buc": 45,
@@ -96949,60 +96944,60 @@
           "dev": "f:3fea8f5c28f5c28f"
          },
          {
-          "n": "Bonetti",
-          "label": "Francesco Bonetti",
-          "full": "Bonetti Francesco",
-          "sur": "Bonetti",
-          "r": "H",
+          "n": "Gaeta",
+          "label": "Filippo Gaeta",
+          "full": "Gaeta Filippo",
+          "sur": "Gaeta",
+          "r": "C",
           "age": 17,
-          "tl": 53,
-          "tf": 53,
-          "tv": 53,
+          "tl": 54,
+          "tf": 54,
+          "tv": 57,
           "s": {
-           "lan": 42,
-           "buc": 42,
-           "spa": 46,
-           "dif": 41,
-           "sal": 43,
-           "sca": 41,
+           "lan": 44,
+           "buc": 45,
+           "spa": 43,
+           "dif": 39,
+           "sal": 45,
+           "sca": 42,
            "tuf": 40,
-           "vel": 39,
-           "vis": 47,
+           "vel": 40,
+           "vis": 40,
            "res": 39,
-           "pre": 39,
-           "agi": 44
+           "pre": 41,
+           "agi": 42
           },
           "a": 6,
           "g": 5,
           "gen": false,
           "f": false,
           "tot": 11,
-          "trait": "general",
-          "dev": "f:3ff6666666666666"
+          "trait": null,
+          "dev": "f:3ff0a3d70a3d70a4"
          },
          {
-          "n": "Rizzi",
-          "label": "Paolo Rizzi",
-          "full": "Rizzi Paolo",
-          "sur": "Rizzi",
+          "n": "Beretta",
+          "label": "Marcello Beretta",
+          "full": "Beretta Marcello",
+          "sur": "Beretta",
           "r": "C",
           "age": 17,
-          "tl": 49,
+          "tl": 52,
           "tf": 57,
-          "tv": 54,
+          "tv": 52,
           "s": {
-           "lan": 42,
-           "buc": 39,
-           "spa": 39,
-           "dif": 45,
+           "lan": 41,
+           "buc": 34,
+           "spa": 37,
+           "dif": 44,
            "sal": 41,
-           "sca": 46,
-           "tuf": 45,
-           "vel": 48,
+           "sca": 44,
+           "tuf": 41,
+           "vel": 46,
            "vis": 43,
-           "res": 44,
-           "pre": 43,
-           "agi": 47
+           "res": 46,
+           "pre": 44,
+           "agi": 45
           },
           "a": 3,
           "g": 7,
@@ -97010,30 +97005,30 @@
           "f": false,
           "tot": 10,
           "trait": null,
-          "dev": "f:3ff35c28f5c28f5c"
+          "dev": "f:3ff28f5c28f5c28f"
          },
          {
-          "n": "Renzi S.",
-          "label": "Simone Renzi",
-          "full": "Renzi Simone",
-          "sur": "Renzi",
-          "r": "H",
+          "n": "Bonato",
+          "label": "Riccardo Bonato",
+          "full": "Bonato Riccardo",
+          "sur": "Bonato",
+          "r": "C",
           "age": 17,
-          "tl": 51,
-          "tf": 47,
-          "tv": 47,
+          "tl": 53,
+          "tf": 51,
+          "tv": 54,
           "s": {
-           "lan": 41,
-           "buc": 44,
-           "spa": 43,
-           "dif": 40,
-           "sal": 38,
-           "sca": 43,
-           "tuf": 41,
-           "vel": 39,
-           "vis": 44,
-           "res": 44,
-           "pre": 38,
+           "lan": 42,
+           "buc": 39,
+           "spa": 45,
+           "dif": 38,
+           "sal": 39,
+           "sca": 38,
+           "tuf": 38,
+           "vel": 44,
+           "vis": 38,
+           "res": 38,
+           "pre": 43,
            "agi": 39
           },
           "a": 5,
@@ -97042,7 +97037,7 @@
           "f": false,
           "tot": 9,
           "trait": null,
-          "dev": "f:3fed1eb851eb851e"
+          "dev": "f:3fe8f5c28f5c28f5"
          },
          {
           "n": "Marcato",
@@ -97245,9 +97240,9 @@
           "sur": "Carboni",
           "r": "C",
           "age": 15,
-          "tl": 74,
-          "tf": 78,
-          "tv": 78,
+          "tl": 75,
+          "tf": 79,
+          "tv": 79,
           "s": {
            "lan": 48,
            "buc": 47,
@@ -97309,8 +97304,8 @@
           "sur": "Sanna",
           "r": "C",
           "age": 16,
-          "tl": 63,
-          "tf": 67,
+          "tl": 62,
+          "tf": 66,
           "tv": 65,
           "s": {
            "lan": 42,
@@ -101740,8 +101735,8 @@
           "r": "H",
           "age": 16,
           "tl": 68,
-          "tf": 70,
-          "tv": 69,
+          "tf": 71,
+          "tv": 70,
           "s": {
            "lan": 49,
            "buc": 46,
@@ -101771,7 +101766,7 @@
           "sur": "Zappa",
           "r": "H",
           "age": 16,
-          "tl": 68,
+          "tl": 69,
           "tf": 59,
           "tv": 65,
           "s": {
@@ -102286,7 +102281,7 @@
           "r": "H",
           "age": 17,
           "tl": 72,
-          "tf": 67,
+          "tf": 66,
           "tv": 70,
           "s": {
            "lan": 51,
@@ -102445,7 +102440,7 @@
           "sur": "Rizzi",
           "r": "C",
           "age": 16,
-          "tl": 58,
+          "tl": 57,
           "tf": 63,
           "tv": 59,
           "s": {
@@ -103055,8 +103050,8 @@
           "sur": "Gianre",
           "r": "H",
           "age": 19,
-          "tl": 51,
-          "tf": 50,
+          "tl": 50,
+          "tf": 49,
           "tv": 50,
           "s": {
            "lan": 43,
@@ -103633,7 +103628,7 @@
           "sur": "Madonna",
           "r": "H",
           "age": 18,
-          "tl": 52,
+          "tl": 53,
           "tf": 51,
           "tv": 52,
           "s": {
@@ -107131,24 +107126,24 @@
            "pa": 41
           },
           "CUS Padova Barbafighto": {
-           "pts": 15,
-           "w": 5,
-           "l": 1,
-           "pf": 85,
-           "pa": 63
+           "pts": 12,
+           "w": 4,
+           "l": 2,
+           "pf": 84,
+           "pa": 67
           },
           "One Tribe U17": {
            "pts": 18,
            "w": 6,
            "l": 0,
            "pf": 90,
-           "pa": 53
+           "pa": 51
           },
           "Grem": {
            "pts": 9,
            "w": 3,
            "l": 3,
-           "pf": 77,
+           "pf": 76,
            "pa": 71
           },
           "ExtraFut": {
@@ -107184,7 +107179,7 @@
            "w": 4,
            "l": 2,
            "pf": 75,
-           "pa": 73
+           "pa": 72
           },
           "Donkey Divers (C)": {
            "pts": 9,
@@ -107197,22 +107192,22 @@
            "pts": 6,
            "w": 2,
            "l": 4,
-           "pf": 63,
+           "pf": 64,
            "pa": 87
           },
           "AUT Hive": {
            "pts": 6,
            "w": 2,
            "l": 4,
-           "pf": 69,
+           "pf": 67,
            "pa": 78
           },
           "De’Cavaliers": {
-           "pts": 6,
-           "w": 2,
-           "l": 4,
-           "pf": 74,
-           "pa": 76
+           "pts": 9,
+           "w": 3,
+           "l": 3,
+           "pf": 77,
+           "pa": 75
           },
           "RAMS WHITE": {
            "pts": 6,
@@ -107477,11 +107472,6 @@
         {
          "s": 1,
          "r": 6,
-         "txt": "CUS Padova Barbafighto è a cinque vittorie di fila in Serie C."
-        },
-        {
-         "s": 1,
-         "r": 6,
          "txt": "Ultimate Frisbee Fano è a cinque vittorie di fila in Serie C."
         },
         {
@@ -107659,7 +107649,7 @@
         "CUS Padova Barbados": "f:404f733333333333",
         "BID ROMA": "f:404ee66666666666",
         "Ultimate Frisbee Fano": 53,
-        "CUS Padova Barbafighto": "f:404959999999999a",
+        "CUS Padova Barbafighto": "f:4049400000000000",
         "One Tribe U17": "f:404ab33333333333",
         "Grem": "f:4048cccccccccccd",
         "ExtraFut": "f:4049cccccccccccd",
@@ -117168,7 +117158,7 @@
           "sur": "Fogli",
           "r": "C",
           "age": 18,
-          "tl": 91,
+          "tl": 90,
           "tf": 97,
           "tv": 92,
           "s": {
@@ -120470,28 +120460,28 @@
         ],
         "One Tribe Next Gen": [
          {
-          "n": "Valentini",
-          "label": "Tommaso Valentini",
-          "full": "Valentini Tommaso",
-          "sur": "Valentini",
+          "n": "Casali",
+          "label": "Jacopo Casali",
+          "full": "Casali Jacopo",
+          "sur": "Casali",
           "r": "H",
           "age": 17,
-          "tl": 97,
-          "tf": 90,
-          "tv": 93,
+          "tl": 99,
+          "tf": 91,
+          "tv": 95,
           "s": {
-           "lan": 80,
-           "buc": 83,
+           "lan": 81,
+           "buc": 82,
            "spa": 82,
-           "dif": 77,
-           "sal": 70,
-           "sca": 76,
-           "tuf": 73,
-           "vel": 73,
-           "vis": 79,
-           "res": 77,
-           "pre": 73,
-           "agi": 75
+           "dif": 70,
+           "sal": 77,
+           "sca": 75,
+           "tuf": 74,
+           "vel": 76,
+           "vis": 82,
+           "res": 74,
+           "pre": 75,
+           "agi": 72
           },
           "a": 30,
           "g": 5,
@@ -120499,7 +120489,7 @@
           "f": false,
           "tot": 35,
           "trait": "break",
-          "dev": "f:3ff428f5c28f5c29"
+          "dev": "f:3ff4000000000000"
          },
          {
           "n": "Mascagni",
@@ -120604,9 +120594,9 @@
           "sur": "Mainardi",
           "r": "C",
           "age": 17,
-          "tl": 94,
+          "tl": 93,
           "tf": 99,
-          "tv": 95,
+          "tv": 94,
           "s": {
            "lan": 71,
            "buc": 69,
@@ -120668,7 +120658,7 @@
           "sur": "Morandi",
           "r": "C",
           "age": 17,
-          "tl": 88,
+          "tl": 89,
           "tf": 96,
           "tv": 92,
           "s": {
@@ -120732,8 +120722,8 @@
           "sur": "Sorrentino",
           "r": "C",
           "age": 17,
-          "tl": 88,
-          "tf": 97,
+          "tl": 87,
+          "tf": 96,
           "tv": 92,
           "s": {
            "lan": 73,
@@ -122402,7 +122392,7 @@
           "sur": "Verri",
           "r": "C",
           "age": 19,
-          "tl": 85,
+          "tl": 84,
           "tf": 92,
           "tv": 90,
           "s": {
@@ -122434,7 +122424,7 @@
           "sur": "Bega",
           "r": "C",
           "age": 18,
-          "tl": 85,
+          "tl": 84,
           "tf": 91,
           "tv": 83,
           "s": {
@@ -127317,7 +127307,7 @@
           "r": "C",
           "age": 19,
           "tl": 74,
-          "tf": 81,
+          "tf": 80,
           "tv": 74,
           "s": {
            "lan": 59,
@@ -127732,7 +127722,7 @@
           "sur": "Brambati",
           "r": "C",
           "age": 17,
-          "tl": 58,
+          "tl": 59,
           "tf": 75,
           "tv": 63,
           "s": {
@@ -129598,7 +129588,7 @@
           "age": 17,
           "tl": 91,
           "tf": 93,
-          "tv": 90,
+          "tv": 91,
           "s": {
            "lan": 72,
            "buc": 74,
@@ -129607,10 +129597,10 @@
            "sal": 76,
            "sca": 72,
            "tuf": 79,
-           "vel": 74,
+           "vel": 75,
            "vis": 75,
            "res": 79,
-           "pre": 72,
+           "pre": 73,
            "agi": 78
           },
           "a": 15,
@@ -129633,16 +129623,16 @@
           "tv": 86,
           "s": {
            "lan": 69,
-           "buc": 76,
+           "buc": 77,
            "spa": 69,
-           "dif": 57,
+           "dif": 58,
            "sal": 65,
            "sca": 64,
            "tuf": 58,
            "vel": 62,
            "vis": 69,
-           "res": 57,
-           "pre": 61,
+           "res": 58,
+           "pre": 62,
            "agi": 60
           },
           "a": 20,
@@ -129673,49 +129663,49 @@
            "tuf": 63,
            "vel": 66,
            "vis": 66,
-           "res": 66,
-           "pre": 68,
-           "agi": 62
+           "res": 67,
+           "pre": 69,
+           "agi": 63
           },
           "a": 9,
           "g": 11,
           "gen": false,
           "f": false,
           "tot": 20,
-          "trait": null,
+          "trait": "hands",
           "dev": "f:3ff35c28f5c28f5c"
          },
          {
-          "n": "Sorrentino",
-          "label": "Federico Sorrentino",
-          "full": "Sorrentino Federico",
-          "sur": "Sorrentino",
+          "n": "Cappi",
+          "label": "Lorenzo Cappi",
+          "full": "Cappi Lorenzo",
+          "sur": "Cappi",
           "r": "C",
           "age": 17,
-          "tl": 72,
-          "tf": 80,
-          "tv": 76,
+          "tl": 80,
+          "tf": 90,
+          "tv": 85,
           "s": {
            "lan": 55,
-           "buc": 57,
-           "spa": 59,
-           "dif": 68,
-           "sal": 69,
-           "sca": 63,
-           "tuf": 62,
-           "vel": 63,
-           "vis": 65,
-           "res": 68,
-           "pre": 69,
-           "agi": 64
+           "buc": 55,
+           "spa": 56,
+           "dif": 63,
+           "sal": 66,
+           "sca": 66,
+           "tuf": 68,
+           "vel": 67,
+           "vis": 58,
+           "res": 65,
+           "pre": 65,
+           "agi": 65
           },
           "a": 4,
           "g": 12,
           "gen": false,
           "f": false,
           "tot": 16,
-          "trait": "hands",
-          "dev": "f:3fea3d70a3d70a3d"
+          "trait": null,
+          "dev": "f:3feccccccccccccc"
          },
          {
           "n": "Rossi",
@@ -129730,7 +129720,7 @@
           "s": {
            "lan": 61,
            "buc": 54,
-           "spa": 56,
+           "spa": 57,
            "dif": 62,
            "sal": 62,
            "sca": 62,
@@ -129764,7 +129754,7 @@
            "buc": 57,
            "spa": 56,
            "dif": 55,
-           "sal": 59,
+           "sal": 60,
            "sca": 58,
            "tuf": 57,
            "vel": 59,
@@ -129793,14 +129783,14 @@
           "tv": 73,
           "s": {
            "lan": 51,
-           "buc": 52,
+           "buc": 53,
            "spa": 57,
            "dif": 61,
            "sal": 64,
            "sca": 58,
-           "tuf": 59,
+           "tuf": 60,
            "vel": 64,
-           "vis": 56,
+           "vis": 57,
            "res": 58,
            "pre": 60,
            "agi": 60
@@ -129821,7 +129811,7 @@
           "r": "H",
           "age": 16,
           "tl": 72,
-          "tf": 65,
+          "tf": 64,
           "tv": 70,
           "s": {
            "lan": 58,
@@ -129831,11 +129821,11 @@
            "sal": 56,
            "sca": 53,
            "tuf": 58,
-           "vel": 51,
+           "vel": 52,
            "vis": 61,
            "res": 53,
            "pre": 56,
-           "agi": 55
+           "agi": 56
           },
           "a": 5,
           "g": 2,
@@ -129852,17 +129842,17 @@
           "sur": "Napodano",
           "r": "H",
           "age": 18,
-          "tl": 75,
+          "tl": 74,
           "tf": 66,
           "tv": 69,
           "s": {
            "lan": 65,
            "buc": 62,
-           "spa": 63,
+           "spa": 64,
            "dif": 55,
            "sal": 51,
            "sca": 54,
-           "tuf": 58,
+           "tuf": 59,
            "vel": 56,
            "vis": 60,
            "res": 53,
@@ -129886,17 +129876,17 @@
           "age": 17,
           "tl": 67,
           "tf": 75,
-          "tv": 69,
+          "tv": 68,
           "s": {
            "lan": 56,
            "buc": 58,
-           "spa": 52,
+           "spa": 53,
            "dif": 59,
            "sal": 57,
-           "sca": 59,
+           "sca": 60,
            "tuf": 61,
            "vel": 60,
-           "vis": 59,
+           "vis": 60,
            "res": 57,
            "pre": 59,
            "agi": 57
@@ -129925,7 +129915,7 @@
            "spa": 56,
            "dif": 57,
            "sal": 62,
-           "sca": 59,
+           "sca": 60,
            "tuf": 61,
            "vel": 61,
            "vis": 57,
@@ -129955,10 +129945,10 @@
            "lan": 47,
            "buc": 44,
            "spa": 44,
-           "dif": 65,
+           "dif": 66,
            "sal": 61,
            "sca": 65,
-           "tuf": 60,
+           "tuf": 61,
            "vel": 59,
            "vis": 51,
            "res": 66,
@@ -129980,19 +129970,19 @@
           "sur": "Benghi",
           "r": "H",
           "age": 27,
-          "tl": 63,
+          "tl": 64,
           "tf": 50,
           "tv": 58,
           "s": {
            "lan": 61,
            "buc": 62,
-           "spa": 62,
+           "spa": 63,
            "dif": 50,
            "sal": 47,
            "sca": 50,
            "tuf": 50,
            "vel": 50,
-           "vis": 57,
+           "vis": 58,
            "res": 49,
            "pre": 45,
            "agi": 45
@@ -130018,8 +130008,8 @@
           "s": {
            "lan": 57,
            "buc": 55,
-           "spa": 54,
-           "dif": 58,
+           "spa": 55,
+           "dif": 59,
            "sal": 53,
            "sca": 54,
            "tuf": 55,
@@ -130027,7 +130017,7 @@
            "vis": 59,
            "res": 53,
            "pre": 53,
-           "agi": 56
+           "agi": 57
           },
           "a": 1,
           "g": 1,
@@ -130053,11 +130043,11 @@
            "spa": 64,
            "dif": 52,
            "sal": 51,
-           "sca": 50,
+           "sca": 51,
            "tuf": 51,
            "vel": 48,
            "vis": 55,
-           "res": 45,
+           "res": 46,
            "pre": 51,
            "agi": 46
           },
@@ -130078,13 +130068,13 @@
           "age": 24,
           "tl": 59,
           "tf": 60,
-          "tv": 60,
+          "tv": 61,
           "s": {
-           "lan": 55,
+           "lan": 56,
            "buc": 53,
            "spa": 52,
            "dif": 56,
-           "sal": 57,
+           "sal": 58,
            "sca": 51,
            "tuf": 53,
            "vel": 53,
@@ -130302,7 +130292,7 @@
           "sur": "Benassi",
           "r": "C",
           "age": 17,
-          "tl": 65,
+          "tl": 66,
           "tf": 78,
           "tv": 71,
           "s": {
@@ -132290,28 +132280,28 @@
         ],
         "CUS Padova Barbafighto": [
          {
-          "n": "Renzi G.",
-          "label": "Giacomo Renzi",
-          "full": "Renzi Giacomo",
-          "sur": "Renzi",
+          "n": "Buso",
+          "label": "Davide Buso",
+          "full": "Buso Davide",
+          "sur": "Buso",
           "r": "H",
           "age": 17,
-          "tl": 87,
-          "tf": 80,
-          "tv": 84,
+          "tl": 85,
+          "tf": 79,
+          "tv": 83,
           "s": {
-           "lan": 67,
+           "lan": 69,
            "buc": 66,
            "spa": 69,
-           "dif": 54,
-           "sal": 55,
+           "dif": 51,
+           "sal": 48,
            "sca": 49,
-           "tuf": 51,
-           "vel": 48,
+           "tuf": 52,
+           "vel": 54,
            "vis": 60,
-           "res": 53,
-           "pre": 59,
-           "agi": 54
+           "res": 52,
+           "pre": 55,
+           "agi": 55
           },
           "a": 45,
           "g": 8,
@@ -132319,7 +132309,7 @@
           "f": false,
           "tot": 53,
           "trait": "poser",
-          "dev": "f:3fe6b851eb851eb8",
+          "dev": "f:3ff4000000000000",
           "ss": {
            "mp": 3,
            "g": 0,
@@ -132373,8 +132363,8 @@
           "r": "C",
           "age": 18,
           "tl": 63,
-          "tf": 66,
-          "tv": 62,
+          "tf": 67,
+          "tv": 63,
           "s": {
            "lan": 46,
            "buc": 45,
@@ -132474,9 +132464,9 @@
           "dev": "f:3fed1eb851eb851e",
           "ss": {
            "mp": 3,
-           "g": 1,
+           "g": 2,
            "a": 0,
-           "b": 2
+           "b": 1
           }
          },
          {
@@ -132487,8 +132477,8 @@
           "r": "C",
           "age": 19,
           "tl": 57,
-          "tf": 57,
-          "tv": 54,
+          "tf": 58,
+          "tv": 55,
           "s": {
            "lan": 43,
            "buc": 47,
@@ -132509,31 +132499,37 @@
           "f": false,
           "tot": 17,
           "trait": null,
-          "dev": "f:3ff0a3d70a3d70a4"
+          "dev": "f:3ff0a3d70a3d70a4",
+          "ss": {
+           "mp": 3,
+           "g": 1,
+           "a": 3,
+           "b": 2
+          }
          },
          {
-          "n": "Capelli",
-          "label": "Simone Capelli",
-          "full": "Capelli Simone",
-          "sur": "Capelli",
+          "n": "Fusari",
+          "label": "Gioele Fusari",
+          "full": "Fusari Gioele",
+          "sur": "Fusari",
           "r": "C",
           "age": 17,
-          "tl": 50,
-          "tf": 59,
-          "tv": 53,
+          "tl": 53,
+          "tf": 61,
+          "tv": 56,
           "s": {
-           "lan": 43,
+           "lan": 38,
            "buc": 41,
-           "spa": 43,
+           "spa": 41,
            "dif": 48,
-           "sal": 46,
-           "sca": 50,
-           "tuf": 45,
-           "vel": 45,
-           "vis": 46,
-           "res": 47,
-           "pre": 50,
-           "agi": 43
+           "sal": 51,
+           "sca": 51,
+           "tuf": 44,
+           "vel": 51,
+           "vis": 45,
+           "res": 48,
+           "pre": 43,
+           "agi": 47
           },
           "a": 4,
           "g": 10,
@@ -132541,45 +132537,45 @@
           "f": false,
           "tot": 14,
           "trait": null,
-          "dev": "f:3fec28f5c28f5c28",
+          "dev": "f:3ff23d70a3d70a3d",
           "ss": {
            "mp": 3,
-           "g": 2,
+           "g": 1,
            "a": 0,
-           "b": 1
+           "b": 2
           }
          },
          {
-          "n": "Carboni",
-          "label": "Stefano Carboni",
-          "full": "Carboni Stefano",
-          "sur": "Carboni",
+          "n": "Tassinato",
+          "label": "Mattia Tassinato",
+          "full": "Tassinato Mattia",
+          "sur": "Tassinato",
           "r": "C",
           "age": 16,
-          "tl": 53,
+          "tl": 54,
           "tf": 67,
           "tv": 59,
           "s": {
-           "lan": 34,
-           "buc": 37,
-           "spa": 39,
-           "dif": 51,
-           "sal": 47,
+           "lan": 33,
+           "buc": 33,
+           "spa": 38,
+           "dif": 46,
+           "sal": 52,
            "sca": 47,
-           "tuf": 47,
-           "vel": 53,
-           "vis": 44,
-           "res": 52,
-           "pre": 49,
-           "agi": 49
+           "tuf": 51,
+           "vel": 52,
+           "vis": 40,
+           "res": 53,
+           "pre": 48,
+           "agi": 53
           },
           "a": 1,
           "g": 13,
           "gen": false,
           "f": false,
           "tot": 14,
-          "trait": null,
-          "dev": "f:3fe9eb851eb851eb",
+          "trait": "deep",
+          "dev": "f:3fe70a3d70a3d70a",
           "ss": {
            "mp": 3,
            "g": 2,
@@ -132665,7 +132661,7 @@
           "r": "C",
           "age": 19,
           "tl": 46,
-          "tf": 63,
+          "tf": 64,
           "tv": 53,
           "s": {
            "lan": 37,
@@ -132760,28 +132756,28 @@
           "dev": "f:3fea8f5c28f5c28f"
          },
          {
-          "n": "Bonetti",
-          "label": "Francesco Bonetti",
-          "full": "Bonetti Francesco",
-          "sur": "Bonetti",
+          "n": "Gaeta",
+          "label": "Filippo Gaeta",
+          "full": "Gaeta Filippo",
+          "sur": "Gaeta",
           "r": "H",
           "age": 17,
-          "tl": 57,
+          "tl": 54,
           "tf": 55,
-          "tv": 55,
+          "tv": 54,
           "s": {
-           "lan": 42,
-           "buc": 44,
+           "lan": 43,
+           "buc": 40,
            "spa": 47,
-           "dif": 40,
-           "sal": 44,
-           "sca": 40,
+           "dif": 44,
+           "sal": 39,
+           "sca": 44,
            "tuf": 43,
-           "vel": 41,
-           "vis": 45,
-           "res": 43,
-           "pre": 44,
-           "agi": 42
+           "vel": 44,
+           "vis": 41,
+           "res": 39,
+           "pre": 43,
+           "agi": 38
           },
           "a": 6,
           "g": 5,
@@ -132789,31 +132785,31 @@
           "f": false,
           "tot": 11,
           "trait": null,
-          "dev": "f:3ff6666666666666"
+          "dev": "f:3ff0a3d70a3d70a4"
          },
          {
-          "n": "Rizzi",
-          "label": "Paolo Rizzi",
-          "full": "Rizzi Paolo",
-          "sur": "Rizzi",
+          "n": "Beretta",
+          "label": "Marcello Beretta",
+          "full": "Beretta Marcello",
+          "sur": "Beretta",
           "r": "C",
           "age": 17,
-          "tl": 50,
-          "tf": 57,
-          "tv": 52,
+          "tl": 52,
+          "tf": 59,
+          "tv": 51,
           "s": {
-           "lan": 35,
-           "buc": 37,
-           "spa": 36,
-           "dif": 47,
+           "lan": 41,
+           "buc": 39,
+           "spa": 42,
+           "dif": 42,
            "sal": 43,
-           "sca": 43,
-           "tuf": 43,
-           "vel": 42,
-           "vis": 43,
-           "res": 46,
-           "pre": 41,
-           "agi": 47
+           "sca": 45,
+           "tuf": 42,
+           "vel": 44,
+           "vis": 37,
+           "res": 45,
+           "pre": 44,
+           "agi": 42
           },
           "a": 3,
           "g": 7,
@@ -132821,37 +132817,31 @@
           "f": false,
           "tot": 10,
           "trait": null,
-          "dev": "f:3ff35c28f5c28f5c",
-          "ss": {
-           "mp": 3,
-           "g": 1,
-           "a": 2,
-           "b": 2
-          }
+          "dev": "f:3ff28f5c28f5c28f"
          },
          {
-          "n": "Renzi S.",
-          "label": "Simone Renzi",
-          "full": "Renzi Simone",
-          "sur": "Renzi",
+          "n": "Bonato",
+          "label": "Riccardo Bonato",
+          "full": "Bonato Riccardo",
+          "sur": "Bonato",
           "r": "C",
           "age": 17,
-          "tl": 52,
+          "tl": 53,
           "tf": 50,
           "tv": 51,
           "s": {
-           "lan": 43,
-           "buc": 39,
-           "spa": 39,
-           "dif": 41,
+           "lan": 41,
+           "buc": 42,
+           "spa": 46,
+           "dif": 43,
            "sal": 42,
-           "sca": 37,
-           "tuf": 38,
-           "vel": 44,
-           "vis": 38,
-           "res": 40,
+           "sca": 38,
+           "tuf": 39,
+           "vel": 41,
+           "vis": 44,
+           "res": 38,
            "pre": 43,
-           "agi": 42
+           "agi": 44
           },
           "a": 5,
           "g": 4,
@@ -132859,7 +132849,7 @@
           "f": false,
           "tot": 9,
           "trait": null,
-          "dev": "f:3fed1eb851eb851e"
+          "dev": "f:3fe8f5c28f5c28f5"
          },
          {
           "n": "Marcato",
@@ -132959,7 +132949,7 @@
           "ss": {
            "mp": 3,
            "g": 1,
-           "a": 1,
+           "a": 0,
            "b": 0
           }
          }
@@ -133087,7 +133077,7 @@
           "r": "C",
           "age": 15,
           "tl": 70,
-          "tf": 70,
+          "tf": 71,
           "tv": 71,
           "s": {
            "lan": 51,
@@ -133164,7 +133154,7 @@
           "age": 16,
           "tl": 60,
           "tf": 65,
-          "tv": 66,
+          "tv": 65,
           "s": {
            "lan": 47,
            "buc": 43,
@@ -136632,9 +136622,9 @@
           "sur": "Benassi",
           "r": "C",
           "age": 17,
-          "tl": 60,
-          "tf": 65,
-          "tv": 64,
+          "tl": 61,
+          "tf": 66,
+          "tv": 65,
           "s": {
            "lan": 43,
            "buc": 41,
@@ -137085,7 +137075,7 @@
           "r": "H",
           "age": 16,
           "tl": 54,
-          "tf": 52,
+          "tf": 51,
           "tv": 52,
           "s": {
            "lan": 41,
@@ -137857,7 +137847,7 @@
           "r": "C",
           "age": 17,
           "tl": 45,
-          "tf": 50,
+          "tf": 49,
           "tv": 46,
           "s": {
            "lan": 35,
@@ -138182,7 +138172,7 @@
           "sur": "Zappa",
           "r": "H",
           "age": 16,
-          "tl": 68,
+          "tl": 67,
           "tf": 56,
           "tv": 63,
           "s": {
@@ -138259,7 +138249,7 @@
           "r": "C",
           "age": 16,
           "tl": 57,
-          "tf": 63,
+          "tf": 62,
           "tv": 59,
           "s": {
            "lan": 38,
@@ -145426,21 +145416,21 @@
          "B": [
           "KISS - Ultimate Cremona",
           "Frasba dal Lac",
-          "Cotarica J",
-          "VOLADORA",
           "DISCOVER-CUS VERONA (B)",
-          "CUS BERGAMO",
+          "VOLADORA",
+          "Cotarica J",
           "DiscoBolo Rookies",
-          "One Tribe U20",
-          "BFD NextGen",
+          "CUS BERGAMO",
           "Disc&Disc",
+          "CUS Padova Barbados",
+          "BFD NextGen",
           "AUT BeeFree",
           "BFD Zero51",
           "DiscoBolo NewGen",
-          "ExtraFut"
+          "One Tribe U17"
          ],
          "C": [
-          "One Tribe U17",
+          "ExtraFut",
           "Grem",
           "Brigata Treseizero",
           "De’Cavaliers",
@@ -145454,7 +145444,7 @@
           "SBILF CUS Udine",
           "RAMS WHITE",
           "AUT Hive",
-          "CUS Padova Barbados",
+          "One Tribe U20",
           "BID ROMA"
          ]
         },
@@ -145488,19 +145478,19 @@
            "One Tribe U17",
            "Grem",
            11,
-           9,
+           10,
            "One Tribe U17"
           ]
          ],
          "fin": [
           "ExtraFut",
           "One Tribe U17",
+          10,
           11,
-          5,
-          "ExtraFut"
+          "One Tribe U17"
          ],
-         "win": "ExtraFut",
-         "runner": "One Tribe U17",
+         "win": "One Tribe U17",
+         "runner": "ExtraFut",
          "third": null
         },
         "prize": 3,
@@ -146608,97 +146598,97 @@
            "w": 13,
            "l": 0,
            "pf": 143,
-           "pa": 47
+           "pa": 49
           },
           "Frisbaobab": {
-           "pts": 30,
-           "w": 10,
-           "l": 3,
-           "pf": 136,
-           "pa": 73
+           "pts": 36,
+           "w": 12,
+           "l": 1,
+           "pf": 142,
+           "pa": 62
           },
           "KISS - Ultimate Cremona": {
            "pts": 30,
            "w": 10,
            "l": 3,
-           "pf": 129,
-           "pa": 67
+           "pf": 134,
+           "pa": 72
           },
           "Frasba dal Lac": {
-           "pts": 27,
-           "w": 9,
-           "l": 4,
-           "pf": 136,
+           "pts": 30,
+           "w": 10,
+           "l": 3,
+           "pf": 126,
            "pa": 84
           },
           "DISCOVER-CUS VERONA (B)": {
-           "pts": 21,
-           "w": 7,
-           "l": 6,
-           "pf": 113,
-           "pa": 98
+           "pts": 24,
+           "w": 8,
+           "l": 5,
+           "pf": 119,
+           "pa": 100
           },
           "VOLADORA": {
-           "pts": 27,
-           "w": 9,
-           "l": 4,
-           "pf": 113,
-           "pa": 97
+           "pts": 24,
+           "w": 8,
+           "l": 5,
+           "pf": 116,
+           "pa": 108
           },
           "Cotarica J": {
-           "pts": 27,
-           "w": 9,
-           "l": 4,
-           "pf": 121,
-           "pa": 90
-          },
-          "DiscoBolo Rookies": {
-           "pts": 15,
-           "w": 5,
-           "l": 8,
-           "pf": 101,
-           "pa": 120
-          },
-          "CUS BERGAMO": {
            "pts": 21,
            "w": 7,
            "l": 6,
+           "pf": 120,
+           "pa": 104
+          },
+          "DiscoBolo Rookies": {
+           "pts": 18,
+           "w": 6,
+           "l": 7,
+           "pf": 102,
+           "pa": 114
+          },
+          "CUS BERGAMO": {
+           "pts": 12,
+           "w": 4,
+           "l": 9,
            "pf": 105,
-           "pa": 110
+           "pa": 127
           },
           "Disc&Disc": {
-           "pts": 9,
-           "w": 3,
-           "l": 10,
-           "pf": 75,
+           "pts": 12,
+           "w": 4,
+           "l": 9,
+           "pf": 94,
            "pa": 126
           },
           "BFD NextGen": {
            "pts": 9,
            "w": 3,
            "l": 10,
-           "pf": 78,
-           "pa": 126
+           "pf": 73,
+           "pa": 129
           },
           "One Tribe U20": {
-           "pts": 12,
-           "w": 4,
-           "l": 9,
-           "pf": 80,
-           "pa": 126
-          },
-          "CUS Padova Barbados": {
            "pts": 6,
            "w": 2,
            "l": 11,
-           "pf": 66,
-           "pa": 137
+           "pf": 77,
+           "pa": 131
+          },
+          "CUS Padova Barbados": {
+           "pts": 12,
+           "w": 4,
+           "l": 9,
+           "pf": 82,
+           "pa": 133
           },
           "BID ROMA": {
            "pts": 0,
            "w": 0,
            "l": 13,
-           "pf": 48,
+           "pf": 49,
            "pa": 143
           }
          },
@@ -146707,43 +146697,43 @@
            "Canieporci",
            "Frisbaobab",
            11,
-           7
+           10
           ],
           [
            "KISS - Ultimate Cremona",
            "BID ROMA",
            11,
-           2
+           5
           ],
           [
            "Frasba dal Lac",
            "CUS Padova Barbados",
            11,
-           5
+           4
           ],
           [
            "DISCOVER-CUS VERONA (B)",
            "One Tribe U20",
-           7,
-           11
+           11,
+           4
           ],
           [
            "VOLADORA",
            "BFD NextGen",
            11,
-           5
+           7
           ],
           [
            "Cotarica J",
            "Disc&Disc",
            11,
-           5
+           7
           ],
           [
            "DiscoBolo Rookies",
            "CUS BERGAMO",
-           7,
-           11
+           11,
+           4
           ]
          ],
          "streak": {
@@ -146752,14 +146742,14 @@
           "Frisbaobab": 0,
           "CUS Padova Barbados": 0,
           "KISS - Ultimate Cremona": 1,
-          "One Tribe U20": 1,
+          "One Tribe U20": 0,
           "Frasba dal Lac": 1,
           "BFD NextGen": 0,
-          "DISCOVER-CUS VERONA (B)": 0,
+          "DISCOVER-CUS VERONA (B)": 2,
           "Disc&Disc": 0,
-          "VOLADORA": 4,
-          "CUS BERGAMO": 4,
-          "DiscoBolo Rookies": 0,
+          "VOLADORA": 2,
+          "CUS BERGAMO": 0,
+          "DiscoBolo Rookies": 2,
           "Cotarica J": 3
          }
         }
@@ -147056,8 +147046,8 @@
            "mine": false
           },
           {
-           "name": "Samuele Brambati",
-           "team": "DiscoBolo NewGen",
+           "name": "Alberto Fusetti",
+           "team": "CUS Padova Barbafighto",
            "pos": "C",
            "mine": false
           }
@@ -147072,11 +147062,11 @@
           "fin": [
            "ExtraFut",
            "One Tribe U17",
+           10,
            11,
-           5,
-           "ExtraFut"
+           "One Tribe U17"
           ],
-          "win": "ExtraFut"
+          "win": "One Tribe U17"
          }
         }
        ],
@@ -147110,7 +147100,7 @@
         {
          "s": 1,
          "r": 16,
-         "txt": "Canieporci vince la Serie B; sale con Frisbaobab. In coda: CUS Padova Barbados e BID ROMA."
+         "txt": "Canieporci vince la Serie B; sale con Frisbaobab. In coda: One Tribe U20 e BID ROMA."
         },
         {
          "s": 1,
@@ -147125,7 +147115,7 @@
         {
          "s": 1,
          "r": 16,
-         "txt": "BFD La Fotta Offence è campione d’Italia: batte BFD La Fotta Defense in finale 11–2."
+         "txt": "BFD La Fotta Offence è campione d’Italia: batte Cotarica Grandes in finale 11–9."
         },
         {
          "s": 1,
@@ -147140,12 +147130,12 @@
         {
          "s": 1,
          "r": 16,
-         "txt": "Frisbaobab è a cinque vittorie di fila in Serie B."
+         "txt": "Frasba dal Lac è a cinque vittorie di fila in Serie B."
         },
         {
          "s": 1,
          "r": 16,
-         "txt": "Frasba dal Lac è a cinque vittorie di fila in Serie B."
+         "txt": "Frisbaobab è a cinque vittorie di fila in Serie B."
         },
         {
          "s": 1,
@@ -147312,7 +147302,7 @@
         "CUS Padova Barbados": "f:404f733333333333",
         "BID ROMA": 62,
         "Ultimate Frisbee Fano": "f:404a333333333333",
-        "CUS Padova Barbafighto": "f:40498ccccccccccd",
+        "CUS Padova Barbafighto": "f:4049b33333333333",
         "One Tribe U17": "f:404ae66666666666",
         "Grem": "f:4048d9999999999a",
         "ExtraFut": "f:4049266666666666",
@@ -147337,14 +147327,14 @@
         {
          "s": 1,
          "champ": "BFD La Fotta Offence",
-         "run": "BFD La Fotta Defense",
+         "run": "Cotarica Grandes",
          "sc": [
           11,
-          2
+          9
          ],
          "ft": [
           11,
-          2
+          9
          ]
         }
        ],
@@ -148165,7 +148155,7 @@
         }
        ]
       },
-      "next": "f:3fce108473000000"
+      "next": "f:3feb5e0f31400000"
      },
      {
       "dump": {
@@ -148913,21 +148903,21 @@
          "B": [
           "KISS - Ultimate Cremona",
           "Frasba dal Lac",
-          "Cotarica J",
-          "VOLADORA",
           "DISCOVER-CUS VERONA (B)",
-          "CUS BERGAMO",
+          "VOLADORA",
+          "Cotarica J",
           "DiscoBolo Rookies",
-          "One Tribe U20",
-          "BFD NextGen",
+          "CUS BERGAMO",
           "Disc&Disc",
+          "CUS Padova Barbados",
+          "BFD NextGen",
           "AUT BeeFree",
           "BFD Zero51",
           "DiscoBolo NewGen",
-          "ExtraFut"
+          "One Tribe U17"
          ],
          "C": [
-          "One Tribe U17",
+          "ExtraFut",
           "Grem",
           "Brigata Treseizero",
           "De’Cavaliers",
@@ -148941,7 +148931,7 @@
           "SBILF CUS Udine",
           "RAMS WHITE",
           "AUT Hive",
-          "CUS Padova Barbados",
+          "One Tribe U20",
           "BID ROMA"
          ]
         },
@@ -148975,19 +148965,19 @@
            "One Tribe U17",
            "Grem",
            11,
-           9,
+           10,
            "One Tribe U17"
           ]
          ],
          "fin": [
           "ExtraFut",
           "One Tribe U17",
+          10,
           11,
-          5,
-          "ExtraFut"
+          "One Tribe U17"
          ],
-         "win": "ExtraFut",
-         "runner": "One Tribe U17",
+         "win": "One Tribe U17",
+         "runner": "ExtraFut",
          "third": null
         },
         "prize": 3,
@@ -150095,97 +150085,97 @@
            "w": 13,
            "l": 0,
            "pf": 143,
-           "pa": 47
+           "pa": 49
           },
           "Frisbaobab": {
-           "pts": 30,
-           "w": 10,
-           "l": 3,
-           "pf": 136,
-           "pa": 73
+           "pts": 36,
+           "w": 12,
+           "l": 1,
+           "pf": 142,
+           "pa": 62
           },
           "KISS - Ultimate Cremona": {
            "pts": 30,
            "w": 10,
            "l": 3,
-           "pf": 129,
-           "pa": 67
+           "pf": 134,
+           "pa": 72
           },
           "Frasba dal Lac": {
-           "pts": 27,
-           "w": 9,
-           "l": 4,
-           "pf": 136,
+           "pts": 30,
+           "w": 10,
+           "l": 3,
+           "pf": 126,
            "pa": 84
           },
           "DISCOVER-CUS VERONA (B)": {
-           "pts": 21,
-           "w": 7,
-           "l": 6,
-           "pf": 113,
-           "pa": 98
+           "pts": 24,
+           "w": 8,
+           "l": 5,
+           "pf": 119,
+           "pa": 100
           },
           "VOLADORA": {
-           "pts": 27,
-           "w": 9,
-           "l": 4,
-           "pf": 113,
-           "pa": 97
+           "pts": 24,
+           "w": 8,
+           "l": 5,
+           "pf": 116,
+           "pa": 108
           },
           "Cotarica J": {
-           "pts": 27,
-           "w": 9,
-           "l": 4,
-           "pf": 121,
-           "pa": 90
-          },
-          "DiscoBolo Rookies": {
-           "pts": 15,
-           "w": 5,
-           "l": 8,
-           "pf": 101,
-           "pa": 120
-          },
-          "CUS BERGAMO": {
            "pts": 21,
            "w": 7,
            "l": 6,
+           "pf": 120,
+           "pa": 104
+          },
+          "DiscoBolo Rookies": {
+           "pts": 18,
+           "w": 6,
+           "l": 7,
+           "pf": 102,
+           "pa": 114
+          },
+          "CUS BERGAMO": {
+           "pts": 12,
+           "w": 4,
+           "l": 9,
            "pf": 105,
-           "pa": 110
+           "pa": 127
           },
           "Disc&Disc": {
-           "pts": 9,
-           "w": 3,
-           "l": 10,
-           "pf": 75,
+           "pts": 12,
+           "w": 4,
+           "l": 9,
+           "pf": 94,
            "pa": 126
           },
           "BFD NextGen": {
            "pts": 9,
            "w": 3,
            "l": 10,
-           "pf": 78,
-           "pa": 126
+           "pf": 73,
+           "pa": 129
           },
           "One Tribe U20": {
-           "pts": 12,
-           "w": 4,
-           "l": 9,
-           "pf": 80,
-           "pa": 126
-          },
-          "CUS Padova Barbados": {
            "pts": 6,
            "w": 2,
            "l": 11,
-           "pf": 66,
-           "pa": 137
+           "pf": 77,
+           "pa": 131
+          },
+          "CUS Padova Barbados": {
+           "pts": 12,
+           "w": 4,
+           "l": 9,
+           "pf": 82,
+           "pa": 133
           },
           "BID ROMA": {
            "pts": 0,
            "w": 0,
            "l": 13,
-           "pf": 48,
+           "pf": 49,
            "pa": 143
           }
          },
@@ -150194,43 +150184,43 @@
            "Canieporci",
            "Frisbaobab",
            11,
-           7
+           10
           ],
           [
            "KISS - Ultimate Cremona",
            "BID ROMA",
            11,
-           2
+           5
           ],
           [
            "Frasba dal Lac",
            "CUS Padova Barbados",
            11,
-           5
+           4
           ],
           [
            "DISCOVER-CUS VERONA (B)",
            "One Tribe U20",
-           7,
-           11
+           11,
+           4
           ],
           [
            "VOLADORA",
            "BFD NextGen",
            11,
-           5
+           7
           ],
           [
            "Cotarica J",
            "Disc&Disc",
            11,
-           5
+           7
           ],
           [
            "DiscoBolo Rookies",
            "CUS BERGAMO",
-           7,
-           11
+           11,
+           4
           ]
          ],
          "streak": {
@@ -150239,14 +150229,14 @@
           "Frisbaobab": 0,
           "CUS Padova Barbados": 0,
           "KISS - Ultimate Cremona": 1,
-          "One Tribe U20": 1,
+          "One Tribe U20": 0,
           "Frasba dal Lac": 1,
           "BFD NextGen": 0,
-          "DISCOVER-CUS VERONA (B)": 0,
+          "DISCOVER-CUS VERONA (B)": 2,
           "Disc&Disc": 0,
-          "VOLADORA": 4,
-          "CUS BERGAMO": 4,
-          "DiscoBolo Rookies": 0,
+          "VOLADORA": 2,
+          "CUS BERGAMO": 0,
+          "DiscoBolo Rookies": 2,
           "Cotarica J": 3
          }
         }
@@ -150543,8 +150533,8 @@
            "mine": false
           },
           {
-           "name": "Samuele Brambati",
-           "team": "DiscoBolo NewGen",
+           "name": "Alberto Fusetti",
+           "team": "CUS Padova Barbafighto",
            "pos": "C",
            "mine": false
           }
@@ -150559,11 +150549,11 @@
           "fin": [
            "ExtraFut",
            "One Tribe U17",
+           10,
            11,
-           5,
-           "ExtraFut"
+           "One Tribe U17"
           ],
-          "win": "ExtraFut"
+          "win": "One Tribe U17"
          }
         }
        ],
@@ -150597,7 +150587,7 @@
         {
          "s": 1,
          "r": 16,
-         "txt": "Canieporci vince la Serie B; sale con Frisbaobab. In coda: CUS Padova Barbados e BID ROMA."
+         "txt": "Canieporci vince la Serie B; sale con Frisbaobab. In coda: One Tribe U20 e BID ROMA."
         },
         {
          "s": 1,
@@ -150612,7 +150602,7 @@
         {
          "s": 1,
          "r": 16,
-         "txt": "BFD La Fotta Offence è campione d’Italia: batte BFD La Fotta Defense in finale 11–2."
+         "txt": "BFD La Fotta Offence è campione d’Italia: batte Cotarica Grandes in finale 11–9."
         },
         {
          "s": 1,
@@ -150627,12 +150617,12 @@
         {
          "s": 1,
          "r": 16,
-         "txt": "Frisbaobab è a cinque vittorie di fila in Serie B."
+         "txt": "Frasba dal Lac è a cinque vittorie di fila in Serie B."
         },
         {
          "s": 1,
          "r": 16,
-         "txt": "Frasba dal Lac è a cinque vittorie di fila in Serie B."
+         "txt": "Frisbaobab è a cinque vittorie di fila in Serie B."
         },
         {
          "s": 1,
@@ -150799,7 +150789,7 @@
         "CUS Padova Barbados": "f:404f733333333333",
         "BID ROMA": 62,
         "Ultimate Frisbee Fano": "f:404a333333333333",
-        "CUS Padova Barbafighto": "f:40498ccccccccccd",
+        "CUS Padova Barbafighto": "f:4049b33333333333",
         "One Tribe U17": "f:404ae66666666666",
         "Grem": "f:4048d9999999999a",
         "ExtraFut": "f:4049266666666666",
@@ -150824,14 +150814,14 @@
         {
          "s": 1,
          "champ": "BFD La Fotta Offence",
-         "run": "BFD La Fotta Defense",
+         "run": "Cotarica Grandes",
          "sc": [
           11,
-          2
+          9
          ],
          "ft": [
           11,
-          2
+          9
          ]
         }
        ],
@@ -154094,7 +154084,7 @@
           "r": "C",
           "age": 18,
           "tl": 88,
-          "tf": 95,
+          "tf": 94,
           "tv": 92,
           "s": {
            "lan": 78,
@@ -155827,7 +155817,7 @@
           "sur": "Boschi",
           "r": "H",
           "age": 17,
-          "tl": 84,
+          "tl": 83,
           "tf": 77,
           "tv": 81,
           "s": {
@@ -157395,36 +157385,36 @@
         ],
         "One Tribe Next Gen": [
          {
-          "n": "Valentini",
-          "label": "Tommaso Valentini",
-          "full": "Valentini Tommaso",
-          "sur": "Valentini",
+          "n": "Casali",
+          "label": "Jacopo Casali",
+          "full": "Casali Jacopo",
+          "sur": "Casali",
           "r": "H",
           "age": 17,
           "tl": 97,
           "tf": 91,
-          "tv": 95,
+          "tv": 97,
           "s": {
-           "lan": 82,
-           "buc": 80,
-           "spa": 84,
-           "dif": 76,
-           "sal": 74,
-           "sca": 74,
-           "tuf": 70,
-           "vel": 73,
-           "vis": 81,
-           "res": 72,
-           "pre": 73,
-           "agi": 72
+           "lan": 85,
+           "buc": 81,
+           "spa": 78,
+           "dif": 74,
+           "sal": 71,
+           "sca": 71,
+           "tuf": 71,
+           "vel": 72,
+           "vis": 80,
+           "res": 75,
+           "pre": 79,
+           "agi": 73
           },
           "a": 30,
           "g": 5,
           "gen": false,
           "f": false,
           "tot": 35,
-          "trait": "poser",
-          "dev": "f:3ff428f5c28f5c29"
+          "trait": "break",
+          "dev": "f:3ff4000000000000"
          },
          {
           "n": "Mascagni",
@@ -157593,7 +157583,7 @@
           "sur": "Morandi",
           "r": "C",
           "age": 17,
-          "tl": 90,
+          "tl": 91,
           "tf": 99,
           "tv": 97,
           "s": {
@@ -157657,9 +157647,9 @@
           "sur": "Sorrentino",
           "r": "C",
           "age": 17,
-          "tl": 94,
+          "tl": 93,
           "tf": 99,
-          "tv": 99,
+          "tv": 98,
           "s": {
            "lan": 69,
            "buc": 68,
@@ -159360,7 +159350,7 @@
           "r": "C",
           "age": 18,
           "tl": 83,
-          "tf": 90,
+          "tf": 89,
           "tv": 85,
           "s": {
            "lan": 62,
@@ -164241,9 +164231,9 @@
           "sur": "Ridolfi",
           "r": "C",
           "age": 19,
-          "tl": 73,
+          "tl": 72,
           "tf": 81,
-          "tv": 76,
+          "tv": 75,
           "s": {
            "lan": 53,
            "buc": 54,
@@ -164659,7 +164649,7 @@
           "age": 17,
           "tl": 59,
           "tf": 75,
-          "tv": 65,
+          "tv": 66,
           "s": {
            "lan": 46,
            "buc": 48,
@@ -165268,21 +165258,21 @@
           "r": "C",
           "age": 22,
           "tl": 55,
-          "tf": 58,
+          "tf": 59,
           "tv": 57,
           "s": {
            "lan": 55,
            "buc": 53,
            "spa": 52,
            "dif": 54,
-           "sal": 56,
+           "sal": 57,
            "sca": 56,
-           "tuf": 56,
-           "vel": 60,
+           "tuf": 57,
+           "vel": 61,
            "vis": 56,
            "res": 57,
            "pre": 59,
-           "agi": 56
+           "agi": 57
           },
           "a": 2,
           "g": 3,
@@ -166525,10 +166515,10 @@
           "tf": 99,
           "tv": 99,
           "s": {
-           "lan": 72,
+           "lan": 73,
            "buc": 71,
            "spa": 74,
-           "dif": 74,
+           "dif": 75,
            "sal": 74,
            "sca": 76,
            "tuf": 72,
@@ -166558,16 +166548,16 @@
           "tv": 85,
           "s": {
            "lan": 72,
-           "buc": 71,
+           "buc": 72,
            "spa": 72,
            "dif": 60,
            "sal": 63,
-           "sca": 61,
-           "tuf": 61,
+           "sca": 62,
+           "tuf": 62,
            "vel": 58,
            "vis": 65,
            "res": 58,
-           "pre": 62,
+           "pre": 63,
            "agi": 65
           },
           "a": 20,
@@ -166594,10 +166584,10 @@
            "spa": 62,
            "dif": 63,
            "sal": 64,
-           "sca": 63,
-           "tuf": 68,
+           "sca": 64,
+           "tuf": 69,
            "vel": 65,
-           "vis": 64,
+           "vis": 65,
            "res": 68,
            "pre": 67,
            "agi": 66
@@ -166611,36 +166601,36 @@
           "dev": "f:3ff35c28f5c28f5c"
          },
          {
-          "n": "Sorrentino",
-          "label": "Federico Sorrentino",
-          "full": "Sorrentino Federico",
-          "sur": "Sorrentino",
+          "n": "Cappi",
+          "label": "Lorenzo Cappi",
+          "full": "Cappi Lorenzo",
+          "sur": "Cappi",
           "r": "C",
           "age": 17,
-          "tl": 79,
-          "tf": 87,
-          "tv": 82,
+          "tl": 73,
+          "tf": 82,
+          "tv": 78,
           "s": {
            "lan": 60,
            "buc": 57,
-           "spa": 57,
-           "dif": 70,
+           "spa": 59,
+           "dif": 66,
            "sal": 67,
-           "sca": 64,
-           "tuf": 66,
-           "vel": 69,
-           "vis": 61,
-           "res": 67,
-           "pre": 62,
-           "agi": 69
+           "sca": 70,
+           "tuf": 63,
+           "vel": 64,
+           "vis": 63,
+           "res": 66,
+           "pre": 69,
+           "agi": 64
           },
           "a": 4,
           "g": 12,
           "gen": false,
           "f": false,
           "tot": 16,
-          "trait": "deep",
-          "dev": "f:3fea3d70a3d70a3d"
+          "trait": null,
+          "dev": "f:3feccccccccccccc"
          },
          {
           "n": "Rossi",
@@ -166653,18 +166643,18 @@
           "tf": 73,
           "tv": 69,
           "s": {
-           "lan": 60,
+           "lan": 61,
            "buc": 54,
-           "spa": 56,
-           "dif": 60,
+           "spa": 57,
+           "dif": 61,
            "sal": 57,
-           "sca": 62,
-           "tuf": 61,
+           "sca": 63,
+           "tuf": 62,
            "vel": 65,
            "vis": 56,
            "res": 60,
            "pre": 64,
-           "agi": 58
+           "agi": 59
           },
           "a": 4,
           "g": 6,
@@ -166688,15 +166678,15 @@
            "lan": 60,
            "buc": 61,
            "spa": 56,
-           "dif": 58,
+           "dif": 59,
            "sal": 57,
            "sca": 61,
            "tuf": 59,
-           "vel": 54,
+           "vel": 55,
            "vis": 60,
            "res": 56,
            "pre": 58,
-           "agi": 55
+           "agi": 56
           },
           "a": 4,
           "g": 4,
@@ -166719,13 +166709,13 @@
           "s": {
            "lan": 54,
            "buc": 50,
-           "spa": 53,
-           "dif": 57,
+           "spa": 54,
+           "dif": 58,
            "sal": 59,
            "sca": 58,
            "tuf": 57,
-           "vel": 62,
-           "vis": 53,
+           "vel": 63,
+           "vis": 54,
            "res": 64,
            "pre": 61,
            "agi": 63
@@ -166735,7 +166725,7 @@
           "gen": false,
           "f": false,
           "tot": 7,
-          "trait": "iron",
+          "trait": "deep",
           "dev": "f:3ff1eb851eb851eb"
          },
          {
@@ -166782,7 +166772,7 @@
           "tv": 71,
           "s": {
            "lan": 58,
-           "buc": 62,
+           "buc": 63,
            "spa": 64,
            "dif": 52,
            "sal": 57,
@@ -166809,7 +166799,7 @@
           "sur": "Bonetti",
           "r": "C",
           "age": 17,
-          "tl": 66,
+          "tl": 65,
           "tf": 73,
           "tv": 68,
           "s": {
@@ -166819,7 +166809,7 @@
            "dif": 62,
            "sal": 61,
            "sca": 60,
-           "tuf": 63,
+           "tuf": 64,
            "vel": 61,
            "vis": 55,
            "res": 62,
@@ -166841,20 +166831,20 @@
           "sur": "Bellucci",
           "r": "C",
           "age": 21,
-          "tl": 62,
-          "tf": 63,
+          "tl": 63,
+          "tf": 64,
           "tv": 61,
           "s": {
-           "lan": 53,
-           "buc": 53,
+           "lan": 54,
+           "buc": 54,
            "spa": 55,
            "dif": 57,
            "sal": 61,
            "sca": 55,
            "tuf": 61,
-           "vel": 60,
+           "vel": 61,
            "vis": 60,
-           "res": 59,
+           "res": 60,
            "pre": 61,
            "agi": 56
           },
@@ -166873,7 +166863,7 @@
           "sur": "Cristiani",
           "r": "C",
           "age": 21,
-          "tl": 54,
+          "tl": 55,
           "tf": 70,
           "tv": 61,
           "s": {
@@ -166881,14 +166871,14 @@
            "buc": 48,
            "spa": 44,
            "dif": 62,
-           "sal": 65,
-           "sca": 64,
+           "sal": 66,
+           "sca": 65,
            "tuf": 60,
-           "vel": 60,
+           "vel": 61,
            "vis": 49,
            "res": 66,
            "pre": 65,
-           "agi": 66
+           "agi": 67
           },
           "a": 0,
           "g": 3,
@@ -166912,7 +166902,7 @@
            "lan": 65,
            "buc": 61,
            "spa": 65,
-           "dif": 46,
+           "dif": 47,
            "sal": 50,
            "sca": 49,
            "tuf": 49,
@@ -166939,7 +166929,7 @@
           "age": 21,
           "tl": 60,
           "tf": 61,
-          "tv": 61,
+          "tv": 62,
           "s": {
            "lan": 55,
            "buc": 52,
@@ -166952,7 +166942,7 @@
            "vis": 54,
            "res": 57,
            "pre": 59,
-           "agi": 56
+           "agi": 57
           },
           "a": 1,
           "g": 1,
@@ -166969,21 +166959,21 @@
           "sur": "Bonetti",
           "r": "H",
           "age": 17,
-          "tl": 75,
-          "tf": 60,
+          "tl": 76,
+          "tf": 61,
           "tv": 69,
           "s": {
            "lan": 65,
-           "buc": 66,
+           "buc": 67,
            "spa": 63,
-           "dif": 46,
+           "dif": 47,
            "sal": 46,
            "sca": 51,
            "tuf": 46,
-           "vel": 50,
-           "vis": 54,
-           "res": 45,
-           "pre": 51,
+           "vel": 51,
+           "vis": 55,
+           "res": 46,
+           "pre": 52,
            "agi": 46
           },
           "a": 2,
@@ -167006,16 +166996,16 @@
           "tv": 56,
           "s": {
            "lan": 55,
-           "buc": 52,
-           "spa": 50,
+           "buc": 53,
+           "spa": 51,
            "dif": 52,
-           "sal": 53,
+           "sal": 54,
            "sca": 52,
            "tuf": 54,
            "vel": 54,
            "vis": 51,
            "res": 51,
-           "pre": 52,
+           "pre": 53,
            "agi": 54
           },
           "a": 0,
@@ -167579,7 +167569,7 @@
           "sur": "Mori",
           "r": "C",
           "age": 17,
-          "tl": 63,
+          "tl": 62,
           "tf": 64,
           "tv": 65,
           "s": {
@@ -169215,27 +169205,27 @@
         ],
         "CUS Padova Barbafighto": [
          {
-          "n": "Renzi G.",
-          "label": "Giacomo Renzi",
-          "full": "Renzi Giacomo",
-          "sur": "Renzi",
+          "n": "Buso",
+          "label": "Davide Buso",
+          "full": "Buso Davide",
+          "sur": "Buso",
           "r": "H",
           "age": 17,
-          "tl": 88,
-          "tf": 83,
-          "tv": 85,
+          "tl": 82,
+          "tf": 75,
+          "tv": 78,
           "s": {
-           "lan": 67,
+           "lan": 68,
            "buc": 66,
-           "spa": 65,
-           "dif": 49,
-           "sal": 49,
+           "spa": 68,
+           "dif": 51,
+           "sal": 51,
            "sca": 54,
-           "tuf": 56,
-           "vel": 52,
-           "vis": 66,
-           "res": 50,
-           "pre": 60,
+           "tuf": 52,
+           "vel": 54,
+           "vis": 60,
+           "res": 48,
+           "pre": 55,
            "agi": 54
           },
           "a": 45,
@@ -169243,12 +169233,12 @@
           "gen": false,
           "f": false,
           "tot": 53,
-          "trait": "break",
-          "dev": "f:3fe6b851eb851eb8",
+          "trait": "poser",
+          "dev": "f:3ff4000000000000",
           "ss": {
            "mp": 1,
            "g": 1,
-           "a": 4,
+           "a": 5,
            "b": 0
           }
          },
@@ -169286,7 +169276,7 @@
           "ss": {
            "mp": 1,
            "g": 0,
-           "a": 1,
+           "a": 0,
            "b": 0
           }
          },
@@ -169297,7 +169287,7 @@
           "sur": "Roman Vazquez",
           "r": "C",
           "age": 18,
-          "tl": 61,
+          "tl": 62,
           "tf": 65,
           "tv": 66,
           "s": {
@@ -169323,9 +169313,9 @@
           "dev": "f:3ff3333333333333",
           "ss": {
            "mp": 1,
-           "g": 2,
+           "g": 1,
            "a": 1,
-           "b": 1
+           "b": 2
           }
          },
          {
@@ -169361,9 +169351,9 @@
           "dev": "f:3fefae147ae147ae",
           "ss": {
            "mp": 1,
-           "g": 2,
+           "g": 0,
            "a": 1,
-           "b": 1
+           "b": 0
           }
          },
          {
@@ -169400,8 +169390,8 @@
           "ss": {
            "mp": 1,
            "g": 3,
-           "a": 0,
-           "b": 1
+           "a": 1,
+           "b": 2
           }
          },
          {
@@ -169411,9 +169401,9 @@
           "sur": "Basso",
           "r": "H",
           "age": 19,
-          "tl": 55,
-          "tf": 57,
-          "tv": 56,
+          "tl": 56,
+          "tf": 58,
+          "tv": 57,
           "s": {
            "lan": 48,
            "buc": 48,
@@ -169443,28 +169433,28 @@
           }
          },
          {
-          "n": "Capelli",
-          "label": "Simone Capelli",
-          "full": "Capelli Simone",
-          "sur": "Capelli",
+          "n": "Fusari",
+          "label": "Gioele Fusari",
+          "full": "Fusari Gioele",
+          "sur": "Fusari",
           "r": "C",
           "age": 17,
-          "tl": 54,
-          "tf": 61,
-          "tv": 57,
+          "tl": 52,
+          "tf": 58,
+          "tv": 53,
           "s": {
-           "lan": 38,
-           "buc": 40,
-           "spa": 38,
-           "dif": 48,
-           "sal": 46,
-           "sca": 49,
-           "tuf": 50,
-           "vel": 47,
-           "vis": 39,
-           "res": 49,
-           "pre": 51,
-           "agi": 51
+           "lan": 43,
+           "buc": 37,
+           "spa": 39,
+           "dif": 50,
+           "sal": 50,
+           "sca": 45,
+           "tuf": 49,
+           "vel": 46,
+           "vis": 43,
+           "res": 46,
+           "pre": 44,
+           "agi": 50
           },
           "a": 4,
           "g": 10,
@@ -169472,50 +169462,50 @@
           "f": false,
           "tot": 14,
           "trait": null,
-          "dev": "f:3fec28f5c28f5c28",
+          "dev": "f:3ff23d70a3d70a3d",
           "ss": {
            "mp": 1,
-           "g": 0,
+           "g": 3,
            "a": 0,
-           "b": 0
+           "b": 1
           }
          },
          {
-          "n": "Carboni",
-          "label": "Stefano Carboni",
-          "full": "Carboni Stefano",
-          "sur": "Carboni",
+          "n": "Tassinato",
+          "label": "Mattia Tassinato",
+          "full": "Tassinato Mattia",
+          "sur": "Tassinato",
           "r": "C",
           "age": 16,
-          "tl": 55,
+          "tl": 54,
           "tf": 68,
           "tv": 59,
           "s": {
-           "lan": 40,
-           "buc": 38,
-           "spa": 36,
-           "dif": 47,
-           "sal": 49,
-           "sca": 52,
-           "tuf": 48,
-           "vel": 52,
+           "lan": 35,
+           "buc": 40,
+           "spa": 32,
+           "dif": 52,
+           "sal": 52,
+           "sca": 49,
+           "tuf": 51,
+           "vel": 51,
            "vis": 38,
-           "res": 50,
-           "pre": 48,
-           "agi": 47
+           "res": 49,
+           "pre": 47,
+           "agi": 51
           },
           "a": 1,
           "g": 13,
           "gen": false,
           "f": false,
           "tot": 14,
-          "trait": null,
-          "dev": "f:3fe9eb851eb851eb",
+          "trait": "deep",
+          "dev": "f:3fe70a3d70a3d70a",
           "ss": {
            "mp": 1,
-           "g": 2,
-           "a": 1,
-           "b": 2
+           "g": 1,
+           "a": 0,
+           "b": 1
           }
          },
          {
@@ -169621,9 +169611,9 @@
           "dev": "f:3ff07ae147ae147b",
           "ss": {
            "mp": 1,
-           "g": 1,
+           "g": 2,
            "a": 0,
-           "b": 1
+           "b": 0
           }
          },
          {
@@ -169691,59 +169681,59 @@
           "dev": "f:3fea8f5c28f5c28f"
          },
          {
-          "n": "Bonetti",
-          "label": "Francesco Bonetti",
-          "full": "Bonetti Francesco",
-          "sur": "Bonetti",
-          "r": "C",
+          "n": "Gaeta",
+          "label": "Filippo Gaeta",
+          "full": "Gaeta Filippo",
+          "sur": "Gaeta",
+          "r": "H",
           "age": 17,
           "tl": 53,
           "tf": 53,
           "tv": 53,
           "s": {
-           "lan": 40,
-           "buc": 40,
-           "spa": 47,
-           "dif": 45,
-           "sal": 42,
-           "sca": 42,
-           "tuf": 38,
-           "vel": 42,
+           "lan": 45,
+           "buc": 47,
+           "spa": 45,
+           "dif": 43,
+           "sal": 41,
+           "sca": 44,
+           "tuf": 39,
+           "vel": 39,
            "vis": 39,
-           "res": 38,
-           "pre": 39,
-           "agi": 38
+           "res": 44,
+           "pre": 45,
+           "agi": 39
           },
           "a": 6,
           "g": 5,
           "gen": false,
           "f": false,
           "tot": 11,
-          "trait": "lock",
-          "dev": "f:3ff6666666666666"
+          "trait": null,
+          "dev": "f:3ff0a3d70a3d70a4"
          },
          {
-          "n": "Rizzi",
-          "label": "Paolo Rizzi",
-          "full": "Rizzi Paolo",
-          "sur": "Rizzi",
+          "n": "Beretta",
+          "label": "Marcello Beretta",
+          "full": "Beretta Marcello",
+          "sur": "Beretta",
           "r": "C",
           "age": 17,
-          "tl": 50,
-          "tf": 56,
-          "tv": 51,
+          "tl": 48,
+          "tf": 57,
+          "tv": 52,
           "s": {
-           "lan": 37,
-           "buc": 39,
-           "spa": 41,
-           "dif": 41,
-           "sal": 43,
-           "sca": 48,
-           "tuf": 42,
-           "vel": 44,
-           "vis": 42,
-           "res": 41,
-           "pre": 43,
+           "lan": 36,
+           "buc": 42,
+           "spa": 36,
+           "dif": 47,
+           "sal": 46,
+           "sca": 47,
+           "tuf": 44,
+           "vel": 41,
+           "vis": 39,
+           "res": 48,
+           "pre": 45,
            "agi": 42
           },
           "a": 3,
@@ -169752,30 +169742,36 @@
           "f": false,
           "tot": 10,
           "trait": null,
-          "dev": "f:3ff35c28f5c28f5c"
+          "dev": "f:3ff28f5c28f5c28f",
+          "ss": {
+           "mp": 1,
+           "g": 0,
+           "a": 0,
+           "b": 1
+          }
          },
          {
-          "n": "Renzi S.",
-          "label": "Simone Renzi",
-          "full": "Renzi Simone",
-          "sur": "Renzi",
-          "r": "H",
+          "n": "Bonato",
+          "label": "Riccardo Bonato",
+          "full": "Bonato Riccardo",
+          "sur": "Bonato",
+          "r": "C",
           "age": 17,
-          "tl": 48,
-          "tf": 50,
-          "tv": 51,
+          "tl": 53,
+          "tf": 54,
+          "tv": 53,
           "s": {
-           "lan": 40,
-           "buc": 44,
+           "lan": 42,
+           "buc": 41,
            "spa": 44,
-           "dif": 43,
+           "dif": 41,
            "sal": 43,
-           "sca": 39,
-           "tuf": 40,
-           "vel": 41,
-           "vis": 42,
-           "res": 44,
-           "pre": 40,
+           "sca": 40,
+           "tuf": 44,
+           "vel": 38,
+           "vis": 39,
+           "res": 39,
+           "pre": 44,
            "agi": 39
           },
           "a": 5,
@@ -169784,7 +169780,7 @@
           "f": false,
           "tot": 9,
           "trait": null,
-          "dev": "f:3fed1eb851eb851e"
+          "dev": "f:3fe8f5c28f5c28f5"
          },
          {
           "n": "Marcato",
@@ -169848,13 +169844,7 @@
           "f": false,
           "tot": 3,
           "trait": null,
-          "dev": "f:3ff0cccccccccccc",
-          "ss": {
-           "mp": 1,
-           "g": 0,
-           "a": 0,
-           "b": 1
-          }
+          "dev": "f:3ff0cccccccccccc"
          },
          {
           "n": "Mansri",
@@ -172774,7 +172764,7 @@
           "r": "H",
           "age": 16,
           "tl": 68,
-          "tf": 63,
+          "tf": 64,
           "tv": 69,
           "s": {
            "lan": 47,
@@ -174139,7 +174129,7 @@
           "age": 17,
           "tl": 60,
           "tf": 68,
-          "tv": 64,
+          "tv": 65,
           "s": {
            "lan": 45,
            "buc": 40,
@@ -174967,7 +174957,7 @@
           "sur": "Gori",
           "r": "C",
           "age": 16,
-          "tl": 61,
+          "tl": 62,
           "tf": 65,
           "tv": 63,
           "s": {
@@ -175005,7 +174995,7 @@
           "sur": "Zappa",
           "r": "H",
           "age": 16,
-          "tl": 69,
+          "tl": 70,
           "tf": 59,
           "tv": 67,
           "s": {
@@ -175687,8 +175677,8 @@
           "sur": "Zappa",
           "r": "H",
           "age": 16,
-          "tl": 67,
-          "tf": 58,
+          "tl": 66,
+          "tf": 57,
           "tv": 60,
           "s": {
            "lan": 46,
@@ -179146,21 +179136,21 @@
          "B": [
           "KISS - Ultimate Cremona",
           "Frasba dal Lac",
-          "Cotarica J",
-          "VOLADORA",
           "DISCOVER-CUS VERONA (B)",
-          "CUS BERGAMO",
+          "VOLADORA",
+          "Cotarica J",
           "DiscoBolo Rookies",
-          "One Tribe U20",
-          "BFD NextGen",
+          "CUS BERGAMO",
           "Disc&Disc",
+          "CUS Padova Barbados",
+          "BFD NextGen",
           "AUT BeeFree",
           "BFD Zero51",
           "DiscoBolo NewGen",
-          "ExtraFut"
+          "One Tribe U17"
          ],
          "C": [
-          "One Tribe U17",
+          "ExtraFut",
           "Grem",
           "Brigata Treseizero",
           "De’Cavaliers",
@@ -179174,7 +179164,7 @@
           "SBILF CUS Udine",
           "RAMS WHITE",
           "AUT Hive",
-          "CUS Padova Barbados",
+          "One Tribe U20",
           "BID ROMA"
          ]
         },
@@ -179208,19 +179198,19 @@
            "One Tribe U17",
            "Grem",
            11,
-           9,
+           10,
            "One Tribe U17"
           ]
          ],
          "fin": [
           "ExtraFut",
           "One Tribe U17",
+          10,
           11,
-          5,
-          "ExtraFut"
+          "One Tribe U17"
          ],
-         "win": "ExtraFut",
-         "runner": "One Tribe U17",
+         "win": "One Tribe U17",
+         "runner": "ExtraFut",
          "third": null
         },
         "prize": 3,
@@ -180328,97 +180318,97 @@
            "w": 13,
            "l": 0,
            "pf": 143,
-           "pa": 47
+           "pa": 49
           },
           "Frisbaobab": {
-           "pts": 30,
-           "w": 10,
-           "l": 3,
-           "pf": 136,
-           "pa": 73
+           "pts": 36,
+           "w": 12,
+           "l": 1,
+           "pf": 142,
+           "pa": 62
           },
           "KISS - Ultimate Cremona": {
            "pts": 30,
            "w": 10,
            "l": 3,
-           "pf": 129,
-           "pa": 67
+           "pf": 134,
+           "pa": 72
           },
           "Frasba dal Lac": {
-           "pts": 27,
-           "w": 9,
-           "l": 4,
-           "pf": 136,
+           "pts": 30,
+           "w": 10,
+           "l": 3,
+           "pf": 126,
            "pa": 84
           },
           "DISCOVER-CUS VERONA (B)": {
-           "pts": 21,
-           "w": 7,
-           "l": 6,
-           "pf": 113,
-           "pa": 98
+           "pts": 24,
+           "w": 8,
+           "l": 5,
+           "pf": 119,
+           "pa": 100
           },
           "VOLADORA": {
-           "pts": 27,
-           "w": 9,
-           "l": 4,
-           "pf": 113,
-           "pa": 97
+           "pts": 24,
+           "w": 8,
+           "l": 5,
+           "pf": 116,
+           "pa": 108
           },
           "Cotarica J": {
-           "pts": 27,
-           "w": 9,
-           "l": 4,
-           "pf": 121,
-           "pa": 90
-          },
-          "DiscoBolo Rookies": {
-           "pts": 15,
-           "w": 5,
-           "l": 8,
-           "pf": 101,
-           "pa": 120
-          },
-          "CUS BERGAMO": {
            "pts": 21,
            "w": 7,
            "l": 6,
+           "pf": 120,
+           "pa": 104
+          },
+          "DiscoBolo Rookies": {
+           "pts": 18,
+           "w": 6,
+           "l": 7,
+           "pf": 102,
+           "pa": 114
+          },
+          "CUS BERGAMO": {
+           "pts": 12,
+           "w": 4,
+           "l": 9,
            "pf": 105,
-           "pa": 110
+           "pa": 127
           },
           "Disc&Disc": {
-           "pts": 9,
-           "w": 3,
-           "l": 10,
-           "pf": 75,
+           "pts": 12,
+           "w": 4,
+           "l": 9,
+           "pf": 94,
            "pa": 126
           },
           "BFD NextGen": {
            "pts": 9,
            "w": 3,
            "l": 10,
-           "pf": 78,
-           "pa": 126
+           "pf": 73,
+           "pa": 129
           },
           "One Tribe U20": {
-           "pts": 12,
-           "w": 4,
-           "l": 9,
-           "pf": 80,
-           "pa": 126
-          },
-          "CUS Padova Barbados": {
            "pts": 6,
            "w": 2,
            "l": 11,
-           "pf": 66,
-           "pa": 137
+           "pf": 77,
+           "pa": 131
+          },
+          "CUS Padova Barbados": {
+           "pts": 12,
+           "w": 4,
+           "l": 9,
+           "pf": 82,
+           "pa": 133
           },
           "BID ROMA": {
            "pts": 0,
            "w": 0,
            "l": 13,
-           "pf": 48,
+           "pf": 49,
            "pa": 143
           }
          },
@@ -180427,43 +180417,43 @@
            "Canieporci",
            "Frisbaobab",
            11,
-           7
+           10
           ],
           [
            "KISS - Ultimate Cremona",
            "BID ROMA",
            11,
-           2
+           5
           ],
           [
            "Frasba dal Lac",
            "CUS Padova Barbados",
            11,
-           5
+           4
           ],
           [
            "DISCOVER-CUS VERONA (B)",
            "One Tribe U20",
-           7,
-           11
+           11,
+           4
           ],
           [
            "VOLADORA",
            "BFD NextGen",
            11,
-           5
+           7
           ],
           [
            "Cotarica J",
            "Disc&Disc",
            11,
-           5
+           7
           ],
           [
            "DiscoBolo Rookies",
            "CUS BERGAMO",
-           7,
-           11
+           11,
+           4
           ]
          ],
          "streak": {
@@ -180472,14 +180462,14 @@
           "Frisbaobab": 0,
           "CUS Padova Barbados": 0,
           "KISS - Ultimate Cremona": 1,
-          "One Tribe U20": 1,
+          "One Tribe U20": 0,
           "Frasba dal Lac": 1,
           "BFD NextGen": 0,
-          "DISCOVER-CUS VERONA (B)": 0,
+          "DISCOVER-CUS VERONA (B)": 2,
           "Disc&Disc": 0,
-          "VOLADORA": 4,
-          "CUS BERGAMO": 4,
-          "DiscoBolo Rookies": 0,
+          "VOLADORA": 2,
+          "CUS BERGAMO": 0,
+          "DiscoBolo Rookies": 2,
           "Cotarica J": 3
          }
         }
@@ -180776,8 +180766,8 @@
            "mine": false
           },
           {
-           "name": "Samuele Brambati",
-           "team": "DiscoBolo NewGen",
+           "name": "Alberto Fusetti",
+           "team": "CUS Padova Barbafighto",
            "pos": "C",
            "mine": false
           }
@@ -180792,11 +180782,11 @@
           "fin": [
            "ExtraFut",
            "One Tribe U17",
+           10,
            11,
-           5,
-           "ExtraFut"
+           "One Tribe U17"
           ],
-          "win": "ExtraFut"
+          "win": "One Tribe U17"
          }
         }
        ],
@@ -180830,7 +180820,7 @@
         {
          "s": 1,
          "r": 16,
-         "txt": "Canieporci vince la Serie B; sale con Frisbaobab. In coda: CUS Padova Barbados e BID ROMA."
+         "txt": "Canieporci vince la Serie B; sale con Frisbaobab. In coda: One Tribe U20 e BID ROMA."
         },
         {
          "s": 1,
@@ -180845,7 +180835,7 @@
         {
          "s": 1,
          "r": 16,
-         "txt": "BFD La Fotta Offence è campione d’Italia: batte BFD La Fotta Defense in finale 11–2."
+         "txt": "BFD La Fotta Offence è campione d’Italia: batte Cotarica Grandes in finale 11–9."
         },
         {
          "s": 1,
@@ -180860,12 +180850,12 @@
         {
          "s": 1,
          "r": 16,
-         "txt": "Frisbaobab è a cinque vittorie di fila in Serie B."
+         "txt": "Frasba dal Lac è a cinque vittorie di fila in Serie B."
         },
         {
          "s": 1,
          "r": 16,
-         "txt": "Frasba dal Lac è a cinque vittorie di fila in Serie B."
+         "txt": "Frisbaobab è a cinque vittorie di fila in Serie B."
         },
         {
          "s": 1,
@@ -181032,7 +181022,7 @@
         "CUS Padova Barbados": "f:404f733333333333",
         "BID ROMA": 62,
         "Ultimate Frisbee Fano": "f:404a333333333333",
-        "CUS Padova Barbafighto": "f:40498ccccccccccd",
+        "CUS Padova Barbafighto": "f:4049b33333333333",
         "One Tribe U17": "f:404ae66666666666",
         "Grem": "f:4048d9999999999a",
         "ExtraFut": "f:4049266666666666",
@@ -181057,14 +181047,14 @@
         {
          "s": 1,
          "champ": "BFD La Fotta Offence",
-         "run": "BFD La Fotta Defense",
+         "run": "Cotarica Grandes",
          "sc": [
           11,
-          2
+          9
          ],
          "ft": [
           11,
-          2
+          9
          ]
         }
        ],

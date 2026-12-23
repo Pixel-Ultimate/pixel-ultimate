@@ -205,27 +205,27 @@
       }
      },
      {
-      "full": "Compiano Umberto Amedeo",
+      "full": "Chinello Nicola",
       "ovr": 43,
       "r": "H",
-      "age": 41,
-      "trait": null,
+      "age": 19,
+      "trait": "general",
       "gen": false,
-      "cl": "ExtraFut",
+      "cl": "CUS Padova Barbafighto",
       "pos": null,
       "s": {
-       "lan": 44,
-       "buc": 50,
-       "spa": 48,
-       "dif": 39,
-       "sal": 38,
+       "lan": 46,
+       "buc": 42,
+       "spa": 40,
+       "dif": 43,
+       "sal": 41,
        "sca": 42,
-       "tuf": 41,
-       "vel": 38,
-       "vis": 45,
-       "res": 36,
-       "pre": 37,
-       "agi": 39
+       "tuf": 42,
+       "vel": 41,
+       "vis": 47,
+       "res": 42,
+       "pre": 45,
+       "agi": 41
       }
      },
      {
@@ -577,27 +577,27 @@
       }
      },
      {
-      "full": "Berger Torsten",
+      "full": "Benassi Pietro",
       "ovr": 59,
       "r": "H",
-      "age": 26,
+      "age": 16,
       "trait": null,
       "gen": false,
-      "cl": "Goldfingers",
+      "cl": "BFD NextGen",
       "pos": null,
       "s": {
-       "lan": 63,
-       "buc": 67,
+       "lan": 60,
+       "buc": 65,
        "spa": 64,
-       "dif": 51,
-       "sal": 50,
+       "dif": 54,
+       "sal": 52,
        "sca": 53,
-       "tuf": 53,
-       "vel": 53,
-       "vis": 64,
-       "res": 52,
+       "tuf": 58,
+       "vel": 57,
+       "vis": 62,
+       "res": 51,
        "pre": 55,
-       "agi": 49
+       "agi": 58
       }
      },
      {
@@ -1147,27 +1147,27 @@
       }
      },
      {
-      "full": "Croonen Louis",
+      "full": "Dieussaert Ties",
       "ovr": 61,
       "r": "C",
-      "age": 30,
+      "age": 26,
       "trait": "deep",
       "gen": false,
-      "cl": "XL Open 1",
+      "cl": "Diabolic Heaven Open 1",
       "pos": null,
       "s": {
-       "lan": 46,
-       "buc": 46,
-       "spa": 44,
-       "dif": 62,
+       "lan": 49,
+       "buc": 45,
+       "spa": 48,
+       "dif": 63,
        "sal": 63,
-       "sca": 62,
-       "tuf": 63,
-       "vel": 60,
-       "vis": 53,
-       "res": 58,
-       "pre": 58,
-       "agi": 57
+       "sca": 61,
+       "tuf": 59,
+       "vel": 63,
+       "vis": 51,
+       "res": 65,
+       "pre": 59,
+       "agi": 59
       }
      },
      {
@@ -1934,7 +1934,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -2046,7 +2046,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -2206,7 +2206,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -2466,7 +2466,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -2578,7 +2578,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -2738,7 +2738,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -2999,7 +2999,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -3111,7 +3111,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -3271,7 +3271,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -3532,7 +3532,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -3644,7 +3644,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -3804,7 +3804,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -4060,7 +4060,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -4172,7 +4172,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -4332,7 +4332,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -4621,7 +4621,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -4733,7 +4733,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -4893,7 +4893,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -5157,7 +5157,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -5269,7 +5269,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -5429,7 +5429,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -5694,7 +5694,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -5806,7 +5806,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -5966,7 +5966,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -6232,7 +6232,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -6344,7 +6344,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -6504,7 +6504,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -6770,7 +6770,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -6882,7 +6882,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -7042,7 +7042,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -7302,7 +7302,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -7414,7 +7414,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -7574,7 +7574,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -7834,7 +7834,7 @@
        0
       ],
       [
-       "Compiano Umberto Amedeo",
+       "Chinello Nicola",
        43,
        "H",
        0,
@@ -7946,7 +7946,7 @@
        0
       ],
       [
-       "Berger Torsten",
+       "Benassi Pietro",
        59,
        "H",
        0,
@@ -8106,7 +8106,7 @@
        0
       ],
       [
-       "Croonen Louis",
+       "Dieussaert Ties",
        61,
        "C",
        0,
@@ -8533,7 +8533,7 @@
      0
     ],
     [
-     "Compiano Umberto Amedeo",
+     "Chinello Nicola",
      43,
      "H",
      0,
@@ -8645,7 +8645,7 @@
      0
     ],
     [
-     "Berger Torsten",
+     "Benassi Pietro",
      59,
      "H",
      0,
@@ -8805,7 +8805,7 @@
      0
     ],
     [
-     "Croonen Louis",
+     "Dieussaert Ties",
      61,
      "C",
      0,
