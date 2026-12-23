@@ -5,7 +5,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
-- **Carriera: il mondo va avanti.** Ogni tanto si affaccia un giovane già forte, anche in Serie B e C: dopo vent'anni ci sono ancora fuoriclasse da battere. I campionati non li vince quasi sempre la stessa squadra. Le squadre straniere cambiano giocatori con gli anni e chi cambia lega a carriera avanzata non trova più una lega di anziani.
+- **Carriera: il mondo va avanti.** Ogni tanto si affaccia un giovane già forte, anche in Serie B e C e, più di rado, nel tuo vivaio. Non tutti sbocciano, ma dopo vent'anni ci sono ancora fuoriclasse da battere. I campionati non li vince quasi sempre la stessa squadra. Le squadre straniere cambiano giocatori con gli anni e chi cambia lega a carriera avanzata non trova più una lega di anziani.
 - **Carriera: soldi e scelte.** Se la cassa è piena e la squadra è ferma da due stagioni, la dirigenza chiede di più e una parte dei tifosi resta a casa finché non investi (a Facile la metà). Prima di assumere, comprare o rinnovare un avviso dice fra quante partite andresti in rosso.
 - **Carriera: avvisi della panchina più ordinati.** Chi vuole più spazio nella stessa giornata sta in un messaggio solo, con i nomi. Frasi più varie.
 - **Partite simulate più simili a quelle giocate.** Mete e assist si dividono fra Handler e Cutter come in campo. Chi è nettamente più forte (da 8 punti in su) vince più spesso.

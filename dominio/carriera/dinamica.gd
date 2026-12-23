@@ -54,6 +54,9 @@ static func season_start_dyn(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 						got.append("dal vivaio arriva %s (%d anni)" % [o.get("label") if o.get("label") else o.get("n"), o["age"]])
 	if not got.is_empty():
 		Notizie.alert_add(sv, "club", "Premi di mantenimento delle strutture: %s." % "; ".join(got))
+	var raro: Variant = TalentiMondo.tuo(sv, ctx)
+	if raro != null:
+		Notizie.alert_add(sv, "up", "Dal vivaio arriva un ragazzo speciale: %s (%d anni, Overall %d). Se gioca, può diventare un campione." % [Notizie.pname(raro), raro["age"], Overall.ovr(raro)], {"imp": true})
 	sv.d["facDays"] = {}
 	sv.d["facRnd"] = 0
 	ProgressioneClub.prog_season_start(sv)

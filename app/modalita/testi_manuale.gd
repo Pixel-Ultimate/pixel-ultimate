@@ -192,7 +192,7 @@ const LEGENDA_CARRIERA: Dictionary = {
 		{"x": "<b>★ nei Rinnovi</b>: conviene rinnovare. <b>▲ e ▼</b> nel Mercato: quanto il giocatore è meglio o peggio del più debole della tua rosa nello stesso ruolo."},
 	],
 }
-const GUIDA_MONDO: Dictionary = {"x": "<b>Il mondo va avanti</b>: ogni tanto si affaccia un giovane già forte, più spesso nelle serie alte ma a volte anche in quelle basse. Chi vince tanti titoli di fila rallenta e le rivali si rinforzano. Con gli anni cambiano giocatori anche le squadre straniere."}
+const GUIDA_MONDO: Dictionary = {"x": "<b>Il mondo va avanti</b>: ogni tanto si affaccia un giovane già forte, più spesso nelle serie alte ma a volte anche in quelle basse e, di rado, nel tuo vivaio. Non tutti mantengono le promesse. Chi vince tanti titoli di fila rallenta e le rivali si rinforzano. Con gli anni cambiano giocatori anche le squadre straniere."}
 const GUIDA_SOLDI: Dictionary = {"x": "<b>Soldi fermi</b>: con molti crediti in cassa e la squadra ferma da due stagioni, la dirigenza alza l’obiettivo e una parte dei tifosi resta a casa finché non investi. Quando assumi, compri o rinnovi, un avviso dice se a questo ritmo la cassa andrà in rosso."}
 const GUIDA_MIXED: Dictionary = {
 	"x": "<b>Mixed</b>: la terza divisione, accanto a maschile e femminile. Italia Mixed ha Serie A e B (30 club); USA Mixed gioca nel formato USA (48 club, Conference e Nationals). I club Mixed giocano solo tra loro. In campo vanno 4 giocatori di un genere e 3 dell'altro, a turni, e si cambia solo con lo stesso genere. Le rose hanno almeno 7 giocatori e 7 giocatrici.",

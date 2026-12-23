@@ -156,8 +156,9 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		var starters: Array = top.slice(0, 9)
 		for o in ro:
 			var parts: Dictionary = ctx.scala_xp(Progressione.sim_parts(ctx.rng, o, 1.0 if Js.indice(starters, o) >= 0 else 0.4))
+			var estate: float = 14.0 * TalentiMondo.crescita(o)
 			for k in parts:
-				parts[k] *= 14.0
+				parts[k] *= estate
 			Progressione.grow_by(ctx.rng, o, parts, Progressione.XP_ROLE[Overall.pos_of(o)])
 		var out: int = 0
 		var pw: float = Potenza.roster_level(ro)

@@ -37,8 +37,67 @@ func test_i_talenti_continuano_ad_arrivare() -> void:
 					fuori += int(int(o["age"]) > 21 or Progressione.pot_x(o) < Overall.ovr_x(o) + 3.0)
 		if anno == 11:
 			ok("dopo 12 stagioni restano fuoriclasse da 90 in su", tanti >= 2, str(tanti))
-	ok("i talenti continuano ad arrivare, senza invadere il campionato", forti.size() >= 2 and forti.size() <= 24, str(forti.size()))
+	ok("i talenti continuano ad arrivare, ma restano rari", forti.size() >= 1 and forti.size() <= 14, str(forti.size()))
 	uguale("sono giovani e con margine", 0, fuori)
+
+
+## Mai un appuntamento fisso: in tante estati ce ne sono di vuote e di buone, e un club che ha gia' il suo talento non ne riceve un altro.
+func test_annate_buone_e_magre() -> void:
+	var c: Array = _carriera("BFD Redbulls", 21)
+	var sv: StatoCarriera = c[0]
+	var vuote: int = 0
+	var in_a: int = 0
+	var doppi: int = 0
+	for anno in 60:
+		sv.d["season"] = sv.season + 1
+		var nuovi: Array = TalentiMondo.estate(sv, c[1])
+		vuote += int(nuovi.is_empty())
+		in_a += nuovi.filter(func(t: Dictionary) -> bool: return t["fascia"] == 0).size()
+		for club in sv.d["rost"]:
+			var suoi: Array = (sv.d["rost"][club] as Array).filter(func(o: Dictionary) -> bool: return o.has("fen"))
+			doppi += int(suoi.size() > 1)
+			for o: Dictionary in suoi:
+				if sv.season - int(o["fen"]) >= 6:
+					o.erase("fen")   # qui nessuno invecchia: dopo sei stagioni il posto torna libero
+	ok("piu' della meta' delle estati non porta nessuno", vuote > 30, str(vuote))
+	ok("in Serie A al massimo uno ogni due estati, in media", in_a >= 4 and in_a <= 30, str(in_a))
+	uguale("mai due nello stesso club", 0, doppi)
+
+
+## Chi ha il marchio cresce di piu' d'estate, ma non tutti allo stesso modo; gli altri come prima.
+func test_non_tutti_sbocciano() -> void:
+	var v: Array = range(40).map(func(i: int) -> float: return TalentiMondo.crescita({"full": "Prova %d" % i, "age": 20, "fen": 2}))
+	ok("alcuni poco, altri molto", v.min() < 1.6 and v.max() > 3.4 and v.min() >= 1.0, "%.2f-%.2f" % [v.min(), v.max()])
+	vicino("da grandi crescono come tutti", 1.0, TalentiMondo.crescita({"full": "Prova 1", "age": 27, "fen": 2}))
+	vicino("chi non ha il marchio non cambia", 1.0, TalentiMondo.crescita({"full": "Prova 1", "age": 20}))
+
+
+func test_di_rado_il_talento_e_tuo() -> void:
+	var c: Array = _carriera("BFD Redbulls", 9)
+	var sv: StatoCarriera = c[0]
+	var p: float = TalentiMondo.probabilita_tua(sv)
+	ok("raro", p > 0.0 and p <= 0.09, str(p))
+	sv.d["fac"]["viv"] = Economia.FAC_MAX
+	ok("il vivaio aiuta un po'", TalentiMondo.probabilita_tua(sv) > p and TalentiMondo.probabilita_tua(sv) <= 0.11, str(TalentiMondo.probabilita_tua(sv)))
+	var arrivato: Variant = null
+	var stagioni: int = 0
+	var prima: int = sv.squad.size()
+	while arrivato == null and stagioni < 400:
+		stagioni += 1
+		arrivato = TalentiMondo.tuo(sv, c[1])
+	ok("prima o poi arriva", arrivato != null, str(stagioni))
+	uguale("entra in rosa", prima + 1, sv.squad.size())
+	ok("giovane, forte, con margine", int(arrivato["age"]) <= 21 and Overall.ovr_x(arrivato) <= TalentiMondo.TUO_MAX + 2.0 and Progressione.pot_x(arrivato) > Overall.ovr_x(arrivato) + 3.0, "%.1f" % Overall.ovr_x(arrivato))
+	for i in 60:
+		uguale("finche' e' giovane non ne arriva un altro", null, TalentiMondo.tuo(sv, c[1]))
+	for q: Dictionary in sv.squad:
+		q.erase("fen")
+		for k: String in Overall.KEYS:
+			q["s"][k] = 95
+	ok("con tanti campioni in rosa e' ancora piu' raro", TalentiMondo.probabilita_tua(sv) < p, str(TalentiMondo.probabilita_tua(sv)))
+	RegolePwa.solo_pwa = true
+	uguale("con le regole della PWA mai", null, TalentiMondo.tuo(sv, c[1]))
+	RegolePwa.solo_pwa = false
 
 
 func test_i_talenti_possono_nascere_anche_in_b_e_c() -> void:
