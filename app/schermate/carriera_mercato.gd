@@ -128,7 +128,7 @@ func _mostra() -> void:
 	if visibili.is_empty():
 		var vuoto: String = "Nessun giocatore in questa categoria: il mercato si rinnova ogni 5 giornate."
 		if solo_possibili:
-			vuoto = "Nessun acquisto disponibile con questi filtri. Prova un’altra categoria o togli «Solo chi posso prendere»."
+			vuoto = "Nessun acquisto disponibile con questi filtri. Prova un’altra categoria o togli «Solo disponibili»."
 		colonna.add_child(_riga_testo(vuoto, 16, TemaPixel.MUTE))
 
 

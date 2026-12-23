@@ -119,7 +119,7 @@ static func righe_classifica(sv: StatoCarriera, ctx: ContestoCarriera) -> Array:
 		var posti: String = ""
 		if li < (F["lv"] as Array).size():
 			var lv: Dictionary = F["lv"][li]
-			posti = "%d°-%d°" % [int(lv["base"]), int(lv["base"]) + (lv["T"] as Array).size() - 1]
+			posti = "%s-%s" % [Traduttore.posto(int(lv["base"])), Traduttore.posto(int(lv["base"]) + (lv["T"] as Array).size() - 1)]
 		return [[StagioneLega.label(sv), "", true], ["Posti in palio", posti, false]]
 	if sv.event == "camp":
 		var ord: Array = Calendario.ranking(sv.d["tab"], sv.d["mem"][sv.sr])

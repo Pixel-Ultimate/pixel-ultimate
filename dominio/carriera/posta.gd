@@ -48,15 +48,20 @@ static func urgenti(sv: StatoCarriera) -> int:
 
 
 ## PWA: alShort(a). Il titolo corto: la frase senza parentesi, fino ai due punti o al primo punto.
-static func al_short(a: Dictionary) -> String:
+## Nelle altre lingue si accorcia la frase gia' tradotta: il dizionario conosce quella intera, non il pezzo che resta. `italiano` da' il titolo com'e' scritto nel codice, per riconoscerlo.
+static func al_short(a: Dictionary, italiano: bool = false) -> String:
 	var t: String = str(a.get("txt", ""))
-	t = RegEx.create_from_string("\\s*\\([^)]*\\)").sub(t, "", true)
+	var tradotto: bool = Traduttore.lingua != "it" and not italiano
+	if tradotto:
+		t = Traduttore.tr_testo(t)
+	t = RegEx.create_from_string("[\\s\\x{00A0}]*\\([^)]*\\)").sub(t, "", true)
 	t = RegEx.create_from_string("\\s+").sub(t, " ", true).strip_edges()
 	if a.get("k") == "mkt":
-		t = RegEx.create_from_string("\\s*I colpi più grandi:\\s*$").sub(t, "")
+		t = RegEx.create_from_string("(?<=\\.)\\s[^.]*:$" if tradotto else "\\s*I colpi più grandi:\\s*$").sub(t, "")
 		t = RegEx.create_from_string("\\.$").sub(t, "")
 	else:
-		var m: RegExMatch = RegEx.create_from_string("[:.](\\s|$)").search(t)
+		# in tedesco «3. Platz» non e' la fine della frase
+		var m: RegExMatch = RegEx.create_from_string("\\s?:(\\s|$)|\\.$|(?<![0-9])\\.\\s" if tradotto else "[:.](\\s|$)").search(t)
 		if m != null and m.get_start() > 0:
 			t = t.left(m.get_start())
 	if t.length() > 72:

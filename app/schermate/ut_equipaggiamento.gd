@@ -35,7 +35,7 @@ func _mostra() -> void:
 	var parti: Array = []
 	for k in Overall.SHOW:
 		if b.has(k):
-			parti.append("%s +%d" % [Overall.LBL[k], int(b[k])])
+			parti.append("%s +%d" % [Traduttore.tr_testo(Overall.LBL[k]), int(b[k])])
 	var info: Label = TemaPixel.etichetta("Bonus a tutta la squadra: %s · %s %d" % [" · ".join(parti) if not parti.is_empty() else "nessun accessorio: li trovi nei pacchetti equipaggiamento", TraduzioneGioco.MONETA, int(ut["coins"])], 15, TemaPixel.MUTE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	corpo.add_child(info)

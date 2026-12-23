@@ -389,10 +389,11 @@ func _riga(sv: StatoCarriera, g: Array, formato_esteso: bool = false) -> Control
 	else:
 		if altro:
 			riga.remove_child(targa)
-			if titolo.ends_with(" comincia a pensare al ritiro"):
-				titolo = titolo.trim_suffix(" comincia a pensare al ritiro") + " · " + Traduttore.tr_testo("Possibile ritiro")
-			if a.get("act") == "trade" and titolo.ends_with(" propone uno scambio"):
-				titolo = titolo.trim_suffix(" propone uno scambio") + " · " + Traduttore.tr_testo("Proposta di scambio")
+			var corto: String = Posta.al_short(a, true) if g.size() == 1 else ""
+			if corto.ends_with(" comincia a pensare al ritiro"):
+				titolo = corto.trim_suffix(" comincia a pensare al ritiro") + " · " + Traduttore.tr_testo("Possibile ritiro")
+			if a.get("act") == "trade" and corto.ends_with(" propone uno scambio"):
+				titolo = corto.trim_suffix(" propone uno scambio") + " · " + Traduttore.tr_testo("Proposta di scambio")
 		col.add_child(_titolo_riga(g, _testo_obiettivi(titolo), nuovo, targa if altro else null, aperto))
 	if aperto:
 		for x in g:

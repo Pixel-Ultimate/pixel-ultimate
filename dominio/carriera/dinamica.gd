@@ -41,7 +41,7 @@ static func season_start_dyn(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 			if k == "camp":
 				var c: int = GiocatoriGenerati.boost_young(sv, ctx, 23, 2 if full else 1)
 				if c != 0:
-					got.append("ritiro estivo (%d giovani migliorati, %s)" % [c, pc])
+					got.append(("ritiro estivo (%d giovane migliorato, %s)" if c == 1 and not RegolePwa.solo_pwa else "ritiro estivo (%d giovani migliorati, %s)") % [c, pc])   # nella PWA «1 giovani migliorati»
 				sv.d["fisShield"] = 2 if full else 1
 				got.append("prevenzione degli infortuni (%d %s)" % [sv.d["fisShield"], "infortuni dimezzati" if full else "infortunio dimezzato"])
 			elif k == "viv":

@@ -245,7 +245,7 @@ func test_paragrafi_con_grassetti_tradotti() -> void:
 func test_consigli_e_monete_nelle_tre_lingue() -> void:
 	var prima: String = Traduttore.lingua
 	var tutorial: SchermataTutorial = SchermataTutorial.new()
-	for codice in ["en", "fr", "de"]:
+	for codice in ServizioLingua.COLONNE:
 		ServizioLingua.applica(codice)
 		var errori: Array[String] = []
 		for voce in TestiManuale.lezioni():

@@ -205,6 +205,18 @@ static func titolo(testo: String, dimensione: int = 18) -> Label:
 	return l
 
 
+## Il titolo in cima a un riquadro che scorre: l'accento di una maiuscola («DÉFAITE», «TÁCTICAS») esce dalla riga e verrebbe tagliato, quindi gli si lascia lo spazio sopra.
+static func titolo_in_cima(testo: String, dimensione: int) -> Label:
+	var l: Label = titolo(testo, dimensione)
+	for c in Traduttore.tr_testo(testo).to_upper():
+		if c.unicode_at(0) >= 0xC0 and c.unicode_at(0) <= 0xDD:
+			var sopra: StyleBoxEmpty = StyleBoxEmpty.new()
+			sopra.content_margin_top = ceilf(dimensione * 0.3)
+			l.add_theme_stylebox_override("normal", sopra)
+			break
+	return l
+
+
 ## Un pannello (come .panel della PWA): fondo, bordo chiaro, contorno scuro e ombra.
 ## Lo spazio che il riquadro di pannello() aggiunge in larghezza intorno al contenuto (bordo e margini interni).
 static func pannello_cornice() -> float:

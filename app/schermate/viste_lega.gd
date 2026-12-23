@@ -247,7 +247,7 @@ static func _notizia(x: Dictionary) -> Control:
 	categoria.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	categoria.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	testa.add_child(categoria)
-	testa.add_child(TemaPixel.etichetta("S%d · %s %d" % [int(x["s"]), Traduttore.sigla("G"), int(x["r"])], 14, TemaPixel.MUTE))
+	testa.add_child(TemaPixel.etichetta("%s%d · %s %d" % [Traduttore.sigla_stagione(), int(x["s"]), Traduttore.sigla("G"), int(x["r"])], 14, TemaPixel.MUTE))
 	var nota: Label = RapportoGiocatore.riga(testo, TemaPixel.INK, 17)
 	nota.add_theme_constant_override("line_spacing", -3)
 	corpo.add_child(nota)
@@ -269,7 +269,7 @@ static func _ultima_giornata(sv: StatoCarriera, col: VBoxContainer, partite: Arr
 static func _tabella_italia(sv: StatoCarriera, serie: String, tab: Dictionary) -> Control:
 	var nomi: Array = sv.d["mem"][serie]
 	var ord: Array = Calendario.ranking(tab, nomi)
-	var g: TabellaClassifica = TabellaClassifica.new(["Squadra e forza", Traduttore.sigla("G"), Traduttore.sigla("V"), Traduttore.sigla("S"), "Diff", "Pt"])
+	var g: TabellaClassifica = TabellaClassifica.new(["Squadra e forza", Traduttore.sigla_giocate(), Traduttore.sigla("V"), Traduttore.sigla("S"), "Diff", "Pt"])
 	for i in ord.size():
 		var n: String = ord[i]
 		var t: Dictionary = tab[n]
@@ -388,7 +388,7 @@ static func formato_txt(lk: String, tr: Dictionary) -> String:
 		if not voci.has(v):
 			voci.append(v)
 	var comps: int = int(tr.get("comps", 1))
-	var e: String = str({"en": "and", "fr": "et", "de": "und"}.get(Traduttore.lingua, "e"))
+	var e: String = str({"en": "and", "fr": "et", "de": "und", "es": "y"}.get(Traduttore.lingua, "e"))
 	return (Traduttore.tr_testo("%d competizioni" % comps) + ", " if comps > 1 else "") + testo + (("; " + (" %s " % e).join(voci)) if not fin.is_empty() else "")
 
 
@@ -516,7 +516,7 @@ static func fasi_finali(sv: StatoCarriera) -> Control:
 		if Js.vero(lv.get("order")):
 			var posti: Array = []
 			for i in (lv["order"] as Array).size():
-				posti.append("%d° %s" % [base + i, lv["order"][i]])
+				posti.append("%s %s" % [Traduttore.posto(base + i), lv["order"][i]])
 			VisteTorneo.nota(col, "Classifica: " + " · ".join(posti))
 	return col
 

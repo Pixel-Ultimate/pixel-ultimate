@@ -227,6 +227,8 @@ static func end_season(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 	var de: String = FormatiLeghe.def(lk)["de"]
 	if tit:
 		short = "Siete %s %s!" % ["campionesse" if FormatiLeghe.donne(lk) else "campioni", de]
+		if not RegolePwa.solo_pwa and lk in ["IW", "IM"]:   # nella PWA «Siete campionesse italiano femminile!»
+			short = "Siete campionesse d’Italia!" if lk == "IW" else "Siete campioni d’Italia Mixed!"
 	elif ni < ci_:
 		short = "Promossi in %s!" % tiers[ni]["name"]
 	elif ni > ci_:

@@ -116,7 +116,7 @@ func _scegli_lingua(imp: Node) -> void:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	pan.add_child(v)
-	var t: Label = TemaPixel.etichetta("Lingua · Language · Langue · Sprache", 18, TemaPixel.ACCENT)
+	var t: Label = TemaPixel.etichetta("Lingua · Language · Langue · Sprache · Idioma", 18, TemaPixel.ACCENT)
 	t.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	v.add_child(t)
 	for i in Traduttore.LINGUE.size():

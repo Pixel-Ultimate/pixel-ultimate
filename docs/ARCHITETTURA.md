@@ -27,7 +27,7 @@ interfaccia/  →  app/  →  servizi/  →  dominio/  →  motore/  →  nucleo
 | `nucleo/` | `Rng` (mulberry32), `Js` (aritmetica a 32 bit, `arrotonda`, `hash_str`, ordinamento stabile), **`MathJs` (matematica di V8 bit per bit: tutto il motore la usa)**; poi `Orologio` (ora italiana) | nessuna dipendenza |
 | `motore/` | simulazione della partita e formule di gioco (porting di `10-sim/`) | logica pura (`RefCounted`/classi statiche). **Vietati**: `Node`, `SceneTree`, `Input`, `OS`, `FileAccess`, `Time`, autoload. Parla fuori solo con `GanciPartita` |
 | `dominio/` | carriera, campionati, economia, mercato, staff, Ultimate Team (logica), torneo, allenamento | logica pura come `motore/`; riceve contesto, dati e `Rng` |
-| `dati/` | JSON generati in `json/`, traduzioni specifiche dell’app in `lingue/app.json`, caricamento in `Dati.gd` | sola lettura in esecuzione. Il dizionario dell’app si aggiorna a mano |
+| `dati/` | JSON generati in `json/`, traduzioni in `lingue/` (`app.json` per le scritte dell’app; `en`, `fr`, `de.json` per le correzioni ai dizionari della PWA; `es.json` per tutto lo spagnolo), caricamento in `Dati.gd` | sola lettura in esecuzione. I file di `lingue/` si aggiornano a mano |
 | `servizi/` | salvataggi, impostazioni, lingua e testi, audio, online, statistiche anonime, piattaforma, calcoli pronti dalla build (`servizi/calcoli/`) | autoload con I/O; nessuna logica di gioco |
 | `grafica/` | pittore, schermo a pixel, campo, tribune, omini, scene laterali, esultanze, replay, effetti | legge lo stato del motore |
 | `interfaccia/` | tema, componenti, schermate, finestre, HUD | chiama `app/` e `dominio/` dai metodi pubblici |

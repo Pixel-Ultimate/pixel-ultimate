@@ -22,7 +22,7 @@ static func costruisci(p: PannelliPartita, da_timeout: bool, carriera: bool, pri
 	var col: VBoxContainer = p._apri("", "", largo)
 	var testa: HBoxContainer = HBoxContainer.new()
 	testa.add_theme_constant_override("separation", 14)
-	testa.add_child(TemaPixel.titolo("Schemi", 20))
+	testa.add_child(TemaPixel.titolo_in_cima("Schemi", 20))
 	var punti: Label = TemaPixel.etichetta(p._punteggio(), 12, Color.WHITE, true)
 	punti.uppercase = true
 	punti.autowrap_mode = TextServer.AUTOWRAP_OFF

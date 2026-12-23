@@ -17,6 +17,8 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	# Le durate vere sono in Durata.METE (5, 7, 9): tests/unita/test_tutorial_durate.gd controlla che il manuale non ne citi altre.
 	"Vince chi arriva per primo a 7 mete (11 o 15 nelle partite più lunghe).":
 		"Vince chi arriva per primo a 7 mete (5 o 9 nelle partite più brevi o più lunghe).",
+	"<b>Intervallo</b>: alla 4ª meta (6ª su 11, 8ª su 15). Chi aveva iniziato in difesa riprende in attacco.":
+		"<b>Intervallo</b>: alla 4ª meta (3ª a 5, 5ª a 9). Chi aveva iniziato in difesa riprende in attacco.",
 	"<b>Durata</b>: Arcade 7 mete, Competitiva 11, Lunga 15. <b>Difficoltà</b>: da Facile a Estrema.":
 		"<b>Durata</b>: 5, 7 o 9 mete (di solito 7). <b>Difficoltà</b>: da Facile a Estrema.",
 	"Dopo ogni meta si cambia campo e chi ha segnato tira il pull. Vince chi arriva per primo a 7 mete (11 o 15 nelle partite più lunghe).":
@@ -61,6 +63,24 @@ const PARAGRAFI_NUOVI: Dictionary = {
 		"<b>Difesa manuale</b> attiva di serie. In Eventi e Ultimate Team è obbligatoria.",
 	"Difendere: automatica o manuale":
 		"Difesa manuale e saltata",
+	# Nell'app la casella del Mercato si chiama «Solo disponibili» e i Suggerimenti stanno in «Generali».
+	"Si rinnova ogni 5 giornate: <b>15 giocatori</b> di livello vicino al tuo (giovani, svincolati, in vendita da altre squadre e, con la stella, internazionali veri). «Solo chi posso prendere» nasconde chi costa troppo o non ha posto in rosa.":
+		"Si rinnova ogni 5 giornate: <b>15 giocatori</b> di livello vicino al tuo (giovani, svincolati, in vendita da altre squadre e, con la stella, internazionali veri). «Solo disponibili» nasconde chi costa troppo o non ha posto in rosa.",
+	"Alla prima visita di ogni sezione un fumetto la spiega (si spegne da Impostazioni › Partita › Suggerimenti).":
+		"Alla prima visita di ogni sezione un fumetto la spiega (si spegne da Impostazioni › Generali › Suggerimenti).",
+	"«Solo chi posso prendere» nasconde chi costa troppo, chiede più reputazione o non ha posto in rosa; «Ordina per» cambia l’ordine.":
+		"«Solo disponibili» nasconde chi costa troppo, chiede più reputazione o non ha posto in rosa; «Ordina per» cambia l’ordine.",
+	# Queste righe parlavano del gioco nel browser (rotazione, schermo intero, «Aggiungi a Home»): nell’app non ci sono.
+	"Sul telefono si gioca in orizzontale: se lo tieni in verticale il gioco si gira da solo.":
+		"Il gioco resta sempre in orizzontale: puoi girare il telefono da un lato o dall’altro.",
+	"<b>Telefono e schermo</b>: il campo si gioca in orizzontale; in verticale il gioco si gira da solo (si spegne da Impostazioni › Schermo e audio). Per averlo come app: iPhone, Safari › Condividi › Aggiungi a Home; Android, menu › Aggiungi a schermata Home.":
+		"<b>Telefono e schermo</b>: si gioca sempre in orizzontale. Se giri il telefono dall’altro lato, l’immagine si raddrizza da sola.",
+	"<b>Dimensione dell’interfaccia</b>: menu e pulsanti si adattano allo schermo. In Impostazioni › Schermo e audio scegli la dimensione (da «Più piccola» a «Molto più grande») e, a parte, quella dei pulsanti di gioco.":
+		"<b>Dimensione dell’interfaccia</b>: menu e pulsanti si adattano allo schermo. In Impostazioni › Schermo e audio scegli la dimensione (da «Più piccola» a «Molto più grande»). Quella dei pulsanti di gioco si sceglie in Impostazioni › Comandi.",
+	"<i>Schermo e audio</i>: interfaccia, colonna della carriera, audio, rotazione, schermo intero.":
+		"<i>Schermo e audio</i>: fluidità, dettaglio di pioggia e neve, interfaccia, colonna della carriera, musica, effetti sonori, movimento e vibrazione.",
+	"<b>Pausa e sospensione</b>: il tasto «II» in alto a destra ferma la partita (si ferma da sola se cambi app). Da lì regoli audio, salti e tuffi, difesa e schermo intero, apri la guida o abbandoni.":
+		"<b>Pausa e sospensione</b>: il tasto «II» in alto a destra ferma la partita (si ferma da sola se cambi app). Da lì regoli musica, effetti sonori, salti e tuffi e difesa, apri le impostazioni o la guida, oppure abbandoni.",
 	"I Primi passi si aprono nella tua prima partita. Puoi fare le prove al tuo ritmo.":
 		"Apri la <b>Guida passo passo</b> in alto nella Guida per leggere le lezioni.",
 	"<b>Touch e mouse</b>: per lanciare trascina il dito all’indietro e rilascia; per chiamare un compagno toccalo; in difesa usa i pulsanti rossi in basso.":
@@ -125,7 +145,7 @@ const PARAGRAFI_NUOVI: Dictionary = {
 	"<i>Partita</i>: lingua (Italiano, English, Français o Deutsch), difesa, meteo, salti e tuffi, suggerimenti.":
 		"<i>Partita</i>: difesa, meteo, salti e tuffi.",
 	"<i>Avanzate</i>: diagnostica.":
-		"<i>Generali</i>: lingua (Italiano, English, Français o Deutsch), suggerimenti e statistiche facoltative.",
+		"<i>Generali</i>: lingua (Italiano, English, Français, Deutsch o Español), suggerimenti e statistiche facoltative.",
 	"Puoi passare a «Difesa: manuale» o «Difesa: saltata» da Impostazioni, Opzioni o Pausa.":
 		"Puoi passare a «Difesa: manuale» o «Difesa: saltata» da Impostazioni o dalla Pausa.",
 	"<b>Durata e intervallo</b>: Arcade (7 mete), Competitiva (11) o Lunga (15), a scelta nelle Opzioni della carriera, nella partita veloce e nel torneo; in Ultimate Team sempre 7. L’esperienza di una partita è la stessa qualunque sia la durata. Alla 4ª meta (la 6ª su 11, l’8ª su 15) c’è l’<b>intervallo</b>: si recupera pochissima energia e chi aveva iniziato in difesa riprende in attacco.":
@@ -289,7 +309,7 @@ const MONETA_HTML: String = '<span class="cr"><i class="coin" role="img" aria-la
 static func bbcode(html: String) -> String:
 	var t: String = html.replace("[", "[lb]")
 	if t.contains('class="coin"'):
-		for nome in ["Moneta", "Coin", "Pièce", "Münze"]:
+		for nome in ["Moneta", "Coin", "Pièce", "Münze", "Moneda"]:
 			t = t.replace(MONETA_HTML.replace("Moneta", nome), TraduzioneGioco.MONETA)
 	t = t.replace("<b>", "[b]").replace("</b>", "[/b]")
 	t = t.replace("<i>", "[i]").replace("</i>", "[/i]")

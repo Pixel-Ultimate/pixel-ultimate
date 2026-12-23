@@ -146,7 +146,7 @@ func test_lingue_mobile() -> void:
 		var mancanti: Array = []
 		for k in app[tipo]:
 			var v: Array = app[tipo][k]
-			if v.size() != 3 or v.any(func(t: String) -> bool: return t.strip_edges().is_empty()):
+			if v.size() != ServizioLingua.COLONNE.size() or v.any(func(t: String) -> bool: return t.strip_edges().is_empty()):
 				mancanti.append(k)
 		ok("traduzioni complete " + tipo, mancanti.is_empty(), str(mancanti))
 	for lingua in ServizioLingua.COLONNE:
@@ -183,7 +183,7 @@ func test_interruttori_su_telefono_piccolo() -> void:
 	var lingua: String = Traduttore.lingua
 	var scheda: String = SchermataImpostazioni.scheda
 	Layout.forzati = {"left": 48, "right": 48, "top": 0, "bottom": 20}
-	for codice in ["it", "de"]:
+	for codice in ["it", "de", "es"]:
 		ServizioLingua.applica(codice)
 		for caso in [["gen", "statistiche"], ["game", "stacchi"]]:
 			var vp := SubViewport.new()
@@ -249,7 +249,7 @@ func test_tastiera_su_schermi_stretti() -> void:
 	var scheda: String = SchermataImpostazioni.scheda
 	SchermataImpostazioni.scheda = "ctl"
 	SchermataImpostazioni.prova_fisici = 1
-	for codice in ["it", "fr", "de"]:
+	for codice in ["it", "fr", "de", "es"]:
 		ServizioLingua.applica(codice)
 		for misura in [Vector2i(667, 375), Vector2i(844, 390)]:
 			var vp := SubViewport.new()

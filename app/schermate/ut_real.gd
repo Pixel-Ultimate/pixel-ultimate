@@ -116,7 +116,9 @@ func _mostra() -> void:
 			_vai("eroi", "fulmine", "Eroi", "Collezione e abilità", "res://app/schermate/ut_eroi.tscn")
 		var n_acc: int = _accessori(ut)
 		_vai("equipaggiamento", "maglia", "Equipaggiamento", ("%d accessori" % n_acc) if n_acc > 0 else "Accessori", "res://app/schermate/ut_equipaggiamento.tscn")
-	var cl: SchedaScelta = _vai("classifica", "coppa", "Classifica", "I migliori giocatori online", "res://app/schermate/ut_classifica.tscn")
+	# in inglese e in tedesco «Classifica» da sola è la tabella del campionato: qui serve la parola della classifica online
+	var voce: String = "Classifica online" if Traduttore.lingua in ["en", "de"] else "Classifica"
+	var cl: SchedaScelta = _vai("classifica", "coppa", voce, "I migliori giocatori online", "res://app/schermate/ut_classifica.tscn")
 	cl.disabled = spento or rete_ko
 	if not p.is_empty() and not onl.hm and not spento:
 		var obiettivi: SchedaScelta = _tasto("obiettivi", "coppa", "Obiettivi", "Premi in gettoni", false)

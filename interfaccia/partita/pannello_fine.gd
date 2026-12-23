@@ -20,11 +20,11 @@ static func costruisci(p: PannelliPartita) -> void:
 		return
 	var largo: float = minf(520.0, p.get_viewport_rect().size.x - 28.0)
 	var col: VBoxContainer = p._apri("", "", largo)
-	var t: Label = TemaPixel.titolo(titolo, 20)
+	var t: Label = TemaPixel.titolo_in_cima(titolo, 20)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(t)
-	var mio: String = str(g.my_name) if Js.vero(g.my_name) else "Blu"
-	var loro: String = str(g.opp_name) if Js.vero(g.opp_name) else "Rossi"
+	var mio: String = str(g.my_name) if Js.vero(g.my_name) else Traduttore.tr_testo("Blu")
+	var loro: String = str(g.opp_name) if Js.vero(g.opp_name) else Traduttore.tr_testo("Rossi")
 	col.add_child(_tabellone(mio, loro, int(g.score[0]), int(g.score[1])))
 	var cont: Button = TemaPixel.pulsante("Continua", "go")
 	cont.pressed.connect(p.esci_dalla_partita.emit)
@@ -39,7 +39,7 @@ static func costruisci(p: PannelliPartita) -> void:
 		col.add_child(_statistiche(g, mio, loro))
 	_dettagli(p, col, g, migliori)
 	if fin.get("hurt") is Array and not (fin["hurt"] as Array).is_empty():
-		col.add_child(_testo("Infortuni: " + ", ".join((fin["hurt"] as Array).map(func(h: Dictionary) -> String: return "%s (%d %s di stop)" % [h["name"], h["inj"], "partite" if h["inj"] > 1 else "partita"])) + ".", 18, TemaPixel.BAD))
+		col.add_child(_testo(_infortuni(fin["hurt"]), 18, TemaPixel.BAD))
 
 
 
@@ -49,7 +49,7 @@ static func _carriera(p: PannelliPartita, g: StatoPartita, fin: Dictionary, tito
 	col.add_theme_constant_override("separation", 5)
 	var testa := HBoxContainer.new()
 	col.add_child(testa)
-	var esito := TemaPixel.titolo(titolo, 16)
+	var esito := TemaPixel.titolo_in_cima(titolo, 16)
 	esito.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	esito.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	testa.add_child(esito)
@@ -99,7 +99,13 @@ static func _carriera(p: PannelliPartita, g: StatoPartita, fin: Dictionary, tito
 	_dettagli(p, pagine[1], g, migliori, pagine[2])
 	_crescita(pagine[2], fin)
 	if fin.get("hurt") is Array and not fin["hurt"].is_empty():
-		pagine[2].add_child(_testo("Infortuni: " + ", ".join(fin["hurt"].map(func(h: Dictionary) -> String: return "%s (%d %s di stop)" % [h["name"], h["inj"], "partite" if h["inj"] > 1 else "partita"])) + ".", 18, TemaPixel.BAD))
+		pagine[2].add_child(_testo(_infortuni(fin["hurt"]), 18, TemaPixel.BAD))
+
+
+## «Infortuni: Rossi (2 partite di stop), Bianchi (1 partita di stop).» Ogni nome si traduce da solo: in una frase sola il secondo resterebbe in italiano.
+static func _infortuni(feriti: Array) -> String:
+	return "Infortuni: " + ", ".join(feriti.map(func(h: Dictionary) -> String:
+		return Traduttore.tr_testo("%s (%d %s di stop)" % [h["name"], h["inj"], "partite" if h["inj"] > 1 else "partita"]))) + "."
 
 
 static func _testo(testo: String, misura: int, colore: Color) -> Label:
@@ -322,6 +328,6 @@ static func _crescita(col: VBoxContainer, fin: Dictionary) -> void:
 	for c in fin["grow"]:
 		if not per_giocatore.has(c["name"]):
 			per_giocatore[c["name"]] = []
-		per_giocatore[c["name"]].append("%s %d→%d" % [Overall.LBL.get(c["k"], c["k"]), int(c["from"]), int(c["to"])])
+		per_giocatore[c["name"]].append("%s %d→%d" % [Traduttore.tr_testo(Overall.LBL.get(c["k"], c["k"])), int(c["from"]), int(c["to"])])
 	for nome in per_giocatore:
 		col.add_child(_testo("%s: %s" % [nome, ", ".join(per_giocatore[nome])], 18, Color("#f4f4f4")))

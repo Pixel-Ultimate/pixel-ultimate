@@ -292,7 +292,7 @@ func _mostra_ut() -> void:
 	var w: Variant = registro.get(scelto)
 	var testo: String
 	if w is Dictionary:
-		var mesi: Array = (w.get("m", []) as Array).map(func(s: String) -> String: return ClassificaUt.uto_season_name(s))
+		var mesi: Array = (w.get("m", []) as Array).map(func(s: String) -> String: return Traduttore.tr_testo(ClassificaUt.uto_season_name(s)))
 		testo = ("Ottenuto %d volte: " % int(w["n"]) if int(w.get("n", 0)) > 1 else "Ottenuto a ") + ", ".join(mesi) + (" · " + str(w["t"]) if Js.vero(w.get("t")) else "")
 	else:
 		testo = "%s, con almeno %d partite nel mese." % [c["txt"], ClassificaUt.UTO_SEASON_G]

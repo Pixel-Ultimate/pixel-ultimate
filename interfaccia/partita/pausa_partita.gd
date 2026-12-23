@@ -49,8 +49,8 @@ static func _azioni(pannelli: PannelliPartita, dove: VBoxContainer) -> void:
 static func _tabellone(g: StatoPartita, dove: VBoxContainer) -> void:
 	if g.drill != null:
 		return
-	var mio: String = str(g.my_name) if Js.vero(g.my_name) else "Blu"
-	var loro: String = str(g.opp_name) if Js.vero(g.opp_name) else "Rossi"
+	var mio: String = str(g.my_name) if Js.vero(g.my_name) else Traduttore.tr_testo("Blu")
+	var loro: String = str(g.opp_name) if Js.vero(g.opp_name) else Traduttore.tr_testo("Rossi")
 	var riquadro: PanelContainer = PanelContainer.new()
 	riquadro.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#2b3d5c"), Color.BLACK, 2, Vector2(10, 4)))
 	dove.add_child(riquadro)
