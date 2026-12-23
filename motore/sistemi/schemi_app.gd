@@ -1,8 +1,8 @@
 class_name SchemiApp
 extends RefCounted
 ## Solo app: le tarature degli schemi che si staccano dalla PWA. Le tabelle di SchemiDati sono generate dal suo codice e restano com'erano (le usano le prove di parita').
-## T1 rendeva troppo: 60-67% di attacchi tenuti contro il 45-59% degli altri, e vinceva fino a due partite su tre a parita' di forza. Qui la difesa lo legge un po' meglio, soprattutto con
-## zona e aiuti che contro T1 erano quasi inutili; resta uno schema forte, da sbloccare con l'analista (docs/DIFFERENZE-NOTE.md).
+## T1 rendeva troppo: 65% di attacchi tenuti contro il 52% degli altri, e due vittorie su tre a parita' di forza. Qui la difesa ha un po' piu' vantaggio, soprattutto con zona e aiuti che
+## contro T1 erano quasi inutili: 60% di attacchi tenuti e di vittorie. Alzare ancora FIT non serve: misurato, non cambia nulla (docs/DIFFERENZE-NOTE.md).
 
 ## Come SCH_FIT: quanto la difesa e' favorita, da -1 a +1.
 const FIT: Dictionary = {"t1": {"man_out": 0.55, "man_in": 0.55, "zone": 0.15, "man_poach": 0.45}}

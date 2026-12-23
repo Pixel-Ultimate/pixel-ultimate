@@ -9,7 +9,7 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 - **Carriera: soldi e scelte.** Se la cassa è piena e la squadra è ferma da due stagioni, la dirigenza chiede di più e una parte dei tifosi resta a casa finché non investi (a Facile la metà). Prima di assumere, comprare o rinnovare un avviso dice fra quante partite andresti in rosso.
 - **Carriera: avvisi della panchina più ordinati.** Chi vuole più spazio nella stessa giornata sta in un messaggio solo, con i nomi. Frasi più varie.
 - **Partite simulate più simili a quelle giocate.** Mete e assist si dividono fra Handler e Cutter come in campo. Chi è nettamente più forte (da 8 punti in su) vince più spesso.
-- **T1 meno dominante.** Le difese lo leggono meglio e, se uno schema segna troppo, il computer cambia difesa.
+- **T1 un po' meno dominante.** Resta lo schema più forte, ma la difesa ha qualche arma in più e, se uno schema segna troppo, il computer cambia difesa.
 - **La forza di una squadra è la stessa ovunque.** Scelta della carriera, partita veloce, tornei e offerte usano tutti la rosa vera e la stessa formula.
 - **Tolto «Ripristina la copia precedente»** dalle Opzioni della carriera. Se un salvataggio si rovina, il gioco recupera ancora la copia da solo.
 - **Nomi dei minorenni sostituiti.** Le persone reali sotto i 18 anni hanno nome e cognome inventati; Overall, caratteristiche, età, ruolo e aspetto sono gli stessi. Vale anche per le carriere già iniziate.
