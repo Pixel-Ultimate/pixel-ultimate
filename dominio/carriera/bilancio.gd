@@ -96,6 +96,37 @@ static func budget_forecast(sv: StatoCarriera, ctx: ContestoCarriera) -> Diction
 	return out
 
 
+## Solo app: dopo quante partite la cassa va sotto zero se si va avanti cosi', con una spesa subito (`ora`) e una in piu' a ogni partita (`a_partita`).
+## -1 = non succede entro la prossima stagione; 0 = subito. Conta tutto cio' che il bilancio previsionale conosce, premi di fine stagione compresi.
+static func rosso_fra(sv: StatoCarriera, ctx: ContestoCarriera, ora: float, a_partita: float = 0.0) -> int:
+	var cassa: float = float(sv.cash) - ora
+	if cassa < 0.0:
+		return 0
+	var f: Dictionary = budget_forecast(sv, ctx)
+	var restano: int = int(f["left"])
+	if restano == 0:
+		return -1
+	var perdita: float = a_partita - float(f["inc"] - f["trv"] - f["wage"] - f["up"] - f["stf"]) / float(restano)
+	if perdita <= 0.0:
+		return -1
+	var n: int = int(floorf(cassa / perdita)) + 1
+	if n <= restano:
+		return n
+	cassa += float(f["prize"] + f["obj"]) - perdita * float(restano)   # la stagione dopo, allo stesso ritmo
+	n = int(floorf(cassa / perdita)) + 1
+	return restano + n if n <= restano + sv.int0("sgp") else -1
+
+
+## La frase da mostrare prima di firmare; vuota se i conti reggono.
+static func avviso_rosso(sv: StatoCarriera, ctx: ContestoCarriera, ora: float, a_partita: float = 0.0) -> String:
+	var n: int = rosso_fra(sv, ctx, ora, a_partita)
+	if n < 0:
+		return ""
+	if n == 0:
+		return "Attenzione: con questa spesa la cassa va subito in rosso."
+	return "Attenzione: a questo ritmo sei in rosso fra una partita." if n == 1 else "Attenzione: a questo ritmo sei in rosso fra %d partite." % n
+
+
 ## PWA: staffQuoteHTML(k,level,cost). Le righe della conferma di un contratto: [voce, crediti]. `level` -1: lo stipendio di oggi; per la rescissione level e cost sono 0.
 static func staff_quote(sv: StatoCarriera, ctx: ContestoCarriera, k: String, level: int, cost: int) -> Array:
 	var f: Dictionary = budget_forecast(sv, ctx)

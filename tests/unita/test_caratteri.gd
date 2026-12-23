@@ -6,7 +6,7 @@ extends Collaudo
 const CODICE: Array[String] = ["app", "interfaccia", "grafica", "servizi", "dominio", "motore", "nucleo"]
 const DATI: Array[String] = ["res://dati/lingue", "res://dati/json"]
 ## Le tabelle che tolgono gli accenti per confrontare i nomi: le loro lettere non si scrivono sullo schermo.
-const TABELLE: Dictionary = {"ovr.json": "nfd", "stemmi.json": "norm"}
+const TABELLE: Dictionary = {"ovr.json": "nfd", "stemmi.json": "norm", "identita.json": "semi"}
 
 
 func area() -> String:

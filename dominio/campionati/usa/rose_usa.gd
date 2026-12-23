@@ -185,7 +185,7 @@ static func us_roster(club: String, seed_str: String, opt: Dictionary, stagione:
 		real.append({"k": "r", "row": [r[0], r[1], ag[0], ro if ro != null else r[3], r[4]], "ex": ag[1], "ab": ab_p(f2) if f2 != null else null,
 				"fl": fl(float(eu_ctx(r[0], r[1], stagione)), float(GiocatoriVeri.us_award(r[0], r[1]))) if f2 != null else 0.0, "base": -1.0 + float(int(r[4]))})
 	for x in ff_extra(club):
-		var ag2: Array = GiocatoriVeri.us_age_of(x["sur"], x["nm"], 22 + Js.hash_str(str(x["f"][0])) % 12)
+		var ag2: Array = GiocatoriVeri.us_age_of(x["sur"], x["nm"], 22 + Js.hash_str(Identita.seme(str(x["f"][0]))) % 12)
 		var ro2: Variant = ff_role(x["f"])
 		real.append({"k": "r", "row": [x["sur"], x["nm"], ag2[0], ro2 if ro2 != null else "C", 0], "ex": ag2[1], "ab": ab_p(x["f"]),
 				"fl": fl(float(eu_ctx(x["sur"], x["nm"], stagione)), float(GiocatoriVeri.us_award(x["sur"], x["nm"]))), "base": 0.0})
@@ -246,7 +246,7 @@ static func us_roster(club: String, seed_str: String, opt: Dictionary, stagione:
 		for s in specs:
 			var sur2: String = s["row"][0]
 			var nm2: String = s["row"][1]
-			var rng: Rng = Rng.new(Js.hash_str(seed_str + "|" + club + "|" + (str(s["slotSeed"]) if Js.vero(s.get("slotSeed")) else sur2 + nm2)))
+			var rng: Rng = Rng.new(Js.hash_str(seed_str + "|" + club + "|" + (str(s["slotSeed"]) if Js.vero(s.get("slotSeed")) else Identita.seme(sur2 + nm2))))
 			var lvl: float = _livello(s, P, off)
 			if s["k"] == "s" or s["k"] == "sf":
 				var row: Array = (s["row"] as Array).duplicate() if s["k"] == "sf" else s["row"]

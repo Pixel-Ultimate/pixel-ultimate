@@ -76,6 +76,7 @@ I dati del profilo online restano finché non si chiede la cancellazione; nessun
 ## Minori
 
 Il gioco non è pensato per i minori di 13 anni (fasce consigliate 13+). Il nome della squadra è l'unico testo libero visibile ad altri: ha regole da accettare, filtro automatico, segnalazione e rimozione (#294, #295).
+**Rose dei campionati.** Le persone reali che nel 2026 hanno meno di 18 anni (330) compaiono con nome e cognome inventati; ruolo, età, caratteristiche e aspetto del personaggio non cambiano. `dati/json/identita.json` contiene solo impronte, mai i nomi. `node tools/dati/identita.js cerca` cerca nomi rimasti e i controlli statici lo eseguono sui dati a ogni verifica. I salvataggi vecchi si aggiornano da soli alla prima apertura. Restano fuori, e serve una decisione del proprietario: la cronologia Git (pubblica) e i file della PWA congelata in `legacy-pwa/`. Una squadra online già caricata mostra il cognome di prima finché il suo proprietario non si sincronizza.
 Stato: **CONFORME nel codice**; dichiarazioni di pubblico e classificazione **DA VERIFICARE IN CONSOLE**.
 
 ## Dove si cambia

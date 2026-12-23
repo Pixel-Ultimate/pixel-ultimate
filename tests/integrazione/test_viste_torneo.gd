@@ -87,7 +87,7 @@ func test_slot_ed_esonero() -> void:
 	albero.root.add_child(slot)
 	await albero.process_frame
 	(slot.find_child("elimina_1", true, false) as Button).pressed.emit()
-	ok("eliminare chiede conferma con il nome della squadra", _testi(slot).has("La carriera di %s e la sua copia precedente verranno eliminate definitivamente." % sv.team))
+	ok("eliminare chiede conferma con il nome della squadra", _testi(slot).has("La carriera di %s verrà eliminata definitivamente." % sv.team))
 	for b in slot.find_children("*", "Button", true, false):
 		if (b as Button).text == "Elimina carriera" and b.name != "elimina_1":
 			(b as Button).pressed.emit()

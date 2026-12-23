@@ -36,7 +36,7 @@ static func da_dizionario(o: Variant) -> Dictionary:
 	var ut: Dictionary = nuovo()
 	if not (o is Dictionary) or not (o.get("col") is Array):
 		return ut
-	ut["col"] = SostituzioniAtleti.collezione(o["col"])
+	ut["col"] = SostituzioniAtleti.collezione(Identita.aggiorna(o["col"]))   # le carte prese prima della sostituzione dei nomi (dati/identita.gd)
 	var sel: Array = []
 	for i in (o.get("sel", []) as Array):
 		if int(i) >= 0 and int(i) < ut["col"].size():

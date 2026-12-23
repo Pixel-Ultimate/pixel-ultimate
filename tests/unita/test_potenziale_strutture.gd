@@ -135,7 +135,7 @@ func test_una_favorita_puo_perdere_anche_con_grande_vantaggio() -> void:
 	var cd: Dictionary = Forza.car_diff(sv)
 	var diff: float = Forza.scarto_rapido(30.0, cd)
 	var p: float = PartiteSimulate.match_win_p(PartiteSimulate.sim_point_p(diff), 7)
-	ok("a Difficile la favorita resta avanti ma corre un rischio concreto", p > 0.70 and p < 0.90, str(p))
+	ok("a Difficile la favorita resta avanti ma corre un rischio concreto", p > 0.90 and p < 0.995, str(p))   # con 30 punti in piu': dal 23/12/2026 le favorite nette vincono di piu' anche nelle simulate
 
 
 func test_correttivo_difficile_solo_dove_si_puo_salire() -> void:

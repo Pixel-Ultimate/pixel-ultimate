@@ -42,7 +42,7 @@ static func objective(sv: StatoCarriera) -> void:
 	var cl: Array = ClubUsa.clubs(str(sv.d["lk"]))
 	var team: Dictionary = ClubUsa.team()
 	var exp: int = Obiettivi.obj_last(sv, Obiettivi.obj_exp(sv, cl, func(n: String) -> float: return -float(team[n]["rank"]), func(n: String) -> float: return Forza.team_pow(sv, n)), cl.size())
-	sv.d["obj"] = obj_for(sv, "bal", exp)
+	sv.d["obj"] = obj_for(sv, "bal", maxi(1, exp - Ambizione.scatti(sv)))
 
 
 ## PWA: usObjOk(rank).
@@ -85,6 +85,7 @@ static func start_career(nome: String, ctx: ContestoCarriera, opt: Dictionary = 
 	sv.d["rost"] = rost
 	sv.d["squad"] = RoseUsa.us_roster(nome, "preview|" + nome, {}, season).map(func(o: Dictionary) -> Dictionary: return AvvioCarriera.da_voce_roster(o))   # la tua rosa: quella del club, come per le avversarie
 	RosaLinee.apply_surnames(sv)
+	RicambioEstero.porta_a_oggi(sv, opt)
 	GiroStagione.begin_season(sv, ctx)
 	sv.d.merge(opt.get("carry", {}), true)   # se arrivi da un altro campionato: allenatore, storico e traguardi restano tuoi
 	AvvioCarriera.career_init(sv, ctx)

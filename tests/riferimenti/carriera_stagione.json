@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
+  "pwa_src": "b14a817b52b934fbfa9650b7edeb5d79c97f557f",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -3669,10 +3669,10 @@
       "dev": "f:3fec28f5c28f5c28"
      },
      {
-      "n": "Balestri",
-      "label": "Damiano Balestri",
-      "full": "Balestri Damiano",
-      "sur": "Balestri",
+      "n": "Renzi",
+      "label": "Michele Renzi",
+      "full": "Renzi Michele",
+      "sur": "Renzi",
       "r": "C",
       "age": 16,
       "tl": 83,
@@ -3701,10 +3701,10 @@
       "dev": "f:3ff3d70a3d70a3d7"
      },
      {
-      "n": "Bellari",
-      "label": "Valerio Bellari",
-      "full": "Bellari Valerio",
-      "sur": "Bellari",
+      "n": "Valentini",
+      "label": "Andrea Valentini",
+      "full": "Valentini Andrea",
+      "sur": "Valentini",
       "r": "C",
       "age": 15,
       "tl": 84,
@@ -3733,10 +3733,10 @@
       "dev": "f:3fea3d70a3d70a3d"
      },
      {
-      "n": "Rosati",
-      "label": "Diego Rosati",
-      "full": "Rosati Diego",
-      "sur": "Rosati",
+      "n": "Boschi",
+      "label": "Fabio Boschi",
+      "full": "Boschi Fabio",
+      "sur": "Boschi",
       "r": "H",
       "age": 17,
       "tl": 89,
@@ -3765,10 +3765,10 @@
       "dev": "f:3feeb851eb851eb8"
      },
      {
-      "n": "Dalleri",
-      "label": "Elio Dalleri",
-      "full": "Dalleri Elio",
-      "sur": "Dalleri",
+      "n": "Capelli",
+      "label": "Alberto Capelli",
+      "full": "Capelli Alberto",
+      "sur": "Capelli",
       "r": "C",
       "age": 17,
       "tl": 90,
@@ -3894,10 +3894,10 @@
       "dev": "f:3ff3851eb851eb85"
      },
      {
-      "n": "Soriani",
-      "label": "Enrico Soriani",
-      "full": "Soriani Enrico",
-      "sur": "Soriani",
+      "n": "Quaranta",
+      "label": "Stefano Quaranta",
+      "full": "Quaranta Stefano",
+      "sur": "Quaranta",
       "r": "C",
       "age": 17,
       "tl": 77,
@@ -3990,10 +3990,10 @@
       "dev": "f:3fe947ae147ae147"
      },
      {
-      "n": "Casalti",
-      "label": "Piero Casalti",
-      "full": "Casalti Piero",
-      "sur": "Casalti",
+      "n": "Crespi",
+      "label": "Giulio Crespi",
+      "full": "Crespi Giulio",
+      "sur": "Crespi",
       "r": "C",
       "age": 17,
       "tl": 86,
@@ -5308,10 +5308,10 @@
     ],
     "One Tribe Next Gen": [
      {
-      "n": "Bellari",
-      "label": "Mattia Bellari",
-      "full": "Bellari Mattia",
-      "sur": "Bellari",
+      "n": "Valentini",
+      "label": "Tommaso Valentini",
+      "full": "Valentini Tommaso",
+      "sur": "Valentini",
       "r": "H",
       "age": 17,
       "tl": 99,
@@ -5372,10 +5372,10 @@
       "dev": "f:3ff2e147ae147ae1"
      },
      {
-      "n": "Casalti",
-      "label": "Mauro Casalti",
-      "full": "Casalti Mauro",
-      "sur": "Casalti",
+      "n": "Crespi",
+      "label": "Federico Crespi",
+      "full": "Crespi Federico",
+      "sur": "Crespi",
       "r": "C",
       "age": 17,
       "tl": 98,
@@ -5436,10 +5436,10 @@
       "dev": "f:3fec28f5c28f5c28"
      },
      {
-      "n": "Fontani",
-      "label": "Damiano Fontani",
-      "full": "Fontani Damiano",
-      "sur": "Fontani",
+      "n": "Mainardi",
+      "label": "Leonardo Mainardi",
+      "full": "Mainardi Leonardo",
+      "sur": "Mainardi",
       "r": "C",
       "age": 17,
       "tl": 94,
@@ -5468,10 +5468,10 @@
       "dev": "f:3fefae147ae147ae"
      },
      {
-      "n": "Venturi",
-      "label": "Marco Venturi",
-      "full": "Venturi Marco",
-      "sur": "Venturi",
+      "n": "Renzi",
+      "label": "Jacopo Renzi",
+      "full": "Renzi Jacopo",
+      "sur": "Renzi",
       "r": "H",
       "age": 17,
       "tl": 88,
@@ -5500,10 +5500,10 @@
       "dev": "f:3ff4f5c28f5c28f6"
      },
      {
-      "n": "Novelli",
-      "label": "Fabio Novelli",
-      "full": "Novelli Fabio",
-      "sur": "Novelli",
+      "n": "Morandi",
+      "label": "Leonardo Morandi",
+      "full": "Morandi Leonardo",
+      "sur": "Morandi",
       "r": "C",
       "age": 17,
       "tl": 88,
@@ -5564,10 +5564,10 @@
       "dev": "f:3fe8f5c28f5c28f5"
      },
      {
-      "n": "Riccardi",
-      "label": "Emilio Riccardi",
-      "full": "Riccardi Emilio",
-      "sur": "Riccardi",
+      "n": "Sorrentino",
+      "label": "Nicola Sorrentino",
+      "full": "Sorrentino Nicola",
+      "sur": "Sorrentino",
       "r": "C",
       "age": 17,
       "tl": 89,
@@ -5628,10 +5628,10 @@
       "dev": "f:3feeb851eb851eb8"
      },
      {
-      "n": "Matteoni",
-      "label": "Diego Matteoni",
-      "full": "Matteoni Diego",
-      "sur": "Matteoni",
+      "n": "Benassi",
+      "label": "Enrico Benassi",
+      "full": "Benassi Enrico",
+      "sur": "Benassi",
       "r": "C",
       "age": 17,
       "tl": 93,
@@ -5660,10 +5660,10 @@
       "dev": 1
      },
      {
-      "n": "Carminati",
-      "label": "Damiano Carminati",
-      "full": "Carminati Damiano",
-      "sur": "Carminati",
+      "n": "Quaranta",
+      "label": "Marco Quaranta",
+      "full": "Quaranta Marco",
+      "sur": "Quaranta",
       "r": "C",
       "age": 17,
       "tl": 82,
@@ -5692,10 +5692,10 @@
       "dev": "f:3ff4f5c28f5c28f6"
      },
      {
-      "n": "Montesi",
-      "label": "Mattia Montesi",
-      "full": "Montesi Mattia",
-      "sur": "Montesi",
+      "n": "Moroni",
+      "label": "Giulio Moroni",
+      "full": "Moroni Giulio",
+      "sur": "Moroni",
       "r": "H",
       "age": 17,
       "tl": 83,
@@ -5724,10 +5724,10 @@
       "dev": "f:3ff0cccccccccccc"
      },
      {
-      "n": "Zanotti",
-      "label": "Pietro Zanotti",
-      "full": "Zanotti Pietro",
-      "sur": "Zanotti",
+      "n": "Sanna",
+      "label": "Mattia Sanna",
+      "full": "Sanna Mattia",
+      "sur": "Sanna",
       "r": "C",
       "age": 17,
       "tl": 73,
@@ -5756,10 +5756,10 @@
       "dev": "f:3fee147ae147ae14"
      },
      {
-      "n": "Sereni P.",
-      "label": "Paolo Sereni",
-      "full": "Sereni Paolo",
-      "sur": "Sereni",
+      "n": "Andreoli C.",
+      "label": "Carlo Andreoli",
+      "full": "Andreoli Carlo",
+      "sur": "Andreoli",
       "r": "H",
       "age": 17,
       "tl": 82,
@@ -5788,10 +5788,10 @@
       "dev": "f:3fea3d70a3d70a3d"
      },
      {
-      "n": "Sereni D.",
-      "label": "Dario Sereni",
-      "full": "Sereni Dario",
-      "sur": "Sereni",
+      "n": "Andreoli S.",
+      "label": "Samuele Andreoli",
+      "full": "Andreoli Samuele",
+      "sur": "Andreoli",
       "r": "C",
       "age": 17,
       "tl": 92,
@@ -6400,10 +6400,10 @@
       "dev": "f:3ff4cccccccccccc"
      },
      {
-      "n": "Fontani",
-      "label": "Neri Fontani",
-      "full": "Fontani Neri",
-      "sur": "Fontani",
+      "n": "Mainardi",
+      "label": "Valerio Mainardi",
+      "full": "Mainardi Valerio",
+      "sur": "Mainardi",
       "r": "C",
       "age": 17,
       "tl": 83,
@@ -6528,10 +6528,10 @@
       "dev": "f:3fe947ae147ae147"
      },
      {
-      "n": "Marini",
-      "label": "Elio Marini",
-      "full": "Marini Elio",
-      "sur": "Marini",
+      "n": "Ciccone",
+      "label": "Jacopo Ciccone",
+      "full": "Ciccone Jacopo",
+      "sur": "Ciccone",
       "r": "H",
       "age": 17,
       "tl": 81,
@@ -6752,10 +6752,10 @@
       "dev": "f:3ff11eb851eb851e"
      },
      {
-      "n": "Vignoli",
-      "label": "Dante Vignoli",
-      "full": "Vignoli Dante",
-      "sur": "Vignoli",
+      "n": "Brambati",
+      "label": "Mattia Brambati",
+      "full": "Brambati Mattia",
+      "sur": "Brambati",
       "r": "H",
       "age": 17,
       "tl": 80,
@@ -7330,10 +7330,10 @@
       "dev": "f:3ff23d70a3d70a3d"
      },
      {
-      "n": "Novelli",
-      "label": "Davide Novelli",
-      "full": "Novelli Davide",
-      "sur": "Novelli",
+      "n": "Morandi",
+      "label": "Giacomo Morandi",
+      "full": "Morandi Giacomo",
+      "sur": "Morandi",
       "r": "H",
       "age": 17,
       "tl": 75,
@@ -8936,10 +8936,10 @@
       "dev": "f:3ff11eb851eb851e"
      },
      {
-      "n": "Marini",
-      "label": "Renzo Marini",
-      "full": "Marini Renzo",
-      "sur": "Marini",
+      "n": "Ciccone",
+      "label": "Michele Ciccone",
+      "full": "Ciccone Michele",
+      "sur": "Ciccone",
       "r": "C",
       "age": 15,
       "tl": 75,
@@ -9096,10 +9096,10 @@
       "dev": "f:3ff2666666666666"
      },
      {
-      "n": "Marchesi",
-      "label": "Marco Marchesi",
-      "full": "Marchesi Marco",
-      "sur": "Marchesi",
+      "n": "Oliva",
+      "label": "Luca Oliva",
+      "full": "Oliva Luca",
+      "sur": "Oliva",
       "r": "H",
       "age": 17,
       "tl": 73,
@@ -11634,10 +11634,10 @@
       "dev": "f:3ff6147ae147ae14"
      },
      {
-      "n": "Bortoli",
-      "label": "Carlo Bortoli",
-      "full": "Bortoli Carlo",
-      "sur": "Bortoli",
+      "n": "Gori",
+      "label": "Jacopo Gori",
+      "full": "Gori Jacopo",
+      "sur": "Gori",
       "r": "C",
       "age": 16,
       "tl": 93,
@@ -11826,10 +11826,10 @@
       "dev": 1
      },
      {
-      "n": "Sarti",
-      "label": "Luca Sarti",
-      "full": "Sarti Luca",
-      "sur": "Sarti",
+      "n": "Testa",
+      "label": "Davide Testa",
+      "full": "Testa Davide",
+      "sur": "Testa",
       "r": "C",
       "age": 15,
       "tl": 70,
@@ -11954,10 +11954,10 @@
       "dev": "f:3fec7ae147ae147a"
      },
      {
-      "n": "Fiorani",
-      "label": "Mauro Fiorani",
-      "full": "Fiorani Mauro",
-      "sur": "Fiorani",
+      "n": "Bonetti",
+      "label": "Elia Bonetti",
+      "full": "Bonetti Elia",
+      "sur": "Bonetti",
       "r": "H",
       "age": 17,
       "tl": 79,
@@ -12116,10 +12116,10 @@
       "dev": "f:3ff2e147ae147ae1"
      },
      {
-      "n": "Ferranti A.",
-      "label": "Andrea Ferranti",
-      "full": "Ferranti Andrea",
-      "sur": "Ferranti",
+      "n": "Brambati E.",
+      "label": "Elia Brambati",
+      "full": "Brambati Elia",
+      "sur": "Brambati",
       "r": "H",
       "age": 16,
       "tl": 74,
@@ -12180,10 +12180,10 @@
       "dev": "f:3ff547ae147ae148"
      },
      {
-      "n": "Fontani M.",
-      "label": "Mauro Fontani",
-      "full": "Fontani Mauro",
-      "sur": "Fontani",
+      "n": "Mainardi A.",
+      "label": "Alberto Mainardi",
+      "full": "Mainardi Alberto",
+      "sur": "Mainardi",
       "r": "C",
       "age": 16,
       "tl": 71,
@@ -12244,10 +12244,10 @@
       "dev": "f:3ff4cccccccccccc"
      },
      {
-      "n": "Bellari F.",
-      "label": "Fabio Bellari",
-      "full": "Bellari Fabio",
-      "sur": "Bellari",
+      "n": "Valentini C.",
+      "label": "Cesare Valentini",
+      "full": "Valentini Cesare",
+      "sur": "Valentini",
       "r": "H",
       "age": 16,
       "tl": 78,
@@ -12340,10 +12340,10 @@
       "dev": "f:3ff28f5c28f5c28f"
      },
      {
-      "n": "Matteoni",
-      "label": "Nico Matteoni",
-      "full": "Matteoni Nico",
-      "sur": "Matteoni",
+      "n": "Benassi G.",
+      "label": "Giovanni Benassi",
+      "full": "Benassi Giovanni",
+      "sur": "Benassi",
       "r": "C",
       "age": 16,
       "tl": 66,
@@ -12372,10 +12372,10 @@
       "dev": "f:3ff47ae147ae147a"
      },
      {
-      "n": "Valdini",
-      "label": "Fabio Valdini",
-      "full": "Valdini Fabio",
-      "sur": "Valdini",
+      "n": "Gasparini",
+      "label": "Gabriele Gasparini",
+      "full": "Gasparini Gabriele",
+      "sur": "Gasparini",
       "r": "H",
       "age": 15,
       "tl": 70,
@@ -12404,10 +12404,10 @@
       "dev": "f:3ff2e147ae147ae1"
      },
      {
-      "n": "Bortoli",
-      "label": "Enrico Bortoli",
-      "full": "Bortoli Enrico",
-      "sur": "Bortoli",
+      "n": "Gori",
+      "label": "Antonio Gori",
+      "full": "Gori Antonio",
+      "sur": "Gori",
       "r": "H",
       "age": 17,
       "tl": 70,
@@ -12468,10 +12468,10 @@
       "dev": "f:3fef0a3d70a3d70a"
      },
      {
-      "n": "Zanotti",
-      "label": "Emilio Zanotti",
-      "full": "Zanotti Emilio",
-      "sur": "Zanotti",
+      "n": "Sanna",
+      "label": "Alessandro Sanna",
+      "full": "Sanna Alessandro",
+      "sur": "Sanna",
       "r": "H",
       "age": 16,
       "tl": 68,
@@ -12564,10 +12564,10 @@
       "dev": "f:3fe7ae147ae147ae"
      },
      {
-      "n": "Ferranti D.",
-      "label": "Dino Ferranti",
-      "full": "Ferranti Dino",
-      "sur": "Ferranti",
+      "n": "Brambati S.",
+      "label": "Stefano Brambati",
+      "full": "Brambati Stefano",
+      "sur": "Brambati",
       "r": "C",
       "age": 17,
       "tl": 56,
@@ -12628,10 +12628,10 @@
       "dev": "f:3ff3333333333333"
      },
      {
-      "n": "Brisetti",
-      "label": "Dino Brisetti",
-      "full": "Brisetti Dino",
-      "sur": "Brisetti",
+      "n": "Benassi M.",
+      "label": "Matteo Benassi",
+      "full": "Benassi Matteo",
+      "sur": "Benassi",
       "r": "C",
       "age": 17,
       "tl": 64,
@@ -12660,10 +12660,10 @@
       "dev": "f:3febd70a3d70a3d7"
      },
      {
-      "n": "Bellari N.",
-      "label": "Nico Bellari",
-      "full": "Bellari Nico",
-      "sur": "Bellari",
+      "n": "Valentini P.",
+      "label": "Paolo Valentini",
+      "full": "Valentini Paolo",
+      "sur": "Valentini",
       "r": "C",
       "age": 16,
       "tl": 68,
@@ -12692,10 +12692,10 @@
       "dev": "f:3ff1eb851eb851eb"
      },
      {
-      "n": "Vettori",
-      "label": "Elia Vettori",
-      "full": "Vettori Elia",
-      "sur": "Vettori",
+      "n": "Durante",
+      "label": "Alberto Durante",
+      "full": "Durante Alberto",
+      "sur": "Durante",
       "r": "C",
       "age": 15,
       "tl": 66,
@@ -12724,10 +12724,10 @@
       "dev": "f:3fee147ae147ae14"
      },
      {
-      "n": "Fontani R.",
-      "label": "Renzo Fontani",
-      "full": "Fontani Renzo",
-      "sur": "Fontani",
+      "n": "Mainardi L.",
+      "label": "Luca Mainardi",
+      "full": "Mainardi Luca",
+      "sur": "Mainardi",
       "r": "C",
       "age": 15,
       "tl": 69,
@@ -12982,10 +12982,10 @@
       "dev": "f:3ff11eb851eb851e"
      },
      {
-      "n": "Casalti",
-      "label": "Enrico Casalti",
-      "full": "Casalti Enrico",
-      "sur": "Casalti",
+      "n": "Crespi",
+      "label": "Riccardo Crespi",
+      "full": "Crespi Riccardo",
+      "sur": "Crespi",
       "r": "C",
       "age": 17,
       "tl": 65,
@@ -13784,10 +13784,10 @@
       "dev": "f:3fee147ae147ae14"
      },
      {
-      "n": "Bellari",
-      "label": "Dario Bellari",
-      "full": "Bellari Dario",
-      "sur": "Bellari",
+      "n": "Valentini",
+      "label": "Carlo Valentini",
+      "full": "Valentini Carlo",
+      "sur": "Valentini",
       "r": "C",
       "age": 17,
       "tl": 63,
@@ -13848,10 +13848,10 @@
       "dev": "f:3feb851eb851eb85"
      },
      {
-      "n": "Bellucci",
-      "label": "Mauro Bellucci",
-      "full": "Bellucci Mauro",
-      "sur": "Bellucci",
+      "n": "Zappa",
+      "label": "Enrico Zappa",
+      "full": "Zappa Enrico",
+      "sur": "Zappa",
       "r": "C",
       "age": 15,
       "tl": 63,
@@ -13912,10 +13912,10 @@
       "dev": "f:3fedc28f5c28f5c2"
      },
      {
-      "n": "Valdini",
-      "label": "Andrea Valdini",
-      "full": "Valdini Andrea",
-      "sur": "Valdini",
+      "n": "Gasparini",
+      "label": "Marco Gasparini",
+      "full": "Gasparini Marco",
+      "sur": "Gasparini",
       "r": "H",
       "age": 15,
       "tl": 65,
@@ -14106,10 +14106,10 @@
       "dev": "f:3ff6666666666666"
      },
      {
-      "n": "Pallini",
-      "label": "Davide Pallini",
-      "full": "Pallini Davide",
-      "sur": "Pallini",
+      "n": "Olivieri",
+      "label": "Antonio Olivieri",
+      "full": "Olivieri Antonio",
+      "sur": "Olivieri",
       "r": "H",
       "age": 17,
       "tl": 81,
@@ -14234,10 +14234,10 @@
       "dev": "f:3ff3ae147ae147ae"
      },
      {
-      "n": "Marchesi",
-      "label": "Piero Marchesi",
-      "full": "Marchesi Piero",
-      "sur": "Marchesi",
+      "n": "Oliva",
+      "label": "Federico Oliva",
+      "full": "Oliva Federico",
+      "sur": "Oliva",
       "r": "C",
       "age": 17,
       "tl": 72,
@@ -14428,10 +14428,10 @@
     ],
     "BFD NextGen": [
      {
-      "n": "Matteoni A.",
-      "label": "Andrea Matteoni",
-      "full": "Matteoni Andrea",
-      "sur": "Matteoni",
+      "n": "Benassi G.",
+      "label": "Gabriele Benassi",
+      "full": "Benassi Gabriele",
+      "sur": "Benassi",
       "r": "C",
       "age": 17,
       "tl": 91,
@@ -14460,10 +14460,10 @@
       "dev": "f:3fe70a3d70a3d70a"
      },
      {
-      "n": "Pastori",
-      "label": "Diego Pastori",
-      "full": "Pastori Diego",
-      "sur": "Pastori",
+      "n": "Ventura",
+      "label": "Matteo Ventura",
+      "full": "Ventura Matteo",
+      "sur": "Ventura",
       "r": "H",
       "age": 17,
       "tl": 96,
@@ -14524,10 +14524,10 @@
       "dev": "f:3ff35c28f5c28f5c"
      },
      {
-      "n": "Riccardi",
-      "label": "Dario Riccardi",
-      "full": "Riccardi Dario",
-      "sur": "Riccardi",
+      "n": "Sorrentino",
+      "label": "Federico Sorrentino",
+      "full": "Sorrentino Federico",
+      "sur": "Sorrentino",
       "r": "C",
       "age": 17,
       "tl": 76,
@@ -14620,10 +14620,10 @@
       "dev": "f:3ff147ae147ae148"
      },
      {
-      "n": "Bellucci E.",
-      "label": "Elia Bellucci",
-      "full": "Bellucci Elia",
-      "sur": "Bellucci",
+      "n": "Zappa",
+      "label": "Luca Zappa",
+      "full": "Zappa Luca",
+      "sur": "Zappa",
       "r": "C",
       "age": 17,
       "tl": 71,
@@ -14652,10 +14652,10 @@
       "dev": "f:3ff1eb851eb851eb"
      },
      {
-      "n": "Matteoni E.",
-      "label": "Elio Matteoni",
-      "full": "Matteoni Elio",
-      "sur": "Matteoni",
+      "n": "Benassi P.",
+      "label": "Pietro Benassi",
+      "full": "Benassi Pietro",
+      "sur": "Benassi",
       "r": "H",
       "age": 16,
       "tl": 74,
@@ -14716,10 +14716,10 @@
       "dev": "f:3ff3d70a3d70a3d7"
      },
      {
-      "n": "Fiorani N.",
-      "label": "Neri Fiorani",
-      "full": "Fiorani Neri",
-      "sur": "Fiorani",
+      "n": "Bonetti V.",
+      "label": "Valerio Bonetti",
+      "full": "Bonetti Valerio",
+      "sur": "Bonetti",
       "r": "C",
       "age": 17,
       "tl": 68,
@@ -14748,7 +14748,7 @@
       "dev": "f:3ff147ae147ae148"
      },
      {
-      "n": "Bellucci D.",
+      "n": "Bellucci",
       "label": "Davide Bellucci",
       "full": "Bellucci Davide",
       "sur": "Bellucci",
@@ -14876,10 +14876,10 @@
       "dev": "f:3ff147ae147ae148"
      },
      {
-      "n": "Fiorani D.",
-      "label": "Dino Fiorani",
-      "full": "Fiorani Dino",
-      "sur": "Fiorani",
+      "n": "Bonetti A.",
+      "label": "Andrea Bonetti",
+      "full": "Bonetti Andrea",
+      "sur": "Bonetti",
       "r": "H",
       "age": 17,
       "tl": 72,
@@ -14942,10 +14942,10 @@
     ],
     "One Tribe U20": [
      {
-      "n": "Brisetti D.",
-      "label": "Dante Brisetti",
-      "full": "Brisetti Dante",
-      "sur": "Brisetti",
+      "n": "Benassi A.",
+      "label": "Andrea Benassi",
+      "full": "Benassi Andrea",
+      "sur": "Benassi",
       "r": "H",
       "age": 17,
       "tl": 89,
@@ -15006,10 +15006,10 @@
       "dev": "f:3ff07ae147ae147b"
      },
      {
-      "n": "Montesi",
-      "label": "Fabio Montesi",
-      "full": "Montesi Fabio",
-      "sur": "Montesi",
+      "n": "Moroni",
+      "label": "Alberto Moroni",
+      "full": "Moroni Alberto",
+      "sur": "Moroni",
       "r": "H",
       "age": 17,
       "tl": 88,
@@ -15070,10 +15070,10 @@
       "dev": "f:3ff6666666666666"
      },
      {
-      "n": "Fontani",
-      "label": "Mattia Fontani",
-      "full": "Fontani Mattia",
-      "sur": "Fontani",
+      "n": "Mainardi",
+      "label": "Michele Mainardi",
+      "full": "Mainardi Michele",
+      "sur": "Mainardi",
       "r": "C",
       "age": 17,
       "tl": 68,
@@ -15102,10 +15102,10 @@
       "dev": "f:3fea3d70a3d70a3d"
      },
      {
-      "n": "Gentili",
-      "label": "Enrico Gentili",
-      "full": "Gentili Enrico",
-      "sur": "Gentili",
+      "n": "Macri",
+      "label": "Emanuele Macri",
+      "full": "Macri Emanuele",
+      "sur": "Macri",
       "r": "C",
       "age": 17,
       "tl": 69,
@@ -15134,10 +15134,10 @@
       "dev": "f:3ff3ae147ae147ae"
      },
      {
-      "n": "Brisetti M.",
-      "label": "Mirco Brisetti",
-      "full": "Brisetti Mirco",
-      "sur": "Brisetti",
+      "n": "Benassi M.",
+      "label": "Mattia Benassi",
+      "full": "Benassi Mattia",
+      "sur": "Benassi",
       "r": "C",
       "age": 17,
       "tl": 76,
@@ -15198,10 +15198,10 @@
       "dev": "f:3feb851eb851eb85"
      },
      {
-      "n": "Vignoli",
-      "label": "Pietro Vignoli",
-      "full": "Vignoli Pietro",
-      "sur": "Vignoli",
+      "n": "Brambati",
+      "label": "Daniele Brambati",
+      "full": "Brambati Daniele",
+      "sur": "Brambati",
       "r": "C",
       "age": 17,
       "tl": 65,
@@ -15294,10 +15294,10 @@
       "dev": "f:3ff23d70a3d70a3d"
      },
      {
-      "n": "Costa",
-      "label": "Davide Costa",
-      "full": "Costa Davide",
-      "sur": "Costa",
+      "n": "Carboni",
+      "label": "Giovanni Carboni",
+      "full": "Carboni Giovanni",
+      "sur": "Carboni",
       "r": "H",
       "age": 17,
       "tl": 66,
@@ -15358,10 +15358,10 @@
       "dev": "f:3feae147ae147ae1"
      },
      {
-      "n": "Balestri",
-      "label": "Nico Balestri",
-      "full": "Balestri Nico",
-      "sur": "Balestri",
+      "n": "Renzi",
+      "label": "Tommaso Renzi",
+      "full": "Renzi Tommaso",
+      "sur": "Renzi",
       "r": "C",
       "age": 17,
       "tl": 62,
@@ -15390,10 +15390,10 @@
       "dev": "f:3fed70a3d70a3d70"
      },
      {
-      "n": "Roncelli",
-      "label": "Mattia Roncelli",
-      "full": "Roncelli Mattia",
-      "sur": "Roncelli",
+      "n": "Angelini",
+      "label": "Giacomo Angelini",
+      "full": "Angelini Giacomo",
+      "sur": "Angelini",
       "r": "C",
       "age": 17,
       "tl": 58,
@@ -15486,10 +15486,10 @@
       "dev": "f:3ff2e147ae147ae1"
      },
      {
-      "n": "Panzeri",
-      "label": "Fabio Panzeri",
-      "full": "Panzeri Fabio",
-      "sur": "Panzeri",
+      "n": "Mori",
+      "label": "Marco Mori",
+      "full": "Mori Marco",
+      "sur": "Mori",
       "r": "C",
       "age": 17,
       "tl": 61,
@@ -16644,10 +16644,10 @@
       "dev": "f:3ff47ae147ae147a"
      },
      {
-      "n": "Rosati",
-      "label": "Carlo Rosati",
-      "full": "Rosati Carlo",
-      "sur": "Rosati",
+      "n": "Boschi",
+      "label": "Gabriele Boschi",
+      "full": "Boschi Gabriele",
+      "sur": "Boschi",
       "r": "H",
       "age": 17,
       "tl": 83,
@@ -16772,10 +16772,10 @@
       "dev": "f:3fef5c28f5c28f5c"
      },
      {
-      "n": "Pallini",
-      "label": "Luca Pallini",
-      "full": "Pallini Luca",
-      "sur": "Pallini",
+      "n": "Olivieri",
+      "label": "Niccolò Olivieri",
+      "full": "Olivieri Niccolò",
+      "sur": "Olivieri",
       "r": "H",
       "age": 16,
       "tl": 67,
@@ -16804,10 +16804,10 @@
       "dev": "f:3fe8a3d70a3d70a4"
      },
      {
-      "n": "Roncelli",
-      "label": "Elia Roncelli",
-      "full": "Roncelli Elia",
-      "sur": "Roncelli",
+      "n": "Angelini",
+      "label": "Antonio Angelini",
+      "full": "Angelini Antonio",
+      "sur": "Angelini",
       "r": "C",
       "age": 15,
       "tl": 58,
@@ -16868,10 +16868,10 @@
       "dev": "f:3fe851eb851eb852"
      },
      {
-      "n": "Sarti",
-      "label": "Bruno Sarti",
-      "full": "Sarti Bruno",
-      "sur": "Sarti",
+      "n": "Testa",
+      "label": "Jacopo Testa",
+      "full": "Testa Jacopo",
+      "sur": "Testa",
       "r": "C",
       "age": 15,
       "tl": 54,
@@ -16900,10 +16900,10 @@
       "dev": "f:3ff2666666666666"
      },
      {
-      "n": "Carminati",
-      "label": "Renato Carminati",
-      "full": "Carminati Renato",
-      "sur": "Carminati",
+      "n": "Quaranta",
+      "label": "Leonardo Quaranta",
+      "full": "Quaranta Leonardo",
+      "sur": "Quaranta",
       "r": "H",
       "age": 16,
       "tl": 60,
@@ -16932,10 +16932,10 @@
       "dev": "f:3fee666666666666"
      },
      {
-      "n": "Novelli",
-      "label": "Silvio Novelli",
-      "full": "Novelli Silvio",
-      "sur": "Novelli",
+      "n": "Morandi",
+      "label": "Francesco Morandi",
+      "full": "Morandi Francesco",
+      "sur": "Morandi",
       "r": "C",
       "age": 17,
       "tl": 50,
@@ -17028,10 +17028,10 @@
       "dev": "f:3ff4cccccccccccc"
      },
      {
-      "n": "Marchesi",
-      "label": "Dante Marchesi",
-      "full": "Marchesi Dante",
-      "sur": "Marchesi",
+      "n": "Oliva",
+      "label": "Enrico Oliva",
+      "full": "Oliva Enrico",
+      "sur": "Oliva",
       "r": "C",
       "age": 15,
       "tl": 50,
@@ -17062,10 +17062,10 @@
     ],
     "CUS Padova Barbafighto": [
      {
-      "n": "Venturi M.",
-      "label": "Mauro Venturi",
-      "full": "Venturi Mauro",
-      "sur": "Venturi",
+      "n": "Renzi G.",
+      "label": "Giacomo Renzi",
+      "full": "Renzi Giacomo",
+      "sur": "Renzi",
       "r": "H",
       "age": 17,
       "tl": 84,
@@ -17254,10 +17254,10 @@
       "dev": "f:3ff0a3d70a3d70a4"
      },
      {
-      "n": "Dalleri",
-      "label": "Enrico Dalleri",
-      "full": "Dalleri Enrico",
-      "sur": "Dalleri",
+      "n": "Capelli",
+      "label": "Simone Capelli",
+      "full": "Capelli Simone",
+      "sur": "Capelli",
       "r": "C",
       "age": 17,
       "tl": 53,
@@ -17286,10 +17286,10 @@
       "dev": "f:3fec28f5c28f5c28"
      },
      {
-      "n": "Costa",
-      "label": "Pietro Costa",
-      "full": "Costa Pietro",
-      "sur": "Costa",
+      "n": "Carboni",
+      "label": "Stefano Carboni",
+      "full": "Carboni Stefano",
+      "sur": "Carboni",
       "r": "C",
       "age": 16,
       "tl": 60,
@@ -17478,10 +17478,10 @@
       "dev": "f:3fea8f5c28f5c28f"
      },
      {
-      "n": "Fiorani",
-      "label": "Renato Fiorani",
-      "full": "Fiorani Renato",
-      "sur": "Fiorani",
+      "n": "Bonetti",
+      "label": "Francesco Bonetti",
+      "full": "Bonetti Francesco",
+      "sur": "Bonetti",
       "r": "C",
       "age": 17,
       "tl": 52,
@@ -17510,10 +17510,10 @@
       "dev": "f:3ff6666666666666"
      },
      {
-      "n": "Donelli",
-      "label": "Neri Donelli",
-      "full": "Donelli Neri",
-      "sur": "Donelli",
+      "n": "Rizzi",
+      "label": "Paolo Rizzi",
+      "full": "Rizzi Paolo",
+      "sur": "Rizzi",
       "r": "C",
       "age": 17,
       "tl": 46,
@@ -17542,10 +17542,10 @@
       "dev": "f:3ff35c28f5c28f5c"
      },
      {
-      "n": "Venturi E.",
-      "label": "Elio Venturi",
-      "full": "Venturi Elio",
-      "sur": "Venturi",
+      "n": "Renzi S.",
+      "label": "Simone Renzi",
+      "full": "Renzi Simone",
+      "sur": "Renzi",
       "r": "C",
       "age": 17,
       "tl": 53,
@@ -17672,10 +17672,10 @@
     ],
     "One Tribe U17": [
      {
-      "n": "Ferranti",
-      "label": "Carlo Ferranti",
-      "full": "Ferranti Carlo",
-      "sur": "Ferranti",
+      "n": "Brambati G.",
+      "label": "Gabriele Brambati",
+      "full": "Brambati Gabriele",
+      "sur": "Brambati",
       "r": "H",
       "age": 16,
       "tl": 76,
@@ -17704,10 +17704,10 @@
       "dev": "f:3fed70a3d70a3d70"
      },
      {
-      "n": "Bellari",
-      "label": "Mirco Bellari",
-      "full": "Bellari Mirco",
-      "sur": "Bellari",
+      "n": "Valentini",
+      "label": "Francesco Valentini",
+      "full": "Valentini Francesco",
+      "sur": "Valentini",
       "r": "C",
       "age": 16,
       "tl": 76,
@@ -17736,10 +17736,10 @@
       "dev": "f:3ff35c28f5c28f5c"
      },
      {
-      "n": "Matteoni",
-      "label": "Mirco Matteoni",
-      "full": "Matteoni Mirco",
-      "sur": "Matteoni",
+      "n": "Benassi",
+      "label": "Alessandro Benassi",
+      "full": "Benassi Alessandro",
+      "sur": "Benassi",
       "r": "H",
       "age": 15,
       "tl": 82,
@@ -17768,10 +17768,10 @@
       "dev": "f:3fea3d70a3d70a3d"
      },
      {
-      "n": "Costa",
-      "label": "Mirco Costa",
-      "full": "Costa Mirco",
-      "sur": "Costa",
+      "n": "Carboni",
+      "label": "Gabriele Carboni",
+      "full": "Carboni Gabriele",
+      "sur": "Carboni",
       "r": "C",
       "age": 15,
       "tl": 66,
@@ -17800,10 +17800,10 @@
       "dev": "f:3ff3851eb851eb85"
      },
      {
-      "n": "Bortoli",
-      "label": "Dario Bortoli",
-      "full": "Bortoli Dario",
-      "sur": "Bortoli",
+      "n": "Gori",
+      "label": "Enrico Gori",
+      "full": "Gori Enrico",
+      "sur": "Gori",
       "r": "H",
       "age": 16,
       "tl": 74,
@@ -17832,10 +17832,10 @@
       "dev": "f:3feb851eb851eb85"
      },
      {
-      "n": "Zanotti",
-      "label": "Andrea Zanotti",
-      "full": "Zanotti Andrea",
-      "sur": "Zanotti",
+      "n": "Sanna",
+      "label": "Alberto Sanna",
+      "full": "Sanna Alberto",
+      "sur": "Sanna",
       "r": "C",
       "age": 16,
       "tl": 59,
@@ -17864,10 +17864,10 @@
       "dev": "f:3fed70a3d70a3d70"
      },
      {
-      "n": "Sarti E.",
-      "label": "Emilio Sarti",
-      "full": "Sarti Emilio",
-      "sur": "Sarti",
+      "n": "Testa L.",
+      "label": "Leonardo Testa",
+      "full": "Testa Leonardo",
+      "sur": "Testa",
       "r": "C",
       "age": 16,
       "tl": 51,
@@ -17896,10 +17896,10 @@
       "dev": "f:3fe8f5c28f5c28f5"
      },
      {
-      "n": "Pallini B.",
-      "label": "Bruno Pallini",
-      "full": "Pallini Bruno",
-      "sur": "Pallini",
+      "n": "Olivieri D.",
+      "label": "Diego Olivieri",
+      "full": "Olivieri Diego",
+      "sur": "Olivieri",
       "r": "H",
       "age": 14,
       "tl": 57,
@@ -17928,10 +17928,10 @@
       "dev": "f:3ff5c28f5c28f5c2"
      },
      {
-      "n": "Dalleri",
-      "label": "Piero Dalleri",
-      "full": "Dalleri Piero",
-      "sur": "Dalleri",
+      "n": "Capelli",
+      "label": "Francesco Capelli",
+      "full": "Capelli Francesco",
+      "sur": "Capelli",
       "r": "C",
       "age": 16,
       "tl": 50,
@@ -17960,10 +17960,10 @@
       "dev": "f:3ff4a3d70a3d70a4"
      },
      {
-      "n": "Novelli L.",
-      "label": "Lorenzo Novelli",
-      "full": "Novelli Lorenzo",
-      "sur": "Novelli",
+      "n": "Morandi E.",
+      "label": "Edoardo Morandi",
+      "full": "Morandi Edoardo",
+      "sur": "Morandi",
       "r": "H",
       "age": 16,
       "tl": 59,
@@ -17992,10 +17992,10 @@
       "dev": "f:3ff147ae147ae148"
      },
      {
-      "n": "Sarti M.",
-      "label": "Mauro Sarti",
-      "full": "Sarti Mauro",
-      "sur": "Sarti",
+      "n": "Testa F.",
+      "label": "Francesco Testa",
+      "full": "Testa Francesco",
+      "sur": "Testa",
       "r": "C",
       "age": 16,
       "tl": 49,
@@ -18024,10 +18024,10 @@
       "dev": "f:3feb851eb851eb85"
      },
      {
-      "n": "Vignoli",
-      "label": "Marco Vignoli",
-      "full": "Vignoli Marco",
-      "sur": "Vignoli",
+      "n": "Brambati F.",
+      "label": "Fabio Brambati",
+      "full": "Brambati Fabio",
+      "sur": "Brambati",
       "r": "C",
       "age": 16,
       "tl": 47,
@@ -18056,10 +18056,10 @@
       "dev": "f:3fea3d70a3d70a3d"
      },
      {
-      "n": "Novelli D.",
-      "label": "Dino Novelli",
-      "full": "Novelli Dino",
-      "sur": "Novelli",
+      "n": "Morandi J.",
+      "label": "Jacopo Morandi",
+      "full": "Morandi Jacopo",
+      "sur": "Morandi",
       "r": "C",
       "age": 15,
       "tl": 48,
@@ -18088,10 +18088,10 @@
       "dev": "f:3fea3d70a3d70a3d"
      },
      {
-      "n": "Morelli",
-      "label": "Andrea Morelli",
-      "full": "Morelli Andrea",
-      "sur": "Morelli",
+      "n": "Volta",
+      "label": "Riccardo Volta",
+      "full": "Volta Riccardo",
+      "sur": "Volta",
       "r": "C",
       "age": 15,
       "tl": 49,
@@ -18120,10 +18120,10 @@
       "dev": "f:3ff0a3d70a3d70a4"
      },
      {
-      "n": "Pallini D.",
-      "label": "Dante Pallini",
-      "full": "Pallini Dante",
-      "sur": "Pallini",
+      "n": "Olivieri M.",
+      "label": "Matteo Olivieri",
+      "full": "Olivieri Matteo",
+      "sur": "Olivieri",
       "r": "C",
       "age": 16,
       "tl": 48,
@@ -18152,10 +18152,10 @@
       "dev": "f:3feccccccccccccc"
      },
      {
-      "n": "Gentili",
-      "label": "Dante Gentili",
-      "full": "Gentili Dante",
-      "sur": "Gentili",
+      "n": "Macri",
+      "label": "Enrico Macri",
+      "full": "Macri Enrico",
+      "sur": "Macri",
       "r": "C",
       "age": 16,
       "tl": 45,
@@ -19628,10 +19628,10 @@
       "dev": "f:3fea8f5c28f5c28f"
      },
      {
-      "n": "Donelli",
-      "label": "Elia Donelli",
-      "full": "Donelli Elia",
-      "sur": "Donelli",
+      "n": "Rizzi",
+      "label": "Carlo Rizzi",
+      "full": "Rizzi Carlo",
+      "sur": "Rizzi",
       "r": "C",
       "age": 16,
       "tl": 45,
@@ -19950,10 +19950,10 @@
       "dev": "f:3feae147ae147ae1"
      },
      {
-      "n": "Montesi",
-      "label": "Neri Montesi",
-      "full": "Montesi Neri",
-      "sur": "Montesi",
+      "n": "Moroni",
+      "label": "Filippo Moroni",
+      "full": "Moroni Filippo",
+      "sur": "Moroni",
       "r": "C",
       "age": 17,
       "tl": 45,
@@ -20240,10 +20240,10 @@
       "dev": "f:3ff6666666666666"
      },
      {
-      "n": "Vignoli",
-      "label": "Sergio Vignoli",
-      "full": "Vignoli Sergio",
-      "sur": "Vignoli",
+      "n": "Brambati",
+      "label": "Samuele Brambati",
+      "full": "Brambati Samuele",
+      "sur": "Brambati",
       "r": "C",
       "age": 17,
       "tl": 74,
@@ -20272,10 +20272,10 @@
       "dev": "f:3ff63d70a3d70a3d"
      },
      {
-      "n": "Carminati",
-      "label": "Paolo Carminati",
-      "full": "Carminati Paolo",
-      "sur": "Carminati",
+      "n": "Quaranta",
+      "label": "Fabio Quaranta",
+      "full": "Quaranta Fabio",
+      "sur": "Quaranta",
       "r": "H",
       "age": 16,
       "tl": 66,
@@ -20464,10 +20464,10 @@
       "dev": "f:3fed70a3d70a3d70"
      },
      {
-      "n": "Dalleri",
-      "label": "Ivan Dalleri",
-      "full": "Dalleri Ivan",
-      "sur": "Dalleri",
+      "n": "Capelli",
+      "label": "Daniele Capelli",
+      "full": "Capelli Daniele",
+      "sur": "Capelli",
       "r": "H",
       "age": 16,
       "tl": 60,
@@ -20752,10 +20752,10 @@
       "dev": "f:3ff570a3d70a3d70"
      },
      {
-      "n": "Marchesi",
-      "label": "Andrea Marchesi",
-      "full": "Marchesi Andrea",
-      "sur": "Marchesi",
+      "n": "Oliva",
+      "label": "Stefano Oliva",
+      "full": "Oliva Stefano",
+      "sur": "Oliva",
       "r": "C",
       "age": 17,
       "tl": 45,
@@ -20784,10 +20784,10 @@
       "dev": "f:3ff30a3d70a3d70a"
      },
      {
-      "n": "Venturi",
-      "label": "Lorenzo Venturi",
-      "full": "Venturi Lorenzo",
-      "sur": "Venturi",
+      "n": "Renzi",
+      "label": "Riccardo Renzi",
+      "full": "Renzi Riccardo",
+      "sur": "Renzi",
       "r": "H",
       "age": 17,
       "tl": 48,
@@ -21396,10 +21396,10 @@
       "dev": "f:3fe851eb851eb852"
      },
      {
-      "n": "Bellari E.",
-      "label": "Elio Bellari",
-      "full": "Bellari Elio",
-      "sur": "Bellari",
+      "n": "Valentini M.",
+      "label": "Marco Valentini",
+      "full": "Valentini Marco",
+      "sur": "Valentini",
       "r": "C",
       "age": 16,
       "tl": 67,
@@ -21428,10 +21428,10 @@
       "dev": "f:3ff0cccccccccccc"
      },
      {
-      "n": "Matteoni",
-      "label": "Enrico Matteoni",
-      "full": "Matteoni Enrico",
-      "sur": "Matteoni",
+      "n": "Benassi S.",
+      "label": "Samuele Benassi",
+      "full": "Benassi Samuele",
+      "sur": "Benassi",
       "r": "C",
       "age": 17,
       "tl": 65,
@@ -21492,10 +21492,10 @@
       "dev": "f:3ff051eb851eb852"
      },
      {
-      "n": "Brisetti",
-      "label": "Dario Brisetti",
-      "full": "Brisetti Dario",
-      "sur": "Brisetti",
+      "n": "Benassi R.",
+      "label": "Raffaele Benassi",
+      "full": "Benassi Raffaele",
+      "sur": "Benassi",
       "r": "C",
       "age": 17,
       "tl": 58,
@@ -21524,10 +21524,10 @@
       "dev": "f:3ff2666666666666"
      },
      {
-      "n": "Bellari Emilio",
-      "label": "Emilio Bellari",
-      "full": "Bellari Emilio",
-      "sur": "Bellari",
+      "n": "Valentini Michele",
+      "label": "Michele Valentini",
+      "full": "Valentini Michele",
+      "sur": "Valentini",
       "r": "H",
       "age": 16,
       "tl": 66,
@@ -21876,10 +21876,10 @@
       "dev": "f:3feccccccccccccc"
      },
      {
-      "n": "Bortoli",
-      "label": "Andrea Bortoli",
-      "full": "Bortoli Andrea",
-      "sur": "Bortoli",
+      "n": "Gori",
+      "label": "Giacomo Gori",
+      "full": "Gori Giacomo",
+      "sur": "Gori",
       "r": "C",
       "age": 17,
       "tl": 50,
@@ -21908,10 +21908,10 @@
       "dev": "f:3feccccccccccccc"
      },
      {
-      "n": "Pastori",
-      "label": "Carlo Pastori",
-      "full": "Pastori Carlo",
-      "sur": "Pastori",
+      "n": "Ventura",
+      "label": "Diego Ventura",
+      "full": "Ventura Diego",
+      "sur": "Ventura",
       "r": "H",
       "age": 16,
       "tl": 53,
@@ -22166,10 +22166,10 @@
     ],
     "Donkey Divers (C)": [
      {
-      "n": "Matteoni",
-      "label": "Damiano Matteoni",
-      "full": "Matteoni Damiano",
-      "sur": "Matteoni",
+      "n": "Benassi",
+      "label": "Luca Benassi",
+      "full": "Benassi Luca",
+      "sur": "Benassi",
       "r": "C",
       "age": 17,
       "tl": 73,
@@ -22230,10 +22230,10 @@
       "dev": "f:3ff28f5c28f5c28f"
      },
      {
-      "n": "Pallini",
-      "label": "Renato Pallini",
-      "full": "Pallini Renato",
-      "sur": "Pallini",
+      "n": "Olivieri",
+      "label": "Francesco Olivieri",
+      "full": "Olivieri Francesco",
+      "sur": "Olivieri",
       "r": "C",
       "age": 17,
       "tl": 58,
@@ -22262,10 +22262,10 @@
       "dev": "f:3fef5c28f5c28f5c"
      },
      {
-      "n": "Bortoli",
-      "label": "Ennio Bortoli",
-      "full": "Bortoli Ennio",
-      "sur": "Bortoli",
+      "n": "Gori",
+      "label": "Riccardo Gori",
+      "full": "Gori Riccardo",
+      "sur": "Gori",
       "r": "C",
       "age": 16,
       "tl": 67,
@@ -22294,10 +22294,10 @@
       "dev": "f:3fe8f5c28f5c28f5"
      },
      {
-      "n": "Bellucci",
-      "label": "Enrico Bellucci",
-      "full": "Bellucci Enrico",
-      "sur": "Bellucci",
+      "n": "Zappa",
+      "label": "Marco Zappa",
+      "full": "Zappa Marco",
+      "sur": "Zappa",
       "r": "H",
       "age": 16,
       "tl": 70,
@@ -22390,10 +22390,10 @@
       "dev": "f:3ff6147ae147ae14"
      },
      {
-      "n": "Sarti",
-      "label": "Dino Sarti",
-      "full": "Sarti Dino",
-      "sur": "Sarti",
+      "n": "Testa",
+      "label": "Marco Testa",
+      "full": "Testa Marco",
+      "sur": "Testa",
       "r": "H",
       "age": 15,
       "tl": 60,
@@ -22422,10 +22422,10 @@
       "dev": "f:3feae147ae147ae1"
      },
      {
-      "n": "Rosati",
-      "label": "Renzo Rosati",
-      "full": "Rosati Renzo",
-      "sur": "Rosati",
+      "n": "Boschi",
+      "label": "Luca Boschi",
+      "full": "Boschi Luca",
+      "sur": "Boschi",
       "r": "C",
       "age": 17,
       "tl": 49,
@@ -22550,10 +22550,10 @@
       "dev": "f:3fee666666666666"
      },
      {
-      "n": "Venturi C.",
-      "label": "Carlo Venturi",
-      "full": "Venturi Carlo",
-      "sur": "Venturi",
+      "n": "Renzi P.",
+      "label": "Paolo Renzi",
+      "full": "Renzi Paolo",
+      "sur": "Renzi",
       "r": "H",
       "age": 17,
       "tl": 55,
@@ -22582,10 +22582,10 @@
       "dev": "f:3fefae147ae147ae"
      },
      {
-      "n": "Marini",
-      "label": "Davide Marini",
-      "full": "Marini Davide",
-      "sur": "Marini",
+      "n": "Ciccone",
+      "label": "Raffaele Ciccone",
+      "full": "Ciccone Raffaele",
+      "sur": "Ciccone",
       "r": "C",
       "age": 17,
       "tl": 45,
@@ -22614,10 +22614,10 @@
       "dev": 1
      },
      {
-      "n": "Venturi E.",
-      "label": "Enrico Venturi",
-      "full": "Venturi Enrico",
-      "sur": "Venturi",
+      "n": "Renzi V.",
+      "label": "Valerio Renzi",
+      "full": "Renzi Valerio",
+      "sur": "Renzi",
       "r": "C",
       "age": 17,
       "tl": 45,
@@ -22808,10 +22808,10 @@
       "dev": "f:3ff4f5c28f5c28f6"
      },
      {
-      "n": "Valdini",
-      "label": "Mauro Valdini",
-      "full": "Valdini Mauro",
-      "sur": "Valdini",
+      "n": "Gasparini",
+      "label": "Niccolò Gasparini",
+      "full": "Gasparini Niccolò",
+      "sur": "Gasparini",
       "r": "H",
       "age": 17,
       "tl": 70,
@@ -22904,10 +22904,10 @@
       "dev": "f:3ff4cccccccccccc"
      },
      {
-      "n": "Bellucci",
-      "label": "Dino Bellucci",
-      "full": "Bellucci Dino",
-      "sur": "Bellucci",
+      "n": "Zappa",
+      "label": "Francesco Zappa",
+      "full": "Zappa Francesco",
+      "sur": "Zappa",
       "r": "H",
       "age": 16,
       "tl": 64,
@@ -22968,10 +22968,10 @@
       "dev": "f:3fea3d70a3d70a3d"
      },
      {
-      "n": "Donelli",
-      "label": "Piero Donelli",
-      "full": "Donelli Piero",
-      "sur": "Donelli",
+      "n": "Rizzi",
+      "label": "Davide Rizzi",
+      "full": "Rizzi Davide",
+      "sur": "Rizzi",
       "r": "C",
       "age": 16,
       "tl": 56,
@@ -23000,10 +23000,10 @@
       "dev": "f:3ff2b851eb851eb8"
      },
      {
-      "n": "Rosati",
-      "label": "Valerio Rosati",
-      "full": "Rosati Valerio",
-      "sur": "Rosati",
+      "n": "Boschi",
+      "label": "Federico Boschi",
+      "full": "Boschi Federico",
+      "sur": "Boschi",
       "r": "C",
       "age": 17,
       "tl": 52,
@@ -24446,10 +24446,10 @@
       "dev": "f:3ff07ae147ae147b"
      },
      {
-      "n": "Gentili",
-      "label": "Mauro Gentili",
-      "full": "Gentili Mauro",
-      "sur": "Gentili",
+      "n": "Macri",
+      "label": "Raffaele Macri",
+      "full": "Macri Raffaele",
+      "sur": "Macri",
       "r": "H",
       "age": 16,
       "tl": 66,
@@ -24542,10 +24542,10 @@
       "dev": "f:3ff599999999999a"
      },
      {
-      "n": "Sereni",
-      "label": "Livio Sereni",
-      "full": "Sereni Livio",
-      "sur": "Sereni",
+      "n": "Andreoli",
+      "label": "Francesco Andreoli",
+      "full": "Andreoli Francesco",
+      "sur": "Andreoli",
       "r": "H",
       "age": 16,
       "tl": 55,

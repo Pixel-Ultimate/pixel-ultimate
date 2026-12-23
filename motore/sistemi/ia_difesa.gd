@@ -340,10 +340,7 @@ func adapt_of(pp: int) -> float:
 func sch_fit(pp: int) -> float:
 	var a: String = g.sch["att"] if pp == 0 else g.opp["att"]
 	var d: String = g.opp["def"] if pp == 0 else g.sch["def"]
-	var r: Variant = SchemiDati.SCH_FIT.get(a)
-	if r == null:
-		return 0.0
-	return r.get(d, 0.0)
+	return SchemiApp.fit(a, d)
 
 
 ## PWA: playRead(dTeam). A ogni ripresa, con probabilita' pari all'adattamento, i marcatori dei ricevitori previsti si mettono sulla fine del loro taglio:

@@ -40,10 +40,11 @@ static func series_stats(sv: StatoCarriera, sr: String) -> Array:
 				if r <= 0.0:
 					return i
 			return 0
+		var pesi_mete: Array = Statistiche.pesi_simulata(ro, "g", -1, true)
 		for i in int(t.get("pf", 0)):
-			var sc: int = pick.call(func(o: Dictionary) -> float: return (0.5 if str(o.get("r")) == "H" else 1.5) * (Overall.rate(o["s"], "C") - 30.0), -1)
+			var sc: int = Statistiche.estrai(R, pesi_mete)
 			st[sc]["g"] += 1
-			st[pick.call(func(o: Dictionary) -> float: return (1.6 if str(o.get("r")) == "H" else 0.6) * (Overall.rate(o["s"], "H") - 30.0), sc)]["a"] += 1
+			st[Statistiche.estrai(R, Statistiche.pesi_simulata(ro, "a", sc, true))]["a"] += 1
 		for i in int(Js.arrotonda(float(mp * Statistiche.BLK_MATCH * Forza.car_len(sv)) / float(Campo.MATCH_TARGET))):
 			st[pick.call(func(o: Dictionary) -> float: return Overall.rate(o["s"], "D") - 35.0, -1)]["b"] += 1
 		for i in ro.size():

@@ -84,14 +84,6 @@ static func carica(slot: int) -> Dictionary:
 	return _stato_da(r["contenuto"], r["avviso"])
 
 
-## La carriera com'era prima dell'ultimo salvataggio (PWA: la chiave «-bak» di «Ripristina la copia precedente»). Non scrive nulla: decide chi chiama.
-static func carica_copia(slot: int) -> Dictionary:
-	var r: Dictionary = Salvataggi.leggi_copia(TIPO, percorso(slot), StatoCarriera.SALVATAGGIO_V, MIGRAZIONI, 1, true)
-	if not r["ok"]:
-		return {"ok": false, "stato": null, "avviso": "", "errore": r["errore"], "futuro": false}
-	return _stato_da(r["contenuto"], "")
-
-
 ## Una carriera arrivata da un file di backup (formato `v`): converte e controlla la forma, senza scrivere nulla.
 static func stato_da_file(contenuto: Variant, v: int) -> Dictionary:
 	for versione in range(v, StatoCarriera.SALVATAGGIO_V):
@@ -106,6 +98,9 @@ static func _stato_da(contenuto: Variant, avviso: String) -> Dictionary:
 	if not (contenuto is Dictionary) or not _forma_valida(contenuto):
 		return {"ok": false, "stato": null, "avviso": "", "errore": "Il salvataggio non ha la forma di una carriera.", "futuro": false}
 	_completa_rosa(contenuto)
+	if int(contenuto.get("nomi_v", 0)) < Identita.NOMI_V:   # carriere cominciate con i vecchi nomi: una volta sola
+		Identita.aggiorna(contenuto)
+		contenuto["nomi_v"] = Identita.NOMI_V
 	return {"ok": true, "stato": StatoCarriera.da_dizionario(contenuto, true), "avviso": avviso, "errore": "", "futuro": false}
 
 

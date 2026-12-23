@@ -23,7 +23,7 @@ static func uw_roster(club: String, seed_str: String, _stagione: int) -> Array:
 			var sn: Array = RoseUsa.ff_split(name)
 			sur = sn[0]
 			nm = sn[1]
-		var rng: Rng = Rng.new(Js.hash_str(seed_str + "|" + club + "|" + name))
+		var rng: Rng = Rng.new(Js.hash_str(seed_str + "|" + club + "|" + Identita.seme(name)))
 		roster.append(GiocatoriVeri.us_card(sur, nm, absi(age), role, float(overall), rng, {"f": true, "ae": 1} if age < 0 else {"f": true}))
 	RevisioneOvr.applica_tornei(club, roster)
 	return SostituzioniAtleti.rosa(club, RoseLega.ln_roster_names(roster))
@@ -44,7 +44,7 @@ static func women_roster(club: String, seed_str: String, _stagione: int) -> Arra
 			var split: int = name.find(" ")
 			var nm: String = name.substr(0, split)
 			var sur: String = name.substr(split + 1)
-			var rng: Rng = Rng.new(Js.hash_str(seed_str + "|women|" + club + "|" + name))
+			var rng: Rng = Rng.new(Js.hash_str(seed_str + "|women|" + club + "|" + Identita.seme(name)))
 			var ag: Array = GiocatoriVeri.ln_age_of(name, 0, hi)
 			var extra: Dictionary = {"f": true, "gen": Js.vero(generated)}
 			if not ag[1]:
@@ -60,7 +60,7 @@ static func women_roster(club: String, seed_str: String, _stagione: int) -> Arra
 		var role2: String = r[4]
 		var level2: int = r[5]
 		var name2: String = nm2 + " " + sur2
-		var rng2: Rng = Rng.new(Js.hash_str(seed_str + "|women|" + club + "|" + name2))
+		var rng2: Rng = Rng.new(Js.hash_str(seed_str + "|women|" + club + "|" + Identita.seme(name2)))
 		var ya: Array = [-age, false] if age < 0 else GiocatoriVeri.ln_age_of(name2, age, hi2)
 		out.append(GiocatoriVeri.us_card(sur2, nm2, ya[0], role2, float(level2), rng2, {"f": true} if ya[1] else {"f": true, "ae": 1}))
 	RevisioneOvr.applica_tornei(club, out)

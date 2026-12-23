@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
+  "pwa_src": "b14a817b52b934fbfa9650b7edeb5d79c97f557f",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -3597,7 +3597,7 @@
        "po": null,
        "news": [
         "Stagione 1 conclusa: Restate in Serie A: 6° su 10. Premio di 20 crediti, lo sponsor non paga il bonus.",
-        "MVP del campionato: Lara Vignoli (Tequila Junior).",
+        "MVP del campionato: Elena Brambati (Tequila Junior).",
         "Derby perso contro CUS Padova Tane Malefiche: lo spogliatoio ci è rimasto male."
        ],
        "nAlerts": 23,
@@ -3903,7 +3903,7 @@
        "aw": [
         {
          "k": "MVP del campionato",
-         "name": "Lara Vignoli",
+         "name": "Elena Brambati",
          "team": "Tequila Junior",
          "txt": "2 mete, 20 assist, 7 difese",
          "mine": false
@@ -3917,7 +3917,7 @@
         },
         {
          "k": "Difensore dell’anno",
-         "name": "Viola Roncelli",
+         "name": "Anna Angelini",
          "team": "Tequila Junior",
          "txt": "11 difese",
          "mine": false
@@ -3931,14 +3931,14 @@
         },
         {
          "k": "Re degli assist",
-         "name": "Lara Vignoli",
+         "name": "Elena Brambati",
          "team": "Tequila Junior",
          "txt": "20 assist",
          "mine": false
         },
         {
          "k": "Rivelazione dell’anno",
-         "name": "Lara Vignoli",
+         "name": "Elena Brambati",
          "team": "Tequila Junior",
          "txt": "17 anni: 2 mete, 20 assist, 7 difese",
          "mine": false
@@ -3953,7 +3953,7 @@
        ],
        "best7": [
         {
-         "name": "Lara Vignoli",
+         "name": "Elena Brambati",
          "team": "Tequila Junior",
          "pos": "H",
          "mine": false
@@ -3965,7 +3965,7 @@
          "mine": false
         },
         {
-         "name": "Ada Montesi",
+         "name": "Matilde Moroni",
          "team": "CUS Padova Tane Malefiche",
          "pos": "H",
          "mine": false
@@ -7387,7 +7387,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con 36MAdonnine in Italia Women · Serie B. In panchina: Edoardo Ricci.",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 74; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 74; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con AUT FireFlies: sfidarla vale di più."
        ],
        "nAlerts": 3,
@@ -7676,12 +7676,12 @@
        "po": null,
        "news": [
         "Inizia la carriera con 36MAdonnine in Italia Women · Serie B. In panchina: Edoardo Ricci.",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 74; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 74; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con AUT FireFlies: sfidarla vale di più."
        ],
        "nAlerts": 4,
        "alerts": [
-        "Alba Matteoni si è infortunata in modo serio: 7 partite di stop.",
+        "Elisa Benassi si è infortunata in modo serio: 7 partite di stop.",
         "Antonella Finis si è infortunata in modo serio: 6 partite di stop."
        ],
        "sq": [
@@ -7965,13 +7965,13 @@
        "po": null,
        "news": [
         "Inizia la carriera con 36MAdonnine in Italia Women · Serie B. In panchina: Edoardo Ricci.",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 74; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 74; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con AUT FireFlies: sfidarla vale di più."
        ],
        "nAlerts": 5,
        "alerts": [
-        "Lara Sereni si è infortunata: 4 partite di stop.",
-        "Alba Matteoni si è infortunata in modo serio: 7 partite di stop."
+        "Aurora Andreoli si è infortunata: 4 partite di stop.",
+        "Elisa Benassi si è infortunata in modo serio: 7 partite di stop."
        ],
        "sq": [
         [
@@ -8254,13 +8254,13 @@
        "po": null,
        "news": [
         "Inizia la carriera con 36MAdonnine in Italia Women · Serie B. In panchina: Edoardo Ricci.",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 74; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 74; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con AUT FireFlies: sfidarla vale di più."
        ],
        "nAlerts": 6,
        "alerts": [
-        "Rita Pastori si è infortunata in modo serio: 6 partite di stop.",
-        "Lara Sereni si è infortunata: 4 partite di stop."
+        "Giorgia Ventura si è infortunata in modo serio: 6 partite di stop.",
+        "Aurora Andreoli si è infortunata: 4 partite di stop."
        ],
        "sq": [
         [
@@ -8544,12 +8544,12 @@
        "news": [
         "Derby vinto contro AUT FireFlies: +10 crediti, morale e reputazione in crescita.",
         "Inizia la carriera con 36MAdonnine in Italia Women · Serie B. In panchina: Edoardo Ricci.",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 74; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 74; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 7,
        "alerts": [
-        "Carla Venturi si è infortunata in modo serio: 7 partite di stop.",
-        "Rita Pastori si è infortunata in modo serio: 6 partite di stop."
+        "Emma Renzi si è infortunata in modo serio: 7 partite di stop.",
+        "Giorgia Ventura si è infortunata in modo serio: 6 partite di stop."
        ],
        "sq": [
         [
@@ -8833,12 +8833,12 @@
        "news": [
         "Derby vinto contro AUT FireFlies: +10 crediti, morale e reputazione in crescita.",
         "Inizia la carriera con 36MAdonnine in Italia Women · Serie B. In panchina: Edoardo Ricci.",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 74; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 74; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 7,
        "alerts": [
-        "Carla Venturi si è infortunata in modo serio: 7 partite di stop.",
-        "Rita Pastori si è infortunata in modo serio: 6 partite di stop."
+        "Emma Renzi si è infortunata in modo serio: 7 partite di stop.",
+        "Giorgia Ventura si è infortunata in modo serio: 6 partite di stop."
        ],
        "sq": [
         [
@@ -9122,12 +9122,12 @@
        "news": [
         "Derby vinto contro AUT FireFlies: +10 crediti, morale e reputazione in crescita.",
         "Inizia la carriera con 36MAdonnine in Italia Women · Serie B. In panchina: Edoardo Ricci.",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 74; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 74; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 10,
        "alerts": [
         "Antonella Finis è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Velocità −2, Scatto −1.",
-        "Sofia Dalleri si è infortunata in modo serio: 6 partite di stop."
+        "Noemi Capelli si è infortunata in modo serio: 6 partite di stop."
        ],
        "sq": [
         [
@@ -9411,12 +9411,12 @@
        "news": [
         "Derby vinto contro AUT FireFlies: +10 crediti, morale e reputazione in crescita.",
         "Inizia la carriera con 36MAdonnine in Italia Women · Serie B. In panchina: Edoardo Ricci.",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 74; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 74; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 12,
        "alerts": [
         "Beatrice Arisi si è infortunata in modo serio: 6 partite di stop.",
-        "Alice Biondelli si è infortunata: 1 partita di stop."
+        "Emma Benassi si è infortunata: 1 partita di stop."
        ],
        "sq": [
         [
@@ -9700,12 +9700,12 @@
        "news": [
         "Derby vinto contro AUT FireFlies: +10 crediti, morale e reputazione in crescita.",
         "Inizia la carriera con 36MAdonnine in Italia Women · Serie B. In panchina: Edoardo Ricci.",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 74; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 74; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 14,
        "alerts": [
-        "Alba Matteoni è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Salto −1, Scatto −1.",
-        "Alice Biondelli è guarita ed è di nuovo disponibile."
+        "Elisa Benassi è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Salto −1, Scatto −1.",
+        "Emma Benassi è guarita ed è di nuovo disponibile."
        ],
        "sq": [
         [
@@ -9989,12 +9989,12 @@
        "news": [
         "Derby vinto contro AUT FireFlies: +10 crediti, morale e reputazione in crescita.",
         "Inizia la carriera con 36MAdonnine in Italia Women · Serie B. In panchina: Edoardo Ricci.",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 74; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 74; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 15,
        "alerts": [
-        "Rita Pastori è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Salto −1, Velocità −2.",
-        "Alba Matteoni è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Salto −1, Scatto −1."
+        "Giorgia Ventura è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Salto −1, Velocità −2.",
+        "Elisa Benassi è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Salto −1, Scatto −1."
        ],
        "sq": [
         [
@@ -10282,8 +10282,8 @@
        ],
        "nAlerts": 16,
        "alerts": [
-        "Alba Matteoni si è infortunata: 3 partite di stop.",
-        "Rita Pastori è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Salto −1, Velocità −2."
+        "Elisa Benassi si è infortunata: 3 partite di stop.",
+        "Giorgia Ventura è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Salto −1, Velocità −2."
        ],
        "sq": [
         [
@@ -10579,7 +10579,7 @@
        "nAlerts": 19,
        "alerts": [
         "Antonella Finis si è infortunata in modo serio: 5 partite di stop.",
-        "Carla Venturi è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Salto −1, Agilità −2."
+        "Emma Renzi è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Salto −1, Agilità −2."
        ],
        "sq": [
         [
@@ -10867,8 +10867,8 @@
        ],
        "nAlerts": 23,
        "alerts": [
-        "Sofia Dalleri è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Velocità −2, Scatto −1.",
-        "Alice Biondelli ha mancato il suo obiettivo (arrivare a Overall 71) ed è delusa."
+        "Noemi Capelli è guarita ed è di nuovo disponibile. Lo stop lungo ha lasciato il segno: Velocità −2, Scatto −1.",
+        "Emma Benassi ha mancato il suo obiettivo (arrivare a Overall 71) ed è delusa."
        ],
        "sq": [
         [
@@ -11120,7 +11120,7 @@
         },
         {
          "k": "Rivelazione dell’anno",
-         "name": "Ada Novelli",
+         "name": "Beatrice Morandi",
          "team": "Tequila U17",
          "txt": "14 anni: 1 mete, 17 assist, 3 difese",
          "mine": false
@@ -11301,14 +11301,14 @@
        "res": 0,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Lara Morelli (Overall 67, +2), Sofia Dalleri (Overall 62, +2), Irene Roncelli (Overall 72, +1).",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 75; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Sara Volta (Overall 67, +2), Noemi Capelli (Overall 62, +2), Caterina Angelini (Overall 72, +1).",
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 75; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 4 operazioni tra le altre squadre (4 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 29,
        "alerts": [
         "Antonella Finis (40 anni, Overall 52) ha annunciato che questa sarà la sua ultima stagione.",
-        "Preparazione estiva. I maggiori progressi: Lara Morelli (Overall 67, +2), Sofia Dalleri (Overall 62, +2), Irene Roncelli (Overall 72, +1)."
+        "Preparazione estiva. I maggiori progressi: Sara Volta (Overall 67, +2), Noemi Capelli (Overall 62, +2), Caterina Angelini (Overall 72, +1)."
        ],
        "sq": [
         [
@@ -11529,7 +11529,7 @@
       },
       "sq": [
        {
-        "full": "Sereni Lara",
+        "full": "Andreoli Aurora",
         "age": 17,
         "s": {
          "lan": 71,
@@ -11549,7 +11549,7 @@
         "sk": 1
        },
        {
-        "full": "Roncelli Irene",
+        "full": "Angelini Caterina",
         "age": 17,
         "s": {
          "lan": 59,
@@ -11569,7 +11569,7 @@
         "sk": 1
        },
        {
-        "full": "Venturi Carla",
+        "full": "Renzi Emma",
         "age": 18,
         "s": {
          "lan": 65,
@@ -11589,7 +11589,7 @@
         "sk": 1
        },
        {
-        "full": "Biondelli Alice",
+        "full": "Benassi Emma",
         "age": 17,
         "s": {
          "lan": 73,
@@ -11609,7 +11609,7 @@
         "sk": 1
        },
        {
-        "full": "Morelli Lara",
+        "full": "Volta Sara",
         "age": 18,
         "s": {
          "lan": 56,
@@ -11629,7 +11629,7 @@
         "sk": 1
        },
        {
-        "full": "Matteoni Alba",
+        "full": "Benassi Elisa",
         "age": 16,
         "s": {
          "lan": 67,
@@ -11649,7 +11649,7 @@
         "sk": 1
        },
        {
-        "full": "Pastori Rita",
+        "full": "Ventura Giorgia",
         "age": 16,
         "s": {
          "lan": 69,
@@ -11709,7 +11709,7 @@
         "sk": 1
        },
        {
-        "full": "Dalleri Sofia",
+        "full": "Capelli Noemi",
         "age": 17,
         "s": {
          "lan": 66,
@@ -11749,7 +11749,7 @@
         "sk": 1
        },
        {
-        "full": "Pastori Laura",
+        "full": "Ventura Martina",
         "age": 18,
         "s": {
          "lan": 58,
@@ -12056,13 +12056,13 @@
        "res": 1,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Lara Morelli (Overall 67, +2), Sofia Dalleri (Overall 62, +2), Irene Roncelli (Overall 72, +1).",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 75; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Sara Volta (Overall 67, +2), Noemi Capelli (Overall 62, +2), Caterina Angelini (Overall 72, +1).",
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 75; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 4 operazioni tra le altre squadre (4 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 30,
        "alerts": [
-        "Alba Matteoni si è infortunata: 4 partite di stop.",
+        "Elisa Benassi si è infortunata: 4 partite di stop.",
         "Antonella Finis (40 anni, Overall 52) ha annunciato che questa sarà la sua ultima stagione."
        ],
        "sq": [
@@ -12353,13 +12353,13 @@
        "res": 2,
        "po": null,
        "news": [
-        "Preparazione estiva. I maggiori progressi: Lara Morelli (Overall 67, +2), Sofia Dalleri (Overall 62, +2), Irene Roncelli (Overall 72, +1).",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 75; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva. I maggiori progressi: Sara Volta (Overall 67, +2), Noemi Capelli (Overall 62, +2), Caterina Angelini (Overall 72, +1).",
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 75; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 4 operazioni tra le altre squadre (4 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 30,
        "alerts": [
-        "Alba Matteoni si è infortunata: 4 partite di stop.",
+        "Elisa Benassi si è infortunata: 4 partite di stop.",
         "Antonella Finis (40 anni, Overall 52) ha annunciato che questa sarà la sua ultima stagione."
        ],
        "sq": [
@@ -12651,13 +12651,13 @@
        "po": null,
        "news": [
         "Derby vinto contro METACARPE: +10 crediti, morale e reputazione in crescita.",
-        "Preparazione estiva. I maggiori progressi: Lara Morelli (Overall 67, +2), Sofia Dalleri (Overall 62, +2), Irene Roncelli (Overall 72, +1).",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 75; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Preparazione estiva. I maggiori progressi: Sara Volta (Overall 67, +2), Noemi Capelli (Overall 62, +2), Caterina Angelini (Overall 72, +1).",
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 75; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 31,
        "alerts": [
-        "Alice Biondelli si è infortunata: 1 partita di stop.",
-        "Alba Matteoni si è infortunata: 4 partite di stop."
+        "Emma Benassi si è infortunata: 1 partita di stop.",
+        "Elisa Benassi si è infortunata: 4 partite di stop."
        ],
        "sq": [
         [
@@ -12948,13 +12948,13 @@
        "po": null,
        "news": [
         "Derby vinto contro METACARPE: +10 crediti, morale e reputazione in crescita.",
-        "Preparazione estiva. I maggiori progressi: Lara Morelli (Overall 67, +2), Sofia Dalleri (Overall 62, +2), Irene Roncelli (Overall 72, +1).",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 75; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Preparazione estiva. I maggiori progressi: Sara Volta (Overall 67, +2), Noemi Capelli (Overall 62, +2), Caterina Angelini (Overall 72, +1).",
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 75; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 33,
        "alerts": [
-        "Laura Pastori si è infortunata: 1 partita di stop.",
-        "Alice Biondelli è guarita ed è di nuovo disponibile."
+        "Martina Ventura si è infortunata: 1 partita di stop.",
+        "Emma Benassi è guarita ed è di nuovo disponibile."
        ],
        "sq": [
         [
@@ -13245,13 +13245,13 @@
        "po": null,
        "news": [
         "Derby vinto contro METACARPE: +10 crediti, morale e reputazione in crescita.",
-        "Preparazione estiva. I maggiori progressi: Lara Morelli (Overall 67, +2), Sofia Dalleri (Overall 62, +2), Irene Roncelli (Overall 72, +1).",
-        "Obiettivi personali di questa stagione: Lara Sereni vuole arrivare a Overall 76; Irene Roncelli vuole arrivare a Overall 75; Alice Biondelli vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Preparazione estiva. I maggiori progressi: Sara Volta (Overall 67, +2), Noemi Capelli (Overall 62, +2), Caterina Angelini (Overall 72, +1).",
+        "Obiettivi personali di questa stagione: Aurora Andreoli vuole arrivare a Overall 76; Caterina Angelini vuole arrivare a Overall 75; Emma Benassi vuole arrivare a Overall 71. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 36,
        "alerts": [
         "Giulia Nizzi Grifi si è infortunata in modo serio: 7 partite di stop.",
-        "Laura Pastori è guarita ed è di nuovo disponibile."
+        "Martina Ventura è guarita ed è di nuovo disponibile."
        ],
        "sq": [
         [
@@ -22021,7 +22021,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con Wuf.: sfidarla vale di più."
        ],
        "nAlerts": 3,
@@ -22334,7 +22334,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con Wuf.: sfidarla vale di più."
        ],
        "nAlerts": 4,
@@ -22647,7 +22647,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con Wuf.: sfidarla vale di più."
        ],
        "nAlerts": 6,
@@ -22960,7 +22960,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con Wuf.: sfidarla vale di più."
        ],
        "nAlerts": 7,
@@ -23273,7 +23273,7 @@
        "po": null,
        "news": [
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Nasce una rivalità con Wuf.: sfidarla vale di più."
        ],
        "nAlerts": 9,
@@ -23587,7 +23587,7 @@
        "news": [
         "Derby perso contro Wuf.: lo spogliatoio ci è rimasto male.",
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 11,
        "alerts": [
@@ -23907,7 +23907,7 @@
        "news": [
         "Derby perso contro Wuf.: lo spogliatoio ci è rimasto male.",
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 12,
        "alerts": [
@@ -24227,7 +24227,7 @@
        "news": [
         "Derby perso contro Wuf.: lo spogliatoio ci è rimasto male.",
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 13,
        "alerts": [
@@ -24547,7 +24547,7 @@
        "news": [
         "Derby perso contro Wuf.: lo spogliatoio ci è rimasto male.",
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 14,
        "alerts": [
@@ -24867,7 +24867,7 @@
        "news": [
         "Derby perso contro Wuf.: lo spogliatoio ci è rimasto male.",
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 16,
        "alerts": [
@@ -25187,7 +25187,7 @@
        "news": [
         "Derby perso contro Wuf.: lo spogliatoio ci è rimasto male.",
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 16,
        "alerts": [
@@ -25507,11 +25507,11 @@
        "news": [
         "Derby perso contro Wuf.: lo spogliatoio ci è rimasto male.",
         "Inizia la carriera con Mooncup Astra in Belgio Women · N1. In panchina: Alberto Marchetti.",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 94; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 87. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 18,
        "alerts": [
-        "Hannah Janssens si è infortunata in modo serio: 5 partite di stop.",
+        "Inès Cornelis si è infortunata in modo serio: 5 partite di stop.",
         "Anouk Maurer si è infortunata: 3 partite di stop."
        ],
        "sq": [
@@ -25825,7 +25825,7 @@
        "nAlerts": 22,
        "alerts": [
         "Louna Chaouchi è guarita ed è di nuovo disponibile.",
-        "Hannah Janssens ha mancato il suo obiettivo (arrivare a Overall 87) ed è delusa."
+        "Inès Cornelis ha mancato il suo obiettivo (arrivare a Overall 87) ed è delusa."
        ],
        "sq": [
         [
@@ -26243,14 +26243,14 @@
        "res": 0,
        "po": null,
        "news": [
-        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Hannah Janssens (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Inès Cornelis (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 26,
        "alerts": [
         "Margaux Mertens (32 anni) comincia a pensare al ritiro: se gioca poco o cala, potrebbe smettere già a fine stagione.",
-        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Hannah Janssens (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1)."
+        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Inès Cornelis (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1)."
        ],
        "sq": [
         [
@@ -26600,7 +26600,7 @@
         "sk": 1
        },
        {
-        "full": "Janssens Hannah",
+        "full": "Cornelis Inès",
         "age": 17,
         "s": {
          "lan": 88,
@@ -27001,8 +27001,8 @@
        "res": 1,
        "po": null,
        "news": [
-        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Hannah Janssens (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Inès Cornelis (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 27,
@@ -27323,8 +27323,8 @@
        "res": 2,
        "po": null,
        "news": [
-        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Hannah Janssens (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Inès Cornelis (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 31,
@@ -27645,8 +27645,8 @@
        "res": 3,
        "po": null,
        "news": [
-        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Hannah Janssens (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
+        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Inès Cornelis (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 2 operazioni tra le altre squadre (2 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 33,
@@ -27968,8 +27968,8 @@
        "po": null,
        "news": [
         "Derby vinto contro Wuf.: +14 crediti, morale e reputazione in crescita.",
-        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Hannah Janssens (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Inès Cornelis (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 35,
        "alerts": [
@@ -28290,8 +28290,8 @@
        "po": null,
        "news": [
         "Derby vinto contro Wuf.: +14 crediti, morale e reputazione in crescita.",
-        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Hannah Janssens (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
-        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Hannah Janssens vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
+        "Preparazione estiva: 3 sedute nelle giornate senza partita. I maggiori progressi: Inès Cornelis (Overall 85, +1), Camille Lambert (Overall 81, +1), Maiwenn Le duc (Overall 92, +1).",
+        "Obiettivi personali di questa stagione: Maiwenn Le duc vuole arrivare a Overall 95; Tifaine Latchy vuole servire almeno 5 assist; Inès Cornelis vuole arrivare a Overall 88. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 36,
        "alerts": [
@@ -32826,13 +32826,13 @@
        "res": 0,
        "po": null,
        "news": [
-        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Lara Lacroix (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
+        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Léonie Besson (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
         "Obiettivi personali di questa stagione: Eva Bornot vuole segnare almeno 4 mete; Zoé Forget vuole segnare almeno 4 mete; Juliette Bertrand vuole arrivare a Overall 89. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 3 operazioni tra le altre squadre (3 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 27,
        "alerts": [
-        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Lara Lacroix (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
+        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Léonie Besson (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
         "Obiettivi personali di questa stagione: Eva Bornot vuole segnare almeno 4 mete; Zoé Forget vuole segnare almeno 4 mete; Juliette Bertrand vuole arrivare a Overall 89. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "sq": [
@@ -33108,7 +33108,7 @@
         "sk": 1
        },
        {
-        "full": "Lacroix Lara",
+        "full": "Besson Léonie",
         "age": 18,
         "s": {
          "lan": 84,
@@ -33644,14 +33644,14 @@
        "res": 1,
        "po": null,
        "news": [
-        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Lara Lacroix (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
+        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Léonie Besson (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
         "Obiettivi personali di questa stagione: Eva Bornot vuole segnare almeno 4 mete; Zoé Forget vuole segnare almeno 4 mete; Juliette Bertrand vuole arrivare a Overall 89. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 3 operazioni tra le altre squadre (3 acquisti). I colpi più grandi:"
        ],
        "nAlerts": 28,
        "alerts": [
         "Alice Roux si è infortunata in modo serio: 7 partite di stop.",
-        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Lara Lacroix (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1)."
+        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Léonie Besson (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1)."
        ],
        "sq": [
         [
@@ -33991,7 +33991,7 @@
        "res": 2,
        "po": null,
        "news": [
-        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Lara Lacroix (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
+        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Léonie Besson (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
         "Obiettivi personali di questa stagione: Eva Bornot vuole segnare almeno 4 mete; Zoé Forget vuole segnare almeno 4 mete; Juliette Bertrand vuole arrivare a Overall 89. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 3 operazioni tra le altre squadre (3 acquisti). I colpi più grandi:"
        ],
@@ -34338,7 +34338,7 @@
        "res": 3,
        "po": null,
        "news": [
-        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Lara Lacroix (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
+        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Léonie Besson (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
         "Obiettivi personali di questa stagione: Eva Bornot vuole segnare almeno 4 mete; Zoé Forget vuole segnare almeno 4 mete; Juliette Bertrand vuole arrivare a Overall 89. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via.",
         "Mercato d’estate: 3 operazioni tra le altre squadre (3 acquisti). I colpi più grandi:"
        ],
@@ -34686,7 +34686,7 @@
        "po": null,
        "news": [
         "Derby vinto contro PUC Ultimate Women: +14 crediti, morale e reputazione in crescita.",
-        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Lara Lacroix (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
+        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Léonie Besson (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
         "Obiettivi personali di questa stagione: Eva Bornot vuole segnare almeno 4 mete; Zoé Forget vuole segnare almeno 4 mete; Juliette Bertrand vuole arrivare a Overall 89. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 33,
@@ -35033,7 +35033,7 @@
        "po": null,
        "news": [
         "Derby vinto contro PUC Ultimate Women: +14 crediti, morale e reputazione in crescita.",
-        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Lara Lacroix (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
+        "Preparazione estiva: 5 sedute nelle giornate senza partita. I maggiori progressi: Léonie Besson (Overall 84, +2), Lalie Blanchard (Overall 83, +1), Marion Durand (Overall 78, +1).",
         "Obiettivi personali di questa stagione: Eva Bornot vuole segnare almeno 4 mete; Zoé Forget vuole segnare almeno 4 mete; Juliette Bertrand vuole arrivare a Overall 89. Se li raggiungono sono più motivati; se restano delusi più volte, chiederanno di andare via."
        ],
        "nAlerts": 35,

@@ -235,11 +235,14 @@ func opp_schemes() -> void:
 		g.opp["att"] = ok[0] if not ok.is_empty() else _wpick(SchemiDati.SCH_ATT, w_a2)
 	else:
 		g.opp["att"] = _wpick(SchemiDati.SCH_ATT, w_a2)
+	# solo app: una difesa che il tuo schema sta bucando si cambia, invece di insistere
+	var bucate: Array = [] if RegolePwa.solo_pwa or lv["adapt"] <= 0.0 else SchemiApp.bucate(g.pt_log, sa)
 	if sa != null and s.rng.prossimo() < lv["adapt"]:
 		var dl: Array = Js.ordina_stabile(SchemiDati.SCH_DEF, func(a: String, b: String) -> float: return SchemiDati.SCH_EFF[sa][a] - SchemiDati.SCH_EFF[sa][b])
-		g.opp["def"] = dl[0]
+		var tiene: Array = dl.filter(func(k: String) -> bool: return not bucate.has(k))
+		g.opp["def"] = tiene[0] if not tiene.is_empty() else dl[0]
 	else:
-		g.opp["def"] = _wpick(SchemiDati.SCH_DEF, w_d)
+		g.opp["def"] = _wpick(SchemiDati.SCH_DEF, func(k: String) -> float: return w_d.call(k) * (SchemiApp.BUCATA_PESO if bucate.has(k) else 1.0))
 	# marcatura dell'IA: parte dall'identita' e si corregge con cio' che ha osservato (tanti passaggi corti riusciti: anticipo; tanti lanci lunghi: contenimento)
 	var pr: float = idn["press"]
 	var o: Dictionary = g.obs

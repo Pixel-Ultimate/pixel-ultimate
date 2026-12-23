@@ -23,7 +23,7 @@ static func rosa(club: String, seed_str: String, _stagione: int) -> Array:
 		var full: String = (nm + " " + sur).strip_edges()
 		var eta: Array = [int(r[2]), true] if int(r[2]) > 0 else GiocatoriVeri.ln_age_of(full, 0, 0)
 		var f: bool = int(r[5]) == 1
-		var rng: Rng = Rng.new(Js.hash_str(seed_str + "|mixed|" + club + "|" + full))
+		var rng: Rng = Rng.new(Js.hash_str(seed_str + "|mixed|" + club + "|" + Identita.seme(full)))
 		var extra: Dictionary = {"f": f}
 		if not eta[1]:
 			extra["ae"] = 1
@@ -91,5 +91,5 @@ static func _inventato(lk: String, club: String, f: bool, ruolo: String, livello
 			break
 	usati[nm + " " + sur] = true
 	var eta: int = 19 + int(floorf(rg.prossimo() * 5.0)) + int(floorf(rg.prossimo() * 5.0)) + int(floorf(rg.prossimo() * 4.0))
-	var rng: Rng = Rng.new(Js.hash_str(seed_str + "|" + club + "|" + sur + nm))
+	var rng: Rng = Rng.new(Js.hash_str(seed_str + "|" + club + "|" + Identita.seme(sur + nm)))
 	return GiocatoriVeri.us_card(sur, nm, eta, ruolo, clampf(livello, 36.0, 99.0), rng, {"f": f, "gen": true})

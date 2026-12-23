@@ -121,12 +121,8 @@ func _tutti_i_club(lk: String) -> Array:
 
 
 ## PWA: LEAGUES[].roster(n): la rosa con cui partiresti.
-static func rosa_anteprima(lk: String, n: String) -> Array:
-	if lk == "IT":
-		return Italia.rosa_anteprima(n)
-	if Mondo.us_league(lk):
-		return RoseUsa.us_roster(n, "preview|" + n, {}, 1)
-	return RoseLega.ln_roster(n, "preview|" + n, {}, 1)
+static func rosa_anteprima(_lk: String, n: String) -> Array:
+	return Mondo.rosa_anteprima(n)
 
 
 ## PWA: previewPower, usPreview, lnPreview.

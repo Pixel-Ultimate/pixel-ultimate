@@ -5,10 +5,10 @@
 const fs=require('fs'),os=require('os'),path=require('path');
 const ROOT=path.join(__dirname,'..','..');
 async function apri(){
-  const {build}=require(path.join(ROOT,'legacy-pwa','tools','build.js'));
+  const {sorgentePwa}=require('./pwa');
   let chromium;
   try{({chromium}=require('playwright'));}catch(e){({chromium}=require(path.join(ROOT,'legacy-pwa','node_modules','playwright')));}   // in CI Playwright sta in legacy-pwa/node_modules
-  let html=build();const mk='requestAnimationFrame(frame);\n})();',i=html.lastIndexOf(mk);
+  let html=sorgentePwa();const mk='requestAnimationFrame(frame);\n})();',i=html.lastIndexOf(mk);
   if(i<0)throw new Error('non trovo la fine del gioco nel file costruito');
   html=html.slice(0,i)+'window.__ev=s=>eval(s);\n'+html.slice(i);
   const tmp=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'parita-')),'gioco.html');fs.writeFileSync(tmp,html);

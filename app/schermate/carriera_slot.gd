@@ -164,7 +164,7 @@ func _elimina(n: int, squadra: String) -> Button:
 	var b: Button = _tasto("Elimina carriera", "pericolo")
 	b.name = "elimina_%d" % n
 	b.pressed.connect(func() -> void:
-		conferma("Eliminare la carriera nello slot %d?" % n, "La carriera di %s e la sua copia precedente verranno eliminate definitivamente." % squadra, "Elimina carriera", true, func() -> void:
+		conferma("Eliminare la carriera nello slot %d?" % n, "La carriera di %s verrà eliminata definitivamente." % squadra, "Elimina carriera", true, func() -> void:
 			var esito: Error = ArchivioCarriera.elimina(n)
 			if CarrieraApp.slot == n:
 				CarrieraApp.chiudi()   # la carriera in memoria non deve tornare al prossimo salvataggio

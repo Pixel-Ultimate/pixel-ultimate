@@ -100,6 +100,7 @@
         "tests/parita/test_rose_club.gd",
         "tests/riferimenti/rose_",
         "servizi/calcoli/",
+        "tests/unita/test_mondo_vivo.gd",
         "tests/unita/test_calcoli_pronti.gd"
       ],
       "collegate": [
@@ -119,6 +120,7 @@
         "tests/riferimenti/schemi_dati.json",
         "tests/parita/test_motore_partite.gd",
         "tests/riferimenti/motore_partite.json",
+        "tests/unita/test_schemi_app.gd",
         "tests/unita/test_ciclo_vita_motore.gd",
         "tests/unita/test_ia_partita.gd",
         "tools/diagnostica/bilancio-ia.gd",

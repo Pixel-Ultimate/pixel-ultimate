@@ -143,7 +143,7 @@ static func obj_base(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		return
 	var c: Dictionary = obj_ctx(sv)
 	var exp: int = obj_last(sv, obj_exp(sv, c["names"], c["cat"], c["pow"]), c["n"])
-	sv.d["obj"] = obj_for(sv, ctx, "bal", exp)
+	sv.d["obj"] = obj_for(sv, ctx, "bal", maxi(1, exp - Ambizione.scatti(sv)))
 
 
 ## PWA: setObjective(). L'obiettivo della dirigenza e' la base dei tre contratti di sponsor.

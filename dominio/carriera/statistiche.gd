@@ -50,6 +50,49 @@ static func _wp(rng: Rng, arr: Array, w: Callable) -> Variant:
 	return arr[0]
 
 
+## Solo app: la parte di mete e di assist che va agli Handler nelle partite simulate, la stessa misurata in campo (4,3% e 28%, su 15.000 mete). Con i pesi della PWA erano il 30% e il 69%:
+## chi alternava partite giocate e simulate vedeva due sport diversi. La quota e' del ruolo intero, cosi' non dipende da quanti Handler ci sono in rosa ne' da quanto sono forti.
+const QUOTA_H: Dictionary = {"g": 0.045, "a": 0.28}
+
+
+## I pesi con cui si sceglie chi segna («g») o chi serve l'assist («a»). `chi`: le schede; `salta`: l'indice di chi ha segnato, o -1; `panchina`: true se dall'ottavo in poi si gioca meno.
+static func pesi_simulata(chi: Array, cosa: String, salta: int, panchina: bool) -> Array:
+	var pesi: Array = []
+	var tot: Dictionary = {"H": 0.0, "C": 0.0}
+	for i in chi.size():
+		var ruolo: String = "H" if Overall.role_r(chi[i]) == "H" else "C"
+		var v: float = 0.0
+		if i != salta:
+			v = maxf(0.1, _peso_ruolo_pwa(ruolo, cosa) * (Overall.rate(chi[i]["s"], "C" if cosa == "g" else "H") - 30.0)) * (0.45 if panchina and i >= 7 else 1.0)
+		pesi.append(v)
+		tot[ruolo] += v
+	if RegolePwa.solo_pwa or tot["H"] <= 0.0 or tot["C"] <= 0.0:
+		return pesi
+	for i in chi.size():
+		var h: bool = Overall.role_r(chi[i]) == "H"
+		pesi[i] = pesi[i] * (QUOTA_H[cosa] / tot["H"] if h else (1.0 - QUOTA_H[cosa]) / tot["C"])
+	return pesi
+
+
+## Chi esce con quei pesi: un numero a caso solo, come nella PWA. Ritorna l'indice.
+static func estrai(rng: Rng, pesi: Array) -> int:
+	var tot: float = 0.0
+	for v in pesi:
+		tot += v
+	var r: float = rng.prossimo() * tot
+	for i in pesi.size():
+		r -= pesi[i]
+		if r <= 0.0:
+			return i
+	return 0
+
+
+static func _peso_ruolo_pwa(ruolo: String, cosa: String) -> float:
+	if cosa == "g":
+		return 0.5 if ruolo == "H" else 1.5
+	return 1.6 if ruolo == "H" else 0.6
+
+
 ## PWA: simMatchStats(goals). Dopo una partita simulata: mete e assist distribuiti tra chi sarebbe sceso in campo, secondo ruolo e qualita'.
 static func sim_match_stats(sv: StatoCarriera, ctx: ContestoCarriera, goals: int) -> void:
 	var ids: Array = RosaLinee.match_line(sv, "lineO") + RosaLinee.match_line(sv, "lineD")
@@ -62,10 +105,11 @@ static func sim_match_stats(sv: StatoCarriera, ctx: ContestoCarriera, goals: int
 	var pl: Array = set_.map(func(i: int) -> Dictionary: return sv.squad[i])
 	var g: Dictionary = {}
 	var a: Dictionary = {}
+	var pesi_mete: Array = pesi_simulata(pl, "g", -1, false)
 	for i in goals:
-		var sc: Dictionary = _wp(ctx.rng, pl, func(p: Dictionary) -> float: return (0.5 if Overall.role_r(p) == "H" else 1.5) * (Overall.rate(p["s"], "C") - 30.0))
-		var altri: Array = pl.filter(func(p: Dictionary) -> bool: return not is_same(p, sc))
-		var asi: Dictionary = _wp(ctx.rng, altri, func(p: Dictionary) -> float: return (1.6 if Overall.role_r(p) == "H" else 0.6) * (Overall.rate(p["s"], "H") - 30.0))
+		var chi: int = estrai(ctx.rng, pesi_mete)
+		var sc: Dictionary = pl[chi]
+		var asi: Dictionary = pl[estrai(ctx.rng, pesi_simulata(pl, "a", chi, false))]
 		g[sc["full"]] = int(g.get(sc["full"], 0)) + 1
 		a[asi["full"]] = int(a.get(asi["full"], 0)) + 1
 	var b: Dictionary = {}
@@ -109,10 +153,11 @@ static func ls_match(sv: StatoCarriera, ctx: ContestoCarriera, team: String, goa
 		return 0
 	for o in ro:
 		_ls_of(o)["mp"] += 1
+	var pesi_mete: Array = pesi_simulata(ro, "g", -1, true)
 	for i in goals:
-		var sc: int = pick.call(func(o: Dictionary) -> float: return (0.5 if str(o.get("r")) == "H" else 1.5) * (Overall.rate(o["s"], "C") - 30.0), -1)
+		var sc: int = estrai(ctx.rng, pesi_mete)
 		_ls_of(ro[sc])["g"] += 1
-		var asi: int = pick.call(func(o: Dictionary) -> float: return (1.6 if str(o.get("r")) == "H" else 0.6) * (Overall.rate(o["s"], "H") - 30.0), sc)
+		var asi: int = estrai(ctx.rng, pesi_simulata(ro, "a", sc, true))
 		_ls_of(ro[asi])["a"] += 1
 	var nb: int = int(Js.arrotonda(float(BLK_MATCH * Forza.car_len(sv)) / float(Campo.MATCH_TARGET)))
 	for i in nb:

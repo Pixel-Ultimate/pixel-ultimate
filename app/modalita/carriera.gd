@@ -144,15 +144,6 @@ static func apri(slot_n: int) -> Dictionary:
 	return r
 
 
-## PWA: il gestore di «clBak». La carriera torna com'era prima dell'ultimo salvataggio (e quella di adesso diventa la copia). Ritorna il messaggio d'errore, vuoto se e' andata.
-static func ripristina_copia() -> String:
-	var r: Dictionary = ArchivioCarriera.carica_copia(slot)
-	if not r["ok"]:
-		return "Nessuna copia precedente disponibile."
-	sostituisci(r["stato"])
-	return "" if errore_salvataggio == OK else "Salvataggio non riuscito"
-
-
 ## PWA: persist(). Salva la carriera nello slot (se ce n'e' una).
 static func salva() -> int:
 	if not attiva() or slot < 1:

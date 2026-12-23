@@ -126,6 +126,13 @@ const strato=p=>p.split('/')[0];
   });
   check('Preset di esportazione senza segreti né percorsi personali',e);
 }
+// 9) nessun nome di persona sotto i 18 anni nei dati del gioco (tools/dati/identita.js): l'errore dice solo il file e quanti, mai il nome
+{
+  const e=[],dati=[...elenca('dati/json',p=>p.endsWith('.json')),...elenca('docs/dati',p=>p.endsWith('.csv'))];
+  const r=require('child_process').spawnSync(process.execPath,['tools/dati/identita.js','cerca',...dati],{cwd:ROOT,encoding:'utf8'});
+  if(r.status!==0)e.push('nomi da sostituire nei dati: node tools/dati/identita.js cerca');
+  check('Nessun nome di minorenne nei dati',e);
+}
 let male=0;
 for(const c of out){console.log(`  [${c.errori.length?'NO':'OK'}] ${c.nome}`);for(const x of c.errori){console.log('        '+x);male++;}for(const x of c.avvisi)console.log('        avviso: '+x);}
 console.log(male?`\n${male} problema/i nei controlli di Godot.`:'\nControlli di Godot superati.');

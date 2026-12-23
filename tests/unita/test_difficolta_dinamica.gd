@@ -130,12 +130,12 @@ func test_car_diff() -> void:
 
 
 ## Le partite simulate della Carriera passano da Forza.scarto_rapido (docs/DIFFERENZE-NOTE.md, «Partite rapide del proprio club»): qui si provano le probabilita' che ne escono davvero,
-## in una partita a 7 mete. A Estrema: 32% alla pari, 73% con +10 di forza. A Estrema +5: 8%, 23% con +5, 36% con +10, 47% con +15.
+## in una partita a 7 mete. A Estrema: 32% alla pari, 73% con +10 di forza. A Estrema +5: 8%, 23% con +5, 36% con +10, 51% con +15 (47% prima del 23/12/2026: le favorite nette vincono di piu', Forza.SIM_NETTO).
 func test_simulate_non_diventano_impossibili() -> void:
 	var chance: Callable = func(forza_in_piu: float, dyn: int) -> float:
 		var cd: Dictionary = Forza.car_diff(_carriera({"diff": "dyn", "dynP": dyn}))
 		return PartiteSimulate.match_win_p(PartiteSimulate.sim_point_p(Forza.scarto_rapido(forza_in_piu, cd)), 7)
-	for voce in [[9, 0.0, 0.32], [9, 10.0, 0.73], [Forza.DYN_MAX, 0.0, 0.08], [Forza.DYN_MAX, 5.0, 0.23], [Forza.DYN_MAX, 10.0, 0.36], [Forza.DYN_MAX, 15.0, 0.47]]:
+	for voce in [[9, 0.0, 0.32], [9, 10.0, 0.73], [Forza.DYN_MAX, 0.0, 0.08], [Forza.DYN_MAX, 5.0, 0.23], [Forza.DYN_MAX, 10.0, 0.36], [Forza.DYN_MAX, 15.0, 0.51]]:
 		var c: float = chance.call(voce[1], voce[0])
 		ok("Dinamica a %d tacche con +%d di forza: si vince circa il %d%% delle simulate" % [voce[0], voce[1], roundi(voce[2] * 100.0)], absf(c - voce[2]) < 0.02, str(c))
 	var scende: bool = true

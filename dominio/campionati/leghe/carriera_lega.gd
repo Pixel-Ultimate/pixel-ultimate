@@ -24,6 +24,7 @@ static func start_career(nome: String, ctx: ContestoCarriera, opt: Dictionary = 
 	sv.d["rost"] = rost
 	sv.d["squad"] = RoseLega.ln_roster(nome, "preview|" + nome, {}, season).map(func(o: Dictionary) -> Dictionary: return AvvioCarriera.da_voce_roster(o))   # la tua rosa: quella del club, come per le avversarie
 	RosaLinee.apply_surnames(sv)
+	RicambioEstero.porta_a_oggi(sv, opt)
 	GiroStagione.begin_season(sv, ctx)
 	sv.d.merge(opt.get("carry", {}), true)   # se arrivi da un altro campionato: allenatore, storico e traguardi restano tuoi
 	AvvioCarriera.career_init(sv, ctx)

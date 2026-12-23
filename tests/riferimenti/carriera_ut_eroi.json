@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
+  "pwa_src": "b14a817b52b934fbfa9650b7edeb5d79c97f557f",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -64,8 +64,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -135,8 +135,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -206,8 +206,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -278,8 +278,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -356,8 +356,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -430,8 +430,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -505,8 +505,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -585,8 +585,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -660,8 +660,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -735,8 +735,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -810,8 +810,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -885,8 +885,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -960,8 +960,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -1040,8 +1040,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       "lupo"
      ],
      "sel": [
@@ -1099,8 +1099,8 @@
       "giraffa",
       null,
       null,
-      null,
       "clone",
+      null,
       null
      ],
      "sel": [
@@ -1150,7 +1150,7 @@
       null,
       null,
       null,
-      null,
+      "ghiaccio",
       null,
       null,
       null,
@@ -1158,8 +1158,8 @@
       "polpo",
       null,
       null,
-      "ghiaccio",
       "clone",
+      null,
       null
      ],
      "sel": [
@@ -1605,7 +1605,7 @@
      "C"
     ],
     [
-     "Comte-Offenbach Clara",
+     "Boschi Federico",
      42,
      "H"
     ],
@@ -1640,7 +1640,7 @@
      "C"
     ],
     [
-     "Boscali Alessandro",
+     "Angelini Giacomo",
      61,
      "C"
     ],
@@ -1675,7 +1675,7 @@
      "H"
     ],
     [
-     "Ben Grotheer",
+     "Andreoli Francesco",
      43,
      "C"
     ],
@@ -1705,7 +1705,7 @@
      "H"
     ],
     [
-     "Amerighi Andrea",
+     "Albrecht Lukas",
      67,
      "C"
     ],

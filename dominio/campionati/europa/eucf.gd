@@ -91,9 +91,9 @@ static func _rosa_estera(sv: StatoCarriera, n: String) -> Array:
 	var livello: float = _livello_estero(sv, n)
 	var rosa: Array
 	if FormatiLeghe.by().has(n):
-		rosa = RoseLega.ln_roster(n, seme, {"p": livello}, sv.season)
+		rosa = RicambioEstero.rosa(sv, n, RoseLega.ln_roster(n, seme, {"p": livello}, sv.season), false)   # il livello dell'edizione e' gia' nella rosa
 	elif Dati.italia()["real"].has(n):
-		rosa = Mondo.foreign_roster(n, seme, sv.season)
+		rosa = RicambioEstero.rosa(sv, n, Mondo.foreign_roster(n, seme, sv.season))
 	else:
 		return GenerazioneRose.make_roster(livello, seme + "|" + n)
 	rosa = LegaIncrociata.abroad_drop(sv, rosa)

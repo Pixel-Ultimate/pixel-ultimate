@@ -330,7 +330,14 @@ func _riga(voce: String, valore: String, colore: Color = TemaPixel.INK) -> HBoxC
 
 ## Le righe di un preventivo (PWA: staffQuoteHTML).
 func _preventivo(sv: StatoCarriera, k: String, level: int, cost: int) -> Array:
-	return Bilancio.staff_quote(sv, CarrieraApp.ctx, k, level, cost).map(func(x: Array) -> HBoxContainer: return _riga(str(x[0]), "%d crediti" % int(x[1]), TemaPixel.BAD if int(x[1]) < 0 else TemaPixel.INK))
+	var righe: Array = Bilancio.staff_quote(sv, CarrieraApp.ctx, k, level, cost).map(func(x: Array) -> Control: return _riga(str(x[0]), "%d crediti" % int(x[1]), TemaPixel.BAD if int(x[1]) < 0 else TemaPixel.INK))
+	var rosso: String = "" if RegolePwa.solo_pwa or cost == 0 else Bilancio.avviso_rosso(sv, CarrieraApp.ctx, float(cost - Staff.remaining(sv, k)))
+	if rosso != "":   # solo app: prima di firmare si vede fra quante partite i conti andrebbero in rosso
+		var avviso: Label = TemaPixel.etichetta(rosso, 15, TemaPixel.BAD_TESTO)
+		avviso.name = "avviso_rosso"
+		avviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		righe.append(avviso)
+	return righe
 
 
 func _chiedi_rescissione(sv: StatoCarriera, k: String) -> void:

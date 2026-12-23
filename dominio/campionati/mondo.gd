@@ -189,8 +189,21 @@ static func q_roster(nome: String, minimo: int, stagione: int) -> Array:
 	return GenerazioneRose.make_roster(float(Dati.italia()["team"][nome]["power"]), "qm|" + nome)
 
 
-## PWA: qPower(n), con i decimali: la forza della rosa di Partita veloce con almeno 7 giocatori.
+## PWA: LEAGUES[].roster(n). La rosa con cui un club comincia: quella che si vede scegliendo la squadra e con cui parte la carriera.
+static func rosa_anteprima(nome: String, stagione: int = 1) -> Array:
+	if ClubUsa.team().has(nome):
+		return RoseUsa.us_roster(nome, "preview|" + nome, {}, stagione)
+	if FormatiLeghe.by().has(nome):
+		return RoseLega.ln_roster(nome, "preview|" + nome, {}, stagione)
+	return Italia.rosa_anteprima(nome)
+
+
+## PWA: qPower(n), con i decimali: LA forza mostrata di un club fuori da una carriera in corso (Partita veloce, Torneo, scelta della squadra).
+## Nell'app e' sempre Potenza.roster_power della rosa di partenza, cosi' lo stesso club ha lo stesso numero in ogni schermata; in carriera la stessa formula usa la rosa di oggi
+## (Forza.team_pow) e, per i club che la carriera non simula, RicambioEstero.forza. La forza dichiarata nei dati serve solo a costruire le rose e non si mostra mai.
 static func q_power(nome: String, stagione: int) -> float:
+	if not RegolePwa.solo_pwa:
+		return Potenza.roster_power(rosa_anteprima(nome, stagione))
 	return Potenza.roster_power(q_roster(nome, 7, stagione))
 
 
