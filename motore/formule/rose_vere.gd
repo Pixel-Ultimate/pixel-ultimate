@@ -134,7 +134,7 @@ static func real_roster(rows: Array, seme: String, opt: Dictionary, prec: Callab
 	for idx in lista.size():
 		var o: Dictionary = lista[idx]
 		var full: String = ((o["sur"] + " " + o["nm"]) as String).strip_edges() + (" (g%d)" % idx if o["gen"] else "")
-		var rng: Rng = Rng.da_testo(seme + "|" + full)   # un generatore per giocatore: il suo talento non cambia se cambia il resto del roster
+		var rng: Rng = Rng.da_testo(seme + "|" + Identita.seme(full))   # un generatore per giocatore: il suo talento non cambia se cambia il resto del roster
 		var tot: int = o["a"] + o["g"]
 		var d: float = float(o["a"] - o["g"]) / tot if tot != 0 else 0.0
 		var lvl: float = 44 + float(tot - REAL_MIN) / (REAL_MAX - REAL_MIN) * 22 + float(opt.get("off", 0))
@@ -148,7 +148,7 @@ static func real_roster(rows: Array, seme: String, opt: Dictionary, prec: Callab
 		var age: int = o["age"]
 		if age == 0:
 			age = eta[eta.size() >> 1] if eta.size() > 0 else flavor_age(flavor, rng)
-		var h: float = Rng.da_testo(seme + "|tal|" + full).prossimo()
+		var h: float = Rng.da_testo(seme + "|tal|" + Identita.seme(full)).prossimo()
 		var pc: Variant = null
 		if not o["gen"] and prec.is_valid():
 			pc = prec.call(full, age)
@@ -163,7 +163,7 @@ static func real_roster(rows: Array, seme: String, opt: Dictionary, prec: Callab
 		if o["ov"] != 0:
 			# GIOCATORE CON OVERALL ASSEGNATO (revisione 2026): statistiche esatte per quel valore nel ruolo noto o in quello che dicono le sue statistiche
 			var rl: String = o["rl"] if o["rl"] != "" else ruolo
-			var st0: Dictionary = StatisticheDaOverall.ut_stats(rl, o["ov"], Rng.da_testo(seme + "|ov|" + full))
+			var st0: Dictionary = StatisticheDaOverall.ut_stats(rl, o["ov"], Rng.da_testo(seme + "|ov|" + Identita.seme(full)))
 			if o["ld"] and rl == "H":
 				StatisticheDaOverall.stats_linea_difesa(st0, o["ov"])
 			var rr: String = "H" if rl == "H" else "C"

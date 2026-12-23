@@ -139,6 +139,8 @@ func score_goal(team: int, p: GiocatoreSim, kind: Variant = null) -> void:
 		g.seen["def"][kd] = (g.seen["def"][kd] if g.seen["def"].has(kd) else 0) + 1
 	# per il riepilogo della partita
 	g.pt_log.append({"rec": 1 - int(g.pull_team), "by": team, "att": g.sch["att"], "def": g.sch["def"]})
+	if not RegolePwa.solo_pwa:
+		g.pt_log.back()["od"] = g.opp["def"]   # la difesa dell'IA in questo punto: la cambia se il tuo schema la buca
 	var r_tab: Dictionary = g.sch_r if team == 0 else g.def_r
 	var k2: String = g.sch["att"] if team == 0 else g.sch["def"]
 	if not r_tab.has(k2):

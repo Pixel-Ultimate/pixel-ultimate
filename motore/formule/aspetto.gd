@@ -9,7 +9,7 @@ const DEF_LOOK: Dictionary = {"hair": "#3a2616", "skin": "#f0c9a4", "style": 0, 
 
 ## PWA: makeLook(key, f). Deterministico dal nome: stesso nome = stesso aspetto.
 static func make_look(chiave: String, f: bool) -> Dictionary:
-	var r: Rng = Rng.da_testo("look|" + chiave)
+	var r: Rng = Rng.da_testo("look|" + Identita.seme(chiave))
 	var g: Dictionary = Dati.generazione()
 	var veri: Dictionary = g["aspetti"]
 	if veri.has(chiave):

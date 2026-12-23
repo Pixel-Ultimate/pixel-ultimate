@@ -1,7 +1,7 @@
 extends Collaudo
 ## La scheda «Carriera» delle Impostazioni (le vecchie opzioni della carriera): c'e' solo se le Impostazioni si aprono dalla carriera; la difficolta' si cambia
 ## e per i Riconoscimenti conta la piu' bassa giocata nella stagione (a stagione in corso, prima un avviso se il badge cambia); la durata scelta resta nel salvataggio e vale per la partita; ricominciare chiede conferma
-## senza cancellare niente, e si torna alla copia precedente. Uscendo, le Impostazioni tornano quelle del titolo.
+## senza cancellare niente. Uscendo, le Impostazioni tornano quelle del titolo.
 
 
 func area() -> String:
@@ -75,12 +75,7 @@ func test_opzioni() -> void:
 	uguale("la durata e' nel salvataggio", 9, Forza.car_len(CarrieraApp.sv))
 	CarrieraApp.sv.d["len"] = 5
 	CarrieraApp.salva()
-	(s.find_child("ripristina", true, false) as Button).pressed.emit()
-	await albero.process_frame
-	ok("tornare indietro chiede conferma", s.finestra_aperta() and Forza.car_len(CarrieraApp.sv) == 5)
-	s.chiudi_finestra()
-	uguale("la copia precedente si ripristina", "", CarrieraApp.ripristina_copia())
-	uguale("e riporta la carriera com'era", 9, Forza.car_len(CarrieraApp.sv))
+	ok("non si torna alla copia precedente", s.find_child("ripristina", true, false) == null)
 	CarrieraApp.sv.round = 3
 	CarrieraApp.sv.d["diff"] = "hard"
 	CarrieraApp.sv.d.erase("dynP")

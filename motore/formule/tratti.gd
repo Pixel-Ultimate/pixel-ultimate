@@ -18,7 +18,7 @@ const TRAITS: Dictionary = {
 
 ## PWA: traitFor(name, st, role). Restituisce la chiave del tratto o "" (null nella PWA).
 static func trait_for(nome: String, st: Dictionary, ruolo: String) -> String:
-	if Js.hash_str("trait|" + nome) % 100 >= 42:
+	if Js.hash_str("trait|" + Identita.seme(nome)) % 100 >= 42:
 		return ""
 	var somma: int = 0
 	for k in Overall.KEYS:
@@ -45,4 +45,4 @@ static func trait_for(nome: String, st: Dictionary, ruolo: String) -> String:
 
 ## PWA: devOf. Velocita' di crescita individuale: da 0,70 (lenta) a 1,40 (rapida).
 static func dev_of(nome: String) -> float:
-	return 0.7 + float(Js.hash_str("dev|" + nome) % 71) / 100
+	return 0.7 + float(Js.hash_str("dev|" + Identita.seme(nome)) % 71) / 100

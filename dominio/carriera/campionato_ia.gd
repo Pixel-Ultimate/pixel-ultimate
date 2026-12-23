@@ -126,8 +126,8 @@ static func age_players(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 	for n in rost:
 		for o in rost[n]:
 			if not RegolePwa.solo_pwa and o.get("prove_sviluppo") is Dictionary:
-				var rng: Rng = Rng.da_testo("seduta|%s|%d" % [o.get("full", ""), sv.season])
-				var indirizzo: Dictionary = Allenamenti.CATS[int(Js.hash_str(str(o.get("full", ""))) % Allenamenti.CATS.size())]
+				var rng: Rng = Rng.da_testo("seduta|%s|%d" % [Identita.seme(str(o.get("full", ""))), sv.season])
+				var indirizzo: Dictionary = Allenamenti.CATS[int(Js.hash_str(Identita.seme(str(o.get("full", "")))) % Allenamenti.CATS.size())]
 				var cambi: Array = []
 				for _seduta: int in 5:
 					cambi.append_array(Allenamenti.train_category(rng, o, indirizzo)["changes"])
@@ -198,6 +198,9 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 	var cyc: Dictionary = sv.d["cyc"]
 	var blas: Dictionary = _blasone(sv)
 	var onda: Dictionary = {} if RegolePwa.solo_pwa else onda_serie(sv, R)
+	var spinte: Dictionary = TalentiMondo.alternanza(sv)
+	var fasce: Array = [] if RegolePwa.solo_pwa else TalentiMondo.fasce(sv)
+	var ritmo: float = TalentiMondo.ritmo(sv, fasce[0].size()) if not fasce.is_empty() else 1.0
 	for n in rost:
 		var ro3: Array = rost[n]
 		if ro3.is_empty():
@@ -226,7 +229,7 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 			fa_add(sv, w, n)
 		var prev: float = float(cyc.get(n, 0.0)) if cyc.get(n) else 0.0
 		cyc[n] = clampf(prev * 0.75 + (R.call() * 2.0 - 1.0) * 2.6, -7.0, 7.0)
-		var gap: float = clampf(float(anc[n]) + float(cyc[n]) + float(onda.get(n, 0.0)) + Dinamica.dom_boost(sv, n) - Potenza.roster_level(ro3), -3.0, 3.0) * (0.8 if RegolePwa.solo_pwa else FORZA_CORREZIONE)
+		var gap: float = clampf(float(anc[n]) + float(cyc[n]) + float(onda.get(n, 0.0)) + float(spinte.get(n, 0.0)) + Dinamica.dom_boost(sv, n) - Potenza.roster_level(ro3), -3.0, 3.0) * (0.8 if RegolePwa.solo_pwa else FORZA_CORREZIONE)
 		var best: Array = Js.ordina_stabile(ro3, by_ovr_desc).slice(0, 11)
 		if absf(gap) > 0.3:
 			for o in best:
@@ -240,6 +243,8 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 					continue
 				# Solo app: giovani un po' piu' protetti dalla correzione in giu', cosi' chi cresce arriva in prima squadra invece di fermarsi a 24 anni.
 				if gap < 0.0 and not RegolePwa.solo_pwa and int(o["age"]) <= 25 and R.call() < (SALVA_GIOVANI if int(o["age"]) < 24 else SALVA_24_25):
+					continue
+				if gap < 0.0 and TalentiMondo.protetto(o, ritmo, R):
 					continue
 				var g: float = gap * (1.5 if gap > 0.0 else 1.7)
 				# Solo app: dai 30 anni la correzione in giu' toglie tutto al fisico e meta' alla tecnica: i veterani perdono anche tecnica, ma piu' piano.
@@ -264,6 +269,8 @@ static func evolve_league(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		# non perdono per sempre la loro forza quando quella generazione smette. Chi sale sopra il blasone resta libero di salire.
 		var ritorno: float = 0.0 if RegolePwa.solo_pwa or not blas.has(n) else maxf(0.0, float(blas[n]) - float(anc[n])) * RITORNO_BLASONE
 		anc[n] = clampf(maxf(float(anc[n]) + (Potenza.roster_level(ro3) - Dinamica.dom_boost(sv, n) - float(anc[n])) * 0.18 + ritorno + (R.call() * 2.0 - 1.0) * 0.5, hist_floor(sv, n)), 36.0, 94.0)
+	for t: Dictionary in TalentiMondo.estate(sv, ctx).slice(0, 2):
+		Notizie.news(sv, "Da tenere d’occhio: %s (%d anni, Overall %d) si affaccia in prima squadra con %s." % [t["o"]["label"], t["o"]["age"], int(Js.arrotonda(Overall.ovr_x(t["o"]))), t["club"]])
 	if not ret.is_empty():
 		Notizie.news(sv, "Si ritirano: %s%s." % [", ".join(ret.slice(0, 4)), " e altri" if ret.size() > 4 else ""])
 	var mine: Array = sv.d["mem"][sv.sr]

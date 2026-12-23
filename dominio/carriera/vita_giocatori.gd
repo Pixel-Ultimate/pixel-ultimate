@@ -19,13 +19,13 @@ static func _chiave(x: Dictionary) -> String:
 
 ## PWA: retBase(x). L'eta' base di soglia del ritiro (33-39).
 static func ret_base(x: Dictionary) -> int:
-	return 33 + Js.hash_str("rit|" + _chiave(x)) % 7
+	return 33 + Js.hash_str("rit|" + Identita.seme(_chiave(x))) % 7
 
 
 ## PWA: retAnchor(x). Mai prima dell'eta' a cui gia' giocava: chi a 45 anni gioca ancora non smette domani.
 static func ret_anchor(x: Dictionary) -> int:
 	if x.get("ra") == null:
-		x["ra"] = maxi(ret_base(x), int(x["age"]) + 1 + Js.hash_str("ra|" + _chiave(x)) % 4)
+		x["ra"] = maxi(ret_base(x), int(x["age"]) + 1 + Js.hash_str("ra|" + Identita.seme(_chiave(x))) % 4)
 	return int(x["ra"])
 
 
@@ -176,6 +176,7 @@ static func life_after_match(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		sv.d["offer"] = null
 	var ref: float = Forza.squad_level(sv)
 	var gone: Array = []
+	var scontenti: Array = []   # chi comincia a lamentarsi in questa giornata: un avviso solo per tutti
 	for p in sv.squad:
 		var m: Variant = p.get("m")
 		if m is Dictionary and m.get("pts", 0) > 0:
@@ -193,6 +194,9 @@ static func life_after_match(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 		var mood: int = int(p.get("mood", 0))
 		if p["idle"] >= 6 and mood == 0:
 			p["mood"] = 1
+			if not RegolePwa.solo_pwa:
+				scontenti.append(p)
+				continue
 			Notizie.alert_add(sv, "mood", "%s (Overall %d) non gioca da %d partite ed è scontent%s: inserisci il nome in una linea o finirà per chiedere la cessione." % [Notizie.pname(p), Overall.ovr(p), p["idle"], Notizie.oa(p)], {"full": p["full"], "imp": true})
 		elif p["idle"] >= 10 and mood == 1:
 			if p.get("prom") and sv.squad.size() - gone.size() > RosaLinee.SQ_MIN:
@@ -202,6 +206,7 @@ static func life_after_match(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 				Notizie.alert_add(sv, "mood", "%s chiede di essere cedut%s: non gioca da %d partite." % [Notizie.pname(p), Notizie.oa(p), p["idle"]], {"full": p["full"], "act": "unhappy"})
 		elif p["idle"] >= 14 and mood == 2 and sv.squad.size() - gone.size() > RosaLinee.SQ_MIN:
 			gone.append(p)
+	_avviso_panchina(sv, scontenti)
 	if sv.squad.any(func(p: Dictionary) -> bool: return int(p.get("mood", 0)) == 2):
 		sv.mor = clampf(sv.mor - 1.0, 0.0, 100.0)
 	for p in gone:
@@ -222,6 +227,31 @@ static func life_after_match(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
 			var price: int = int(Js.arrotonda(Economia.price_of(p) * 1.35)) + 5
 			sv.d["offer"] = {"full": p["full"], "team": team, "price": price, "round": sv.round}
 			Notizie.alert_add(sv, "off", "%s (%s) offre %d crediti per %s (Overall %d). L’offerta vale fino alla prossima partita." % [team, StagioneUsa.conf_name(StagioneUsa.conf_of(team)) if Mondo.is_us(sv) else (Campionato.SERIES_NAME[FormatiLeghe.key(sv.d["lk"], FormatiLeghe.by()[team]["t"])] if Mondo.is_ln(sv) else Campionato.SERIES_NAME[up]), price, Notizie.pname(p), Overall.ovr(p)], {"full": p["full"], "act": "offer", "data": {"team": team, "price": price}})
+
+
+## Solo app: chi comincia a lamentarsi perche' non gioca. Uno solo: il suo avviso, con parole diverse da un giocatore all'altro; piu' d'uno nella stessa giornata: un avviso unico con tutti i nomi.
+## Chi si era gia' lamentato in questa stagione ha un promemoria breve, senza finestra: la notizia si legge nella posta. Le conseguenze (umore, richiesta di cessione) restano per tutti quelle di prima.
+static func _avviso_panchina(sv: StatoCarriera, chi: Array) -> void:
+	if chi.is_empty():
+		return
+	var nuovi: Array = chi.filter(func(p: Dictionary) -> bool: return int(p.get("lagS", 0)) != sv.season)
+	for p in chi:
+		p["lagS"] = sv.season
+	if chi.size() > 1:
+		var nomi: String = ", ".join(chi.map(func(p: Dictionary) -> String: return "%s (%d)" % [Notizie.pname(p), Overall.ovr(p)]))
+		Notizie.alert_add(sv, "mood", "Vogliono più spazio: %s. Non giocano da %d partite. Fai ruotare le linee o qualcuno chiederà la cessione." % [nomi, chi[0]["idle"]], {"full": chi[0]["full"], "imp": not nuovi.is_empty()})
+		return
+	var p: Dictionary = chi[0]
+	if nuovi.is_empty():
+		Notizie.alert_add(sv, "mood", "%s è di nuovo in panchina da %d partite e l’umore scende." % [Notizie.pname(p), p["idle"]], {"full": p["full"]})
+		return
+	var dati: Array = [Notizie.pname(p), Overall.ovr(p), p["idle"]]
+	var testo: String
+	match Js.hash_str("panchina|%s|%d" % [Identita.seme(str(p["full"])), sv.season]) % 3:
+		0: testo = "%s (Overall %d) non gioca da %d partite ed è scontent%s: inserisci il nome in una linea o finirà per chiedere la cessione." % (dati + [Notizie.oa(p)])
+		1: testo = "%s (Overall %d) è in panchina da %d partite e comincia a innervosirsi: serve qualche punto in campo, o chiederà la cessione." % dati
+		_: testo = "%s (Overall %d) vuole più spazio dopo %d partite senza giocare. Basta un posto in una linea." % dati
+	Notizie.alert_add(sv, "mood", testo, {"full": p["full"], "imp": true})
 
 
 ## PWA: offerAnswer(yes). La risposta a un'offerta di un altro club.

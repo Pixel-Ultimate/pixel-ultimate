@@ -14,6 +14,12 @@ static var lette: Dictionary = {}
 
 ## Paragrafi dell'app che non sono piu' quelli della PWA (docs/DIFFERENZE-NOTE.md): il testo vecchio e quello nuovo. Le traduzioni dei nuovi stanno in dati/lingue/app.json («ricchi»).
 const PARAGRAFI_NUOVI: Dictionary = {
+	"Gli <b>slot</b> sono tre carriere separate sullo stesso dispositivo: «Carriera» nel menu iniziale li mostra per primi. Gli slot occupati offrono «Continua», «Nuova carriera» ed «Elimina carriera»; quelli vuoti mostrano solo «Nuova carriera». Per sostituire o eliminare una carriera devi confermare; l’eliminazione rimuove anche la copia precedente. Esportare e importare un file vale per lo slot in cui sei.":
+		"Gli <b>slot</b> sono tre carriere separate sullo stesso dispositivo: «Carriera» nel menu iniziale li mostra per primi. Gli slot occupati offrono «Continua», «Nuova carriera» ed «Elimina carriera»; quelli vuoti mostrano solo «Nuova carriera». Per sostituire o eliminare una carriera devi confermare. Esportare e importare un file vale per lo slot in cui sei.",
+	"<b>T1</b>: il più efficace, ma va eseguito bene (serve Visione alta).":
+		"<b>T1</b>: tra i più efficaci, ma va eseguito bene (serve Visione alta). Se uno schema segna troppo, l’avversaria cambia difesa.",
+	"<i>T1</i>: schema a sequenza, il più efficace (3 handler dietro, 4 cutter davanti). Si esegue alla lettera tanto più quanto è alta la Visione.":
+		"<i>T1</i>: schema a sequenza, tra i più efficaci (3 handler dietro, 4 cutter davanti). Si esegue alla lettera tanto più quanto è alta la Visione. Se segna troppo, l’avversaria cambia difesa.",
 	# Le durate vere sono in Durata.METE (5, 7, 9): tests/unita/test_tutorial_durate.gd controlla che il manuale non ne citi altre.
 	"Vince chi arriva per primo a 7 mete (11 o 15 nelle partite più lunghe).":
 		"Vince chi arriva per primo a 7 mete (5 o 9 nelle partite più brevi o più lunghe).",
@@ -186,6 +192,8 @@ const LEGENDA_CARRIERA: Dictionary = {
 		{"x": "<b>★ nei Rinnovi</b>: conviene rinnovare. <b>▲ e ▼</b> nel Mercato: quanto il giocatore è meglio o peggio del più debole della tua rosa nello stesso ruolo."},
 	],
 }
+const GUIDA_MONDO: Dictionary = {"x": "<b>Il mondo va avanti</b>: ogni tanto si affaccia un giovane già forte, più spesso nelle serie alte ma a volte anche in quelle basse. Chi vince tanti titoli di fila rallenta e le rivali si rinforzano. Con gli anni cambiano giocatori anche le squadre straniere."}
+const GUIDA_SOLDI: Dictionary = {"x": "<b>Soldi fermi</b>: con molti crediti in cassa e la squadra ferma da due stagioni, la dirigenza alza l’obiettivo e una parte dei tifosi resta a casa finché non investi. Quando assumi, compri o rinnovi, un avviso dice se a questo ritmo la cassa andrà in rosso."}
 const GUIDA_MIXED: Dictionary = {
 	"x": "<b>Mixed</b>: la terza divisione, accanto a maschile e femminile. Italia Mixed ha Serie A e B (30 club); USA Mixed gioca nel formato USA (48 club, Conference e Nationals). I club Mixed giocano solo tra loro. In campo vanno 4 giocatori di un genere e 3 dell'altro, a turni, e si cambia solo con lo stesso genere. Le rose hanno almeno 7 giocatori e 7 giocatrici.",
 }
@@ -216,6 +224,8 @@ static func _tabella() -> Dictionary:
 		t["guida"][2]["v"].append({"x": "<b>Difesa in Eventi</b>. Punta con il joystick e tocca le frecce blu per scattare. Sul cerchio del tuffo tocca di nuovo sul verde. Il cerchio rosso indica Handblock. Il triangolo giallo indica chi controlli. Tocca le frecce opposte per passare al difensore con il triangolo bianco. Tieni premuto per marcare il lanciatore."})
 		t["guida"][5]["v"].append(LEGENDA_CARRIERA)
 		t["guida"][5]["v"].append(GUIDA_MIXED)
+		t["guida"][5]["v"].append(GUIDA_MONDO)
+		t["guida"][5]["v"].append(GUIDA_SOLDI)
 		t["tutorial"][4]["les"].append(LEZIONE_MIXED)
 		for passo in t["passi"]:
 			match str(passo["id"]):

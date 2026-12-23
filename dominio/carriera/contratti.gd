@@ -110,7 +110,7 @@ static func anni(p: Dictionary) -> int:
 ## (almeno 2, altrimenti tutti i veterani scadrebbero insieme).
 static func _anni_iniziali(p: Dictionary) -> int:
 	var tetto: int = maxi(2, durata(int(p.get("age", 25))))
-	var h: float = float(Js.hash_str("%s|contratto" % str(p.get("full", ""))) % 1000) / 1000.0
+	var h: float = float(Js.hash_str("%s|contratto" % Identita.seme(str(p.get("full", "")))) % 1000) / 1000.0
 	if h < SCADENZE_PRIMO_ANNO:
 		return 1
 	return 2 + mini(tetto - 2, int(floorf((h - SCADENZE_PRIMO_ANNO) / (1.0 - SCADENZE_PRIMO_ANNO) * float(tetto - 1))))

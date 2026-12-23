@@ -81,7 +81,7 @@ func test_file() -> void:
 	uguale("tutti gli slot e le altre modalita'", "", SalvataggioFile.importa(letto, 0, true, true))
 	ok("ogni slot al suo posto", CarrieraApp.slot == 1 and CarrieraApp.sv.team == "BFD La Fotta Offence" and ArchivioCarriera.carica(2)["stato"].team == "CUS Padova Barbastreji")
 	ok("il torneo è tornato", Torneo.attuale.get("size") == 8)
-	uguale("la carriera sostituita resta tra le copie", "CUS Padova Barbastreji", ArchivioCarriera.carica_copia(1)["stato"].team)
+	uguale("la carriera sostituita resta tra le copie", "CUS Padova Barbastreji", Salvataggi.leggi_copia(ArchivioCarriera.TIPO, ArchivioCarriera.percorso(1), StatoCarriera.SALVATAGGIO_V)["contenuto"]["team"])
 
 	var testo: String = FileAccess.get_file_as_string(file).replace("BFD La Fotta Offence", "CUS Padova Barbastreji")
 	var rotto: String = PROVA + "rotto.json"

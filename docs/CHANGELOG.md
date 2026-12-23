@@ -5,6 +5,14 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **Carriera: il mondo va avanti.** Ogni tanto si affaccia un giovane già forte, anche in Serie B e C: dopo vent'anni ci sono ancora fuoriclasse da battere. I campionati non li vince quasi sempre la stessa squadra. Le squadre straniere cambiano giocatori con gli anni e chi cambia lega a carriera avanzata non trova più una lega di anziani.
+- **Carriera: soldi e scelte.** Se la cassa è piena e la squadra è ferma da due stagioni, la dirigenza chiede di più e una parte dei tifosi resta a casa finché non investi (a Facile la metà). Prima di assumere, comprare o rinnovare un avviso dice fra quante partite andresti in rosso.
+- **Carriera: avvisi della panchina più ordinati.** Chi vuole più spazio nella stessa giornata sta in un messaggio solo, con i nomi. Frasi più varie.
+- **Partite simulate più simili a quelle giocate.** Mete e assist si dividono fra Handler e Cutter come in campo. Chi è nettamente più forte (da 8 punti in su) vince più spesso.
+- **T1 meno dominante.** Le difese lo leggono meglio e, se uno schema segna troppo, il computer cambia difesa.
+- **La forza di una squadra è la stessa ovunque.** Scelta della carriera, partita veloce, tornei e offerte usano tutti la rosa vera e la stessa formula.
+- **Tolto «Ripristina la copia precedente»** dalle Opzioni della carriera. Se un salvataggio si rovina, il gioco recupera ancora la copia da solo.
+- **Nomi dei minorenni sostituiti.** Le persone reali sotto i 18 anni hanno nome e cognome inventati; Overall, caratteristiche, età, ruolo e aspetto sono gli stessi. Vale anche per le carriere già iniziate.
 - **Nuova lingua: spagnolo.** Tutto il gioco è in spagnolo: menu, Carriera, Ultimate Team, Posta, Guida, tutorial e partite. Si sceglie al primo avvio o in Impostazioni › Generali. Le pagine su privacy e assistenza si aprono in spagnolo.
 - **Inglese, francese e tedesco riletti da capo.** Corretti errori e parole diverse per la stessa cosa. Tradotto ciò che restava in italiano, intero o a metà: messaggi della Carriera, notizie e loro titoli, imprevisti, premi, tabelloni, infortuni e crescita a fine partita, scritte in campo, «Blu» e «Rossi» nel punteggio e dipinti nelle mete. In inglese i piazzamenti si leggono «1st, 2nd, 3rd». In francese i due punti e i punti esclamativi non vanno più a capo da soli. L'accento di «DÉFAITE» non è più tagliato.
 - **Italiano.** «Siete campionesse d'Italia!» nella lega Women; «Resta 1 lavoro individuale» al singolare. La Guida non parla più di Safari, schermo intero e rotazione, che nell'app non ci sono, e indica il posto giusto di Suggerimenti e dimensione dei pulsanti.

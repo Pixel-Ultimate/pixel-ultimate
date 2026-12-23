@@ -30,8 +30,8 @@ static func tactic_plan(sv: StatoCarriera, m: Dictionary) -> Dictionary:
 	var id: Dictionary = Punto.team_identity(m["name"], Potenza.best_seven(ro)) if (ro is Array and not ro.is_empty()) else Punto.ID0
 	var opp_a: String = "vert" if id["deep"] > 0.3 else ("hex" if id["deep"] < -0.3 else "horz")
 	var opp_d: String = "man_poach" if id["poach"] > 0.75 else ("zone" if id["pat"] > 0.3 else ("man_in" if id["press"] > 0.55 else "man_out"))
-	var attack: Callable = func(o: String) -> float: return float(SchemiDati.SCH_EFF[o][opp_d])
-	var defend: Callable = func(o: String) -> float: return -float(SchemiDati.SCH_EFF[opp_a][o])
+	var attack: Callable = func(o: String) -> float: return float(SchemiApp.eff(o, opp_d))
+	var defend: Callable = func(o: String) -> float: return -float(SchemiApp.eff(opp_a, o))
 	var pick: Callable = func(lista: Array, score: Callable, lv: int) -> String:
 		var cs: Array = career_schemes(sv, lista, lv)
 		var best: String = cs[0]

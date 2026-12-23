@@ -31,6 +31,14 @@ const SIM_PESO: float = 0.30
 # A Estrema il centro tiene tutte e tre le durate (5, 7, 9) fra 30 e 35%.
 const SIM_CENTRO: Array[float] = [0.85, -0.22, -0.95, -1.355]
 const SIM_TETTO: float = -4.20
+# Chi e' nettamente piu' forte: in campo con 8 punti in piu' si vince 9 volte su 10 e con 13 quasi sempre, mentre la simulata si fermava all'85-91%. Da SIM_NETTO in su (piu' meta' del
+# bonus della difficolta', che l'avversaria ha anche in campo) il vantaggio cresce di piu'; sotto non cambia niente.
+const SIM_NETTO: float = 8.0
+const SIM_NETTO_PASSO: float = 0.30        # per i primi SIM_NETTO_PIENO punti oltre la soglia
+const SIM_NETTO_PIENO: float = 4.0
+const SIM_NETTO_CODA: float = 0.10         # ...e per quelli dopo
+const SIM_VANTAGGIO_MAX: float = 4.2
+const SIM_NETTO_MAX: float = 2.2
 
 
 ## A Difficile si attenua lo svantaggio di chi simula in una serie con promozioni.
@@ -55,7 +63,9 @@ static func scarto_rapido(divario: float, cd: Dictionary, sv: StatoCarriera = nu
 	var unica: bool = sv != null and (Mondo.is_us(sv) or (Mondo.is_ln(sv) and StagioneLega.tiers(sv).size() == 1))
 	var quota: float = clampf(2.0 - livello, 0.0, 1.0) if unica else 1.0
 	vantaggio += quota * (premio * maxf(0.0, vicino) + 0.05 * maxf(0.0, divario - vicino))
-	return clampf(vantaggio, -4.2, 4.2) + Difficolta.scala(SIM_CENTRO, livello, SIM_TETTO) + sostegno(sv, livello)
+	var oltre: float = maxf(0.0, divario - SIM_NETTO - 0.5 * float(cd.get("plus", 0.0)))
+	var netto: float = minf(SIM_NETTO_MAX, SIM_NETTO_PASSO * minf(oltre, SIM_NETTO_PIENO) + SIM_NETTO_CODA * maxf(0.0, oltre - SIM_NETTO_PIENO))
+	return clampf(vantaggio, -SIM_VANTAGGIO_MAX, SIM_VANTAGGIO_MAX) + netto + Difficolta.scala(SIM_CENTRO, livello, SIM_TETTO) + sostegno(sv, livello)
 
 
 static func _inj(p: Dictionary) -> bool:

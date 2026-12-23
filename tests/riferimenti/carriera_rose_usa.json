@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
+  "pwa_src": "b14a817b52b934fbfa9650b7edeb5d79c97f557f",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -4914,10 +4914,10 @@
       "car": null
      },
      {
-      "n": "Parker",
-      "label": "Jules Parker",
-      "full": "Parker Jules",
-      "sur": "Parker",
+      "n": "Webb",
+      "label": "Isaac Webb",
+      "full": "Webb Isaac",
+      "sur": "Webb",
       "r": "C",
       "age": 17,
       "tl": 99,
@@ -15757,10 +15757,10 @@
       "car": null
      },
      {
-      "n": "Ellison",
-      "label": "Julian Ellison",
-      "full": "Ellison Julian",
-      "sur": "Ellison",
+      "n": "Gibson",
+      "label": "Will Gibson",
+      "full": "Gibson Will",
+      "sur": "Gibson",
       "r": "C",
       "age": 16,
       "tl": 88,
@@ -35148,10 +35148,10 @@
       "car": null
      },
      {
-      "n": "Parker",
-      "label": "Jules Parker",
-      "full": "Parker Jules",
-      "sur": "Parker",
+      "n": "Webb",
+      "label": "Isaac Webb",
+      "full": "Webb Isaac",
+      "sur": "Webb",
       "r": "C",
       "age": 17,
       "tl": 96,
@@ -46804,10 +46804,10 @@
       "car": null
      },
      {
-      "n": "Ellison",
-      "label": "Julian Ellison",
-      "full": "Ellison Julian",
-      "sur": "Ellison",
+      "n": "Gibson",
+      "label": "Will Gibson",
+      "full": "Gibson Will",
+      "sur": "Gibson",
       "r": "C",
       "age": 16,
       "tl": 87,

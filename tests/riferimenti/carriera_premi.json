@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
+  "pwa_src": "b14a817b52b934fbfa9650b7edeb5d79c97f557f",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -2794,9 +2794,9 @@
        "agi": 72
       },
       "age": 16,
-      "label": "Damiano Balestri",
-      "n": "Balestri",
-      "full": "Balestri Damiano"
+      "label": "Michele Renzi",
+      "n": "Renzi",
+      "full": "Renzi Michele"
      },
      {
       "r": "C",
@@ -2815,9 +2815,9 @@
        "agi": 73
       },
       "age": 15,
-      "label": "Valerio Bellari",
-      "n": "Bellari",
-      "full": "Bellari Valerio"
+      "label": "Andrea Valentini",
+      "n": "Valentini",
+      "full": "Valentini Andrea"
      },
      {
       "r": "H",
@@ -2836,9 +2836,9 @@
        "agi": 65
       },
       "age": 17,
-      "label": "Diego Rosati",
-      "n": "Rosati",
-      "full": "Rosati Diego"
+      "label": "Fabio Boschi",
+      "n": "Boschi",
+      "full": "Boschi Fabio"
      },
      {
       "r": "C",
@@ -2857,9 +2857,9 @@
        "agi": 76
       },
       "age": 17,
-      "label": "Elio Dalleri",
-      "n": "Dalleri",
-      "full": "Dalleri Elio"
+      "label": "Alberto Capelli",
+      "n": "Capelli",
+      "full": "Capelli Alberto"
      },
      {
       "r": "H",
@@ -2941,9 +2941,9 @@
        "agi": 72
       },
       "age": 17,
-      "label": "Enrico Soriani",
-      "n": "Soriani",
-      "full": "Soriani Enrico"
+      "label": "Stefano Quaranta",
+      "n": "Quaranta",
+      "full": "Quaranta Stefano"
      },
      {
       "r": "C",
@@ -3004,9 +3004,9 @@
        "agi": 76
       },
       "age": 17,
-      "label": "Piero Casalti",
-      "n": "Casalti",
-      "full": "Casalti Piero"
+      "label": "Giulio Crespi",
+      "n": "Crespi",
+      "full": "Crespi Giulio"
      },
      {
       "r": "C",
@@ -3871,9 +3871,9 @@
        "agi": 73
       },
       "age": 17,
-      "label": "Mattia Bellari",
-      "n": "Bellari",
-      "full": "Bellari Mattia"
+      "label": "Tommaso Valentini",
+      "n": "Valentini",
+      "full": "Valentini Tommaso"
      },
      {
       "r": "H",
@@ -3913,9 +3913,9 @@
        "agi": 79
       },
       "age": 17,
-      "label": "Mauro Casalti",
-      "n": "Casalti",
-      "full": "Casalti Mauro"
+      "label": "Federico Crespi",
+      "n": "Crespi",
+      "full": "Crespi Federico"
      },
      {
       "r": "H",
@@ -3955,9 +3955,9 @@
        "agi": 80
       },
       "age": 17,
-      "label": "Damiano Fontani",
-      "n": "Fontani",
-      "full": "Fontani Damiano"
+      "label": "Leonardo Mainardi",
+      "n": "Mainardi",
+      "full": "Mainardi Leonardo"
      },
      {
       "r": "H",
@@ -3976,9 +3976,9 @@
        "agi": 68
       },
       "age": 17,
-      "label": "Marco Venturi",
-      "n": "Venturi",
-      "full": "Venturi Marco"
+      "label": "Jacopo Renzi",
+      "n": "Renzi",
+      "full": "Renzi Jacopo"
      },
      {
       "r": "C",
@@ -3997,9 +3997,9 @@
        "agi": 77
       },
       "age": 17,
-      "label": "Fabio Novelli",
-      "n": "Novelli",
-      "full": "Novelli Fabio"
+      "label": "Leonardo Morandi",
+      "n": "Morandi",
+      "full": "Morandi Leonardo"
      },
      {
       "r": "H",
@@ -4039,9 +4039,9 @@
        "agi": 83
       },
       "age": 17,
-      "label": "Emilio Riccardi",
-      "n": "Riccardi",
-      "full": "Riccardi Emilio"
+      "label": "Nicola Sorrentino",
+      "n": "Sorrentino",
+      "full": "Sorrentino Nicola"
      },
      {
       "r": "H",
@@ -4081,9 +4081,9 @@
        "agi": 85
       },
       "age": 17,
-      "label": "Diego Matteoni",
-      "n": "Matteoni",
-      "full": "Matteoni Diego"
+      "label": "Enrico Benassi",
+      "n": "Benassi",
+      "full": "Benassi Enrico"
      },
      {
       "r": "C",
@@ -4102,9 +4102,9 @@
        "agi": 73
       },
       "age": 17,
-      "label": "Damiano Carminati",
-      "n": "Carminati",
-      "full": "Carminati Damiano"
+      "label": "Marco Quaranta",
+      "n": "Quaranta",
+      "full": "Quaranta Marco"
      },
      {
       "r": "H",
@@ -4123,9 +4123,9 @@
        "agi": 66
       },
       "age": 17,
-      "label": "Mattia Montesi",
-      "n": "Montesi",
-      "full": "Montesi Mattia"
+      "label": "Giulio Moroni",
+      "n": "Moroni",
+      "full": "Moroni Giulio"
      },
      {
       "r": "C",
@@ -4144,9 +4144,9 @@
        "agi": 70
       },
       "age": 17,
-      "label": "Pietro Zanotti",
-      "n": "Zanotti",
-      "full": "Zanotti Pietro"
+      "label": "Mattia Sanna",
+      "n": "Sanna",
+      "full": "Sanna Mattia"
      },
      {
       "r": "H",
@@ -4165,9 +4165,9 @@
        "agi": 63
       },
       "age": 17,
-      "label": "Paolo Sereni",
-      "n": "Sereni P.",
-      "full": "Sereni Paolo"
+      "label": "Carlo Andreoli",
+      "n": "Andreoli C.",
+      "full": "Andreoli Carlo"
      },
      {
       "r": "C",
@@ -4186,9 +4186,9 @@
        "agi": 82
       },
       "age": 17,
-      "label": "Dario Sereni",
-      "n": "Sereni D.",
-      "full": "Sereni Dario"
+      "label": "Samuele Andreoli",
+      "n": "Andreoli S.",
+      "full": "Andreoli Samuele"
      }
     ],
     "RAMS BLUE": [
@@ -4589,9 +4589,9 @@
        "agi": 74
       },
       "age": 17,
-      "label": "Neri Fontani",
-      "n": "Fontani",
-      "full": "Fontani Neri"
+      "label": "Valerio Mainardi",
+      "n": "Mainardi",
+      "full": "Mainardi Valerio"
      },
      {
       "r": "H",
@@ -4673,9 +4673,9 @@
        "agi": 64
       },
       "age": 17,
-      "label": "Elio Marini",
-      "n": "Marini",
-      "full": "Marini Elio"
+      "label": "Jacopo Ciccone",
+      "n": "Ciccone",
+      "full": "Ciccone Jacopo"
      },
      {
       "r": "C",
@@ -4820,9 +4820,9 @@
        "agi": 59
       },
       "age": 17,
-      "label": "Dante Vignoli",
-      "n": "Vignoli",
-      "full": "Vignoli Dante"
+      "label": "Mattia Brambati",
+      "n": "Brambati",
+      "full": "Brambati Mattia"
      },
      {
       "r": "H",
@@ -5200,9 +5200,9 @@
        "agi": 59
       },
       "age": 17,
-      "label": "Davide Novelli",
-      "n": "Novelli",
-      "full": "Novelli Davide"
+      "label": "Giacomo Morandi",
+      "n": "Morandi",
+      "full": "Morandi Giacomo"
      },
      {
       "r": "C",
@@ -6256,9 +6256,9 @@
        "agi": 68
       },
       "age": 15,
-      "label": "Renzo Marini",
-      "n": "Marini",
-      "full": "Marini Renzo"
+      "label": "Michele Ciccone",
+      "n": "Ciccone",
+      "full": "Ciccone Michele"
      },
      {
       "r": "H",
@@ -6361,9 +6361,9 @@
        "agi": 56
       },
       "age": 17,
-      "label": "Marco Marchesi",
-      "n": "Marchesi",
-      "full": "Marchesi Marco"
+      "label": "Luca Oliva",
+      "n": "Oliva",
+      "full": "Oliva Luca"
      },
      {
       "r": "C",
@@ -8030,9 +8030,9 @@
        "agi": 74
       },
       "age": 16,
-      "label": "Carlo Bortoli",
-      "n": "Bortoli",
-      "full": "Bortoli Carlo"
+      "label": "Jacopo Gori",
+      "n": "Gori",
+      "full": "Gori Jacopo"
      },
      {
       "r": "H",
@@ -8156,9 +8156,9 @@
        "agi": 68
       },
       "age": 15,
-      "label": "Luca Sarti",
-      "n": "Sarti",
-      "full": "Sarti Luca"
+      "label": "Davide Testa",
+      "n": "Testa",
+      "full": "Testa Davide"
      },
      {
       "r": "C",
@@ -8240,9 +8240,9 @@
        "agi": 50
       },
       "age": 17,
-      "label": "Mauro Fiorani",
-      "n": "Fiorani",
-      "full": "Fiorani Mauro"
+      "label": "Elia Bonetti",
+      "n": "Bonetti",
+      "full": "Bonetti Elia"
      },
      {
       "r": "C",
@@ -8347,9 +8347,9 @@
        "agi": 63
       },
       "age": 16,
-      "label": "Andrea Ferranti",
-      "n": "Ferranti A.",
-      "full": "Ferranti Andrea"
+      "label": "Elia Brambati",
+      "n": "Brambati E.",
+      "full": "Brambati Elia"
      },
      {
       "r": "C",
@@ -8389,9 +8389,9 @@
        "agi": 64
       },
       "age": 16,
-      "label": "Mauro Fontani",
-      "n": "Fontani M.",
-      "full": "Fontani Mauro"
+      "label": "Alberto Mainardi",
+      "n": "Mainardi A.",
+      "full": "Mainardi Alberto"
      },
      {
       "r": "C",
@@ -8431,9 +8431,9 @@
        "agi": 54
       },
       "age": 16,
-      "label": "Fabio Bellari",
-      "n": "Bellari F.",
-      "full": "Bellari Fabio"
+      "label": "Cesare Valentini",
+      "n": "Valentini C.",
+      "full": "Valentini Cesare"
      },
      {
       "r": "H",
@@ -8494,9 +8494,9 @@
        "agi": 63
       },
       "age": 16,
-      "label": "Nico Matteoni",
-      "n": "Matteoni",
-      "full": "Matteoni Nico"
+      "label": "Giovanni Benassi",
+      "n": "Benassi G.",
+      "full": "Benassi Giovanni"
      },
      {
       "r": "H",
@@ -8515,9 +8515,9 @@
        "agi": 53
       },
       "age": 15,
-      "label": "Fabio Valdini",
-      "n": "Valdini",
-      "full": "Valdini Fabio"
+      "label": "Gabriele Gasparini",
+      "n": "Gasparini",
+      "full": "Gasparini Gabriele"
      },
      {
       "r": "H",
@@ -8536,9 +8536,9 @@
        "agi": 57
       },
       "age": 17,
-      "label": "Enrico Bortoli",
-      "n": "Bortoli",
-      "full": "Bortoli Enrico"
+      "label": "Antonio Gori",
+      "n": "Gori",
+      "full": "Gori Antonio"
      },
      {
       "r": "C",
@@ -8578,9 +8578,9 @@
        "agi": 57
       },
       "age": 16,
-      "label": "Emilio Zanotti",
-      "n": "Zanotti",
-      "full": "Zanotti Emilio"
+      "label": "Alessandro Sanna",
+      "n": "Sanna",
+      "full": "Sanna Alessandro"
      },
      {
       "r": "H",
@@ -8641,9 +8641,9 @@
        "agi": 62
       },
       "age": 17,
-      "label": "Dino Ferranti",
-      "n": "Ferranti D.",
-      "full": "Ferranti Dino"
+      "label": "Stefano Brambati",
+      "n": "Brambati S.",
+      "full": "Brambati Stefano"
      },
      {
       "r": "C",
@@ -8683,9 +8683,9 @@
        "agi": 56
       },
       "age": 17,
-      "label": "Dino Brisetti",
-      "n": "Brisetti",
-      "full": "Brisetti Dino"
+      "label": "Matteo Benassi",
+      "n": "Benassi M.",
+      "full": "Benassi Matteo"
      },
      {
       "r": "C",
@@ -8704,9 +8704,9 @@
        "agi": 58
       },
       "age": 16,
-      "label": "Nico Bellari",
-      "n": "Bellari N.",
-      "full": "Bellari Nico"
+      "label": "Paolo Valentini",
+      "n": "Valentini P.",
+      "full": "Valentini Paolo"
      },
      {
       "r": "C",
@@ -8725,9 +8725,9 @@
        "agi": 54
       },
       "age": 15,
-      "label": "Elia Vettori",
-      "n": "Vettori",
-      "full": "Vettori Elia"
+      "label": "Alberto Durante",
+      "n": "Durante",
+      "full": "Durante Alberto"
      },
      {
       "r": "C",
@@ -8746,9 +8746,9 @@
        "agi": 57
       },
       "age": 15,
-      "label": "Renzo Fontani",
-      "n": "Fontani R.",
-      "full": "Fontani Renzo"
+      "label": "Luca Mainardi",
+      "n": "Mainardi L.",
+      "full": "Mainardi Luca"
      }
     ],
     "DiscoBolo Rookies": [
@@ -8916,9 +8916,9 @@
        "agi": 61
       },
       "age": 17,
-      "label": "Enrico Casalti",
-      "n": "Casalti",
-      "full": "Casalti Enrico"
+      "label": "Riccardo Crespi",
+      "n": "Crespi",
+      "full": "Crespi Riccardo"
      },
      {
       "r": "H",
@@ -9443,9 +9443,9 @@
        "agi": 67
       },
       "age": 17,
-      "label": "Dario Bellari",
-      "n": "Bellari",
-      "full": "Bellari Dario"
+      "label": "Carlo Valentini",
+      "n": "Valentini",
+      "full": "Valentini Carlo"
      },
      {
       "r": "C",
@@ -9485,9 +9485,9 @@
        "agi": 60
       },
       "age": 15,
-      "label": "Mauro Bellucci",
-      "n": "Bellucci",
-      "full": "Bellucci Mauro"
+      "label": "Enrico Zappa",
+      "n": "Zappa",
+      "full": "Zappa Enrico"
      },
      {
       "r": "C",
@@ -9527,9 +9527,9 @@
        "agi": 57
       },
       "age": 15,
-      "label": "Andrea Valdini",
-      "n": "Valdini",
-      "full": "Valdini Andrea"
+      "label": "Marco Gasparini",
+      "n": "Gasparini",
+      "full": "Gasparini Marco"
      },
      {
       "r": "C",
@@ -11879,7 +11879,7 @@
       "mine": false
      },
      {
-      "name": "Elio Dalleri",
+      "name": "Alberto Capelli",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -12139,7 +12139,7 @@
       "mine": false
      },
      {
-      "name": "Mauro Casalti",
+      "name": "Federico Crespi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -12149,7 +12149,7 @@
       "mine": false
      },
      {
-      "name": "Diego Matteoni",
+      "name": "Enrico Benassi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -12159,7 +12159,7 @@
       "mine": false
      },
      {
-      "name": "Dario Sereni",
+      "name": "Samuele Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -12179,7 +12179,7 @@
       "mine": false
      },
      {
-      "name": "Fabio Novelli",
+      "name": "Leonardo Morandi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -12189,7 +12189,7 @@
       "mine": false
      },
      {
-      "name": "Emilio Riccardi",
+      "name": "Nicola Sorrentino",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -12199,7 +12199,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Fontani",
+      "name": "Leonardo Mainardi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -12209,7 +12209,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Bellari",
+      "name": "Tommaso Valentini",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -12239,7 +12239,7 @@
       "mine": false
      },
      {
-      "name": "Marco Venturi",
+      "name": "Jacopo Renzi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -12429,7 +12429,7 @@
       "mine": false
      },
      {
-      "name": "Neri Fontani",
+      "name": "Valerio Mainardi",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "C",
@@ -16750,7 +16750,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Balestri",
+      "name": "Michele Renzi",
       "team": "360 Milano",
       "age": 16,
       "pos": "C",
@@ -16761,7 +16761,7 @@
       "mine": false
      },
      {
-      "name": "Valerio Bellari",
+      "name": "Andrea Valentini",
       "team": "360 Milano",
       "age": 15,
       "pos": "C",
@@ -16772,7 +16772,7 @@
       "mine": false
      },
      {
-      "name": "Elio Dalleri",
+      "name": "Alberto Capelli",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -16805,7 +16805,7 @@
       "mine": false
      },
      {
-      "name": "Enrico Soriani",
+      "name": "Stefano Quaranta",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -16827,7 +16827,7 @@
       "mine": false
      },
      {
-      "name": "Piero Casalti",
+      "name": "Giulio Crespi",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -17267,7 +17267,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Bellari",
+      "name": "Tommaso Valentini",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -17289,7 +17289,7 @@
       "mine": false
      },
      {
-      "name": "Mauro Casalti",
+      "name": "Federico Crespi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -17311,7 +17311,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Fontani",
+      "name": "Leonardo Mainardi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -17322,7 +17322,7 @@
       "mine": false
      },
      {
-      "name": "Fabio Novelli",
+      "name": "Leonardo Morandi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -17344,7 +17344,7 @@
       "mine": false
      },
      {
-      "name": "Emilio Riccardi",
+      "name": "Nicola Sorrentino",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -17366,7 +17366,7 @@
       "mine": false
      },
      {
-      "name": "Diego Matteoni",
+      "name": "Enrico Benassi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -17377,7 +17377,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Montesi",
+      "name": "Giulio Moroni",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -17388,7 +17388,7 @@
       "mine": false
      },
      {
-      "name": "Pietro Zanotti",
+      "name": "Mattia Sanna",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -17399,7 +17399,7 @@
       "mine": false
      },
      {
-      "name": "Paolo Sereni",
+      "name": "Carlo Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -17410,7 +17410,7 @@
       "mine": false
      },
      {
-      "name": "Dario Sereni",
+      "name": "Samuele Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -17575,7 +17575,7 @@
       "mine": false
      },
      {
-      "name": "Neri Fontani",
+      "name": "Valerio Mainardi",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "C",
@@ -17608,7 +17608,7 @@
       "mine": false
      },
      {
-      "name": "Elio Marini",
+      "name": "Jacopo Ciccone",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "H",
@@ -17652,7 +17652,7 @@
       "mine": false
      },
      {
-      "name": "Dante Vignoli",
+      "name": "Mattia Brambati",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "H",
@@ -17795,7 +17795,7 @@
       "mine": false
      },
      {
-      "name": "Davide Novelli",
+      "name": "Giacomo Morandi",
       "team": "METACARPI",
       "age": 17,
       "pos": "H",
@@ -20076,7 +20076,7 @@
       "mine": false
      },
      {
-      "name": "Elio Dalleri",
+      "name": "Alberto Capelli",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -20336,7 +20336,7 @@
       "mine": false
      },
      {
-      "name": "Mauro Casalti",
+      "name": "Federico Crespi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -20346,7 +20346,7 @@
       "mine": false
      },
      {
-      "name": "Diego Matteoni",
+      "name": "Enrico Benassi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -20356,7 +20356,7 @@
       "mine": false
      },
      {
-      "name": "Dario Sereni",
+      "name": "Samuele Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -20376,7 +20376,7 @@
       "mine": false
      },
      {
-      "name": "Fabio Novelli",
+      "name": "Leonardo Morandi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -20386,7 +20386,7 @@
       "mine": false
      },
      {
-      "name": "Emilio Riccardi",
+      "name": "Nicola Sorrentino",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -20396,7 +20396,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Fontani",
+      "name": "Leonardo Mainardi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -20406,7 +20406,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Bellari",
+      "name": "Tommaso Valentini",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -20436,7 +20436,7 @@
       "mine": false
      },
      {
-      "name": "Marco Venturi",
+      "name": "Jacopo Renzi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -20626,7 +20626,7 @@
       "mine": false
      },
      {
-      "name": "Neri Fontani",
+      "name": "Valerio Mainardi",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "C",
@@ -24934,7 +24934,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Balestri",
+      "name": "Michele Renzi",
       "team": "360 Milano",
       "age": 16,
       "pos": "C",
@@ -24945,7 +24945,7 @@
       "mine": false
      },
      {
-      "name": "Valerio Bellari",
+      "name": "Andrea Valentini",
       "team": "360 Milano",
       "age": 15,
       "pos": "C",
@@ -24956,7 +24956,7 @@
       "mine": false
      },
      {
-      "name": "Diego Rosati",
+      "name": "Fabio Boschi",
       "team": "360 Milano",
       "age": 17,
       "pos": "H",
@@ -24967,7 +24967,7 @@
       "mine": false
      },
      {
-      "name": "Elio Dalleri",
+      "name": "Alberto Capelli",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -25011,7 +25011,7 @@
       "mine": false
      },
      {
-      "name": "Enrico Soriani",
+      "name": "Stefano Quaranta",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -25044,7 +25044,7 @@
       "mine": false
      },
      {
-      "name": "Piero Casalti",
+      "name": "Giulio Crespi",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -25385,7 +25385,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Bellari",
+      "name": "Tommaso Valentini",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -25407,7 +25407,7 @@
       "mine": false
      },
      {
-      "name": "Mauro Casalti",
+      "name": "Federico Crespi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -25429,7 +25429,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Fontani",
+      "name": "Leonardo Mainardi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -25440,7 +25440,7 @@
       "mine": false
      },
      {
-      "name": "Marco Venturi",
+      "name": "Jacopo Renzi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -25451,7 +25451,7 @@
       "mine": false
      },
      {
-      "name": "Fabio Novelli",
+      "name": "Leonardo Morandi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -25473,7 +25473,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Carminati",
+      "name": "Marco Quaranta",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -25484,7 +25484,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Montesi",
+      "name": "Giulio Moroni",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -25495,7 +25495,7 @@
       "mine": false
      },
      {
-      "name": "Pietro Zanotti",
+      "name": "Mattia Sanna",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -25506,7 +25506,7 @@
       "mine": false
      },
      {
-      "name": "Paolo Sereni",
+      "name": "Carlo Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -25517,7 +25517,7 @@
       "mine": false
      },
      {
-      "name": "Dario Sereni",
+      "name": "Samuele Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -25704,7 +25704,7 @@
       "mine": false
      },
      {
-      "name": "Neri Fontani",
+      "name": "Valerio Mainardi",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "C",
@@ -25726,7 +25726,7 @@
       "mine": false
      },
      {
-      "name": "Elio Marini",
+      "name": "Jacopo Ciccone",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "H",
@@ -25803,7 +25803,7 @@
       "mine": false
      },
      {
-      "name": "Dante Vignoli",
+      "name": "Mattia Brambati",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "H",
@@ -25990,7 +25990,7 @@
       "mine": false
      },
      {
-      "name": "Davide Novelli",
+      "name": "Giacomo Morandi",
       "team": "METACARPI",
       "age": 17,
       "pos": "H",
@@ -28213,7 +28213,7 @@
       "mine": false
      },
      {
-      "name": "Elio Dalleri",
+      "name": "Alberto Capelli",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -28473,7 +28473,7 @@
       "mine": false
      },
      {
-      "name": "Mauro Casalti",
+      "name": "Federico Crespi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -28483,7 +28483,7 @@
       "mine": false
      },
      {
-      "name": "Diego Matteoni",
+      "name": "Enrico Benassi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -28493,7 +28493,7 @@
       "mine": false
      },
      {
-      "name": "Dario Sereni",
+      "name": "Samuele Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -28513,7 +28513,7 @@
       "mine": false
      },
      {
-      "name": "Fabio Novelli",
+      "name": "Leonardo Morandi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -28523,7 +28523,7 @@
       "mine": false
      },
      {
-      "name": "Emilio Riccardi",
+      "name": "Nicola Sorrentino",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -28533,7 +28533,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Fontani",
+      "name": "Leonardo Mainardi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -28543,7 +28543,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Bellari",
+      "name": "Tommaso Valentini",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -28573,7 +28573,7 @@
       "mine": false
      },
      {
-      "name": "Marco Venturi",
+      "name": "Jacopo Renzi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -28763,7 +28763,7 @@
       "mine": false
      },
      {
-      "name": "Neri Fontani",
+      "name": "Valerio Mainardi",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "C",
@@ -29183,7 +29183,7 @@
        },
        {
         "k": "Rivelazione dell’anno",
-        "name": "Diego Matteoni",
+        "name": "Enrico Benassi",
         "team": "One Tribe Next Gen",
         "txt": "17 anni: 18 mete, 3 assist, 13 difese",
         "mine": false
@@ -29228,7 +29228,7 @@
         "mine": false
        },
        {
-        "name": "Diego Matteoni",
+        "name": "Enrico Benassi",
         "team": "One Tribe Next Gen",
         "pos": "C",
         "mine": false
@@ -33012,7 +33012,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Balestri",
+      "name": "Michele Renzi",
       "team": "360 Milano",
       "age": 16,
       "pos": "C",
@@ -33023,7 +33023,7 @@
       "mine": false
      },
      {
-      "name": "Valerio Bellari",
+      "name": "Andrea Valentini",
       "team": "360 Milano",
       "age": 15,
       "pos": "C",
@@ -33034,7 +33034,7 @@
       "mine": false
      },
      {
-      "name": "Diego Rosati",
+      "name": "Fabio Boschi",
       "team": "360 Milano",
       "age": 17,
       "pos": "H",
@@ -33067,7 +33067,7 @@
       "mine": false
      },
      {
-      "name": "Enrico Soriani",
+      "name": "Stefano Quaranta",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -33100,7 +33100,7 @@
       "mine": false
      },
      {
-      "name": "Piero Casalti",
+      "name": "Giulio Crespi",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -33419,7 +33419,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Bellari",
+      "name": "Tommaso Valentini",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -33441,7 +33441,7 @@
       "mine": false
      },
      {
-      "name": "Mauro Casalti",
+      "name": "Federico Crespi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -33463,7 +33463,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Fontani",
+      "name": "Leonardo Mainardi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -33474,7 +33474,7 @@
       "mine": false
      },
      {
-      "name": "Marco Venturi",
+      "name": "Jacopo Renzi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -33485,7 +33485,7 @@
       "mine": false
      },
      {
-      "name": "Fabio Novelli",
+      "name": "Leonardo Morandi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -33507,7 +33507,7 @@
       "mine": false
      },
      {
-      "name": "Emilio Riccardi",
+      "name": "Nicola Sorrentino",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -33529,7 +33529,7 @@
       "mine": false
      },
      {
-      "name": "Diego Matteoni",
+      "name": "Enrico Benassi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -33540,7 +33540,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Carminati",
+      "name": "Marco Quaranta",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -33551,7 +33551,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Montesi",
+      "name": "Giulio Moroni",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -33562,7 +33562,7 @@
       "mine": false
      },
      {
-      "name": "Pietro Zanotti",
+      "name": "Mattia Sanna",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -33573,7 +33573,7 @@
       "mine": false
      },
      {
-      "name": "Paolo Sereni",
+      "name": "Carlo Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -33771,7 +33771,7 @@
       "mine": false
      },
      {
-      "name": "Neri Fontani",
+      "name": "Valerio Mainardi",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "C",
@@ -34057,7 +34057,7 @@
       "mine": false
      },
      {
-      "name": "Davide Novelli",
+      "name": "Giacomo Morandi",
       "team": "METACARPI",
       "age": 17,
       "pos": "H",
@@ -34470,7 +34470,7 @@
         "mine": false
        },
        {
-        "name": "Pietro Zanotti",
+        "name": "Mattia Sanna",
         "team": "One Tribe Next Gen",
         "pos": "C",
         "mine": false
@@ -36353,7 +36353,7 @@
       "mine": false
      },
      {
-      "name": "Elio Dalleri",
+      "name": "Alberto Capelli",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -36613,7 +36613,7 @@
       "mine": false
      },
      {
-      "name": "Mauro Casalti",
+      "name": "Federico Crespi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -36623,7 +36623,7 @@
       "mine": false
      },
      {
-      "name": "Diego Matteoni",
+      "name": "Enrico Benassi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -36633,7 +36633,7 @@
       "mine": false
      },
      {
-      "name": "Dario Sereni",
+      "name": "Samuele Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -36653,7 +36653,7 @@
       "mine": false
      },
      {
-      "name": "Fabio Novelli",
+      "name": "Leonardo Morandi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -36663,7 +36663,7 @@
       "mine": false
      },
      {
-      "name": "Emilio Riccardi",
+      "name": "Nicola Sorrentino",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -36673,7 +36673,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Fontani",
+      "name": "Leonardo Mainardi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -36683,7 +36683,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Bellari",
+      "name": "Tommaso Valentini",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -36713,7 +36713,7 @@
       "mine": false
      },
      {
-      "name": "Marco Venturi",
+      "name": "Jacopo Renzi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -36903,7 +36903,7 @@
       "mine": false
      },
      {
-      "name": "Neri Fontani",
+      "name": "Valerio Mainardi",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "C",
@@ -41226,7 +41226,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Balestri",
+      "name": "Michele Renzi",
       "team": "360 Milano",
       "age": 16,
       "pos": "C",
@@ -41237,7 +41237,7 @@
       "mine": false
      },
      {
-      "name": "Diego Rosati",
+      "name": "Fabio Boschi",
       "team": "360 Milano",
       "age": 17,
       "pos": "H",
@@ -41248,7 +41248,7 @@
       "mine": false
      },
      {
-      "name": "Elio Dalleri",
+      "name": "Alberto Capelli",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -41303,7 +41303,7 @@
       "mine": false
      },
      {
-      "name": "Piero Casalti",
+      "name": "Giulio Crespi",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -41710,7 +41710,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Bellari",
+      "name": "Tommaso Valentini",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -41721,7 +41721,7 @@
       "mine": false
      },
      {
-      "name": "Mauro Casalti",
+      "name": "Federico Crespi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -41743,7 +41743,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Fontani",
+      "name": "Leonardo Mainardi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -41754,7 +41754,7 @@
       "mine": false
      },
      {
-      "name": "Fabio Novelli",
+      "name": "Leonardo Morandi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -41776,7 +41776,7 @@
       "mine": false
      },
      {
-      "name": "Emilio Riccardi",
+      "name": "Nicola Sorrentino",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -41798,7 +41798,7 @@
       "mine": false
      },
      {
-      "name": "Diego Matteoni",
+      "name": "Enrico Benassi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -41809,7 +41809,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Carminati",
+      "name": "Marco Quaranta",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -41820,7 +41820,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Montesi",
+      "name": "Giulio Moroni",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -41831,7 +41831,7 @@
       "mine": false
      },
      {
-      "name": "Pietro Zanotti",
+      "name": "Mattia Sanna",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -41842,7 +41842,7 @@
       "mine": false
      },
      {
-      "name": "Paolo Sereni",
+      "name": "Carlo Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -41853,7 +41853,7 @@
       "mine": false
      },
      {
-      "name": "Dario Sereni",
+      "name": "Samuele Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -42128,7 +42128,7 @@
       "mine": false
      },
      {
-      "name": "Dante Vignoli",
+      "name": "Mattia Brambati",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "H",
@@ -42293,7 +42293,7 @@
       "mine": false
      },
      {
-      "name": "Davide Novelli",
+      "name": "Giacomo Morandi",
       "team": "METACARPI",
       "age": 17,
       "pos": "H",
@@ -42642,7 +42642,7 @@
        },
        {
         "k": "Rivelazione dell’anno",
-        "name": "Fabio Novelli",
+        "name": "Leonardo Morandi",
         "team": "One Tribe Next Gen",
         "txt": "17 anni: 10 mete, 12 assist, 9 difese",
         "mine": false
@@ -42670,7 +42670,7 @@
         "mine": false
        },
        {
-        "name": "Davide Novelli",
+        "name": "Giacomo Morandi",
         "team": "METACARPI",
         "pos": "H",
         "mine": false
@@ -42682,7 +42682,7 @@
         "mine": false
        },
        {
-        "name": "Fabio Novelli",
+        "name": "Leonardo Morandi",
         "team": "One Tribe Next Gen",
         "pos": "C",
         "mine": false
@@ -42694,7 +42694,7 @@
         "mine": false
        },
        {
-        "name": "Pietro Zanotti",
+        "name": "Mattia Sanna",
         "team": "One Tribe Next Gen",
         "pos": "C",
         "mine": false
@@ -44503,7 +44503,7 @@
       "mine": false
      },
      {
-      "name": "Elio Dalleri",
+      "name": "Alberto Capelli",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -44763,7 +44763,7 @@
       "mine": false
      },
      {
-      "name": "Mauro Casalti",
+      "name": "Federico Crespi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -44773,7 +44773,7 @@
       "mine": false
      },
      {
-      "name": "Diego Matteoni",
+      "name": "Enrico Benassi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -44783,7 +44783,7 @@
       "mine": false
      },
      {
-      "name": "Dario Sereni",
+      "name": "Samuele Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -44803,7 +44803,7 @@
       "mine": false
      },
      {
-      "name": "Fabio Novelli",
+      "name": "Leonardo Morandi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -44813,7 +44813,7 @@
       "mine": false
      },
      {
-      "name": "Emilio Riccardi",
+      "name": "Nicola Sorrentino",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -44823,7 +44823,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Fontani",
+      "name": "Leonardo Mainardi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -44833,7 +44833,7 @@
       "mine": false
      },
      {
-      "name": "Mattia Bellari",
+      "name": "Tommaso Valentini",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -44863,7 +44863,7 @@
       "mine": false
      },
      {
-      "name": "Marco Venturi",
+      "name": "Jacopo Renzi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -45053,7 +45053,7 @@
       "mine": false
      },
      {
-      "name": "Neri Fontani",
+      "name": "Valerio Mainardi",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "C",
@@ -49155,7 +49155,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Balestri",
+      "name": "Michele Renzi",
       "team": "360 Milano",
       "age": 16,
       "pos": "C",
@@ -49166,7 +49166,7 @@
       "mine": false
      },
      {
-      "name": "Valerio Bellari",
+      "name": "Andrea Valentini",
       "team": "360 Milano",
       "age": 15,
       "pos": "C",
@@ -49177,7 +49177,7 @@
       "mine": false
      },
      {
-      "name": "Elio Dalleri",
+      "name": "Alberto Capelli",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -49210,7 +49210,7 @@
       "mine": false
      },
      {
-      "name": "Enrico Soriani",
+      "name": "Stefano Quaranta",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -49243,7 +49243,7 @@
       "mine": false
      },
      {
-      "name": "Piero Casalti",
+      "name": "Giulio Crespi",
       "team": "360 Milano",
       "age": 17,
       "pos": "C",
@@ -49606,7 +49606,7 @@
       "mine": false
      },
      {
-      "name": "Mauro Casalti",
+      "name": "Federico Crespi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -49628,7 +49628,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Fontani",
+      "name": "Leonardo Mainardi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -49639,7 +49639,7 @@
       "mine": false
      },
      {
-      "name": "Fabio Novelli",
+      "name": "Leonardo Morandi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -49661,7 +49661,7 @@
       "mine": false
      },
      {
-      "name": "Diego Matteoni",
+      "name": "Enrico Benassi",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -49672,7 +49672,7 @@
       "mine": false
      },
      {
-      "name": "Damiano Carminati",
+      "name": "Marco Quaranta",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -49683,7 +49683,7 @@
       "mine": false
      },
      {
-      "name": "Pietro Zanotti",
+      "name": "Mattia Sanna",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -49694,7 +49694,7 @@
       "mine": false
      },
      {
-      "name": "Paolo Sereni",
+      "name": "Carlo Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "H",
@@ -49705,7 +49705,7 @@
       "mine": false
      },
      {
-      "name": "Dario Sereni",
+      "name": "Samuele Andreoli",
       "team": "One Tribe Next Gen",
       "age": 17,
       "pos": "C",
@@ -49914,7 +49914,7 @@
       "mine": false
      },
      {
-      "name": "Elio Marini",
+      "name": "Jacopo Ciccone",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "H",
@@ -49980,7 +49980,7 @@
       "mine": false
      },
      {
-      "name": "Dante Vignoli",
+      "name": "Mattia Brambati",
       "team": "Donkey Divers (A)",
       "age": 17,
       "pos": "H",
@@ -50134,7 +50134,7 @@
       "mine": false
      },
      {
-      "name": "Davide Novelli",
+      "name": "Giacomo Morandi",
       "team": "METACARPI",
       "age": 17,
       "pos": "H",
@@ -50518,7 +50518,7 @@
        },
        {
         "k": "Rivelazione dell’anno",
-        "name": "Elio Dalleri",
+        "name": "Alberto Capelli",
         "team": "360 Milano",
         "txt": "17 anni: 11 mete, 13 assist, 9 difese",
         "mine": false
@@ -50558,7 +50558,7 @@
         "full": "Rosi Giacomo"
        },
        {
-        "name": "Elio Dalleri",
+        "name": "Alberto Capelli",
         "team": "360 Milano",
         "pos": "C",
         "mine": false
@@ -50570,7 +50570,7 @@
         "mine": false
        },
        {
-        "name": "Dario Sereni",
+        "name": "Samuele Andreoli",
         "team": "One Tribe Next Gen",
         "pos": "C",
         "mine": false

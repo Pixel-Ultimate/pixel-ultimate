@@ -208,7 +208,7 @@ static func ln_roster(club: String, seed_str: String, opt: Dictionary, stagione:
 			var nm2: String = s["row"][1]
 			var age2: int = int(s["row"][2])
 			var role2: String = str(s["row"][3])
-			var rng: Rng = Rng.new(Js.hash_str(seed_str + "|" + club + "|" + (str(s["slotSeed"]) if Js.vero(s.get("slotSeed")) else sur2 + nm2)))
+			var rng: Rng = Rng.new(Js.hash_str(seed_str + "|" + club + "|" + (str(s["slotSeed"]) if Js.vero(s.get("slotSeed")) else Identita.seme(sur2 + nm2))))
 			if s["k"] == "s":   # una stella tiene l'Overall del mercato, ma in un club forte non sta sotto la media dei compagni
 				var row: Array = (s["row"] as Array).duplicate()
 				row[4] = maxf(Js.arrotonda(float(row[4])), minf(95.0, Js.arrotonda(P + 1.0)))

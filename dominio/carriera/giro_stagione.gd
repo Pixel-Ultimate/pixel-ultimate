@@ -336,6 +336,7 @@ static func new_season(sv: StatoCarriera, ctx: ContestoCarriera) -> bool:
 	var aim: Array = MercatoIA.ai_market(sv, ctx)
 	sv.chem = clampf(50.0 + (sv.chem - 50.0) * 0.6, 0.0, 100.0)
 	sv.mor = clampf(60.0 + (sv.mor - 60.0) * 0.5, 0.0, 100.0)
+	Ambizione.aggiorna(sv)
 	begin_season(sv, ctx)
 	if ctx.mercato.is_valid():
 		ctx.mercato.call(sv, ctx)

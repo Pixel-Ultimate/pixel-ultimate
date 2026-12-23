@@ -403,7 +403,7 @@ func _rinnovi(sv: StatoCarriera) -> void:
 		tutti.name = "rinnova_consigliati"
 		tutti.pressed.connect(func() -> void:
 			var a: Dictionary = Contratti.anteprima_consigliati(sv, int(Bilancio.budget_forecast(sv, CarrieraApp.ctx)["left"]))
-			conferma("Rinnovare i consigliati?", "Rinnovi %d giocatori: %s.\nMonte stipendi a partita: %s → %s; fino a fine campionato circa %+d crediti." % [int(a["n"]), ", ".join(a["nomi"]), Js.stringa(Js.arrotonda(float(a["prima"]) * 10.0) / 10.0).replace(".", ","), Js.stringa(Js.arrotonda(float(a["dopo"]) * 10.0) / 10.0).replace(".", ","), int(Js.arrotonda(a["fino_fine"]))], "Rinnova", false, func() -> void:
+			conferma("Rinnovare i consigliati?", "Rinnovi %d giocatori: %s.\nMonte stipendi a partita: %s → %s; fino a fine campionato circa %+d crediti." % [int(a["n"]), ", ".join(a["nomi"]), Js.stringa(Js.arrotonda(float(a["prima"]) * 10.0) / 10.0).replace(".", ","), Js.stringa(Js.arrotonda(float(a["dopo"]) * 10.0) / 10.0).replace(".", ","), int(Js.arrotonda(a["fino_fine"]))] + _rosso(sv, a), "Rinnova", false, func() -> void:
 				var esito: Dictionary = Contratti.rinnova_consigliati(sv)
 				CarrieraApp.messaggio = "Rinnovati %d contratti." % int(esito["n"])
 				CarrieraApp.salva()
@@ -428,11 +428,17 @@ func _rinnovo(sv: StatoCarriera, i: int) -> void:
 	var anni: int = int(r["anni"])
 	var costo: Dictionary = Contratti.impatto(sv, p, r, int(Bilancio.budget_forecast(sv, CarrieraApp.ctx)["left"]))
 	var testo: String = "Chiede %d %s. Stipendio da %d a %d a stagione (%+d), dalla prossima partita.\nMonte stipendi a partita: %s → %s; fino a fine campionato circa %+d crediti." % [anni, "stagioni" if anni > 1 else "stagione", prima, dopo, dopo - prima,
-		Js.stringa(Js.arrotonda(float(costo["prima"]) * 10.0) / 10.0).replace(".", ","), Js.stringa(Js.arrotonda(float(costo["dopo"]) * 10.0) / 10.0).replace(".", ","), int(Js.arrotonda(costo["fino_fine"]))]
+		Js.stringa(Js.arrotonda(float(costo["prima"]) * 10.0) / 10.0).replace(".", ","), Js.stringa(Js.arrotonda(float(costo["dopo"]) * 10.0) / 10.0).replace(".", ","), int(Js.arrotonda(costo["fino_fine"]))] + _rosso(sv, costo)
 	conferma("Rinnovare %s?" % nome, testo, "Rinnova", false, func() -> void:
 		CarrieraApp.messaggio = Contratti.rinnova(sv, p)
 		CarrieraApp.salva()
 		_mostra())
+
+
+## Prima di firmare un rinnovo: se con i nuovi stipendi i conti vanno in rosso, fra quante partite.
+func _rosso(sv: StatoCarriera, costo: Dictionary) -> String:
+	var t: String = Bilancio.avviso_rosso(sv, CarrieraApp.ctx, 0.0, float(costo["dopo"]) - float(costo["prima"]))
+	return "\n" + t if t != "" else ""
 
 
 ## PWA: data-pcn: le frecce scorrono i giocatori nell'ordine in cui li vedi.

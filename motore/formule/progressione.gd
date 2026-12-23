@@ -5,7 +5,7 @@ extends RefCounted
 
 ## PWA: capVal(name, k, t). Massimo di una statistica = talento del gruppo +-3 (fisso per giocatore e statistica), tra 50 e 99.
 static func cap_val(nome: String, k: String, t: float) -> float:
-	return clampf(t + ((Js.hash_str(nome + "|" + k) % 7) - 3), 50, 99)
+	return clampf(t + ((Js.hash_str(Identita.seme(nome) + "|" + k) % 7) - 3), 50, 99)
 
 
 # ---------------------------------------------------------------- talento, potenziale, esperienza e crescita (11-progressione.js, 20-sorprese-crescita.js, 11b-specializzazioni.js)
@@ -101,7 +101,7 @@ static func pot_range(x: Variant, frenata: bool = true) -> Array:
 			w = maxf(3.0, w)
 		if frenata:
 			v = ora + (v - ora) * _frenata(float(x.get("age", 25)))
-	var h: int = Js.hash_str("pot|" + _nome(x))
+	var h: int = Js.hash_str("pot|" + Identita.seme(_nome(x)))
 	if w == 0.0:
 		return [Js.arrotonda(v), Js.arrotonda(v)]
 	var off: float = (float(h % 1000) / 1000.0 * 2.0 - 1.0) * (w - 1.5)
@@ -228,7 +228,7 @@ static func pot_surprise(o: Variant) -> void:
 	var age: float = o.get("age")
 	if not (gen == true) or age < 18.0 or age > 22.0:
 		return
-	var h: int = Js.hash_str("pv|" + _nome(o))
+	var h: int = Js.hash_str("pv|" + Identita.seme(_nome(o)))
 	if age != 18.0 + h % 5:
 		return
 	var r: int = (h / 7) % 100

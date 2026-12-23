@@ -85,7 +85,7 @@ static func look(p: Dictionary, club_carriera: String = "") -> Dictionary:
 		if Js.vero(p.get(k)):
 			nome = p[k] if p[k] is String else Js.stringa(p[k])
 			break
-	var key: String = "%s|%s|%s|%d|%d|%s%s" % [nome, lk["hair"], lk["skin"], int(lk.get("style", 0)), int(lk.get("beard", 0)), str(lk["band"]) if Js.vero(lk.get("band")) else "", "|f" if Js.vero(p.get("f")) else ""]
+	var key: String = "%s|%s|%s|%d|%d|%s%s" % [Identita.seme(nome), lk["hair"], lk["skin"], int(lk.get("style", 0)), int(lk.get("beard", 0)), str(lk["band"]) if Js.vero(lk.get("band")) else "", "|f" if Js.vero(p.get("f")) else ""]
 	var r: Rng = Rng.new(Js.hash_str("avr|" + key))
 	var st0: int = int(lk.get("style", 0))
 	var st: String = (["short", "medium", "long", "tail", "bald"] as Array)[st0] if (st0 >= 0 and st0 < 5) else "short"

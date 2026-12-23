@@ -79,6 +79,7 @@ static func avvia(nome: String, ctx: ContestoCarriera, opt: Dictionary = {}) -> 
 		RosaLinee.apply_surnames(sv)
 	else:
 		sv.d["squad"] = []   # senza giocatori veri la rosa parte dai nomi di base (carriere con club senza rosa vera: non in Italia)
+	RicambioEstero.porta_a_oggi(sv, opt)
 	GiroStagione.begin_season(sv, ctx)
 	sv.d.merge(opt.get("carry", {}), true)   # se arrivi da un altro campionato: allenatore, storico e traguardi restano tuoi
 	career_init(sv, ctx)
@@ -91,6 +92,8 @@ static func avvia(nome: String, ctx: ContestoCarriera, opt: Dictionary = {}) -> 
 
 ## PWA: careerInit(), per una carriera nuova: i campi che mancano prendono il valore di partenza.
 static func career_init(sv: StatoCarriera, ctx: ContestoCarriera) -> void:
+	if not RegolePwa.solo_pwa:
+		sv.d["nomi_v"] = Identita.NOMI_V   # nasce gia' con i nomi nuovi: alla rilettura non c'e' niente da aggiornare
 	if sv.d.get("cash") == null:
 		sv.d["cash"] = maxi(int(Js.arrotonda(70.0 * float(Economia.SR_K[sv.sr]))), Economia.wage_bill(sv) * 4)
 	if sv.d.get("rep") == null:

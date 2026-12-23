@@ -11,36 +11,11 @@ static var _us_age_noti: Dictionary = {}
 static var _homonym: Dictionary = {}
 static var _out: Dictionary = {}
 static var _hi_pronto: bool = false
-## La chiave dipende solo dal testo e dalle tabelle fisse dei dati, e le rose la chiedono per gli stessi nomi decine di migliaia
-## di volte (catalogo di Ultimate Team, forze dei club, carriera): si calcola una volta per nome. I nomi sono quelli dei dati,
-## quindi l'elenco resta limitato.
-static var _chiavi_nome: Dictionary[String, String] = {}
 
 
-## PWA: usNameKey(s) = ovrKey(s). Parole senza accenti, in minuscolo e in ordine alfabetico («Mattia Brini» e «Brini Mattia» sono la stessa persona). Si toglie il segno (NFD) come JavaScript:
-## lettere come ø o ł non si scompongono e diventano uno spazio.
+## PWA: usNameKey(s) = ovrKey(s): la chiave di un nome, uguale per «Mattia Brini» e «Brini Mattia» (vedi Identita.chiave).
 static func name_key(s: String) -> String:
-	var nota: Variant = _chiavi_nome.get(s)
-	if nota != null:
-		return nota
-	var chiave: String = _calcola_name_key(s)
-	_chiavi_nome[s] = chiave
-	return chiave
-
-
-static func _calcola_name_key(s: String) -> String:
-	var nfd: Dictionary = Dati.ovr()["nfd"]
-	var base: String = ""
-	for ch in s:
-		base += str(nfd[ch]) if nfd.has(ch) else ch
-	var pulito: String = ""
-	for ch in base.to_lower():
-		pulito += ch if ((ch >= "a" and ch <= "z") or ch == " ") else " "
-	var parole: Array = []
-	for w in pulito.split(" ", false):
-		parole.append(w)
-	parole = Js.ordina_stabile(parole, func(a: String, b: String) -> float: return -1.0 if a < b else (1.0 if a > b else 0.0))   # sort() di JavaScript: per codice (le parole sono solo a-z)
-	return " ".join(parole)
+	return Identita.chiave(s)
 
 
 static func _chiavi(lista: Array) -> Dictionary:
@@ -163,7 +138,7 @@ static func us_age_of(sur: String, nm: String, def: int, exact: bool = false) ->
 	var stima: Variant = ovr["eta_est"].get(k)
 	if Js.vero(stima):
 		return [int(stima), false]
-	return [age_cap(h, Js.hash_str("hi|" + k)), false] if (h < 99 and def > h) else [def, false]
+	return [age_cap(h, Js.hash_str("hi|" + Identita.seme(k))), false] if (h < 99 and def > h) else [def, false]
 
 
 ## PWA: lnAgeOf(full,age,hi). Eta' di un giocatore europeo: esatta se nota (anche dalle schede UFA), altrimenti la stima USA, o 20-35. Ritorna [eta', esatta?].
@@ -183,7 +158,7 @@ static func ln_age_of(full: String, age: int, hi: int) -> Array:
 		for c in usa["core"]:
 			for r in usa["core"][c]:
 				_us_age_noti[name_key(str(r[1]) + " " + str(r[0]))] = r[2]
-	var hh: int = Js.hash_str("ln|" + full)
+	var hh: int = Js.hash_str("ln|" + Identita.seme(full))
 	var stimata: int = int(_us_age_noti[k]) if _us_age_noti.has(k) else 20 + hh % 5 + (hh / 5) % 5 + (hh / 25) % 5 + (hh / 125) % 4   # 20-35 anni, con la media intorno ai 27
 	var lim_us: int = int(usa["age_hi"][k]) if Js.vero(usa["age_hi"].get(k)) else 99
 	var lim_ln: int = ln_hi_of(k)
@@ -212,7 +187,7 @@ static func ln_club_age(club: String, full: String, ag: Array) -> Array:
 		return ag
 	var lo: int = int(range[0])
 	var hi: int = int(range[1])
-	var age: int = age_cap(hi, Js.hash_str("ln|" + full)) if (hi != 0 and ag[0] > hi) else int(ag[0])
+	var age: int = age_cap(hi, Js.hash_str("ln|" + Identita.seme(full))) if (hi != 0 and ag[0] > hi) else int(ag[0])
 	return [maxi(lo, age), false]
 
 
@@ -225,7 +200,7 @@ static func us_card(sur: String, nm: String, age: int, role: String, ovr0: float
 	var cap: float = clampf(top + (8.0 if age <= 24 else (4.0 if age <= 29 else 2.0)) + floorf(rng.prossimo() * 4.0), 60.0, 99.0)
 	var full: String = sur + " " + nm
 	if extra.get("gen"):
-		full += " " + String.chr(65 + Js.hash_str(sur + nm) % 26) + str(Js.hash_str(sur + nm + "x") % 90 + 10)
+		full += " " + String.chr(65 + Js.hash_str(Identita.seme(sur + nm)) % 26) + str(Js.hash_str(Identita.seme(sur + nm) + "x") % 90 + 10)
 	var rr: String = "H" if role == "H" else "C"
 	var o: Dictionary = {"n": sur, "label": nm + " " + sur, "full": full, "sur": sur, "r": rr, "age": age, "tl": cap, "tf": cap, "tv": cap, "s": st, "gen": false, "f": false, "trait": Tratti.trait_for(full, st, rr),
 			"dev": 1.2 if age <= 24 else 1.0, "sk": 0, "cond": 100, "car": null}

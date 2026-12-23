@@ -11,10 +11,10 @@ const TARGET_TORNEI: Dictionary = {
 	"Boston Brute Squad": {"levke walczak": 96},
 	"Boston DiG": {"decraene tobe": 96},
 	"Chicago Machine": {"elliot hawkins": 94},
-	"Clapham Ultimate": {"foord justin": 93, "connor mchale": 91, "archer finn": 91},
+	"Clapham Ultimate": {"foord justin": 93, "connor mchale": 91, "reynolds thomas": 91},
 	"Freezgo Women": {"bornot eva": 92},
 	"M.U.C.": {"hornschemeyer torben": 94, "denis holzer": 93, "aaron wolf": 90, "fabian maierhofer": 82},
-	"Monkey Women": {"ava millet": 85},
+	"Monkey Women": {"alice collet": 85},
 	"Mooncatchers": {"daan de marree": 97},
 	"Mooncup Astra": {"duc le maiwenn": 92},
 	"MUC": {"linnea seibert": 83, "lisa schutz": 91, "emma falke": 86},
@@ -240,7 +240,7 @@ static func fix(club: String, out: Array, seed_str: String, kind: String, stagio
 			by[chiave(str(o["full"]))] = o
 		for e in P:
 			if by.has(e["k"]):
-				ovr_set(by[e["k"]], e, Rng.new(Js.hash_str(seed_str + "|ovp|" + club + "|" + e["k"])), stagione)
+				ovr_set(by[e["k"]], e, Rng.new(Js.hash_str(seed_str + "|ovp|" + club + "|" + Identita.seme(str(e["k"])))), stagione)
 		return res
 	if E.is_empty():
 		return res
@@ -254,12 +254,12 @@ static func fix(club: String, out: Array, seed_str: String, kind: String, stagio
 	for e in E:
 		if us and _dual_us().has(club + "|" + e["k"]):
 			continue
-		var rng: Rng = Rng.new(Js.hash_str(seed_str + "|ovr|" + club + "|" + e["k"]))
+		var rng: Rng = Rng.new(Js.hash_str(seed_str + "|ovr|" + club + "|" + Identita.seme(str(e["k"]))))
 		if have.has(e["k"]):
 			ovr_set(have[e["k"]], e, rng, stagione)
 			continue
 		var role: String = str(e["rl"]) if Js.vero(e.get("rl")) else "C"
-		var a0: Array = GiocatoriVeri.us_age_of(e["sur"], e["nm"], int(e["age"]) if int(e.get("age", 0)) != 0 else 22 + Js.hash_str(e["k"]) % 12) if us else GiocatoriVeri.ln_age_of(str(e["sur"]) + " " + str(e["nm"]), 0, 0)
+		var a0: Array = GiocatoriVeri.us_age_of(e["sur"], e["nm"], int(e["age"]) if int(e.get("age", 0)) != 0 else 22 + Js.hash_str(Identita.seme(str(e["k"]))) % 12) if us else GiocatoriVeri.ln_age_of(str(e["sur"]) + " " + str(e["nm"]), 0, 0)
 		var ag: Array
 		if e.get("ex") and int(e.get("age", 0)) != 0:
 			ag = [int(e["age"]), true]

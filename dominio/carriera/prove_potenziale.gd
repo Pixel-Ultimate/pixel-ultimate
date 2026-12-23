@@ -116,8 +116,8 @@ static func partita_ia(sv: StatoCarriera, a: String, b: String, punti: int, gior
 		var esposizione: float = totale_punti * (0.4 if riserva else quota_titolari)
 		var ruolo: String = Overall.pos_of(p)
 		var atteso: Vector3 = _atteso(ruolo, esposizione, avversario - Overall.rate(p["s"], ruolo))
-		var rng: Rng = Rng.da_testo("gara|%s|%s|%d|%d" % [p.get("full", ""), b, sv.season, giornata])
-		var forma: float = 0.7 + float(Js.hash_str("rendimento|" + str(p.get("full", ""))) % 61) / 100.0
+		var rng: Rng = Rng.da_testo("gara|%s|%s|%d|%d" % [Identita.seme(str(p.get("full", ""))), b, sv.season, giornata])
+		var forma: float = 0.7 + float(Js.hash_str("rendimento|" + Identita.seme(str(p.get("full", "")))) % 61) / 100.0
 		var azioni: Vector3 = atteso * forma
 		for i: int in 3:
 			azioni[i] *= rng.intervallo(0.55, 1.45)
@@ -181,7 +181,7 @@ static func _valuta(p: Dictionary, stagione: int) -> bool:
 	if famiglia.is_empty():
 		return false
 	var vivaio: float = 0.5 * (float(prima["vivaio"]) / float(prima["punti"]) + float(seconda["vivaio"]) / float(seconda["punti"]))
-	var rng: Rng = Rng.da_testo("apertura|%s|%d" % [p.get("full", ""), stagione])
+	var rng: Rng = Rng.da_testo("apertura|%s|%d" % [Identita.seme(str(p.get("full", ""))), stagione])
 	if rng.prossimo() >= probabilita(vivaio):
 		return false
 	ProfiliPotenziale.prepara_riserva(p)

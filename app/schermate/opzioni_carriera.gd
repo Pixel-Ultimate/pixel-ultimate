@@ -2,7 +2,7 @@ class_name OpzioniCarriera
 extends RefCounted
 ## La scheda «Carriera» delle Impostazioni, aperte dal menu della carriera (prima era la schermata «Opzioni della carriera»; PWA: #opts e renderOpts in
 ## 05-avvisi-opzioni-guida-pausa.js): solo cio' che riguarda la carriera aperta. Difficolta' e durata delle partite si cambiano e valgono dalla prossima partita;
-## i salvataggi passano da qui («Ripristina la copia precedente», «Esporta su file» e «Importa da file», SalvataggioFile) e si ricomincia con «Nuova carriera».
+## i salvataggi passano da qui («Esporta su file» e «Importa da file», SalvataggioFile) e si ricomincia con «Nuova carriera».
 ## Le Impostazioni la caricano per percorso solo quando serve: dal titolo non si portano dietro salvataggi e condivisione.
 
 var _schermata: SchermataImpostazioni
@@ -79,7 +79,7 @@ func _salvataggi(dove: VBoxContainer) -> void:
 	_schermata.nota(dove, "Il backup include tutte le carriere e le modalità salvate. Profilo online e impostazioni restano sul dispositivo.")
 	var r: GridContainer = _griglia(dove, 1)
 	for v in [["slot", "Scegli lo slot", func() -> void: _schermata.esci_verso("res://app/schermate/carriera_slot.tscn")],
-			["esporta", "Esporta su file", _esporta], ["importa", "Importa da file", _importa], ["ripristina", "Ripristina la copia precedente", _ripristina]]:
+			["esporta", "Esporta su file", _esporta], ["importa", "Importa da file", _importa]]:
 		var b: Button = _scelta(v[1], false)
 		b.name = v[0]
 		b.pressed.connect(v[2])
@@ -97,13 +97,6 @@ func _salvataggi(dove: VBoxContainer) -> void:
 	nuova.add_theme_font_size_override("font_size", 17)
 	nuova.pressed.connect(_ricomincia)
 	dove.add_child(nuova)
-
-
-func _ripristina() -> void:
-	_schermata.conferma("Ripristina la copia precedente", "Conferma: torna al salvataggio precedente", "Ripristina", true, func() -> void:
-		var errore: String = CarrieraApp.ripristina_copia()
-		_esito = errore if errore != "" else "Copia precedente ripristinata."
-		_schermata.ridisegna())
 
 
 ## PWA: exportSave.

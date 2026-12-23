@@ -1,6 +1,6 @@
 {
  "origine": {
-  "pwa_src": "50c18d87c3c39f4631d11aa9a79bab9249c456d1",
+  "pwa_src": "b14a817b52b934fbfa9650b7edeb5d79c97f557f",
   "generato_da": "tools/parita/genera-carriera.js",
   "nota": "non modificare a mano: si rigenera"
  },
@@ -1129,10 +1129,10 @@
       "ae": 1
      },
      {
-      "n": "Janssens",
-      "label": "Jonas Janssens",
-      "full": "Janssens Jonas",
-      "sur": "Janssens",
+      "n": "Cornelis",
+      "label": "Florian Cornelis",
+      "full": "Cornelis Florian",
+      "sur": "Cornelis",
       "r": "C",
       "age": 17,
       "tl": 99,
@@ -1470,10 +1470,10 @@
     "club": "Armada Open",
     "rosa": [
      {
-      "n": "Verdon",
-      "label": "Noah Verdon",
-      "full": "Verdon Noah",
-      "sur": "Verdon",
+      "n": "Thijs",
+      "label": "Hugo Thijs",
+      "full": "Thijs Hugo",
+      "sur": "Thijs",
       "r": "C",
       "age": 17,
       "tl": 89,
@@ -1503,10 +1503,10 @@
       "ae": 1
      },
      {
-      "n": "Boone",
-      "label": "Sven Boone",
-      "full": "Boone Sven",
-      "sur": "Boone",
+      "n": "Moens",
+      "label": "Maxime Moens",
+      "full": "Moens Maxime",
+      "sur": "Moens",
       "r": "C",
       "age": 16,
       "tl": 78,
@@ -3105,10 +3105,10 @@
       "ae": 1
      },
      {
-      "n": "Vervoort",
-      "label": "Robin Vervoort",
-      "full": "Vervoort Robin",
-      "sur": "Vervoort",
+      "n": "Segers",
+      "label": "Bram Segers",
+      "full": "Segers Bram",
+      "sur": "Segers",
       "r": "H",
       "age": 16,
       "tl": 87,
@@ -3244,10 +3244,10 @@
       "car": null
      },
      {
-      "n": "Janssens J.",
-      "label": "Jules Janssens",
-      "full": "Janssens Jules",
-      "sur": "Janssens",
+      "n": "Cornelis L.",
+      "label": "Lucas Cornelis",
+      "full": "Cornelis Lucas",
+      "sur": "Cornelis",
       "r": "C",
       "age": 17,
       "tl": 99,
@@ -3311,10 +3311,10 @@
       "nat": "Gentle Open"
      },
      {
-      "n": "Verdon O.",
-      "label": "Oliver Verdon",
-      "full": "Verdon Oliver",
-      "sur": "Verdon",
+      "n": "Thijs J.",
+      "label": "Jens Thijs",
+      "full": "Thijs Jens",
+      "sur": "Thijs",
       "r": "C",
       "age": 16,
       "tl": 99,
@@ -3410,10 +3410,10 @@
       "ae": 1
      },
      {
-      "n": "Janssens R.",
-      "label": "Robin Janssens",
-      "full": "Janssens Robin",
-      "sur": "Janssens",
+      "n": "Cornelis V.",
+      "label": "Victor Cornelis",
+      "full": "Cornelis Victor",
+      "sur": "Cornelis",
       "r": "H",
       "age": 17,
       "tl": 99,
@@ -3509,10 +3509,10 @@
       "ae": 1
      },
      {
-      "n": "Claes",
-      "label": "Jules Claes",
-      "full": "Claes Jules",
-      "sur": "Claes",
+      "n": "Bogaert",
+      "label": "Bram Bogaert",
+      "full": "Bogaert Bram",
+      "sur": "Bogaert",
       "r": "C",
       "age": 16,
       "tl": 97,
@@ -3740,10 +3740,10 @@
       "ae": 1
      },
      {
-      "n": "Verdon S.",
-      "label": "Sven Verdon",
-      "full": "Verdon Sven",
-      "sur": "Verdon",
+      "n": "Thijs M.",
+      "label": "Maxime Thijs",
+      "full": "Thijs Maxime",
+      "sur": "Thijs",
       "r": "C",
       "age": 17,
       "tl": 94,
@@ -7292,10 +7292,10 @@
       "ae": 1
      },
      {
-      "n": "Hermans S.",
-      "label": "Simon Hermans",
-      "full": "Hermans Simon",
-      "sur": "Hermans",
+      "n": "Denis B.",
+      "label": "Bram Denis",
+      "full": "Denis Bram",
+      "sur": "Denis",
       "r": "C",
       "age": 16,
       "tl": 71,
@@ -7325,10 +7325,10 @@
       "ae": 1
      },
      {
-      "n": "Hermans I.",
-      "label": "Ian Hermans",
-      "full": "Hermans Ian",
-      "sur": "Hermans",
+      "n": "Denis V.",
+      "label": "Victor Denis",
+      "full": "Denis Victor",
+      "sur": "Denis",
       "r": "C",
       "age": 16,
       "tl": 71,
@@ -10854,10 +10854,10 @@
       "ae": 1
      },
      {
-      "n": "Bogaerts",
-      "label": "Finn Bogaerts",
-      "full": "Bogaerts Finn",
-      "sur": "Bogaerts",
+      "n": "Moens",
+      "label": "Hugo Moens",
+      "full": "Moens Hugo",
+      "sur": "Moens",
       "r": "C",
       "age": 16,
       "tl": 80,
@@ -11555,10 +11555,10 @@
       "ae": 1
      },
      {
-      "n": "Hermans",
-      "label": "Robin Hermans",
-      "full": "Hermans Robin",
-      "sur": "Hermans",
+      "n": "Denis",
+      "label": "Quentin Denis",
+      "full": "Denis Quentin",
+      "sur": "Denis",
       "r": "C",
       "age": 17,
       "tl": 72,
@@ -12539,10 +12539,10 @@
       "ae": 1
      },
      {
-      "n": "Lambert",
-      "label": "Max Lambert",
-      "full": "Lambert Max",
-      "sur": "Lambert",
+      "n": "Moens",
+      "label": "Wout Moens",
+      "full": "Moens Wout",
+      "sur": "Moens",
       "r": "C",
       "age": 16,
       "tl": 75,
@@ -27505,10 +27505,10 @@
       "ae": 1
      },
      {
-      "n": "Garnier N.",
-      "label": "Noah Garnier",
-      "full": "Garnier Noah",
-      "sur": "Garnier",
+      "n": "Guillot",
+      "label": "Adrien Guillot",
+      "full": "Guillot Adrien",
+      "sur": "Guillot",
       "r": "H",
       "age": 17,
       "tl": 93,
@@ -27704,7 +27704,7 @@
       "nat": "NLSU"
      },
      {
-      "n": "Garnier W.",
+      "n": "Garnier",
       "label": "Willem Garnier",
       "full": "Garnier Willem",
       "sur": "Garnier",
@@ -29976,10 +29976,10 @@
       "ae": 1
      },
      {
-      "n": "Garnier",
-      "label": "Ben Garnier",
-      "full": "Garnier Ben",
-      "sur": "Garnier",
+      "n": "Guillot",
+      "label": "Nicolas Guillot",
+      "full": "Guillot Nicolas",
+      "sur": "Guillot",
       "r": "C",
       "age": 17,
       "tl": 83,
@@ -30217,10 +30217,10 @@
       "ae": 1
      },
      {
-      "n": "Garnier",
-      "label": "Ian Garnier",
-      "full": "Garnier Ian",
-      "sur": "Garnier",
+      "n": "Guillot",
+      "label": "Quentin Guillot",
+      "full": "Guillot Quentin",
+      "sur": "Guillot",
       "r": "C",
       "age": 17,
       "tl": 86,
@@ -56478,10 +56478,10 @@
       "ae": 1
      },
      {
-      "n": "Adler",
-      "label": "Simon Adler",
-      "full": "Adler Simon",
-      "sur": "Adler",
+      "n": "Horn",
+      "label": "Jan Horn",
+      "full": "Horn Jan",
+      "sur": "Horn",
       "r": "C",
       "age": 16,
       "tl": 89,
@@ -58556,10 +58556,10 @@
       "ae": 1
      },
      {
-      "n": "Meyer",
-      "label": "Joel Meyer",
-      "full": "Meyer Joel",
-      "sur": "Meyer",
+      "n": "Engel",
+      "label": "Moritz Engel",
+      "full": "Engel Moritz",
+      "sur": "Engel",
       "r": "C",
       "age": 17,
       "tl": 84,
@@ -59515,10 +59515,10 @@
       "ae": 1
      },
      {
-      "n": "Wagner",
-      "label": "Finn Wagner",
-      "full": "Wagner Finn",
-      "sur": "Wagner",
+      "n": "Albrecht",
+      "label": "Lukas Albrecht",
+      "full": "Albrecht Lukas",
+      "sur": "Albrecht",
       "r": "C",
       "age": 16,
       "tl": 82,
@@ -59747,10 +59747,10 @@
       "ae": 1
      },
      {
-      "n": "Kohler",
-      "label": "Florian Kohler",
-      "full": "Kohler Florian",
-      "sur": "Kohler",
+      "n": "Pohl",
+      "label": "Julian Pohl",
+      "full": "Pohl Julian",
+      "sur": "Pohl",
       "r": "C",
       "age": 16,
       "tl": 78,
@@ -67925,10 +67925,10 @@
     "club": "Windhosen Wilhelmshaven",
     "rosa": [
      {
-      "n": "Falk",
-      "label": "Arthur Falk",
-      "full": "Falk Arthur",
-      "sur": "Falk",
+      "n": "Winkler",
+      "label": "Maximilian Winkler",
+      "full": "Winkler Maximilian",
+      "sur": "Winkler",
       "r": "H",
       "age": 16,
       "tl": 73,
@@ -67958,10 +67958,10 @@
       "ae": 1
      },
      {
-      "n": "Brandt",
-      "label": "Julian Brandt",
-      "full": "Brandt Julian",
-      "sur": "Brandt",
+      "n": "Seidel",
+      "label": "Sebastian Seidel",
+      "full": "Seidel Sebastian",
+      "sur": "Seidel",
       "r": "H",
       "age": 17,
       "tl": 74,
@@ -82702,10 +82702,10 @@
       "ae": 1
      },
      {
-      "n": "Archer",
-      "label": "Finn Archer",
-      "full": "Archer Finn",
-      "sur": "Archer",
+      "n": "Reynolds",
+      "label": "Thomas Reynolds",
+      "full": "Reynolds Thomas",
+      "sur": "Reynolds",
       "r": "C",
       "age": 17,
       "tl": 99,
@@ -85958,10 +85958,10 @@
       "ae": 1
      },
      {
-      "n": "Webb",
-      "label": "Jonas Webb",
-      "full": "Webb Jonas",
-      "sur": "Webb",
+      "n": "Lawson",
+      "label": "William Lawson",
+      "full": "Lawson William",
+      "sur": "Lawson",
       "r": "H",
       "age": 17,
       "tl": 98,
@@ -86024,10 +86024,10 @@
       "ae": 1
      },
      {
-      "n": "Parker",
-      "label": "Finn Parker",
-      "full": "Parker Finn",
-      "sur": "Parker",
+      "n": "Webb",
+      "label": "Harry Webb",
+      "full": "Webb Harry",
+      "sur": "Webb",
       "r": "H",
       "age": 17,
       "tl": 91,
@@ -91187,10 +91187,10 @@
       "ae": 1
      },
      {
-      "n": "Janssens",
-      "label": "Jonas Janssens",
-      "full": "Janssens Jonas",
-      "sur": "Janssens",
+      "n": "Cornelis",
+      "label": "Florian Cornelis",
+      "full": "Cornelis Florian",
+      "sur": "Cornelis",
       "r": "C",
       "age": 17,
       "tl": 99,
@@ -91594,10 +91594,10 @@
     "club": "Armada Open",
     "rosa": [
      {
-      "n": "Verdon",
-      "label": "Noah Verdon",
-      "full": "Verdon Noah",
-      "sur": "Verdon",
+      "n": "Thijs",
+      "label": "Hugo Thijs",
+      "full": "Thijs Hugo",
+      "sur": "Thijs",
       "r": "C",
       "age": 17,
       "tl": 85,
@@ -91627,10 +91627,10 @@
       "ae": 1
      },
      {
-      "n": "Boone",
-      "label": "Sven Boone",
-      "full": "Boone Sven",
-      "sur": "Boone",
+      "n": "Moens",
+      "label": "Maxime Moens",
+      "full": "Moens Maxime",
+      "sur": "Moens",
       "r": "C",
       "age": 16,
       "tl": 84,
@@ -93359,10 +93359,10 @@
       "ae": 1
      },
      {
-      "n": "Vervoort",
-      "label": "Robin Vervoort",
-      "full": "Vervoort Robin",
-      "sur": "Vervoort",
+      "n": "Segers",
+      "label": "Bram Segers",
+      "full": "Segers Bram",
+      "sur": "Segers",
       "r": "H",
       "age": 16,
       "tl": 89,
@@ -93500,10 +93500,10 @@
       "car": null
      },
      {
-      "n": "Janssens J.",
-      "label": "Jules Janssens",
-      "full": "Janssens Jules",
-      "sur": "Janssens",
+      "n": "Cornelis L.",
+      "label": "Lucas Cornelis",
+      "full": "Cornelis Lucas",
+      "sur": "Cornelis",
       "r": "C",
       "age": 17,
       "tl": 99,
@@ -93567,10 +93567,10 @@
       "nat": "Gentle Open"
      },
      {
-      "n": "Verdon O.",
-      "label": "Oliver Verdon",
-      "full": "Verdon Oliver",
-      "sur": "Verdon",
+      "n": "Thijs J.",
+      "label": "Jens Thijs",
+      "full": "Thijs Jens",
+      "sur": "Thijs",
       "r": "C",
       "age": 16,
       "tl": 99,
@@ -93666,10 +93666,10 @@
       "ae": 1
      },
      {
-      "n": "Janssens R.",
-      "label": "Robin Janssens",
-      "full": "Janssens Robin",
-      "sur": "Janssens",
+      "n": "Cornelis V.",
+      "label": "Victor Cornelis",
+      "full": "Cornelis Victor",
+      "sur": "Cornelis",
       "r": "H",
       "age": 17,
       "tl": 99,
@@ -93798,10 +93798,10 @@
       "ae": 1
      },
      {
-      "n": "Claes",
-      "label": "Jules Claes",
-      "full": "Claes Jules",
-      "sur": "Claes",
+      "n": "Bogaert",
+      "label": "Bram Bogaert",
+      "full": "Bogaert Bram",
+      "sur": "Bogaert",
       "r": "C",
       "age": 16,
       "tl": 99,
@@ -93996,10 +93996,10 @@
       "ae": 1
      },
      {
-      "n": "Verdon S.",
-      "label": "Sven Verdon",
-      "full": "Verdon Sven",
-      "sur": "Verdon",
+      "n": "Thijs M.",
+      "label": "Maxime Thijs",
+      "full": "Thijs Maxime",
+      "sur": "Thijs",
       "r": "C",
       "age": 17,
       "tl": 97,
@@ -97819,10 +97819,10 @@
       "ae": 1
      },
      {
-      "n": "Hermans S.",
-      "label": "Simon Hermans",
-      "full": "Hermans Simon",
-      "sur": "Hermans",
+      "n": "Denis B.",
+      "label": "Bram Denis",
+      "full": "Denis Bram",
+      "sur": "Denis",
       "r": "C",
       "age": 16,
       "tl": 74,
@@ -97853,10 +97853,10 @@
       "ae": 1
      },
      {
-      "n": "Hermans I.",
-      "label": "Ian Hermans",
-      "full": "Hermans Ian",
-      "sur": "Hermans",
+      "n": "Denis V.",
+      "label": "Victor Denis",
+      "full": "Denis Victor",
+      "sur": "Denis",
       "r": "C",
       "age": 16,
       "tl": 70,
@@ -97918,7 +97918,7 @@
       "car": null
      },
      {
-      "n": "Hermans N.",
+      "n": "Hermans",
       "label": "Nathan Hermans",
       "full": "Hermans Nathan S50",
       "sur": "Hermans",
@@ -101816,10 +101816,10 @@
       "ae": 1
      },
      {
-      "n": "Bogaerts",
-      "label": "Finn Bogaerts",
-      "full": "Bogaerts Finn",
-      "sur": "Bogaerts",
+      "n": "Moens",
+      "label": "Hugo Moens",
+      "full": "Moens Hugo",
+      "sur": "Moens",
       "r": "C",
       "age": 16,
       "tl": 81,
@@ -102584,10 +102584,10 @@
       "ae": 1
      },
      {
-      "n": "Hermans",
-      "label": "Robin Hermans",
-      "full": "Hermans Robin",
-      "sur": "Hermans",
+      "n": "Denis",
+      "label": "Quentin Denis",
+      "full": "Denis Quentin",
+      "sur": "Denis",
       "r": "C",
       "age": 17,
       "tl": 64,
@@ -103636,10 +103636,10 @@
       "ae": 1
      },
      {
-      "n": "Lambert",
-      "label": "Max Lambert",
-      "full": "Lambert Max",
-      "sur": "Lambert",
+      "n": "Moens",
+      "label": "Wout Moens",
+      "full": "Moens Wout",
+      "sur": "Moens",
       "r": "C",
       "age": 16,
       "tl": 74,
@@ -120123,10 +120123,10 @@
       "ae": 1
      },
      {
-      "n": "Garnier N.",
-      "label": "Noah Garnier",
-      "full": "Garnier Noah",
-      "sur": "Garnier",
+      "n": "Guillot",
+      "label": "Adrien Guillot",
+      "full": "Guillot Adrien",
+      "sur": "Guillot",
       "r": "H",
       "age": 17,
       "tl": 92,
@@ -120322,7 +120322,7 @@
       "nat": "NLSU"
      },
      {
-      "n": "Garnier W.",
+      "n": "Garnier",
       "label": "Willem Garnier",
       "full": "Garnier Willem",
       "sur": "Garnier",
@@ -122795,10 +122795,10 @@
       "ae": 1
      },
      {
-      "n": "Garnier",
-      "label": "Ben Garnier",
-      "full": "Garnier Ben",
-      "sur": "Garnier",
+      "n": "Guillot",
+      "label": "Nicolas Guillot",
+      "full": "Guillot Nicolas",
+      "sur": "Guillot",
       "r": "C",
       "age": 17,
       "tl": 80,
@@ -123038,10 +123038,10 @@
       "ae": 1
      },
      {
-      "n": "Garnier",
-      "label": "Ian Garnier",
-      "full": "Garnier Ian",
-      "sur": "Garnier",
+      "n": "Guillot",
+      "label": "Quentin Guillot",
+      "full": "Guillot Quentin",
+      "sur": "Guillot",
       "r": "C",
       "age": 17,
       "tl": 90,
@@ -152212,10 +152212,10 @@
       "ae": 1
      },
      {
-      "n": "Adler",
-      "label": "Simon Adler",
-      "full": "Adler Simon",
-      "sur": "Adler",
+      "n": "Horn",
+      "label": "Jan Horn",
+      "full": "Horn Jan",
+      "sur": "Horn",
       "r": "C",
       "age": 16,
       "tl": 91,
@@ -154327,10 +154327,10 @@
       "ae": 1
      },
      {
-      "n": "Meyer",
-      "label": "Joel Meyer",
-      "full": "Meyer Joel",
-      "sur": "Meyer",
+      "n": "Engel",
+      "label": "Moritz Engel",
+      "full": "Engel Moritz",
+      "sur": "Engel",
       "r": "C",
       "age": 17,
       "tl": 87,
@@ -155357,10 +155357,10 @@
       "ae": 1
      },
      {
-      "n": "Wagner",
-      "label": "Finn Wagner",
-      "full": "Wagner Finn",
-      "sur": "Wagner",
+      "n": "Albrecht",
+      "label": "Lukas Albrecht",
+      "full": "Albrecht Lukas",
+      "sur": "Albrecht",
       "r": "C",
       "age": 16,
       "tl": 78,
@@ -155589,10 +155589,10 @@
       "ae": 1
      },
      {
-      "n": "Kohler",
-      "label": "Florian Kohler",
-      "full": "Kohler Florian",
-      "sur": "Kohler",
+      "n": "Pohl",
+      "label": "Julian Pohl",
+      "full": "Pohl Julian",
+      "sur": "Pohl",
       "r": "C",
       "age": 16,
       "tl": 76,
@@ -164710,10 +164710,10 @@
     "club": "Windhosen Wilhelmshaven",
     "rosa": [
      {
-      "n": "Falk",
-      "label": "Arthur Falk",
-      "full": "Falk Arthur",
-      "sur": "Falk",
+      "n": "Winkler",
+      "label": "Maximilian Winkler",
+      "full": "Winkler Maximilian",
+      "sur": "Winkler",
       "r": "H",
       "age": 16,
       "tl": 77,
@@ -164743,10 +164743,10 @@
       "ae": 1
      },
      {
-      "n": "Brandt",
-      "label": "Julian Brandt",
-      "full": "Brandt Julian",
-      "sur": "Brandt",
+      "n": "Seidel",
+      "label": "Sebastian Seidel",
+      "full": "Seidel Sebastian",
+      "sur": "Seidel",
       "r": "H",
       "age": 17,
       "tl": 75,
@@ -181317,10 +181317,10 @@
       "ae": 1
      },
      {
-      "n": "Archer",
-      "label": "Finn Archer",
-      "full": "Archer Finn",
-      "sur": "Archer",
+      "n": "Reynolds",
+      "label": "Thomas Reynolds",
+      "full": "Reynolds Thomas",
+      "sur": "Reynolds",
       "r": "C",
       "age": 17,
       "tl": 99,
@@ -184614,10 +184614,10 @@
       "ae": 1
      },
      {
-      "n": "Webb",
-      "label": "Jonas Webb",
-      "full": "Webb Jonas",
-      "sur": "Webb",
+      "n": "Lawson",
+      "label": "William Lawson",
+      "full": "Lawson William",
+      "sur": "Lawson",
       "r": "H",
       "age": 17,
       "tl": 97,
@@ -184680,10 +184680,10 @@
       "ae": 1
      },
      {
-      "n": "Parker",
-      "label": "Finn Parker",
-      "full": "Parker Finn",
-      "sur": "Parker",
+      "n": "Webb",
+      "label": "Harry Webb",
+      "full": "Webb Harry",
+      "sur": "Webb",
       "r": "H",
       "age": 17,
       "tl": 93,

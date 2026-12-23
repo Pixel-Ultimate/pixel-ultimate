@@ -221,7 +221,7 @@ func _esonero(sv: StatoCarriera) -> void:
 	var testo: String = "I conti sono rimasti in rosso troppo a lungo e la dirigenza ha perso la pazienza. " + ("La carriera continua, ma da un club meno forte: scegli quale. Storico, trofei e traguardi restano tuoi; la reputazione scende." if not offerte.is_empty() else "La carriera finisce qui; lo slot resta salvato.")
 	var col: VBoxContainer = FinestreEventi.apri(self, "ESONERATO", "%s ti ha esonerato" % f["team"], testo)
 	for club in offerte:   # PWA: openFired/firedAccept: si riparte da un altro club, in qualunque lega
-		var bo: SchedaScelta = FinestreEventi.scelta_club(str(club), "%s · forza %d" % [LegaIncrociata.club_league_txt(club), int(Js.arrotonda(EconomiaPartita.q_pow_of(club)))])
+		var bo: SchedaScelta = FinestreEventi.scelta_club(str(club), "%s · forza %d" % [LegaIncrociata.club_league_txt(club), int(Js.arrotonda(RicambioEstero.forza(CarrieraApp.sv, str(club))))])
 		bo.name = "offerta_%d" % offerte.find(club)
 		bo.pressed.connect(func() -> void:
 			var r: Dictionary = EconomiaPartita.fired_accept(sv, CarrieraApp.ctx, club)

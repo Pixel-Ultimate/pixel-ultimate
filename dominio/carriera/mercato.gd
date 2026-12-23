@@ -101,7 +101,7 @@ static func mk_abroad(sv: StatoCarriera, t: float, R: Rng, skip: Variant) -> Var
 	while tries < 4 and not cl.is_empty():
 		tries += 1
 		var n: String = cl.pop_at(int(floorf(R.prossimo() * cl.size())))
-		var ro: Array = Mondo.foreign_roster(n, Js.stringa(sv.d.get("seed")) + "|est|" + n, sv.season)
+		var ro: Array = RicambioEstero.rosa(sv, n, Mondo.foreign_roster(n, Js.stringa(sv.d.get("seed")) + "|est|" + n, sv.season))   # in app e' gia' alla stagione di adesso
 		var ord: Array = Js.ordina_stabile(ro, func(a: Dictionary, b: Dictionary) -> float: return Overall.ovr_x(b) - Overall.ovr_x(a)).slice(0, CampionatoIA.MK_KEEP)
 		var pool: Array = []
 		for o in ro:
@@ -110,16 +110,17 @@ static func mk_abroad(sv: StatoCarriera, t: float, R: Rng, skip: Variant) -> Var
 				if is_same(q, o):
 					top = true
 					break
-			if o.get("gen") or top or ab.has(o["full"]) or mine.has(o["full"]) or (skip != null and skip.has(o["full"])):
+			if (o.get("gen") and not o.has("nato")) or top or ab.has(o["full"]) or mine.has(o["full"]) or (skip != null and skip.has(o["full"])):
 				continue
 			pool.append({"o": o, "n": n, "v": Overall.ovr_x(o)})
 		var x: Variant = mk_take(pool, t, R, Callable(), 6.0, 3)
 		if x == null:
 			continue
 		var o2: Dictionary = x["o"]
-		var rg: Rng = Rng.new(Js.hash_str(Js.stringa(sv.d.get("seed")) + "|estage|" + str(o2["full"])))
-		for y in range(1, sv.season):
-			Progressione.age_player(rg, o2)
+		var rg: Rng = Rng.new(Js.hash_str(Js.stringa(sv.d.get("seed")) + "|estage|" + Identita.seme(str(o2["full"]))))
+		if RegolePwa.solo_pwa:
+			for y in range(1, sv.season):
+				Progressione.age_player(rg, o2)
 		if int(o2["age"]) > CampionatoIA.MK_FA_AGE:
 			continue
 		o2["sk"] = int(o2.get("sk", 0))

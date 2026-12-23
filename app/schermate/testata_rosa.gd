@@ -67,7 +67,7 @@ static func linea(sv: StatoCarriera, chiave: String, nome: String) -> PanelConta
 	# scritte separate, come i nodi di testo del web: cosi' si traducono una per una
 	var pezzi: Array[String] = [nome, "%d/7" % n]
 	if n > 0:
-		pezzi.append_array(["· forza", str(int(Js.arrotonda(somma / n)))])
+		pezzi.append_array(["· Overall", str(int(Js.arrotonda(somma / n)))])
 	for pezzo in pezzi:
 		r.add_child(_scritta(pezzo, 16, colore))
 	if not avvisi.is_empty():

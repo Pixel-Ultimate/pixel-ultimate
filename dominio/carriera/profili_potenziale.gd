@@ -90,9 +90,12 @@ static func _estrai(livello: float, attuale: int, rng: Rng) -> int:
 	return attuale
 
 
-static func assegna(p: Dictionary, livello: float, seme: String) -> void:
+## `scelto`: il potenziale voluto (i talenti di TalentiMondo superano le fasce comuni); -1 = si estrae.
+static func assegna(p: Dictionary, livello: float, seme: String, scelto: int = -1) -> void:
 	var rng: Rng = Rng.da_testo("potenziale|" + seme)
 	var obiettivo: int = _estrai(livello, ceili(Overall.ovr_x(p) - 0.00001), rng)
+	if scelto > 0:
+		obiettivo = maxi(scelto, ceili(Overall.ovr_x(p)))
 	var scarti: Dictionary = {}
 	for famiglia: Array in FAMIGLIE:
 		var scarto: float = rng.intervallo(-6.0, 6.0)
@@ -133,7 +136,7 @@ static func prepara_riserva(p: Dictionary) -> void:
 			limiti[k] = ceili(maxf(float(st[k]), Progressione.cap_val(str(p.get("full", "")), k, Progressione.tal_of(p, k))))
 	p["cap_sviluppo"] = limiti
 	p["base_sviluppo"] = limiti.duplicate()
-	var rng: Rng = Rng.da_testo("riserva|" + str(p.get("full", "")))
+	var rng: Rng = Rng.da_testo("riserva|" + Identita.seme(str(p.get("full", ""))))
 	var riserva: Dictionary = {}
 	for famiglia: Array in FAMIGLIE:
 		var margine: int = 3 + int(floorf(rng.prossimo() * 5.0)) if rng.prossimo() < 0.38 else 0

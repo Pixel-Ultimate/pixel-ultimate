@@ -83,7 +83,7 @@ static func _genera_rosa(nome: String, minimo: int) -> Array:
 static func forza_vera(nome: String) -> float:
 	_verifica_cache()
 	if not _forze.has(nome):
-		_forze[nome] = Potenza.roster_power(_rosa_cache(nome, 7))
+		_forze[nome] = Potenza.roster_power(_rosa_cache(nome, 7)) if RegolePwa.solo_pwa else Mondo.q_power(nome, _stagione_cache)
 	return float(_forze[nome])
 
 

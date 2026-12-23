@@ -48,7 +48,7 @@ static func trade_roster(sv: StatoCarriera, n: String, seed_str: String) -> Arra
 	var rost: Dictionary = sv.d.get("rost", {})
 	if Mondo.club_lega(n) == Mondo.lg_now(sv) and rost.has(n) and Js.vero(rost[n]):
 		return (rost[n] as Array).filter(func(o: Dictionary) -> bool: return not int(o.get("inj", 0)) and o.get("ret") != 1)
-	return abroad_drop(sv, Mondo.foreign_roster(n, seed_str, sv.season))
+	return abroad_drop(sv, RicambioEstero.rosa(sv, n, Mondo.foreign_roster(n, seed_str, sv.season)))
 
 
 ## PWA: crossLgOffer(). A inizio stagione: l'offerta di lavoro di un club di un'altra lega.
@@ -189,8 +189,8 @@ static func switch_league(sv: StatoCarriera, ctx: ContestoCarriera, club: String
 		if sv.d.has(k):
 			carry[k] = sv.d[k]
 	carry["rep"] = int(Js.arrotonda(sv.rep * (0.65 if fired else 0.85)))
-	var nuovo: StatoCarriera = AvvioCarriera.inizia(club, ctx, {"coach": sv.d.get("coach"), "season": s, "carry": carry, "slot": sv.d.get("slot", 1), "help": sv.d.get("help", false)})
-	if s > 1:   # le rose nuove sono quelle di inizio carriera: invecchiano delle stagioni gia' giocate
+	var nuovo: StatoCarriera = AvvioCarriera.inizia(club, ctx, {"coach": sv.d.get("coach"), "season": s, "carry": carry, "slot": sv.d.get("slot", 1), "help": sv.d.get("help", false), "mondo": RicambioEstero.eredita(sv)})
+	if s > 1 and RegolePwa.solo_pwa:   # PWA: le rose nuove sono quelle di inizio carriera e invecchiano soltanto (nell'app le porta a oggi l'avvio: RicambioEstero.porta_a_oggi)
 		for n in nuovo.d["rost"]:
 			for y in range(1, s):
 				for o in nuovo.d["rost"][n]:

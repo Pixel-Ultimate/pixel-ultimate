@@ -206,7 +206,7 @@ static func fattore_pubblico(sv: StatoCarriera) -> float:
 	var tifo: float = Tifosi.fans_of(sv)
 	if RegolePwa.solo_pwa:
 		return 0.35 + 1.3 * tifo / 100.0
-	return 0.85 + 0.8 * tifo / 100.0
+	return (0.85 + 0.8 * tifo / 100.0) * Ambizione.pubblico(sv)
 
 
 ## PWA: attendance(m,v). Gli spettatori: {dem, cap, att, full}.
