@@ -52,16 +52,50 @@ static func centro(nome: String, vista: Vector2, tb: float, posizioni: Dictionar
 
 
 ## I rettangoli sono comuni al torneo e all'editor, anche per le posizioni già salvate.
-static func difesa(vista: Vector2, sicuri: Dictionary) -> Array[Rect2]:
+static func difesa(vista: Vector2, sicuri: Dictionary, posti: Dictionary = {}) -> Array[Rect2]:
 	var base := Vector2(maxi(Layout.DISTANZA_TASTI, int(sicuri.get("left", 0))), vista.y - int(sicuri.get("bottom", 0)))
-	return [Rect2(base - Vector2(0, 94), Vector2(84, 84)), Rect2(base + Vector2(110, -79), Vector2(56, 54))]
+	var aree: Array[Rect2] = []
+	for nome in ["leva", "cambio"]:
+		var fattore := clampi(int(posti.get("scala_" + nome, 100)), 90 if nome == "cambio" else 80, 140) / 100.0
+		var misura := (Vector2(84, 84) if nome == "leva" else Vector2(56, 54)) * fattore
+		var c := base + Vector2(42 if nome == "leva" else 138, -52)
+		if posti.has(nome):
+			c = Vector2(posti[nome][0], posti[nome][1]) * vista
+		var min_pos := Vector2(sicuri.get("left", 0) + 4, sicuri.get("top", 0) + 56)
+		var max_pos := vista - misura - Vector2(sicuri.get("right", 0) + 4, sicuri.get("bottom", 0) + 4)
+		aree.append(Rect2((c - misura / 2).clamp(min_pos, max_pos), misura))
+	return aree
+
+
+## Editor e partita devono usare lo stesso layout anche dopo un cambio schermo.
+static func comandi(vista: Vector2, tb: float, posti: Dictionary, sicuri: Dictionary, recupera: bool = true) -> Dictionary:
+	var centri := disposizione(vista, tb, posti, sicuri, recupera)
+	if centri.is_empty():
+		return {}
+	var aree := difesa(vista, sicuri, posti)
+	var conflitto := aree[0].grow(4).intersects(aree[1])
+	for area in aree:
+		for nome in centri:
+			var c: Vector2 = centri[nome]
+			if area.grow(4).intersects(Rect2(c - Vector2.ONE * tb / 2, Vector2.ONE * tb)):
+				conflitto = true
+			if nome == "hammer" and area.intersects(Rect2(c - Vector2(38, tb / 2 + 24), Vector2(76, 19))):
+				conflitto = true
+	if conflitto:
+		if recupera and not posti.is_empty():
+			return comandi(vista, tb, {}, sicuri)
+		if not recupera:
+			return {}
+	centri["leva"] = aree[0]
+	centri["cambio"] = aree[1]
+	return centri
 
 
 static func disposizione(vista: Vector2, tb: float, posizioni: Dictionary, sicuri: Dictionary, ripristina: bool = true) -> Dictionary:
 	var mezzo: Vector2 = Vector2.ONE * (tb * 0.5 + 4.0)
 	var minimo: Vector2 = mezzo + Vector2(sicuri.get("left", 0), 54 + int(sicuri.get("top", 0)))
 	var massimo: Vector2 = vista - mezzo - Vector2(sicuri.get("right", 0), sicuri.get("bottom", 0))
-	var fissi: Array[Rect2] = difesa(vista, sicuri)
+	var fissi: Array[Rect2] = difesa(vista, sicuri, posizioni)
 	var posti: Dictionary = {}
 	var occupati: Dictionary = {}
 	var nomi: Array = ["sprint", "throw", "hammer"]
