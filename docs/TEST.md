@@ -69,6 +69,16 @@ La PWA non si confronta più: i file in `tests/riferimenti/` sono nati da lei du
 
 Il resto di questa pagina che parla di «PWA» racconta com'è nato ogni controllo.
 
+## Riferimenti dei test
+
+I file in `tests/riferimenti/` sono nati dalla PWA durante il porting. Da dicembre 2026 **li mantiene Godot**: la verifica non lancia più la PWA per produrli o controllarli.
+
+- Se un test di `tests/parita/` diventa rosso e il cambio **non è voluto**, è un errore da correggere.
+- Se il cambio è voluto: `npm run riferimenti` (oppure `npm run riferimenti -- test_forza` per un solo file), poi si controlla il diff: deve cambiare solo quello che la modifica voleva cambiare.
+- Non tutti i confronti si rigenerano da soli (quelli scritti con `==`, o su valori calcolati nel test): se restano rossi si aggiornano a mano.
+- I test di confronto girano con le novità solo dell’app spente (`RegolePwa.solo_pwa`): quelle vanno coperte dai test di `tests/unita/`.
+- I generatori di `tools/parita/` restano solo come storia: **non lanciarli**, riscriverebbero i riferimenti con le uscite della vecchia PWA. Lo stesso vale dove le note qui sotto li citano.
+
 ## Livelli di parità con la PWA
 
 | Livello | Cosa si confronta | Dove |

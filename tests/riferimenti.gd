@@ -30,9 +30,9 @@ static func conferma(ottenuto: Variant, dove: Variant, chiave: Variant) -> bool:
 
 
 ## Come `prima_differenza`, ma sul valore salvato in `dove[chiave]`: "" se uguali (o se si rigenera e il valore nuovo e' annotato).
-static func differenza(ottenuto: Variant, dove: Variant, chiave: Variant, ignora_radice: Array = []) -> String:
+static func differenza(ottenuto: Variant, dove: Variant, chiave: Variant, ignora_radice: Array = [], percorso: String = "") -> String:
 	var salvato: Variant = dove.get(chiave) if dove is Dictionary else dove[chiave]
-	var d: String = prima_differenza(ottenuto, salvato, ignora_radice)
+	var d: String = prima_differenza(ottenuto, salvato, ignora_radice, percorso)
 	if d != "" and _rigenera and _annota(ottenuto, dove, chiave):
 		return ""
 	return d

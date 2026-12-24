@@ -22,6 +22,7 @@ non esiste ancora, la regola vale dal giorno in cui nasce. **Non inventare decis
 | `node tools/godot-scarica.js` | Scarica la versione di Godot fissata in `.godot-version` (impronta SHA-512 verificata) e stampa il percorso; con `--modelli --solo android` anche i modelli di esportazione |
 | `node tools/test.js --solo=godot` | Solo l'area Godot (come la CI), senza guardare i file cambiati |
 | `npm run riferimenti` | Dopo una modifica voluta alle uscite del gioco: rigenera `tests/riferimenti/` da Godot (poi si controlla il diff) |
+| `npm run riferimenti` | Dopo una modifica **voluta** alle uscite del gioco: rigenera da Godot i riferimenti dei test (`tests/riferimenti/`), poi si controlla il diff (`docs/TEST.md`) |
 | `npm run confronto` | Confronta il ramo con `origin/main`: chi ha cambiato cosa e dove le modifiche si toccano (GDScript, scene, `project.godot`, JavaScript della PWA) |
 | `node tools/pr.js apri\|elenco\|stato\|attendi\|unisci` | Pull request: funziona sul computer e nelle sessioni cloud (dove `gh pr ...` non è disponibile) |
 | `cd legacy-pwa && npm test` | Verifica della sola PWA (serve `npm install` dentro `legacy-pwa/`) |
