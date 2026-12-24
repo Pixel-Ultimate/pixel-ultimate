@@ -46,7 +46,7 @@ func _diverse(atteso: Array, ottenuto: Array) -> String:
 	if a.size() != ottenuto.size():
 		return "%d chiamate invece di %d (prime: %s | %s)" % [ottenuto.size(), a.size(), str(a.slice(0, 3)), str(ottenuto.slice(0, 3))]
 	for i in a.size():
-		if not Riferimenti.uguali(a[i], ottenuto[i]):
+		if not Riferimenti.conferma(a[i], ottenuto, i):
 			return "chiamata %d: ottenuta %s, attesa %s" % [i, str(ottenuto[i]), str(a[i])]
 	return ""
 
@@ -68,7 +68,7 @@ func test_club() -> void:
 			male.append("chiave di «%s»: «%s» invece di «%s»" % [n, IdentitaClub.chiave(n), c["chiave"]])
 		elif IdentitaClub.sigla(n) != c["sigla"]:
 			male.append("sigla di «%s»: «%s» invece di «%s»" % [n, IdentitaClub.sigla(n), c["sigla"]])
-		elif int(icona["n"]) != int(c["lato"]) or not Riferimenti.uguali(icona["p"], c["colori"]) or corse != int(c["corse"]) or s != int(c["somma"]):
+		elif int(icona["n"]) != int(c["lato"]) or not Riferimenti.conferma(icona["p"], c, "colori") or corse != int(c["corse"]) or s != int(c["somma"]):
 			male.append("stemma di «%s» diverso" % n)
 	ok("%d club: chiave, sigla e stemma uguali alla PWA" % _ref()["club"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))
 
@@ -105,7 +105,7 @@ func test_sequenze() -> void:
 			male.append("stato %d: %d cartelloni invece di %d" % [i, seq.size(), atteso.size()])
 			continue
 		for j in seq.size():
-			if not Riferimenti.uguali(_item(seq[j]), atteso[j]):
+			if not Riferimenti.conferma(_item(seq[j]), atteso, j):
 				male.append("stato %d, cartellone %d: %s invece di %s" % [i, j, str(_item(seq[j])), str(atteso[j])])
 				break
 	ok("sequenze dei cartelloni di %d stadi uguali alla PWA" % _ref()["sequenze"].size(), male.is_empty(), "; ".join(male.slice(0, 3)))
@@ -113,7 +113,7 @@ func test_sequenze() -> void:
 	var sc2: Scena = _scena({}, 0, 0.0, "ready", null, 0, RegistratorePittore.new(null))
 	var cart2: Cartelloni = Cartelloni.new(sc2)
 	for c in _ref()["casa"]:
-		if not Riferimenti.uguali(cart2.sponsor_di_casa(c["home"]), c["sp"]):
+		if not Riferimenti.conferma(cart2.sponsor_di_casa(c["home"]), c, "sp"):
 			peggio.append("sponsor di casa di «%s»: %s invece di %s" % [str(c["home"]), str(cart2.sponsor_di_casa(c["home"])), str(c["sp"])])
 	ok("sponsor del club di casa uguali alla PWA", peggio.is_empty(), "; ".join(peggio.slice(0, 3)))
 

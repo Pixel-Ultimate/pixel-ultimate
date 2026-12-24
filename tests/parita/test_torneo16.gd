@@ -26,16 +26,16 @@ func test_torneo_a_16() -> void:
 						sa += 1
 					return [a, b, sa, sb, a if sa > sb else b]}
 		var N: Dictionary = Torneo16.begin(ctx, c["teams"], c["me"])
-		var d: String = Riferimenti.prima_differenza(N, c["snaps"][0], [], "/N0")
+		var d: String = Riferimenti.differenza(N, c["snaps"], 0, [], "/N0")
 		var k: int = 0
 		while d == "" and int(N["rd"]) < 7:
 			var u: Variant = Torneo16.user(N, c["me"])
-			d = Riferimenti.prima_differenza(u, c["rec"][k]["u"], [], "/user%d" % k)
+			d = Riferimenti.differenza(u, c["rec"][k], "u", [], "/user%d" % k)
 			if d != "":
 				break
 			Torneo16.gioca_turno(ctx, N, c["rec"][k]["r"])
 			k += 1
-			d = Riferimenti.prima_differenza(N, c["snaps"][k], [], "/N%d" % k)
+			d = Riferimenti.differenza(N, c["snaps"], k, [], "/N%d" % k)
 		if d != "":
 			male.append("caso %d: %s" % [int(c["s"]), d])
 	ok("torneo a 16 identico alla PWA (%d tornei, ogni turno)" % r["casi"].size(), male.is_empty(), "; ".join(male.slice(0, 4)))

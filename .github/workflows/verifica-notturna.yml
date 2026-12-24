@@ -36,14 +36,5 @@ jobs:
           key: godot-${{ runner.os }}-${{ hashFiles('.godot-version') }}
       - name: Scarica Godot (impronta SHA-512 verificata)
         run: node tools/godot-scarica.js
-      - name: Browser per i riferimenti di parita' grafici
-        # tools/parita/genera-grafica.js apre la PWA in Chromium: Playwright e' quello di legacy-pwa/
-        working-directory: legacy-pwa
-        run: |
-          npm install --no-audit --no-fund
-          npx playwright install chromium
-          if ! node -e "require('playwright').chromium.launch().then(b=>b.close()).catch(e=>{console.error(e.message.split('\n')[0]);process.exit(1);})"; then
-            timeout 240 npx playwright install-deps chromium
-          fi
       - name: Tutte le aree, livello completo
-        run: node tools/test.js --completo --solo=godot,parita
+        run: node tools/test.js --completo --solo=godot

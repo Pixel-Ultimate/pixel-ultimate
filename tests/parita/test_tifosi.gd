@@ -17,15 +17,15 @@ func test_tifosi() -> void:
 		var sv: StatoCarriera = StatoCarriera.da_dizionario(d)
 		for s in c["seq"]:
 			Tifosi.fans_bump(sv, s["w"], 0.0 if s.get("x") == null else float(s["x"]))
-			if not Riferimenti.uguali(sv.d["fans"], s["f"]):
+			if not Riferimenti.conferma(sv.d["fans"], s, "f"):
 				male.append("%d fansBump" % i)
 		for f in c["fs"]:
 			sv.d["fans"] = f["antes"]
 			Tifosi.fans_season(sv, int(f["rank"]), f["nsr"], f["sr"])
-			if not Riferimenti.uguali(sv.d["fans"], f["dopo"]):
+			if not Riferimenti.conferma(sv.d["fans"], f, "dopo"):
 				male.append("%d fansSeason %s" % [i, str(f)])
 		sv.d.erase("fans")
-		if not Riferimenti.uguali(Tifosi.fans_of(sv), c["of"]):
+		if not Riferimenti.conferma(Tifosi.fans_of(sv), c, "of"):
 			male.append("%d fansOf" % i)
 	ok("tifosi (partite e fine stagione) identici alla PWA su %d carriere" % r["fans"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))
 	male.clear()
@@ -59,7 +59,7 @@ func test_motivazioni() -> void:
 				m["mot"] = x["mot"]
 			return m)})
 		for j in sv.d["market"].size():
-			if not Riferimenti.uguali(Tifosi.mot_mul(sv, sv.d["market"][j]), c["mul"][j]):
+			if not Riferimenti.conferma(Tifosi.mot_mul(sv, sv.d["market"][j]), c["mul"], j):
 				male.append("motMul")
 		Tifosi.mk_reprice(sv)
 		for j in sv.d["market"].size():

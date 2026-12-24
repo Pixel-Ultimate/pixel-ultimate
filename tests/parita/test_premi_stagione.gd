@@ -64,21 +64,21 @@ func test_premi() -> void:
 		var mem: Dictionary = sv.d["mem"]
 		var order: Variant = {"A": (mem["A"] as Array).duplicate(), "B": (mem["B"] as Array).duplicate(), "C": (mem["C"] as Array).duplicate()} if pr["i"] % 2 == 1 else null
 		var stats: Array = PremiStagione.series_stats(sv, "A")
-		if not Riferimenti.uguali(stats, pr["stats"]):
+		if not Riferimenti.conferma(stats, pr, "stats"):
 			male.append(q + "seriesStats: %d giocatori invece di %d" % [stats.size(), pr["stats"].size()])
 		PremiStagione.season_awards(sv, ctx, int(pr["rank"]), order)
-		if not Riferimenti.uguali(sv.d["hist"], pr["hist"]):
+		if not Riferimenti.conferma(sv.d["hist"], pr, "hist"):
 			var h0: Dictionary = sv.d["hist"][0]
 			var r0: Dictionary = pr["hist"][0]
 			var dd: Array = []
 			for k in r0:
-				if not Riferimenti.uguali(h0.get(k), r0[k]):
+				if not Riferimenti.conferma(h0.get(k), r0, k):
 					dd.append("%s: %s / %s" % [k, str(h0.get(k)).left(120), str(r0[k]).left(120)])
 			male.append(q + "storia: " + "; ".join(dd))
-		if not Riferimenti.uguali(sv.d["rec"], pr["rec"]) or not Riferimenti.uguali(sv.d["troph"], pr["troph"]) or not Riferimenti.uguali(sv.d["news"], pr["news"]) or not Riferimenti.uguali(sv.rep, pr["rep"]) or sv.cash != pr["cash"]:
+		if not Riferimenti.conferma(sv.d["rec"], pr, "rec") or not Riferimenti.conferma(sv.d["troph"], pr, "troph") or not Riferimenti.conferma(sv.d["news"], pr, "news") or not Riferimenti.conferma(sv.rep, pr, "rep") or sv.cash != pr["cash"]:
 			male.append(q + "record, bacheca, notizie, reputazione o crediti")
 		for j in sv.squad.size():
-			if not Riferimenti.uguali(sv.squad[j].get("aw", []), pr["sq"][j]["aw"]) or int(sv.squad[j].get("ti", 0)) != pr["sq"][j]["ti"]:
+			if not Riferimenti.conferma(sv.squad[j].get("aw", []), pr["sq"][j], "aw") or int(sv.squad[j].get("ti", 0)) != pr["sq"][j]["ti"]:
 				male.append(q + "premi del giocatore %d" % j)
 				break
 	ok("premi di fine stagione identici alla PWA su %d stagioni" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))

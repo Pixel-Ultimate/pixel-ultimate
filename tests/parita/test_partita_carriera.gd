@@ -43,15 +43,15 @@ func test_avvio_partita_di_carriera() -> void:
 		var mio: Dictionary = {"wind": g.wind, "wx": g.wx, "target": g.target, "lvl": g.lvl, "oppPlus": g.opp_plus, "xtr": g.xtr, "hint": g.hint, "routes": g.routes, "duo": g.duo, "vn": g.vn, "sch": g.sch,
 				"lines": g.lines, "injK": g.inj_k, "formB": g.form_b, "myName": g.my_name, "oppName": g.opp_name, "matchLabel": g.match_label, "inMatch": g.in_match, "recorded": g.recorded,
 				"nextRec": g.next_rec, "startRec": g.start_rec, "score": g.score, "dir": g.dir}
-		var d: String = Riferimenti.prima_differenza(mio, c["g"])
+		var d: String = Riferimenti.differenza(mio, c, "g")
 		if d == "":
-			d = Riferimenti.prima_differenza(g.idn[1], c["idn"], [], "/idn")
+			d = Riferimenti.differenza(g.idn[1], c, "idn", [], "/idn")
 		var altre: Array[String] = []
 		for chiave in [["sq", sim.sq], ["t0", sim.t[0]], ["t1", sim.t[1]]]:
-			var dg: String = Riferimenti.prima_differenza(_giocatori(chiave[1]), c[chiave[0]], [], "/" + chiave[0])
+			var dg: String = Riferimenti.differenza(_giocatori(chiave[1]), c, chiave[0], [], "/" + chiave[0])
 			if dg != "":
 				altre.append(dg)
-		var dc: String = Riferimenti.prima_differenza(sim.rng.prossimo(), c["next"], [], "/caso")
+		var dc: String = Riferimenti.differenza(sim.rng.prossimo(), c, "next", [], "/caso")
 		if dc != "":
 			altre.append(dc)
 		if d != "":

@@ -67,7 +67,7 @@ func test_partite_intere() -> void:
 		var male: Array[String] = []
 		if got["fotogrammi"] != int(p["fotogrammi"]):
 			male.append("fotogrammi %d invece di %d" % [got["fotogrammi"], p["fotogrammi"]])
-		if not Riferimenti.uguali(got["punteggio"], p["punteggio"]):
+		if not Riferimenti.conferma(got["punteggio"], p, "punteggio"):
 			male.append("punteggio %s invece di %s" % [str(got["punteggio"]), str(p["punteggio"])])
 		var primo: int = -1
 		for i in mini(got["tracce"].size(), (p["tracce"] as Array).size()):
@@ -76,7 +76,7 @@ func test_partite_intere() -> void:
 				break
 		if primo >= 0:
 			male.append("prima differenza al fotogramma %d" % ((primo + 1) * 300))
-		if not Riferimenti.uguali(got["st"], p["st"]):
+		if not Riferimenti.conferma(got["st"], p, "st"):
 			male.append("statistiche diverse")
 		if got["rng"] != int(p["rng_fine"]):
 			male.append("il caso e' in un altro punto")

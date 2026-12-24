@@ -17,12 +17,12 @@ func test_linee() -> void:
 			if pr["prima"].has(k):
 				d[k] = pr["prima"][k]
 		var sv: StatoCarriera = StatoCarriera.da_dizionario(d)
-		if not Riferimenti.uguali(RosaLinee.suggested_lines(sv), pr["suggerite"]):
+		if not Riferimenti.conferma(RosaLinee.suggested_lines(sv), pr, "suggerite"):
 			male.append("%d consigliate" % i)
 		RosaLinee.fix_lines(sv)
-		if not Riferimenti.uguali(sv.d["lineO"], pr["dopo"]["lineO"]) or not Riferimenti.uguali(sv.d["lineD"], pr["dopo"]["lineD"]):
+		if not Riferimenti.conferma(sv.d["lineO"], pr["dopo"], "lineO") or not Riferimenti.conferma(sv.d["lineD"], pr["dopo"], "lineD"):
 			male.append("%d sistemate" % i)
 		for k in ["lineO", "lineD"]:
-			if not Riferimenti.uguali(RosaLinee.match_line(sv, k), pr["oggi"][k]):
+			if not Riferimenti.conferma(RosaLinee.match_line(sv, k), pr["oggi"], k):
 				male.append("%d oggi %s" % [i, k])
 	ok("linee consigliate, sistemate e di oggi identiche alla PWA su %d rose" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 6)))

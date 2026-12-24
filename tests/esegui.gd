@@ -80,6 +80,7 @@ func _esegui() -> int:
 			tot += 1
 			male += 1
 		suite.append({"file": percorso, "risultati": t.risultati, "saltati": t.saltati, "secondi": secondi})
+	Riferimenti.salva()
 	print("\n=== Riepilogo ===")
 	print("  %d controlli superati su %d" % [tot - male, tot])
 	for s in saltati:

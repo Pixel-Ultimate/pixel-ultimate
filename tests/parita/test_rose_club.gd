@@ -18,10 +18,10 @@ static func prima_differenza(mia: Array, ref: Array) -> String:
 	if mia.size() != ref.size():
 		return "%d giocatori invece di %d" % [mia.size(), ref.size()]
 	for i in mia.size():
-		if not Riferimenti.uguali(mia[i], ref[i]):
+		if not Riferimenti.conferma(mia[i], ref, i):
 			var chiavi: Array[String] = []
 			for k in (ref[i] as Dictionary).keys():
-				if not mia[i].has(k) or not Riferimenti.uguali(mia[i][k], ref[i][k]):
+				if not mia[i].has(k) or not Riferimenti.conferma(mia[i][k], ref[i], k):
 					chiavi.append("%s: %s invece di %s" % [k, str(mia[i].get(k)).left(40), str(ref[i][k]).left(40)])
 			for k in (mia[i] as Dictionary).keys():
 				if not ref[i].has(k):

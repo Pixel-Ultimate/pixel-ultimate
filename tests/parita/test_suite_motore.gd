@@ -61,6 +61,6 @@ func test_suite_motore() -> void:
 			if str(a["val"]).begins_with("rinviato alla tappa") and a["name"] == b["name"]:
 				continue   # riga che dipende da un dominio non ancora portato (Ultimate Team): dichiarata, non confrontata
 			for k in ["name", "val", "ok", "note"]:
-				if not Riferimenti.uguali(a[k], b[k]):
+				if not Riferimenti.conferma(a[k], b, k):
 					male.append("riga %d %s: «%s» invece di «%s»" % [j, k, str(a[k]), str(b[k])])
 		ok("%s: righe identiche alla PWA" % rif["nome"], male.is_empty(), "; ".join(male.slice(0, 4)))

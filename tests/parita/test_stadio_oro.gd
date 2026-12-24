@@ -24,7 +24,7 @@ func test_tavolozza_e_cartelloni() -> void:
 	ok("tavolozza dello Stadio d'Oro con sole, pioggia e neve", male.is_empty(), "; ".join(male.slice(0, 5)))
 	var base: Array = range(8).map(func(i: int) -> Dictionary: return {"t": ["s%d" % i]})
 	var mia: Array = StadioOro.sequenza(base).map(func(it: Dictionary) -> Dictionary: return {"bg": it.get("bg"), "ic": it.get("ic"), "t": it["t"]})
-	ok("sequenza dei cartelloni", Riferimenti.uguali(mia, r["sequenza"]), str(mia))
+	ok("sequenza dei cartelloni", Riferimenti.conferma(mia, r, "sequenza"), str(mia))
 
 
 func test_chiamate_di_disegno() -> void:

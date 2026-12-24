@@ -159,13 +159,13 @@ func test_esultanze() -> void:
 			continue
 		for k in att.size():
 			fotogrammi += 1
-			if not Riferimenti.uguali(r["fr"][k], att[k]):
+			if not Riferimenti.conferma(r["fr"][k], att, k):
 				var cosa: String = "?"
 				if att[k] == null or r["fr"][k] == null:
 					cosa = "presenza"
 				else:
 					for n in ["posizioni", "scia", "omini", "fumetto", "disco"]:
-						if not Riferimenti.uguali(r["fr"][k][["posizioni", "scia", "omini", "fumetto", "disco"].find(n)], att[k][["posizioni", "scia", "omini", "fumetto", "disco"].find(n)]):
+						if not Riferimenti.conferma(r["fr"][k][["posizioni", "scia", "omini", "fumetto", "disco"].find(n)], att[k], ["posizioni", "scia", "omini", "fumetto", "disco"].find(n)):
 							cosa = n
 							break
 				male.append("%s: diverso al fotogramma %d (%s)" % [nome, k, cosa])

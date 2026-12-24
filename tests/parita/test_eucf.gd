@@ -26,7 +26,7 @@ func test_eucf() -> void:
 			if passo.get("fine"):
 				d = Riferimenti.prima_differenza(m, null, [], "/fine")
 				if d == "":
-					d = Riferimenti.prima_differenza(sv.d["eu"], passo["eu"], [], "/eu-fine")
+					d = Riferimenti.differenza(sv.d["eu"], passo, "eu", [], "/eu-fine")
 				break
 			if m == null:
 				d = "passo %d: nessuna avversaria" % k
@@ -38,14 +38,14 @@ func test_eucf() -> void:
 			var ros: Variant = null
 			if m.get("roster") != null:
 				ros = (m["roster"] as Array).map(func(o: Dictionary) -> String: return o["full"]).slice(0, 3)
-			d = Riferimenti.prima_differenza({"name": m["name"], "label": m["label"], "power": m.get("power"), "roster": ros}, passo["m"], [], "/avversaria%d" % k)
+			d = Riferimenti.differenza({"name": m["name"], "label": m["label"], "power": m.get("power"), "roster": ros}, passo, "m", [], "/avversaria%d" % k)
 			if d != "":
 				break
 			var msg: String = Eucf.eu_record(sv, ctx, win, su, so)
 			d = Riferimenti.prima_differenza({"win": win, "su": su, "so": so, "msg": msg, "eu": sv.d["eu"], "cash": sv.cash, "eup": sv.d.get("eup"), "rep": sv.rep, "troph": sv.d.get("troph"), "news": (sv.d["news"] as Array).slice(0, 2)},
 					{"win": passo["win"], "su": passo["su"], "so": passo["so"], "msg": passo["msg"], "eu": passo["eu"], "cash": passo["cash"], "eup": passo["eup"], "rep": passo["rep"], "troph": passo["troph"], "news": passo["news"]}, [], "/passo%d" % k)
 			if d == "":
-				d = Riferimenti.prima_differenza(ctx.rng.prossimo(), passo["next"], [], "/caso%d" % k)
+				d = Riferimenti.differenza(ctx.rng.prossimo(), passo, "next", [], "/caso%d" % k)
 			if d != "":
 				break
 			if sv.d["eu"]["state"] != "on":

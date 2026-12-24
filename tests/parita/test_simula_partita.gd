@@ -74,7 +74,7 @@ func test_simula_partita_di_carriera() -> void:
 			PartitaCarriera.simula(sv, ctx)
 			var d: String = _diff(sv, passo["dump"], k == c["passi"].size() - 1)
 			if d == "":
-				d = Riferimenti.prima_differenza(ctx.rng.prossimo(), passo["next"], [], "/caso")
+				d = Riferimenti.differenza(ctx.rng.prossimo(), passo, "next", [], "/caso")
 			if d != "":
 				male.append("%s, partita %d: %s" % [c["nome"], k + 1, d])
 				break

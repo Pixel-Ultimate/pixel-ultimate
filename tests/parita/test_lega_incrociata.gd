@@ -60,7 +60,7 @@ func _caso(c: Dictionary) -> String:
 		if a.get("res") != null:
 			res.append(a["res"])
 	var trc: Variant = sv.d["trade"]["club"] if sv.d.get("trade") is Dictionary else null
-	var d3: String = Riferimenti.prima_differenza({"job": sv.d.get("job"), "trade": trc, "res": res}, c["tick"])
+	var d3: String = Riferimenti.differenza({"job": sv.d.get("job"), "trade": trc, "res": res}, c, "tick")
 	if d3 != "":
 		return w + "scadenze: " + d3
 	sv.d["round"] = 0
@@ -76,7 +76,7 @@ func _caso(c: Dictionary) -> String:
 		LegaIncrociata.trade(sv, ctx)
 		ctx.rng = Rng.new(4001)
 		var r: Dictionary = LegaIncrociata.answer(sv, ctx, "trade", true)
-		var d4: String = Riferimenti.prima_differenza({"msg": r["msg"], "s": _stato(sv)}, c["rispT"])
+		var d4: String = Riferimenti.differenza({"msg": r["msg"], "s": _stato(sv)}, c, "rispT")
 		if d4 != "":
 			return w + "risposta allo scambio: " + d4
 	var ref_j: Variant = null
@@ -92,7 +92,7 @@ func _caso(c: Dictionary) -> String:
 		LegaIncrociata.offer(sv, ctx)
 		ctx.rng = Rng.new(4002)
 		var r2: Dictionary = LegaIncrociata.answer(sv, ctx, "job", true)
-		var d5: String = Riferimenti.prima_differenza({"msg": r2["msg"], "s": _stato(r2["sv"])}, c["rispJ"])
+		var d5: String = Riferimenti.differenza({"msg": r2["msg"], "s": _stato(r2["sv"])}, c, "rispJ")
 		if d5 != "":
 			return w + "cambio di lega: " + d5
 		sv = r2["sv"]   # come nella PWA, da qui in poi si e' nella carriera nuova
@@ -107,7 +107,7 @@ func _caso(c: Dictionary) -> String:
 		sv.d["trade"] = null
 		ctx.rng = Rng.new(4003)
 		var rf: Dictionary = EconomiaPartita.fired_accept(sv, ctx, off[0])
-		var d6: String = Riferimenti.prima_differenza({"msg": rf["msg"], "s": _stato(rf["sv"])}, c["rispF"])
+		var d6: String = Riferimenti.differenza({"msg": rf["msg"], "s": _stato(rf["sv"])}, c, "rispF")
 		if d6 != "":
 			return w + "ripartenza dopo l'esonero: " + d6
 	return ""

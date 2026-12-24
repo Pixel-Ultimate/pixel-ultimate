@@ -41,21 +41,21 @@ func test_fuori_stagione() -> void:
 		for j in sv.squad.size():
 			var p2: Dictionary = sv.squad[j]
 			for k in ["cond", "inj", "abs", "hang", "raise", "tr", "injNew", "injBig"]:
-				if not Riferimenti.uguali(p2[k], rd["sq"][j][k]):
+				if not Riferimenti.conferma(p2[k], rd["sq"][j], k):
 					male.append(q + "seasonReady giocatore %d %s" % [j, k])
-		if not Riferimenti.uguali(sv.d["rost"], rd["rost"]) or sv.d["tTeam"] != rd["tTeam"]:
+		if not Riferimenti.conferma(sv.d["rost"], rd, "rost") or sv.d["tTeam"] != rd["tTeam"]:
 			male.append(q + "seasonReady rose o tTeam")
 		var before: Dictionary = {}
 		for b in pr["before"]:
 			before[b[0]] = b[1]
 		FuoriStagione.off_train(sv, ctx, int(pr["sessions"]))
 		for j in sv.squad.size():
-			if not Riferimenti.uguali(sv.squad[j]["s"], pr["after"]["s"][j]):
+			if not Riferimenti.conferma(sv.squad[j]["s"], pr["after"]["s"], j):
 				male.append(q + "offTrain giocatore %d: %s invece di %s" % [j, str(sv.squad[j]["s"]), str(pr["after"]["s"][j])])
 				break
-		if not Riferimenti.uguali(sv.chem, pr["after"]["chem"]):
+		if not Riferimenti.conferma(sv.chem, pr["after"], "chem"):
 			male.append(q + "offTrain intesa")
 		FuoriStagione.off_train_mail(sv, before, int(pr["sessions"]))
-		if not Riferimenti.uguali(sv.d["alerts"], pr["alerts"]) or not Riferimenti.uguali(sv.d["news"], pr["news"]):
+		if not Riferimenti.conferma(sv.d["alerts"], pr, "alerts") or not Riferimenti.conferma(sv.d["news"], pr, "news"):
 			male.append(q + "offTrainMail")
 	ok("preparazione estiva identica alla PWA su %d estati" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))

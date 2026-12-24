@@ -44,17 +44,17 @@ func test_economia_partita() -> void:
 				["interest", EconomiaPartita.interest_of(sv, ctx, m)], ["att", EconomiaPartita.attendance(sv, ctx, m)], ["dem", EconomiaPartita.demand_exp(sv, ctx, opp)], ["demNull", EconomiaPartita.demand_exp(sv, ctx, "")],
 				["trv", EconomiaPartita.travel_cost(sv, ctx)], ["regGames", Stagione.regular_games(sv)], ["stakes", Presentazioni.match_stakes(sv, m)]]
 		for c in conf:
-			if not Riferimenti.uguali(c[1], o[c[0]]):
+			if not Riferimenti.conferma(c[1], o, c[0]):
 				male.append("%s%s: %s invece di %s" % [q, c[0], str(c[1]).left(80), str(o[c[0]]).left(80)])
 		var rent: Array = [0, 1, 5, 14, 15, 16].map(func(g: int) -> int: return EconomiaPartita.stadium_rent(sv, g, 15))
 		var va: Array = [0, 1, 2, 3, 10].map(func(x: int) -> String: return EconomiaPartita.venue_alt(sv, x))
 		var wb: Array = ["H", "A", "N"].map(func(v: String) -> Dictionary: return EconomiaPartita.win_bonus(sv, ctx, m, v))
 		var money: Array = [EconomiaPartita.match_money(sv, ctx, true, m), EconomiaPartita.match_money(sv, ctx, false, m)]
-		if not Riferimenti.uguali(rent, o["rent"]) or not Riferimenti.uguali(va, o["venueAlt"]) or not Riferimenti.uguali(wb, o["wb"]) or not Riferimenti.uguali(money, o["money"]):
+		if not Riferimenti.conferma(rent, o, "rent") or not Riferimenti.conferma(va, o, "venueAlt") or not Riferimenti.conferma(wb, o, "wb") or not Riferimenti.conferma(money, o, "money"):
 			male.append(q + "affitti/trasferte/premi/conti")
 		var mm: Dictionary = EconomiaPartita.match_money(sv, ctx, pr["i"] % 2 == 0, m)
 		EconomiaPartita.ledger_add(sv, mm)
-		if not Riferimenti.uguali(sv.d["fin"], pr["fin"]):
+		if not Riferimenti.conferma(sv.d["fin"], pr, "fin"):
 			male.append(q + "registro")
 		if pr["i"] % 5 == 0:
 			sv.d.erase("red")
@@ -68,10 +68,10 @@ func test_economia_partita() -> void:
 			if esonero is Dictionary:
 				esonero = (esonero as Dictionary).duplicate()
 				esonero["offers"] = []
-			if not Riferimenti.uguali(sv.d.get("red"), c["red"]) or not Riferimenti.uguali(esonero, c["fired"]) or not Riferimenti.uguali(EconomiaPartita.red_pen(sv), c["pen"]) or sv.d["alerts"].size() != c["alerts"]:
+			if not Riferimenti.conferma(sv.d.get("red"), c, "red") or not Riferimenti.conferma(esonero, c, "fired") or not Riferimenti.conferma(EconomiaPartita.red_pen(sv), c, "pen") or sv.d["alerts"].size() != c["alerts"]:
 				male.append("%srosso %d" % [q, k])
 			k += 1
-		if not Riferimenti.uguali(sv.d["alerts"], pr["redA"]) or not Riferimenti.uguali(sv.d["news"], pr["redN"]):
+		if not Riferimenti.conferma(sv.d["alerts"], pr, "redA") or not Riferimenti.conferma(sv.d["news"], pr, "redN"):
 			male.append(q + "avvisi del rosso")
 		var b: Dictionary = pr["bonus"]
 		sv.cash = 100
@@ -85,7 +85,7 @@ func test_economia_partita() -> void:
 		sv.d["len"] = [0, 7, 11, 15][pr["i"] % 4]
 		ctx.rng = Rng.new(int(b["seed"]))
 		EconomiaPartita.bonus_roll(sv, ctx)
-		if not Riferimenti.uguali(sv.d["evt"], b["evt"]) or sv.d.get("bonusGap") != b["gap"] or not Riferimenti.uguali(sv.d.get("evtGap"), b["evtGap"]):
+		if not Riferimenti.conferma(sv.d["evt"], b, "evt") or sv.d.get("bonusGap") != b["gap"] or not Riferimenti.conferma(sv.d.get("evtGap"), b, "evtGap"):
 			male.append(q + "bonusRoll")
 		var af: Dictionary = pr["after"]
 		sv.d["evt"] = null
@@ -99,6 +99,6 @@ func test_economia_partita() -> void:
 		sv.d["played"] = pr["i"] % 9
 		ctx.rng = Rng.new(int(af["seed"]))
 		EconomiaPartita.econ_after_match(sv, ctx, mm)
-		if not Riferimenti.uguali(sv.d["lastMoney"], af["lastMoney"]) or not Riferimenti.uguali(sv.d["fin"], af["fin"]) or not Riferimenti.uguali(sv.d["red"], af["red"]) or not Riferimenti.uguali(sv.d.get("evt"), af["evt"]):
+		if not Riferimenti.conferma(sv.d["lastMoney"], af, "lastMoney") or not Riferimenti.conferma(sv.d["fin"], af, "fin") or not Riferimenti.conferma(sv.d["red"], af, "red") or not Riferimenti.conferma(sv.d.get("evt"), af, "evt"):
 			male.append(q + "econAfterMatch")
 	ok("economia della partita identica alla PWA su %d carriere" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 6)))

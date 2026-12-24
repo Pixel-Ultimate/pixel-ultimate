@@ -20,14 +20,14 @@ func test_forza() -> void:
 			["myPowCond", Forza.my_pow(sv, true)], ["myLinesLevel", Forza.my_lines_level(sv)], ["carLen", Forza.car_len(sv)],
 		]
 		for c in conf:
-			if not Riferimenti.uguali(c[1], pr[c[0]]):
+			if not Riferimenti.conferma(c[1], pr, c[0]):
 				male.append("%d %s: %s invece di %s" % [i, c[0], str(c[1]), str(pr[c[0]])])
 		var cd: Dictionary = Forza.car_diff(sv)
 		for k in ["name", "n", "plus", "ai"]:
-			if not Riferimenti.uguali(cd[k], pr["carDiff"][k]):
+			if not Riferimenti.conferma(cd[k], pr["carDiff"], k):
 				male.append("%d carDiff.%s" % [i, k])
 		for q in pr["squadre"]:
 			var t: String = q["t"]
-			if not Riferimenti.uguali(Forza.team_pow(sv, t), q["pow"]) or not Riferimenti.uguali(Forza.team_level(sv, t), q["lvl"]) or not Riferimenti.uguali(Forza.match_pow(sv, t), q["mpow"]) or not Riferimenti.uguali(Forza.match_level(sv, t), q["mlvl"]):
+			if not Riferimenti.conferma(Forza.team_pow(sv, t), q, "pow") or not Riferimenti.conferma(Forza.team_level(sv, t), q, "lvl") or not Riferimenti.conferma(Forza.match_pow(sv, t), q, "mpow") or not Riferimenti.conferma(Forza.match_level(sv, t), q, "mlvl"):
 				male.append("%d squadra %s" % [i, t])
 	ok("potenza, livello, potenza di oggi, linee, forma, difficolta' e durata identici alla PWA su %d rose" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))

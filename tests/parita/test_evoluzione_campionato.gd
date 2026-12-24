@@ -51,25 +51,25 @@ func test_evoluzione_campionato() -> void:
 			match op["op"]:
 				"age":
 					CampionatoIA.age_players(sv, ctx)
-					if not Riferimenti.uguali(_riep(sv), op["riep"]) or not Riferimenti.uguali(sv.squad.map(func(p: Dictionary) -> Dictionary: return p["s"]), op["sq"]) or not Riferimenti.uguali(sv.squad.map(func(p: Dictionary) -> int: return p["age"]), op["ages"]):
+					if not Riferimenti.conferma(_riep(sv), op, "riep") or not Riferimenti.conferma(sv.squad.map(func(p: Dictionary) -> Dictionary: return p["s"]), op, "sq") or not Riferimenti.conferma(sv.squad.map(func(p: Dictionary) -> int: return p["age"]), op, "ages"):
 						male.append(w)
 				"faYear":
 					CampionatoIA.fa_year(sv, ctx)
-					if not Riferimenti.uguali(_fa(sv), op["fa"]):
+					if not Riferimenti.conferma(_fa(sv), op, "fa"):
 						male.append(w)
 				"evolve":
 					CampionatoIA.evolve_league(sv, ctx)
 					var riep: Dictionary = _riep(sv)
 					for n in op["riep"]:
-						if not Riferimenti.uguali(riep.get(n), op["riep"][n]):
+						if not Riferimenti.conferma(riep.get(n), op["riep"], n):
 							male.append(w + "rosa di " + n)
 							break
-					if not Riferimenti.uguali(sv.d["anc"], op["anc"]) or not Riferimenti.uguali(sv.d["cyc"], op["cyc"]):
+					if not Riferimenti.conferma(sv.d["anc"], op, "anc") or not Riferimenti.conferma(sv.d["cyc"], op, "cyc"):
 						male.append(w + "livello storico o ciclo")
 					var blas: Dictionary = {}
 					for n in sv.d["anc"]:
 						blas[n] = sv.d["blasone"].get(n)
-					if not Riferimenti.uguali(blas, op["blas"]) or not Riferimenti.uguali(_fa(sv), op["fa"]) or not Riferimenti.uguali(sv.d["news"], op["news"]):
+					if not Riferimenti.conferma(blas, op, "blas") or not Riferimenti.conferma(_fa(sv), op, "fa") or not Riferimenti.conferma(sv.d["news"], op, "news"):
 						male.append(w + "blasone, svincolati o notizie")
 					for n in op["squadre"]:
 						var mia: Array = sv.d["rost"][n]

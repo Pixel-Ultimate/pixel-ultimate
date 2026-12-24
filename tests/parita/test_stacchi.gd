@@ -53,7 +53,7 @@ func test_atleti() -> void:
 			righe.append(rec.canonica(k))
 		var res: Array = [rec.chiamate.size(), RegistratorePittore.fnv(";".join(righe))]
 		n += 1
-		if not Riferimenti.uguali(res, c["res"]):
+		if not Riferimenti.conferma(res, c, "res"):
 			male.append("caso %d (%s): %s invece di %s" % [i, str(c["d"]), str(res), str(c["res"])])
 			if OS.get_environment("ATLETA_DETTAGLIO") == str(i):
 				for k in rec.chiamate:

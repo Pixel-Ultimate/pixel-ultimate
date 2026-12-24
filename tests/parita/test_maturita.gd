@@ -27,9 +27,9 @@ func test_talent_grow() -> void:
 			saliti += 1
 		var dopo: Dictionary = pr["dopo"]
 		for k in dopo.keys():
-			if dopo[k] != null and not Riferimenti.uguali(p.get(k), dopo[k]):
+			if dopo[k] != null and not Riferimenti.conferma(p.get(k), dopo, k):
 				male.append("%s %s: %s invece di %s" % [quando, k, str(p.get(k)), str(dopo[k])])
-		if not Riferimenti.uguali(sv.d["alerts"], pr["alerts"]) or not Riferimenti.uguali(sv.d["news"], pr["news"]):
+		if not Riferimenti.conferma(sv.d["alerts"], pr, "alerts") or not Riferimenti.conferma(sv.d["news"], pr, "news"):
 			male.append(quando + " avvisi o notizie")
 	ok("talentGrow identico alla PWA su %d prove (%d salite di talento)" % [r["prove"].size(), saliti], male.is_empty(), "; ".join(male.slice(0, 4)))
 	ok("la prova copre anche i casi in cui il talento sale", saliti >= 8)

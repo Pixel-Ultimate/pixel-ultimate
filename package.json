@@ -8,6 +8,7 @@
     "test:rapido": "node tools/test.js --rapido",
     "test:completo": "node tools/test.js --completo",
     "controlli": "node tools/controlli-radice.js",
+    "riferimenti": "node tools/riferimenti.js",
     "confronto": "node tools/overlap.js",
     "prepare": "node tools/setup-hooks.js"
   },

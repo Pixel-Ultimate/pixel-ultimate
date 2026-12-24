@@ -46,17 +46,17 @@ try{
   const base=commit();
 
   const casi=[
-    {nome:'Godot da solo',file:'app/main.gd',attesi:{godot:true,pwa:false,parita:false}},
-    {nome:'sorgente PWA',file:'legacy-pwa/src/main.js',attesi:{godot:false,pwa:true,parita:true}},
+    {nome:'Godot da solo',file:'app/main.gd',attesi:{godot:true,pwa:false}},
+    {nome:'sorgente PWA',file:'legacy-pwa/src/main.js',attesi:{godot:false,pwa:true}},
     {nome:'job PWA modificato',file:workflow,contenuto:contenutoWorkflow.replace('npm test','npm run test:rapido'),
       attesi:{godot:true,pwa:true,piano:true}},
     {nome:'altro job modificato',file:workflow,contenuto:contenutoWorkflow.replace('name: Radice','name: Controllo radice'),
-      attesi:{godot:true,pwa:false,parita:false,piano:true,workflow:true}},
+      attesi:{godot:true,pwa:false,piano:true,workflow:true}},
     {nome:'pianificatore modificato',file:'tools/test.js',
       contenuto:fs.readFileSync(path.join(__dirname,'test.js'),'utf8')+'\n// modifica di prova\n',
-      attesi:{godot:true,pwa:false,parita:false,piano:true}},
+      attesi:{godot:true,pwa:false,piano:true}},
     {nome:'test del pianificatore modificato',file:'tools/test-piano-ci.js',
-      attesi:{godot:false,pwa:false,parita:false,piano:true}}
+      attesi:{godot:false,pwa:false,piano:true}}
   ];
   for(const {nome,file,contenuto,attesi} of casi){
     git('reset','--hard',base);
