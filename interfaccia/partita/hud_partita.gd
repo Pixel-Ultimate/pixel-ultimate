@@ -99,7 +99,7 @@ func _ready() -> void:
 		_cambia_dif.name = "cambia_difensore"
 		_cambia_dif.icon = icona("M2 5h10M9 2l3 3-3 3M14 11H4M7 8l-3 3 3 3")
 		_ombra(_cambia_dif, Color.BLACK)
-		_cambia_dif.custom_minimum_size = Vector2(56, 54)
+		_cambia_dif.custom_minimum_size = Vector2(48, 46)
 		_cambia_dif.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_cambia_dif.expand_icon = true
 		_cambia_dif.add_theme_constant_override("icon_max_width", 26)
@@ -199,7 +199,7 @@ func _disponi_comandi() -> void:
 	var imp: Node = get_node_or_null("/root/Impostazioni")
 	var tb: float = PulsanteGioco.lato(size.y, int(imp.ottieni("pulsanti")) if imp != null else 2)
 	var posti: Dictionary = imp.ottieni("posizioni") if imp != null else {}
-	var centri: Dictionary = PulsanteGioco.disposizione(size, tb, posti, Layout.sicuri())
+	var centri: Dictionary = PulsanteGioco.comandi(size, tb, posti, Layout.sicuri())
 	var pulsanti: Dictionary = {"sprint": _scatto, "throw": _blocca, "hammer": _tuffo}
 	for chiave in pulsanti:
 		var b: PulsanteGioco = pulsanti[chiave]
@@ -207,11 +207,12 @@ func _disponi_comandi() -> void:
 		b.size = Vector2.ONE * tb
 		b.position = centri[chiave] - b.pivot_offset
 	if _leva != null:
-		var aree: Array[Rect2] = PulsanteGioco.difesa(size, Layout.sicuri())
+		var aree: Array[Rect2] = [centri["leva"], centri["cambio"]]
 		_leva.position = aree[0].position
 		_leva.size = aree[0].size
 		_cambia_dif.position = aree[1].position
 		_cambia_dif.size = aree[1].size
+		_cambia_dif.add_theme_constant_override("icon_max_width", roundi(26 * aree[1].size.x / 56))
 		ancora(_energia, 0, 0, -12 if _tuffo.position.x >= 12 else tb + 5, 0, 7, tb)
 		ancora(_riserva, 0, 1, 1, 1 - tb, 5, tb - 2)
 		ancora(_nome_anticipo, 0.0, 0.0, tb / 2 - 38, -24, 76, 19)
@@ -525,7 +526,8 @@ class LevaDifesa:
 			queue_redraw()
 
 	func _draw() -> void:
-		var centro: Vector2 = size * 0.5
+		draw_set_transform(Vector2.ZERO, 0, size / 84.0)
+		var centro := Vector2(42, 42)
 		draw_circle(centro, 40.0, Color("#0d294bad"))
 		draw_arc(centro, 39.0, 0, TAU, 48, Color("#85e5ff"), 2.0)
 		for verso in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:

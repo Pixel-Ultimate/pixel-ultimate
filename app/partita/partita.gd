@@ -206,6 +206,7 @@ func _crea_partita() -> void:
 			sim.rng = Rng.new(_seme_profilazione)
 		var eventi: bool = veloce.get("eventi", false)
 		if eventi:
+			g.opt["difesa_eventi"] = true
 			g.opt["difesa_torneo"] = true
 			g.opt["def"] = 1
 		sim.prep.avvia_veloce(veloce["a"], veloce["b"], veloce["rosa_a"], veloce["rosa_b"], int(veloce["d"]), int(veloce["len"]), int(veloce["s"]), Mondo.club_mixed(str(veloce["a"])))

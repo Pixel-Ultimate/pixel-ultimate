@@ -324,7 +324,7 @@ func draw_hb(s: MatchSim) -> void:
 		for lato in [-1, 1]:
 			var da: Vector2 = centro + asse.orthogonal() * lato * 3.0 - asse * 6.0
 			var fine: Vector2 = da - asse * (12.0 if lato == 1 else 8.0)
-			p.pline(da.x, da.y, fine.x, fine.y, "#63e6ff", 2)
+			p.pline(da.x, da.y, fine.x, fine.y, "#74f89b" if s.ia_def.passo_perfetto(g.ctrl) else "#63e6ff", 2)
 	var uomo: GiocatoreSim = s.ia_def.avversario_duello()
 	if uomo != null:
 		var avversario := _centro(uomo)
@@ -345,7 +345,7 @@ func draw_hb(s: MatchSim) -> void:
 		if g.opt.get("difesa_torneo", false) and not w["done"]:
 			col = "#ff6767"
 		var blocco := _centro(q)
-		timing_ring(blocco.x, blocco.y - 10, r, r0, col, w["done"], esito if w["done"] else "")
+		timing_ring(blocco.x, blocco.y - 10, r, r0, col, w["done"])
 	elif s.ia_def.anticipo_pronto():
 		var d: Vector2 = s.ia_def.direzione_anticipo().normalized()
 		var controllato := _centro(g.ctrl)

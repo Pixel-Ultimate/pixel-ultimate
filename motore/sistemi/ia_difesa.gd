@@ -41,6 +41,10 @@ var _tenuta: float = 0.0
 var _anticipo: GiocatoreSim
 var _direzione_anticipo: Vector2
 var _tempo_anticipo: float = 0.0
+const PERFETTO_RECUPERO := 0.35
+const PERFETTO_COSTO := 10.0
+var _recupero_passo := ANTICIPO_RECUPERO
+var _perfetto := false
 
 
 ## PWA: zoneAssign(). Assegna a ogni difensore (tranne il marcatore) un posto della zona, a coppie in ordine di distanza.
@@ -70,7 +74,7 @@ func zone_assign() -> void:
 
 ## Solo il difensore scelto a mano contro un ricevitore, prima del lancio.
 func avversario_duello() -> GiocatoreSim:
-	if g.poss != 1 or g.ctrl_by != true or g.ctrl == null or g.holder == null or g.flight != null:
+	if g.poss != 1 or (g.ctrl_by != true and not (g.opt.get("difesa_eventi", false) and copre_linea(g.ctrl))) or g.ctrl == null or g.holder == null or g.flight != null:
 		return null
 	if not _anticipo_disponibile() or g.sch["def"] == "zone" or g.ctrl == g.marker:
 		return null
@@ -135,11 +139,29 @@ func direzione_anticipo() -> Vector2:
 
 
 func anticipo_pronto() -> bool:
-	return _anticipo_disponibile() and g.ctrl.st >= ANTICIPO_COSTO and _tempo_anticipo <= 0.0 and direzione_anticipo().length_squared() > 0.01
+	if not _anticipo_disponibile() or _tempo_anticipo > 0.0 or direzione_anticipo().length_squared() <= 0.01:
+		return false
+	return g.ctrl.st >= ANTICIPO_COSTO or (g.ctrl.st >= PERFETTO_COSTO and _occasione_perfetta())
+
+
+func _occasione_perfetta() -> bool:
+	if not g.opt.get("difesa_eventi", false) or g.flight == null or g.flight["team"] != 1:
+		return false
+	var q: GiocatoreSim = g.ctrl
+	var asse := direzione_anticipo().normalized()
+	return s.intercetti.anticipo_perfetto(g.flight, q, asse, s.mov.vmax_of(q) * ANTICIPO_VELOCITA, _durata_passo())
+
+
+func passo_perfetto(q: GiocatoreSim) -> bool:
+	return _perfetto and impegnato(q)
+
+
+func _durata_passo() -> float:
+	return 0.35 if g.opt.get("difesa_eventi", false) else ANTICIPO_PASSO
 
 
 func residuo_scatto() -> float:
-	return maxf(0.0, _tempo_anticipo - ANTICIPO_RECUPERO)
+	return maxf(0.0, _tempo_anticipo - _recupero_passo)
 
 
 func velocita_scatto(q: GiocatoreSim) -> Vector2:
@@ -161,18 +183,18 @@ func occasione_anticipo() -> bool:
 		var corsa: Vector2 = Vector2(uomo.vx, uomo.vy)
 		if corsa.length_squared() < 4.0:
 			return false
-		var futuro: Vector2 = Vector2(uomo.x, uomo.y) + corsa * ANTICIPO_PASSO
+		var futuro: Vector2 = Vector2(uomo.x, uomo.y) + corsa * _durata_passo()
 		var verso_disco: Vector2 = Vector2(g.holder.x, g.holder.y) - futuro
 		if verso_disco.length() < Intercetti.LANE_END + 1.0:
 			return false
 		var spazio: Vector2 = futuro + verso_disco.normalized() - origine
-		var delta: Vector2 = spazio - asse * clampf(spazio.dot(asse), 0.0, vmax * ANTICIPO_PASSO)
+		var delta: Vector2 = spazio - asse * clampf(spazio.dot(asse), 0.0, vmax * _durata_passo())
 		return spazio.dot(asse) > 0.9 and MathJs.hypot(delta.x, delta.y) <= 0.85
 
 	var fase: float = s.lanci.flight_s(g.flight, g.flight["t"] / g.flight["T"])
 	if s.intercetti.disc_z(g.flight, fase) > Intercetti.ALTEZZA_ANTICIPO:
 		return false
-	return not s.intercetti.prevedi_anticipo(g.flight, q, asse * vmax, ANTICIPO_PASSO).is_empty()
+	return not s.intercetti.prevedi_anticipo(g.flight, q, asse * vmax, _durata_passo()).is_empty()
 
 
 static func limite_assistenza(difesa: float, scatto: float) -> float:
@@ -182,16 +204,18 @@ static func limite_assistenza(difesa: float, scatto: float) -> float:
 func avvia_anticipo() -> void:
 	if not anticipo_pronto():
 		return
+	_perfetto = _occasione_perfetta()
+	_recupero_passo = PERFETTO_RECUPERO if _perfetto else ANTICIPO_RECUPERO
 	_anticipo = g.ctrl
 	_direzione_anticipo = direzione_anticipo().normalized()
 	if g.flight != null and g.flight["team"] == 1:
 		var limite := limite_assistenza(s.atl.ath_stat(_anticipo, "dif"), s.atl.ath_stat(_anticipo, "sca"))
 		_direzione_anticipo = s.intercetti.assisti_scatto(g.flight, _anticipo, _direzione_anticipo,
-			s.mov.vmax_of(_anticipo) * ANTICIPO_VELOCITA, ANTICIPO_PASSO, limite)
+			s.mov.vmax_of(_anticipo) * ANTICIPO_VELOCITA, _durata_passo(), limite)
 	_lascia_linea()
-	_anticipo.st -= ANTICIPO_COSTO
-	_tempo_anticipo = ANTICIPO_PASSO + ANTICIPO_RECUPERO
-	s.ganci.emetti("vibe", [12])
+	_anticipo.st -= PERFETTO_COSTO if _perfetto else ANTICIPO_COSTO
+	_tempo_anticipo = _durata_passo() + _recupero_passo
+	s.ganci.emetti("vibe", [24 if _perfetto else 12])
 
 
 func recupero_anticipo() -> bool:
@@ -203,7 +227,7 @@ func impegnato(q: GiocatoreSim) -> bool:
 
 
 func in_anticipo(q: GiocatoreSim) -> bool:
-	return _anticipo == q and _tempo_anticipo > ANTICIPO_RECUPERO + 0.000001
+	return _anticipo == q and _tempo_anticipo > _recupero_passo + 0.000001
 
 
 var _ordine: Array = []
@@ -226,11 +250,24 @@ func _rischio(q: GiocatoreSim, h: GiocatoreSim) -> float:
 		linea = minf(linea, MathJs.hypot(pos.x - vicino.x, pos.y - vicino.y))
 	var metri := FIELD_L - EZ - u.x if dir_of(1) > 0 else u.x - EZ
 	var apertura := Vector2(u.vx - q.vx, u.vy - q.vy).dot(spazio.normalized())
-	return 35.0 * minf(spazio.length() / 6.0, 1.0) + 25.0 * linea / 3.0 + 20.0 * clampf(1.0 - metri / 30.0, 0.0, 1.0) + 15.0 * clampf(apertura / 6.0, 0.0, 1.0) + 5.0 * maxf(0.0, 1.0 - MathJs.hypot(origine.x - meta.x, origine.y - meta.y) / 40.0)
+	var base := 35.0 * minf(spazio.length() / 6.0, 1.0) + 25.0 * linea / 3.0
+	var profondita := clampf(1.0 - metri / 30.0, 0.0, 1.0)
+	var separazione := clampf(apertura / 6.0, 0.0, 1.0)
+	if g.opt.get("difesa_eventi", false):
+		return base + 30.0 * profondita + 10.0 * separazione
+	return base + 20.0 * profondita + 15.0 * separazione + 5.0 * maxf(0.0, 1.0 - MathJs.hypot(origine.x - meta.x, origine.y - meta.y) / 40.0)
+
+
+var _ultimo_portatore: GiocatoreSim
 
 
 func _ordina_difesa() -> void:
+	# A parità di portatore, per entrare nella coppia servono 4 punti in più.
+	var prima: GiocatoreSim = _ordine[0] if _ordine.size() > 0 else null
+	var seconda: GiocatoreSim = _ordine[1] if _ordine.size() > 1 else null
 	_ordine.clear()
+	var stabile: bool = g.opt.get("difesa_eventi", false) and g.flight == null and g.holder != null and g.holder == _ultimo_portatore
+	_ultimo_portatore = g.holder if g.flight == null else null
 	var primo := -INF
 	var secondo := -INF
 	for q in t[0]:
@@ -239,6 +276,8 @@ func _ordina_difesa() -> void:
 			valore = -s.mov.ttr(q, g.flight["tx"], g.flight["ty"])
 		elif g.holder != null:
 			valore = _rischio(q, g.holder)
+			if stabile and valore >= 0.0 and (q == prima or q == seconda):
+				valore += 4.0
 		if valore > primo:
 			secondo = primo
 			primo = valore
@@ -426,6 +465,7 @@ func update_defenders(dt: float) -> void:
 			g.ctrl_by = g.opt.get("difesa_torneo", false) and cambio_recente() and d_t.has(g.ctrl)
 			auto_ctrl()
 	else:
+		_ultimo_portatore = null
 		_conferma = 0.0
 		g.ctrl = null
 		g.cdir = null
@@ -535,6 +575,10 @@ func update_defenders(dt: float) -> void:
 			q.fl_d = 0.0
 			continue
 		if q == g.ctrl and duello != null:
+			# Lascia 120 ms per fermarsi, poi accompagna senza cancellare la direzione di Anticipa.
+			if g.opt.get("difesa_eventi", false) and copre_linea(q) and _tenuta < TENUTA_POSIZIONE - 0.12:
+				_accompagna(q, duello, dt)
+				continue
 			# Breve arresto per consentire il tocco di Anticipa dopo il rilascio.
 			if not copre_linea(q) or _tenuta < TENUTA_POSIZIONE - MEMORIA_DIREZIONE:
 				if q == _piazzato:

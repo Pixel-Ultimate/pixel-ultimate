@@ -369,3 +369,126 @@ func test_senza_scatto_nessun_cerchio_tuffo() -> void:
 	ok("intercetto vicino al lanciatore", sim.intercetti._oltre_lanciatore(origine, {"x": 1.5, "y": 0.0}, 0.08))
 	ok("il disco appena rilasciato resta protetto", not sim.intercetti._oltre_lanciatore(origine, {"x": 0.2, "y": 0.0}, 0.01))
 	sim.chiudi()
+
+
+func test_eventi_leva_e_selezione() -> void:
+	var sim := MatchSim.new()
+	sim.rng = Rng.new(7)
+	sim.prep.prepara_test(GenerazioneRose.make_roster(60, "eventi-A"), GenerazioneRose.make_roster(60, "eventi-B"), {"rec": 1, "lvl": 1})
+	var ses := SessioneMotore.new(sim)
+	var g := sim.g
+	g.mode = "play"
+	g.poss = 1
+	g.auto = false
+	g.opt["def"] = 1
+	g.opt["difesa_torneo"] = true
+	g.pull = null
+	g.walk = null
+	g.freeze = 0.0
+	g.scheme_open = false
+	g.holder = sim.t[1][0]
+	g.ctrl = sim.t[0][0]
+	var cam := CameraPartita.new()
+	cam.dimensioni(1280, 720, 48)
+	vicino("zoom torneo invariato", 1.5, cam.zoom_target(g))
+	g.opt["difesa_eventi"] = true
+	vicino("zoom difesa eventi", 1.38, cam.zoom_target(g))
+	var gesti := GestiPartita.new(ses, cam)
+	gesti.giu(1, Vector2(300, 240))
+	gesti.muovi(1, Vector2(500, 300))
+	ok("trascinare sul campo non muove", g.cdir == null and gesti.ddrag == null)
+	gesti.giu(2, Vector2(140, 400), Vector2(100, 400))
+	ok("la leva muove", g.cdir != null)
+	var u: GiocatoreSim = sim.t[1][1]
+	u.x = 50
+	u.y = 18
+	var q: GiocatoreSim = sim.t[0][1]
+	for d in sim.t[0]:
+		d.mark = null
+	q.mark = u
+	q.st = 100.0
+	ses.comando("prendi", [50.0, 16.6])
+	ok("il tocco seleziona il marcatore senza interrompere la leva", g.ctrl == q and g.cdir != null)
+	ses.comando("pulsante_difesa", [true])
+	vicino("scatto eventi", 0.35, sim.ia_def.residuo_scatto())
+	gesti.su(2, Vector2(140, 400))
+	ok("rilascio leva", g.cdir == null)
+
+
+func test_eventi_assistenza_dopo_rilascio() -> void:
+	var sim := MatchSim.new()
+	sim.rng = Rng.new(7)
+	sim.prep.prepara_test(GenerazioneRose.make_roster(60, "eventi-A"), GenerazioneRose.make_roster(60, "eventi-B"), {"rec": 1, "lvl": 1})
+	var g := sim.g
+	g.mode = "play"
+	g.poss = 1
+	g.auto = false
+	g.opt["def"] = 1
+	g.opt["difesa_torneo"] = true
+	g.opt["difesa_eventi"] = true
+	g.pull = null
+	g.walk = null
+	g.freeze = 0.0
+	g.scheme_open = false
+	g.sch["def"] = "man_in"
+	g.holder = sim.t[1][0]
+	g.ctrl_h = g.holder
+	g.marker = sim.t[0][0]
+	g.marker.mark = g.holder
+	var q: GiocatoreSim = sim.t[0][1]
+	g.ctrl = q
+	g.ctrl_by = false
+	q.mark = sim.t[1][1]
+	q.x = 50
+	q.y = 18
+	q.mark.x = 54
+	q.mark.y = 18
+	g.cdir = {"x":0.0, "y":1.0}
+	sim.ia_def.update_defenders(0.01)
+	g.cdir = null
+	for i in 10:
+		sim.ia_def.update_defenders(0.01)
+	var x := q.x
+	for i in 12:
+		sim.ia_def.update_defenders(0.01)
+	ok("il difensore riprende la marcatura", q.x > x)
+	ok("Anticipa conserva la direzione manuale", sim.ia_def.direzione_anticipo() == Vector2.DOWN)
+
+
+func test_eventi_anticipo_perfetto() -> void:
+	for caso in ["perfetto", "presto", "tardi", "opposto", "alto", "torneo", "prima_lancio"]:
+		var sim := MatchSim.new()
+		sim.rng = Rng.new(7)
+		sim.prep.prepara_test(GenerazioneRose.make_roster(60, "perfetto-A"), GenerazioneRose.make_roster(60, "perfetto-B"), {"rec": 1, "lvl": 1})
+		var g := sim.g
+		g.mode = "play"
+		g.poss = 1
+		g.auto = false
+		g.opt["def"] = 1
+		g.opt["difesa_torneo"] = true
+		g.opt["difesa_eventi"] = caso != "torneo"
+		g.pull = null
+		g.walk = null
+		g.freeze = 0.0
+		g.scheme_open = false
+		var q: GiocatoreSim = sim.t[0][1]
+		g.ctrl = q
+		q.st = 100.0
+		q.y = 18.0
+		var v := sim.mov.vmax_of(q) * IaDifesa.ANTICIPO_VELOCITA
+		var tempo := 0.34 if caso == "presto" else (0.05 if caso == "tardi" else 0.20)
+		q.x = 56.0 - (20.0 + v) * tempo
+		g.flight = {"team": 1, "sx": 60.0, "sy": 18.0, "tx": 40.0, "ty": 18.0, "cx": 0.0, "cy": 0.0, "t": 0.20, "T": 1.0, "e": 1.0, "H": 4.0 if caso == "alto" else 0.1}
+		if caso == "prima_lancio":
+			g.flight = null
+			g.holder = sim.t[1][0]
+		g.cdir = {"x": -1.0 if caso == "opposto" else 1.0, "y": 0.0}
+		var r := sim.intercetti.portata_scatto(q)
+		sim.ia_def.avvia_anticipo()
+		var perfetto: bool = caso == "perfetto"
+		ok("qualifica " + caso, sim.ia_def.passo_perfetto(q) == perfetto)
+		vicino("energia " + caso, 90.0 if perfetto else 85.0, q.st)
+		vicino("portata " + caso, r * (1.15 if perfetto else 1.0), sim.intercetti.portata_scatto(q))
+		vicino("durata " + caso, 0.30 if caso == "torneo" else 0.35, sim.ia_def.residuo_scatto())
+		if perfetto:
+			vicino("recupero perfetto", 0.70, sim.ia_def._tempo_anticipo)
