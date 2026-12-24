@@ -55,14 +55,14 @@ func test_traguardi() -> void:
 		if not (sv.d.get("ach") is Dictionary):
 			sv.d["ach"] = {}
 		var states: Array = Traguardi.ach_list(sv).map(func(a: Array) -> Dictionary: return Traguardi.ach_state(sv, a))
-		if not Riferimenti.uguali(states, pr["states"]) or not Riferimenti.uguali(Traguardi.ach_pct(sv), pr["pct"]):
+		if not Riferimenti.conferma(states, pr, "states") or not Riferimenti.conferma(Traguardi.ach_pct(sv), pr, "pct"):
 			male.append(q + "avanzamento")
 		var tot: Array = [Traguardi.club_tot(sv, "g"), Traguardi.club_tot(sv, "a"), Traguardi.club_tot(sv, "b"), Traguardi.wins_tot(sv)]
-		if not Riferimenti.uguali(tot, pr["tot"]):
+		if not Riferimenti.conferma(tot, pr, "tot"):
 			male.append(q + "totali")
 		Traguardi.ach_check(sv, pr["silent"])
 		var af: Dictionary = pr["after"]
-		if not Riferimenti.uguali(sv.d["ach"], af["ach"]) or sv.cash != af["cash"] or not Riferimenti.uguali(sv.d["alerts"], af["alerts"]) or not Riferimenti.uguali(sv.d["news"], af["news"]):
+		if not Riferimenti.conferma(sv.d["ach"], af, "ach") or sv.cash != af["cash"] or not Riferimenti.conferma(sv.d["alerts"], af, "alerts") or not Riferimenti.conferma(sv.d["news"], af, "news"):
 			male.append(q + "achCheck")
 		sv.d["news"] = []
 	ok("traguardi identici alla PWA su %d carriere" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))

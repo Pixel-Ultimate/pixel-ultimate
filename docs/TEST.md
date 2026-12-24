@@ -57,6 +57,18 @@ In un controllo separato a livello base, con forza 62 per entrambe, ciascuna par
 
 Non si fa una build Android e iOS completa a ogni minima modifica.
 
+## Riferimenti mantenuti da Godot
+
+La PWA non si confronta più: i file in `tests/riferimenti/` sono nati da lei durante il porting e **ora fanno da allarme per Godot**. Se un test che li legge fallisce, una modifica ha cambiato un'uscita del gioco.
+
+- Se il cambio è un errore, si corregge il codice.
+- Se il cambio è voluto, si rigenera con `npm run riferimenti` (o `npm run riferimenti -- test_forza` per un solo file) e si controlla il diff: deve cambiare soltanto ciò che si voleva.
+- I confronti scritti con `Riferimenti.conferma`/`differenza` si rigenerano da soli; gli altri (`==` diretto, immagini, impronte) si aggiornano a mano. Un test nuovo usa `conferma`/`differenza`.
+- Nei test di `tests/parita/` le novità solo dell'app restano spente (`RegolePwa.solo_pwa`): quelle le coprono i test unitari e di integrazione.
+- I generatori `tools/parita/genera*.js` non fanno più parte della verifica e **non vanno lanciati**: riscriverebbero i riferimenti con i valori della PWA.
+
+Il resto di questa pagina che parla di «PWA» racconta com'è nato ogni controllo.
+
 ## Livelli di parità con la PWA
 
 | Livello | Cosa si confronta | Dove |
@@ -91,9 +103,9 @@ I riferimenti (`tests/riferimenti/`) si generano dal motore e dal dominio della 
 La verifica calcola il diff sulla base dell’evento. Usa il primo genitore del merge di prova per le pull request, la base della coda di unione per `merge_group` e il commit precedente al push su `main`. Un avvio manuale o una base indisponibile attivano tutti gli ambiti a livello PR. Se cambiano il pianificatore, la mappa delle aree o il workflow di verifica, partono i test del pianificatore e tutte le aree Godot.
 
 - I controlli di radice partono sempre. I workflow toccati richiedono `actionlint`. Preset e strumenti di esportazione o distribuzione attivano i test dedicati.
-- Godot importa il progetto e testa le aree coinvolte con le loro dipendenze. Cambi trasversali o senza corrispondenza nella mappa attivano tutte le aree Godot. Le prove continuano a usare i riferimenti di parità salvati.
-- I generatori di parità e il relativo Chromium partono quando cambiano gli input PWA, i generatori o i riferimenti. La suite PWA parte per modifiche in `legacy-pwa/` o al job PWA in `.github/workflows/verifica.yml`. I test del pianificatore verificano questa regola con commit di prova.
-- Su `main`, Godot e parità possono riusare l’esito di una PR riuscita solo se l’artefatto della verifica attesta **la stessa base Git e lo stesso albero di file**. Se l’attestazione non coincide o non è disponibile, vengono eseguiti i controlli calcolati per il push.
+- Godot importa il progetto e testa le aree coinvolte con le loro dipendenze. Cambi trasversali o senza corrispondenza nella mappa attivano tutte le aree Godot. Le prove usano i riferimenti salvati in `tests/riferimenti/`.
+- La suite PWA parte per modifiche in `legacy-pwa/` o al job PWA in `.github/workflows/verifica.yml`. I test del pianificatore verificano questa regola con commit di prova.
+- Su `main`, Godot può riusare l’esito di una PR riuscita solo se l’artefatto della verifica attesta **la stessa base Git e lo stesso albero di file**. Se l’attestazione non coincide o non è disponibile, vengono eseguiti i controlli calcolati per il push.
 
 ## Regressioni e conflitti logici
 

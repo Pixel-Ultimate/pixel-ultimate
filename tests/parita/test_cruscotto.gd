@@ -45,7 +45,7 @@ func _gioca(r: Dictionary) -> String:
 		if stato["male"] != "":
 			return
 		var mio: Dictionary = {"linea": Cruscotto.linea(sv, ctx), "todo": Cruscotto.da_fare(sv)}
-		if i >= passi.size() or not Riferimenti.uguali(mio, passi[i]):
+		if i >= passi.size() or not Riferimenti.conferma(mio, passi, i):
 			stato["male"] = "passo %d: %s invece di %s" % [i, str(mio), str(passi[i] if i < passi.size() else "niente")]
 	var gioca: Callable = func() -> void:
 		_semina(ctx)

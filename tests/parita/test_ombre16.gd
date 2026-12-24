@@ -23,7 +23,7 @@ func test_rampe() -> void:
 	var male: Array[String] = []
 	for c in _ref()["rampe"]:
 		var r: Array = Ombre16.ramp16(c["c"], int(c["dep"]))
-		if not Riferimenti.uguali(r, c["r"]):
+		if not Riferimenti.conferma(r, c, "r"):
 			male.append("ramp16(%s, %d) = %s invece di %s" % [c["c"], c["dep"], str(r), str(c["r"])])
 	ok("%d rampe di toni (ramp16) uguali alla PWA" % _ref()["rampe"].size(), male.is_empty(), "; ".join(male.slice(0, 3)))
 

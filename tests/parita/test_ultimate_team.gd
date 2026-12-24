@@ -28,7 +28,7 @@ func test_pacchetti() -> void:
 	var male: Array[String] = []
 	for t in r["tiers"]:
 		var rng: Rng = Rng.new(int(t["seed"]) * 100 + int(t["q"]) * 10 + int(t["n"]))
-		var d: String = Riferimenti.prima_differenza(PacchettiUt.ut_pack_tiers(int(t["q"]), int(t["n"]), int(t["pity"]), rng), t["r"])
+		var d: String = Riferimenti.differenza(PacchettiUt.ut_pack_tiers(int(t["q"]), int(t["n"]), int(t["pity"]), rng), t, "r")
 		if d != "":
 			male.append("rarita' q%d n%d pity%d: %s" % [t["q"], t["n"], t["pity"], d])
 			break
@@ -100,7 +100,7 @@ func test_carte() -> void:
 	for x in cat:
 		np[x["ps"]] += 1
 	var prime: Array = cat.slice(0, 5).map(func(x: Dictionary) -> Array: return [x["c"]["full"], x["ps"], x["ov"], x["c"]["cl"]])
-	ok("catalogo dei giocatori veri identico (%d carte)" % int(cr["n"]), cat.size() == int(cr["n"]) and hash == int(cr["hash"]) and Riferimenti.uguali(np, cr["n_ps"]) and Riferimenti.uguali(prime, cr["primi"]), "carte %d/%d, hash %d/%d, ruoli %s" % [cat.size(), cr["n"], hash, cr["hash"], str(np)])
+	ok("catalogo dei giocatori veri identico (%d carte)" % int(cr["n"]), cat.size() == int(cr["n"]) and hash == int(cr["hash"]) and Riferimenti.conferma(np, cr, "n_ps") and Riferimenti.conferma(prime, cr, "primi"), "carte %d/%d, hash %d/%d, ruoli %s" % [cat.size(), cr["n"], hash, cr["hash"], str(np)])
 	var m3: Array[String] = []
 	for p in r["pick"]:
 		var c2: Variant = CarteUt.real_pick(p["ps"], float(p["target"]), Rng.new(int(p["seed"])), {})
@@ -139,7 +139,7 @@ func test_torneo() -> void:
 	for o in r["opps"]:
 		ut["tid"] = int(o["tid"])
 		UltimateTeam.ut_opps(ut)
-		if not Riferimenti.uguali(ut["opp"], o["opp"]):
+		if not Riferimenti.conferma(ut["opp"], o, "opp"):
 			m2.append("avversarie del torneo %d" % o["tid"])
 	ok("le sei avversarie del torneo (squadre vere scelte con un seme) identiche", m2.is_empty(), "; ".join(m2))
 	ut["tid"] = 1
@@ -205,7 +205,7 @@ func test_torneo() -> void:
 	ok("il Negozio di Superpoteri non vende pacchetti", UltimateTeam.shop_list({"hm": true}).is_empty())
 	var m6: Array[String] = []
 	for parte in [["obiettivi", obj, co["obj"]], ["Negozio", shop, shop_pwa], ["vendita", UltimateTeam.UT_SELL, co["sell"]], ["forze", UltimateTeam.UT_POWERS, co["powers"]], ["turni", UltimateTeam.UT_ROUNDS, co["rounds"]], ["testi", UltimateTeam.UT_TO, co["to"]]]:
-		var d6: String = Riferimenti.prima_differenza(parte[1], parte[2])
+		var d6: String = Riferimenti.differenza(parte[1], parte, 2)
 		if d6 != "":
 			m6.append("%s: %s" % [parte[0], d6])
 	ok("obiettivi (avanzamento e stato), Negozio e tabelle del torneo identici alla PWA", m6.is_empty(), "; ".join(m6))
@@ -221,13 +221,13 @@ func test_equipaggiamento() -> void:
 	var male: Array[String] = []
 	var rotti: Array = [null, null, 0, {}, {"own": {"boot": 5, "glove": 9, "band": 0}, "on": {"boot": 2, "glove": 0, "band": 1, "coach": 1}, "kit": {"s": "#e8383d", "p": "bad", "c": "#101827", "b": "#fff", "m": "str"}}, {"own": {"boot": 7, "drink": 2}, "on": {"boot": 1, "drink": 1, "prep": 0}, "kit": {"m": "oro", "s": "#f2f5fa"}}]
 	for i in rotti.size():
-		var d: String = Riferimenti.prima_differenza(_eq_parita(EquipaggiamentoUt.eq_init(rotti[i])), r["init"][i])
+		var d: String = Riferimenti.differenza(_eq_parita(EquipaggiamentoUt.eq_init(rotti[i])), r["init"], i)
 		if d != "":
 			male.append("stato %d: %s" % [i, d])
 	ok("equipaggiamento: stato valido anche da dati vecchi o rovinati", male.is_empty(), "; ".join(male))
 	var m2: Array[String] = []
 	for x in r["draw"]:
-		var d2: String = Riferimenti.prima_differenza(EquipaggiamentoUt.eq_draw(int(x["q"]), int(x["n"]), Rng.new(int(x["seed"]) * 13 + int(x["q"]))), x["r"])
+		var d2: String = Riferimenti.differenza(EquipaggiamentoUt.eq_draw(int(x["q"]), int(x["n"]), Rng.new(int(x["seed"]) * 13 + int(x["q"]))), x, "r")
 		if d2 != "":
 			m2.append("pesca q%d n%d: %s" % [x["q"], x["n"], d2])
 			break
@@ -247,7 +247,7 @@ func test_equipaggiamento() -> void:
 	var m4: Array[String] = []
 	var eqs: Array = [EquipaggiamentoUt.eq_init(), e, EquipaggiamentoUt.eq_init({"own": {"boot": 7, "drink": 7, "coach": 7, "glove": 7, "band": 7, "prep": 7}, "on": {"boot": 2, "drink": 2, "coach": 2, "glove": 2, "band": 2, "prep": 2}})]
 	for i in eqs.size():
-		var d4: String = Riferimenti.prima_differenza({"b": EquipaggiamentoUt.eq_bonus(eqs[i]), "a": EquipaggiamentoUt.eq_apply(carta, eqs[i])}, r["bonus"][i])
+		var d4: String = Riferimenti.differenza({"b": EquipaggiamentoUt.eq_bonus(eqs[i]), "a": EquipaggiamentoUt.eq_apply(carta, eqs[i])}, r["bonus"], i)
 		if d4 != "":
 			m4.append("bonus %d: %s" % [i, d4])
 	for p in r["pat"]:
@@ -281,7 +281,7 @@ func test_eroi() -> void:
 			ut["col"].append(c)
 	UltimateTeam.auto(ut)
 	var male: Array[String] = []
-	var d0: String = Riferimenti.prima_differenza({"sel": ut["sel"], "col": (ut["col"] as Array).map(func(c: Dictionary) -> Array: return [c["full"], c["ovr"], c["r"]])}, r["base"])
+	var d0: String = Riferimenti.differenza({"sel": ut["sel"], "col": (ut["col"] as Array).map(func(c: Dictionary) -> Array: return [c["full"], c["ovr"], c["r"]])}, r, "base")
 	if d0 != "":
 		male.append("squadra di partenza: " + d0)
 	var stato: Callable = func() -> Dictionary:
@@ -317,17 +317,17 @@ func test_eroi() -> void:
 			"auto2":
 				ut["hc"] = {"lupo": 2, "tele": 2, "giraffa": 3, "vento": 3, "clone": 1}
 				EroiUt.ut_hero_auto(ut, Rng.new(78))
-				var d4: String = Riferimenti.prima_differenza(stato.call(), p["s"])
+				var d4: String = Riferimenti.differenza(stato.call(), p, "s")
 				if d4 != "":
 					male.append("assegnazione con livelli diversi: " + d4)
 					break
 	ok("eroi dei Superpoteri: apertura dei pacchetti (nuovi, livelli, doppioni in gettoni), eroi in campo e assegnazione automatica identici (%d passi)" % r["passi"].size(), male.is_empty(), "; ".join(male))
 	var m2: Array[String] = []
 	var ha: Dictionary = EroiUt.a_dizionario(ut)["ha"]
-	if not Riferimenti.uguali(ha, r["ha"]):
+	if not Riferimenti.conferma(ha, r, "ha"):
 		m2.append("firme delle carte con eroe: %s invece di %s" % [str(ha), str(r["ha"])])
 	var hc_ok: Array = [EroiUt.ut_hero_hc({"lupo": 3, "tele": 0, "x": 2, "polpo": 99, "clone": -1, "giraffa": "4"}), EroiUt.ut_hero_hc(null), EroiUt.ut_hero_hc([1, 2])]
-	if not Riferimenti.uguali(hc_ok, r["hcOk"]):
+	if not Riferimenti.conferma(hc_ok, r, "hcOk"):
 		m2.append("livelli letti dal salvataggio")
 	for m in r["mile"]:
 		if EroiUt.ut_hero_mile(int(m[0])) != int(m[1]):
@@ -342,7 +342,7 @@ func test_eroi() -> void:
 		var b: Array = bots[i]
 		var ros: Array = EroiUt.ut_hero_bot_roster(ut, int(b[0]), 1000, str(b[2]), Rng.new(int(b[1])))
 		var mio: Array = ros.map(func(o: Dictionary) -> Dictionary: return {"full": o["full"], "ovr": o["ovr"], "hero": o.get("hero"), "hlv": int(o.get("hlv", 0))})
-		var d5: String = Riferimenti.prima_differenza(mio, r["bot"][i]["ros"])
+		var d5: String = Riferimenti.differenza(mio, r["bot"][i], "ros")
 		if d5 != "":
 			m3.append("squadra del computer %d: %s" % [b[0], d5])
 	ok("squadra del computer con tre eroi (livello secondo i punti) identica", m3.is_empty(), "; ".join(m3))

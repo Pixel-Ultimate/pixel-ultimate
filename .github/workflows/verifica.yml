@@ -36,7 +36,6 @@ jobs:
       pwa: ${{ steps.c.outputs.pwa }}
       piano: ${{ steps.c.outputs.piano }}
       godot: ${{ steps.c.outputs.godot }}
-      parita: ${{ steps.c.outputs.parita }}
       strumenti: ${{ steps.c.outputs.strumenti }}
       workflow: ${{ steps.c.outputs.workflow }}
     steps:
@@ -185,7 +184,7 @@ jobs:
   godot:
     name: Godot
     needs: cambi
-    if: needs.cambi.outputs.godot == 'true' || needs.cambi.outputs.parita == 'true'
+    if: needs.cambi.outputs.godot == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -217,7 +216,7 @@ jobs:
               && [[ -f "$DEST/verifica-godot-tree.txt" ]] \
               && printf '%s\n' "$BASE" "$TREE" | cmp -s - "$DEST/verifica-godot-tree.txt"; then
               echo "gia=si" >> "$GITHUB_OUTPUT"
-              echo "### Godot e parità già verificati sulla stessa base e sugli stessi file (run $RUN)" >> "$GITHUB_STEP_SUMMARY"
+              echo "### Godot già verificato sulla stessa base e sugli stessi file (run $RUN)" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
           done
@@ -234,23 +233,13 @@ jobs:
       - name: Scarica Godot (impronta SHA-512 verificata)
         if: steps.riusa.outputs.gia != 'si' && needs.cambi.outputs.godot == 'true'
         run: node tools/godot-scarica.js
-      - name: Browser per i riferimenti di parita' grafici
-        if: steps.riusa.outputs.gia != 'si' && needs.cambi.outputs.parita == 'true'
-        # tools/parita/genera-grafica.js apre la PWA in Chromium: Playwright e' quello di legacy-pwa/ (stessa installazione del lavoro «PWA»)
-        working-directory: legacy-pwa
-        run: |
-          npm install --no-audit --no-fund
-          npx playwright install chromium
-          if ! node -e "require('playwright').chromium.launch().then(b=>b.close()).catch(e=>{console.error(e.message.split('\n')[0]);process.exit(1);})"; then
-            timeout 240 npx playwright install-deps chromium
-          fi
-      - name: Controlli Godot e riferimenti di parità
+      - name: Controlli Godot
         if: steps.riusa.outputs.gia != 'si'
         run: |
           if [[ -n "$BASE" ]] && ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             git fetch --no-tags --depth=1 origin "$BASE"
           fi
-          node tools/test.js --solo=godot,parita --base "$BASE"
+          node tools/test.js --solo=godot --base "$BASE"
       - name: Registra base e albero verificati
         if: github.event_name == 'pull_request' && env.BASE != ''
         run: printf '%s\n' "$BASE" "$(git rev-parse 'HEAD^{tree}')" > "$RUNNER_TEMP/verifica-godot-tree.txt"

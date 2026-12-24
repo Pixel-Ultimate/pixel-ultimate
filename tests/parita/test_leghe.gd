@@ -87,7 +87,7 @@ func _gioca_caso(nome: String, c: Dictionary, con_eucf: bool = false) -> String:
 				for k in ["v", "gate", "rent", "spon", "wb", "trv", "wage", "up", "stf", "net"]:
 					if lm[k] != passo["lm"][k]:
 						return w + "conto registrato: %s = %s invece di %s" % [k, str(lm[k]), str(passo["lm"][k])]
-				var d: String = Riferimenti.prima_differenza(_summ(sv), passo["s"])
+				var d: String = Riferimenti.differenza(_summ(sv), passo, "s")
 				if d != "":
 					return w + d
 			"eu":
@@ -101,21 +101,21 @@ func _gioca_caso(nome: String, c: Dictionary, con_eucf: bool = false) -> String:
 				if d8 != "":
 					return w + d8
 			"fine":
-				var d2: String = Riferimenti.prima_differenza(_comp(sv.d["ln"]["T"], "pools"), passo["T0"], [], "/T0")
+				var d2: String = Riferimenti.differenza(_comp(sv.d["ln"]["T"], "pools"), passo, "T0", [], "/T0")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(sv.d.get("lnAlb"), passo["lnAlb"], [], "/lnAlb")
+					d2 = Riferimenti.differenza(sv.d.get("lnAlb"), passo, "lnAlb", [], "/lnAlb")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(sv.d["hist"][0], passo["hist0"], [], "/hist0")
+					d2 = Riferimenti.differenza(sv.d["hist"][0], passo, "hist0", [], "/hist0")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(sv.d.get("troph"), passo["troph"], [], "/troph")
+					d2 = Riferimenti.differenza(sv.d.get("troph"), passo, "troph", [], "/troph")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(_comp(sv.d["ln"]["nT"], "clubs"), passo["nT"], [], "/nT")
+					d2 = Riferimenti.differenza(_comp(sv.d["ln"]["nT"], "clubs"), passo, "nT", [], "/nT")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(sv.d["ln"]["nTier"], passo["nTier"], [], "/nTier")
+					d2 = Riferimenti.differenza(sv.d["ln"]["nTier"], passo, "nTier", [], "/nTier")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(sv.d["ln"].get("ord"), passo["ord"], [], "/ord")
+					d2 = Riferimenti.differenza(sv.d["ln"].get("ord"), passo, "ord", [], "/ord")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(sv.d.get("lastRk"), passo["lastRk"], [], "/lastRk")
+					d2 = Riferimenti.differenza(sv.d.get("lastRk"), passo, "lastRk", [], "/lastRk")
 				if d2 != "":
 					return w + "fine stagione " + d2
 			"nuova":
@@ -123,24 +123,24 @@ func _gioca_caso(nome: String, c: Dictionary, con_eucf: bool = false) -> String:
 				var ok_n: bool = GiroStagione.new_season(sv, ctx)
 				if ok_n != passo["ok"]:
 					return w + "newSeason ha risposto %s" % str(ok_n)
-				var d3: String = Riferimenti.prima_differenza(_riep(sv), passo["riep"], [], "/riep")
+				var d3: String = Riferimenti.differenza(_riep(sv), passo, "riep", [], "/riep")
 				if d3 == "":
 					for j in passo["sq"].size():
 						var x: Dictionary = passo["sq"][j]
 						var p: Dictionary = sv.squad[j]
-						if p["full"] != x["full"] or p["age"] != x["age"] or not Riferimenti.uguali(p["s"], x["s"]) or p["tl"] != x["tl"] or int(p.get("sk", 0)) != int(x["sk"]):
+						if p["full"] != x["full"] or p["age"] != x["age"] or not Riferimenti.conferma(p["s"], x, "s") or p["tl"] != x["tl"] or int(p.get("sk", 0)) != int(x["sk"]):
 							d3 = "giocatore %d (%s) /sq: %s | %s" % [j, x["full"], str(p["s"]), str(x["s"])]
 							break
 				if d3 == "":
-					d3 = Riferimenti.prima_differenza(_summ(sv), passo["s"])
+					d3 = Riferimenti.differenza(_summ(sv), passo, "s")
 				if d3 == "":
-					d3 = Riferimenti.prima_differenza(sv.d["mem"], passo["mem"], [], "/mem")
+					d3 = Riferimenti.differenza(sv.d["mem"], passo, "mem", [], "/mem")
 				if d3 == "":
-					d3 = Riferimenti.prima_differenza(sv.d.get("obj"), passo["obj"], [], "/obj")
+					d3 = Riferimenti.differenza(sv.d.get("obj"), passo, "obj", [], "/obj")
 				if d3 == "":
-					d3 = Riferimenti.prima_differenza(sv.d.get("sp"), passo["sp"], [], "/sp")
+					d3 = Riferimenti.differenza(sv.d.get("sp"), passo, "sp", [], "/sp")
 				if d3 == "":
-					d3 = Riferimenti.prima_differenza(_comp(sv.d["ln"]["T"], "pools"), passo["T1"], [], "/T1")
+					d3 = Riferimenti.differenza(_comp(sv.d["ln"]["T"], "pools"), passo, "T1", [], "/T1")
 				if d3 != "":
 					return w + "stagione nuova " + d3
 	return ""

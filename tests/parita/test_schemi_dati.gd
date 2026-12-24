@@ -11,4 +11,4 @@ func test_tabelle_schemi() -> void:
 	var attuali: Dictionary = {"SLOTS": SchemiDati.SLOTS, "ZSLOTS": SchemiDati.ZSLOTS, "PLAYBOOK": SchemiDati.PLAYBOOK, "PB_VAR": SchemiDati.PB_VAR, "SCH_EFF": SchemiDati.SCH_EFF,
 		"SCH_FIT": SchemiDati.SCH_FIT, "SCH_ATT": SchemiDati.SCH_ATT, "SCH_DEF": SchemiDati.SCH_DEF, "I34_SET": SchemiDati.I34_SET, "I34_GO0": SchemiDati.I34_GO0}
 	for k in r:
-		ok("%s identica alla PWA" % k, Riferimenti.uguali(attuali[k], r[k]))
+		ok("%s identica alla PWA" % k, Riferimenti.conferma(attuali[k], r, k))

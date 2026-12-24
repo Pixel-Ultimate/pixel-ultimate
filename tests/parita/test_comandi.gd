@@ -84,9 +84,9 @@ func _rigioca(p: Dictionary) -> Array[String]:
 	if male.is_empty():
 		if fotogrammi.size() != int(p["n"]):
 			male.append("%s: %d fotogrammi invece di %d" % [nome, fotogrammi.size(), p["n"]])
-		if not Riferimenti.uguali(sim.g.score, p["punteggio"]) or sim.g.mode != p["modo"]:
+		if not Riferimenti.conferma(sim.g.score, p, "punteggio") or sim.g.mode != p["modo"]:
 			male.append("%s: punteggio %s (%s) invece di %s (%s)" % [nome, str(sim.g.score), sim.g.mode, str(p["punteggio"]), p["modo"]])
-		if not Riferimenti.uguali(sim.g.st, p["st"]):
+		if not Riferimenti.conferma(sim.g.st, p, "st"):
 			male.append("%s: statistiche diverse" % nome)
 		if sim.rng.stato() != int(p["rng_fine"]):
 			male.append("%s: stato del caso diverso" % nome)

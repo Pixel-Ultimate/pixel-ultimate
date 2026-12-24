@@ -84,20 +84,20 @@ func test_stagione_intera() -> void:
 				var msg: String = GiroStagione.record_result(sv, ctx, pre["win"], int(pre["su"]), int(pre["so"]))
 				if msg != passo["msg"]:
 					male.append(w + "messaggio: '%s' invece di '%s'" % [msg, passo["msg"]])
-				var d: String = Riferimenti.prima_differenza(_summ(sv), passo["s"])
+				var d: String = Riferimenti.differenza(_summ(sv), passo, "s")
 				if d != "":
 					male.append(w + d)
 					break
 			"fine":
-				var d2: String = Riferimenti.prima_differenza(_riep(sv), passo["riep"])
+				var d2: String = Riferimenti.differenza(_riep(sv), passo, "riep")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(sv.d.get("alb"), passo["alb"], [], "/alb")
+					d2 = Riferimenti.differenza(sv.d.get("alb"), passo, "alb", [], "/alb")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(sv.d["hist"][0], passo["hist0"], [], "/hist0")
+					d2 = Riferimenti.differenza(sv.d["hist"][0], passo, "hist0", [], "/hist0")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(sv.d.get("troph"), passo["troph"], [], "/troph")
+					d2 = Riferimenti.differenza(sv.d.get("troph"), passo, "troph", [], "/troph")
 				if d2 == "":
-					d2 = Riferimenti.prima_differenza(sv.d["next"]["mem"], passo["mem"], [], "/next.mem")
+					d2 = Riferimenti.differenza(sv.d["next"]["mem"], passo, "mem", [], "/next.mem")
 				if d2 != "":
 					male.append(w + "fine stagione " + d2)
 					break
@@ -107,20 +107,20 @@ func test_stagione_intera() -> void:
 				if ok_n != passo["ok"]:
 					male.append(w + "newSeason ha risposto %s" % str(ok_n))
 					break
-				var d3: String = Riferimenti.prima_differenza(_summ(sv), passo["s"])
+				var d3: String = Riferimenti.differenza(_summ(sv), passo, "s")
 				if d3 == "":
-					d3 = Riferimenti.prima_differenza(_riep(sv), passo["riep"], [], "/riep")
+					d3 = Riferimenti.differenza(_riep(sv), passo, "riep", [], "/riep")
 				if d3 == "":
-					d3 = Riferimenti.prima_differenza(sv.d["mem"], passo["mem"], [], "/mem")
+					d3 = Riferimenti.differenza(sv.d["mem"], passo, "mem", [], "/mem")
 				if d3 == "":
-					d3 = Riferimenti.prima_differenza(sv.d["anc"], passo["anc"], [], "/anc")
+					d3 = Riferimenti.differenza(sv.d["anc"], passo, "anc", [], "/anc")
 				if d3 == "":
-					d3 = Riferimenti.prima_differenza(sv.d.get("chal"), passo["chal"], [], "/chal")
+					d3 = Riferimenti.differenza(sv.d.get("chal"), passo, "chal", [], "/chal")
 				if d3 == "":
 					for j in passo["sq"].size():
 						var x: Dictionary = passo["sq"][j]
 						var p: Dictionary = sv.squad[j]
-						if p["full"] != x["full"] or p["age"] != x["age"] or not Riferimenti.uguali(p["s"], x["s"]) or p["tl"] != x["tl"] or int(p.get("sk", 0)) != int(x["sk"]):
+						if p["full"] != x["full"] or p["age"] != x["age"] or not Riferimenti.conferma(p["s"], x, "s") or p["tl"] != x["tl"] or int(p.get("sk", 0)) != int(x["sk"]):
 							d3 = "giocatore %d (%s)" % [j, x["full"]]
 							break
 				if d3 != "":

@@ -26,19 +26,19 @@ func test_ritratti() -> void:
 	var veri: Array = []
 	for v in r["veri"]:
 		veri.append({"q": v["q"], "idx": Ritratti.trova(v["q"])})
-	d = Riferimenti.prima_differenza(veri, r["veri"])
+	d = Riferimenti.differenza(veri, r, "veri")
 	ok("sprite dei giocatori veri: per nome, in altro ordine, con maiuscole e spazi; i generati e le donne no (60 ricerche)", d == "", d)
 	var club: Array = []
 	for c in r["club"]:
 		club.append([c[0], Ritratti.maglia(str(c[0]))])
-	d = Riferimenti.prima_differenza(club, r["club"])
+	d = Riferimenti.differenza(club, r, "club")
 	ok("maglia di ogni squadra (vera o scelta dal nome)", d == "", d)
 	var male: Array[String] = []
 	var n: int = 0
 	for c in r["casi"]:
 		var p: Dictionary = c["p"]
 		var L: Dictionary = Ritratti.look(p)
-		var dl: String = Riferimenti.prima_differenza(L, c["look"])
+		var dl: String = Riferimenti.differenza(L, c, "look")
 		if dl != "":
 			male.append("%s: tratti %s" % [p["full"], dl])
 			continue

@@ -41,24 +41,24 @@ func test_progressione_club() -> void:
 				p[k] = (x[k] as Dictionary).duplicate(true) if x[k] is Dictionary else x[k]
 			p.erase("pos")
 			p.erase("goal")
-		if not Riferimenti.uguali(ProgressioneClub.duo_map(sv), pr["duoBefore"]):
+		if not Riferimenti.conferma(ProgressioneClub.duo_map(sv), pr, "duoBefore"):
 			male.append(q + "duoMap prima")
 		ProgressioneClub.duo_bump(sv)
 		ProgressioneClub.duo_bump(sv)
-		if not Riferimenti.uguali(sv.d["duo"], pr["duoAfter"]) or not Riferimenti.uguali(ProgressioneClub.duo_map(sv), pr["map"]):
+		if not Riferimenti.conferma(sv.d["duo"], pr, "duoAfter") or not Riferimenti.conferma(ProgressioneClub.duo_map(sv), pr, "map"):
 			male.append(q + "duoBump")
 		var lists: Array = sv.squad.slice(0, 5).map(func(p: Dictionary) -> Array: return ProgressioneClub.duo_list(sv, p))
-		if not Riferimenti.uguali(lists, pr["lists"]):
+		if not Riferimenti.conferma(lists, pr, "lists"):
 			male.append(q + "duoList")
 		ProgressioneClub.duo_decay(sv)
-		if not Riferimenti.uguali(sv.d["duo"], pr["decayed"]):
+		if not Riferimenti.conferma(sv.d["duo"], pr, "decayed"):
 			male.append(q + "duoDecay")
 		var gf: Array = sv.squad.map(func(p: Dictionary) -> Dictionary: return ProgressioneClub.goal_for(sv, p))
 		var caps: Array = sv.squad.map(func(p: Dictionary) -> float: return ProgressioneClub.cap_ovr(p))
-		if not Riferimenti.uguali(gf, pr["goalFors"]) or not Riferimenti.uguali(caps, pr["caps"]):
+		if not Riferimenti.conferma(gf, pr, "goalFors") or not Riferimenti.conferma(caps, pr, "caps"):
 			male.append(q + "goalFor/capOvr")
 		ProgressioneClub.goals_assign(sv)
-		if not Riferimenti.uguali(sv.squad.map(func(p: Dictionary) -> Dictionary: return _cmp(p)), pr["assigned"]) or sv.d["goalsS"] != pr["sg"] or not Riferimenti.uguali(sv.d["alerts"], pr["alerts1"]):
+		if not Riferimenti.conferma(sv.squad.map(func(p: Dictionary) -> Dictionary: return _cmp(p)), pr, "assigned") or sv.d["goalsS"] != pr["sg"] or not Riferimenti.conferma(sv.d["alerts"], pr, "alerts1"):
 			male.append(q + "goalsAssign: " + str(sv.squad.filter(func(p: Dictionary) -> bool: return p.get("goal") != null).map(func(p: Dictionary) -> Array: return [p["full"], p["goal"]])).left(400) + " / " + str(sv.d["alerts"][0]["txt"] if not sv.d["alerts"].is_empty() else "").left(200))
 		# gli stessi aggiustamenti della PWA: chi ha l'obiettivo e fa sorteggiare «raggiunto» lo raggiunge (si ricava dagli esiti attesi)
 		for j in sv.squad.size():
@@ -83,14 +83,14 @@ func test_progressione_club() -> void:
 		sv.d["alerts"] = []
 		sv.d["alN"] = 0
 		ProgressioneClub.goals_end(sv)
-		if not Riferimenti.uguali(sv.squad.map(func(p: Dictionary) -> Dictionary: return _cmp(p)), pr["ended"]) or sv.cash != pr["cash"] or not Riferimenti.uguali(sv.mor, pr["mor"]) or not Riferimenti.uguali(sv.d["alerts"], pr["alerts2"]):
+		if not Riferimenti.conferma(sv.squad.map(func(p: Dictionary) -> Dictionary: return _cmp(p)), pr, "ended") or sv.cash != pr["cash"] or not Riferimenti.conferma(sv.mor, pr, "mor") or not Riferimenti.conferma(sv.d["alerts"], pr, "alerts2"):
 			male.append(q + "goalsEnd")
-		if not Riferimenti.uguali(oks, pr["oks"]) and false:
+		if not Riferimenti.conferma(oks, pr, "oks") and false:
 			male.append(q + "goalOk")
 		var cmps: Array = sv.squad.slice(0, 6).map(func(p: Dictionary) -> Variant:
 			var t: Variant = ProgressioneClub.cmp_target(sv, p)
 			return t["full"] if t != null else null)
-		if not Riferimenti.uguali(cmps, pr["cmps"]):
+		if not Riferimenti.conferma(cmps, pr, "cmps"):
 			male.append(q + "cmpTarget")
 		sv.d["news"] = []
 		sv.d["alerts"] = []
@@ -98,6 +98,6 @@ func test_progressione_club() -> void:
 		ProgressioneClub.prog_season_start(sv)
 		var st: Dictionary = pr["sst"]
 		var goals: Array = sv.squad.map(func(p: Dictionary) -> Variant: return p.get("goal"))
-		if not Riferimenti.uguali(sv.d.get("duo"), st["duo"]) or not Riferimenti.uguali(goals, st["goals"]) or sv.d["goalsS"] != st["goalsS"] or not Riferimenti.uguali(sv.d["alerts"], st["alerts"]):
+		if not Riferimenti.conferma(sv.d.get("duo"), st, "duo") or not Riferimenti.conferma(goals, st, "goals") or sv.d["goalsS"] != st["goalsS"] or not Riferimenti.conferma(sv.d["alerts"], st, "alerts"):
 			male.append(q + "progSeasonStart")
 	ok("intesa, obiettivi personali e bersaglio dei confronti identici alla PWA su %d carriere" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))

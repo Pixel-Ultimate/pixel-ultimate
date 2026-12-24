@@ -54,7 +54,7 @@ func test_sprite() -> void:
 				s = pr.sprite_pozzanghera(c["W"], c["H"], c["seed"], c["muddy"])
 		per_tipo[c["tipo"]] = int(per_tipo.get(c["tipo"], 0)) + 1
 		var r: Array = [s["TW"], s["TH"], RegistratorePittore.fnv_byte((s["img"] as Image).get_data())]
-		if not Riferimenti.uguali(r, c["r"]):
+		if not Riferimenti.conferma(r, c, "r"):
 			male.append("%s %dx%d seme %d (%s): %s invece di %s" % [c["tipo"], c["W"], c["H"], c["seed"], str(c.get("o", c.get("mud", c.get("muddy", "")))), str(r), str(c["r"])])
 	ok("%d sprite del prato (%s) uguali alla PWA pixel per pixel" % [_ref()["sprite"].size(), ", ".join(per_tipo.keys())], male.is_empty(), "; ".join(male.slice(0, 3)))
 
@@ -64,9 +64,9 @@ func test_chiazze() -> void:
 	var pr: PratoDettagli = _prato({"grass": "#8ab66b", "dot": "#a8cb8d", "line": "#f6f8f2"}, RegistratorePittore.new(), CameraPartita.new())
 	for c in _ref()["chiazze"]:
 		var v: Dictionary = {"home": c["home"], "ev": c["ev"], "lv": 1}
-		if not Riferimenti.uguali(pr.chiazze_usura(v, float(c["w"])), c["usura"]):
+		if not Riferimenti.conferma(pr.chiazze_usura(v, float(c["w"])), c, "usura"):
 			male.append("chiazze di usura di «%s» (usura %s) diverse" % [str(c["home"]), str(c["w"])])
-		if not Riferimenti.uguali(pr.chiazze_terra(v), c["terra"]):
+		if not Riferimenti.conferma(pr.chiazze_terra(v), c, "terra"):
 			male.append("chiazze di terra di «%s» diverse" % str(c["home"]))
 	ok("%d elenchi di chiazze (usura e terra battuta) uguali alla PWA" % _ref()["chiazze"].size(), male.is_empty(), "; ".join(male.slice(0, 3)))
 

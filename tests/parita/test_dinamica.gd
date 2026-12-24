@@ -42,7 +42,7 @@ func _diff(mio: Dictionary, rif: Dictionary) -> String:
 						mv = "" if mv == null else mv
 					if not Riferimenti.uguali(mv, rv):
 						return "giocatore %d (%s) %s: %s invece di %s" % [j, rif["sq"][j]["full"], c, str(mv).left(200), str(rv).left(200)]
-		elif not Riferimenti.uguali(mio.get(k), rif[k]):
+		elif not Riferimenti.conferma(mio.get(k), rif, k):
 			return "%s: %s invece di %s" % [k, str(mio.get(k)).left(200), str(rif[k]).left(200)]
 	return ""
 
@@ -59,7 +59,7 @@ func test_giocatori_generati() -> void:
 		if not Riferimenti.uguali(o, rif):
 			var dif: Array = []
 			for k in rif:
-				if not Riferimenti.uguali(o.get(k), rif[k]):
+				if not Riferimenti.conferma(o.get(k), rif, k):
 					dif.append("%s: %s / %s" % [k, str(o.get(k)).left(40), str(rif[k]).left(40)])
 			male.append("genPlayer %s (%s)" % [g["sd"], "; ".join(dif)])
 	ok("giocatori inventati identici alla PWA su %d casi" % r["gen"].size(), male.is_empty(), "; ".join(male.slice(0, 4)))
@@ -162,7 +162,7 @@ func test_dinamica() -> void:
 				"domBoost":
 					var mem: Dictionary = sv.d["mem"]
 					var v: Array = [mem["A"][0], mem["B"][0]].map(func(x: String) -> float: return Dinamica.dom_boost(sv, x))
-					if not Riferimenti.uguali(v, op["v"]) or Dinamica.eu_plus(sv) != op["eu"]:
+					if not Riferimenti.conferma(v, op, "v") or Dinamica.eu_plus(sv) != op["eu"]:
 						male.append(w)
 					continue
 				"evt":
@@ -173,13 +173,13 @@ func test_dinamica() -> void:
 						male.append(w + id + " ok")
 					ctx.rng = Rng.new(int(op["seedMk"]))
 					var a: Variant = Dinamica.evt_mk(sv, ctx, id)
-					if not Riferimenti.uguali(a, op["a"]):
+					if not Riferimenti.conferma(a, op, "a"):
 						male.append(w + id + " dati")
 						continue
 					if a != null:
 						var t: Array = Dinamica.evt_testo(sv, id, a)
 						var opz: Array = Dinamica.evt_opzioni(sv, id, a).map(func(x: Dictionary) -> Array: return [x["t"], x["ok"]])
-						if not Riferimenti.uguali(t, op["t"]) or not Riferimenti.uguali(opz, op["o"]):
+						if not Riferimenti.conferma(t, op, "t") or not Riferimenti.conferma(opz, op, "o"):
 							male.append(w + id + " testi o scelte")
 						for ap in op["applied"]:
 							ctx.rng = Rng.new(int(ap["seed"]))
@@ -197,7 +197,7 @@ func test_dinamica() -> void:
 						sv.d["evtGap"] = 0
 					roll_k += 1
 					Dinamica.roll_event(sv, ctx, op["force"])
-					if not Riferimenti.uguali(sv.d.get("evt"), op["evt"]) or not Riferimenti.uguali(sv.d.get("evtGap"), op["gap"]) or not Riferimenti.uguali(sv.d.get("evtLast"), op["last"]):
+					if not Riferimenti.conferma(sv.d.get("evt"), op, "evt") or not Riferimenti.conferma(sv.d.get("evtGap"), op, "gap") or not Riferimenti.conferma(sv.d.get("evtLast"), op, "last"):
 						male.append(w + "esito")
 					continue
 				"dynAfter":

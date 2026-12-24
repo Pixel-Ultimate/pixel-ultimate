@@ -96,17 +96,17 @@ func test_stagione_usa() -> void:
 						d = w + d
 						break
 				"fine":
-					d = Riferimenti.prima_differenza(sv.d.get("usAlb"), passo["usAlb"], [], "/usAlb")
+					d = Riferimenti.differenza(sv.d.get("usAlb"), passo, "usAlb", [], "/usAlb")
 					if d == "":
-						d = Riferimenti.prima_differenza(sv.d["hist"][0], passo["hist0"], [], "/hist0")
+						d = Riferimenti.differenza(sv.d["hist"][0], passo, "hist0", [], "/hist0")
 					if d == "":
-						d = Riferimenti.prima_differenza(sv.d.get("troph"), passo["troph"], [], "/troph")
+						d = Riferimenti.differenza(sv.d.get("troph"), passo, "troph", [], "/troph")
 					if d == "":
 						var us: Dictionary = (sv.d["us"] as Dictionary).duplicate()
 						us["xp"] = null
 						d = Riferimenti.prima_differenza(_elo_arrotondato(us), _elo_arrotondato(passo["us"]), [], "/us")
 					if d == "":
-						d = Riferimenti.prima_differenza(sv.d.get("lastRk"), passo["lastRk"], [], "/lastRk")
+						d = Riferimenti.differenza(sv.d.get("lastRk"), passo, "lastRk", [], "/lastRk")
 					if d != "":
 						d = w + "fine stagione " + d
 						break
@@ -116,15 +116,15 @@ func test_stagione_usa() -> void:
 					if ok_n != passo["ok"]:
 						d = w + "newSeason ha risposto %s" % str(ok_n)
 						break
-					d = Riferimenti.prima_differenza(_riep(sv), passo["riep"], [], "/riep")
+					d = Riferimenti.differenza(_riep(sv), passo, "riep", [], "/riep")
 					if d == "":
 						d = Riferimenti.prima_differenza(_elo_arrotondato(_summ(sv)), _elo_arrotondato(passo["s"]))
 					if d == "":
-						d = Riferimenti.prima_differenza(sv.d["mem"], passo["mem"], [], "/mem")
+						d = Riferimenti.differenza(sv.d["mem"], passo, "mem", [], "/mem")
 					if d == "":
-						d = Riferimenti.prima_differenza(sv.d.get("obj"), passo["obj"], [], "/obj")
+						d = Riferimenti.differenza(sv.d.get("obj"), passo, "obj", [], "/obj")
 					if d == "":
-						d = Riferimenti.prima_differenza(sv.d.get("sp"), passo["sp"], [], "/sp")
+						d = Riferimenti.differenza(sv.d.get("sp"), passo, "sp", [], "/sp")
 					if d != "":
 						d = w + "stagione nuova " + d
 						break

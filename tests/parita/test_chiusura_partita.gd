@@ -46,14 +46,14 @@ func test_chiusura_partita_di_carriera() -> void:
 		ctx.rng = sim.rng   # nella PWA il caso e' uno solo (Math.random): crescita in partita e risultato pescano dalla stessa serie
 		var fin: Dictionary = PartitaCarriera.chiudi(sv, ctx, sim)
 		var mio: Dictionary = {"msg": fin["msg"], "grow": fin["grow"], "mny": fin["mny"], "hurt": fin["hurt"], "title": fin["title"]}
-		var d: String = Riferimenti.prima_differenza(mio, c["fin"], [], "/fin")
+		var d: String = Riferimenti.differenza(mio, c, "fin", [], "/fin")
 		if d == "":
 			var mia: Dictionary = sv.d.duplicate(true)
 			for club in mia["rost"]:
 				for o in mia["rost"][club]:
 					if o.get("trait") == "":
 						o["trait"] = null   # nessun tratto: la PWA scrive null, Godot il testo vuoto
-			d = Riferimenti.prima_differenza(mia, c["dump"], IGNORA)
+			d = Riferimenti.differenza(mia, c, "dump", IGNORA)
 		if d == "":
 			var rif_sq: Array = c["dump"]["squad"]
 			for j in rif_sq.size():
@@ -78,7 +78,7 @@ func test_chiusura_partita_di_carriera() -> void:
 				if d != "":
 					break
 		if d == "":
-			d = Riferimenti.prima_differenza(sim.rng.prossimo(), c["next"], [], "/caso")
+			d = Riferimenti.differenza(sim.rng.prossimo(), c, "next", [], "/caso")
 		if d != "":
 			male.append(q + d)
 		sim.chiudi()

@@ -26,16 +26,16 @@ func test_statistiche() -> void:
 			Statistiche.ls_match(sv, ctx, pr["team"], int(pr["g2"]))
 		var d: Dictionary = pr["dopo"]
 		for j in sv.squad.size():
-			if not Riferimenti.uguali(sv.squad[j].get("car"), d["sq"][j]["car"]) or not Riferimenti.uguali(sv.squad[j].get("lm"), d["sq"][j]["lm"]):
+			if not Riferimenti.conferma(sv.squad[j].get("car"), d["sq"][j], "car") or not Riferimenti.conferma(sv.squad[j].get("lm"), d["sq"][j], "lm"):
 				male.append(q + "giocatore %d" % j)
 				break
-		if pr["op"] != "sim" and not Riferimenti.uguali(sv.d["rost"][pr["team"]], d["rost"]):
+		if pr["op"] != "sim" and not Riferimenti.conferma(sv.d["rost"][pr["team"]], d, "rost"):
 			male.append(q + "avversari")
 	var fin: Dictionary = r["fin"]
-	if not Riferimenti.uguali(Statistiche.ls_all(sv, "A"), fin["before"]):
+	if not Riferimenti.conferma(Statistiche.ls_all(sv, "A"), fin, "before"):
 		male.append("lsAll prima")
 	Statistiche.ls_season_start(sv)
-	if not Riferimenti.uguali(Statistiche.ls_all(sv, "A"), fin["after"]) or Statistiche.ls_live(sv) != fin["live"] or not Riferimenti.uguali(sv.d["rost"], fin["rost"]) or sv.d["lsOn"] != fin["lsOn"]:
+	if not Riferimenti.conferma(Statistiche.ls_all(sv, "A"), fin, "after") or Statistiche.ls_live(sv) != fin["live"] or not Riferimenti.conferma(sv.d["rost"], fin, "rost") or sv.d["lsOn"] != fin["lsOn"]:
 		male.append("lsSeasonStart")
 	sv.d["season"] = 3
 	if Statistiche.ls_live(sv) != fin["live2"]:
@@ -43,6 +43,6 @@ func test_statistiche() -> void:
 	var punti: Array = []
 	for j in 5:
 		punti.append(Statistiche.season_score(sv.squad[j].get("car")))
-	if not Riferimenti.uguali(punti, fin["score"]):
+	if not Riferimenti.conferma(punti, fin, "score"):
 		male.append("seasonScore")
 	ok("statistiche individuali identiche alla PWA su %d partite simulate" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 6)))

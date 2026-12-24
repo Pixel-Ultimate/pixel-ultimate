@@ -117,7 +117,7 @@ func _gioca(r: Dictionary) -> Dictionary:
 		st["titolo"] = prossimo is Dictionary and Js.vero(prossimo.get("tit"))
 		st["c1"] = sv.cash
 		stagioni.append(st)
-		var d: String = Riferimenti.prima_differenza(st, attese[s], [], "/stagione%d" % (s + 1))
+		var d: String = Riferimenti.differenza(st, attese, s, [], "/stagione%d" % (s + 1))
 		if d != "":
 			fermo = d
 			break

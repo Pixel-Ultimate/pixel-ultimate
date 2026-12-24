@@ -35,9 +35,9 @@ func _diff(mio: Dictionary, rif: Dictionary) -> String:
 				return "rosa di %d invece di %d" % [mio["sq"].size(), rif["sq"].size()]
 			for j in rif["sq"].size():
 				for c in rif["sq"][j]:
-					if not Riferimenti.uguali(mio["sq"][j].get(c), rif["sq"][j][c]):
+					if not Riferimenti.conferma(mio["sq"][j].get(c), rif["sq"][j], c):
 						return "giocatore %d (%s) %s: %s invece di %s" % [j, rif["sq"][j]["full"], c, str(mio["sq"][j].get(c)).left(300), str(rif["sq"][j][c]).left(300)]
-		elif not Riferimenti.uguali(mio.get(k), rif[k]):
+		elif not Riferimenti.conferma(mio.get(k), rif, k):
 			return "%s: %s invece di %s" % [k, str(mio.get(k)).left(160), str(rif[k]).left(160)]
 	return ""
 
@@ -80,7 +80,7 @@ func test_vita_giocatori() -> void:
 		var ai: Array = sv.squad.slice(0, 6).map(func(p: Dictionary) -> float: return VitaGiocatori.ai_ret_score(p, 70.0, true))
 		var ain: Array = sv.squad.slice(0, 6).map(func(p: Dictionary) -> float: return VitaGiocatori.ai_ret_score(p, 70.0, false))
 		var ra: Array = sv.squad.map(func(p: Dictionary) -> Variant: return p.get("ra"))
-		if not Riferimenti.uguali(sc, o["sc"]) or not Riferimenti.uguali(ai, o["ai"]) or not Riferimenti.uguali(ain, o["aiN"]) or not Riferimenti.uguali(ra, o["ra"]):
+		if not Riferimenti.conferma(sc, o, "sc") or not Riferimenti.conferma(ai, o, "ai") or not Riferimenti.conferma(ain, o, "aiN") or not Riferimenti.conferma(ra, o, "ra"):
 			male.append(q + "punteggi di ritiro")
 		var n: int = 0
 		for op in pr["ops"]:
@@ -94,17 +94,17 @@ func test_vita_giocatori() -> void:
 				"persuade":
 					sv.cash = int(op["cash0"])
 					var res: Dictionary = VitaGiocatori.ret_persuade(sv, ctx, sv.squad[int(op["id"])])
-					if not Riferimenti.uguali(res, op["r"]):
+					if not Riferimenti.conferma(res, op, "r"):
 						male.append(w + "esito")
 				"leagueRet":
 					sv.cash = int(op["cash"])
 					VitaGiocatori.league_ret_announce(sv, ctx)
-					if not Riferimenti.uguali(sv.d["news"], op["news"]):
+					if not Riferimenti.conferma(sv.d["news"], op, "news"):
 						male.append(w + "notizie")
 					var cnt: Array = []
 					for t in sv.d["rost"]:
 						cnt.append([t, sv.d["rost"][t].filter(func(x: Dictionary) -> bool: return x.get("ret") != null and x["ret"] != 0 and x["ret"] != false).size()])
-					if not Riferimenti.uguali(cnt, op["n"]):
+					if not Riferimenti.conferma(cnt, op, "n"):
 						male.append(w + "annunci degli altri")
 					continue
 				"healed":

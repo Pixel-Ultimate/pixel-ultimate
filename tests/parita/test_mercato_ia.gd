@@ -46,7 +46,7 @@ func test_mercato_ia() -> void:
 			for p in sv.squad:
 				for k in Overall.KEYS:
 					p["s"][k] = mini(99, int(p["s"][k]) + int(e["boost"]))
-		if not Riferimenti.uguali(Forza.squad_power(sv), e["squadPow"]):
+		if not Riferimenti.conferma(Forza.squad_power(sv), e, "squadPow"):
 			male.append(q + "potenza della tua squadra")
 		ctx.rng = Rng.new(int(pr["sdE"]))
 		CampionatoIA.evolve_league(sv, ctx)
@@ -56,15 +56,15 @@ func test_mercato_ia() -> void:
 		ctx.rng = Rng.new(int(pr["sdM"]))
 		var done: Array = MercatoIA.ai_market(sv, ctx)
 		var rid: Array = done.map(func(m: Dictionary) -> Array: return [m["k"], m["o"]["full"], m["x"]["full"] if m.get("x") != null else null, m.get("a"), m["b"], m["fee"], m["ov"], m.get("fc"), m["g"]])
-		if not Riferimenti.uguali(rid, pr["rid"]):
+		if not Riferimenti.conferma(rid, pr, "rid"):
 			male.append(q + "operazioni: %d invece di %d" % [rid.size(), pr["rid"].size()])
 		MercatoIA.ai_market_news(sv, done)
 		var riep: Dictionary = _riep(sv)
 		for n in pr["riep"]:
-			if not Riferimenti.uguali(riep.get(n), pr["riep"][n]):
+			if not Riferimenti.conferma(riep.get(n), pr["riep"], n):
 				male.append(q + "rosa di " + n)
 				break
 		var fa: Array = sv.d.get("fa", []).map(func(o: Dictionary) -> Array: return [o["full"], o["age"], o.get("faS"), o.get("faC")])
-		if not Riferimenti.uguali(fa, pr["fa"]) or not Riferimenti.uguali(sv.d["news"], pr["news"]) or not Riferimenti.uguali(sv.d["alerts"], pr["alerts"]) or not Riferimenti.uguali(sv.d.get("abroad", []), pr["abroad"]):
+		if not Riferimenti.conferma(fa, pr, "fa") or not Riferimenti.conferma(sv.d["news"], pr, "news") or not Riferimenti.conferma(sv.d["alerts"], pr, "alerts") or not Riferimenti.conferma(sv.d.get("abroad", []), pr, "abroad"):
 			male.append(q + "svincolati, notizie o avvisi")
 	ok("mercato d'estate tra le squadre del computer identico alla PWA su %d estati" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))

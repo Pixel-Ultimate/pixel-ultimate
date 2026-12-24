@@ -54,20 +54,20 @@ func test_obiettivi() -> void:
 		if Obiettivi.obj_exp(sv, c["names"], c["cat"], c["pow"]) != pr["exp"]:
 			male.append(q + "objExp")
 		for t in pr["targets"]:
-			if not Riferimenti.uguali(Obiettivi.obj_targets(int(t["e"]), n, c["safe"]), t["t"]):
+			if not Riferimenti.conferma(Obiettivi.obj_targets(int(t["e"]), n, c["safe"]), t, "t"):
 				male.append(q + "objTargets %d" % t["e"])
 		var cx: Dictionary = pr["ctx"]
 		var low: Array = [1, n - 2, n - 1, n].map(func(t: int) -> String: return c["low"].call(t))
 		if n != cx["n"] or c["up"] != cx["up"] or c["safe"] != cx["safe"] or c["title"] != cx["title"] or c["upTxt"] != cx["upTxt"] or c["eu"] != cx["eu"] or low != cx["low"]:
 			male.append(q + "objCtx")
 		for f in pr["fors"]:
-			if not Riferimenti.uguali(Obiettivi.obj_for(sv, ctx, f["k"], int(f["e"])), f["o"]):
+			if not Riferimenti.conferma(Obiettivi.obj_for(sv, ctx, f["k"], int(f["e"])), f, "o"):
 				male.append(q + "objFor %s %d" % [f["k"], f["e"]])
 		for l in pr["last"]:
 			if Obiettivi.obj_last(sv, int(l["e"]), n) != l["v"]:
 				male.append(q + "objLast %d" % l["e"])
 		Obiettivi.set_objective(sv, ctx)
-		if not Riferimenti.uguali(sv.d["obj"], pr["obj"]) or not Riferimenti.uguali(sv.d["sp"], pr["sp"]):
+		if not Riferimenti.conferma(sv.d["obj"], pr, "obj") or not Riferimenti.conferma(sv.d["sp"], pr, "sp"):
 			male.append(q + "setObjective")
 		for m in pr["mets"]:
 			if Obiettivi.obj_met(sv, int(m["rank"]), m["x"]) != m["v"]:
@@ -76,21 +76,21 @@ func test_obiettivi() -> void:
 		var bonus: Array = off.map(func(d: Dictionary) -> String: return Sponsor.sp_bonus_txt(d["obj"]))
 		var rank: Array = [[1, 16], [15, 16], [14, 16], [7, 16]].map(func(x: Array) -> String: return Sponsor.sp_rank_txt(x[0], x[1]))
 		var lc: Array = ["Primo posto", "Éclat", ""].map(func(x: String) -> String: return Sponsor.lc1(x))
-		if not Riferimenti.uguali(bonus, pr["txt"]["bonus"]) or not Riferimenti.uguali(rank, pr["txt"]["rank"]) or not Riferimenti.uguali(lc, pr["txt"]["lc"]):
+		if not Riferimenti.conferma(bonus, pr["txt"], "bonus") or not Riferimenti.conferma(rank, pr["txt"], "rank") or not Riferimenti.conferma(lc, pr["txt"], "lc"):
 			male.append(q + "testi")
 		var pay: Array = [[true, false], [true, true], [false, true], [false, false]].map(func(x: Array) -> int: return Sponsor.sp_payout(sv, x[0], x[1]))
-		if not Riferimenti.uguali(pay, pr["pay"]):
+		if not Riferimenti.conferma(pay, pr, "pay"):
 			male.append(q + "spPayout")
 		var choose: String = Sponsor.sp_choose(sv, pr["i"] % 3)
 		var af: Dictionary = pr["after"]
-		if choose != af["choose"] or not Riferimenti.uguali(sv.d["sp"], af["sp"]) or not Riferimenti.uguali(sv.d["obj"], af["obj"]) or not Riferimenti.uguali(sv.d["news"], af["news"]):
+		if choose != af["choose"] or not Riferimenti.conferma(sv.d["sp"], af, "sp") or not Riferimenti.conferma(sv.d["obj"], af, "obj") or not Riferimenti.conferma(sv.d["news"], af, "news"):
 			male.append(q + "spChoose")
 		var pay2: Array = [[true, false], [true, true], [false, true], [false, false]].map(func(x: Array) -> int: return Sponsor.sp_payout(sv, x[0], x[1]))
-		if not Riferimenti.uguali(pay2, pr["pay2"]):
+		if not Riferimenti.conferma(pay2, pr, "pay2"):
 			male.append(q + "dopo la scelta")
 		sv.d.erase("sp")
 		Sponsor.sp_default(sv, ctx)
-		if not Riferimenti.uguali(sv.d["sp"], pr["def"]):
+		if not Riferimenti.conferma(sv.d["sp"], pr, "def"):
 			male.append(q + "spDefault")
 		var ob: Dictionary = (sv.d["obj"] as Dictionary).duplicate(true)
 		ob["rel"] = 1
@@ -99,8 +99,8 @@ func test_obiettivi() -> void:
 		sv.d["obj"] = ob
 		sv.d.erase("sp")
 		Sponsor.sp_offer(sv, ctx)
-		if not Riferimenti.uguali(sv.d["sp"], pr["rel"]):
+		if not Riferimenti.conferma(sv.d["sp"], pr, "rel"):
 			male.append(q + "subentro")
-		if not Riferimenti.uguali(Sponsor.sp_base(sv, ctx), pr["spBase"]) or absf(EconomiaPartita.eco_k(sv, ctx) - float(pr["ecoK"])) > 1e-12:   # pow di V8 e di Godot possono differire sull'ultima cifra
+		if not Riferimenti.conferma(Sponsor.sp_base(sv, ctx), pr, "spBase") or absf(EconomiaPartita.eco_k(sv, ctx) - float(pr["ecoK"])) > 1e-12:   # pow di V8 e di Godot possono differire sull'ultima cifra
 			male.append(q + "spBase/ecoK")
 	ok("obiettivi e sponsor identici alla PWA su %d carriere (Serie A, B, C)" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 6)))

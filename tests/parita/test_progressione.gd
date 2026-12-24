@@ -22,12 +22,12 @@ func test_progressione() -> void:
 		var c: Dictionary = r["campi"][i]
 		if Progressione.pot_x(o) != c["potX"]:
 			male.append("potX[%d]" % i)
-		if not Riferimenti.uguali(Progressione.pot_range(o), c["potRange"]):
+		if not Riferimenti.conferma(Progressione.pot_range(o), c, "potRange"):
 			male.append("potRange[%d]" % i)
 		var caps: Array = []
 		for k in Campo.KEYS:
 			caps.append(Progressione.cap_x(o, k))
-		if not Riferimenti.uguali(caps, c["cap"]):
+		if not Riferimenti.conferma(caps, c, "cap"):
 			male.append("capX[%d]" % i)
 		if o.has("spec") and (Progressione.spec_room(o) != c["specRoom"] or Progressione.spec_bonus(o, ["lan", "sca", "pre"]) != c["specBonus"]):
 			male.append("specializzazione[%d]" % i)
@@ -42,19 +42,19 @@ func test_progressione() -> void:
 	ok("margine per eta', moltiplicatore di eta' e costo dei livelli identici", male.is_empty(), "; ".join(male))
 	var m: Dictionary = r["m"]
 	var parts: Dictionary = Progressione.xp_parts(m)
-	ok("punti esperienza identici (xpParts e xpTotal)", Riferimenti.uguali(parts, r["parti"]) and Progressione.xp_total(m) == r["tot"])
+	ok("punti esperienza identici (xpParts e xpTotal)", Riferimenti.conferma(parts, r, "parti") and Progressione.xp_total(m) == r["tot"])
 	male.clear()
 	for c in r["crescite"]:
 		var x: Dictionary = _scheda(r["rosa"][int(c["i"])])
 		var cambi: Array = Progressione.grow_by(Rng.new(int(c["seme"])), x, Progressione.xp_parts(m), 1.0 if int(c["i"]) % 3 == 0 else 0.8)
-		if not Riferimenti.uguali(cambi, c["cambi"]) or not Riferimenti.uguali(x["s"], c["dopo"]):
+		if not Riferimenti.conferma(cambi, c, "cambi") or not Riferimenti.conferma(x["s"], c, "dopo"):
 			male.append("crescita[%d]" % c["i"])
 	ok("crescita a esperienza con lo stesso seme identica (%d giocatori)" % r["crescite"].size(), male.is_empty(), "; ".join(male))
 	male.clear()
 	for c in r["simp"]:
 		var x2: Dictionary = _scheda(r["rosa"][int(c["i"])])
 		var p: Dictionary = Progressione.sim_parts(Rng.new(int(c["seme"])), x2, null if int(c["i"]) % 2 == 1 else 0.5)
-		if not Riferimenti.uguali(p, c["parti"]):
+		if not Riferimenti.conferma(p, c, "parti"):
 			male.append("simParts[%d]" % c["i"])
 	ok("esperienza delle partite simulate identica", male.is_empty(), "; ".join(male))
 	male.clear()

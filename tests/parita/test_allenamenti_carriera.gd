@@ -46,18 +46,18 @@ func test_allenamenti() -> void:
 		var q: String = "prova %d " % i
 		var o: Dictionary = pr["out"]
 		var ok_list: Array = sv.squad.filter(func(p: Dictionary) -> bool: return int(p.get("inj", 0)) == 0)
-		if not Riferimenti.uguali(AllenamentiCarriera.tr_int(sv)["g"], o["tInt"]) or AllenamentiCarriera.train_open(sv) != o["open"] or AllenamentiCarriera.train_wait(sv) != o["wait"]:
+		if not Riferimenti.conferma(AllenamentiCarriera.tr_int(sv)["g"], o, "tInt") or AllenamentiCarriera.train_open(sv) != o["open"] or AllenamentiCarriera.train_wait(sv) != o["wait"]:
 			male.append(q + "intensita'/sessione")
 		for j in AllenamentiCarriera.TR_OPTS.size():
 			var c: Dictionary = AllenamentiCarriera.TR_OPTS[j]
 			var f: Array = [AllenamentiCarriera.train_forecast(sv, ctx, sv.squad, c, false), AllenamentiCarriera.train_forecast(sv, ctx, ok_list, c, true)]
-			if not Riferimenti.uguali(f, o["forecast"][j]):
+			if not Riferimenti.conferma(f, o["forecast"], j):
 				male.append(q + "anteprima " + c["id"])
 		if AllenamentiCarriera.prog_team_pick(sv, ctx)["id"] != o["teamPick"]:
 			male.append(q + "progTeamPick")
 		for chiave in [["single", 3], ["single5", 5]]:
 			var sg: Array = AllenamentiCarriera.prog_single_pick(sv, ctx, chiave[1]).map(func(x: Array) -> Array: return [x[0], x[1]["id"]])
-			if not Riferimenti.uguali(sg, o[chiave[0]]):
+			if not Riferimenti.conferma(sg, o, chiave[0]):
 				male.append(q + chiave[0])
 		ctx.rng = Rng.new(4000 + i)
 		for a in pr["apply"]:
@@ -75,11 +75,11 @@ func test_allenamenti() -> void:
 		for j in sv.squad.size():
 			var p3: Dictionary = sv.squad[j]
 			var st: Dictionary = au["after"][j]
-			if not Riferimenti.uguali(p3["s"], st["s"]) or not Riferimenti.uguali(p3["cond"], st["cond"]) or int(p3.get("inj", 0)) != st["inj"] or bool(p3.get("tr", false)) != st["tr"]:
+			if not Riferimenti.conferma(p3["s"], st, "s") or not Riferimenti.conferma(p3["cond"], st, "cond") or int(p3.get("inj", 0)) != st["inj"] or bool(p3.get("tr", false)) != st["tr"]:
 				male.append(q + "stato giocatore %d dopo autoTrain" % j)
 				break
-		if not Riferimenti.uguali(sv.chem, au["chem"]) or not Riferimenti.uguali(sv.mor, au["mor"]) or bool(sv.d.get("tTeam", false)) != au["tTeam"] or not Riferimenti.uguali(sv.d["alerts"], au["alerts"]) or not Riferimenti.uguali(sv.d["news"], au["news"]):
+		if not Riferimenti.conferma(sv.chem, au, "chem") or not Riferimenti.conferma(sv.mor, au, "mor") or bool(sv.d.get("tTeam", false)) != au["tTeam"] or not Riferimenti.conferma(sv.d["alerts"], au, "alerts") or not Riferimenti.conferma(sv.d["news"], au, "news"):
 			male.append(q + "stato dopo autoTrain")
-		if not Riferimenti.uguali(sv.d["lineO"], au["lineO"]) or not Riferimenti.uguali(sv.d["lineD"], au["lineD"]):
+		if not Riferimenti.conferma(sv.d["lineO"], au, "lineO") or not Riferimenti.conferma(sv.d["lineD"], au, "lineD"):
 			male.append(q + "linee dopo autoTrain")
 	ok("allenamenti di carriera identici alla PWA su %d carriere" % r["prove"].size(), male.is_empty(), "; ".join(male.slice(0, 5)))

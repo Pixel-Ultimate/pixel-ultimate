@@ -11,7 +11,7 @@
    Aree:  radice  sempre (tools/controlli-radice.js)
           strumenti  se cambiano tools/prepara-export.js, android-sdk.js o export_presets.cfg: tools/test-strumenti.js
           pwa     se cambia qualcosa in legacy-pwa/: la sua verifica (npm test; con --rapido npm run test:rapido)
-         --solo=godot,radice   esegue soltanto quelle aree (nomi: radice, strumenti, parita, pwa, godot), senza guardare i file cambiati: lo usa la CI
+         --solo=godot,radice   esegue soltanto quelle aree (nomi: radice, strumenti, pwa, godot), senza guardare i file cambiati: lo usa la CI
           godot   se cambia il progetto Godot: controlli statici (tools/controlli.js), importazione e test (tests/esegui.gd) con le sole aree toccate
                   (tests/aree.json). Il programma e' quello di tools/godot-scarica.js (o GODOT_BIN, o «godot» nel PATH se e' la versione di .godot-version) */
 const {spawnSync,execFileSync}=require('child_process'),fs=require('fs'),path=require('path');
@@ -25,8 +25,7 @@ const refI=args.indexOf('--ref'),REF=refI>=0&&args[refI+1]?args[refI+1]:'origin/
 const baseI=args.indexOf('--base'),base=baseI>=0?args[baseI+1]:null;
 const git=(...a)=>execFileSync('git',a,{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','pipe']});
 const SCOPO_STRUMENTI=/^(tools\/(prepara-export|build-info|note-distribuzione|test-strumenti|android-sdk|esito-godot|play-carica)\.js|export_presets\.cfg)$/;
-const SCOPO_PARITA=/^(legacy-pwa\/(src\/|package(?:-lock)?\.json$|tools\/build\.js$)|tools\/parita\/|tests\/riferimenti(?:\/|\.gd$))/;
-const SCOPO_GODOT=/^(project\.godot|export_presets\.cfg|\.godot-version|nucleo|motore|dominio|dati|servizi|grafica|interfaccia|app|assets|tests)(\/|$)|^tools\/(controlli|godot-scarica|prepara-export|test)\.js$|^tools\/parita\//;
+const SCOPO_GODOT=/^(project\.godot|export_presets\.cfg|\.godot-version|nucleo|motore|dominio|dati|servizi|grafica|interfaccia|app|assets|tests)(\/|$)|^tools\/(controlli|godot-scarica|prepara-export|test)\.js$/;
 const SCOPO_WORKFLOW=/^\.github\/workflows\//;
 
 const WORKFLOW_VERIFICA='.github/workflows/verifica.yml';
@@ -72,7 +71,6 @@ const tocca=re=>cambiati===null||cambiati.some(f=>re.test(f));
 if(flag('--piano')){
   console.log(JSON.stringify({
     godot:pianoModificato||tocca(SCOPO_GODOT),
-    parita:tocca(SCOPO_PARITA),
     pwa:pwaInCi??tocca(SCOPO_PWA),
     piano:tocca(SCOPO_SELEZIONE)||tocca(/^tools\/test-piano-ci\.js$/),
     strumenti:tocca(SCOPO_STRUMENTI),
@@ -108,15 +106,6 @@ else salta('Radice',NON_RICHIESTA);
 if(!richiesta('strumenti'))salta('Strumenti',NON_RICHIESTA);
 else if(tocca(SCOPO_STRUMENTI))esegui('Strumenti',cambiati===null?motivoTutto||'tutto':'cambiati strumenti o preset',process.execPath,['tools/test-strumenti.js'],ROOT);
 else salta('Strumenti','nessuno strumento o preset e\' cambiato');
-
-// riferimenti di parita': i file salvati devono essere quelli che la PWA produce oggi (tools/parita/genera.js --verifica)
-if(!richiesta('parita'))salta('Parità',NON_RICHIESTA);
-else if(tocca(SCOPO_PARITA)){
-  // generatori che girano solo con Node (la PWA nel contesto di Node, senza browser); quelli con il browser (genera-rose.js, tools/dati/esporta-dati-pwa.js) si lanciano a mano: servono Playwright e Chromium
-  const motivoP=cambiati===null?motivoTutto||'tutto':'cambiati PWA, generatore o riferimenti';
-  for(const g of ['genera.js','genera-schemi-dati.js','genera-motore.js','genera-suite.js','genera-comandi.js','genera-grafica.js'])esegui('Parità ('+g+')',motivoP,process.execPath,['tools/parita/'+g,'--verifica'],ROOT);
-}
-else salta('Parità','né la PWA né i riferimenti sono cambiati');
 
 // PWA
 if(!richiesta('pwa'))salta('PWA (legacy-pwa/)',NON_RICHIESTA);

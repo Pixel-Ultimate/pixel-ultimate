@@ -64,8 +64,8 @@ func test_conferenza_e_consigli_come_nella_pwa() -> void:
 				male.append("%s, passo %d: %s" % [c["nome"], n, d])
 				break
 	ok("conferenza stampa e consigli identici alla PWA (%d situazioni, %d con conferenza)" % [passi, aperte], male.is_empty() and aperte > 0 and aperte < passi, "; ".join(male.slice(0, 5)))
-	uguale("i testi dei fumetti", "", Riferimenti.prima_differenza(Consigli.TIPS, r["tips"]))
-	uguale("le lezioni di «Scopri di più»", "", Riferimenti.prima_differenza(Consigli.TIP_LES, r["lezioni"]))
+	uguale("i testi dei fumetti", "", Riferimenti.differenza(Consigli.TIPS, r, "tips"))
+	uguale("le lezioni di «Scopri di più»", "", Riferimenti.differenza(Consigli.TIP_LES, r, "lezioni"))
 
 
 func test_fumetto_una_volta_sola() -> void:

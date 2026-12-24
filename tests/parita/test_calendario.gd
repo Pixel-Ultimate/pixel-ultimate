@@ -11,7 +11,7 @@ func test_round_robin() -> void:
 	var r: Dictionary = Riferimenti.carica("carriera_calendario")
 	var male: Array[String] = []
 	for c in r["giornate"]:
-		if not Riferimenti.uguali(Calendario.round_robin(int(c["n"])), c["giornate"]):
+		if not Riferimenti.conferma(Calendario.round_robin(int(c["n"])), c, "giornate"):
 			male.append("n=%d" % c["n"])
 	ok("roundRobin identico alla PWA per 2..24 squadre", male.is_empty(), ", ".join(male))
 	var coppie: Dictionary = {}
@@ -31,7 +31,7 @@ func test_tabelle_e_classifiche() -> void:
 		var t: Dictionary = Calendario.fresh_tab(nomi)
 		for p in c["partite"]:
 			Calendario.add_res(t, nomi[p[0]], nomi[p[1]], int(p[2]), int(p[3]))
-		if not Riferimenti.uguali(t, c["tab"]):
+		if not Riferimenti.conferma(t, c, "tab"):
 			male.append("tabella seme %d" % c["seme"])
 		if Calendario.ranking(t, nomi) != c["classifica"]:
 			male.append("classifica seme %d" % c["seme"])
