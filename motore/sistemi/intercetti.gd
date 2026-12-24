@@ -100,7 +100,37 @@ const MIN_TUFFO := 0.055
 
 
 func portata_scatto(q: GiocatoreSim) -> float:
-	return lane_r(q, false) + 0.40
+	return (lane_r(q, false) + 0.40) * (1.15 if s.ia_def.passo_perfetto(q) else 1.0)
+
+
+# La qualifica usa il comando originale, prima dell'assistenza e del bonus.
+# Valuta il punto di minima distanza relativa durante lo scatto, in secondi di simulazione.
+func anticipo_perfetto(f: Dictionary, q: GiocatoreSim, asse: Vector2, velocita: float, durata: float) -> bool:
+	var ritmo: float = s.eroi.velocita_disco(f)
+	var finestra := minf(durata, (f["T"] - f["t"]) / ritmo)
+	if finestra <= 0.0 or asse.length_squared() < 0.99:
+		return false
+	var origine := Vector2(q.x, q.y)
+	var minimo := INF
+	var momento := -1.0
+	var direzione_ok := false
+	for i in range(71):
+		var dt := finestra * i / 70.0
+		var tempo: float = minf(f["T"], f["t"] + dt * ritmo)
+		var fase := s.lanci.flight_s(f, tempo / f["T"])
+		if disc_z(f, fase) > ALTEZZA_ANTICIPO:
+			continue
+		var pt := s.lanci.flight_at(f, fase)
+		if not _oltre_lanciatore(f, pt, tempo):
+			continue
+		var delta := Vector2(pt["x"], pt["y"]) - origine
+		var posizione := (origine + asse * velocita * dt).clamp(Vector2(0.5, 0.5), Vector2(Campo.FIELD_L - 0.5, Campo.FIELD_W - 0.5))
+		var distanza := (origine + delta - posizione).length()
+		if distanza < minimo:
+			minimo = distanza
+			momento = dt
+			direzione_ok = delta.dot(asse) > 0.0 and absf(MathJs.atan2(asse.cross(delta), asse.dot(delta))) <= deg_to_rad(12.0)
+	return momento >= 0.10 - 0.00001 and momento <= 0.30 + 0.00001 and direzione_ok and minimo <= lane_r(q, false) + 0.40
 
 
 # Correzione unica alla pressione. Conserva una presa già in linea e ignora dischi irraggiungibili.

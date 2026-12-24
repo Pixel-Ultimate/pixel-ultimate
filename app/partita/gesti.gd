@@ -124,6 +124,11 @@ func giu(id: int, pos: Vector2, centro_leva: Variant = null) -> void:
 	if in_dif and not g.auto and not ses.sim.defman():
 		return
 	if in_dif and not g.auto:   # difesa manuale: il dito guida il difensore cerchiato
+		if g.opt.get("difesa_eventi", false) and centro_leva == null:
+			# Il campo seleziona soltanto, anche con la leva già premuta.
+			var punto := _world(pos)
+			ses.comando("prendi", [punto.x, punto.y])
+			return
 		if ddrag == null:
 			var origine: Vector2 = centro_leva if centro_leva != null else pos
 			ddrag = {"o": origine, "f": pos, "pid": id, "t0": float(g.tick), "mv": false}

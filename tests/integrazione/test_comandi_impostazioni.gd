@@ -51,10 +51,18 @@ func test_scheda_comandi() -> void:
 		var mano: Control = editor.find_child("posto_throw", true, false)
 		editor.sposta("sprint", mano.position + mano.size / 2)
 		ok("trascinare sopra un altro comando conserva il posto precedente", imp.ottieni("posizioni")["sprint"] == [0.25, 0.5])
+		editor.sposta("leva", editor.size * Vector2(0.5, 0.5))
+		editor.ridimensiona(20)
+		editor.sposta("cambio", editor.size * Vector2(0.75, 0.5))
+		editor._selezione = "cambio"
+		editor.ridimensiona(10)
 		var riletto: ServizioImpostazioni = ServizioImpostazioni.new()
 		riletto.percorso = imp.percorso
 		riletto.carica()
 		ok("e si rilegge dal file", PulsanteGioco.centro("sprint", Vector2(800, 400), 54.0, riletto.ottieni("posizioni")) == Vector2(200, 200), str(riletto.ottieni("posizioni")))
+		var layout := PulsanteGioco.comandi(Vector2(800, 400), 54, riletto.ottieni("posizioni"), {})
+		ok("leva salvata", layout["leva"].get_center().is_equal_approx(Vector2(400,200)) and is_equal_approx(layout["leva"].size.x, 100.8))
+		ok("cambio indipendente", layout["cambio"].get_center().is_equal_approx(Vector2(600,200)) and is_equal_approx(layout["cambio"].size.x, 61.6))
 		riletto.free()
 		(editor.find_child("ripristina", true, false) as Button).pressed.emit()
 		ok("«Ripristina» torna al posto predefinito", (imp.ottieni("posizioni") as Dictionary).is_empty())

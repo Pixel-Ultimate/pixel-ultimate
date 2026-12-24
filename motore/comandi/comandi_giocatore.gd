@@ -126,10 +126,26 @@ func prendi_vicino(wx: float, wy: float) -> bool:
 	if not in_defense() or s.ia_def.recupero_anticipo():
 		return false
 	var q: GiocatoreSim = near_mate(wx, wy, 0, NEAR_R)
+	var eventi: bool = g.opt.get("difesa_eventi", false)
+	if eventi:
+		# Se il tocco è più vicino a un avversario, scegli chi lo marca.
+		var raggio: float = NEAR_R if q == null else MathJs.hypot(q.x - wx, q.y - 1.4 - wy)
+		var avversario := near_mate(wx, wy, 1, raggio)
+		if avversario != null:
+			if avversario == g.holder and g.marker != null:
+				q = g.marker
+			else:
+				for difensore in t[0]:
+					if difensore.mark == avversario:
+						q = difensore
+						break
 	if q == null:
 		return false
-	g.ctrl = q
-	g.ctrl_by = true
+	if eventi:
+		s.ia_def.seleziona_torneo(q)
+	else:
+		g.ctrl = q
+		g.ctrl_by = true
 	s.ganci.emetti("sfx", ["ui"])
 	s.ganci.emetti("vibe", [8])
 	return true
