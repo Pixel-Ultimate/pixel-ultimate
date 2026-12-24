@@ -129,7 +129,7 @@ func anticipo_perfetto(f: Dictionary, q: GiocatoreSim, asse: Vector2, velocita: 
 		if distanza < minimo:
 			minimo = distanza
 			momento = dt
-			direzione_ok = delta.dot(asse) > 0.0 and absf(asse.angle_to(delta)) <= deg_to_rad(12.0)
+			direzione_ok = delta.dot(asse) > 0.0 and absf(MathJs.atan2(asse.cross(delta), asse.dot(delta))) <= deg_to_rad(12.0)
 	return momento >= 0.10 - 0.00001 and momento <= 0.30 + 0.00001 and direzione_ok and minimo <= lane_r(q, false) + 0.40
 
 
