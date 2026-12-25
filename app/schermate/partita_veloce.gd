@@ -290,11 +290,6 @@ func _prepara_schermata(titolo_pagina: String) -> void:
 	azioni.add_theme_constant_override("separation", 14)
 	corpo.add_child(azioni)
 	azioni.add_child(_gioca)
-	if titolo_pagina == "Partita veloce":
-		var wifi := TemaPixel.pulsante("1vs1 Wi-Fi", "sec")
-		wifi.custom_minimum_size.x = 168
-		azioni.add_child(wifi)
-		wifi.pressed.connect(_duello_wifi)
 	_imposta_divisione(divisione)
 
 
@@ -615,13 +610,3 @@ func _avvia_veloce(eventi: bool) -> void:
 		# La scena è già caricata quando Navigazione esegue il callback.
 		var script_partita: GDScript = load("res://app/partita/partita.gd") as GDScript
 		script_partita.configura_veloce(configurazione))
-
-
-func _duello_wifi() -> void:
-	if _gioca.disabled or has_node("DuelloWifi"):
-		return
-	var sala := preload("res://app/schermate/duello_wifi.gd").new()
-	sala.name = "DuelloWifi"
-	sala.rose = [_rosa_a.duplicate(true), _rosa_b.duplicate(true)]
-	sala.scelte = scelte.duplicate()
-	add_child(sala)

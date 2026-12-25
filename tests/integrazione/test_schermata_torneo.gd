@@ -16,6 +16,7 @@ func _prova(accesso: bool, caso: String) -> void:
 	for i in 4:
 		await albero.process_frame
 	ok(caso, (pagina.find_child("gioca", true, false) != null) == accesso)
+	ok("1vs1 riservato a Eventi autorizzati", (pagina.find_child("duello_wifi", true, false) != null) == accesso)
 	ok("nessun tabellone o scelta del formato", pagina.find_child("scelta_size_16", true, false) == null)
 	pagina.queue_free()
 	await albero.process_frame

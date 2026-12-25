@@ -41,6 +41,7 @@ func test_schermata_e_rose() -> void:
 	SchermataPartitaVeloce.scelte = {"div": "", "a": "", "b": "", "d": 0, "len": 7, "s": 1}
 	var sc: Control = (load("res://app/schermate/partita_veloce.tscn") as PackedScene).instantiate() as Control
 	albero.root.add_child(sc)
+	ok("nessun duello in Partita veloce", not _pulsanti(sc).has("1vs1 Wi-Fi"))
 	await _attendi_squadre(sc)
 	ok("si parte con Grem contro un'altra squadra italiana, e attacca l'avversaria", SchermataPartitaVeloce.scelte["a"] == "Grem" and SchermataPartitaVeloce.lega_di(SchermataPartitaVeloce.scelte["b"]) == "IT" and SchermataPartitaVeloce.scelte["s"] == 1, str(SchermataPartitaVeloce.scelte))
 	var squadra: Node = sc.find_child("scegli_a", true, false)
