@@ -230,3 +230,46 @@ func chiudi() -> void:
 	a_nuova_partita = Callable()
 	sim.chiudi()
 	sim = null
+
+
+## Prototipo locale. Il lato è assegnato dalla sessione, le coordinate sono metri di campo.
+func abilita_duello_locale() -> void:
+	var g := sim.g
+	g.opt = g.opt.duplicate()
+	g.opt.merge({"due_umani": true, "duello_locale": true, "difesa_torneo": true, "difesa_eventi": true, "def": 1}, true)
+	g.auto = false
+	g.cdir = null
+
+
+func _campo_duello(lato: int) -> bool:
+	var g := sim.g
+	return lato in [0, 1] and g.opt.get("due_umani", false) and g.mode == "play" and g.paused != true and not g.scheme_open and g.freeze <= 0 and g.walk == null and g.pull == null and g.goal_wait == null
+
+
+func lancio_duello(lato: int, punto: Vector2, alto: bool = false) -> bool:
+	var g := sim.g
+	var h: GiocatoreSim = g.holder
+	if not _campo_duello(lato) or g.poss != lato or h == null or h.t != lato or g.flight != null:
+		return false
+	if not punto.is_finite() or punto.x < 0 or punto.x > Campo.FIELD_L or punto.y < 0 or punto.y > Campo.FIELD_W or MathJs.hypot(punto.x - h.x, punto.y - h.y) < 3.5:
+		return false
+	var mira := sim.lanci.compute_aim(h, punto.x, punto.y, alto, true)
+	sim.lanci.do_throw(h, mira.x, mira.y, mira.intended, alto, 1.0)
+	return true
+
+
+func guida_duello(lato: int, indice: int, leva: Vector2) -> bool:
+	var g := sim.g
+	if not _campo_duello(lato) or g.poss != 1 - lato or indice < 0 or indice >= sim.t[lato].size() or not leva.is_finite():
+		return false
+	g.ctrl = sim.t[lato][indice]
+	var v := leva.limit_length()
+	if v == Vector2.ZERO:
+		comandi.dir_difesa(null)
+	else:
+		comandi.dir_difesa(v.x, v.y)
+	return true
+
+
+func tocco_duello(lato: int, scena: int) -> bool:
+	return sim.g.opt.get("due_umani", false) and sim.g.mode == "cine" and scena == stacco.id_scena and stacco.tocco(lato)

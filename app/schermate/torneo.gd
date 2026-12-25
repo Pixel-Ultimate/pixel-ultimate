@@ -16,6 +16,11 @@ func _ready() -> void:
 		corpo.add_child(TemaPixel.etichetta("Accesso riservato agli amministratori. Verifica la connessione e il codice.", 16, TemaPixel.INK))
 		return
 	_prepara_schermata("Eventi")
+	var wifi := TemaPixel.pulsante("1vs1 Wi-Fi", "sec")
+	wifi.name = "duello_wifi"
+	wifi.custom_minimum_size.x = 168
+	_gioca.get_parent().add_child(wifi)
+	wifi.pressed.connect(_duello_wifi)
 
 
 func _avvia() -> void:
@@ -34,3 +39,13 @@ func _avvia() -> void:
 	if _gioca.disabled or selezione != scelte:
 		return
 	_avvia_veloce(true)
+
+
+func _duello_wifi() -> void:
+	if _gioca.disabled or has_node("DuelloWifi"):
+		return
+	var sala := preload("res://app/schermate/duello_wifi.gd").new()
+	sala.name = "DuelloWifi"
+	sala.rose = [_rosa_a.duplicate(true), _rosa_b.duplicate(true)]
+	sala.scelte = scelte.duplicate()
+	add_child(sala)

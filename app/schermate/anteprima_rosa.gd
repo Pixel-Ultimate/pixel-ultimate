@@ -11,7 +11,7 @@ const RUOLI: Dictionary = {"H": "Handler", "C": "Cutter", "D": "Difensore"}
 var _cuore: Button
 
 
-func _init(club: String, sotto: String, rosa: Array, e_cuore: bool, nota_stime: bool) -> void:
+func _init(club: String, sotto: String, rosa: Array, e_cuore: bool, nota_stime: bool, sola_lettura: bool = false) -> void:
 	# Gli indizi di scorrimento sono top_level. Uno strato separato lascia quello della schermata sotto il velo.
 	var vista: Control = Control.new()
 	add_child(vista)
@@ -72,7 +72,7 @@ func _init(club: String, sotto: String, rosa: Array, e_cuore: bool, nota_stime: 
 		tabella.add_child(TemaPixel.etichetta(str(RUOLI.get(Overall.pos_of(o), "")), 17))
 		tabella.add_child(TemaPixel.etichetta(str(int(o["age"])), 17))
 		tabella.add_child(TemaPixel.etichetta(str(int(Js.arrotonda(Overall.ovr_x(o)))), 17, TemaPixel.ACCENT))
-	var nota: String = "Questa è la rosa con cui parti."
+	var nota: String = "Valori base della rosa." if sola_lettura else "Questa è la rosa con cui parti."
 	if nota_stime:
 		nota += " Gli Overall e i ruoli con pochi dati sono stimati."
 	if generati:
@@ -80,6 +80,8 @@ func _init(club: String, sotto: String, rosa: Array, e_cuore: bool, nota_stime: 
 	var n: Label = TemaPixel.etichetta(nota, 14, TemaPixel.MUTE)
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	corpo.add_child(n)
+	if sola_lettura:
+		return
 	var piede: HBoxContainer = HBoxContainer.new()
 	piede.alignment = BoxContainer.ALIGNMENT_END
 	piede.add_theme_constant_override("separation", 10)

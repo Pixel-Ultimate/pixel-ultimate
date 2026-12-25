@@ -41,6 +41,7 @@ func test_schermata_e_rose() -> void:
 	SchermataPartitaVeloce.scelte = {"div": "", "a": "", "b": "", "d": 0, "len": 7, "s": 1}
 	var sc: Control = (load("res://app/schermate/partita_veloce.tscn") as PackedScene).instantiate() as Control
 	albero.root.add_child(sc)
+	ok("nessun duello in Partita veloce", not _pulsanti(sc).has("1vs1 Wi-Fi"))
 	await _attendi_squadre(sc)
 	ok("si parte con Grem contro un'altra squadra italiana, e attacca l'avversaria", SchermataPartitaVeloce.scelte["a"] == "Grem" and SchermataPartitaVeloce.lega_di(SchermataPartitaVeloce.scelte["b"]) == "IT" and SchermataPartitaVeloce.scelte["s"] == 1, str(SchermataPartitaVeloce.scelte))
 	var squadra: Node = sc.find_child("scegli_a", true, false)
@@ -48,6 +49,20 @@ func test_schermata_e_rose() -> void:
 	var veloce: SchermataPartitaVeloce = sc as SchermataPartitaVeloce
 	var scelte: Dictionary = SchermataPartitaVeloce.scelte
 	ok("le rose pronte corrispondono alla generazione richiesta dalla partita", veloce._rosa_a == SchermataPartitaVeloce.rosa(scelte["a"], 9) and veloce._rosa_b == SchermataPartitaVeloce.rosa(scelte["b"], 7))
+	for lato in ["a", "b"]:
+		var colori: Control = sc.find_child("divisa_" + lato, true, false)
+		var riquadro: Control = colori.get_parent().get_parent()
+		ok("colori divisa contenuti " + lato, riquadro.get_global_rect().encloses(colori.get_global_rect()))
+		_premi(sc, "rosa_" + lato)
+		await albero.process_frame
+		var popup: Node = sc.find_child("anteprima_rosa", true, false)
+		ok("anteprima consultabile " + lato, popup != null and not _pulsanti(popup).has("Allena questa squadra") and not _pulsanti(popup).has("☆ Segna come squadra del cuore"))
+		if popup != null:
+			var r: Array = veloce._rosa_a if lato == "a" else veloce._rosa_b
+			var grid: GridContainer = popup.find_children("*", "GridContainer", true, false)[0]
+			ok("rosa completa " + lato, grid.get_child_count() == 4 + 4 * r.size())
+			_premi(popup, "Chiudi")
+			await albero.process_frame
 	_premi(sc, "d_1")
 	_premi(sc, "len_9")
 	_premi(sc, "s_0")

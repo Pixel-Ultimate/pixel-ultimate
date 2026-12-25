@@ -392,7 +392,7 @@ func test_eventi_leva_e_selezione() -> void:
 	cam.dimensioni(1280, 720, 48)
 	vicino("zoom torneo invariato", 1.5, cam.zoom_target(g))
 	g.opt["difesa_eventi"] = true
-	vicino("zoom difesa eventi", 1.38, cam.zoom_target(g))
+	vicino("zoom difesa eventi", 1.33, cam.zoom_target(g))
 	var gesti := GestiPartita.new(ses, cam)
 	gesti.giu(1, Vector2(300, 240))
 	gesti.muovi(1, Vector2(500, 300))

@@ -254,7 +254,7 @@ func _rischio(q: GiocatoreSim, h: GiocatoreSim) -> float:
 	var profondita := clampf(1.0 - metri / 30.0, 0.0, 1.0)
 	var separazione := clampf(apertura / 6.0, 0.0, 1.0)
 	if g.opt.get("difesa_eventi", false):
-		return base + 30.0 * profondita + 10.0 * separazione
+		return base + 35.0 * profondita + 5.0 * separazione
 	return base + 20.0 * profondita + 15.0 * separazione + 5.0 * maxf(0.0, 1.0 - MathJs.hypot(origine.x - meta.x, origine.y - meta.y) / 40.0)
 
 
@@ -452,7 +452,11 @@ func update_defenders(dt: float) -> void:
 	if not RegolePwa.solo_pwa and sch == "zone" and mk != null and g.marker != null and g.marker != mk and g.zone_h == hh:
 		g.marker.zs = mk.zs
 	g.marker = mk
-	if pp == 1 and not g.auto and s.defman():   # scelta automatica del difensore che guidi: cambia a ogni nuovo portatore e a ogni lancio
+	if g.opt.get("due_umani", false):
+		if not d_t.has(g.ctrl):
+			g.cdir = null
+			g.ctrl = mk if mk != null else d_t[0]
+	elif pp == 1 and not g.auto and s.defman():   # scelta automatica del difensore che guidi: cambia a ogni nuovo portatore e a ogni lancio
 		if g.opt.get("difesa_torneo", false):
 			_conferma = maxf(0.0, _conferma - dt)
 			_ordina_difesa()
