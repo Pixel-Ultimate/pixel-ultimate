@@ -216,6 +216,8 @@ func update(dt: float) -> void:
 		return
 	var dtr: float = dt   # tempo reale (il rallentatore agisce solo sul tempo di gioco)
 	var kt: float = (K_DEF if (g.auto or s.defman()) else K_DEF_AUTO) if (g.poss == 1 and g.pull == null) else K_ATT
+	if g.opt.get("due_umani", false):
+		kt = K_ATT
 	g.k = g.k + (kt - g.k) * (1.0 - MathJs.exp(-dt * 3.0)) if g.k != 0.0 else kt   # il cambio di velocita' e' graduale
 	if g.slow_tail > 0.0:
 		g.slow_tail -= dtr
@@ -256,7 +258,7 @@ func update(dt: float) -> void:
 					s.ganci.emetti("injury", [g.injured])
 		return
 	if g.mode == "ready":
-		if not g.scheme_open and (int(g.pull_team) == 1 or g.auto):
+		if not g.scheme_open and (int(g.pull_team) == 1 or g.auto or g.opt.get("due_umani", false)):
 			g.ready_t -= dt
 			if g.ready_t <= 0.0:
 				s.ia_lanc.ai_pull()
@@ -338,6 +340,8 @@ func update(dt: float) -> void:
 			g.hb_confermato = null
 		if not RegolePwa.solo_pwa and g.hb_att != null and g.hb_att["q"] != g.marker:
 			g.hb_att = null
+		if g.opt.get("due_umani", false):
+			return
 		if h.t == 1 and not g.auto and s.defman() and g.skip != true:   # il cerchio dell'handblock deve sempre partire intero: se il tuo marcatore arriva quando manca poco al lancio, l'avversario aspetta
 			var mk: GiocatoreSim = g.marker
 			if mk != null and mk.t == 0 and g.hb_ok != h and MathJs.hypot(mk.x - h.x, mk.y - h.y) < 3.8:

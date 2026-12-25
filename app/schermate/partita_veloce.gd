@@ -24,6 +24,7 @@ var _nota_difficolta: Label
 var _preparazione: PreparazioneDivisione
 var _rosa_a: Array = []
 var _rosa_b: Array = []
+var _tasti_rosa: Array[Button] = []
 
 
 const LIMITE_ROSE: int = 8
@@ -284,7 +285,16 @@ func _prepara_schermata(titolo_pagina: String) -> void:
 	_gioca.custom_minimum_size = Vector2(280, 52)
 	_gioca.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_gioca.pressed.connect(_avvia)
-	corpo.add_child(_gioca)
+	var azioni := HBoxContainer.new()
+	azioni.alignment = BoxContainer.ALIGNMENT_CENTER
+	azioni.add_theme_constant_override("separation", 14)
+	corpo.add_child(azioni)
+	azioni.add_child(_gioca)
+	if titolo_pagina == "Partita veloce":
+		var wifi := TemaPixel.pulsante("1vs1 Wi-Fi", "sec")
+		wifi.custom_minimum_size.x = 168
+		azioni.add_child(wifi)
+		wifi.pressed.connect(_duello_wifi)
 	_imposta_divisione(divisione)
 
 
@@ -382,6 +392,7 @@ func _disegna(rosa_a_pronta: Array = [], rosa_b_pronta: Array = []) -> void:
 
 
 func _disegna_squadre() -> void:
+	_tasti_rosa.clear()
 	var squadre: HBoxContainer = HBoxContainer.new()
 	squadre.add_theme_constant_override("separation", 8)
 	_col.add_child(squadre)
@@ -426,17 +437,25 @@ func _riquadro(dove: Container, titolo: String, colore: Color) -> VBoxContainer:
 	return dentro
 
 
-## Il pulsante di una squadra: stemma grande, nome, serie e forza, «Cambia» (PWA: .qpick).
+## Scheda squadra: stemma, divisa, nome, serie, forza, cambio e anteprima rosa.
 func _squadra(dove: Container, lato: String, titolo: String, colore: Color) -> void:
 	var dentro: VBoxContainer = _riquadro(dove, titolo, colore)
 	var nome: String = scelte[lato]
 	var riga: HBoxContainer = HBoxContainer.new()
 	riga.add_theme_constant_override("separation", 10)
-	var s: SchedaScelta = SchedaScelta.new(riga, "", Vector2(8, 4), 68.0)
-	s.name = "scegli_" + lato
-	riga.add_child(StemmaClub.new(nome, 56))
+	# Il contenitore misura tutti i figli, anche quando il nome va a capo.
+	var scheda := PanelContainer.new()
+	scheda.add_theme_stylebox_override("panel", TemaPixel.riquadro(TemaPixel.PANEL, TemaPixel.BORDO, 2, Vector2(8, 5)))
+	dentro.add_child(scheda)
+	scheda.add_child(riga)
+	riga.add_child(StemmaClub.new(nome, 48))
 	var colori: VBoxContainer = VBoxContainer.new()
+	colori.name = "divisa_" + lato
 	colori.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	colori.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	colori.alignment = BoxContainer.ALIGNMENT_CENTER
+	colori.add_theme_constant_override("separation", 3)
+	colori.tooltip_text = "Colori divisa: maglia, pantaloncini, calzettoni"
 	var divisa: Dictionary = Stadio.divisa_club(nome, 0 if lato == "a" else 1)
 	if lato == "a":
 		var premio: Dictionary = PremiApp.divisa_campo()
@@ -445,7 +464,7 @@ func _squadra(dove: Container, lato: String, titolo: String, colore: Color) -> v
 	for parte in ["shirt", "shorts", "socks"]:
 		var tinta: ColorRect = ColorRect.new()
 		tinta.color = Color(divisa[parte])
-		tinta.custom_minimum_size = Vector2(16, 11)
+		tinta.custom_minimum_size = Vector2(12, 8)
 		tinta.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		colori.add_child(tinta)
 	riga.add_child(colori)
@@ -463,15 +482,50 @@ func _squadra(dove: Container, lato: String, titolo: String, colore: Color) -> v
 	sotto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sotto.add_theme_constant_override("line_spacing", -6)
 	testi.add_child(sotto)
-	var cambia: PanelContainer = PanelContainer.new()
-	cambia.add_theme_stylebox_override("panel", TemaPixel.riquadro(TemaPixel.PANEL, Color.BLACK, 2, Vector2(8, 2)))
-	cambia.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cambia.add_child(TemaPixel.etichetta("Cambia", 16))
-	riga.add_child(cambia)
+	var azioni := VBoxContainer.new()
+	azioni.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	azioni.add_theme_constant_override("separation", 4)
+	riga.add_child(azioni)
+	var cambia := TemaPixel.pulsante("Cambia", "sec")
+	cambia.name = "scegli_" + lato
+	cambia.add_theme_font_size_override("font_size", 15)
+	cambia.pressed.connect(_scegli.bind(lato))
+	azioni.add_child(cambia)
+	var vedi := TemaPixel.pulsante("Rosa", "sec")
+	vedi.name = "rosa_" + lato
+	vedi.add_theme_font_size_override("font_size", 15)
+	vedi.disabled = true
+	vedi.pressed.connect(_mostra_rosa.bind(lato))
+	azioni.add_child(vedi)
+	_tasti_rosa.append(vedi)
+	# Conserva la selezione con un tocco sul resto della scheda.
+	riga.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for e in riga.find_children("*", "Control", true, false):
-		(e as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
-	s.pressed.connect(_scegli.bind(lato))
-	dentro.add_child(s)
+		if e != azioni and not azioni.is_ancestor_of(e):
+			(e as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scheda.mouse_filter = Control.MOUSE_FILTER_STOP
+	scheda.gui_input.connect(func(evento: InputEvent) -> void:
+		if evento is InputEventMouseButton and evento.button_index == MOUSE_BUTTON_LEFT and evento.pressed:
+			_scegli(lato)
+			scheda.accept_event())
+
+
+func _abilita_avvio() -> void:
+	_gioca.disabled = false
+	for tasto in _tasti_rosa:
+		tasto.disabled = false
+
+
+func _mostra_rosa(lato: String) -> void:
+	if _gioca.disabled:
+		return
+	var nome: String = scelte[lato]
+	var pronta: Array = _rosa_a if lato == "a" else _rosa_b
+	var ordinata := Js.ordina_stabile(pronta, func(a: Dictionary, b: Dictionary) -> float: return Overall.ovr_x(b) - Overall.ovr_x(a))
+	var sotto := "%s · %d %s" % [LegaIncrociata.club_league_txt(nome), ordinata.size(), Traduttore.tr_testo("Giocatori")]
+	var anteprima := AnteprimaRosa.new(nome, sotto, ordinata, false, true, true)
+	anteprima.name = "anteprima_rosa"
+	add_child(anteprima)
 
 
 ## PWA: openPick(side).
@@ -531,7 +585,7 @@ func _prepara_avvio(rosa_a_pronta: Array, rosa_b_pronta: Array) -> void:
 	_rosa_a = rosa_a_pronta if not rosa_a_pronta.is_empty() else _rose.get(_chiave_rosa(a, 9), [])
 	_rosa_b = rosa_b_pronta if not rosa_b_pronta.is_empty() else _rose.get(_chiave_rosa(b, 7), [])
 	if not _rosa_a.is_empty() and not _rosa_b.is_empty():
-		_gioca.disabled = false
+		_abilita_avvio()
 		return
 	Navigazione.lavori.accoda(get_instance_id(), func() -> int:
 		if _rosa_a.is_empty():
@@ -540,7 +594,7 @@ func _prepara_avvio(rosa_a_pronta: Array, rosa_b_pronta: Array) -> void:
 				return LavoriInterfaccia.Esito.AVANZATO
 		else:
 			_rosa_b = _rosa_cache(b, 7)
-		_gioca.disabled = false
+		_abilita_avvio()
 		return LavoriInterfaccia.Esito.FINITO)
 
 
@@ -561,3 +615,13 @@ func _avvia_veloce(eventi: bool) -> void:
 		# La scena è già caricata quando Navigazione esegue il callback.
 		var script_partita: GDScript = load("res://app/partita/partita.gd") as GDScript
 		script_partita.configura_veloce(configurazione))
+
+
+func _duello_wifi() -> void:
+	if _gioca.disabled or has_node("DuelloWifi"):
+		return
+	var sala := preload("res://app/schermate/duello_wifi.gd").new()
+	sala.name = "DuelloWifi"
+	sala.rose = [_rosa_a.duplicate(true), _rosa_b.duplicate(true)]
+	sala.scelte = scelte.duplicate()
+	add_child(sala)

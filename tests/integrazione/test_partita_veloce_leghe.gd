@@ -48,6 +48,20 @@ func test_schermata_e_rose() -> void:
 	var veloce: SchermataPartitaVeloce = sc as SchermataPartitaVeloce
 	var scelte: Dictionary = SchermataPartitaVeloce.scelte
 	ok("le rose pronte corrispondono alla generazione richiesta dalla partita", veloce._rosa_a == SchermataPartitaVeloce.rosa(scelte["a"], 9) and veloce._rosa_b == SchermataPartitaVeloce.rosa(scelte["b"], 7))
+	for lato in ["a", "b"]:
+		var colori: Control = sc.find_child("divisa_" + lato, true, false)
+		var riquadro: Control = colori.get_parent().get_parent()
+		ok("colori divisa contenuti " + lato, riquadro.get_global_rect().encloses(colori.get_global_rect()))
+		_premi(sc, "rosa_" + lato)
+		await albero.process_frame
+		var popup: Node = sc.find_child("anteprima_rosa", true, false)
+		ok("anteprima consultabile " + lato, popup != null and not _pulsanti(popup).has("Allena questa squadra") and not _pulsanti(popup).has("☆ Segna come squadra del cuore"))
+		if popup != null:
+			var r: Array = veloce._rosa_a if lato == "a" else veloce._rosa_b
+			var grid: GridContainer = popup.find_children("*", "GridContainer", true, false)[0]
+			ok("rosa completa " + lato, grid.get_child_count() == 4 + 4 * r.size())
+			_premi(popup, "Chiudi")
+			await albero.process_frame
 	_premi(sc, "d_1")
 	_premi(sc, "len_9")
 	_premi(sc, "s_0")

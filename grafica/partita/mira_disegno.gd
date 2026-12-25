@@ -317,14 +317,25 @@ func draw_dive_win(g: StatoPartita) -> void:
 ## PWA: drawHb(). Handblock a tempo (difesa manuale): il cerchio sul tuo marcatore.
 func draw_hb(s: MatchSim) -> void:
 	var g: StatoPartita = s.g
-	if g.ctrl != null and s.ia_def.in_anticipo(g.ctrl) and not Animazioni.ridotto():
+	if g.ctrl != null and s.ia_def.in_anticipo(g.ctrl):
+		var perfetto: bool = s.ia_def.passo_perfetto(g.ctrl)
 		var asse := Vector2(g.ctrl.vx, g.ctrl.vy).normalized()
 		var marcatore := _centro(g.ctrl)
 		var centro := Vector2(marcatore.x, marcatore.y - 8.0)
-		for lato in [-1, 1]:
-			var da: Vector2 = centro + asse.orthogonal() * lato * 3.0 - asse * 6.0
-			var fine: Vector2 = da - asse * (12.0 if lato == 1 else 8.0)
-			p.pline(da.x, da.y, fine.x, fine.y, "#74f89b" if s.ia_def.passo_perfetto(g.ctrl) else "#63e6ff", 2)
+		if perfetto:
+			# Segnale leggibile anche a zoom basso e con animazioni ridotte.
+			p.pring(marcatore.x, marcatore.y + 3, 13, 6, Pittore.OUT, 4)
+			p.pring(marcatore.x, marcatore.y + 3, 13, 6, "#55ff8b", 2)
+		if not Animazioni.ridotto():
+			var lati := [-1, 0, 1] if perfetto else [-1, 1]
+			for lato in lati:
+				var da: Vector2 = centro + asse.orthogonal() * lato * (5.0 if perfetto else 3.0) - asse * 6.0
+				var fine: Vector2 = da - asse * ((21.0 if lato == 0 else 16.0) if perfetto else (12.0 if lato == 1 else 8.0))
+				if perfetto:
+					p.pline(da.x, da.y, fine.x, fine.y, Pittore.OUT, 5)
+					p.pline(da.x, da.y, fine.x, fine.y, "#55ff8b", 3)
+				else:
+					p.pline(da.x, da.y, fine.x, fine.y, "#63e6ff", 2)
 	var uomo: GiocatoreSim = s.ia_def.avversario_duello()
 	if uomo != null:
 		var avversario := _centro(uomo)
