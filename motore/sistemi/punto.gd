@@ -411,7 +411,7 @@ func _tuffo_anticipo() -> void:
 		if g.dive_win != null and g.dive_win.get("anticipo", false):
 			g.dive_win = null
 		return
-	if f["team"] != 1:
+	if f["team"] != 1 and not g.opt.get("due_umani", false):
 		return
 	if not f.has("anticipo"):
 		if not s.ia_def.in_anticipo(q):

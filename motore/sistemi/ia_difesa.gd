@@ -73,10 +73,14 @@ func zone_assign() -> void:
 
 
 ## Solo il difensore scelto a mano contro un ricevitore, prima del lancio.
+func _difesa_umana() -> bool:
+	return g.poss == 1 or g.opt.get("due_umani", false)
+
+
 func avversario_duello() -> GiocatoreSim:
-	if g.poss != 1 or (g.ctrl_by != true and not (g.opt.get("difesa_eventi", false) and copre_linea(g.ctrl))) or g.ctrl == null or g.holder == null or g.flight != null:
+	if not _difesa_umana() or (g.ctrl_by != true and not (g.opt.get("difesa_eventi", false) and copre_linea(g.ctrl))) or g.ctrl == null or g.holder == null or g.flight != null:
 		return null
-	if not _anticipo_disponibile() or g.sch["def"] == "zone" or g.ctrl == g.marker:
+	if not _anticipo_disponibile() or (g.sch if g.poss == 1 else g.opp)["def"] == "zone" or g.ctrl == g.marker:
 		return null
 	var uomo: GiocatoreSim = g.ctrl.mark
 	return uomo if uomo != g.holder else null
@@ -102,7 +106,7 @@ func _accompagna(q: GiocatoreSim, uomo: GiocatoreSim, dt: float) -> void:
 
 ## Il difensore piazzato resta sulla linea scelta anche se al lancio cambia il controllo.
 func copre_linea(q: GiocatoreSim) -> bool:
-	return q != null and q == _piazzato and _tenuta > 0.0 and g.poss == 1 and not g.auto and g.skip != true and s.defman() and g.opt.get("difesa_torneo", false)
+	return q != null and q == _piazzato and _tenuta > 0.0 and _difesa_umana() and not g.auto and g.skip != true and s.defman() and g.opt.get("difesa_torneo", false)
 
 
 func _lascia_linea() -> void:
@@ -120,7 +124,7 @@ func _aggiorna_posizione(dt: float) -> void:
 
 
 func _anticipo_disponibile() -> bool:
-	return g.opt.get("difesa_torneo", false) and s.defman() and not g.auto and g.skip != true and g.mode == "play" and g.poss == 1 and g.pull == null and g.walk == null and not g.scheme_open and g.paused != true and g.freeze <= 0.0 and g.ctrl != null and _in_piedi(g.ctrl)
+	return g.opt.get("difesa_torneo", false) and s.defman() and not g.auto and g.skip != true and g.mode == "play" and _difesa_umana() and g.pull == null and g.walk == null and not g.scheme_open and g.paused != true and g.freeze <= 0.0 and g.ctrl != null and _in_piedi(g.ctrl)
 
 
 func _in_piedi(q: GiocatoreSim) -> bool:
@@ -145,7 +149,7 @@ func anticipo_pronto() -> bool:
 
 
 func _occasione_perfetta() -> bool:
-	if not g.opt.get("difesa_eventi", false) or g.flight == null or g.flight["team"] != 1:
+	if not g.opt.get("difesa_eventi", false) or g.flight == null or g.flight["team"] != g.poss:
 		return false
 	var q: GiocatoreSim = g.ctrl
 	var asse := direzione_anticipo().normalized()
@@ -208,7 +212,7 @@ func avvia_anticipo() -> void:
 	_recupero_passo = PERFETTO_RECUPERO if _perfetto else ANTICIPO_RECUPERO
 	_anticipo = g.ctrl
 	_direzione_anticipo = direzione_anticipo().normalized()
-	if g.flight != null and g.flight["team"] == 1:
+	if g.flight != null and g.flight["team"] == g.poss:
 		var limite := limite_assistenza(s.atl.ath_stat(_anticipo, "dif"), s.atl.ath_stat(_anticipo, "sca"))
 		_direzione_anticipo = s.intercetti.assisti_scatto(g.flight, _anticipo, _direzione_anticipo,
 			s.mov.vmax_of(_anticipo) * ANTICIPO_VELOCITA, _durata_passo(), limite)
@@ -242,13 +246,13 @@ func _rischio(q: GiocatoreSim, h: GiocatoreSim) -> float:
 	var meta := Vector2(u.x, u.y)
 	var spazio := meta - Vector2(q.x, q.y)
 	var linea := 3.0
-	for altro in t[0]:
+	for altro in t[1 - g.poss]:
 		if altro == g.marker:
 			continue
 		var pos := Vector2(altro.x, altro.y)
 		var vicino := Geometry2D.get_closest_point_to_segment(pos, origine, meta)
 		linea = minf(linea, MathJs.hypot(pos.x - vicino.x, pos.y - vicino.y))
-	var metri := FIELD_L - EZ - u.x if dir_of(1) > 0 else u.x - EZ
+	var metri := FIELD_L - EZ - u.x if dir_of(g.poss) > 0 else u.x - EZ
 	var apertura := Vector2(u.vx - q.vx, u.vy - q.vy).dot(spazio.normalized())
 	var base := 35.0 * minf(spazio.length() / 6.0, 1.0) + 25.0 * linea / 3.0
 	var profondita := clampf(1.0 - metri / 30.0, 0.0, 1.0)
@@ -270,7 +274,7 @@ func _ordina_difesa() -> void:
 	_ultimo_portatore = g.holder if g.flight == null else null
 	var primo := -INF
 	var secondo := -INF
-	for q in t[0]:
+	for q in t[1 - g.poss]:
 		var valore := 0.0
 		if g.flight != null:
 			valore = -s.mov.ttr(q, g.flight["tx"], g.flight["ty"])
@@ -310,13 +314,13 @@ func cambio_recente() -> bool:
 
 ## PWA: autoCtrl(). Sceglie il difensore che guidi (difesa manuale).
 func auto_ctrl() -> void:
-	if g.auto or g.poss != 1 or not s.defman():
+	if g.auto or not _difesa_umana() or not s.defman():
 		g.ctrl = null
 		return
 	var f: Variant = g.flight
 	if g.opt.get("difesa_torneo", false):
 		_ordina_difesa()
-		if (g.ctrl_by == true or g.cdir != null or impegnato(g.ctrl)) and t[0].has(g.ctrl):
+		if (g.ctrl_by == true or g.cdir != null or impegnato(g.ctrl)) and t[1 - g.poss].has(g.ctrl):
 			return
 		if not _ordine.is_empty():
 			g.ctrl = _ordine[0]
@@ -325,9 +329,9 @@ func auto_ctrl() -> void:
 		if g.sprint != null and g.sprint["p"].t == 0:
 			g.ctrl = g.sprint["p"]
 		else:
-			var piu_vicino: GiocatoreSim = t[0][0]
-			for i in range(1, t[0].size()):
-				var candidato: GiocatoreSim = t[0][i]
+			var piu_vicino: GiocatoreSim = t[1 - g.poss][0]
+			for i in range(1, t[1 - g.poss].size()):
+				var candidato: GiocatoreSim = t[1 - g.poss][i]
 				if candidato._t < piu_vicino._t:
 					piu_vicino = candidato
 			g.ctrl = piu_vicino
@@ -337,7 +341,7 @@ func auto_ctrl() -> void:
 		return
 	var b: GiocatoreSim = null
 	var bd: float = 1e9
-	for q in t[0]:
+	for q in t[1 - g.poss]:
 		if q == g.marker:
 			continue
 		var dd: float = MathJs.hypot(q.x - h.x, q.y - h.y)
@@ -349,18 +353,18 @@ func auto_ctrl() -> void:
 
 ## PWA: cycleCtrl(). Passa al difensore successivo, dal piu' vicino al disco (o al punto d'arrivo) in poi.
 func cycle_ctrl(bersaglio: int = -1) -> void:
-	if g.poss != 1 or g.auto or not s.defman():
+	if not _difesa_umana() or g.auto or not s.defman():
 		return
 	if g.opt.get("difesa_torneo", false):
-		if bersaglio < 0 or bersaglio >= t[0].size():
+		if bersaglio < 0 or bersaglio >= t[1 - g.poss].size():
 			_ordina_difesa()
-		var scelto: GiocatoreSim = t[0][bersaglio] if bersaglio >= 0 and bersaglio < t[0].size() else prossimo_difensore()
+		var scelto: GiocatoreSim = t[1 - g.poss][bersaglio] if bersaglio >= 0 and bersaglio < t[1 - g.poss].size() else prossimo_difensore()
 		if scelto != null:
 			seleziona_torneo(scelto)
 		return
 	var f: Variant = g.flight
 	var o: Variant = {"x": f["tx"], "y": f["ty"]} if f != null else (g.holder if g.holder != null else g.ref)
-	var lst: Array = Js.ordina_stabile(t[0], func(a: GiocatoreSim, b: GiocatoreSim) -> float: return MathJs.hypot(a.x - o.x, a.y - o.y) - MathJs.hypot(b.x - o.x, b.y - o.y))
+	var lst: Array = Js.ordina_stabile(t[1 - g.poss], func(a: GiocatoreSim, b: GiocatoreSim) -> float: return MathJs.hypot(a.x - o.x, a.y - o.y) - MathJs.hypot(b.x - o.x, b.y - o.y))
 	g.ctrl = lst[(lst.find(g.ctrl) + 1) % lst.size()]
 	g.ctrl_by = true
 
@@ -425,7 +429,7 @@ func mark_tgt(q: GiocatoreSim, x: float, y: float, dt: float, fast: bool) -> Dic
 func update_defenders(dt: float) -> void:
 	var pp: int = g.poss
 	_aggiorna_posizione(dt)
-	if _anticipo != null and (not g.opt.get("difesa_torneo", false) or pp != 1 or g.skip == true or g.auto or not s.defman() or not t[0].has(_anticipo)):
+	if _anticipo != null and (not g.opt.get("difesa_torneo", false) or not _difesa_umana() or g.skip == true or g.auto or not s.defman() or not t[1 - pp].has(_anticipo)):
 		_anticipo = null
 		_tempo_anticipo = 0.0
 	var d_t: Array = t[1 - pp]
@@ -455,7 +459,17 @@ func update_defenders(dt: float) -> void:
 	if g.opt.get("due_umani", false):
 		if not d_t.has(g.ctrl):
 			g.cdir = null
-			g.ctrl = mk if mk != null else d_t[0]
+			g.ctrl_by = false
+			_conferma = 0.0
+			_ordina_difesa()
+			g.ctrl = _ordine[0] if not _ordine.is_empty() else d_t[0]
+		else:
+			_conferma = maxf(0.0, _conferma - dt)
+			_ordina_difesa()
+			if hh != null and g.ctrl_h != hh and not impegnato(g.ctrl) and not cambio_recente() and g.cdir == null:
+				g.ctrl_by = false
+				auto_ctrl()
+		g.ctrl_h = hh
 	elif pp == 1 and not g.auto and s.defman():   # scelta automatica del difensore che guidi: cambia a ogni nuovo portatore e a ogni lancio
 		if g.opt.get("difesa_torneo", false):
 			_conferma = maxf(0.0, _conferma - dt)
@@ -486,7 +500,7 @@ func update_defenders(dt: float) -> void:
 		g.zone_t = 1.2 if RegolePwa.solo_pwa or hh == null else 0.95 - 0.2 * s.punto.aik(1 - pp).smart
 		g.zone_h = hh
 	var d_team: int = 1 - pp
-	var ai: bool = s.punto.ai_team(d_team)
+	var ai: bool = s.punto.ai_team(d_team) and not g.opt.get("due_umani", false)
 	var lv_d: Dictionary = s.punto.aik(d_team)
 	var idn: Dictionary = s.punto.id_of(d_team)
 	var ak: float = adapt_of(pp)   # ak: quanto la difesa ha preso le misure dello schema
@@ -560,6 +574,16 @@ func update_defenders(dt: float) -> void:
 		if q == g.ctrl and g.opt.get("due_umani", false) and g.pull == null and g.walk == null:
 			# La leva ha autorità anche a riposo e per entrambe le squadre.
 			var asse := Vector2.ZERO if g.cdir == null else Vector2(g.cdir.x, g.cdir.y)
+			if g.cdir != null:
+				_ultima_direzione = asse
+				_piazzato = q
+				_portatore = hh
+				_tenuta = TENUTA_POSIZIONE
+				if duello != null:
+					asse = _guida_duello(q, duello, asse)
+			elif duello != null and copre_linea(q) and _tenuta < TENUTA_POSIZIONE - 0.12:
+				_accompagna(q, duello, dt)
+				continue
 			var obiettivo := Vector2(q.x, q.y) + asse * 8.0
 			s.mov.move_to(q, clampf(obiettivo.x, 0.5, FIELD_L - 0.5), clampf(obiettivo.y, 0.5, FIELD_W - 0.5), dt, 1.12, asse.length())
 			q.fl_d = 0.0
