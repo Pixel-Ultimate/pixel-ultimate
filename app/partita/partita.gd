@@ -185,9 +185,9 @@ func _crea_partita() -> void:
 			var eroi: Variant = null
 			if Js.vero(u.get("hm")):
 				eroi = {"hc": u["hc"], "hk": (u["col"] as Array).map(func(c: Dictionary) -> Variant: return c.get("hk")), "titolari": u["sel"]}
-			sim.prep.avvia_ut(mia, u["sel"], sf["ros"], str(sf["opp"]["n"]), "%s · %d punti" % [onl.modo(), int(onl.p["p"])], ClassificaUt.UTO_DIFF, str(onl.p["name"]), eroi)
+			sim.prep.avvia_ut(mia, u["sel"], sf["ros"], str(sf["opp"]["n"]), "%s · %d punti" % [onl.modo(), int(onl.p["p"])], ClassificaUt.UTO_DIFF, str(onl.p["name"]), eroi, UltimateTeam.difesa(u))
 		else:
-			sim.prep.avvia_ut(mia, u["sel"], CarteUt.ut_opp_roster(float(UltimateTeam.UT_POWERS[r_ut]), "ut|%d|%d" % [int(u["tid"]), r_ut]), str(opp["name"]), "Ultimate Team · %s" % UltimateTeam.UT_ROUNDS[r_ut], int(u["d"]))
+			sim.prep.avvia_ut(mia, u["sel"], CarteUt.ut_opp_roster(float(UltimateTeam.UT_POWERS[r_ut]), "ut|%d|%d" % [int(u["tid"]), r_ut]), str(opp["name"]), "Ultimate Team · %s" % UltimateTeam.UT_ROUNDS[r_ut], int(u["d"]), "Ultimate Team", null, UltimateTeam.difesa(u))
 		g.auto = false
 	elif torneo_attivo and not misura and not Torneo.attuale.is_empty():
 		torneo = true

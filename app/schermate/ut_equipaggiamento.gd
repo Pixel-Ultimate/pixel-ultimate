@@ -191,7 +191,7 @@ func _rarita(e: Dictionary, it: Dictionary, r: int, indossata: bool) -> SchedaSc
 func _colori_divisa(lato: VBoxContainer, e: Dictionary) -> void:
 	var col: VBoxContainer = _blocco(lato, "Colori divisa")
 	col.get_parent().name = "colori_divisa"
-	if e["skin"] != "colori":
+	if e["skin"] == "blu":
 		var indossa: Button = TemaPixel.pulsante("Indossa", "sec")
 		indossa.pressed.connect(func() -> void:
 			if EquipaggiamentoUt.scegli_skin(e, "colori"):
@@ -207,6 +207,8 @@ func _colori_divisa(lato: VBoxContainer, e: Dictionary) -> void:
 		bm.add_theme_font_size_override("font_size", 14)
 		bm.pressed.connect(func() -> void:
 			e["kit"]["m"] = m[0]
+			if e["skin"] == "blu":
+				EquipaggiamentoUt.scegli_skin(e, "colori")
 			salva_e_continua(UtApp.salva, _mostra))
 		pat.add_child(bm)
 	col.add_child(TemaPixel.etichetta("Motivo della maglia", 14, TemaPixel.MUTE))
@@ -214,7 +216,7 @@ func _colori_divisa(lato: VBoxContainer, e: Dictionary) -> void:
 	col.add_child(_riga_colori(e, "p", "Pantaloncini"))
 	col.add_child(_riga_colori(e, "c", "Calzettoni"))
 	if EquipaggiamentoUt.EQ_KIT_HOT.has(e["kit"]["s"]):
-		var h: Label = TemaPixel.etichetta("Con la maglia rossa o arancione l’avversaria gioca in bianco.", 14, TemaPixel.MUTE)
+		var h: Label = TemaPixel.etichetta("La divisa avversaria si adatta ai tuoi colori.", 14, TemaPixel.MUTE)
 		h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(h)
 
@@ -237,6 +239,8 @@ func _riga_colori(e: Dictionary, z: String, nome: String) -> Control:
 			b.add_theme_stylebox_override(s, sb)
 		b.pressed.connect(func() -> void:
 			e["kit"][z] = c
+			if e["skin"] == "blu":
+				EquipaggiamentoUt.scegli_skin(e, "colori")
 			salva_e_continua(UtApp.salva, _mostra))
 		r.add_child(b)
 	v.add_child(r)

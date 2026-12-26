@@ -28,12 +28,38 @@ static func divisa_ut(e: Dictionary) -> Dictionary:
 	var kit: Dictionary = EquipaggiamentoUt.divisa(e)
 	var un: Dictionary = UNI_BASE[0].duplicate()
 	un.merge({"skin": e["skin"], "shirt": kit["s"], "shorts": kit["p"], "socks": kit["c"], "shirtB": kit["b"], "pat": "" if kit["m"] == "uni" else kit["m"], "hot": EquipaggiamentoUt.EQ_KIT_HOT.has(kit["s"])}, true)
+	if e.get("skin_own", []).has("colori") and e["skin"] != "blu":
+		un["personalizzata"] = true
+		return un
 	match e["skin"]:
 		"pirata":
 			un.merge({"shirtB": "#f2f5fa", "pat": "rig"}, true)
 		"astronauta":
 			un.merge({"shirt": "#edf4fa", "shorts": "#e6eefb", "socks": "#6097d3", "shoe": "#687a94"}, true)
 	return un
+
+static func maglia_ospite(casa: Dictionary, ospite: String) -> String:
+	var colori := [Color(casa.shirt)]
+	if casa.get("pat", "") != "":
+		colori.append(Color(casa.shirtB))
+	if casa.get("skin") == "pirata":
+		colori.append(Color("#d8443c"))
+	elif AspettoSkin.TINTE.has(casa.get("skin")):
+		colori.append(Color(AspettoSkin.TINTE[casa.skin]))
+	var scelta := ospite
+	var migliore := -1.0
+	for tinta in [ospite, KIT_AWAY.shirt, "#101827", "#ffe32b", "#22eaff", "#de2489"]:
+		var c := Color(tinta)
+		var minimo := INF
+		for base: Color in colori:
+			var distanza := Vector3(c.r - base.r, c.g - base.g, c.b - base.b).length()
+			minimo = minf(minimo, distanza + absf(c.get_luminance() - base.get_luminance()) * 0.6)
+		if minimo > migliore:
+			scelta = tinta
+			migliore = minimo
+		if minimo >= 0.95:
+			break
+	return scelta
 
 
 static func _tab() -> Dictionary:
@@ -231,6 +257,11 @@ static func match_look(g: StatoPartita) -> Dictionary:
 	if pk.is_empty() and not uk.is_empty() and uk.get("skin", "blu") != "blu":
 		uni[0]["skin"] = uk["skin"]
 	uni[1].merge(KIT_AWAY if (pk.is_empty() and not uk.is_empty() and Js.vero(uk.get("hot"))) else kits[1][Js.hash_str("kit|" + str(g.opp_name)) % kits[1].size() if (on and Js.vero(g.opp_name)) else 0], true)
+	if pk.is_empty() and not uk.is_empty():
+		var maglia := maglia_ospite(uni[0], uni[1].shirt)
+		if maglia != uni[1].shirt:
+			uni[1].merge(KIT_RESET, true)
+			uni[1].merge({"shirt": maglia, "socks": maglia, "shorts": "#101827" if Color(maglia).get_luminance() > 0.5 else "#f2f5fa"}, true)
 	var pal: Dictionary = PAL_BASE.duplicate()
 	pal.merge(venue_pal(g), true)
 	pal["blueZ"] = ez_color(g, uni, pal, 0)

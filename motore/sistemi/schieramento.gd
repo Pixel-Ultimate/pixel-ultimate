@@ -151,12 +151,20 @@ func place_teams(rec: int) -> void:
 
 
 ## PWA: restPlayers(). Tra una meta e l'altra si recupera: in panchina molto di piu'. Gli avversari ruotano i giocatori stanchi.
-func rest_players() -> void:
+func _recupero(res: float, consecutivo: bool) -> float:
+	if consecutivo and g.opt.get("ultimate_team", false):
+		return 3.0 + 0.05 * res
+	return Movimento.REST_FIELD + 0.1 * res
+
+
+func rest_players(rec: int = -1) -> void:
+	var prossima: Array = g.lines["o" if rec == 0 else "d"] if rec >= 0 and g.lines != null else []
+	var avversari: Array = s.opp.ln["ld" if rec == 0 else "lo"] if rec >= 0 and s.opp.get("ln") != null else []
 	var on: Dictionary = {}
 	for p in t[0]:
 		on[p.id] = true
 	for p in s.sq:
-		p.st = minf(100.0, p.st + (Movimento.REST_FIELD + 0.1 * p.s.res if on.has(p.id) else Movimento.REST_BENCH + 0.2 * p.s.res))
+		p.st = minf(100.0, p.st + (_recupero(p.s.res, prossima.has(p.id)) if on.has(p.id) else Movimento.REST_BENCH + 0.2 * p.s.res))
 	# avversari: stesso recupero dei tuoi (in campo poco, in panchina di piu'); chi e' stanco esce davvero per il compagno piu' fresco dello stesso ruolo
 	var on_o: Array = []
 	for q in t[1]:
@@ -167,7 +175,11 @@ func rest_players() -> void:
 		if not Js.contiene(on_o, o):
 			o["st"] = minf(100.0, (100.0 if o.get("st") == null else o["st"]) + Movimento.REST_BENCH + 0.2 * o["s"]["res"])
 	for q in t[1]:
-		q.st = minf(100.0, q.st + Movimento.REST_FIELD + 0.1 * q.s.res)
+		if g.opt.get("ultimate_team", false) and Js.contiene(avversari, q.ro):
+			q.st = minf(100.0, q.st + _recupero(q.s.res, true))
+		else:
+			# Conservare l'ordine delle somme della simulazione di riferimento.
+			q.st = minf(100.0, q.st + Movimento.REST_FIELD + 0.1 * q.s.res)
 		if q.ro != null:
 			q.ro["st"] = q.st
 	for q in t[1]:
@@ -325,7 +337,7 @@ func use_lines(rec: int) -> void:
 ## PWA: startPoint(rec). Comincia un punto: recupero, linee, schemi e disposizione.
 func start_point(rec: int) -> void:
 	s.eroi.hero_reset()   # prima dei cambi: un lupo mannaro torna com'era prima che un altro giocatore prenda il suo posto (loadOpp scrive in p.s)
-	rest_players()
+	rest_players(rec)
 	use_lines(rec)
 	if g.mixed:   # Mixed (solo app): a ogni meta tutte e due le squadre con il rapporto giusto
 		s.rose.set_lineup(s.rose.lineup_ids())

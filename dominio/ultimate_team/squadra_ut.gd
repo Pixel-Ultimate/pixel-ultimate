@@ -27,11 +27,21 @@ static func nuovo() -> Dictionary:
 
 ## PWA: utSave() (parte): il contenuto salvato di una squadra (il solo torneo contro il computer e Real player; i Superpoteri hanno il loro, `ut_eroi`).
 static func a_dizionario(ut: Dictionary) -> Dictionary:
-	return {"v": UT_SAVE_V, "ms": int(ut.get("ms", 0)), "d": ut["d"], "manual": ut["manual"], "col": ut["col"], "sel": ut["sel"], "round": ut["round"], "tid": ut["tid"], "packs": ut["packs"], "st": ut["st"],
+	var dati := {"v": UT_SAVE_V, "ms": int(ut.get("ms", 0)), "d": ut["d"], "manual": ut["manual"], "col": ut["col"], "sel": ut["sel"], "round": ut["round"], "tid": ut["tid"], "packs": ut["packs"], "st": ut["st"],
 			"res": ut["res"], "coins": ut["coins"], "stat": ut["stat"], "claimed": ut["claimed"], "pity": int(ut.get("pity", 0)), "eq": ut["eq"], "mse": int(ut.get("mse", 0))}
+	if ut.has("selD"):
+		dati["selD"] = ut.selD
+	return dati
 
 
-## PWA: utLoad() (parte) e utLoadSq(o). Da un contenuto salvato; un salvataggio rovinato o vuoto da' lo stato iniziale.
+static func difesa(ut: Dictionary) -> Array:
+	return ut.get("selD", ut.sel)
+
+
+static func completa(ut: Dictionary) -> bool:
+	return ut.sel.size() == 7 and difesa(ut).size() == 7
+
+
 static func da_dizionario(o: Variant) -> Dictionary:
 	var ut: Dictionary = nuovo()
 	if not (o is Dictionary) or not (o.get("col") is Array):
@@ -39,9 +49,14 @@ static func da_dizionario(o: Variant) -> Dictionary:
 	ut["col"] = SostituzioniAtleti.collezione(Identita.aggiorna(o["col"]))   # le carte prese prima della sostituzione dei nomi (dati/identita.gd)
 	var sel: Array = []
 	for i in (o.get("sel", []) as Array):
-		if int(i) >= 0 and int(i) < ut["col"].size():
+		if sel.size() < 7 and not sel.has(int(i)) and int(i) >= 0 and int(i) < ut["col"].size():
 			sel.append(int(i))
 	ut["sel"] = sel
+	if o.get("selD") is Array:
+		ut.selD = []
+		for i in o.selD:
+			if (i is int or i is float) and int(i) >= 0 and int(i) < ut.col.size() and ut.selD.size() < 7 and not ut.selD.has(int(i)):
+				ut.selD.append(int(i))
 	ut["manual"] = Js.vero(o.get("manual"))
 	ut["eq"] = EquipaggiamentoUt.eq_init(o.get("eq"))
 	for c in ut["col"]:
@@ -99,7 +114,7 @@ static func enter(ut: Dictionary) -> void:
 
 ## PWA: utPower(). La forza della squadra: media degli Overall dei 7 titolari, con l'equipaggiamento indossato.
 static func power(ut: Dictionary) -> int:
-	var sel: Array = ut["sel"]
+	var sel: Array = ut.sel + difesa(ut) if ut.has("selD") else ut.sel
 	if sel.is_empty():
 		return 0
 	var t: float = 0.0
@@ -121,6 +136,13 @@ static func auto(ut: Dictionary) -> void:
 	if sel.size() < 7:
 		sel = sel + idx.filter(func(i: int) -> bool: return not sel.has(i)).slice(0, 7 - sel.size())
 	ut["sel"] = sel
+	if not RegolePwa.solo_pwa:
+		var punteggi := {}
+		for i in idx:
+			punteggi[i] = Overall.rate(col[i].s, "D") - (6 if sel.has(i) else 0)
+		var ordine := Js.ordina_stabile(idx, func(a: int, b: int) -> float: return punteggi[b] - punteggi[a])
+		var dif := ordine.filter(func(i: int) -> bool: return col[i].r == "H").slice(0, 2)
+		ut.selD = dif + ordine.filter(func(i: int) -> bool: return not dif.has(i)).slice(0, 7 - dif.size())
 
 
 ## PWA: utMakePack(v). Le carte di un pacchetto di giocatori: rarita' (con le garanzie e il paracadute), poi giocatori veri dei campionati. Aggiorna il paracadute.
@@ -164,7 +186,7 @@ static func open_pack(ut: Dictionary, rng: Rng) -> Array:
 		for p in ut["cur"]:
 			p["isNew"] = true
 			ut["col"].append(p)
-		if (ut["sel"] as Array).size() < 7 or not ut["manual"]:
+		if not ut["manual"] or (ut.col.size() <= 7 and not completa(ut)):
 			auto(ut)   # finche' non scegli tu i titolari, restano i migliori 7
 	return ut["cur"]
 
@@ -172,7 +194,11 @@ static func open_pack(ut: Dictionary, rng: Rng) -> Array:
 ## PWA: utGrowCards(). Crescita lenta delle carte che giocano: ogni 4 partite da titolare +1 alla statistica migliore ancora sotto il massimo (fino a +4 in tutto). Ritorna i nomi di chi e' cresciuto.
 static func grow_cards(ut: Dictionary) -> Array:
 	var out: Array = []
-	for i in ut["sel"]:
+	var impiegati: Array = ut.sel.duplicate()
+	for j in difesa(ut):
+		if not impiegati.has(j):
+			impiegati.append(j)
+	for i in impiegati:
 		var p: Variant = ut["col"][i] if i < ut["col"].size() else null
 		if p == null:
 			continue
@@ -233,13 +259,13 @@ static func nuovo_torneo(ut: Dictionary) -> void:
 
 ## PWA: simUTMatch(). La partita simulata del turno: ritorna {win, a, b, msg, opp} oppure {} se non si puo' giocare.
 static func sim_match(ut: Dictionary, rng: Rng) -> Dictionary:
-	if (ut["sel"] as Array).size() != 7 or ut["st"] != "play" or not (ut["packs"] as Array).is_empty():
+	if not completa(ut) or ut["st"] != "play" or not (ut["packs"] as Array).is_empty():
 		return {}
 	var o: Dictionary = ut["opp"][int(ut["round"])]
 	var t: float = 0.0
-	for i in ut["sel"]:
+	for i in ut.sel + difesa(ut):
 		t += Potenza.mean9(EquipaggiamentoUt.eq_apply(ut["col"][i], ut["eq"]))
-	var my: float = t / 7.0
+	var my: float = t / 14.0
 	var plus: float = float(Punto.DIFF_PLUS[clampi(int(ut["d"]), 0, 3)])
 	var r: Dictionary = PartiteSimulate.sim_match(rng, my, float(o["power"]) + plus, int(ut["d"]))
 	var win: bool = r["a"] > r["b"]
@@ -271,20 +297,26 @@ static func scarta(ut: Dictionary, i: int) -> String:
 	if i < 0 or i >= col.size():
 		return ""
 	var p: Dictionary = col[i]
-	if (ut["sel"] as Array).has(i):
+	if ut.sel.has(i) or difesa(ut).has(i):
 		return "i titolari non si scartano: toglilo prima dai titolari."
 	if col.size() <= 7:
 		return "servono almeno 7 giocatori."
 	var g: int = int(UT_SELL[CarteUt.ut_rar(int(p["ovr"]))[1]])
 	ut["coins"] = int(ut["coins"]) + g
 	col.remove_at(i)
+	if ut.has("selD"):
+		ut.selD = ut.selD.map(func(x: int) -> int: return x - 1 if x > i else x)
 	ut["sel"] = (ut["sel"] as Array).map(func(x: int) -> int: return x - 1 if x > i else x)
 	return "%s scartato: +%d gettoni." % [p["n"], g]
 
 
 ## Mette o toglie un giocatore dai titolari (PWA: gestore di #tmList in modalita' «sel»). Ritorna il testo (vuoto se tutto bene).
-static func titolare(ut: Dictionary, i: int) -> String:
-	var sel: Array = ut["sel"]
+static func titolare(ut: Dictionary, i: int, linea: String = "sel") -> String:
+	if i < 0 or i >= ut.col.size() or linea not in ["sel", "selD"]:
+		return "Selezione non valida"
+	if not ut.has("selD") and not RegolePwa.solo_pwa:
+		ut.selD = ut.sel.duplicate()
+	var sel: Array = ut[linea]
 	var k: int = sel.find(i)
 	ut["manual"] = true
 	if k >= 0:

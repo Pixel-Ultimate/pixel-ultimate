@@ -366,7 +366,7 @@ func avvia_veloce(nome_a: String, nome_b: String, rosa_a: Array, rosa_b: Array, 
 ## con la difficolta' d (0 Facile ... 3 Estrema). L'equipaggiamento vale solo in partita: le carte restano com'erano. Il pavimento del gioco di squadra (flowAll) sostituisce la forma del giorno.
 ## `nome_mio`: il nome della tua squadra (Real player: il nome scelto; il torneo contro il computer: «Ultimate Team»). `eroi` (solo Superpoteri): {hc: livelli delle tue carte eroe, hk: eroe dato a ogni carta
 ## (per posizione nella rosa)}; i tuoi eroi sono le carte assegnate ai titolari, quelli avversari arrivano con la squadra scaricata (`hero`, `hlv`).
-func avvia_ut(rosa_mia: Array, titolari: Array, rosa_opp: Array, nome_opp: String, etichetta: String, d: int, nome_mio: String = "Ultimate Team", eroi: Variant = null) -> void:
+func avvia_ut(rosa_mia: Array, titolari: Array, rosa_opp: Array, nome_opp: String, etichetta: String, d: int, nome_mio: String = "Ultimate Team", eroi: Variant = null, difesa: Array = []) -> void:
 	if not RegolePwa.solo_pwa:
 		g.opt["ultimate_team"] = true
 		g.opt["def"] = 1
@@ -398,6 +398,13 @@ func avvia_ut(rosa_mia: Array, titolari: Array, rosa_opp: Array, nome_opp: Strin
 	g.recorded = false
 	if eroi != null:
 		_eroi_ut(rosa_opp, eroi)
+	if difesa.size() == 7:
+		g.lines = {"o": titolari.duplicate(), "d": difesa.duplicate(), "auto": false}
+		var seconda := rosa_opp.filter(func(p: Dictionary) -> bool: return p.get("ut_dif", false))
+		if seconda.size() == 7:
+			s.opp["ln"] = {"lo": rosa_opp.slice(0, 7), "ld": seconda, "dbl": []}
+		else:
+			s.rose.opp_lines_set()
 	s.pavimento.flow_all()
 	s.schier.start_point(int(g.next_rec))
 
