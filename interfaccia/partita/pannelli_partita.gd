@@ -224,12 +224,25 @@ func abbandona() -> void:
 
 # ---------------------------------------------------------------- intervallo
 
+const SINTESI := {
+	"lupo": ["Tagli profondi", "4 passaggi", "Più velocità, scatto e salto"],
+	"giraffa": ["Presa più ampia", "3 prese alte", "+18 nei duelli, presa più ampia"],
+	"polpo": ["Intercetti più ampi", "2 handblock o tuffi", "Handblock o tuffo potenziato"],
+	"tele": ["Precisione nei lanci", "5 lanci", "Guida il disco col dito"],
+	"clone": ["Agilità e velocità", "4 prese", "Una copia distrae la difesa"],
+	"ghiaccio": ["Visione e difesa", "3 difese", "Rallenta i vicini per 4 s"],
+	"mietitore": ["Resistenza e difesa", "3 difese", "-15 stamina agli avversari"],
+	"vento": ["Lanci lunghi", "4 passaggi", "Vento a favore"],
+	"tempo": ["Visione e regia", "4 prese", "Blocca un avversario per 2,5 s"]
+}
+
+
 func apri_draft() -> void:
 	var g: StatoPartita = _g()
-	var col: VBoxContainer = _apri("Draft degli eroi", "Scegli un eroe per questa partita.", minf(610.0, get_viewport_rect().size.x - 56.0))
-	var offerte: HFlowContainer = HFlowContainer.new()
-	offerte.add_theme_constant_override("h_separation", 6)
-	offerte.add_theme_constant_override("v_separation", 6)
+	var col := _apri("Draft degli eroi", "", get_viewport_rect().size.x - 60)
+	var compatto := get_viewport_rect().size.y < 360 or get_viewport_rect().size.x < 720
+	var offerte := GridContainer.new()
+	offerte.columns = 3
 	col.add_child(offerte)
 	for id in DraftEroi.opzioni(g, 0):
 		var k: String = id.trim_prefix("+")
@@ -237,25 +250,25 @@ func apri_draft() -> void:
 		var livello: int = DraftEroi.livello_scelta(g, 0, id)
 		var dentro: VBoxContainer = VBoxContainer.new()
 		dentro.alignment = BoxContainer.ALIGNMENT_CENTER
-		var b: SchedaScelta = SchedaScelta.new(dentro, "", Vector2(6, 6), 88.0)
+		var b: SchedaScelta = SchedaScelta.new(dentro, "", Vector2(5, 3) if compatto else Vector2(6, 6), 78.0 if compatto else 88.0)
 		b.name = "draft_" + ("aggiorna_" if aumenta else "") + k
-		b.custom_minimum_size.x = minf(175, (get_viewport_rect().size.x - 100) / 2)
-		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		var titolo: Label = b.riga(("↑ " if aumenta else "") + Traduttore.tr_testo(Superpoteri.HERO[k]["n"]), 16)
-		titolo.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		titolo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		dentro.add_theme_constant_override("separation", 0)
+		var testa := HBoxContainer.new()
+		testa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		dentro.add_child(testa)
+		testa.add_child(IconaEroe.new(k, Vector2(30, 24)))
+		var titolo := TemaPixel.etichetta(("↑ " if aumenta else "") + Traduttore.tr_testo(Superpoteri.HERO[k]["n"]), 16)
+		titolo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		titolo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		titolo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		titolo.custom_minimum_size.y = 32
-		var immagine: IconaEroe = IconaEroe.new(k, Vector2(40, 32))
-		immagine.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		dentro.add_child(immagine)
-		dentro.add_child(_livello_draft(livello))
-		b.riga(Traduttore.tr_testo("Livello %d su %d") % [livello, DraftEroi.LV_MAX], 15, TemaPixel.ACCENT)
-		b.riga(str(DraftEroi.ABILITA[k]), 16)
+		testa.add_child(titolo)
+		testa.add_child(TemaPixel.etichetta("Lv.%d" % livello, 14, TemaPixel.ACCENT))
+		for j in 3:
+			var r := b.riga(["Base · ", "Carica · ", "Attiva · "][j] + SINTESI[k][j], 13 if compatto else 15, [TemaPixel.MUTE, TemaPixel.ACCENT, TemaPixel.GOOD][j])
+			r.add_theme_constant_override("line_spacing", -2)
 		for altro in g.draft_eroi["squadre"][0]:
 			if k != altro and Superpoteri.combo_draft(Superpoteri.chiave_coppia(k, altro)):
-				var riga_combo: Label = b.riga("%s + %s" % [Traduttore.tr_testo("Combo"), Traduttore.tr_testo(Superpoteri.HERO[altro]["n"])], 15, TemaPixel.GOOD)
-				riga_combo.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+				testa.add_child(IconaEroe.new(altro, Vector2(20, 16)))
 		b.tooltip_text = "%s · %s" % [Traduttore.tr_testo("Livello %d su %d") % [livello, DraftEroi.LV_MAX], Traduttore.tr_testo(DraftEroi.ABILITA[k])]
 		b.pressed.connect(func() -> void:
 			if ses.comando("eroe", [id, false]):
@@ -263,20 +276,6 @@ func apri_draft() -> void:
 		offerte.add_child(b)
 
 
-func _livello_draft(livello: int) -> Control:
-	var riga: HBoxContainer = HBoxContainer.new()
-	riga.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	riga.alignment = BoxContainer.ALIGNMENT_CENTER
-	for i in DraftEroi.LV_MAX:
-		var tacca: PanelContainer = PanelContainer.new()
-		tacca.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tacca.custom_minimum_size = Vector2(12, 12)
-		tacca.add_theme_stylebox_override("panel", TemaPixel.riquadro(TemaPixel.ACCENT if i < livello else Color("#768295"), TemaPixel.BORDO, 2, Vector2.ZERO))
-		riga.add_child(tacca)
-	return riga
-
-
-## HOOKS.half: la partita e' a meta' (G.mode = «half»); il campo e' fermo da solo.
 func apri_intervallo() -> void:
 	var col: VBoxContainer = _apri_grande("Intervallo", _punteggio())
 	var sch: Button = TemaPixel.pulsante("Schemi", "sec")

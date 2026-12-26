@@ -53,6 +53,21 @@ func test_giro_di_ultimate_team() -> void:
 	var pk: Control = _scena("res://app/schermate/ut_pacchetto.tscn")
 	await albero.process_frame
 	ok("il pacchetto e' chiuso e si puo' aprire", _pulsanti(pk).any(func(t: String) -> bool: return t.begins_with("Apri")), "; ".join(_pulsanti(pk)))
+	var pacco := pk as UtPacchetto
+	var ridotto := Animazioni.forzato
+	Animazioni.forzato = 0
+	pacco._carte = UltimateTeam.make_pack(UtApp.ut.duplicate(true), 1, Rng.new(42))
+	pacco._scopri()
+	await albero.process_frame
+	ok("prima del riepilogo compare un solo giocatore", pacco._zona.find_children("*", "PanelContainer", true, false).filter(func(c): return c is CartaUt).size() == 1)
+	pacco._bottone.pressed.emit()
+	await albero.process_frame
+	await albero.process_frame
+	ok("Mostra tutto passa al riepilogo", pacco._stato == "open" and pacco._zona.find_children("*", "PanelContainer", true, false).filter(func(c): return c is CartaUt).size() == pacco._carte.size())
+	Animazioni.forzato = 1
+	pacco._scopri()
+	ok("con animazioni ridotte si salta la presentazione", pacco._stato == "open")
+	Animazioni.forzato = ridotto
 	pk.queue_free()
 	await albero.process_frame
 	var rng: Rng = Rng.new(5)
@@ -241,3 +256,49 @@ func test_cambio_modalita_con_errori() -> void:
 	for tipo in [ArchivioUt.TIPO_COMPUTER, ArchivioUt.TIPO_REAL, ArchivioUt.TIPO_COSMETICI]:
 		ArchivioUt.elimina(tipo)
 	ArchivioUt.cartella = Salvataggi.CARTELLA
+
+
+func test_divise_skin() -> void:
+	for id in EquipaggiamentoUt.SKIN:
+		var e := EquipaggiamentoUt.eq_init()
+		e.skin = id
+		e.skin_own = ["colori", id]
+		var valido := true
+		for c in EquipaggiamentoUt.EQ_KIT_COL:
+			e.kit.s = c
+			var un := Stadio.divisa_ut(e)
+			var ospite := Stadio.maglia_ospite(un, un.shirt)
+			valido = valido and (id == "blu" or un.shirt == c) and ospite != un.shirt
+			if id == "drago":
+				valido = valido and Stadio.maglia_ospite(un, "#ff4b4b") != "#ff4b4b"
+		ok("divisa e contrasto " + str(id), valido)
+
+
+func test_linee_ut() -> void:
+	var u := UltimateTeam.nuovo()
+	u.col = CarteUt.ut_opp_roster(74, "linee")
+	u.sel = range(7)
+	ok("Vecchia rosa con gli stessi sette", UltimateTeam.completa(u))
+	UltimateTeam.titolare(u, 1, "selD")
+	ok("Difesa incompleta, attacco invariato", not UltimateTeam.completa(u) and u.sel.size() == 7)
+	u.selD = [0, 7, 8, 9, 10, 11, 12]
+	var copia := UltimateTeam.da_dizionario(UltimateTeam.a_dizionario(u))
+	ok("Due linee salvate", copia.selD == u.selD and copia.sel == u.sel)
+	var pk := ClassificaUt.uto_pack(u.col, u.sel, null, u.selD)
+	var opp: Array = ClassificaUt.uto_unpack(pk.m, "linee")
+	ok("Sette difensori online", opp.filter(func(p): return p.get("ut_dif", false)).size() == 7)
+	var sim := MatchSim.new()
+	sim.rng = Rng.new(38)
+	sim.prep.avvia_ut(u.col, u.sel, opp, "Test", "UT", 1, "Casa", null, u.selD)
+	sim.schier.start_point(0)
+	var ids := sim.rose.lineup_ids()
+	ids.sort()
+	ok("Ricezione in attacco", ids == u.sel)
+	sim.sq[0].s.res = 95
+	sim.sq[0].st = 50.0
+	sim.schier.start_point(1)
+	ids = sim.rose.lineup_ids()
+	ids.sort()
+	ok("Pull in difesa", ids == u.selD)
+	ok("Recupero ridotto su punti consecutivi", is_equal_approx(sim.sq[0].st, 57.75))
+	sim.chiudi()

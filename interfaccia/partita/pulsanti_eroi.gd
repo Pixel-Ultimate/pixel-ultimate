@@ -1,7 +1,7 @@
 class_name PulsantiEroi
-extends VBoxContainer
+extends BoxContainer
 ## Superpoteri: un pulsante tondo per ciascuno dei tuoi eroi (al massimo tre) con l'anello del timer, l'anello della combo che si stringe e la barra delle combo.
-## A sinistra, a meta' altezza. PWA: heroHud e i gestori di #heroB (20-ui/20-superpoteri.js), 19-superpoteri.css.
+## Nel draft i pulsanti sono quadrati e affiancati in basso. PWA: heroHud e i gestori di #heroB (20-ui/20-superpoteri.js), 19-superpoteri.css.
 
 const LATO: float = 54.0
 
@@ -15,6 +15,7 @@ var _chiave: String = ""
 
 func _init(sessione: SessioneMotore) -> void:
 	ses = sessione
+	vertical = true
 	add_theme_constant_override("separation", 10)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
@@ -164,8 +165,12 @@ class BottoneEroe:
 		_combo = combo
 		_parte = parte
 		_pronto = pronto
-		_icona.hide()
-		custom_minimum_size = Vector2(128, 38)
+		if _icona.custom_minimum_size.x != 24:
+			_icona.custom_minimum_size = Vector2(24, 20)
+			_icona.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var lato := minf(size.x, size.y)
+		_icona.size = Vector2(lato - 10, lato - 16)
+		_icona.position = Vector2(5, 3)
 		queue_redraw()
 
 
@@ -184,15 +189,8 @@ class BottoneEroe:
 			draw_rect(Rect2(Vector2.ZERO, size), TemaPixel.BORDO)
 			var colore: Color = Color("#713da0") if _combo else (Color("#b63345") if _pronto else TemaPixel.CHIP)
 			draw_rect(Rect2(Vector2(2, 2), size - Vector2(4, 5)), colore)
-			var f: Font = TemaPixel.font(TemaPixel.FONT_TESTO)
-			var nome: String = Traduttore.tr_testo(str(Superpoteri.HERO[eroe]["n"]))
-			nome = ("+ " if _combo else ("! " if _pronto else "")) + nome
-			var dim: int = 15
-			while dim > 12 and f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, dim).x > size.x - 10.0:
-				dim -= 1
-			draw_string(f, Vector2(5, 21), nome, HORIZONTAL_ALIGNMENT_LEFT, -1, dim, TemaPixel.INK)
-			draw_rect(Rect2(5, 26, size.x - 10.0, 6), TemaPixel.BORDO)
-			draw_rect(Rect2(5, 26, (size.x - 10.0) * clampf(_parte, 0, 1), 6), TemaPixel.ACCENT)
+			draw_rect(Rect2(5, size.y - 11, size.x - 10.0, 6), TemaPixel.BORDO)
+			draw_rect(Rect2(5, size.y - 11, (size.x - 10.0) * clampf(_parte, 0, 1), 6), TemaPixel.ACCENT)
 			return
 		var c: Vector2 = size / 2.0
 		var r: float = size.x / 2.0
