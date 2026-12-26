@@ -27,14 +27,21 @@ func edge_of(p: GiocatoreSim) -> float:
 	return 1.0
 
 
+const RITMO_PULL := 1.05
+
+
+func _ritmo_pull() -> float:
+	return RITMO_PULL if g.pull != null and not RegolePwa.solo_pwa else 1.0
+
+
 ## PWA: vmaxOf(p). Velocita' massima: scatti lunghi.
 func vmax_of(p: GiocatoreSim) -> float:
-	return (5.2 + p.s.vel * 0.045) * fatigue(p) * edge_of(p) * s.eroi.hero_slow(p)
+	return (5.2 + p.s.vel * 0.045) * fatigue(p) * edge_of(p) * s.eroi.hero_slow(p) * _ritmo_pull()
 
 
 ## PWA: accOf(p).
 func acc_of(p: GiocatoreSim) -> float:
-	return (3.5 + p.s.sca * 0.085) * fatigue(p) * (1.08 if p.tratto == "explosive" else 1.0) * s.eroi.hero_slow(p)
+	return (3.5 + p.s.sca * 0.085) * fatigue(p) * (1.08 if p.tratto == "explosive" else 1.0) * s.eroi.hero_slow(p) * _ritmo_pull()
 
 
 ## PWA: sprinting(p).
@@ -62,6 +69,10 @@ func move_to(p: GiocatoreSim, tx: float, ty: float, dt: float, am: float = 1.0, 
 	var gelo: float = s.eroi.hero_slow(p)
 	var vmax: float = (5.2 + p.s.vel * 0.045) * ftg * edge_of(p) * gelo * vm
 	var acc: float = (3.5 + p.s.sca * 0.085) * ftg * (1.08 if p.tratto == "explosive" else 1.0) * gelo * am
+	if g.pull != null:
+		var ritmo := _ritmo_pull()
+		vmax *= ritmo
+		acc *= ritmo
 	var braking: bool = false
 	# cambio di direzione netto: se la nuova direzione e' molto diversa da quella di corsa il giocatore frena in linea retta (senza curvare),
 	# poi gira di colpo e riaccelera. Piu' e' ampio il cambio, piu' deve rallentare; con Scatto alto frena meglio e gira a velocita' piu' alta.

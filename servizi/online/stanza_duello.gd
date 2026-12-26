@@ -15,6 +15,7 @@ var _resto := 0.0
 var _intervallo := 0
 var _voti := [false, false]
 var _gara := 0
+var _identita := ""
 
 
 func rivincita(partita: SessioneMotore) -> bool:
@@ -90,6 +91,7 @@ func chiudi() -> void:
 	_numero = 0
 	_voti = [false, false]
 	_gara = 0
+	_identita = ""
 	_intervallo = 0
 	_ultimo = 0
 	_resto = 0.0
@@ -135,6 +137,8 @@ func _ricevi(dato: Variant) -> void:
 		_pubblica()
 	elif sessione == null:
 		if dato is Dictionary and typeof(dato.get("tick")) == TYPE_INT and dato.tick > stato.get("tick", -1):
+			if not dato.has("atleti") and stato.has("atleti"):
+				dato["atleti"] = stato.atleti
 			stato = dato
 			tick = dato.tick
 			fase = "gioco"
@@ -147,14 +151,30 @@ func _ricevi(dato: Variant) -> void:
 func _pubblica() -> void:
 	var sim := sessione.sim
 	var g := sim.g
+	var velocita := PackedVector2Array()
+	var energia := PackedFloat32Array()
 	var posizioni := PackedVector2Array()
 	for squadra in sim.t:
 		for p in squadra:
+			velocita.append(Vector2(p.vx, p.vy))
+			energia.append(p.st)
 			posizioni.append(Vector2(p.x, p.y))
 	stato = {"gara": _gara, "voti": _voti.duplicate(), "target": int(g.target), "tick": tick, "poss": g.poss, "punti": g.score.duplicate(), "disco": g.disc.duplicate(),
 		"pull": g.pull != null, "volo": g.flight != null, "modo": g.mode, "posizioni": posizioni, "ack": _ultimo,
 		"portatore": sim.t[g.poss].find(g.holder), "difensore": sim.t[1 - g.poss].find(g.ctrl),
 		"direzione": g.dir[0], "scena": sessione.stacco.id_scena, "barre": []}
+	stato.merge({"velocita": velocita, "energia": energia, "meta": g.point_no,
+		"vento": g.wind.duplicate(), "rif": g.ref.duplicate(), "marcatore": sim.t[1 - g.poss].find(g.marker),
+		"puller": sim.t[1 - g.poss].find(g.puller), "stall": g.stall_t,
+		"club": [g.my_name, g.opp_name], "pronto": sessione._campo_duello(int(g.poss)),
+		"lanciatore": -1, "traiettoria": {}})
+	var f: Variant = g.flight if g.flight != null else g.pull
+	if f != null:
+		for k in ["sx", "sy", "tx", "ty", "T", "t", "high", "kind", "team", "landed", "cx", "cy", "e", "H"]:
+			if f.has(k):
+				stato.traiettoria[k] = f[k]
+		if f.get("thrower") != null:
+			stato.lanciatore = sim.t[f.thrower.t].find(f.thrower) + 7 * f.thrower.t
 	if g.mode == "cine":
 		for lato in 2:
 			var barra: Variant = sessione.stacco.vista_lato(lato)
@@ -162,6 +182,13 @@ func _pubblica() -> void:
 				break
 			if barra != null:
 				stato.barre.append({"pos": barra.pos, "hw": barra.hw, "yw": barra.yw, "bloccata": barra.locked, "esito": barra.out})
+	var identita := "%d/%d" % [_gara, int(g.point_no)]
+	if _identita != identita:
+		_identita = identita
+		stato["atleti"] = []
+		for squadra in sim.t:
+			for p in squadra:
+				stato.atleti.append([p.name, p.label, p.look.duplicate(), p.f])
 	if canale.put_var(stato) != OK:
 		_perdita()
 
@@ -200,6 +227,8 @@ func aggiorna(dt: float) -> void:
 		tick += 1
 		var g := sessione.sim.g
 		g.tick += 1.0 / 60.0
+		if g.mode != "play" or g.freeze > 0 or g.walk != null or g.pull != null or g.goal_wait != null:
+			g.cdir = null
 		if g.mode == "cine":
 			sessione.stacco.aggiorna(1.0 / 60.0)
 		elif g.mode == "half":

@@ -496,7 +496,7 @@ static func fase_possesso(g: StatoPartita) -> String:
 		return ""
 	var h: GiocatoreSim = g.holder
 	var owner: Variant = g.flight["team"] if g.flight != null else (h.t if h != null else null)
-	return "Pull" if g.pull != null else ("Attacco" if owner == 0 else ("Difesa" if owner == 1 else "Disco libero"))
+	return "Pull" if g.pull != null else ("Attacco" if owner == g.opt.get("lato_locale", 0) else ("Difesa" if owner != null else "Disco libero"))
 
 
 ## Il nodo che disegna sopra i giocatori (disco, effetti, mira, messaggi): figlio della vista dopo il contenitore dei giocatori.
