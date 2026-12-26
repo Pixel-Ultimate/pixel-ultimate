@@ -1,8 +1,6 @@
 extends Control
 ## Amichevole breve. Il campo usa la stessa fotografia della simulazione sui due telefoni.
 const Stanza = preload("res://servizi/online/stanza_duello.gd")
-const BLU := Color("#73baff")
-const ROSSO := Color("#ff737c")
 var rete := Stanza.new()
 var rose: Array
 var scelte: Dictionary
@@ -28,6 +26,17 @@ var dito := -1
 var centro := Vector2.ZERO
 var ultimo_tick := -1
 var attesa := 0.0
+var vista: VistaPartita
+var buffer: SubViewport
+var cam := CameraPartita.new()
+var copia: SessioneMotore
+var scala := 1.0
+var gara_vista := -1
+var mira := Vector2.ZERO
+var dito_mira := -1
+var alto := TemaPixel.pulsante("Alto", "sec")
+var ultimo_invio := -1
+var meta_vista := -1
 
 
 func _ready() -> void:
@@ -44,6 +53,11 @@ func _ready() -> void:
 	ancora.hide()
 	ancora.custom_minimum_size = Vector2(214, 46)
 	ancora.pressed.connect(func(): rete.comando("rivincita", Vector2.ZERO, rete.stato.gara))
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(alto)
+	alto.toggle_mode = true
+	alto.custom_minimum_size = Vector2(124, 48)
+	alto.hide()
 	add_child(cambio)
 	cambio.visible = false
 	cambio.custom_minimum_size = Vector2(124, 48)
@@ -100,11 +114,18 @@ func _dimensioni() -> void:
 	titolo.size = Vector2(size.x - 272, 32)
 	sala.size = Vector2(minf(520, size.x - 60), size.y - 60)
 	sala.position = Vector2((size.x - sala.size.x) / 2, 54)
-	var scala := minf((size.x - 52) / 100, (size.y - 122) / 37)
-	campo = Rect2(Vector2((size.x - scala * 100) / 2, 57), Vector2(100, 37) * scala)
+	campo = Rect2(0, 0, size.x, size.y)
+	if buffer != null:
+		var dim := SchermoPixel.per_riquadro(size, get_viewport().get_final_transform().get_scale().y)
+		scala = dim.k
+		buffer.size = Vector2i(dim.vw, dim.vh)
+		cam.dimensioni(dim.vw, dim.vh, SchermoPixel.altezza_barra(scala))
+		vista.mira.pxs = scala
+		cam.snap = true
 	centro = Vector2(70, size.y - 58)
 	ancora.position = Vector2((size.x - 214) / 2, size.y - 58)
 	cambio.position = Vector2(size.x - 146, size.y - 60)
+	alto.position = cambio.position
 	queue_redraw()
 
 
@@ -177,6 +198,10 @@ func _process(dt: float) -> void:
 		if not risultato.is_empty():
 			queue_redraw()
 			return
+		_pulisci_vista()
+		titolo.show()
+		esci.position = Vector2(18, 10)
+		alto.hide()
 		sala.show()
 		cambio.hide()
 		nota.text = "Connessione interrotta. Verifica Wi-Fi e invito, poi riprova."
@@ -202,7 +227,10 @@ func _process(dt: float) -> void:
 			ses = nuova
 		else:
 			nuova.chiudi()
+	_aggiorna_vista(st, dt)
 	if ruolo != st.poss:
+		dito_mira = -1
+		alto.button_pressed = false
 		ruolo = st.poss
 		indice = -1
 		dito = -1
@@ -213,11 +241,20 @@ func _process(dt: float) -> void:
 	ancora.visible = fine
 	ancora.disabled = st.voti[lato]
 	ancora.text = "In attesa…" if st.voti[lato] else ("Accetta rivincita" if st.voti[1 - lato] else "Rivincita")
-	if st.modo != "play":
+	if st.modo != "play" or not st.get("pronto", true):
 		indice = -1
 		dito = -1
 		leva = Vector2.ZERO
-	cambio.visible = ruolo != lato and st.modo == "play"
+	var pronto: bool = st.get("pronto", st.modo == "play" and not st.pull)
+	cambio.visible = ruolo != lato and pronto
+	alto.visible = ruolo == lato and pronto and not st.volo
+	if not alto.visible:
+		dito_mira = -1
+	if cambio.visible and dito >= 0 and st.tick - ultimo_invio >= 3:
+		rete.comando("guida", leva, indice)
+		ultimo_invio = st.tick
+	titolo.visible = fine
+	esci.position.y = 31
 	titolo.text = ("BLU" if lato == 0 else "ROSSI") + ("   •   ATTACCO" if ruolo == lato else "   •   DIFESA")
 	if fine:
 		titolo.text = "VITTORIA" if st.punti[lato] > st.punti[1 - lato] else "SCONFITTA"
@@ -250,13 +287,23 @@ func _gui_input(e: InputEvent) -> void:
 	if st.modo != "play":
 		return
 	if ruolo == lato:
-		if tocco and e.pressed and campo.has_point(p):
-			rete.comando("lancio", (p - campo.position) / campo.size * Vector2(100, 37))
+		if not alto.visible:
+			return
+		if tocco and e.pressed and dito_mira < 0:
+			dito_mira = id
+		if dito_mira == id:
+			mira = p
+			if tocco and not e.pressed:
+				var punto := cam.to_world(p.x / scala, p.y / scala)
+				rete.comando("lancio", punto, int(alto.button_pressed))
+				alto.button_pressed = false
+				dito_mira = -1
 		return
-	if tocco and e.pressed and p.distance_to(centro) <= 56:
+	if not cambio.visible:
+		return
+	if tocco and e.pressed and dito < 0 and p.distance_to(centro) <= 56:
 		dito = id
-		if indice < 0:
-			indice = maxi(st.difensore, 0)
+		indice = maxi(st.difensore, 0)
 	if dito == id:
 		leva = ((p - centro) / 36).limit_length()
 		rete.comando("guida", leva, indice)
@@ -269,30 +316,24 @@ func _draw() -> void:
 		draw_rect(Rect2(sala.position.x - 18, 58, sala.size.x + 36, size.y - 73), TemaPixel.BG)
 		return
 	var st := rete.stato if risultato.is_empty() else risultato
+	if buffer == null:
+		return
+	draw_texture_rect(buffer.get_texture(), campo, false)
 	var font := TemaPixel.font(TemaPixel.FONT_TESTO)
-	draw_string(font, Vector2(size.x - 128, 27), "%d  -  %d" % st.punti, HORIZONTAL_ALIGNMENT_CENTER, 110, 22, TemaPixel.ACCENT)
-	draw_string(font, Vector2(size.x - 128, 46), "A %d PUNTI" % st.target, HORIZONTAL_ALIGNMENT_CENTER, 110, 15, TemaPixel.MUTE)
-	var scala := campo.size.x / 100
-	draw_rect(campo, Color("#267c55"))
-	for i in 10:
-		draw_rect(Rect2(campo.position + Vector2(10 * i * scala, 0), Vector2(5 * scala, campo.size.y)), Color("#29855a"))
-	for x in [0, 82]:
-		draw_rect(Rect2(campo.position + Vector2(x * scala, 0), Vector2(18 * scala, campo.size.y)), Color("#15355477"))
-	for x in [18, 82]:
-		var a := campo.position + Vector2(x * scala, 0)
-		draw_line(a, a + Vector2(0, campo.size.y), Color.WHITE, 2)
-	draw_rect(campo, Color.WHITE, false, 2)
-	for i in st.posizioni.size():
-		var p: Vector2 = campo.position + st.posizioni[i] * scala
-		if i == (1 - ruolo) * 7 + st.difensore and st.difensore >= 0:
-			draw_arc(p, 14, 0, TAU, 24, TemaPixel.ACCENT, 3)
-		draw_rect(Rect2(p - Vector2(8, 8), Vector2(16, 17)), TemaPixel.BORDO)
-		draw_rect(Rect2(p - Vector2(6, 5), Vector2(12, 12)), BLU if i < 7 else ROSSO)
-		draw_rect(Rect2(p - Vector2(4, 10), Vector2(8, 7)), Color("#ffcf99"))
-	var disco := campo.position + Vector2(st.disco.x, st.disco.y) * scala
-	draw_circle(disco, 6, TemaPixel.BORDO)
-	draw_circle(disco, 4, Color.WHITE)
-	var msg := "Tocca il campo per lanciare" if ruolo == lato else "Usa la leva per difendere"
+	var msg := "Mira e rilascia" if ruolo == lato else "Muovi il difensore"
+	if st.volo:
+		msg = "Disco in volo" if ruolo == lato else "Intercetta"
+	elif not st.get("pronto", true):
+		msg = "Recupero disco"
+	var scelto: int = st.portatore if ruolo == lato else st.difensore
+	if scelto >= 0 and st.modo == "play" and not st.pull:
+		var pos: Vector2 = st.posizioni[lato * 7 + scelto]
+		var piedi := Vector2(cam.sxw(pos.x), cam.syw(pos.y)) * scala
+		if ruolo != lato:
+			draw_arc(piedi, 14, 0, TAU, 28, TemaPixel.ACCENT, 2)
+		if dito_mira >= 0:
+			draw_dashed_line(piedi, mira, Color.WHITE, 2, 7)
+			draw_arc(mira, 10, 0, TAU, 24, TemaPixel.ACCENT, 3)
 	if cambio.visible:
 		draw_circle(centro, 45, Color("#102338cc"))
 		draw_circle(centro + leva * 30, 18, TemaPixel.INK)
@@ -324,12 +365,110 @@ func _draw() -> void:
 	if st.modo == "play" and st.get("pull", false):
 		msg = "Lancio iniziale"
 	var avanti: bool = (st.direzione > 0) == (ruolo == 0)
-	if st.modo == "play":
+	if st.modo == "play" and ruolo == lato and not st.pull:
 		msg = msg + "   >>" if avanti else "<<   " + msg
-	draw_string(TemaPixel.font(TemaPixel.FONT_TESTO), Vector2(128, size.y - 24), msg, HORIZONTAL_ALIGNMENT_CENTER, size.x - 256, 18)
+	var fase := "ATTACCO" if lato == ruolo else "DIFESA"
+	var testo := fase + "  ·  " + msg if st.modo == "play" else msg
+	var w := minf(size.x - 304, font.get_string_size(testo, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 24)
+	draw_rect(Rect2((size.x - w) / 2, size.y - 44, w, 32), Color("#050a13dd"))
+	draw_string(font, Vector2((size.x - w) / 2, size.y - 23), testo, HORIZONTAL_ALIGNMENT_CENTER, w, 16)
+
+
+func _pulisci_vista() -> void:
+	if buffer != null:
+		buffer.queue_free()
+		buffer = null
+		vista = null
+	if copia != null:
+		copia.chiudi()
+		copia = null
+	meta_vista = -1
+	gara_vista = -1
+	dito_mira = -1
+
+
+func _aggiorna_vista(st: Dictionary, dt: float) -> void:
+	if gara_vista != st.gara:
+		_pulisci_vista()
+		gara_vista = st.gara
+		cam = CameraPartita.new()
+		if lato == 1:
+			copia = _sessione(st.gara)
+			copia.abilita_duello_locale()
+			copia.sim.g.opt["lato_locale"] = 1
+			if st.has("club"):
+				copia.sim.g.my_name = st.club[0]
+				copia.sim.g.opp_name = st.club[1]
+		var partita := ses if lato == 0 else copia
+		buffer = SubViewport.new()
+		buffer.disable_3d = true
+		add_child(buffer)
+		vista = VistaPartita.new()
+		buffer.add_child(vista)
+		vista.prepara(partita.sim, cam, partita.comandi)
+		_dimensioni()
+	if lato == 1:
+		_replica(st)
+	var g := vista.sim.g
+	cam.aggiorna(g, dt)
+	vista.dt_disegno = dt
+	vista.aggiorna()
+
+
+# Il secondo telefono disegna solo lo stato ricevuto, senza simulare una seconda partita.
+func _replica(st: Dictionary) -> void:
+	var sim := copia.sim
+	var g := sim.g
+	g.mode = st.modo
+	g.tick = st.tick / 60.0
+	g.poss = st.poss
+	g.point_no = st.get("meta", 1)
+	g.wind = st.get("vento", g.wind)
+	g.ref = st.get("rif", g.ref)
+	g.marker = sim.t[1 - g.poss][st.marcatore] if st.get("marcatore", -1) >= 0 else null
+	g.stall_t = st.get("stall", 0.0)
+	g.score = st.punti
+	g.target = st.target
+	g.dir = [st.direzione, -st.direzione]
+	g.disc = st.disco
+	g.puller = sim.t[1 - g.poss][st.puller] if st.get("puller", -1) >= 0 else null
+	g.holder = sim.t[g.poss][st.portatore] if st.portatore >= 0 else null
+	g.ctrl = sim.t[1 - g.poss][st.difensore] if st.difensore >= 0 else null
+	for i in 14:
+		var p: GiocatoreSim = sim.t[int(i / 7.0)][i % 7]
+		if meta_vista != g.point_no and st.get("atleti", []).size() == 14:
+			var atleta: Array = st.atleti[i]
+			p.name = atleta[0]
+			p.label = atleta[1]
+			p.look = atleta[2]
+			p.f = atleta[3]
+		p.x = st.posizioni[i].x
+		p.y = st.posizioni[i].y
+		if st.has("velocita"):
+			p.vx = st.velocita[i].x
+			p.vy = st.velocita[i].y
+			p.st = st.energia[i]
+	meta_vista = int(g.point_no)
+	var lanciatore: int = st.get("lanciatore", -1)
+	if not st.pull:
+		g.pull = null
+	if not st.volo:
+		g.flight = null
+	if (st.volo or st.pull) and not st.get("traiettoria", {}).is_empty():
+		var f: Variant = g.pull if st.pull else g.flight
+		if f == null:
+			f = {"intended": null}
+		f.merge(st.traiettoria, true)
+		if lanciatore >= 0 and lanciatore < 14:
+			f.thrower = sim.t[int(lanciatore / 7.0)][lanciatore % 7]
+		if st.pull:
+			g.pull = f
+		elif f.has("thrower"):
+			g.flight = f
 
 
 func _exit_tree() -> void:
+	_pulisci_vista()
 	rete.chiudi()
 	if ses != null:
 		ses.chiudi()

@@ -82,9 +82,9 @@ func zoom_target(g: StatoPartita) -> float:
 	if g.mode == "ready":
 		return minf(1.0, vw / (FIELD_L + 6.0) / base_s)
 	if g.mode == "play" or g.mode == "cine":
-		if int(g.poss) == 1 and g.opt.get("difesa_eventi", false):
+		if int(g.poss) != g.opt.get("lato_locale", 0) and g.opt.get("difesa_eventi", false):
 			return 1.33
-		return DEF_ZOOM if int(g.poss) == 1 else ATT_ZOOM
+		return DEF_ZOOM if int(g.poss) != g.opt.get("lato_locale", 0) else ATT_ZOOM
 	return 1.0
 
 
@@ -108,7 +108,7 @@ static func _ease_io(t: float) -> float:
 
 ## PWA: updateCamera(dt, replayDisc). mira: il punto mirato da chi lancia ({wx, wy}) o null; replay_disc: [x, y] del disco nel replay o null.
 func aggiorna(g: StatoPartita, dt: float, mira: Variant = null, replay_disc: Variant = null, disco_visivo: Variant = null) -> void:
-	var defend: bool = g.mode == "play" and int(g.poss) == 1 and g.pull == null
+	var defend: bool = g.mode == "play" and int(g.poss) != g.opt.get("lato_locale", 0) and g.pull == null
 	var zt: float = zoom_target(g)
 	if snap:
 		z = zt

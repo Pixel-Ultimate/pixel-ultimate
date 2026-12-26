@@ -47,3 +47,38 @@ func test_eventi_riservati() -> void:
 	UtAmministrazione.abilitata = attiva
 	UtApp.online = precedente
 	SchermataPartitaVeloce.scelte = scelte
+
+
+func test_duello_comandi_umani() -> void:
+	for lato in 2:
+		var sala := preload("res://app/schermate/duello_wifi.gd").new()
+		sala.scelte = {"a": "One Tribe Next Gen", "b": "CUS Padova Barbastreji", "len": 7, "s": lato}
+		sala.rose = [GenerazioneRose.make_roster(62, "A"), GenerazioneRose.make_roster(62, "B")]
+		albero.root.add_child(sala)
+		var ses := sala._sessione(0)
+		ses.abilita_duello_locale()
+		var sim := ses.sim
+		var g := sim.g
+		for i in 1200:
+			sim.punto.update(1.0 / 60.0)
+			if ses._campo_duello(lato) and g.holder != null:
+				break
+		ok("Riceve la squadra scelta", g.poss == lato and g.holder != null)
+		var portatore: Variant = g.holder
+		var dif := 1 - lato
+		ok("Il portatore non guida la difesa", not ses.guida_duello(lato, 2, Vector2.RIGHT))
+		ok("Il difensore è selezionabile", ses.guida_duello(dif, 2, Vector2.RIGHT))
+		var q: GiocatoreSim = sim.t[dif][2]
+		var x := q.x
+		for i in 60:
+			sim.punto.update(1.0 / 60.0)
+		ok("La leva sposta il difensore", q.x > x and g.ctrl == q)
+		ses.guida_duello(dif, 2, Vector2.ZERO)
+		for i in 150:
+			sim.punto.update(1.0 / 60.0)
+		ok("Nessun passaggio autonomo", g.holder == portatore and g.flight == null)
+		ok("Il difensore frena al rilascio", Vector2(q.vx, q.vy).length() < 0.1)
+		ok("La difesa non può lanciare", not ses.lancio_duello(dif, Vector2(50, 18)))
+		ok("Passaggio manuale", ses.lancio_duello(lato, Vector2(50, 18)) and g.flight != null)
+		ses.chiudi()
+		sala.free()

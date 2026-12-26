@@ -557,6 +557,13 @@ func update_defenders(dt: float) -> void:
 			q.nx = s.rng.intervallo(-am, am)
 			q.ny = s.rng.intervallo(-am, am)
 			q.n_t = s.rng.intervallo(0.6, 1.4)
+		if q == g.ctrl and g.opt.get("due_umani", false) and g.pull == null and g.walk == null:
+			# La leva ha autorità anche a riposo e per entrambe le squadre.
+			var asse := Vector2.ZERO if g.cdir == null else Vector2(g.cdir.x, g.cdir.y)
+			var obiettivo := Vector2(q.x, q.y) + asse * 8.0
+			s.mov.move_to(q, clampf(obiettivo.x, 0.5, FIELD_L - 0.5), clampf(obiettivo.y, 0.5, FIELD_W - 0.5), dt, 1.12, asse.length())
+			q.fl_d = 0.0
+			continue
 		if q == g.ctrl and g.cdir != null:   # lo guidi tu
 			var sp: bool = s.mov.sprinting(q)
 			# Conserva la precisione del comando originale fuori dai duelli assistiti.
