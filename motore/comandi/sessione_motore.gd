@@ -237,6 +237,8 @@ func abilita_duello_locale() -> void:
 	var g := sim.g
 	g.opt = g.opt.duplicate()
 	g.opt.merge({"due_umani": true, "duello_locale": true, "difesa_torneo": true, "difesa_eventi": true, "def": 1}, true)
+	g.hb_wifi = {}
+	g.recupero_hb = [0.0, 0.0]
 	g.auto = false
 	g.dmode = [0, 0]
 	g.cdir = null
@@ -287,7 +289,7 @@ func aggiorna_rilascio(dt: float) -> void:
 	var g := sim.g
 	for lato in 2:
 		g.recupero_hb[lato] = maxf(0.0, g.recupero_hb[lato] - dt)
-	var w := g.hb_wifi
+	var w: Dictionary = g.hb_wifi
 	if w.is_empty():
 		return
 	if g.holder != w.h or not _campo_duello(w.h.t) or g.flight != null:
