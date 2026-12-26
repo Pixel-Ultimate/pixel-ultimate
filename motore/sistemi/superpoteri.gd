@@ -75,8 +75,16 @@ static func _n(v: Variant) -> float:
 # ---------------------------------------------------------------- combo e tempo
 
 ## PWA: comboKey(a,b). Le due chiavi in ordine alfabetico.
-func combo_key(a: String, b: String) -> String:
+static func chiave_coppia(a: String, b: String) -> String:
 	return a + "+" + b if a < b else b + "+" + a
+
+
+func combo_key(a: String, b: String) -> String:
+	return chiave_coppia(a, b)
+
+
+static func combo_draft(ck: String) -> bool:
+	return ck != "giraffa+vento" and HERO_COMBO.has(ck)
 
 
 ## PWA: comboOn(t,k).
@@ -96,7 +104,7 @@ func combo_for(team: int, k: String) -> Variant:
 			continue
 		var ck: String = combo_key(k, o)
 		if not g.draft_eroi.is_empty():
-			if ck != "giraffa+vento" and HERO_COMBO.has(ck) and hero_ready(team, o):
+			if combo_draft(ck) and hero_ready(team, o):
 				return ck
 		elif HERO_COMBO.has(ck) and hero_on(hero_of(team, o), o):
 			return ck
@@ -187,6 +195,10 @@ func hero_lv_of(p: GiocatoreSim) -> int:
 
 ## PWA: heroDur(k,lv).
 func hero_dur(k: String, lv: int) -> float:
+	return durata_livello(k, lv)
+
+
+static func durata_livello(k: String, lv: int) -> float:
 	return HERO[k]["dur"] * (1.0 + HERO_LV_D * ((lv if lv != 0 else 1) - 1))
 
 
@@ -395,7 +407,7 @@ func hero_use(team: int, k: String, combo: bool = false) -> bool:
 		p.hrb = p.s
 		p.s = p.s.duplicate()
 		for sk in HERO_LUPO:
-			p.s[sk] = minf(99.0, p.s[sk] + HERO_LUPO[sk])
+			p.s[sk] = p.s[sk] + HERO_LUPO[sk]
 	if not g.st.has("hero"):
 		g.st["hero"] = [0, 0]
 	g.st["hero"][team] += 1
@@ -437,17 +449,38 @@ func _usa_carica(team: int, k: String, ck: Variant) -> void:
 		s.ganci.emetti("combo", [team, ck, p])
 
 
+const BONUS_DRAFT := {
+	"lupo": ["vel", "sca", "sal"], "giraffa": ["sal", "pre"], "polpo": ["dif", "tuf"],
+	"tele": ["lan", "vis"], "clone": ["agi", "vel"], "ghiaccio": ["dif", "vis"],
+	"mietitore": ["res", "dif"], "vento": ["spa", "lan"], "tempo": ["vis", "lan"]
+}
+
+
+static func bonus_draft(k: String, lv: int) -> Dictionary:
+	var passi := clampi(lv, 1, DraftEroi.LV_MAX) - 1
+	if k == "lupo":
+		return {"vel": 18 + 3 * passi, "sca": 18 + 3 * passi, "sal": 6 + 2 * passi}
+	var chiavi: Array = BONUS_DRAFT[k]
+	return {chiavi[0]: 8 + 3 * passi, chiavi[1]: 4 + 2 * passi}
+
+
 func _attiva_abilita(p: GiocatoreSim, k: String, ck: Variant) -> void:
 	var durata: float = hero_dur(k, hero_lv_of(p))
 	if k in ["polpo", "giraffa"] or ck == "lupo+polpo":
 		durata = 999.0
 	p.hx = durata
 	p.hxd = durata
-	if k == "lupo" or ck == "lupo+polpo" or (ck == "clone+lupo" and k == "clone"):
+	var lv := hero_lv_of(p)
+	var bonus := bonus_draft(k, lv)
+	if ck == "lupo+polpo" or (ck == "clone+lupo" and k == "clone"):
+		var lupo := bonus_draft("lupo", lv)
+		for sk in lupo:
+			bonus[sk] = lupo[sk] + (4 if ck == "lupo+polpo" and sk != "sal" else 0)
+	if p.hrb == null:
 		p.hrb = p.s
-		p.s = p.s.duplicate()
-		for sk in ["vel", "sca", "sal"]:
-			p.s[sk] = minf(99.0, p.s[sk] + (6.0 if sk == "sal" else (22.0 if ck == "lupo+polpo" else 18.0)))
+	p.s = p.hrb.duplicate()
+	for sk in bonus:
+		p.s[sk] += bonus[sk]
 	match k:
 		"clone":
 			clone_make(p)
@@ -572,8 +605,9 @@ func hero_tick(dt: float) -> void:
 				c.wolf = true
 				c.hero = "lupo"
 				c.s = c.o.s.duplicate()
-				for sk in HERO_LUPO:
-					c.s[sk] = minf(99.0, c.s[sk] + HERO_LUPO[sk])
+				if g.draft_eroi.is_empty():
+					for sk in HERO_LUPO:
+						c.s[sk] += HERO_LUPO[sk]
 				c.fool.clear()   # «Branco di lupi»: anche la copia e' un lupo
 			var ice: bool = combo_on(team, "clone+ghiaccio")
 			var sh: bool = combo_on(team, "clone+mietitore")
