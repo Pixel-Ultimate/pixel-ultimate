@@ -237,7 +237,10 @@ func abilita_duello_locale() -> void:
 	var g := sim.g
 	g.opt = g.opt.duplicate()
 	g.opt.merge({"due_umani": true, "duello_locale": true, "difesa_torneo": true, "difesa_eventi": true, "def": 1}, true)
+	g.hb_wifi = {}
+	g.recupero_hb = [0.0, 0.0]
 	g.auto = false
+	g.dmode = [0, 0]
 	g.cdir = null
 
 
@@ -246,23 +249,116 @@ func _campo_duello(lato: int) -> bool:
 	return lato in [0, 1] and g.opt.get("due_umani", false) and g.mode == "play" and g.paused != true and not g.scheme_open and g.freeze <= 0 and g.walk == null and g.pull == null and g.goal_wait == null
 
 
+func mira_duello(lato: int, attiva: bool) -> bool:
+	var g := sim.g
+	if not _campo_duello(lato) or g.poss != lato or g.holder == null or g.flight != null or g.hb_wifi.has("punto"):
+		return false
+	if attiva and not g.hb_wifi.is_empty():
+		return false
+	g.hb_att = null
+	g.hb_wifi = {"h": g.holder, "q": g.marker} if attiva else {}
+	return true
+
+
 func lancio_duello(lato: int, punto: Vector2, alto: bool = false) -> bool:
 	var g := sim.g
 	var h: GiocatoreSim = g.holder
 	if not _campo_duello(lato) or g.poss != lato or h == null or h.t != lato or g.flight != null:
 		return false
-	if not punto.is_finite() or punto.x < 0 or punto.x > Campo.FIELD_L or punto.y < 0 or punto.y > Campo.FIELD_W or MathJs.hypot(punto.x - h.x, punto.y - h.y) < 3.5:
+	if g.hb_wifi.has("punto"):
 		return false
+	if not punto.is_finite() or punto.x < 0 or punto.x > Campo.FIELD_L or punto.y < 0 or punto.y > Campo.FIELD_W or MathJs.hypot(punto.x - h.x, punto.y - h.y) < 3.5:
+		mira_duello(lato, false)
+		return false
+	var q: GiocatoreSim = g.marker
+	if q != null and q == g.ctrl and q.t != lato and Vector2(h.x - q.x, h.y - q.y).length() < 3.8:
+		g.hb_wifi = {"h": h, "q": q, "punto": punto, "alto": alto, "remain": 0.10}
+		return true
+	g.hb_wifi = {}
+	g.hb_att = null
+	return _rilascia_duello(h, punto, alto)
+
+
+func _rilascia_duello(h: GiocatoreSim, punto: Vector2, alto: bool) -> bool:
 	var mira := sim.lanci.compute_aim(h, punto.x, punto.y, alto, true)
 	sim.lanci.do_throw(h, mira.x, mira.y, mira.intended, alto, 1.0)
 	return true
 
 
+func aggiorna_rilascio(dt: float) -> void:
+	var g := sim.g
+	for lato in 2:
+		g.recupero_hb[lato] = maxf(0.0, g.recupero_hb[lato] - dt)
+	var w: Dictionary = g.hb_wifi
+	if w.is_empty():
+		return
+	if g.holder != w.h or not _campo_duello(w.h.t) or g.flight != null:
+		g.hb_wifi = {}
+		g.hb_att = null
+		return
+	if not w.has("punto"):
+		w.q = g.marker
+		if g.hb_att != null:
+			var eta: float = 0.8 - g.recupero_hb[1 - g.poss]
+			if eta >= 0.8 or g.hb_att.q != g.marker:
+				g.hb_att = null
+			elif eta > 0.150001:
+				g.hb_att.qual = maxf(0.0, 0.59 * (0.8 - eta) / 0.65)
+		return
+	w.remain -= dt
+	if w.remain <= 0.000001:
+		g.hb_wifi = {}
+		_rilascia_duello(w.h, w.punto, w.alto)
+
+
+func difesa_duello(lato: int, azione: String, valore: Vector2, indice: int) -> bool:
+	var g := sim.g
+	if not _campo_duello(lato) or g.poss == lato or not valore.is_finite():
+		return false
+	var ia := sim.ia_def
+	match azione:
+		"handblock":
+			if g.recupero_hb[lato] > 0.000001 or sim.lanci.hb_window() == null:
+				return false
+			g.recupero_hb[lato] = 0.8
+			g.hb_att = {"q": g.marker, "qual": 1.0}
+			return true
+		"anticipa":
+			if g.dive_win != null and g.dive_win.get("anticipo", false):
+				return sim.punto.dive_tap()
+			if not ia.anticipo_pronto():
+				return false
+			ia.avvia_anticipo()
+			return true
+		"marcatura":
+			g.dmode[lato] = 1 - int(g.dmode[lato])
+			return true
+	if ia.recupero_anticipo():
+		return false
+	match azione:
+		"cambio":
+			ia.cycle_ctrl(indice)
+		"marcatore":
+			if g.marker == null or g.flight != null or g.marker.t != lato:
+				return false
+			ia.seleziona_torneo(g.marker)
+		"seleziona":
+			return comandi.prendi_vicino(valore.x, valore.y, lato)
+		_:
+			return false
+	return true
+
+
 func guida_duello(lato: int, indice: int, leva: Vector2) -> bool:
 	var g := sim.g
+	if indice == -1 and lato in [0, 1]:
+		indice = sim.t[lato].find(g.ctrl)
 	if not _campo_duello(lato) or g.poss != 1 - lato or indice < 0 or indice >= sim.t[lato].size() or not leva.is_finite():
 		return false
-	g.ctrl = sim.t[lato][indice]
+	if g.ctrl != sim.t[lato][indice]:
+		if sim.ia_def.recupero_anticipo():
+			return false
+		sim.ia_def.seleziona_torneo(sim.t[lato][indice])
 	var v := leva.limit_length()
 	if v == Vector2.ZERO:
 		comandi.dir_difesa(null)

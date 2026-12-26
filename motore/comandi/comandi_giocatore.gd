@@ -122,20 +122,20 @@ func dir_difesa(dx: Variant, dy: Variant = null) -> void:
 
 
 ## Difesa manuale: tocco breve su un altro difensore (pointerup della PWA) = guidi lui.
-func prendi_vicino(wx: float, wy: float) -> bool:
-	if not in_defense() or s.ia_def.recupero_anticipo():
+func prendi_vicino(wx: float, wy: float, lato: int = 0) -> bool:
+	if (not in_defense() and not g.opt.get("due_umani", false)) or s.ia_def.recupero_anticipo():
 		return false
-	var q: GiocatoreSim = near_mate(wx, wy, 0, NEAR_R)
+	var q: GiocatoreSim = near_mate(wx, wy, lato, NEAR_R)
 	var eventi: bool = g.opt.get("difesa_eventi", false)
 	if eventi:
 		# Se il tocco è più vicino a un avversario, scegli chi lo marca.
 		var raggio: float = NEAR_R if q == null else MathJs.hypot(q.x - wx, q.y - 1.4 - wy)
-		var avversario := near_mate(wx, wy, 1, raggio)
+		var avversario := near_mate(wx, wy, 1 - lato, raggio)
 		if avversario != null:
 			if avversario == g.holder and g.marker != null:
 				q = g.marker
 			else:
-				for difensore in t[0]:
+				for difensore in t[lato]:
 					if difensore.mark == avversario:
 						q = difensore
 						break

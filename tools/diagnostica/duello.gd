@@ -108,7 +108,19 @@ func _durate() -> void:
 		sala.set_process(false)
 		sala._apri(Stanza.LOCALE)
 		var guest := Stanza.new()
-		guest.entra(Stanza.PORTA, sala.rete.codice)
+		_verifica(Stanza.pin_valido(sala.rete.codice))
+		if target == 5:
+			_verifica(Stanza.pin_valido("0007") and not Stanza.pin_valido("123") and not Stanza.pin_valido("12a4"))
+			var errato := "%04d" % ((int(sala.rete.codice) + 1) % 10000)
+			_verifica(guest.cerca(errato, Stanza.LOCALE) == OK)
+			for k in 6:
+				guest.aggiorna(0.05)
+				sala._process(0.05)
+			_verifica(guest.fase == "ricerca" and sala.rete.fase == "attesa")
+			guest._scadenza = 0
+			guest.aggiorna(0.05)
+			_verifica(guest.fase == "chiusa" and not guest.errore.is_empty())
+		_verifica(guest.cerca(sala.rete.codice, Stanza.LOCALE) == OK)
 		for k in 50:
 			guest.aggiorna(0.05)
 			sala._process(0.05)

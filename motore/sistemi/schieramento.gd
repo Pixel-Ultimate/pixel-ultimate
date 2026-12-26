@@ -260,7 +260,8 @@ func opp_schemes() -> void:
 	var o: Dictionary = g.obs
 	if not o.is_empty() and o["n"] >= 5.0 and lv["adapt"] > 0.0:
 		pr = clampf(pr + lv["adapt"] * ((o["u"] / o["n"] - 0.5) * 1.3 - (o["d"] / o["n"] - 0.15) * 2.2), 0.03, 0.95)
-	g.dmode[1] = 1 if s.rng.prossimo() < pr else 0
+	if not g.opt.get("due_umani", false):
+		g.dmode[1] = 1 if s.rng.prossimo() < pr else 0
 	if g.auto:
 		g.dmode[0] = 1 if s.rng.prossimo() < s.punto.id_of(0)["press"] else 0
 

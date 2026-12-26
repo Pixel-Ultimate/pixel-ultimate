@@ -415,7 +415,7 @@ func hb_rel(th: GiocatoreSim, mk: GiocatoreSim) -> float:
 
 ## PWA: hbProb(th,info,mk,ha). Probabilita' di handblock del marcatore sul rilascio.
 func hb_prob(th: GiocatoreSim, info: Dictionary, mk: GiocatoreSim, ha: Variant) -> float:
-	if mk.t == 1 or g.auto or g.skip == true or not s.defman():
+	if (mk.t == 1 and not g.opt.get("due_umani", false)) or g.auto or g.skip == true or not s.defman():
 		return clampf(hb_curve(HB_AI, info["c"]) * hb_rel(th, mk) * s.punto.aik(mk.t)["hb"] * HB_K, 0.0, 0.9)   # marcatore avversario, prova automatica o difesa automatica: decidono le statistiche
 	if ha == null:
 		return 0.0   # il tuo marcatore senza tocco: 0%
@@ -431,10 +431,14 @@ func hb_dur(h: GiocatoreSim, mk: GiocatoreSim) -> float:
 func hb_window() -> Variant:
 	var h: GiocatoreSim = g.holder
 	var mk: GiocatoreSim = g.marker
-	if g.mode != "play" or g.flight != null or g.walk != null or h == null or h.t != 1 or mk == null or mk.t != 0 or not s.defman() or g.skip == true:
+	if g.mode != "play" or g.flight != null or g.walk != null or h == null or mk == null or mk.t == h.t or (h.t != 1 and not g.opt.get("due_umani", false)) or not s.defman() or g.skip == true:
 		return null
 	if g.opt.get("difesa_torneo", false) and mk != g.ctrl:
 		return null
+	if g.opt.get("due_umani", false):
+		if g.hb_wifi.is_empty() or g.hb_wifi.q != mk or MathJs.hypot(mk.x - h.x, mk.y - h.y) >= 3.8:
+			return null
+		return {"q": mk, "done": g.hb_att != null or g.recupero_hb[mk.t] > 0.000001, "qual": g.hb_att.qual if g.hb_att != null else 0.0}
 	if MathJs.hypot(mk.x - h.x, mk.y - h.y) > 3.8 or g.think <= 0.0:
 		return null
 	var wd: float = hb_dur(h, mk)
@@ -447,7 +451,7 @@ func hb_window() -> Variant:
 ## PWA: tryHandblock(). Tocco sul cerchio: il tempismo decide la qualita' (-1 se non c'e' la finestra o hai gia' provato).
 func try_handblock() -> float:
 	var w: Variant = hb_window()
-	if w == null or g.hb_att != null:
+	if w == null or g.hb_att != null or g.opt.get("due_umani", false):
 		return -1.0
 	# il momento perfetto e' quando il cerchio arriva sull'anello interno: con il cerchio piu' veloce la tolleranza in secondi si accorcia
 	var e: float = (w["remain"] - 0.12) / (w["tot"] - 0.12)
