@@ -492,3 +492,58 @@ func test_eventi_anticipo_perfetto() -> void:
 		vicino("durata " + caso, 0.30 if caso == "torneo" else 0.35, sim.ia_def.residuo_scatto())
 		if perfetto:
 			vicino("recupero perfetto", 0.70, sim.ia_def._tempo_anticipo)
+
+
+func test_difesa_wifi_entrambi_i_lati() -> void:
+	for lato in 2:
+		var sim := MatchSim.new()
+		sim.rng = Rng.new(7)
+		sim.prep.prepara_test(GenerazioneRose.make_roster(60, "wifi-A"), GenerazioneRose.make_roster(60, "wifi-B"), {"rec": 1 - lato, "lvl": 1})
+		var ses := SessioneMotore.new(sim)
+		ses.abilita_duello_locale()
+		var g := sim.g
+		g.mode = "play"
+		g.poss = 1 - lato
+		g.pull = null
+		g.walk = null
+		g.freeze = 0.0
+		g.scheme_open = false
+		var q: GiocatoreSim = sim.t[lato][1]
+		var h: GiocatoreSim = sim.t[1 - lato][0]
+		g.ctrl = q
+		g.marker = q
+		g.holder = h
+		h.x = 40
+		q.x = 41
+		h.y = 18
+		q.y = 18
+		ok("mira visibile", ses.mira_duello(1 - lato, true) and sim.lanci.hb_window() != null)
+		ok("tentativo sulla finta", ses.difesa_duello(lato, "handblock", Vector2.ZERO, 0))
+		ok("finta senza lancio", ses.mira_duello(1 - lato, false) and g.flight == null and g.hb_att == null)
+		ses.mira_duello(1 - lato, true)
+		ses.aggiorna_rilascio(0.79)
+		ok("recupero dopo finta", not ses.difesa_duello(lato, "handblock", Vector2.ZERO, 0))
+		ses.aggiorna_rilascio(0.02)
+		ok("nuovo tentativo", ses.difesa_duello(lato, "handblock", Vector2.ZERO, 0))
+		ses.aggiorna_rilascio(0.15)
+		ok("tempismo perfetto", g.hb_att.qual == 1.0)
+		ses.aggiorna_rilascio(0.20)
+		ok("troppo presto", g.hb_att.qual < 0.6)
+		ses.aggiorna_rilascio(0.46)
+		ok("preparazione del lancio", ses.lancio_duello(1 - lato, Vector2(62, 18)) and not g.hb_wifi.is_empty())
+		ses.aggiorna_rilascio(0.09)
+		ok("solo difesa", not ses.difesa_duello(1 - lato, "handblock", Vector2.ZERO, 0))
+		ok("handblock manuale", ses.difesa_duello(lato, "handblock", Vector2.ZERO, 0) and g.hb_att.qual > 0.99)
+		ok("un tentativo", not ses.difesa_duello(lato, "handblock", Vector2.ZERO, 0))
+		g.hb_wifi.clear()
+		g.hb_att = null
+		g.holder = null
+		g.marker = null
+		q.st = 100.0
+		q.x = 56.0 - (20.0 + sim.mov.vmax_of(q) * IaDifesa.ANTICIPO_VELOCITA) * 0.20
+		g.flight = {"team": 1 - lato, "sx": 60.0, "sy": 18.0, "tx": 40.0, "ty": 18.0, "cx": 0.0, "cy": 0.0, "t": 0.20, "T": 1.0, "e": 1.0, "H": 0.1}
+		g.cdir = {"x": 1.0, "y": 0.0}
+		ok("anticipo perfetto Wi-Fi", ses.difesa_duello(lato, "anticipa", Vector2.ZERO, 0) and sim.ia_def.passo_perfetto(q))
+		vicino("durata Wi-Fi", 0.35, sim.ia_def.residuo_scatto())
+		ok("cambio bloccato in scatto", not ses.difesa_duello(lato, "cambio", Vector2.ZERO, 0))
+		ses.chiudi()
