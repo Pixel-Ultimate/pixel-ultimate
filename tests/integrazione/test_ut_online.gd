@@ -410,10 +410,27 @@ func test_partita_superpoteri() -> void:
 	for i in 4:
 		DraftEroi.azione(sim.g, lupo, "passaggio")
 	ok("due cariche rendono disponibili le Chimere", sim.eroi.combo_ready(0, "polpo") and sim.eroi.combo_ready(0, "lupo"))
+	lupo.s.vel = 95.0
 	ok("un tocco attiva i due eroi e la combo", partita.sessione.comando("eroe", ["lupo", true]) and sim.eroi.chimera(polpo) and sim.eroi.chimera(lupo))
+	ok("il bonus Chimera supera 99", lupo.s.vel == 120.0)
 	ok("le Chimere mantengono il potere e consumano le cariche", float(sim.g.cmb[0]["t"]) > 600.0 and DraftEroi.carica(sim.g, 0, "polpo") == 0.0 and DraftEroi.carica(sim.g, 0, "lupo") == 0.0)
 	sim.schier.start_point(0)
-	ok("le Chimere terminano al pull successivo", sim.g.cmb[0] == null)
+	ok("le Chimere terminano al pull successivo", sim.g.cmb[0] == null and lupo.s.vel == 95.0)
+	for k in Superpoteri.HERO_K:
+		var precedente: Dictionary = {}
+		for lv in range(1, DraftEroi.LV_MAX + 1):
+			sim.g.draft_eroi["squadre"][0] = {k: lv}
+			DraftEroi.applica(sim)
+			var portatore: GiocatoreSim = sim.eroi.hero_of(0, k)
+			var base: Dictionary = portatore.s.duplicate()
+			sim.eroi._attiva_abilita(portatore, k, null)
+			var valori := Superpoteri.bonus_draft(k, lv)
+			var corretti := true
+			for stat in valori:
+				corretti = corretti and valori[stat] > precedente.get(stat, 0) and is_equal_approx(portatore.s[stat], base[stat] + valori[stat])
+			sim.eroi.hero_end(portatore)
+			ok("bonus crescente e ripristino %s livello %d" % [k, lv], corretti and portatore.s == base)
+			precedente = valori
 	partita.queue_free()
 	await albero.process_frame
 	UtApp.online = UtOnline.new()

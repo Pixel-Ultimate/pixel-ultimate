@@ -274,8 +274,8 @@ static func tasto(nome: String, disegno: String, titolo: String, sotto: String, 
 
 
 ## Il quadratino con il numero sopra «Questa settimana», del colore della cosa piu' urgente. PWA: .hpn.
-static func segnalino(su: Control, righe: Array) -> void:
-	if righe.is_empty():
+static func segnalino(su: Control, righe: Array, totale: int) -> void:
+	if totale == 0:
 		return
 	var colore: Color = TemaPixel.GOOD
 	if righe.any(func(x: Array) -> bool: return x[0] == "bad"):
@@ -286,7 +286,7 @@ static func segnalino(su: Control, righe: Array) -> void:
 	p.name = "segnalino"
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_theme_stylebox_override("panel", TemaPixel.riquadro(colore, Color.BLACK, 2, Vector2(6, 3)))
-	var l: Label = TemaPixel.etichetta(str(righe.size()), 9, Color("#233148"), true)
+	var l: Label = TemaPixel.etichetta(str(totale), 9, Color("#233148"), true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	p.add_child(l)
 	p.set_anchors_preset(Control.PRESET_TOP_RIGHT)

@@ -63,7 +63,9 @@ static func striscia_sponsor(nome: String) -> Control:
 	p.name = "striscia_sponsor"
 	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var s: StyleBoxFlat = TemaPixel.riquadro(Color(str(m["bg"])), Color("#2e4361"), 2, Vector2(6, 4))
-	s.content_margin_right = 12.0
+	s.content_margin_right = 10.0
+	s.content_margin_top = 7.0
+	s.content_margin_bottom = 5.0
 	p.add_theme_stylebox_override("panel", s)
 	var r: HBoxContainer = HBoxContainer.new()
 	r.add_theme_constant_override("separation", 8)
@@ -83,17 +85,20 @@ static func striscia_sponsor(nome: String) -> Control:
 					logo.draw_rect(Rect2((x + 1) * q, (y + 1) * q, q + 0.2, q + 0.2), Color(str(m["ink" if ch == "a" else "ac"]))))
 	r.add_child(logo)
 	var testi: VBoxContainer = VBoxContainer.new()
-	testi.add_theme_constant_override("separation", 3)
+	testi.add_theme_constant_override("separation", 1)
+	testi.alignment = BoxContainer.ALIGNMENT_CENTER
 	r.add_child(testi)
 	var n: Label = valore(Cartelloni.upc(nome))
 	n.add_theme_font_override("font", TemaPixel.font(TemaPixel.FONT_NUMERI))
 	n.add_theme_font_size_override("font_size", 9)
 	n.add_theme_color_override("font_color", Color(str(m["ink"])))
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	testi.add_child(n)
 	if str(m.get("sl", "")) != "":
 		var sl: Label = valore(str(m["sl"]))
 		sl.add_theme_font_size_override("font_size", 15)
 		sl.add_theme_color_override("font_color", Color(str(m["ac"])))
+		sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		testi.add_child(sl)
 	return p
 
