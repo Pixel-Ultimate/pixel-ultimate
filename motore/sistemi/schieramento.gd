@@ -175,7 +175,11 @@ func rest_players(rec: int = -1) -> void:
 		if not Js.contiene(on_o, o):
 			o["st"] = minf(100.0, (100.0 if o.get("st") == null else o["st"]) + Movimento.REST_BENCH + 0.2 * o["s"]["res"])
 	for q in t[1]:
-		q.st = minf(100.0, q.st + _recupero(q.s.res, Js.contiene(avversari, q.ro)))
+		if g.opt.get("ultimate_team", false) and Js.contiene(avversari, q.ro):
+			q.st = minf(100.0, q.st + _recupero(q.s.res, true))
+		else:
+			# Conservare l'ordine delle somme della simulazione di riferimento.
+			q.st = minf(100.0, q.st + Movimento.REST_FIELD + 0.1 * q.s.res)
 		if q.ro != null:
 			q.ro["st"] = q.st
 	for q in t[1]:
