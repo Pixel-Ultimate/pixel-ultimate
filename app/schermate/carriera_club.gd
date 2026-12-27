@@ -470,8 +470,14 @@ func _spiegazioni_societa(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 
 func _societa(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 	var griglia := _colonne_societa(pagina)
+	var sinistra := VBoxContainer.new()
+	var destra := VBoxContainer.new()
+	for lato in [sinistra, destra]:
+		lato.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lato.add_theme_constant_override("separation", 6)
+		griglia.add_child(lato)
 	var col := PezziClub.scheda("")
-	griglia.add_child(col.get_parent())
+	sinistra.add_child(col.get_parent())
 	col.add_theme_constant_override("separation", 5)
 	_stato_club(col, sv)
 	# avviso del rosso (PWA: redNoteHTML)
@@ -485,19 +491,18 @@ func _societa(pagina: VBoxContainer, sv: StatoCarriera) -> void:
 		col.add_child(rosa)
 	var sponsor := PezziClub.scheda("Sponsor e obiettivo")
 	sponsor.add_theme_constant_override("separation", 6)
-	griglia.add_child(sponsor.get_parent())
+	destra.add_child(sponsor.get_parent())
 	_sponsor(sponsor, sv)
 	if spiegazioni.has("soc"):
 		_spiegazioni_societa(pagina, sv)
-	var squadra := _colonne_societa(pagina)
 	var obiettivi := PezziClub.scheda("Obiettivi dei giocatori")
-	squadra.add_child(obiettivi.get_parent())
+	sinistra.add_child(obiettivi.get_parent())
 	_obiettivi_giocatori(obiettivi, sv)
 	var attivita: VBoxContainer = PezziClub.scheda("Attività di squadra")
 	var pannello_attivita := attivita.get_parent() as PanelContainer
 	pannello_attivita.add_theme_stylebox_override("panel", TemaPixel.riquadro(RiquadriCasa.FONDO, TemaPixel.LINE, 2, Vector2(10, 8)))
 	attivita.add_theme_constant_override("separation", 6)
-	squadra.add_child(pannello_attivita)
+	destra.add_child(pannello_attivita)
 	_attivita_squadra(attivita, sv)
 
 
@@ -566,7 +571,7 @@ func _attivita_squadra(col: VBoxContainer, sv: StatoCarriera) -> void:
 		var costo: int = Economia.costo_attivita(sv, id)
 		var recupero: float = minf(100.0 - sv.chem, float(voce["intesa"]))
 		var nome: String = Traduttore.tr_testo(voce["nome"])
-		var effetto: String = Traduttore.tr_testo("+%s affiatamento") % str(snappedf(recupero, 0.1)).replace(".", ",")
+		var effetto: String = Traduttore.tr_testo("+%s affiatamento") % String.num(snappedf(recupero, 0.1), 1).trim_suffix(".0").replace(".", ",")
 		var prezzo: String = Traduttore.tr_testo("Costo: %d crediti") % costo
 		var moneta: String = "%d %s" % [costo, TraduzioneGioco.MONETA]
 		var riga: HBoxContainer = HBoxContainer.new()
@@ -592,7 +597,7 @@ func _attivita_squadra(col: VBoxContainer, sv: StatoCarriera) -> void:
 		dettagli.add_theme_constant_override("separation", 0)
 		dettagli.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		dettagli.add_child(importo)
-		dettagli.custom_minimum_size.x = 104
+		dettagli.custom_minimum_size.x = 116
 		_testo(dettagli, effetto, TemaPixel.GOOD, 14)
 		riga.add_child(dettagli)
 		col.add_child(riga)

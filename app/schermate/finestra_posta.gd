@@ -6,6 +6,10 @@ extends Control
 signal chiusa
 
 # nome e colore dell'etichetta di ogni avviso (PWA: AL_KIND)
+const ATTIVITA: Dictionary = {
+		"train": ["Allenamento", "#ffb347"], "roster": ["Squadra", "#c9a0ff"], "club": ["Società", "#7fd8ff"],
+		"sponsor": ["Sponsor", "#ffd23f"], "market": ["Mercato", "#8fe3b0"],
+	}
 const AL_KIND: Dictionary = {"ret": ["Ritiro", "#c9a0ff"], "inj": ["Infortunio", "#ffa3a6"], "ok": ["Rientro", "#4fe58f"], "mood": ["Spogliatoio", "#ff9a3a"], "off": ["Offerta", "#ffd23f"], "dec": ["Declino", "#9fb0de"],
 	"up": ["Crescita", "#4fe58f"], "bye": ["Addio", "#e8ecf8"], "dir": ["Dirigenza", "#ffa3a6"], "goal": ["Obiettivo", "#7fd8ff"], "ach": ["Traguardo", "#ffd23f"], "club": ["Club", "#5ac8ff"],
 	"evt": ["Imprevisto", "#ffb347"], "tired": ["Fatica", "#ff9a3a"], "staff": ["Staff", "#7fd8ff"], "mkt": ["Mercato", "#8fe3b0"]}
@@ -245,10 +249,7 @@ func _settimana(sv: StatoCarriera, lista: Array) -> void:
 
 func _carta_attivita(r: Array) -> Control:
 	var dove: String = r[2]
-	var voce: Array = {
-		"train": ["Allenamento", "#ffb347"], "roster": ["Squadra", "#c9a0ff"], "club": ["Società", "#7fd8ff"],
-		"sponsor": ["Sponsor", "#ffd23f"], "market": ["Mercato", "#8fe3b0"],
-	}[dove]
+	var voce: Array = ATTIVITA[dove]
 	var interno: VBoxContainer = VBoxContainer.new()
 	interno.alignment = BoxContainer.ALIGNMENT_CENTER
 	interno.add_theme_constant_override("separation", 5)

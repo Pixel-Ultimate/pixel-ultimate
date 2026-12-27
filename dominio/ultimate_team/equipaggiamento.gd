@@ -66,8 +66,8 @@ static func scegli_skin(e: Dictionary, id: String, gratuito: bool = false) -> bo
 static func divisa(e: Dictionary) -> Dictionary:
 	match e.get("skin"):
 		"colori": return e["kit"]
-		SKIN_TIFOSO: return KIT_TIFOSO
-		_: return EQ_KIT0
+		SKIN_TIFOSO: return e["kit"] if e.get("skin_own", []).has("colori") else KIT_TIFOSO
+		_: return e["kit"] if e.get("skin", "blu") != "blu" and e.get("skin_own", []).has("colori") else EQ_KIT0
 
 
 ## PWA: eqCode(q,n). Il numero di un pacchetto equipaggiamento: qualita' + 10 x accessori + 300.

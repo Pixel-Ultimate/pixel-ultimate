@@ -14,36 +14,46 @@ var _stile_rarita: StyleBox
 
 
 ## Una carta giocatore.
-static func giocatore(p: Dictionary) -> CartaUt:
+static func giocatore(p: Dictionary, grande: bool = false) -> CartaUt:
 	var c: CartaUt = CartaUt.new()
 	var rar: Array = CarteUt.ut_rar(int(p["ovr"]))
 	c.rarita = rar[1]
 	var col: VBoxContainer = VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", -3)
-	col.add_child(TemaPixel.etichetta(str(p["ovr"]), 20, COLORI_RARITA[c.rarita], true))
-	(col.get_child(0) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var nome: Label = TemaPixel.etichetta(str(p["n"]), 13, TemaPixel.INK)
+	col.add_theme_constant_override("separation", 0)
+	var testa := HBoxContainer.new()
+	testa.alignment = BoxContainer.ALIGNMENT_CENTER
+	testa.add_theme_constant_override("separation", 7)
+	testa.add_child(Ritratti.controllo(p, 88 if grande else 40))
+	var voto := TemaPixel.etichetta(str(p["ovr"]), 36 if grande else 20, COLORI_RARITA[c.rarita], true)
+	voto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	testa.add_child(voto)
+	col.add_child(testa)
+	var nome: Label = TemaPixel.etichetta(str(p["n"]), 23 if grande else 13, TemaPixel.INK)
 	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nome.clip_text = true
 	col.add_child(nome)
 	var ruolo: String = Overall.POS_NAME[Overall.pos_of(p)]
-	var r: Label = TemaPixel.etichetta("%s · %s" % [ruolo, rar[0]], 11, TemaPixel.MUTE)
+	var r: Label = TemaPixel.etichetta("%s · %s" % [ruolo, rar[0]], 16 if grande else 11, TemaPixel.MUTE)
 	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(r)
 	if Js.vero(p.get("cl")):
-		var cl: Label = TemaPixel.etichetta(str(p["cl"]), 11, TemaPixel.MUTE)
+		var cl: Label = TemaPixel.etichetta(str(p["cl"]), 16 if grande else 11, TemaPixel.MUTE)
 		cl.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cl.clip_text = true
 		col.add_child(cl)
 	var tr: String = str(p.get("trait", "")) if p.get("trait") != null else ""
 	if tr != "" and Tratti.TRAITS.has(tr):
-		var t: Label = TemaPixel.etichetta(str(Tratti.TRAITS[tr][0]), 11, Color("#e0b3ff"))
+		var t: Label = TemaPixel.etichetta(str(Tratti.TRAITS[tr][0]), 16 if grande else 11, Color("#e0b3ff"))
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(t)
 	c._imposta(col)
+	if grande:
+		c.custom_minimum_size = Vector2(280, 202)
+		nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		r.add_theme_color_override("font_color", COLORI_RARITA[c.rarita])
 	return c
 
 
@@ -107,11 +117,14 @@ func _imposta(contenuto: Control) -> void:
 
 
 ## Mostra il dorso (un disco) al posto della carta, finche' non si chiama `gira()` o non la si tocca. Il bordo e' neutro: il colore della rarita' si scopre solo girando (suspense).
-func faccia_giu(qualita: int) -> void:
+func faccia_giu(_qualita: int) -> void:
 	girata = false
 	_fronte.visible = false
 	add_theme_stylebox_override("panel", TemaPixel.riquadro(TemaPixel.PANEL, TemaPixel.BORDO, 3, Vector2(4, 5)))
-	_dorso = DiscoUt.new(qualita, "")
+	var retro := TemaPixel.etichetta("?", 42, TemaPixel.MUTE, true)
+	retro.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	retro.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_dorso = retro
 	_dorso.custom_minimum_size = Vector2(80, 64)
 	add_child(_dorso)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -141,7 +154,7 @@ func gira() -> void:
 func _festa() -> void:
 	var s: ScoppioUt = ScoppioUt.new()
 	add_child(s)
-	s.avvia(COLORI_RARITA[rarita], 14 if rarita == "rar" else (26 if rarita == "epi" else 44), 120.0 if rarita == "rar" else 190.0)
+	s.avvia(COLORI_RARITA[rarita], 14 if rarita == "rar" else (38 if rarita == "epi" else 62), 120.0 if rarita == "rar" else (255.0 if rarita == "epi" else 340.0))
 	if rarita != "rar":
 		var salto: Tween = create_tween()
 		salto.tween_property(self, "scale:y", 1.18, 0.1)

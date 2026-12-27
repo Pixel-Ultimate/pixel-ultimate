@@ -1,9 +1,7 @@
 class_name UtPacchetto
 extends GuscioSchermata
-## L'apertura di un pacchetto di Ultimate Team (PWA: schermata «utPack», renderPack, pkOpen). Non c'e' un pulsante «Apri» prima: un pacchetto arrivato (comprato, premio del torneo o di un traguardo, il primo) si apre subito.
-## Tre tempi: il disco chiuso (si tocca o «Apri»), la carica (il disco trema; piu' e' rara la carta migliore, piu' dura), poi le carte coperte che si girano una alla volta, la migliore per ultima; prima di un Epico o
-## di una Leggenda c'e' una pausa e un annuncio. «Mostra tutto» le gira subito. Dietro il disco che si carica girano raggi del colore del pacchetto (RaggiUt), all'apertura
-## scoppia una pioggia di quadratini, e le carte Epiche e Leggendarie si girano con i raggi dietro. Con le animazioni ridotte niente di tutto questo.
+## Dopo il disco, i giocatori appaiono uno alla volta e poi tutti insieme.
+## Mostra tutto e la modalità a movimento ridotto passano direttamente al riepilogo.
 
 ## La scena a cui si torna quando i pacchetti sono finiti.
 static var indietro: String = "res://app/schermate/ut_computer.tscn"
@@ -143,6 +141,10 @@ func _suggerimento(v: int) -> String:
 	return "questo contiene di sicuro un Epico" if int(UtApp.ut.get("pity", 0)) + 1 >= PacchettiUt.UT_PITY else "più sono forti, più sono rari"
 
 
+func _grado(rc: String) -> int:
+	return maxi(0, ["com", "unc", "rar", "epi", "leg"].find(rc))
+
+
 func _rarita_di(p: Dictionary) -> String:
 	if Js.vero(p.get("eq")):
 		return EquipaggiamentoUt.EQ_RAR[clampi(int(p["r"]), 0, 2)][1]
@@ -188,7 +190,11 @@ func _apri_pronto() -> void:
 	d.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_centro(palco)
 	var fermo: bool = Animazioni.ridotto()   # PWA: pkStill, niente carica del disco
-	var durata: float = 0.0 if fermo else float(CARICA[q])
+	_carte = UltimateTeam.open_pack(ut, UtApp.rng())
+	var grado := 0
+	for p in _carte:
+		grado = maxi(grado, _grado(_rarita_di(p)))
+	var durata: float = 0.0 if fermo else float(CARICA[q]) + 0.13 * grado
 	_palco = palco
 	if not fermo:
 		var raggi: RaggiUt = RaggiUt.new(colore_pacchetto(q), 150.0 + 12.0 * float(q))
@@ -203,15 +209,13 @@ func _apri_pronto() -> void:
 		# il disco trema sempre di piu' e si gonfia: l'attesa si sente
 		d.pivot_offset = d.custom_minimum_size / 2.0
 		var tw: Tween = create_tween()
-		for i in 10:
-			var forza: float = 0.05 + 0.014 * float(i)
-			tw.tween_property(d, "rotation", -forza if i % 2 == 0 else forza, durata / 12.0)
-		tw.tween_property(d, "rotation", 0.0, durata / 12.0)
+		var passi := 10 + 2 * grado
+		for i in passi:
+			var forza: float = 0.035 + (0.08 + 0.035 * grado) * float(i) / passi
+			tw.tween_property(d, "rotation", -forza if i % 2 == 0 else forza, durata / (passi + 1))
+		tw.tween_property(d, "rotation", 0.0, durata / (passi + 1))
 		create_tween().tween_property(d, "scale", Vector2(1.3, 1.3), durata).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	var inizio: int = Time.get_ticks_msec()
-	# _apri entra qui solo a catalogo pronto oppure per accessori ed eroi,
-	# che non leggono le carte dei giocatori. Nessun calcolo durante la carica.
-	_carte = UltimateTeam.open_pack(ut, UtApp.rng())
 	if UtApp.salva() != OK:
 		errore_archivio(salva_e_continua.bind(UtApp.salva, _scopri))
 		return
@@ -249,7 +253,73 @@ func _lampo(q: int) -> void:
 	await get_tree().create_timer(0.12).timeout
 
 
-## Le carte coperte che si girano una alla volta; la migliore per ultima.
+## Il pacchetto è già stato assegnato e salvato. Qui si mostra solo il risultato.
+func _presenta(id_locale: int) -> void:
+	_stato = "presentazione"
+	_bottone.text = "Mostra tutto"
+	_bottone.disabled = false
+	_bottone.show()
+	for i in _carte.size():
+		if not _vivo or id_locale != _id_apertura or _stato != "presentazione":
+			return
+		_svuota_zona()
+		imposta_titolo("Giocatore %d di %d" % [i + 1, _carte.size()])
+		var centro := CenterContainer.new()
+		centro.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_zona.add_child(centro)
+		var carta := CartaUt.giocatore(_carte[i], true)
+		carta.faccia_giu(CarteUt.ut_pk_q(_v))
+		centro.add_child(carta)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		if not _vivo or id_locale != _id_apertura or _stato != "presentazione":
+			return
+		var rc := carta.rarita
+		var grado := _grado(rc)
+		carta.pivot_offset = carta.size * 0.5
+		for j in [0, 2, 5, 11, 18][grado]:
+			if carta.girata:
+				break
+			carta.rotation = (1 if j % 2 else -1) * (0.009 * grado + 0.003 * j)
+			await get_tree().create_timer(0.055).timeout
+			if not _vivo or id_locale != _id_apertura or _stato != "presentazione":
+				return
+		carta.rotation = 0
+		carta.gira()
+		if rc in ["epi", "leg"]:
+			_raggi_carta(carta, rc)
+		await get_tree().create_timer(2.15 if rc == "leg" else (1.8 if rc == "epi" else 1.15)).timeout
+	if _vivo and id_locale == _id_apertura and _stato == "presentazione":
+		_riepilogo()
+
+
+func _riepilogo() -> void:
+	_stato = "open"
+	_svuota_zona()
+	for r in get_children():
+		if r is RaggiUt:
+			r.queue_free()
+	imposta_titolo("Ecco i tuoi giocatori")
+	var scorri := ScrollContainer.new()
+	scorri.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scorri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_zona.add_child(scorri)
+	var fila := GridContainer.new()
+	fila.columns = 5
+	fila.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.add_theme_constant_override("h_separation", 7)
+	fila.add_theme_constant_override("v_separation", 7)
+	scorri.add_child(fila)
+	for p in _carte:
+		var c := CartaUt.giocatore(p)
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fila.add_child(c)
+	_bottone.show()
+	_bottone.disabled = false
+	_bottone.text = "Continua" if UtApp.ut.packs.is_empty() else "Prossimo pacchetto (%d)" % UtApp.ut.packs.size()
+
+
+
 func _scopri() -> void:
 	var id_locale: int = _id_apertura
 	_stato = "open"
@@ -257,6 +327,12 @@ func _scopri() -> void:
 	_zona.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_svuota_zona()
 	var primo: Dictionary = _carte[0] if not _carte.is_empty() else {}
+	if not primo.is_empty() and not Js.vero(primo.get("eq")) and not primo.has("hk"):
+		if _salta:
+			_riepilogo()
+		else:
+			_presenta(id_locale)
+		return
 	imposta_titolo("Ecco i tuoi accessori" if Js.vero(primo.get("eq")) else ("Ecco i tuoi eroi" if primo.has("hk") else "Ecco i tuoi giocatori"))
 	# .ucards: cinque per riga; con tanti giocatori si scorre (il pulsante in fondo resta in vista)
 	var scorri: ScrollContainer = ScrollContainer.new()
@@ -335,7 +411,7 @@ static func colore_pacchetto(q: int) -> Color:
 func _raggi_carta(c: CartaUt, rc: String) -> void:
 	if Animazioni.ridotto():
 		return
-	var r: RaggiUt = RaggiUt.new(CartaUt.COLORI_RARITA[rc], 95.0 if rc == "epi" else 120.0)
+	var r: RaggiUt = RaggiUt.new(CartaUt.COLORI_RARITA[rc], 235.0 if rc == "epi" else 310.0)
 	r.name = "raggi"
 	# sulla schermata, subito sopra lo sfondo e sotto le carte: dentro la lista che scorre sarebbero tagliati al bordo
 	r.position = c.get_global_rect().get_center() - get_global_rect().position
@@ -344,8 +420,8 @@ func _raggi_carta(c: CartaUt, rc: String) -> void:
 	var tw: Tween = r.create_tween()
 	tw.tween_interval(0.28)   # dopo il giro della carta
 	tw.tween_property(r, "forza", 1.0, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(r, "angolo", PI * 0.6, 1.6)
-	tw.tween_property(r, "forza", 0.0, 0.5).set_delay(0.6 if rc == "leg" else 0.2)
+	tw.parallel().tween_property(r, "angolo", PI * 0.65, 1.65)
+	tw.parallel().tween_property(r, "forza", 0.0, 0.4).set_delay(1.25 if rc == "leg" else 0.95)
 	tw.tween_callback(r.queue_free)
 
 
@@ -364,6 +440,8 @@ func _suspense(c: CartaUt, secondi: float) -> void:
 
 func _avanti() -> void:
 	match _stato:
+		"presentazione":
+			_riepilogo()
 		"closed":
 			_apri()
 		"open":

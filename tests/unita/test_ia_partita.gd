@@ -377,3 +377,36 @@ func test_cambio_conserva_bersaglio_alla_pressione() -> void:
 	sim.ia_def.update_defenders(DT)
 	ok("il nuovo portatore non ruba il cambio appena eseguito", sim.g.ctrl == prossimo)
 	sim.chiudi()
+
+
+func test_duello_locale() -> void:
+	for lato in [0, 1]:
+		var s := _campo(lato)
+		var g := s.g
+		g.poss = lato
+		g.pull = null
+		g.walk = null
+		g.freeze = 0
+		g.scheme_open = false
+		g.think = -1
+		var ses := SessioneMotore.new(s)
+		var meta := Vector2(48, 7)
+		ok("duello disabilitato di base", not ses.lancio_duello(lato, meta))
+		ses.abilita_duello_locale()
+		ok("ruoli separati", not ses.lancio_duello(1 - lato, meta) and not ses.guida_duello(lato, 2, Vector2.LEFT))
+		ok("ingressi errati", not ses.lancio_duello(lato, Vector2.INF) and not ses.guida_duello(1 - lato, -1, Vector2.LEFT))
+		ok("difensore selezionato", ses.guida_duello(1 - lato, 2, Vector2.LEFT))
+		var q: GiocatoreSim = s.t[1 - lato][2]
+		for i in 10:
+			s.punto.update(DT)
+		ok("difensore guidato", g.ctrl == q and q.x < 80)
+		ok("nessun lancio IA", g.holder == s.t[lato][0] and g.flight == null)
+		ok("rilascio leva", ses.guida_duello(1 - lato, 2, Vector2.ZERO) and g.cdir == null)
+		ok("lancio umano", ses.lancio_duello(lato, meta) and g.flight != null and g.flight.team == lato)
+		ok("lancio doppio respinto", not ses.lancio_duello(lato, meta))
+		s.prese.turnover(1 - lato, q.x, q.y, q, "")
+		s.punto.update(DT)
+		ok("cambio possesso", g.ctrl != null and g.ctrl.t == lato and g.cdir == null)
+		ok("vecchio attacco bloccato", not ses.lancio_duello(lato, meta))
+		ok("ruoli invertiti", ses.guida_duello(lato, 3, Vector2.RIGHT) and ses.lancio_duello(1 - lato, meta))
+		ses.chiudi()

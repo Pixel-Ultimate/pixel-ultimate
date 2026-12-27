@@ -442,6 +442,23 @@ func aggiorna() -> void:
 	elif _scatto_giu:
 		_scatto_giu = false
 	_eroi.aggiorna()
+	if _eroi.visible and not g.draft_eroi.is_empty():
+		_eroi.vertical = false
+		if _eroi.get_theme_constant("separation") != 5:
+			_eroi.add_theme_constant_override("separation", 5)
+		var n := maxi(1, g.hk[0].size())
+		var lato := minf(52, _tuffo.size.y)
+		var larg := n * lato + (n - 1) * 5
+		var sx := _ctrl.position.x + _ctrl.get_combined_minimum_size().x + 6 if _ctrl.visible else 6.0
+		var dx := minf(_tuffo.position.x, _blocca.position.x) - 6 if _tuffo.visible else size.x - 12
+		var x := clampf((size.x - larg) / 2, sx, maxf(sx, dx - larg))
+		var y: float = size.y - Layout.sicuri()["bottom"] - lato - 10
+		if dx - sx < larg:
+			x = (size.x - larg) / 2
+			y -= lato + 6
+		for b in _eroi._bottoni:
+			b.custom_minimum_size = Vector2(lato, lato)
+		ancora(_eroi, 0, 0, x, y, larg, lato)
 	# messaggi di stato: solo il conto alla rovescia e il disco da raccogliere
 	var hint: String = ""
 	if g.mode == "ready" and int(g.pull_team) == 1 and not g.scheme_open:

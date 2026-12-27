@@ -317,14 +317,25 @@ func draw_dive_win(g: StatoPartita) -> void:
 ## PWA: drawHb(). Handblock a tempo (difesa manuale): il cerchio sul tuo marcatore.
 func draw_hb(s: MatchSim) -> void:
 	var g: StatoPartita = s.g
-	if g.ctrl != null and s.ia_def.in_anticipo(g.ctrl) and not Animazioni.ridotto():
+	if g.ctrl != null and (s.ia_def.in_anticipo(g.ctrl) or g.opt.get("scatto_remoto", false)):
+		var perfetto: bool = s.ia_def.passo_perfetto(g.ctrl) or g.opt.get("perfetto_remoto", false)
 		var asse := Vector2(g.ctrl.vx, g.ctrl.vy).normalized()
 		var marcatore := _centro(g.ctrl)
 		var centro := Vector2(marcatore.x, marcatore.y - 8.0)
-		for lato in [-1, 1]:
-			var da: Vector2 = centro + asse.orthogonal() * lato * 3.0 - asse * 6.0
-			var fine: Vector2 = da - asse * (12.0 if lato == 1 else 8.0)
-			p.pline(da.x, da.y, fine.x, fine.y, "#74f89b" if s.ia_def.passo_perfetto(g.ctrl) else "#63e6ff", 2)
+		if perfetto:
+			# Segnale leggibile anche a zoom basso e con animazioni ridotte.
+			p.pring(marcatore.x, marcatore.y + 3, 13, 6, Pittore.OUT, 4)
+			p.pring(marcatore.x, marcatore.y + 3, 13, 6, "#55ff8b", 2)
+		if not Animazioni.ridotto():
+			var lati := [-1, 0, 1] if perfetto else [-1, 1]
+			for lato in lati:
+				var da: Vector2 = centro + asse.orthogonal() * lato * (5.0 if perfetto else 3.0) - asse * 6.0
+				var fine: Vector2 = da - asse * ((21.0 if lato == 0 else 16.0) if perfetto else (12.0 if lato == 1 else 8.0))
+				if perfetto:
+					p.pline(da.x, da.y, fine.x, fine.y, Pittore.OUT, 5)
+					p.pline(da.x, da.y, fine.x, fine.y, "#55ff8b", 3)
+				else:
+					p.pline(da.x, da.y, fine.x, fine.y, "#63e6ff", 2)
 	var uomo: GiocatoreSim = s.ia_def.avversario_duello()
 	if uomo != null:
 		var avversario := _centro(uomo)
@@ -333,11 +344,14 @@ func draw_hb(s: MatchSim) -> void:
 		for lato in [-1, 1]:
 			p.pline(ux + lato * 4, uy - 3, ux, uy, Pittore.OUT, 4)
 			p.pline(ux + lato * 4, uy - 3, ux, uy, "#63e6ff", 2)
+	var wifi: bool = g.opt.get("due_umani", false)
+	if wifi and g.poss == g.opt.get("lato_locale", 0):
+		return
 	var w: Variant = s.lanci.hb_window()
 	var r0: int = 11
 	if w != null:
 		var q: GiocatoreSim = w["q"]
-		var k: float = clampf((w["remain"] - 0.12) / (w["tot"] - 0.12), 0.0, 1.0)
+		var k: float = 0.45 if wifi else clampf((w["remain"] - 0.12) / (w["tot"] - 0.12), 0.0, 1.0)
 		var r: int = _ri(r0 * (1.0 + 1.8 * k))
 		var qu: float = w["qual"]
 		var esito: String = esito_da_qualita(qu)

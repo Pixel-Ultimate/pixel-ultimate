@@ -1,7 +1,7 @@
 class_name UtOnline
 extends RefCounted
 ## Real player e Superpoteri online (PWA: 40-modalita/04-ut-online.js, funzioni uo*). Partite a distanza contro le squadre di altri giocatori, senza che siano online insieme: ognuno carica la propria squadra
-## (7 titolari e le migliori 7 riserve) su Firebase; «Inizia partita» sceglie la squadra di un giocatore con punti Elo vicini ai tuoi e la fa giocare all'IA. I punti cambiano solo a chi gioca (regole in
+## (7 in attacco e 7 in difesa e le migliori 7 riserve) su Firebase; «Inizia partita» sceglie la squadra di un giocatore con punti Elo vicini ai tuoi e la fa giocare all'IA. I punti cambiano solo a chi gioca (regole in
 ## `ClassificaUt`) e finiscono nella classifica online. I Superpoteri giocano come Real player ma con un profilo, una classifica e squadre loro: radice «uh» invece di «ut» nel database.
 ## Il profilo (id anonimo di Firebase, nome, punti, partite, token di rinnovo) sta in un file; `dirty` = risultato non ancora inviato: e' la coda senza rete, riparte alla prossima occasione.
 ## Le chiamate di rete si fanno con `await` e ritornano un esito {ok, ...}; un errore porta con se' l'esito di Firebase (`e`), che `messaggio_errore` trasforma in una frase per il giocatore.
@@ -289,18 +289,18 @@ func _scrivi(compito: Callable) -> Variant:
 
 # ---------------------------------------------------------------- squadra e avversario
 
-## PWA: uoSync(). Carica la tua squadra e i tuoi punti (se un risultato non e' ancora partito, parte adesso). {ok, pk} (pk = null se non c'e' il profilo o i 7 titolari).
+## PWA: uoSync(). Carica la tua squadra e i tuoi punti (se un risultato non e' ancora partito, parte adesso). {ok, pk} (pk = null se non c'e' il profilo o i 7 in attacco e 7 in difesa).
 func sincronizza(ut: Dictionary) -> Dictionary:
 	if errore_salvataggio != OK:
 		return {"ok": false, "e": {"locale": true}}
-	if p.is_empty() or (ut["sel"] as Array).size() != 7:
+	if p.is_empty() or not UltimateTeam.completa(ut):
 		return {"ok": true, "pk": null}
 	if hm:
 		EroiUt.ut_hero_fix(ut)
 	var profilo: Dictionary = p
 	var v: int = _versione_profilo
 	var col: Array = SostituzioniAtleti.collezione(ut["col"]).map(func(c: Dictionary) -> Dictionary: return EquipaggiamentoUt.eq_apply(c, ut["eq"]))   # online la squadra va con l'equipaggiamento che indossi: e' quella che gli altri affrontano
-	var pk: Dictionary = ClassificaUt.uto_pack(col, ut["sel"], ut["hc"] if hm else null)
+	var pk: Dictionary = ClassificaUt.uto_pack(col, ut["sel"], ut["hc"] if hm else null, UltimateTeam.difesa(ut))
 	var radice_: String = radice()
 	return await _scrivi(func() -> Dictionary:
 		if v != _versione_profilo:
@@ -340,6 +340,12 @@ func sincronizza(ut: Dictionary) -> Dictionary:
 				return s
 		if v == _versione_profilo:
 			e = await _db("PUT", "%s/teams/%s" % [radice_, profilo["id"]], {"m": pk["m"]})
+			if not e["ok"] and Firebase.negato(e):
+				# Compatibilità con i server precedenti alle due linee.
+				var vecchia: Array = pk.m.duplicate(true)
+				for carta in vecchia:
+					carta.erase("dif")
+				e = await _db("PUT", "%s/teams/%s" % [radice_, profilo["id"]], {"m": vecchia})
 			if not e["ok"]:
 				return {"ok": false, "e": e}
 		return {"ok": true, "pk": pk})

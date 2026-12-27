@@ -111,10 +111,9 @@ func test_due_barre_con_un_solo_esito() -> void:
 	var sim := MatchSim.new()
 	sim.rng = Rng.new(7)
 	sim.prep.prepara_test(GenerazioneRose.make_roster(60, "A"), GenerazioneRose.make_roster(60, "B"), {"rec": 1, "lvl": 1})
-	sim.g.opt["difesa_torneo"] = true
-	sim.g.opt["duello_locale"] = true
 	var ses := SessioneMotore.new(sim)
 	var st := ses.stacco
+	ses.abilita_duello_locale()
 	var esiti := []
 	var spec := {"kind": "jump", "duello": true, "a": sim.t[0][0], "d": sim.t[1][0],
 		"resolve": func(a: float, d: float) -> String: return "att" if a > d else "def",
@@ -122,19 +121,30 @@ func test_due_barre_con_un_solo_esito() -> void:
 	st.inizia(spec)
 	st.aggiorna(1.0)
 	st.cine.pos = 0.5
-	ok("prima barra bloccata", st.tocco() and not st.tocco())
+	ok("prima barra bloccata", ses.tocco_duello(0, st.id_scena) and not ses.tocco_duello(0, st.id_scena))
 	st.aggiorna(0.6)
 	st.salta()
 	ok("la scena attende il secondo tocco", sim.g.mode == "cine" and st.cine.phase == "aim")
 	var seconda: Dictionary = st.vista_lato(1)
 	seconda.pos = 0.0
-	ok("secondo tocco indipendente", st.tocco(1))
+	ok("secondo tocco indipendente", ses.tocco_duello(1, st.id_scena))
 	st.aggiorna(0.5)
 	ok("esito condiviso", st.cine.out == "att" and seconda.out == "att")
 	st.aggiorna(1.5)
 	ok("una sola ripresa", sim.g.mode == "play" and esiti == ["att"])
 	st.inizia(spec)
-	st.aggiorna(2.5)
+	st.aggiorna(1.0)
+	ok("tocco precedente respinto", not ses.tocco_duello(0, st.id_scena - 1))
+	st.aggiorna(1.5)
 	st.aggiorna(1.5)
 	ok("il timeout sblocca la scena", sim.g.mode == "play" and esiti.size() == 2)
 	ses.chiudi()
+
+
+func test_velocita_barra_giocatori_forti() -> void:
+	vicino("velocità minima originale dei giocatori deboli", 2.3, Stacco.velocita_presa(0.0, 0.72))
+	vicino("giocatore forte a Facile", 1.65, Stacco.velocita_presa(1.0, 1.0))
+	vicino("giocatore forte a Difficile", 1.895, Stacco.velocita_presa(1.0, 0.72))
+	vicino("giocatore forte a Estrema", 2.0, Stacco.velocita_presa(1.0, 0.60))
+	ok("forti conservano un vantaggio", Stacco.velocita_presa(1.0, 0.72) < Stacco.velocita_presa(0.5, 0.72))
+	vicino("regole storiche invariate", 1.3, Stacco.velocita_presa(1.0, 0.72, true))

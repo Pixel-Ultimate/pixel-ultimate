@@ -49,13 +49,8 @@ func _mostra() -> void:
 	svuota()
 	var ut: Dictionary = UtApp.ut
 	var e: Dictionary = ut["eq"]
-	corpo.add_child(TemaPixel.etichetta("%s %s   ◆ %s" % [TraduzioneGioco.MONETA, "∞" if _illimitato else str(int(ut["coins"])), "∞" if _illimitato else str(int(e["gemme"]))], 20, TemaPixel.ACCENT))
-	var riga: HBoxContainer = HBoxContainer.new()
-	riga.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	corpo.add_child(riga)
-	var menu: VBoxContainer = VBoxContainer.new()
-	menu.custom_minimum_size.x = 130
-	riga.add_child(menu)
+	var menu := HBoxContainer.new()
+	corpo.add_child(menu)
 	var pacchetti: Array = UltimateTeam.shop_list(ut)
 	for titolo in (["Skin"] if pacchetti.is_empty() else ["Pacchetti", "Skin"]):
 		var scheda_skin: bool = titolo == "Skin"
@@ -63,46 +58,66 @@ func _mostra() -> void:
 		tasto.pressed.connect(func() -> void:
 			_skin = scheda_skin
 			_mostra())
+		tasto.custom_minimum_size.x = 125
 		menu.add_child(tasto)
+	var saldo := TemaPixel.etichetta("%s %s   ◆ %s" % [TraduzioneGioco.MONETA, "∞" if _illimitato else str(int(ut["coins"])), "∞" if _illimitato else str(int(e["gemme"]))], 20, TemaPixel.ACCENT)
+	saldo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	saldo.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	menu.add_child(saldo)
 	var scorri: ScrollContainer = ScrollContainer.new()
 	scorri.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scorri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scorri.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	riga.add_child(scorri)
+	corpo.add_child(scorri)
 	if _skin:
 		_mostra_skin(scorri, e)
 		return
-	var griglia: HFlowContainer = HFlowContainer.new()   # PWA: .shopl, carte affiancate e centrate
-	griglia.alignment = FlowContainer.ALIGNMENT_CENTER
-	griglia.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	griglia.add_theme_constant_override("h_separation", 10)
-	griglia.add_theme_constant_override("v_separation", 10)
-	scorri.add_child(griglia)
-	for it in pacchetti:
-		griglia.add_child(_pacchetto(ut, it))
+	var catalogo := VBoxContainer.new()
+	catalogo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	catalogo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scorri.add_child(catalogo)
+	for gruppo in [pacchetti.slice(0, 2), pacchetti.slice(2)]:
+		var fila := HBoxContainer.new()
+		fila.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		fila.add_theme_constant_override("separation", 8)
+		catalogo.add_child(fila)
+		for it in gruppo:
+			fila.add_child(_pacchetto(ut, it))
 
 
-## PWA: .shopi. Il disco, il nome, che cosa contiene e «Compra».
+const VETRINA := {
+	"std": ["Standard", "5 giocatori di tutti i ruoli", "#aaceff"],
+	"oro": ["Oro", "5 giocatori · Almeno un Raro", "#ffd23f"],
+	"han": ["Handler", "3 Handler", "#42d3bf"],
+	"cut": ["Cutter", "3 Cutter", "#ffaf42"],
+	"eq": ["Equipaggiamento", "2 accessori diversi", "#ca9bff"]
+}
+
+
 func _pacchetto(ut: Dictionary, it: Dictionary) -> Control:
-	var p: PanelContainer = PanelContainer.new()
-	p.custom_minimum_size = Vector2(196, 0)
-	p.add_theme_stylebox_override("panel", TemaPixel.riquadro(RiquadriCasa.FONDO, Color("#e8eef7"), 2, Vector2(8, 8)))
-	var v: VBoxContainer = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 5)
+	var dati: Array = VETRINA[it.k]
+	var tinta := Color(dati[2])
+	var p := PanelContainer.new()
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	p.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color("#223853"), tinta, 2, Vector2(7, 5)))
+	var v := VBoxContainer.new()
 	p.add_child(v)
-	var disco: DiscoUt = DiscoUt.new(int(it["q"]), str(it["cards"]), str(it["role"]))
-	disco.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(disco)
-	for pezzo in [[str(it["n"]), 18, TemaPixel.INK], [str(it["d"]), 13, RiquadriCasa.PICCOLA]]:
-		var l: Label = TemaPixel.etichetta(pezzo[0], pezzo[1], pezzo[2])
+	var top := HBoxContainer.new()
+	top.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(top)
+	var disco := DiscoUt.new(int(it.q), str(it.cards), str(it.role))
+	disco.custom_minimum_size = Vector2(106 if it.k in ["std", "oro"] else 72, 54)
+	disco.tooltip_text = it.d
+	top.add_child(disco)
+	var info := VBoxContainer.new()
+	info.alignment = BoxContainer.ALIGNMENT_CENTER
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(info)
+	for j in 2:
+		var l := TemaPixel.etichetta(dati[j], 18 if j == 0 else 13, tinta if j == 0 else RiquadriCasa.PICCOLA)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.custom_minimum_size = Vector2(180, 0)
 		l.add_theme_constant_override("line_spacing", -4)
-		v.add_child(l)
-	var spazio: Control = Control.new()
-	spazio.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	v.add_child(spazio)
+		info.add_child(l)
 	var c: int = UltimateTeam.prezzo_pacchetto(ut, it)
 	var b: Button = TemaPixel.pulsante("Compra · %s %s" % ["∞" if _illimitato else str(c), TraduzioneGioco.MONETA], "go")
 	b.name = "compra_%s" % it["k"]

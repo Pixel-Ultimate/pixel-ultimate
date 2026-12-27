@@ -13,7 +13,7 @@ func _ready() -> void:
 		Navigazione.apri.call_deferred("res://app/schermate/ut_modalita.tscn")
 		return
 	costruisci("La tua squadra", UtApp.casa())
-	var migliori: Button = TemaPixel.pulsante("Migliori 7", "sec")
+	var migliori: Button = TemaPixel.pulsante("Migliori linee", "sec")
 	migliori.name = "migliori"
 	migliori.add_theme_font_size_override("font_size", 15)
 	migliori.pressed.connect(func() -> void:
@@ -43,7 +43,7 @@ func _mostra() -> void:
 			_mostra())
 		barra.add_child(b)
 	var soldi: String = "%s %d" % [TraduzioneGioco.MONETA, int(ut["coins"])]
-	var info: Array[String] = ["Titolari: %d/7" % (ut["sel"] as Array).size(), "Forza: %d" % UltimateTeam.power(ut)]
+	var info: Array[String] = ["ATT %d/7 · DIF %d/7" % [ut.sel.size(), UltimateTeam.difesa(ut).size()], "Forza: %d" % UltimateTeam.power(ut)]
 	var stato: Label = TemaPixel.etichetta(" · ".join(info.map(Traduttore.tr_testo)) + " · " + soldi, 16, TemaPixel.MUTE)
 	stato.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stato.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -58,17 +58,25 @@ func _mostra() -> void:
 	var lista: Container = HFlowContainer.new() if vista == "carte" else VBoxContainer.new()
 	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scorri.add_child(lista)
+	if vista == "tabella":
+		lista.add_child(CartaGiocatore.riepilogo(_riga_ut()))
+	else:
+		lista.resized.connect(func() -> void:
+			lista.add_theme_constant_override("h_separation", SchermataCarrieraRosa._spazio_carte(lista.size.x))
+			for carta in lista.get_children():
+				carta.larghezza_colonna(SchermataCarrieraRosa._larghezza_carta(lista.size.x)))
+		lista.add_theme_constant_override("v_separation", SchermataCarrieraRosa.SPAZIO_CARTE)
 	var indici: Array = _ordinati(col)
 	# Al ritorno servono subito tutte le righe per ripristinare lo scorrimento.
 	if posizione == 0 and indici.size() > 20:
 		_righe.avvia(indici.size(), func(k: int) -> bool:
-			lista.add_child(_giocatore(ut, indici[k]))
+			lista.add_child(_giocatore(ut, indici[k], lista.size.x, k))
 			return true, 8)
 		return
 	if _righe.in_corso():
 		_righe.avvia(0, Callable())
 	for i in indici:
-		lista.add_child(_giocatore(ut, i))
+		lista.add_child(_giocatore(ut, i, lista.size.x, lista.get_child_count()))
 	if posizione > 0:
 		scorri.set_deferred("scroll_vertical", posizione)
 
@@ -77,47 +85,66 @@ func _ordinati(col: Array) -> Array:
 	return Js.ordina_stabile(range(col.size()), func(a: int, b: int) -> float: return float(col[b]["ovr"] - col[a]["ovr"]))
 
 
-func _giocatore(ut: Dictionary, i: int) -> SchedaScelta:
-	var p: Dictionary = ut["col"][i]
-	var titolare: bool = (ut["sel"] as Array).has(i)
-	var interno: Container = VBoxContainer.new() if vista == "carte" else HBoxContainer.new()
-	interno.add_theme_constant_override("separation", 6)
-	var volto: TextureRect = Ritratti.controllo(p, 40 if vista == "carte" else 32)
-	volto.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	volto.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	interno.add_child(volto)
-	var nome: Label = TemaPixel.etichetta(str(p["n"]), 16, TemaPixel.INK)
-	nome.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+func _riga_ut(p: Dictionary = {}, titolare: bool = false) -> HBoxContainer:
+	var r := HBoxContainer.new()
+	r.add_theme_constant_override("separation", 6)
+	var titolo := p.is_empty()
+	var pos := "" if titolo else Overall.pos_of(p)
+	var tinta := CartaGiocatore.tinta(pos)
+	if not titolo:
+		var lato := ColorRect.new()
+		lato.color = tinta
+		lato.custom_minimum_size.x = 6
+		r.add_child(lato)
+		r.add_child(Ritratti.controllo(p, 32))
+	var nome := TemaPixel.etichetta("Giocatore" if titolo else str(p.n), 15 if titolo else 17, TemaPixel.MUTE if titolo else TemaPixel.INK)
+	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nome.clip_text = true
 	nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	nome.autowrap_mode = TextServer.AUTOWRAP_OFF
-	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	r.add_child(nome)
+	var testi := ["Ruolo", "OVR", "Formazione", ""] if titolo else [Overall.POS_NAME[pos], str(p.ovr), "Titolare" if titolare else "Riserva", "▾"]
+	for j in 4:
+		var l := TemaPixel.etichetta(testi[j], 12 if j == 1 and not titolo else 15, TemaPixel.MUTE, j == 1 and not titolo)
+		l.custom_minimum_size.x = [86, 54, 100, 34][j]
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		if not titolo:
+			l.add_theme_color_override("font_color", [Color("#101d31"), CartaGiocatore.colore_ovr(p.ovr), TemaPixel.ACCENT if titolare else TemaPixel.MUTE, TemaPixel.INK][j])
+			if j == 0:
+				l.add_theme_stylebox_override("normal", TemaPixel.riquadro(tinta, Color.TRANSPARENT, 0, Vector2(3, 5)))
+		r.add_child(l)
+		if j == 2:
+			var nuovo := TemaPixel.etichetta("NEW" if p.get("isNew", false) else "", 12, TemaPixel.GOOD)
+			nuovo.custom_minimum_size.x = 36
+			r.add_child(nuovo)
+	return r
+
+
+func _giocatore(ut: Dictionary, i: int, spazio: float, indice: int) -> Button:
+	var p: Dictionary = ut["col"][i]
+	var titolare: bool = ut.sel.has(i)
+	var b: Button
 	if vista == "carte":
-		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	interno.add_child(nome)
-	var dati: HBoxContainer = HBoxContainer.new()
-	dati.alignment = BoxContainer.ALIGNMENT_CENTER
-	var ruolo: Label = TemaPixel.etichetta(Overall.POS_NAME[Overall.pos_of(p)], 14, TemaPixel.MUTE)
-	dati.add_child(ruolo)
-	dati.add_child(CartaGiocatore.bollo_ovr(int(p["ovr"]), 10))
-	interno.add_child(dati)
-	var stato: Label = TemaPixel.etichetta("Titolare" if titolare else "Riserva", 15, TemaPixel.ACCENT if titolare else TemaPixel.MUTE)
-	stato.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	interno.add_child(stato)
-	if Js.vero(p.get("isNew")):
-		var nuovo: Label = TemaPixel.etichetta("NEW", 11, TemaPixel.GOOD)
-		nuovo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		interno.add_child(nuovo)
-	var b: SchedaScelta = SchedaScelta.new(interno, "", Vector2(8, 6), 34)
+		var carta := CartaGiocatore.new({"ruolo": Overall.pos_of(p), "nome": p.n, "ovr": p.ovr, "cond": 100, "attacco": titolare, "difesa": UltimateTeam.difesa(ut).has(i), "nuovo": Js.vero(p.get("isNew"))}, Ritratti.controllo(p, 55))
+		carta.larghezza_colonna(SchermataCarrieraRosa._larghezza_carta(spazio))
+		carta.linea_premuta.connect(func(k: String) -> void: _cambia(i, "sel" if k == "lineO" else "selD"))
+		b = carta
+	else:
+		var r := _riga_ut(p, titolare)
+		_senza_tocco(r)
+		var stato := r.get_child(-3)
+		stato.hide()
+		for k in ["sel", "selD"]:
+			var tasto := TemaPixel.pulsante("ATT" if k == "sel" else "DIF", "sec")
+			tasto.add_theme_font_size_override("font_size", 14)
+			CartaGiocatore.evidenzia_linea(tasto, titolare if k == "sel" else UltimateTeam.difesa(ut).has(i))
+			tasto.pressed.connect(func() -> void: _cambia(i, k))
+			r.add_child(tasto)
+			r.move_child(tasto, r.get_child_count() - 2)
+		b = SchedaScelta.new(r, "", Vector2(0, 1), 34)
+		b.add_theme_stylebox_override("normal", TemaPixel.riquadro(Color("#2b4364") if indice % 2 == 0 else Color("#223852"), Color.TRANSPARENT, 0))
 	b.name = "carta_%d" % i
-	if vista == "carte":
-		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		b.custom_minimum_size.x = 112
-	var bordo: Color = TemaPixel.ACCENT if titolare else TemaPixel.BORDO
-	for modo in ["normal", "hover", "pressed"]:
-		var sfondo: Color = TemaPixel.CHIP if modo == "normal" else TemaPixel.CHIP.lightened(0.08)
-		b.add_theme_stylebox_override(modo, TemaPixel.riquadro(sfondo, bordo, 2))
-	_senza_tocco(interno)
 	b.pressed.connect(func() -> void:
 		if Js.vero(p.get("isNew")):
 			p["isNew"] = false
@@ -127,6 +154,11 @@ func _giocatore(ut: Dictionary, i: int) -> SchedaScelta:
 		else:
 			_dettaglio(i))
 	return b
+
+
+func _cambia(i: int, linea: String) -> void:
+	_msg = UltimateTeam.titolare(UtApp.ut, i, linea)
+	salva_e_continua(UtApp.salva, _mostra)
 
 
 func _senza_tocco(nodo: Control) -> void:
@@ -168,15 +200,17 @@ func _dettaglio(i: int) -> void:
 		v.add_child(attributi)
 	var azioni: HFlowContainer = HFlowContainer.new()
 	v.add_child(azioni)
-	var parte: bool = (ut["sel"] as Array).has(i)
-	var titolare: Button = _azione(f.comandi, "Titolare" if parte else "Riserva", "acceso" if parte else "sec")
-	titolare.tooltip_text = Traduttore.tr_testo("Togli dai titolari" if parte else "Metti tra i titolari")
-	titolare.name = "titolare"
-	titolare.pressed.connect(func() -> void:
-		_msg = UltimateTeam.titolare(ut, i)
-		salva_e_continua(UtApp.salva, func() -> void:
-			_mostra()
-			_dettaglio(i)))
+	var parte: bool = ut.sel.has(i) or UltimateTeam.difesa(ut).has(i)
+	for k in ["sel", "selD"]:
+		var att: bool = k == "sel"
+		var scelto: bool = ut.sel.has(i) if att else UltimateTeam.difesa(ut).has(i)
+		var tasto := _azione(f.comandi, "Attacco" if att else "Difesa", "acceso" if scelto else "sec")
+		tasto.name = "titolare" if att else "difesa"
+		tasto.pressed.connect(func() -> void:
+			_msg = UltimateTeam.titolare(ut, i, k)
+			salva_e_continua(UtApp.salva, func() -> void:
+				_mostra()
+				_dettaglio(i)))
 	var valore: int = int(UltimateTeam.UT_SELL[CarteUt.ut_rar(int(p["ovr"]))[1]])
 	var vendi: Button = _azione(azioni, "Vendi (+%d)" % valore)
 	vendi.name = "vendi_giocatore"

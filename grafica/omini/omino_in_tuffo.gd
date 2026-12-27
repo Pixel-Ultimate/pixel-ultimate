@@ -10,7 +10,7 @@ static func disegna(p: Pittore, xf: float, yf: float, un: Dictionary, lk: Dictio
 	var rr: Callable = func(a: int, w: int, b: int, h: int, c: String) -> void: ops.append([x + a if d > 0 else x - a - w, y + b, w, h, c])
 	var costume: String = un.get("skin", "")
 	var skin: String = AspettoSkin.tinta(costume, lk["skin"])
-	var shirt: String = skin if costume == EquipaggiamentoUt.SKIN_TIFOSO else un["shirt"]
+	var shirt: String = skin if costume == EquipaggiamentoUt.SKIN_TIFOSO and not un.get("personalizzata", false) else un["shirt"]
 	if costume == "drago":
 		rr.call(-12, 4, -7, 2, "#a52626")
 		rr.call(-10, 5, -6, 2, "#df382e")

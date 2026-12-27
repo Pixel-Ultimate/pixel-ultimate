@@ -8,13 +8,23 @@ const CINE_DK: Array = [1.0, 0.85, 0.72, 0.6]   # ampiezza di verde e giallo per
 
 ## La scena in corso (null = nessuna): {yw, spec, t, rt, phase, timing, locked, pos, bonus, quality, out, aim_end, hw, sp, stat_txt, lock_t, res_t0}.
 var cine: Variant = null
+var id_scena: int = 0
 var _seconda: Variant = null
 ## «Riduci animazioni» (prefers-reduced-motion nella PWA): il risultato resta a schermo 0,2 s invece di 1,4.
 var riduci_animazioni: bool = false
 
 
+## I giocatori forti conservano un cursore più lento e un verde più ampio,
+## ma il vantaggio si riduce soprattutto alle difficoltà alte.
+static func velocita_presa(k: float, dk: float, solo_pwa: bool = false) -> float:
+	if solo_pwa:
+		return 2.3 - k
+	return 2.3 - 0.65 * k + 0.35 * k * clampf((1.0 - dk) / 0.4, 0.0, 1.0)
+
+
 ## PWA: startCine(spec). Il campo si ferma (G.mode = «cine») e parte la barra a tempo.
 func inizia(spec: Dictionary) -> void:
+	id_scena += 1
 	g.mode = "cine"
 	_seconda = null
 	var timing: bool = spec["kind"] == "jump" or Js.vero(spec.get("timing"))
@@ -33,7 +43,7 @@ func inizia(spec: Dictionary) -> void:
 	var hw: float = (0.012 + 0.058 * k) * dk   # verde: da 2,4% (Salto o Tuffo 40) a 14% (100) della barra a Facile
 	hw *= float(spec.get("verde", 1.0))
 	cine = {"yw": 0.09 * dk, "spec": spec, "t": 0.0, "rt": 0.0, "phase": "aim", "timing": timing, "locked": false, "pos": 0.0, "bonus": 0.0,
-		"quality": "", "out": null, "aim_end": 2.4 if timing else 1.0, "hw": hw, "sp": 2.3 - 1.0 * k,
+		"quality": "", "out": null, "aim_end": 2.4 if timing else 1.0, "hw": hw, "sp": velocita_presa(k, dk, RegolePwa.solo_pwa),
 		"stat_txt": ("Salto " if sk == "sal" else "Tuffo ") + Js.stringa(stat), "stage": 1, "bar0": 0.0, "bonus1": 0.0, "quality1": ""}
 	if spec.get("duello", false) and g.opt.get("difesa_torneo", false) and g.opt.get("duello_locale", false):
 		var rivale: GiocatoreSim = spec["a"] if mp == spec["d"] else spec["d"]
@@ -41,7 +51,7 @@ func inizia(spec: Dictionary) -> void:
 		var forza := clampf((stat2 - 40.0) / 60.0, 0.0, 1.0)
 		_seconda = cine.duplicate()
 		_seconda["hw"] = (0.012 + 0.058 * forza) * dk * float(spec.get("verde2", 1.0))
-		_seconda["sp"] = 2.3 - forza
+		_seconda["sp"] = velocita_presa(forza, dk, RegolePwa.solo_pwa)
 		_seconda["stat_txt"] = ("Salto " if sk == "sal" else "Tuffo ") + Js.stringa(stat2)
 	if spec["kind"] == "greatest":
 		# seconda barra (lancio): verde dipende soprattutto dal Lancio, un po' da Tuffo o Salto

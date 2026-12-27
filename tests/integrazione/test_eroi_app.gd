@@ -37,3 +37,32 @@ func test_pulsanti() -> void:
 	ok("l'anello della combo si stringe e riparte ogni CB_PER secondi", PulsantiEroi.fase_combo(-1.0, 5.0) == 0.0 and is_equal_approx(PulsantiEroi.fase_combo(2.0, 2.0 + Superpoteri.CB_PER * 2.5), 0.5))
 	p.queue_free()
 	await albero.process_frame
+
+
+func test_guida_eroi() -> void:
+	var precedente := UtApp.ut
+	UtApp.ut = UltimateTeam.nuovo()
+	UtApp.ut.hm = true
+	var pagina := load("res://app/schermate/ut_eroi.tscn").instantiate() as SchermataUtEroi
+	albero.root.add_child(pagina)
+	await albero.process_frame
+	var carte := pagina.find_children("eroe_*", "Button", true, false)
+	ok("nove schede senza stato di collezione", carte.size() == 9 and not pagina.find_children("*", "Label", true, false).any(func(l): return l.text == "Non ancora trovato"))
+	for k in Superpoteri.HERO_K:
+		pagina._carte[k].pressed.emit()
+		var testi := pagina._finestra.find_children("*", "Label", true, false).map(func(l): return l.text)
+		ok("dettagli e livelli " + k, testi.has("Per caricare") and testi.has("Abilità attivabile") and testi.filter(func(t): return t.begins_with("Lv. ")).size() == DraftEroi.LV_MAX)
+		pagina.chiudi_finestra()
+		await albero.process_frame
+	pagina._tasto.pressed.emit()
+	pagina._carte.polpo.pressed.emit()
+	pagina._carte.lupo.pressed.emit()
+	ok("Chimere con ordine invertito", pagina._finestra.find_children("*", "Label", true, false).any(func(l): return l.text == "Chimere"))
+	pagina.chiudi_finestra()
+	pagina._carte.polpo.pressed.emit()
+	pagina._carte.giraffa.pressed.emit()
+	pagina._carte.vento.pressed.emit()
+	ok("Giraffa e Vento non formano una combo nel draft", pagina._finestra.find_children("*", "Label", true, false).any(func(l): return l.text == "Nessuna combo"))
+	pagina.queue_free()
+	await albero.process_frame
+	UtApp.ut = precedente

@@ -124,6 +124,21 @@ func _init(d: Dictionary, volto: Control) -> void:
 	v.offset_bottom = -2
 	v.add_theme_constant_override("separation", 0)
 	v.add_child(identita(d, volto, true))
+	if d.has("nuovo"):
+		tooltip_text = d["nome"]
+		var stato := HBoxContainer.new()
+		stato.alignment = BoxContainer.ALIGNMENT_CENTER
+		stato.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		v.add_child(stato)
+		if d.nuovo:
+			stato.add_child(TemaPixel.etichetta("NEW", 13, TemaPixel.GOOD))
+		_ignora_tocco(v)
+		stato.add_child(_tasto_linea("ATT", "lineO", "Attacco", d.attacco))
+		stato.add_child(_tasto_linea("DIF", "lineD", "Difesa", d.difesa))
+		_contenuto = v
+		v.minimum_size_changed.connect(_misura)
+		_misura()
+		return
 	var barra := energia(float(d["cond"]))
 	barra.custom_minimum_size.y = 2
 	if float(d["cond"]) >= 50.0:

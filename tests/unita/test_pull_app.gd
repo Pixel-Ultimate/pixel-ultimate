@@ -58,3 +58,22 @@ func test_pull_e_difficolta() -> void:
 	RegolePwa.solo_pwa = false
 	ok("come nella PWA nelle prove di parita'", is_equal_approx(pwa, ComandiGiocatore.PM_SPD[3]))
 	ses.chiudi()
+
+
+func test_corsa_pull() -> void:
+	var ses := _sessione()
+	var sim := ses.sim
+	for squadra in sim.t:
+		var p: GiocatoreSim = squadra[0]
+		var base := sim.mov.vmax_of(p)
+		var acc := sim.mov.acc_of(p)
+		sim.g.pull = {"landed": false}
+		ok("Corsa sul pull per entrambi i lati", is_equal_approx(sim.mov.vmax_of(p), base * 1.05) and is_equal_approx(sim.mov.acc_of(p), acc * 1.05))
+		p.x = 40
+		p.vx = 0
+		p.vy = 0
+		sim.mov.move_to(p, 80, p.y, 0.1)
+		ok("Accelerazione effettiva sul pull", is_equal_approx(p.vx, acc * 0.105))
+		sim.g.pull = null
+		ok("Fine pull, ritmo normale", sim.mov.vmax_of(p) == base and sim.mov.acc_of(p) == acc)
+	ses.chiudi()

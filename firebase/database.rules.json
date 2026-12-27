@@ -48,6 +48,9 @@
           "m": {
             "$i": {
               ".validate": "$i.matches(/^([0-9]|1[0-3])$/) && newData.hasChildren(['n','r','a','s'])",
+              "dif": {
+                ".validate": "newData.val() === true"
+              },
               "n": {
                 ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
               },
@@ -246,6 +249,9 @@
           "m": {
             "$i": {
               ".validate": "$i.matches(/^([0-9]|1[0-3])$/) && newData.hasChildren(['n','r','a','s'])",
+              "dif": {
+                ".validate": "newData.val() === true"
+              },
               "n": {
                 ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
               },

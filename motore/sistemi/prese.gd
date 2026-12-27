@@ -179,7 +179,7 @@ func _verde_tuffo(f: Dictionary, p: GiocatoreSim) -> float:
 
 ## Il duello in salto mantiene la sua regola originale.
 func _verde(f: Dictionary, p: GiocatoreSim) -> float:
-	if not g.opt.get("difesa_torneo", false) or f["team"] != 1 or p != g.ctrl or g.auto or g.skip == true:
+	if not g.opt.get("difesa_torneo", false) or (f["team"] != 1 and not g.opt.get("due_umani", false)) or p != g.ctrl or g.auto or g.skip == true:
 		return 1.0
 	var distanza: float = MathJs.hypot(p.x - f["tx"], p.y - f["ty"])
 	var r: float = reach_of(f, p)
@@ -191,7 +191,7 @@ func _verde(f: Dictionary, p: GiocatoreSim) -> float:
 ## Nel Torneo il difensore guidato può allungarsi anche se il ricevitore è già a portata.
 func _contesta_in_tuffo(f: Dictionary, l: Dictionary, ricevitore: Dictionary, def: Array, reach: Callable) -> bool:
 	var p: GiocatoreSim = g.ctrl
-	if not g.opt.get("difesa_torneo", false) or f["team"] != 1 or p == null or not def.has(p) or g.auto or g.skip == true:
+	if not g.opt.get("difesa_torneo", false) or (f["team"] != 1 and not g.opt.get("due_umani", false)) or p == null or not def.has(p) or g.auto or g.skip == true:
 		return false
 	var d: float = MathJs.hypot(p.x - l["x"], p.y - l["y"])
 	if d > reach.call(p) + s.punto.dr_of(p) or not g.opt.get("cine", false) or not s.ganci.acceso("cine"):
@@ -579,7 +579,7 @@ func duel(f: Dictionary, a: Dictionary, d: Dictionary, reach: Callable) -> void:
 		if out == "nessuno":
 			_disco_a_terra(f, {"x": f["tx"], "y": f["ty"]})
 			return
-		if out == "att" and g.opt.get("difesa_torneo", false) and f["team"] == 1:
+		if out == "att" and g.opt.get("difesa_torneo", false) and (f["team"] == 1 or g.opt.get("due_umani", false)):
 			var att: GiocatoreSim = a["p"]
 			if MathJs.hypot(att.x - f["tx"], att.y - f["ty"]) > reach.call(att):
 				_disco_a_terra(f, {"x": f["tx"], "y": f["ty"]})
@@ -598,7 +598,7 @@ func duel(f: Dictionary, a: Dictionary, d: Dictionary, reach: Callable) -> void:
 	var mine: String = "att" if a["p"].t == 0 else "def"
 	var free: bool = MathJs.hypot(a["p"].x - d["p"].x, a["p"].y - d["p"].y) > SOLO_R
 	var won: bool = resolve.call(0.0) == mine
-	var difesa_torneo: bool = g.opt.get("difesa_torneo", false) and f["team"] == 1
+	var difesa_torneo: bool = g.opt.get("difesa_torneo", false) and (f["team"] == 1 or g.opt.get("due_umani", false))
 	var con_tempismo: bool = (d["p"] == g.ctrl and not g.auto and g.skip != true) if difesa_torneo else not won
 	if hi and not won and not free and con_tempismo and g.opt.get("cine", false) and not g.no_cine and s.ganci.acceso("cine") and s.punto.def_evt(f):
 		s.ganci.emetti("cine", [{"kind": "jump", "duello": not RegolePwa.solo_pwa, "verde": _verde(f, d["p"]), "a": a["p"], "d": d["p"], "run_a": jump_run(a["p"], f), "run_d": jump_run(d["p"], f), "resolve": resolve if RegolePwa.solo_pwa else _risolutore_duello(a, d, reach, true), "apply": apply}])
@@ -697,7 +697,7 @@ func _dive_step(c: Dictionary, i: int) -> void:
 	used[i] = true
 	# un attaccante e un difensore che si tuffano insieme: un'unica azione, vince chi arriva (a parita' il piu' vicino)
 	var show: bool = (g.opt.get("cine", false) or g.primi == "catchDive") and not g.no_cine and s.ganci.acceso("cine") and (f["team"] == 0 or s.defman())   # in difesa automatica i tuffi oltre la portata si risolvono da soli
-	var difesa_torneo: bool = g.opt.get("difesa_torneo", false) and f["team"] == 1
+	var difesa_torneo: bool = g.opt.get("difesa_torneo", false) and (f["team"] == 1 or g.opt.get("due_umani", false))
 	var j: int = -1
 	if show:
 		for k in range(i + 1, lst.size()):

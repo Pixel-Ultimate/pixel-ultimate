@@ -76,7 +76,7 @@ func _meteo_acceso() -> bool:
 	return imp == null or bool(imp.ottieni("meteo"))
 
 
-## I pulsanti a destra: l'azione che serve adesso (con «Simula» accanto), poi «Questa settimana» e «Consiglio».
+## I pulsanti a destra: l'azione che serve adesso (con «Simula» accanto), poi «Consiglio» e «Questa settimana».
 func _pulsanti(col: VBoxContainer, sv: StatoCarriera, m: Variant) -> void:
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 12)
@@ -98,22 +98,61 @@ func _pulsanti(col: VBoxContainer, sv: StatoCarriera, m: Variant) -> void:
 			else:
 				_simula(sv))
 		alto.add_child(simula)
-	var basso: HBoxContainer = HBoxContainer.new()
-	basso.add_theme_constant_override("separation", 10)
-	col.add_child(basso)
-	var righe: Array = _righe_settimana(sv)
-	var quante: String = "Tutto in ordine" if righe.is_empty() else ("1 cosa da vedere" if righe.size() == 1 else "%d cose da vedere" % righe.size())
-	var settimana: SchedaScelta = RiquadriCasa.tasto("settimana", "elenco", "Questa settimana", quante, false, false, 60.0)
-	settimana.pressed.connect(_settimana.bind(sv))
-	RiquadriCasa.segnalino(settimana, righe)
-	basso.add_child(settimana)
-	var consigliami: SchedaScelta = RiquadriCasa.tasto("consiglio", "lampadina", "Consiglio", "Un suggerimento", false, false, 60.0)
+	var consigliami := TemaPixel.pulsante("Consiglio", "sec")
+	consigliami.name = "consiglio"
+	consigliami.custom_minimum_size.y = 46
 	consigliami.pressed.connect(consiglio)
-	basso.add_child(consigliami)
-	# Sui telefoni stretti si lascia tutta la riga alle parole «settimana» e «Consiglio».
-	for tasto: SchedaScelta in [settimana, consigliami]:
-		var simbolo: Control = tasto.contenuto.get_child(0)
-		tasto.resized.connect(func() -> void: simbolo.visible = tasto.size.x >= 150)
+	col.add_child(consigliami)
+	var righe: Array = _righe_settimana(sv)
+	var elenco := VBoxContainer.new()
+	elenco.add_theme_constant_override("separation", 2)
+	var settimana := SchedaScelta.new(elenco, "", Vector2(12, 6), 64)
+	settimana.name = "settimana"
+	settimana.add_theme_stylebox_override("normal", TemaPixel.riquadro(TemaPixel.PANEL, TemaPixel.LINE, 2))
+	settimana.riga("Questa settimana", 21, TemaPixel.ACCENT)
+	var voci := _etichette(sv, righe)
+	if voci.is_empty():
+		settimana.riga("Tutto in ordine", 16)
+	var griglia := GridContainer.new()
+	griglia.columns = 2 if voci.size() > 1 else 1
+	griglia.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	griglia.add_theme_constant_override("h_separation", 6)
+	griglia.add_theme_constant_override("v_separation", 5)
+	elenco.add_child(griglia)
+	for voce in voci.slice(0, 4):
+		var targa := PanelContainer.new()
+		targa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		targa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		targa.custom_minimum_size.y = 31
+		targa.add_theme_stylebox_override("panel", TemaPixel.riquadro(Color(voce[1]), TemaPixel.BORDO, 1, Vector2(6, 1)))
+		var nome := TemaPixel.etichetta(voce[0], 16, TemaPixel.ACCENT_INK)
+		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		targa.add_child(nome)
+		griglia.add_child(targa)
+	settimana.pressed.connect(_settimana.bind(sv))
+	RiquadriCasa.segnalino(settimana, righe, voci.size())
+	col.add_child(settimana)
+
+
+func _etichette(sv: StatoCarriera, righe: Array) -> Array:
+	var voci: Array = []
+	var avvisi: Array = []
+	for a in sv.d.get("alerts", []):
+		var tipo: Array = FinestraPosta.AL_KIND.get(a["k"], ["Avviso", "#c2cbe6"])
+		if Posta.al_open(sv, a):
+			voci.append(tipo)
+		elif Posta.al_now(sv, a) or not Js.vero(a.get("seen")):
+			avvisi.append(tipo)
+	for r in righe:
+		if FinestraPosta.ATTIVITA.has(r[2]):
+			var voce: Array = FinestraPosta.ATTIVITA[r[2]]
+			if r[2] != "market" or not avvisi.has(voce):
+				voci.append([voce[0], "#ff8186"] if r[0] == "bad" else voce)
+	voci.append_array(avvisi)
+	return voci
 
 
 ## PWA: hPlayT, hPlayS. [titolo, riga sotto] dell'azione principale.

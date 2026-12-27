@@ -150,7 +150,7 @@ static func assegna_premi_real(ut: Dictionary, punti: int) -> int:
 
 ## PWA: utoPack(col,sel,hl). La tua squadra come si carica online: 7 titolari e fino a 7 riserve (le migliori), statistiche per nome. `col` e' gia' con l'equipaggiamento addosso.
 ## hl (solo Superpoteri): livelli delle carte eroe {chiave: livello}; i titolari con un eroe (hk) lo portano in `h` = chiave + livello, al massimo HERO_N. Ritorna {m, pw}.
-static func uto_pack(col: Array, sel: Array, hl: Variant) -> Dictionary:
+static func uto_pack(col: Array, sel: Array, hl: Variant, difesa: Array = []) -> Dictionary:
 	var st: Array = []
 	for i in sel:
 		if int(i) >= 0 and int(i) < col.size() and col[int(i)] != null:
@@ -160,6 +160,9 @@ static func uto_pack(col: Array, sel: Array, hl: Variant) -> Dictionary:
 		if not sel.has(i):
 			libere.append(i)
 	var panca: Array = Js.ordina_stabile(libere, func(a: int, b: int) -> float: return Overall.ovr_x(col[b]) - Overall.ovr_x(col[a])).slice(0, 7)
+	if difesa.size() == 7:
+		var extra := difesa.filter(func(i: int) -> bool: return libere.has(i))
+		panca = (extra + panca.filter(func(i: int) -> bool: return not extra.has(i))).slice(0, 7)
 	var nh: int = 0
 	var m: Array = []
 	for i in st + panca:
@@ -175,11 +178,14 @@ static func uto_pack(col: Array, sel: Array, hl: Variant) -> Dictionary:
 		if hl is Dictionary and Js.vero(p.get("hk")) and Superpoteri.HERO.has(p["hk"]) and Js.vero(hl.get(p["hk"])) and st.has(i) and nh < Superpoteri.HERO_N:
 			o["h"] = str(p["hk"]) + str(clampi(int(hl[p["hk"]]), 1, Superpoteri.HERO_LV_MAX))
 			nh += 1
+		if difesa.has(i):
+			o["dif"] = true
 		m.append(o)
 	var somma: float = 0.0
-	for i in st:
+	var posti := st + difesa
+	for i in posti:
 		somma += Overall.ovr_x(col[i])
-	return {"m": m, "pw": int(Js.arrotonda(somma / float(st.size()))) if not st.is_empty() else 0}
+	return {"m": m, "pw": int(Js.arrotonda(somma / float(posti.size()))) if not st.is_empty() else 0}
 
 
 ## Number(v) di JavaScript per i dati che arrivano da internet: null e' 0, un testo vuoto e' 0; null (di GDScript) qui vuol dire NaN o infinito, cioe' «non e' un numero valido».
@@ -249,6 +255,8 @@ static func uto_unpack(m: Variant, seme: Variant) -> Variant:
 		if hm != null and Superpoteri.HERO.has(hm.get_string(1)) and out.filter(func(x: Dictionary) -> bool: return x.has("hero")).size() < Superpoteri.HERO_N and not out.any(func(x: Dictionary) -> bool: return x.get("hero") == hm.get_string(1)):
 			o["hero"] = hm.get_string(1)
 			o["hlv"] = clampi(int(hm.get_string(2)), 1, Superpoteri.HERO_LV_MAX)
+		if e.get("dif") is bool and e.dif:
+			o["ut_dif"] = true
 		out.append(o)
 	if out.size() < 7:
 		return null

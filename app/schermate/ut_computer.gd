@@ -32,7 +32,7 @@ func _mostra() -> void:
 	col.add_child(_striscia(ut, ha))
 	_turni(col, ut)
 	_menu_ut(col, ut, ha)
-	var msg: String = str(ut["res"]) if str(ut["res"]) != "" else ("Schiera 7 titolari per giocare il turno." if (ut["st"] == "play" and ha and (ut["sel"] as Array).size() != 7) else "")
+	var msg: String = str(ut["res"]) if str(ut["res"]) != "" else ("Schiera 7 in attacco e 7 in difesa per giocare il turno." if (ut["st"] == "play" and ha and not UltimateTeam.completa(ut)) else "")
 	if msg != "":
 		var m: Label = TemaPixel.etichetta(msg, 17, TemaPixel.ACCENT)
 		m.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -80,11 +80,11 @@ func _striscia(ut: Dictionary, ha: bool) -> Control:
 
 ## PWA: #uMenu: «Gioca» (a torneo finito «Nuovo torneo») in grande, poi squadra, equipaggiamento, Negozio e obiettivi.
 func _menu_ut(dove: VBoxContainer, ut: Dictionary, ha: bool) -> void:
-	var gioca_ok: bool = ut["st"] == "play" and ha and (ut["sel"] as Array).size() == 7
+	var gioca_ok: bool = ut["st"] == "play" and ha and UltimateTeam.completa(ut)
 	if ut["st"] == "play" and ha:
 		var r: int = mini(int(ut["round"]), 5)
 		var o: Variant = ut["opp"][r] if r < (ut["opp"] as Array).size() else null
-		var contro: String = "" if o == null else (("Contro %s · forza %d (tu %d)" % [o["name"], int(o["power"]), UltimateTeam.power(ut)]) if (ut["sel"] as Array).size() == 7 else "Scegli 7 titolari nella tua squadra")
+		var contro: String = "" if o == null else (("Contro %s · forza %d (tu %d)" % [o["name"], int(o["power"]), UltimateTeam.power(ut)]) if UltimateTeam.completa(ut) else "Scegli 7 in attacco e 7 in difesa nella tua squadra")
 		var riga: HBoxContainer = HBoxContainer.new()
 		riga.add_theme_constant_override("separation", 8)
 		dove.add_child(riga)

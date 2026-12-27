@@ -152,6 +152,7 @@ static func salva(ut: Dictionary, risultato: bool = false, dati: Dictionary = {}
 				o.erase("hk")
 				return o)
 			r["sel"] = ut["sel"]
+			r["selD"] = UltimateTeam.difesa(ut)
 			r["manual"] = ut["manual"]
 			r["eq"] = ut["eq"]
 			dati[TIPO_REAL] = r

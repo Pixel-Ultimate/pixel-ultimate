@@ -59,7 +59,7 @@ func _mostra() -> void:
 	svuota()
 	var ut: Dictionary = UtApp.ut
 	var spento: bool = not onl.configurato()
-	var ha: bool = not (ut["col"] as Array).is_empty() and (ut["sel"] as Array).size() == 7
+	var ha: bool = not (ut["col"] as Array).is_empty() and UltimateTeam.completa(ut)
 	var rete_ko: bool = onl.senza_rete()
 	var p: Dictionary = onl.p
 	var info: String
@@ -106,12 +106,12 @@ func _mostra() -> void:
 	_sinistra.custom_minimum_size.x = 300
 	_sinistra.add_theme_constant_override("separation", 5)
 	colonne.add_child(_sinistra)
-	var gioca: SchedaScelta = _tasto("gioca", "disco", "Inizia partita", "Serve internet" if rete_ko else ((("Gioca con la squadra di Sfide online: prima completala lì (7 titolari)" if onl.hm else "Prima completa la tua squadra (7 titolari)") if not ha else "Contro un giocatore con punti simili ai tuoi")), true)
+	var gioca: SchedaScelta = _tasto("gioca", "disco", "Inizia partita", "Serve internet" if rete_ko else ((("Gioca con la squadra di Sfide online: prima completala lì (7 in attacco e 7 in difesa)" if onl.hm else "Prima completa la tua squadra (7 in attacco e 7 in difesa)") if not ha else "Contro un giocatore con punti simili ai tuoi")), true)
 	gioca.disabled = spento or p.is_empty() or not ha or onl.busy or rete_ko
 	gioca.pressed.connect(_inizia)
 	var ha_carte: bool = not (ut["col"] as Array).is_empty()
 	if ha_carte:
-		_vai("squadra", "roster", "La tua squadra", "%d giocatori · titolari %d/7" % [(ut["col"] as Array).size(), (ut["sel"] as Array).size()], "res://app/schermate/ut_squadra.tscn")
+		_vai("squadra", "roster", "La tua squadra", "ATT %d/7 · DIF %d/7" % [ut.sel.size(), UltimateTeam.difesa(ut).size()], "res://app/schermate/ut_squadra.tscn")
 		if onl.hm:
 			_vai("eroi", "fulmine", "Eroi", "Collezione e abilità", "res://app/schermate/ut_eroi.tscn")
 		var n_acc: int = _accessori(ut)
@@ -378,7 +378,7 @@ func _salva_nome(nm: String) -> void:
 	elif onl.p.is_empty():
 		onl.msg = Firebase.messaggio_errore(r, onl.modo())
 	else:
-		onl.msg = Firebase.messaggio_errore(r["e"], onl.modo()) if (UtApp.ut["sel"] as Array).size() == 7 else "Nome salvato. Completa la tua squadra per giocare."
+		onl.msg = Firebase.messaggio_errore(r["e"], onl.modo()) if UltimateTeam.completa(UtApp.ut) else "Nome salvato. Completa la tua squadra per giocare."
 	if is_inside_tree():
 		_mostra()
 
@@ -395,8 +395,8 @@ func _inizia() -> void:
 		onl.msg = "Scegli prima il tuo nome."
 		_mostra()
 		return
-	if (ut["sel"] as Array).size() != 7:
-		onl.msg = "Servono 7 titolari: completa la tua squadra."
+	if not UltimateTeam.completa(ut):
+		onl.msg = "Servono 7 in attacco e 7 in difesa: completa la tua squadra."
 		_mostra()
 		return
 	_versione_ricerca += 1
