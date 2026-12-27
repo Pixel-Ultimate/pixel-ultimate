@@ -18,6 +18,11 @@ func _prova(accesso: bool, caso: String) -> void:
 	ok(caso, (pagina.find_child("gioca", true, false) != null) == accesso)
 	ok("1vs1 riservato a Eventi autorizzati", (pagina.find_child("duello_wifi", true, false) != null) == accesso)
 	ok("nessun tabellone o scelta del formato", pagina.find_child("scelta_size_16", true, false) == null)
+	if accesso:
+		while pagina._gioca.disabled:
+			await albero.process_frame
+		pagina._duello_wifi()
+		ok("Indietro di Android chiude il Duello e resta in Eventi", pagina.has_node("DuelloWifi") and pagina.indietro_android() and pagina.get_node("DuelloWifi").is_queued_for_deletion())
 	pagina.queue_free()
 	await albero.process_frame
 

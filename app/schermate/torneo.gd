@@ -41,6 +41,15 @@ func _avvia() -> void:
 	_avvia_veloce(true)
 
 
+## Indietro di Android con il Duello aperto fa quello che fa il suo «Indietro»: prima usciva da Eventi, saltando la stanza.
+func indietro_android() -> bool:
+	var sala: Node = get_node_or_null("DuelloWifi")
+	if sala == null:
+		return super.indietro_android()
+	sala.esci.pressed.emit()
+	return true
+
+
 func _duello_wifi() -> void:
 	if _gioca.disabled or has_node("DuelloWifi"):
 		return

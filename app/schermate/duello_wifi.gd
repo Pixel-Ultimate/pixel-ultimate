@@ -390,6 +390,8 @@ func _cambia() -> void:
 
 # Tratta separatamente i tocchi sui comandi mentre un altro dito tiene la leva.
 func _input(e: InputEvent) -> void:
+	if e is InputEventScreenTouch:
+		GestiPartita.segna_annullato(e)
 	if not e is InputEventScreenTouch or not stick.is_visible_in_tree():
 		return
 	if e.pressed:
@@ -644,6 +646,23 @@ func _replica(st: Dictionary) -> void:
 			g.pull = f
 		elif f.has("thrower"):
 			g.flight = f
+
+
+## Tendina, Centro di controllo o altra app: le dita appoggiate non si alzeranno piu' (iOS le dimentica). La mira diventa una finta e la leva si lascia, altrimenti
+## il giocatore continuerebbe a correre o non potrebbe piu' lanciare. La partita dell'altro non si ferma: dopo 8 secondi di silenzio la stanza si chiude come prima.
+func _notification(cosa: int) -> void:
+	if cosa != NOTIFICATION_APPLICATION_FOCUS_OUT and cosa != NOTIFICATION_APPLICATION_PAUSED:
+		return
+	if dito_mira >= 0:
+		rete.comando("finta")
+		alto.button_pressed = false
+	if dito >= 0:
+		rete.comando("guida", Vector2.ZERO, -1)
+	dito_mira = -1
+	dito = -1
+	leva = Vector2.ZERO
+	pressione = -1
+	dita.clear()
 
 
 func _exit_tree() -> void:

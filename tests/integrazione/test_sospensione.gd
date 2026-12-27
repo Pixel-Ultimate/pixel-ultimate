@@ -175,6 +175,7 @@ func test_salvataggio_automatico_all_intervallo() -> void:
 	uguale("indice bloccato dopo la scrittura dello slot", OK, DirAccess.make_dir_absolute(blocco))
 	p.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	p.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	await albero.process_frame   # l'avviso nasce subito dopo la notifica (durante non si possono aggiungere nodi)
 	ok("un solo avviso di errore mantiene l'intervallo", CarrieraApp.errore_salvataggio != OK and is_same(intervallo, p.pannelli._aperto) and not p.is_processing() and p.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Riprova salvataggio").size() == 1)
 	DirAccess.remove_absolute(blocco)
 	ok("ritentare aggiorna anche l'indice", _premi(p, "Riprova salvataggio") and CarrieraApp.errore_salvataggio == OK and ArchivioCarriera.elenco()[0].get("susp") == true)

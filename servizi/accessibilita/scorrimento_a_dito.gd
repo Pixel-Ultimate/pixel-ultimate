@@ -25,6 +25,7 @@ var _spinta: bool = false    # l'ultimo dito si e' alzato con la lista in movime
 
 func _enter_tree() -> void:   # prima delle altre scene: anche i controlli della prima passano di qui
 	get_tree().node_added.connect(_su_nodo)
+	add_child(CampoVisibile.new())   # la tastiera non deve coprire il campo in cui si scrive
 
 
 func _su_nodo(n: Node) -> void:
@@ -96,3 +97,13 @@ func _input(e: InputEvent) -> void:
 				_spinta = in_corsa and not _ferma   # alzato con la lista in movimento: ora corre da sola (il dito che l'ha fermata non la spinge)
 	if _ferma:
 		get_viewport().set_input_as_handled()
+
+
+## Quando l'app perde il fuoco iOS dimentica le dita appoggiate senza dire che si sono alzate: una rimasta in elenco (il secondo dito) terrebbe «aperto» il
+## contatto per sempre e, se stava fermando una lista, tutti i tocchi successivi verrebbero scartati.
+func _notification(cosa: int) -> void:
+	if cosa == NOTIFICATION_APPLICATION_FOCUS_OUT or cosa == NOTIFICATION_APPLICATION_PAUSED:
+		_dita.clear()
+		_contatto = false
+		_ferma = false
+		_spinta = false

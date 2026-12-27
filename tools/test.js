@@ -9,7 +9,7 @@
          --piano stampa le aree da verificare in JSON senza eseguire i test
          --rigoroso (o PIXEL_ESITO_RIGOROSO=1) anche la caduta di Godot in chiusura e le risorse rimaste vive rendono rossa la corsa dei test Godot
    Aree:  radice  sempre (tools/controlli-radice.js)
-          strumenti  se cambiano tools/prepara-export.js, android-sdk.js o export_presets.cfg: tools/test-strumenti.js
+          strumenti  se cambiano tools/prepara-export.js, android-sdk.js, export_presets.cfg o il codice nativo iOS (addons/, tests/nativo/): tools/test-strumenti.js
           pwa     se cambia qualcosa in legacy-pwa/: la sua verifica (npm test; con --rapido npm run test:rapido)
          --solo=godot,radice   esegue soltanto quelle aree (nomi: radice, strumenti, pwa, godot), senza guardare i file cambiati: lo usa la CI
           godot   se cambia il progetto Godot: controlli statici (tools/controlli.js), importazione e test (tests/esegui.gd) con le sole aree toccate
@@ -24,8 +24,8 @@ const soloI=args.find(a=>a.startsWith('--solo='));const solo=soloI?soloI.slice(7
 const refI=args.indexOf('--ref'),REF=refI>=0&&args[refI+1]?args[refI+1]:'origin/main';
 const baseI=args.indexOf('--base'),base=baseI>=0?args[baseI+1]:null;
 const git=(...a)=>execFileSync('git',a,{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','pipe']});
-const SCOPO_STRUMENTI=/^(tools\/(prepara-export|build-info|note-distribuzione|test-strumenti|android-sdk|esito-godot|play-carica)\.js|export_presets\.cfg)$/;
-const SCOPO_GODOT=/^(project\.godot|export_presets\.cfg|\.godot-version|nucleo|motore|dominio|dati|servizi|grafica|interfaccia|app|assets|tests)(\/|$)|^tools\/(controlli|godot-scarica|prepara-export|test)\.js$/;
+const SCOPO_STRUMENTI=/^(tools\/(prepara-export|build-info|note-distribuzione|test-strumenti|android-sdk|esito-godot|play-carica)\.js|export_presets\.cfg|addons\/.+|tests\/nativo\/.+)$/;
+const SCOPO_GODOT=/^(project\.godot|export_presets\.cfg|\.godot-version|nucleo|motore|dominio|dati|servizi|grafica|interfaccia|app|assets|addons|tests)(\/|$)|^tools\/(controlli|godot-scarica|prepara-export|test)\.js$/;
 const SCOPO_WORKFLOW=/^\.github\/workflows\//;
 
 const WORKFLOW_VERIFICA='.github/workflows/verifica.yml';

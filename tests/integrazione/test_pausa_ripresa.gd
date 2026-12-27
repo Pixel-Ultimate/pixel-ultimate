@@ -79,6 +79,161 @@ func _dito(rng: RandomNumberGenerator, alza: bool) -> void:
 		albero.root.push_input(u)
 
 
+## Le notifiche come le manda Godot sul telefono: distribuite a tutto l'albero (mentre si distribuiscono, chi le riceve non puo' aggiungersi nodi).
+## La tendina e il Centro di controllo tolgono solo il fuoco; uscire dall'app manda anche PAUSED e poi RESUMED.
+func _interrompi(sfondo: bool) -> void:
+	albero.root.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	if sfondo:
+		albero.root.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+
+
+func _rientra(sfondo: bool) -> void:
+	albero.root.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	if sfondo:
+		albero.root.propagate_notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+
+
+func _tocca(indice: int, pos: Vector2, premuto: bool) -> void:
+	var t := InputEventScreenTouch.new()
+	t.index = indice
+	t.position = pos
+	t.pressed = premuto
+	_p._input(t)
+
+
+## Una partita di Carriera pronta a giocare, con il disco in mano a un tuo giocatore.
+func _in_attacco() -> void:
+	primi_passi_gia_fatti()
+	PartitaApp.torneo_attivo = false
+	CarrieraApp.nuova("BFD La Fotta Offence", 1)
+	PartitaApp.carriera_attiva = true
+	_p = (load(Navigazione.PARTITA) as PackedScene).instantiate()
+	albero.root.add_child(_p)
+	await albero.process_frame
+	_p.set_process(false)
+	if _p.pannelli.aperto():
+		_p.pannelli._chiudi()
+	var g: StatoPartita = _p.sim.g
+	g.scheme_open = false
+	g.paused = false
+	g.mode = "play"
+	g.pull = null
+	g.flight = null
+	g.walk = null
+	g.freeze = 0.0
+	g.zoom_hold = false
+	g.poss = 0
+	g.holder = _p.sim.t[0][0]
+
+
+func _fine_prova() -> void:
+	_p.queue_free()
+	await albero.process_frame
+	CarrieraApp.chiudi()
+
+
+## Il salvataggio automatico non riesce proprio mentre si tira giu' la tendina: prima la partita restava ferma per sempre, senza avviso ne' pulsanti.
+func test_salvataggio_fallito_durante_l_interruzione() -> void:
+	await _in_attacco()
+	_p.sim.g.mode = "ready"
+	_p.sim.g.holder = null
+	_p.set_process(true)
+	var blocco: String = ProjectSettings.globalize_path(ArchivioCarriera.percorso_indice() + ".tmp")
+	uguale("il salvataggio e' impedito", OK, DirAccess.make_dir_absolute(blocco))
+	_interrompi(true)
+	_rientra(true)
+	await albero.process_frame
+	ok("il salvataggio e' davvero fallito", CarrieraApp.errore_salvataggio != OK, error_string(CarrieraApp.errore_salvataggio))
+	ok("al ritorno l'avviso c'e' e si vede", _p._errore_automatico != null and _p._errore_automatico.is_inside_tree() and _p._errore_automatico.is_visible_in_tree())
+	DirAccess.remove_absolute(blocco)
+	var indietro: Button = null
+	if _p._errore_automatico != null:
+		for b: Button in _p._errore_automatico.find_children("*", "Button", true, false):
+			if b.text == "Indietro":
+				indietro = b
+	ok("l'avviso si puo' chiudere", indietro != null)
+	if indietro != null:
+		indietro.pressed.emit()
+	ok("chiuso l'avviso la partita e' di nuovo viva, in pausa", _p.is_processing() and _p.is_processing_input() and _tasto("Riprendi") != null)
+	await _fine_prova()
+
+
+## iOS dimentica le dita appoggiate senza dire che si sono alzate. Quando la pausa non si puo' aprire (l'annuncio della meta) il gesto di prima restava «preso».
+func test_dita_dimenticate_quando_la_pausa_non_si_apre() -> void:
+	await _in_attacco()
+	var centro: Vector2 = _p.get_viewport_rect().size / 2.0
+	_tocca(1, centro, true)
+	ok("il dito sta mirando", _p.gesti.drag != null)
+	_p.gesti.avvia_scatto(2)
+	_p.sim.g.mode = "banner"
+	_interrompi(false)
+	_rientra(false)
+	ok("durante l'annuncio la pausa non si apre", not _p.pannelli.aperto() and _p.sim.g.paused != true)
+	ok("i gesti di prima sono annullati", not _p.gesti.occupato(), "drag=%s scatti=%s hold=%s" % [_p.gesti.drag, _p.gesti.scatti, _p.sim.g.hold])
+	await _fine_prova()
+
+
+## Un tocco che iOS si riprende arriva come un rilascio in (-1, -1): tirare giu' la tendina mentre si mira non deve lanciare il disco.
+func test_tocco_ripreso_da_ios_non_lancia() -> void:
+	await _in_attacco()
+	var g: StatoPartita = _p.sim.g
+	var centro: Vector2 = _p.get_viewport_rect().size / 2.0
+	for vero in [false, true]:
+		_tocca(0, centro, true)
+		var d := InputEventScreenDrag.new()
+		d.index = 0
+		d.position = centro + Vector2(-90, 0)
+		_p._input(d)
+		ok("la mira e' pronta", _p.gesti.drag != null and _p.gesti.drag["dir_ok"])
+		_tocca(0, d.position if vero else Vector2(-1, -1), false)
+		ok("un rilascio vero lancia" if vero else "un tocco ripreso dal sistema non lancia", (g.flight != null) == vero and _p.gesti.drag == null)
+	await _fine_prova()
+
+
+## Su iOS RESUMED manca se l'app ha gia' ripreso il fuoco: il suono e i precaricamenti ripartono lo stesso.
+func test_ritorno_senza_resumed() -> void:
+	var principale: int = AudioServer.get_bus_index(&"Master")
+	_interrompi(true)
+	ok("in secondo piano il gioco e' muto", AudioServer.is_bus_mute(principale))
+	_rientra(false)
+	ok("al ritorno del fuoco il suono torna", not AudioServer.is_bus_mute(principale))
+	ok("e i precaricamenti ripartono", not Navigazione._in_pausa)
+
+
+## Il secondo dito dimenticato da iOS teneva aperto il «contatto»: se stava fermando una lista, ogni tocco successivo veniva scartato.
+func test_scorrimento_dimentica_le_dita() -> void:
+	var s: Node = albero.root.get_node("Scorrimento")
+	for i in 2:
+		var t := InputEventScreenTouch.new()
+		t.index = i
+		t.pressed = true
+		s._input(t)
+	s._ferma = true
+	_interrompi(false)
+	ok("nessun dito in elenco e nessun tocco da scartare", s._dita.is_empty() and not s._contatto and not s._ferma)
+	_rientra(false)
+
+
+## Duello Wi-Fi: la mira e la leva non restano prese dalle dita perse.
+func test_duello_wifi_lascia_i_comandi() -> void:
+	var d: Control = (load("res://app/schermate/duello_wifi.gd") as GDScript).new()
+	d.dito_mira = 1
+	d.dito = 2
+	d.leva = Vector2.ONE
+	d.dita = {3: null}
+	d.pressione = 5
+	d.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	ok("mira, leva e pulsanti lasciati", d.dito_mira == -1 and d.dito == -1 and d.leva == Vector2.ZERO and d.dita.is_empty() and d.pressione == -1)
+	_libera_duello(d)
+
+
+func _libera_duello(d: Control) -> void:
+	for c in [d.sala, d.nota, d.invito, d.pin_grande, d.manuale, d.ip_manual, d.pannello_ip, d.indirizzo, d.crea, d.entra, d.esci, d.titolo, d.ancora, d.cambio, d.stick, d.anticipa, d.mano, d.alto]:
+		if is_instance_valid(c) and c.get_parent() == null:
+			c.free()
+	d.free()
+
+
 func test_uscire_e_riprendere_in_istanti_casuali() -> void:
 	await _prova(false, false)
 
@@ -136,10 +291,11 @@ func _prova(con_tocchi: bool, in_carriera: bool, con_invasione: bool = false, in
 			if _p.vista.invasione != null:
 				_invasioni += 1
 			var prima: String = "%s (seme %d, giro %d)" % [g.mode, seme, giro]
-			_p._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
-			_p._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+			var sfondo: bool = (seme + giro) % 2 == 0   # uscita vera dall'app, oppure solo la tendina o il Centro di controllo
+			_interrompi(sfondo)
 			for i in rng.randi_range(1, 120):
 				_frame()
+			_rientra(sfondo)
 			var b: Button = _tasto("Riprendi")
 			if b == null:
 				if not _p.pannelli.aperto() and g.paused != true:

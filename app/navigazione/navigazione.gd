@@ -134,7 +134,8 @@ func _notification(cosa: int) -> void:
 		_in_pausa = true
 		if _registrazione != null:
 			_registrazione.sospendi()
-	elif cosa == NOTIFICATION_APPLICATION_RESUMED:
+	elif cosa == NOTIFICATION_APPLICATION_RESUMED or (cosa == NOTIFICATION_APPLICATION_FOCUS_IN and _in_pausa):
+		# iOS non manda RESUMED se l'app ha gia' ripreso il fuoco: vale anche il ritorno del fuoco, altrimenti i precaricamenti resterebbero spenti
 		_in_pausa = false
 		_precarica_da = Time.get_ticks_usec() + ATTESA_PRECARICA_US
 		set_process(true)

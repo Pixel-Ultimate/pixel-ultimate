@@ -266,6 +266,27 @@ func annulla(id: int) -> void:
 		ses.comando("alto", [false])
 
 
+## L'app si interrompe (tendina delle notifiche, Centro di controllo, altra app) con le dita sullo schermo: il sistema puo' non mandare mai il loro rilascio
+## (iOS le dimentica e basta). Ogni gesto in corso si annulla come farebbe un tocco annullato: niente lancio, leva e scatto lasciati.
+func annulla_tutti() -> void:
+	var dita: Array = scatti.keys()
+	if drag != null:
+		dita.append(aim_pid)
+	if ddrag != null:
+		dita.append(ddrag["pid"])
+	if tk_pid >= 0:
+		dita.append(tk_pid)
+	for id: int in dita:
+		annulla(id)
+
+
+## Su iOS un tocco che il sistema si riprende (la tendina, un gesto dal bordo) arriva come un normale rilascio nel punto (-1, -1), senza `canceled`:
+## senza questo controllo tirare giu' la tendina mentre si mira lancerebbe il disco. Un dito vero non si alza mai fuori dall'angolo dello schermo.
+static func segna_annullato(t: InputEventScreenTouch) -> void:
+	if not t.pressed and t.position.x < 0.0 and t.position.y < 0.0:
+		t.canceled = true
+
+
 ## PWA: chargeDist(t, st). Metri caricati dopo `t` secondi tenendo premuto un tasto: alla velocita' iniziale fino a 20 m, poi sempre piu' piano fino a 55 m.
 static func distanza_carica(t: float, ci: int, cs: int) -> float:
 	var v1: float = CH_SPEEDS[ci]

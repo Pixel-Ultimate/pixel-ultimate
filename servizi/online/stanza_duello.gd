@@ -76,6 +76,8 @@ func crea(partita: SessioneMotore, porta: int = 0, ip := LOCALE) -> Error:
 	codice = "%04d" % (n % 10000)
 	errore = ""
 	automatico = _udp.bind(server.get_local_port(), LOCALE if ip == LOCALE else "0.0.0.0") == OK
+	if automatico:
+		_udp.set_broadcast_enabled(true)   # Android: senza, certi telefoni scartano la ricerca dell'amico (Godot prende il «multicast lock» solo qui)
 	fase = "attesa"
 	return OK
 

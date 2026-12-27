@@ -454,7 +454,8 @@ func _notification(what: int) -> void:
 	elif what == NOTIFICATION_APPLICATION_PAUSED:
 		_da_preparare.clear()   # app in secondo piano: la musica si ferma subito (AUD.hold)
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), true)
-	elif what == NOTIFICATION_APPLICATION_RESUMED:
+	elif (what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN) and AudioServer.is_bus_mute(AudioServer.get_bus_index(&"Master")):
+		# iOS non manda RESUMED se l'app ha gia' ripreso il fuoco (per esempio alla fine di una telefonata): senza FOCUS_IN il gioco resterebbe muto fino al riavvio
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), false)
 		if _pubblico_attivo:   # dopo la pausa i tempi del pubblico sono tutti scaduti: battimani e ambiente non partono insieme, si riprogrammano
 			var t: float = _ora()
