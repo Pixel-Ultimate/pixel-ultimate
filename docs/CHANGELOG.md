@@ -5,6 +5,8 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **La partita non si blocca più dopo un'interruzione.** Tendina delle notifiche, Centro di controllo, telefonata, sveglia o uscita dall'app: al ritorno trovi la pausa e il gioco riparte. Prima poteva restare fermo se in quel momento il salvataggio automatico non riusciva, o se una telefonata arrivava su iPhone a gioco aperto. Tirare giù la tendina mentre miri non lancia più il disco, le dita di prima non restano «premute» e il suono torna sempre. Vale anche per il Duello Wi-Fi.
+- **iPhone e iPad: chiusura dell'app più sicura.** Prima di chiudere, il gioco si mette in pausa e salva; gli avvisi che iOS manda dopo non raggiungono più un motore già spento.
 - **Test senza la PWA (per chi sviluppa).** La verifica non confronta più il gioco con la versione web. I riferimenti dei test li mantiene Godot: dopo una modifica voluta si rigenerano con `npm run riferimenti`.
 - **Rose: alcuni nomi veri e età corrette.** Chi può comparire con nome e cognome veri torna con il suo nome; per gli altri minorenni resta il nome inventato. Corrette le età di alcuni giocatori del Belgio e del Regno Unito. Le carriere già iniziate si aggiornano da sole.
 - **Carriera: il mondo va avanti.** Ogni tanto si affaccia un giovane già forte, anche in Serie B e C e, più di rado, nel tuo vivaio. Non tutti sbocciano, ma dopo vent'anni ci sono ancora fuoriclasse da battere. I campionati non li vince quasi sempre la stessa squadra. Le squadre straniere cambiano giocatori con gli anni e chi cambia lega a carriera avanzata non trova più una lega di anziani.

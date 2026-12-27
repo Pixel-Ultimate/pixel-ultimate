@@ -96,3 +96,13 @@ func _input(e: InputEvent) -> void:
 				_spinta = in_corsa and not _ferma   # alzato con la lista in movimento: ora corre da sola (il dito che l'ha fermata non la spinge)
 	if _ferma:
 		get_viewport().set_input_as_handled()
+
+
+## Quando l'app perde il fuoco iOS dimentica le dita appoggiate senza dire che si sono alzate: una rimasta in elenco (il secondo dito) terrebbe «aperto» il
+## contatto per sempre e, se stava fermando una lista, tutti i tocchi successivi verrebbero scartati.
+func _notification(cosa: int) -> void:
+	if cosa == NOTIFICATION_APPLICATION_FOCUS_OUT or cosa == NOTIFICATION_APPLICATION_PAUSED:
+		_dita.clear()
+		_contatto = false
+		_ferma = false
+		_spinta = false

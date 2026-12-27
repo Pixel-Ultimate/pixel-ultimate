@@ -27,6 +27,15 @@ I file `.p12`, `.mobileprovision`, `.p8` non vanno mai nel repository (il reposi
 
 Il numero di build è il numero di commit, **uguale a quello di Android** (workflow «Android · Google Play», stessa regola): nome e numero della build su TestFlight e su Google Play coincidono. Per forzarlo c'è il campo `numero_build` (vuoto = numero di commit): se lo scrivi, metti lo stesso numero in `version_code` del workflow Android. La versione di Xcode è quella dell'immagine `macos-15` di GitHub (da fissare in modo esplicito se serve una versione precisa).
 
+## Codice nativo: `addons/ciclo_ios`
+
+Un plugin di esportazione di Godot (acceso in `project.godot`) aggiunge `ciclo_ios.cpp` al progetto Xcode, in ogni build iOS e senza passi in più. Corregge due limiti di Godot 4.7.2 che da GDScript non si possono evitare, perché in quel momento il gioco non gira:
+
+- **interruzione audio** (telefonata, sveglia, Siri) con l'app in primo piano: Godot ferma il disegno e aspetta una «fine» che iOS non garantisce, quindi lo schermo può restare congelato. Ora la partita va in pausa e lo schermo resta vivo;
+- **chiusura**: iOS può mandare altri avvisi dopo `applicationWillTerminate`, quando Godot ha già eliminato il motore. Ora si ignorano.
+
+Si aggancia per nome alla classe `GDTAppDelegateService`: **quando si aggiorna Godot** va controllato che la classe e i metodi esistano ancora (`drivers/apple_embedded/app_delegate_service.mm`) e se il difetto è stato corretto; in quel caso la cartella si toglie. Se i nomi cambiano non si aggancia nulla e l'app si comporta come senza il plugin. La prova con un finto iOS è `tests/nativo/prova_ciclo_ios.cpp` (la lancia `tools/test-strumenti.js`); la verifica su un iPhone vero resta manuale: far suonare una sveglia durante una partita.
+
 ## Aggiungere un tester (UDID)
 
 Un IPA ad hoc si installa **solo sui dispositivi i cui UDID sono nel profilo**.

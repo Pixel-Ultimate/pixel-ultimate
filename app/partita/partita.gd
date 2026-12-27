@@ -625,6 +625,7 @@ func _input(evento: InputEvent) -> void:
 		return   # il clic che Godot ricava da un tocco: il tocco e' gia' stato contato (altrimenti varrebbe come un secondo dito)
 	if evento is InputEventScreenTouch:
 		var t: InputEventScreenTouch = evento
+		GestiPartita.segna_annullato(t)
 		if hud.tocco_cambio(t):
 			get_viewport().set_input_as_handled()
 			return
@@ -920,12 +921,15 @@ func _notification(what: int) -> void:
 	if interruzione and carriera and not sim.g.recorded and not _esito.abbandonata and not _sospesa and _errore_automatico == null and sessione != null and (primi == null or not primi.attivo()) and (int(sim.g.tick) if sim.g.tick != null else -2) != _tick_sospensione:
 		if Sospensione.salva_da_sola(CarrieraApp.sv, sim):   # PWA: autoSusp (visibilitychange, pagehide): se poi continui a giocare non cambia nulla
 			if CarrieraApp.salva() != OK:
-				_avvisa_automatico()
+				_avvisa_automatico.call_deferred()   # mentre Godot distribuisce la notifica non si possono aggiungere nodi: l'avviso non nascerebbe e la partita resterebbe ferma per sempre
 			else:
 				_tick_sospensione = (int(sim.g.tick) if sim.g.tick != null else -2)
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if sessione != null and fisici != null:
 			fisici.azzera()
+			gesti.annulla_tutti()   # anche quando la pausa non si puo' aprire (annuncio della meta, consiglio): le dita di prima non si alzeranno piu'
+			if hud != null:
+				hud.azzera_dita()
 		if sessione != null and pannelli != null and not hud.simulando and not pannelli.aperto() and sim.g.mode != "over":
 			pannelli.apri_pausa()
 

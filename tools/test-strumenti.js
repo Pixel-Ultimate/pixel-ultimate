@@ -25,6 +25,22 @@ ok('una chiave assente si aggiunge dentro la sezione giusta',valore(c,'[preset.0
 let msg='';try{imposta(cfg,'Web',{x:1});}catch(e){msg=e.message;}
 ok('piattaforma senza preset: errore chiaro',/nessun|non ha un preset/.test(msg),msg);
 
+console.log('== ciclo di vita iOS: codice nativo aggiunto all\'app (addons/ciclo_ios)');
+{
+  const {spawnSync}=require('child_process'),os=require('os');
+  const cc=['clang++','g++'].find(c=>!spawnSync(c,['--version']).error);
+  ok('il plugin di esportazione e\' acceso in project.godot e resta fuori dal pacchetto del gioco',/^enabled=.*addons\/ciclo_ios\/plugin\.cfg/m.test(fs.readFileSync(path.join(__dirname,'..','project.godot'),'utf8'))&&(cfg.match(/^exclude_filter=.*addons\/\*/mg)||[]).length===2);
+  if(!cc)console.log('  [--] prova di ciclo_ios.cpp SALTATA: su questo computer non c\'e\' un compilatore C++ (clang++ o g++); la esegue la CI');
+  else{
+    const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ciclo-ios-')),exe=path.join(dir,'prova');
+    const c=spawnSync(cc,['-std=c++17','-Itests/nativo/finto_ios','tests/nativo/prova_ciclo_ios.cpp','-o',exe],{cwd:path.join(__dirname,'..'),encoding:'utf8'});
+    const r=c.status===0?spawnSync(exe,[],{encoding:'utf8'}):null;
+    if(r)process.stdout.write(r.stdout);
+    ok('ciclo_ios.cpp: tendina, telefonata, secondo piano e chiusura non bloccano ne\' chiudono male l\'app',!!r&&r.status===0,c.status===0?'':(c.stderr||'').slice(0,600));
+    fs.rmSync(dir,{recursive:true,force:true});
+  }
+}
+
 console.log('== prepara-export: controllo dei valori');
 const e=(...x)=>calcola(...x).errori.length;
 ok('release senza APP_ID_ANDROID: errore',e('android','release',{NUMERO_BUILD:'5'})===1);
