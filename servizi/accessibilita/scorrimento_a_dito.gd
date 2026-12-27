@@ -25,6 +25,7 @@ var _spinta: bool = false    # l'ultimo dito si e' alzato con la lista in movime
 
 func _enter_tree() -> void:   # prima delle altre scene: anche i controlli della prima passano di qui
 	get_tree().node_added.connect(_su_nodo)
+	add_child(CampoVisibile.new())   # la tastiera non deve coprire il campo in cui si scrive
 
 
 func _su_nodo(n: Node) -> void:

@@ -31,7 +31,15 @@ static func sicuri() -> Dictionary:
 	var albero: SceneTree = Engine.get_main_loop() as SceneTree
 	if area.size.x <= 0 or schermo.size.x <= 0 or albero == null:
 		return out
-	return in_unita(area, schermo, albero.root.get_visible_rect().size, Vector2(DisplayServer.window_get_size()))
+	return sui_due_lati(in_unita(area, schermo, albero.root.get_visible_rect().size, Vector2(DisplayServer.window_get_size())))
+
+
+## Android riserva solo il lato del ritaglio. Girando il telefono di 180 gradi il ritaglio passa dall'altra parte, ma la finestra resta della stessa misura:
+## Godot non avvisa e le schermate gia' aperte terrebbero il margine sul lato sbagliato, con i tasti sotto la fotocamera. Si riserva lo stesso spazio
+## sui due lati, come fa gia' iOS: cosi' va bene in entrambi i versi e non c'e' niente da ricalcolare.
+static func sui_due_lati(m: Dictionary) -> Dictionary:
+	var lato: int = maxi(int(m["left"]), int(m["right"]))
+	return {"left": lato, "top": m["top"], "right": lato, "bottom": m["bottom"]}
 
 
 ## Il calcolo, separato dal sistema per poterlo provare: l'area sicura e lo schermo sono in pixel fisici, la finestra logica e' ingrandita («canvas_items»),

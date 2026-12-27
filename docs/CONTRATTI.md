@@ -98,6 +98,7 @@ Indice: [Repository e CI](#repository-e-ci) · [Motore e stato](#motore-e-stato)
 
 - Una schermata nuova si registra nell'elenco delle schermate e nella prova di impaginazione (5 risoluzioni, tablet e notch compresi); gli identificativi dei nodi sono unici dove servono ai test.
 - Margini sicuri (notch, indicatore Home) solo da `Layout`; tocchi in pixel logici come nella PWA; niente zoom che nella PWA non c'è.
+- `Layout.sicuri()` dà lo stesso margine a destra e a sinistra: su Android il ritaglio cambia lato girando il telefono e Godot non avvisa. `CampoVisibile` (figlio di `Scorrimento`) sposta la schermata con `root.canvas_transform` quando la tastiera copre il campo: nessun altro lo tocca.
 - Le azioni importanti o irreversibili passano dalla finestra di conferma, mai da dialoghi di sistema.
 - Tutto il testo visibile passa da `Testi.prepara()`; una scritta nuova entra anche nei dizionari delle lingue; la moneta non si scrive a mano.
 - Tono e parole fisse dei testi: `legacy-pwa/docs/STILE-TESTI.md`. Guida, tutorial, Primi passi e `docs/CHANGELOG.md` si aggiornano con la modifica.

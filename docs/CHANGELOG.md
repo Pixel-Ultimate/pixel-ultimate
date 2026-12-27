@@ -5,6 +5,9 @@ Ogni pull request aggiunge una riga in cima alla sezione «Non ancora pubblicato
 
 ## Non ancora pubblicato
 
+- **La tastiera non copre più ciò che scrivi.** Su iPhone e Android, scrivendo il nome dell'allenatore o un soprannome, la schermata sale quanto basta per vedere il campo e poi torna al suo posto.
+- **Android: tasti sempre fuori dalla fotocamera.** Girando il telefono di 180 gradi il foro della fotocamera passava sopra i tasti. Ora lo spazio è lo stesso sui due lati, come su iPhone.
+- **Android: Duello Wi-Fi.** Il telefono che crea la stanza si fa trovare con il PIN anche sui modelli che scartavano la ricerca (nuovo permesso «ricezione multicast Wi-Fi», senza richieste a chi gioca). Il tasto Indietro chiude il Duello invece di uscire da Eventi.
 - **La partita non si blocca più dopo un'interruzione.** Tendina delle notifiche, Centro di controllo, telefonata, sveglia o uscita dall'app: al ritorno trovi la pausa e il gioco riparte. Prima poteva restare fermo se in quel momento il salvataggio automatico non riusciva, o se una telefonata arrivava su iPhone a gioco aperto. Tirare giù la tendina mentre miri non lancia più il disco, le dita di prima non restano «premute» e il suono torna sempre. Vale anche per il Duello Wi-Fi.
 - **iPhone e iPad: chiusura dell'app più sicura.** Prima di chiudere, il gioco si mette in pausa e salva; gli avvisi che iOS manda dopo non raggiungono più un motore già spento.
 - **Test senza la PWA (per chi sviluppa).** La verifica non confronta più il gioco con la versione web. I riferimenti dei test li mantiene Godot: dopo una modifica voluta si rigenerano con `npm run riferimenti`.
